@@ -551,11 +551,12 @@ export function executeMove(state: GameState, move: Move): GameState {
   const captured = getPiece(newState.board, to);
 
   // 如果目标格有对方棋子，检查中毒状态（继承给老鼠）
+  // 面板：老鼠第 7 层「失去被吃后继承毒」，≥7 层被吃不再把毒传给吃子方。
   let inheritedPoison = 0;
   if (captured && captured.type === 'M') {
     const capturedKey = pieceKey(captured, to);
     const capturedPoison = state.poison[capturedKey] || 0;
-    if (capturedPoison > 0) {
+    if (capturedPoison > 0 && capturedPoison < 7) {
       inheritedPoison = capturedPoison;
     }
   }

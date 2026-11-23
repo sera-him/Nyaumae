@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const OUT = 'E:/app/docs/audit-2026-11-22/shots';
+const BASE = 'http://127.0.0.1:5173';
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--no-proxy-server'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(BASE + '/math/fsiii', { waitUntil: 'commit' });
+await page.waitForTimeout(4000);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(500);
+const h1 = await page.evaluate(() => document.querySelector('h1')?.innerText.trim());
+console.log('h1=', h1);
+await page.screenshot({ path: OUT + '/site-math-mathmodels-h1.png' });
+await browser.close();

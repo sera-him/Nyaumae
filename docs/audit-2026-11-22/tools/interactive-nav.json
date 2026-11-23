@@ -1,0 +1,224 @@
+{
+  "homeTitle": "Neural Connection — nyaumæ 的故事宇宙",
+  "navPrimary": [
+    {
+      "text": "咪呀",
+      "href": "/miia",
+      "active": false,
+      "ariaCurrent": null
+    },
+    {
+      "text": "世界观",
+      "href": "/world/settings",
+      "active": false,
+      "ariaCurrent": null
+    },
+    {
+      "text": "故事",
+      "href": "/stories",
+      "active": false,
+      "ariaCurrent": null
+    },
+    {
+      "text": "角色",
+      "href": "/characters",
+      "active": false,
+      "ariaCurrent": null
+    },
+    {
+      "text": "数学",
+      "href": "/math",
+      "active": false,
+      "ariaCurrent": null
+    },
+    {
+      "text": "游戏",
+      "href": "/playground",
+      "active": false,
+      "ariaCurrent": null
+    },
+    {
+      "text": "AI",
+      "href": "/chat",
+      "active": false,
+      "ariaCurrent": null
+    },
+    {
+      "text": "其他",
+      "href": "/other",
+      "active": false,
+      "ariaCurrent": null
+    }
+  ],
+  "footerAnchors": [
+    {
+      "text": "bilibili.com/space/396073700",
+      "href": "https://space.bilibili.com/396073700",
+      "target": "_blank",
+      "rel": "noopener noreferrer"
+    }
+  ],
+  "burgerVisible": true,
+  "menuOpen": {
+    "visible": true,
+    "linkCount": 39,
+    "links": [
+      "/miia/world",
+      "/miia/math",
+      "/miia/poems",
+      "/world/settings",
+      "/world/overview",
+      "/world/qet",
+      "/world/timeline",
+      "/world/organizations",
+      "/world/dictionary",
+      "/world/prime-focus",
+      "/world/pacific-islands",
+      "/stories",
+      "/stories/mia-world",
+      "/stories/fox-penguin",
+      "/stories/zhenhai-refining",
+      "/stories/agi-land",
+      "/stories/little-girl-in-giant-country",
+      "/stories/delan-succession",
+      "/characters",
+      "/characters?group=mia-family",
+      "/characters?group=zhehua",
+      "/characters?group=yin",
+      "/characters?group=delansi",
+      "/characters?group=grownup-country",
+      "/characters?group=other",
+      "/math/fsiii",
+      "/math/fla",
+      "/math/height-weight",
+      "/playground/games",
+      "/playground/scratch",
+      "/chat/ocean",
+      "/chat/sweetdream",
+      "/chat/aurora",
+      "/settings/ai",
+      "/codex",
+      "/nctb",
+      "/analytics",
+      "/okcomputer",
+      "https://space.bilibili.com/396073700"
+    ]
+  },
+  "menuClosed": true,
+  "searchOpenBySlash": {
+    "modalPresent": true,
+    "inputVisible": true,
+    "inputPlaceholder": "搜索全站内容...（支持模糊匹配）"
+  },
+  "searchResultsMiaowu": {
+    "count": 11,
+    "items": [
+      "角色\n\n喵呜\n\n完全匹配\n\nmiaowu · 喵呜 · miaowu · 2018 · 161 · 8 · true · 112 · 96 ...",
+      "设定\n\n喵呜\n\n完全匹配\n\n30 · 喵呜 · 96",
+      "故事\n\n大人国的小女孩正文\n\n前缀匹配\n\n...\"小仓鼠，你叫什么名字呀？\" 她问。 你说：\"我是喵呜。\" \"喵呜……\" 她把这个名字在舌尖上滚了一圈，发出一种",
+      "组件文案\n\nsections/GiantCatch.tsx\n\n前缀匹配\n\n...车场上空：“我们来玩抓小人！你跑，我轻轻地抓。” 喵呜在石灰格子里缩了缩：“那…",
+      "角色\n\n小满\n\n前缀匹配\n\n...感、善良，也会努力避免伤害脚下这个过于小巧的世界。喵呜初见时从低处仰视，将她目测为“十八九米”。 · 巨人国真实身高 · 17",
+      "游戏\n\n大人国抓小人\n\n前缀匹配\n\n...：撑过限定回合即获胜，被小满的指尖碰到则她获胜。 喵呜每回合移动 1 格，全场共有 3 次冲刺：直线连跑 2 格。 小",
+      "角色\n\n小禾\n\n标题匹配\n\n...女孩 · 小谷的双胞胎妹妹。有神经发育障碍，需要像喵呜一样按时服药；伴随全面发育迟缓。 · 巨人国身高 · 13 m · 巨人",
+      "游戏\n\n大人国抓小人\n\n标题匹配\n\n停车场 石灰格子 非对称追逐 喵呜 小满的指尖 冲刺 温柔抓捕 双阵营"
+    ]
+  },
+  "afterFirstResultClick": {
+    "url": "http://127.0.0.1:5173/characters/miaowu",
+    "modalGone": true
+  },
+  "searchOpenByButton": true,
+  "searchResultsCat": {
+    "count": 9,
+    "items": [
+      "故事\n\n一梦中\n\n模糊匹配\n\n一梦中 · 贾家玉，石中生，真与假，一梦中。 史家云，醉中眠，醒与梦，笑人间。 王家凤，府中翔，笑与辣，机关藏。 薛家猫，箱中藏，",
+      "棋子\n\n缅因猫\n\n模糊匹配\n\nY · 缅因猫 · 蓝I* · 1",
+      "游戏\n\n猫咪机\n\n模糊匹配\n\n九只猫 三层工位 换位 连锁 天赋 突发事件 模块升级",
+      "棋子\n\n中毒查询\n\n模糊匹配\n\n兵 象 骷髅兵 不可吃子 被移除 马 蹩腿 被移除 教 田 蹩腿 己方半场不可过中线 被移除 车 横竖最多2格 横竖最多1格 被",
+      "棋子\n\nY 缅因猫\n\n模糊匹配\n\nY · 缅因猫 · 5×5 范围任意走 · 不可吃子 · 移动后向周围 8 方向发射射线，首敌老鼠恐惧 1 回合",
+      "游戏\n\n猫咪机指引\n\n模糊匹配\n\n九只猫 三层工位 换位 连锁 天赋 突发事件 模块升级 后备箱同时支援 9只猫同时其余4辆车 故事阶段",
+      "词表\n\n猫猫真身对照表\n\n模糊匹配\n\n孟加拉猫 · 孟加拉虎 · 西伯利亚猫 · 西伯利亚虎 · 华南猫 · 华南虎 · 苏门答腊猫 · 苏门答腊虎 · 印支猫",
+      "棋子\n\n猫娘规则 · 后 Q 可在移动前变鸵鸟 O。 鸵鸟 O：直线/斜线任意格，可吃子、不可越子；不可进入敌方任何棋子攻击范围（猫无攻击范围，不影响）。 己方"
+    ]
+  },
+  "activeByRoute": [
+    {
+      "route": "/stories",
+      "active": [
+        {
+          "text": "故事",
+          "href": "/stories",
+          "active": true
+        }
+      ]
+    },
+    {
+      "route": "/characters?group=yin",
+      "active": [
+        {
+          "text": "角色",
+          "href": "/characters",
+          "active": true
+        }
+      ]
+    },
+    {
+      "route": "/miia/world",
+      "active": [
+        {
+          "text": "咪呀",
+          "href": "/miia",
+          "active": true
+        }
+      ]
+    },
+    {
+      "route": "/math/fla",
+      "active": [
+        {
+          "text": "数学",
+          "href": "/math",
+          "active": true
+        }
+      ]
+    },
+    {
+      "route": "/codex",
+      "active": [
+        {
+          "text": "其他",
+          "href": "/other",
+          "active": true
+        }
+      ]
+    },
+    {
+      "route": "/world/overview",
+      "active": [
+        {
+          "text": "世界观",
+          "href": "/world/settings",
+          "active": true
+        }
+      ]
+    },
+    {
+      "route": "/playground/games",
+      "active": [
+        {
+          "text": "游戏",
+          "href": "/playground",
+          "active": true
+        }
+      ]
+    }
+  ],
+  "logs": [
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ]
+}

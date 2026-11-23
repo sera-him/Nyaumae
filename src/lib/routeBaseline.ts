@@ -1,3 +1,13 @@
+/**
+ * 路由基线清单，用于与 `src/routes.tsx` 实际挂载的路由做交叉校验。
+ *
+ * 收录范围：
+ *  - 有独立页面的内容路由（含 `:param` 动态段占位）。
+ *  - `redirectTo` 指向目标 canonical 路由的纯重定向 / 兼容别名：自身不渲染页面，
+ *    仅登记进来保证清单与路由表一一对应；这类条目标题标注「重定向 / 别名」，
+ *    不参与 SEO 与目录收录。
+ *  - 通配兜底 `/*` 单独列在末尾。
+ */
 export interface RouteEntry {
   path: string;
   title: string;
@@ -5,6 +15,8 @@ export interface RouteEntry {
   parentRoute?: string;
   theme: string;
   imageAssets: string[];
+  /** 纯重定向 / 兼容别名的目标路由；内容页条目不留此字段。 */
+  redirectTo?: string;
 }
 
 export const ROUTE_MANIFEST: RouteEntry[] = [
@@ -114,6 +126,14 @@ export const ROUTE_MANIFEST: RouteEntry[] = [
     description: '太平洋岛国设定',
     parentRoute: '/world',
     theme: 'world',
+    imageAssets: [],
+  },
+  {
+    path: '/characters',
+    title: '角色档案',
+    description: '全部意识体角色档案与关系设定总览（无分组筛选）',
+    parentRoute: '/characters',
+    theme: 'characters',
     imageAssets: [],
   },
   {
@@ -299,6 +319,30 @@ export const ROUTE_MANIFEST: RouteEntry[] = [
     imageAssets: ['/org-delan.jpg'],
   },
   {
+    path: '/stories/:storyId/parts/:partId',
+    title: '故事篇章深链',
+    description: '故事某一篇的阅读深链（无章节号时重定向到该篇第一章）',
+    parentRoute: '/stories',
+    theme: 'stories',
+    imageAssets: [],
+  },
+  {
+    path: '/stories/:storyId/chapters/:chapterId',
+    title: '故事章节深链',
+    description: '故事某一章节的阅读深链',
+    parentRoute: '/stories',
+    theme: 'stories',
+    imageAssets: [],
+  },
+  {
+    path: '/stories/:storyId/parts/:partId/chapters/:chapterId',
+    title: '故事分篇章节深链',
+    description: '故事某一篇下指定章节的阅读深链',
+    parentRoute: '/stories',
+    theme: 'stories',
+    imageAssets: [],
+  },
+  {
     path: '/miia/world',
     title: '咪呀的世界',
     description: '内心独白与世界观碎片',
@@ -375,9 +419,41 @@ export const ROUTE_MANIFEST: RouteEntry[] = [
     imageAssets: [],
   },
   {
+    path: '/playground/scratch/:game',
+    title: 'Scratch 作品详情',
+    description: '单个 Scratch 小游戏作品页',
+    parentRoute: '/playground/scratch',
+    theme: 'playground',
+    imageAssets: [],
+  },
+  {
+    path: '/playground/rules',
+    title: '游戏规则',
+    description: '各玩法规则与策略说明列表',
+    parentRoute: '/playground',
+    theme: 'playground',
+    imageAssets: [],
+  },
+  {
+    path: '/playground/rules/:game',
+    title: '规则详情',
+    description: '单条游戏规则的区域策略与玩法说明',
+    parentRoute: '/playground/rules',
+    theme: 'playground',
+    imageAssets: [],
+  },
+  {
     path: '/api',
     title: 'API 目录',
     description: 'API 文档与接口目录',
+    theme: 'api',
+    imageAssets: [],
+  },
+  {
+    path: '/api/:provider',
+    title: 'API 供应商文档',
+    description: '单个模型供应商的接口、端点与配置说明',
+    parentRoute: '/api',
     theme: 'api',
     imageAssets: [],
   },
@@ -415,6 +491,87 @@ export const ROUTE_MANIFEST: RouteEntry[] = [
     parentRoute: '/chat',
     theme: 'default',
     imageAssets: ['/pets/poffy.png'],
+  },
+  {
+    path: '/settings/ai',
+    title: 'AI 设置',
+    description: 'AI 模型、供应商、隐私与本地对话选项配置',
+    parentRoute: '/settings',
+    theme: 'settings',
+    imageAssets: [],
+  },
+  {
+    path: '/okcomputer',
+    title: '自我观察档案',
+    description: '46 条自我观察，与两套神经多样性描述的逐条对照编目',
+    theme: 'other',
+    imageAssets: [],
+  },
+  // ── 纯重定向 / 兼容别名：无独立页面，仅作清单交叉校验登记 ──
+  {
+    path: '/world',
+    title: '世界领域入口（重定向）',
+    description: '父级入口，重定向到世界设定页',
+    theme: 'world',
+    imageAssets: [],
+    redirectTo: '/world/settings',
+  },
+  {
+    path: '/miia',
+    title: '咪呀空间入口（重定向）',
+    description: '父级入口，重定向到咪呀的世界',
+    theme: 'miia',
+    imageAssets: [],
+    redirectTo: '/miia/world',
+  },
+  {
+    path: '/math',
+    title: '数学模型入口（重定向）',
+    description: '父级入口，重定向到 FSIII 排名',
+    theme: 'math',
+    imageAssets: [],
+    redirectTo: '/math/fsiii',
+  },
+  {
+    path: '/playground',
+    title: '游戏实验场入口（重定向）',
+    description: '父级入口，重定向到可玩游戏列表',
+    parentRoute: '/playground',
+    theme: 'playground',
+    imageAssets: [],
+    redirectTo: '/playground/games',
+  },
+  {
+    path: '/settings',
+    title: '设置入口（重定向）',
+    description: '父级入口，重定向到 AI 设置页',
+    theme: 'settings',
+    imageAssets: [],
+    redirectTo: '/settings/ai',
+  },
+  {
+    path: '/cat-mouse',
+    title: '别名（猫鼠迷踪）',
+    description: '兼容别名，重定向到猫鼠迷踪游戏',
+    theme: 'playground',
+    imageAssets: [],
+    redirectTo: '/playground/games/cat-mouse',
+  },
+  {
+    path: '/neural-clash',
+    title: '别名（神经交锋）',
+    description: '兼容别名，重定向到神经交锋游戏',
+    theme: 'playground',
+    imageAssets: [],
+    redirectTo: '/playground/games/neural-clash',
+  },
+  {
+    path: '/chat/legacy',
+    title: '别名（旧对话入口）',
+    description: '兼容别名，重定向到 AI 对话选择页',
+    theme: 'default',
+    imageAssets: [],
+    redirectTo: '/chat',
   },
   {
     path: '/*',

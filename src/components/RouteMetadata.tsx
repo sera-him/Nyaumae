@@ -146,15 +146,22 @@ function getStoryMetadata(canonicalPath: string): PageMetadata {
   );
 }
 
+function playgroundCategoryLabel(category: string): string {
+  if (category === 'scratch') return 'Scratch 小游戏';
+  if (category === 'rules') return '游戏规则';
+  return '游戏实验场';
+}
+
 function getPlaygroundMetadata(canonicalPath: string): PageMetadata {
   const segments = canonicalPath.split('/').filter(Boolean);
+  const categories = ['games', 'scratch', 'rules'];
   if (segments.length === 2) {
-    if (segments[1] !== 'games' && segments[1] !== 'scratch') return notFound(canonicalPath);
-    const category = segments[1] === 'scratch' ? 'Scratch 小游戏' : '游戏实验场';
-    return page(category, `进入 Neural Connection ${category}，探索规则、概率与互动体验。`, canonicalPath);
+    if (!categories.includes(segments[1])) return notFound(canonicalPath);
+    const categoryLabel = playgroundCategoryLabel(segments[1]);
+    return page(categoryLabel, `进入 Neural Connection ${categoryLabel}，探索规则、概率与互动体验。`, canonicalPath);
   }
 
-  if (segments.length !== 3 || (segments[1] !== 'games' && segments[1] !== 'scratch')) {
+  if (segments.length !== 3 || !categories.includes(segments[1])) {
     return notFound(canonicalPath);
   }
 
@@ -166,7 +173,7 @@ function getPlaygroundMetadata(canonicalPath: string): PageMetadata {
     return notFound(canonicalPath);
   }
 
-  const categoryLabel = category === 'scratch' ? 'Scratch 小游戏' : '游戏实验场';
+  const categoryLabel = playgroundCategoryLabel(category);
   return page(
     `${itemLabel}｜${categoryLabel}`,
     `在 Neural Connection ${categoryLabel}体验「${itemLabel}」。`,
@@ -223,6 +230,14 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
     };
   }
 
+  if (canonicalPath === '/open-world') {
+    return page(
+      '开放世界｜星界馆',
+      '探索 Neural Connection 的三维开放世界，穿越八个真实内容区域，收集记忆碎片并修复中央神经核心。',
+      canonicalPath,
+    );
+  }
+
   // No umbrella branch for /world/overview: the world space opens on 世界设定,
   // so every world page is titled from its own section label.
   if (canonicalPath.startsWith('/world/')) {
@@ -237,7 +252,8 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
 
   if (canonicalPath === '/characters') {
     const requestedFilter = new URLSearchParams(search).get('group') ?? '';
-    const filterLabel = L(CHARACTER_FILTER_LABELS[requestedFilter] ?? '角色档案');
+    const rawFilterLabel = CHARACTER_FILTER_LABELS[requestedFilter];
+    const filterLabel = rawFilterLabel ? L(rawFilterLabel) : '';
     const canonicalWithFilter = requestedFilter ? `/characters?group=${encodeURIComponent(requestedFilter)}` : '/characters';
     return page(
       filterLabel ? `${filterLabel}｜角色档案` : '角色档案',
@@ -251,10 +267,18 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
   if (canonicalPath.startsWith('/characters/')) {
     const id = canonicalPath.slice('/characters/'.length);
     if (isKnownCharacterFilter(id)) {
+      if (id === 'all') {
+        return page(
+          '角色档案',
+          '浏览 Neural Connection 的37个意识体角色档案，了解 M/I/A 家族、哲华系、因派系、德澜思拓与《大人国的小女孩》角色群。',
+          '/characters',
+        );
+      }
+      const filterLabel = L(CHARACTER_FILTER_LABELS[id] ?? '角色档案');
       return page(
-        `${L(CHARACTER_FILTER_LABELS[id] ?? '角色档案')}｜角色档案`,
-        `浏览 Neural Connection 的${L(CHARACTER_FILTER_LABELS[id] ?? '角色')}档案与关系设定。`,
-        id === 'all' ? '/characters' : `/characters?group=${encodeURIComponent(id)}`,
+        `${filterLabel}｜角色档案`,
+        `浏览 Neural Connection 的${filterLabel}档案与关系设定。`,
+        `/characters?group=${encodeURIComponent(id)}`,
       );
     }
     const character = charactersById.get(id);
@@ -386,6 +410,14 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
     return page(
       '其他入口',
       '从全站搜索、NCTB 认知实验室与本机数据统计，进入 Neural Connection 的其他工具空间。',
+      canonicalPath,
+    );
+  }
+
+  if (canonicalPath === '/okcomputer') {
+    return page(
+      '自我观察档案',
+      '46 条自我观察，与孤独症谱系、注意缺陷多动两套神经多样性描述的逐条对照编目。',
       canonicalPath,
     );
   }

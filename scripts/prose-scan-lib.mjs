@@ -45,6 +45,8 @@ export const EXTRA_SCAN_FILES = [
   'conversation/canonGuard.ts',
   'conversation/privacy.ts',
   'conversation/stickers.ts',
+  'conversation/contextBuilder.ts',
+  'conversation/modelDownload.ts',
   'lib/puzzleEngine.ts',
   'lib/routeBaseline.ts',
   'data/okcomputerObservations.ts',
@@ -66,6 +68,8 @@ export const EXTRA_SCAN_FILES = [
   'game/chess/clockPresets.ts',
   'game/chess/rules.ts',
   'game/cityBuilder/engine.ts',
+  'game/openWorld/content.ts',
+  'game/openWorld/game.ts',
   'routes.tsx',
 ];
 
@@ -86,6 +90,8 @@ export const EXTRA_HREF = {
   'game/chess/clockPresets.ts': '/playground/games/compound-chess',
   'game/chess/rules.ts': '/playground/games/compound-chess',
   'game/cityBuilder/engine.ts': '/playground/games/city-builder',
+  'game/openWorld/content.ts': '/open-world',
+  'game/openWorld/game.ts': '/open-world',
   'data/okcomputerObservations.ts': '/okcomputer',
 };
 

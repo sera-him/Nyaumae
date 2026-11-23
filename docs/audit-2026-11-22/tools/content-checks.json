@@ -1,0 +1,382 @@
+{
+  "stories": [
+    {
+      "id": "mia-world",
+      "expectedChapters": 3,
+      "ch1": {
+        "tabs": [
+          {
+            "text": "Chap1",
+            "href": null
+          },
+          {
+            "text": "Chap2",
+            "href": null
+          },
+          {
+            "text": "Chap3",
+            "href": null
+          }
+        ],
+        "prev": false,
+        "next": true,
+        "h2": "Chap1 星界馆里的涟漪",
+        "url": "/stories/mia-world/chapters/1"
+      },
+      "afterNextClick": {
+        "url": "/stories/mia-world/chapters/2"
+      },
+      "afterPrevClick": {
+        "url": "/stories/mia-world/chapters/1"
+      },
+      "last": {
+        "prev": false,
+        "next": false
+      }
+    },
+    {
+      "id": "fox-penguin",
+      "expectedChapters": 9,
+      "ch1": {
+        "tabs": [
+          {
+            "text": "1",
+            "href": null
+          },
+          {
+            "text": "2",
+            "href": null
+          },
+          {
+            "text": "3",
+            "href": null
+          },
+          {
+            "text": "4",
+            "href": null
+          },
+          {
+            "text": "5",
+            "href": null
+          },
+          {
+            "text": "6",
+            "href": null
+          },
+          {
+            "text": "7",
+            "href": null
+          },
+          {
+            "text": "8",
+            "href": null
+          },
+          {
+            "text": "9",
+            "href": null
+          }
+        ],
+        "prev": false,
+        "next": true,
+        "h2": "第一章：海底的热闹聚会",
+        "url": "/stories/fox-penguin/chapters/1"
+      },
+      "afterNextClick": {
+        "url": "/stories/fox-penguin/chapters/2"
+      },
+      "afterPrevClick": {
+        "url": "/stories/fox-penguin/chapters/1"
+      },
+      "last": {
+        "prev": true,
+        "next": false,
+        "h2": "第九章：友谊的魔法"
+      }
+    },
+    {
+      "id": "zhenhai-refining",
+      "expectedChapters": 8,
+      "ch1": {
+        "tabs": [
+          {
+            "text": "引子",
+            "href": null
+          },
+          {
+            "text": "第一劫",
+            "href": null
+          },
+          {
+            "text": "第二劫",
+            "href": null
+          },
+          {
+            "text": "第三劫",
+            "href": null
+          },
+          {
+            "text": "第四劫",
+            "href": null
+          },
+          {
+            "text": "第五劫",
+            "href": null
+          },
+          {
+            "text": "第六劫",
+            "href": null
+          },
+          {
+            "text": "尾声",
+            "href": null
+          }
+        ],
+        "prev": false,
+        "next": true,
+        "h2": "引子·冥髓渡海",
+        "url": "/stories/zhenhai-refining/chapters/1"
+      },
+      "afterNextClick": {
+        "url": "/stories/zhenhai-refining/chapters/2"
+      },
+      "afterPrevClick": {
+        "url": "/stories/zhenhai-refining/chapters/1"
+      },
+      "last": {
+        "prev": true,
+        "next": false,
+        "h2": "尾声·入凡"
+      }
+    },
+    {
+      "id": "agi-land",
+      "expectedChapters": 1,
+      "ch1": {
+        "tabs": [
+          {
+            "text": "AGI",
+            "href": null
+          }
+        ],
+        "prev": false,
+        "next": false,
+        "h2": "AGI 应许之地",
+        "url": "/stories/agi-land/chapters/1"
+      },
+      "last": {
+        "prev": false,
+        "next": false,
+        "h2": "AGI 应许之地"
+      }
+    },
+    {
+      "id": "star-child",
+      "expectedChapters": 1,
+      "ch1": {
+        "tabs": [
+          {
+            "text": "星尘之子",
+            "href": null
+          }
+        ],
+        "prev": false,
+        "next": false,
+        "h2": "星尘之子",
+        "url": "/stories/star-child/chapters/1"
+      },
+      "last": {
+        "prev": false,
+        "next": false,
+        "h2": "星尘之子"
+      }
+    },
+    {
+      "id": "delan-succession",
+      "expectedChapters": 5,
+      "ch1": {
+        "tabs": [
+          {
+            "text": "1",
+            "href": null
+          },
+          {
+            "text": "2",
+            "href": null
+          },
+          {
+            "text": "3",
+            "href": null
+          },
+          {
+            "text": "4",
+            "href": null
+          },
+          {
+            "text": "5",
+            "href": null
+          }
+        ],
+        "prev": false,
+        "next": true,
+        "h2": "Chap1 名字之争",
+        "url": "/stories/delan-succession/chapters/1"
+      },
+      "afterNextClick": {
+        "url": "/stories/delan-succession/chapters/2"
+      },
+      "afterPrevClick": {
+        "url": "/stories/delan-succession/chapters/1"
+      },
+      "last": {
+        "prev": true,
+        "next": false,
+        "h2": "Chap5 新王座"
+      }
+    }
+  ],
+  "characters": {
+    "all": {
+      "stats": [
+        "MAIN CHARACTERS\n39\nEXTRA MINDS\n6\nTOTAL SIGNALS\n45",
+        "MAIN CHARACTERS\n39",
+        "MAIN CHARACTERS",
+        "39",
+        "EXTRA MINDS\n6",
+        "EXTRA MINDS",
+        "6",
+        "TOTAL SIGNALS\n45",
+        "TOTAL SIGNALS",
+        "45",
+        "世界观人口 0 · 人均寿命 0y 0m 0d · 国际几何日 6.26"
+      ],
+      "cardCount": 45,
+      "cards": [
+        {
+          "href": "/characters/gpt",
+          "name": "GPT"
+        },
+        {
+          "href": "/characters/miiya",
+          "name": "咪娅"
+        },
+        {
+          "href": "/characters/mimi",
+          "name": "米迷"
+        },
+        {
+          "href": "/characters/xiaohe",
+          "name": "小禾"
+        },
+        {
+          "href": "/characters/xiaogu",
+          "name": "小谷"
+        },
+        {
+          "href": "/characters/qicheng",
+          "name": "棋程"
+        },
+        {
+          "href": "/characters/retina",
+          "name": "Retina"
+        },
+        {
+          "href": "/characters/wangshu",
+          "name": "小芽"
+        },
+        {
+          "href": "/characters/miaowu",
+          "name": "喵呜"
+        },
+        {
+          "href": "/characters/miia",
+          "name": "咪呀"
+        },
+        {
+          "href": "/characters/mia",
+          "name": "Mia"
+        },
+        {
+          "href": "/characters/xiaoman",
+          "name": "小满"
+        }
+      ],
+      "extraCount": 6
+    },
+    "filters": {
+      "all": 45,
+      "mia-family": 13,
+      "zhehua": 13,
+      "yin": 9,
+      "delansi": 7,
+      "grownup-country": 16,
+      "other": 17
+    },
+    "detail": {
+      "url": "/characters/gpt",
+      "h1": "GPT",
+      "bodyLen": 554
+    },
+    "enResidual": []
+  },
+  "analytics": {
+    "rawVisits": 6,
+    "rawSearches": 2,
+    "panels": [
+      "08 / OTHER LOCAL OBSERVATORY",
+      "08 / OTHER",
+      "OVERVIEW / 最近 30 天\n\n你的浏览切片\n统计范围\n最近 7 天\n最近 30 天\n全部记录",
+      "OVERVIEW / 最近 30 天\n\n你的浏览切片",
+      "OVERVIEW / 最近 30 天",
+      "统计范围\n最近 7 天\n最近 30 天\n全部记录",
+      "最近 7 天\n最近 30 天\n全部记录",
+      "最近 7 天",
+      "最近 30 天",
+      "有效浏览时间\n1 分钟 26 秒\n仅统计页面可见时段",
+      "1 分钟 26 秒",
+      "访问次数\n6\n页面进入记录",
+      "6",
+      "浏览页面\n6\n去重后的路径",
+      "活跃天数\n1\n3 个浏览会话",
+      "1",
+      "3 个浏览会话",
+      "搜索次数\n2\n搜索词也会写入存档",
+      "2",
+      "首页\n0.2 分钟 · 1 次",
+      "0.2 分钟 · 1 次",
+      "故事\n0.2 分钟 · 1 次",
+      "角色\n0.3 分钟 · 1 次",
+      "0.3 分钟 · 1 次",
+      "世界观\n0.3 分钟 · 1 次",
+      "游戏\n0.3 分钟 · 1 次",
+      "其他\n0.2 分钟 · 1 次",
+      "00时\n03时\n06时\n09时\n12时\n15时\n18时\n21时\n0\n1\n2\n3\n4",
+      "RECENT PATH\n\n最近浏览路径\n6 条",
+      "6 条",
+      "数据统计\n其他 · 11月22日 21:48 · <1 分钟",
+      "其他 · 11月22日 21:48 · <1 分钟",
+      "Page 1\n首页 · 11月22日 20:48 · <1 分钟",
+      "Page 1",
+      "首页 · 11月22日 20:48 · <1 分钟",
+      "Page 2\n故事 · 11月22日 19:48 · <1 分钟",
+      "Page 2",
+      "故事 · 11月22日 19:48 · <1 分钟",
+      "Page 3\n角色 · 11月22日 18:48 · <1 分钟",
+      "Page 3"
+    ]
+  },
+  "logs": [
+    "[error] Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 故事 · 1-故事 · 2",
+    "[error] Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 故事 · 2-故事 · 1",
+    "[error] Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 故事 · 1-故事 · 2",
+    "[error] Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 故事 · 2-故事 · 1"
+  ],
+  "giant": {
+    "url": "/stories/little-girl-in-giant-country/parts/1/chapters/1",
+    "h1": "大人国的小女孩",
+    "h2": "第一章：降临",
+    "navs": [
+      "下一章\n第二章：便利店"
+    ],
+    "bodyLen": 3210
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "steps": [
+    {
+      "step": "duration-picked",
+      "t": "快速 6 分钟"
+    },
+    {
+      "step": "start-clicked"
+    },
+    {
+      "step": "header-readout",
+      "clock": "5:55 时代 1 / 3",
+      "liveScore": "实时预测 48.8 第 1 / 4",
+      "leaderboard": "1 🔵 你的城市 玩家 48.8 1 🟢 棱镜市 规划者 AI 48.8 1 🟣 潮汐城 专业者 AI 48.8 1 🩵 旷野城 联盟者 AI 48.8"
+    },
+    {
+      "step": "resource-board",
+      "text": "FOCUS / 点击切换产出 十二色城市轨 属性是永久建设，储备会被花费。当前专注：🔵科技 🔵 科技 ×2 A 2.0 Q 3.5 +0.08/秒 · 排名分 1.8 🩵 民生 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 🟢 生态 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 🔴 基建 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 🩷 景区 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 🟡 经济 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 🩶 工业 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 🟣 文化 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 ⚪ 医疗 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 ⚫ 治安 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 🟠 美食 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8 🤎 人口 A 2.0 Q 3.1 +0.03/秒 · 排名分 1.8"
+    },
+    {
+      "step": "pause-clicked"
+    },
+    {
+      "step": "pause-freeze-check",
+      "clockBefore": "5:55 时代 1 / 3",
+      "clockAfterPause": "5:55 时代 1 / 3",
+      "frozen": true
+    },
+    {
+      "step": "resume-clicked"
+    },
+    {
+      "step": "project-or-event-detected",
+      "panel": "区域交换 富余颜色 → 紧缺颜色 付出颜色 🔵 科技 · 4.0 🩵 民生 · 3.3 🟢 生态 · 3.3 🔴 基建 · 3.3 🩷 景区 · 3.3 🟡 经济 · 3.3 🩶 工业 · 3.3 🟣 文化 · 3.3 ⚪ 医疗 · 3.3 ⚫ 治安 · 3.3 🟠 美食 · 3.3 🤎 人口 · 3.3 当前付出 2.32，获得 1 点目标色；🟡经济越高损耗越低。 🔵 科技 🩵 民生 🟢 生态 🔴 基建 🩷 景区 🟡 经济 🩶 工业 🟣 文化 ⚪ 医疗 ⚫ 治安 🟠 美食 🤎 人口 跨城项目 等待下一项区域计划 新项目将在 0:03 后开放。AI 会判断自身收益，但区域合作通常比独自囤积更有效。 区域事件 城市群目前平稳 下一次预警约在 0:08 后。每个事件只影响明确的属性颜色。",
+      "poll": 0
+    },
+    {
+      "step": "network-panel-final",
+      "panel": "区域交换 富余颜色 → 紧缺颜色 付出颜色 🔵 科技 · 4.0 🩵 民生 · 3.3 🟢 生态 · 3.3 🔴 基建 · 3.3 🩷 景区 · 3.3 🟡 经济 · 3.3 🩶 工业 · 3.3 🟣 文化 · 3.3 ⚪ 医疗 · 3.3 ⚫ 治安 · 3.3 🟠 美食 · 3.3 🤎 人口 · 3.3 当前付出 2.32，获得 1 点目标色；🟡经济越高损耗越低。 🔵 科技 🩵 民生 🟢 生态 🔴 基建 🩷 景区 🟡 经济 🩶 工业 🟣 文化 ⚪ 医疗 ⚫ 治安 🟠 美食 🤎 人口 跨城项目 等待下一项区域计划 新项目将在 0:03 后开放。AI 会判断自身收益，但区域合作通常比独自囤积更有效。 区域事件 城市群目前平稳 下一次预警约在 0:08 后。每个事件只影响明确的属性颜色。"
+    },
+    {
+      "step": "activity-log",
+      "text": "LIVE LOG 城市群动态 0:13 🟢 潮汐城完成雨水花园，生态网络增长。 0:13 🟣 旷野城完成公共剧场，文化网络增长。 0:12 🟡 潮汐城完成街区市集，经济网络增长。 0:12 🩶 旷野城完成智造工坊，工业网络增长。 0:12 🤎 棱镜市完成混合住区，人口网络增长。 0:07 ⚪ 旷野城完成社区诊所，医疗网络增长。 0:07 🩶 潮汐城完成智造工坊，工业网络增长。 0:07 🟠 棱镜市完成社区厨房，美食网络增长。"
+    },
+    {
+      "step": "localStorage-keys-before-refresh",
+      "storageKeys": []
+    },
+    {
+      "step": "after-refresh",
+      "text": "建设城市 PLAYABLE / 站内游戏 🏙️ 建设城市 当前局仅在本页保留 玩法说明 暂停 重新开始 退出 REAL-TIME / TWELVE-COLOR CITY NETWORK 建设城市 你与默认三座 AI 城市同时发展。建筑、资源、项目、事件与最终评分都只使用十二种属性颜色；每一种颜色既是分数，也是解决另一种城市问题的工具。 连续实时 默认 3 个 AI 竞争中合作 5×5 城市规划 01 / CITY IDENTITY 选择核心色 核心色最终 ×2，也会多获得一点被动产出；它不是万能色，高阶建设仍需要两种依赖颜色。 🔵 科技 解锁高级建筑与地标 🩵 民生 追赶与危机减损 🟢 生态 抵消工业与人口压力 🔴 基建 扩充施工槽并加快建设 🩷 景区 放大区域合作回报 🟡 经济 提高彩色交换效率 🩶 工业 提高全城生产率 🟣 文化 强化相邻建筑网络 ⚪ 医疗 应对健康与人口事件 ⚫ 治安 保护彩色储备 🟠 美食 维持人口与专注产出 🤎 人口 扩大储备上限与劳动规模 AI 城市 − 3 默认 + 实时局长 快速 6 分钟 标准 12 分钟 完整 18 分钟 阅读完",
+      "looksLikeSetup": false
+    },
+    {
+      "step": "restart-dialog",
+      "dialogText": "重新开始当前游戏？ 当前页面中的本局进度会被清空。 取消 确认重新开始"
+    },
+    {
+      "step": "restart-confirmed"
+    },
+    {
+      "step": "after-restart",
+      "text": "建设城市 PLAYABLE / 站内游戏 🏙️ 建设城市 当前局仅在本页保留 玩法说明 暂停 重新开始 退出 REAL-TIME / TWELVE-COLOR CITY NETWORK 建设城市 你与默认三座 AI 城市同时发展。建筑、资源、项目、事件与最终评分都只使用十二种属性颜色；每一种颜色既是分数，也是解决另一种城市问题的工具。 连续实时 默认 3 个 AI 竞争中合作 5×5 城市规划 01 / CITY IDENTITY 选择核心色 核心色最终 ×2，也会多获得一点被动产出；它不是万能色，高阶建设仍需要两种依赖颜色。 🔵 科技 解锁高级建筑与地标 🩵 民生 追赶与危机减损 🟢 生态 抵消工业与人口压力 🔴 基建 扩充施工槽并加快建设 🩷 景区 放大区域合作回报 🟡 经济 提高彩色交换效率 🩶 工业 提高全城生产率 🟣 文化 强化相邻建筑网络 ⚪ 医疗 应对健康与人口事件 ⚫ 治安 保护彩色储备 🟠 美食 维持人口与专注产出 🤎 人口 扩大储备上限与劳动规模 AI 城市 − 3 默认 + 实时局长 快速 6 分钟 标准 12 分钟 完整 18 分钟 阅读完",
+      "looksLikeSetup": false
+    },
+    {
+      "step": "exception",
+      "message": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.city-game-controls button').filter({ hasText: /规则/ }).first()\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.city-game-controls button').filter({ hasText: /规则/ }).first()\u001b[22m\n\n    at E:\\app\\docs\\audit-2026-11-22\\tools\\city-builder-test.mjs:127:86"
+    }
+  ],
+  "errors": [
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "fatal: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.city-game-controls button').filter({ hasText: /规则/ }).first()\u001b[22m\n"
+  ],
+  "logs": []
+}

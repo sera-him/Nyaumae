@@ -27,9 +27,12 @@ function openDb(): Promise<IDBDatabase | null> {
           }
         };
         req.onsuccess = () => resolve(req.result);
-        req.onerror = () => resolve(null);
-        req.onblocked = () => resolve(null);
+        // STORE-008: a failed open must not be cached forever; drop the cached
+        // promise so the next operation retries opening the database.
+        req.onerror = () => { dbPromise = null; resolve(null); };
+        req.onblocked = () => { dbPromise = null; resolve(null); };
       } catch {
+        dbPromise = null;
         resolve(null);
       }
     });
@@ -41,14 +44,23 @@ function tx<T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequ
   return openDb().then((db) => {
     if (!db) return null;
     return new Promise<T | null>((resolve) => {
+      let settled = false;
+      const finish = (value: T | null) => {
+        if (settled) return;
+        settled = true;
+        resolve(value);
+      };
       try {
         const t = db.transaction(STORE_NAME, mode);
         const store = t.objectStore(STORE_NAME);
         const req = run(store);
-        req.onsuccess = () => resolve(req.result ?? null);
-        req.onerror = () => resolve(null);
+        req.onsuccess = () => finish(req.result ?? null);
+        req.onerror = () => finish(null);
+        // STORE-008: settle on transaction abort too, not only per-request errors.
+        t.onabort = () => finish(null);
+        t.oncomplete = () => { /* committed; the request already settled */ };
       } catch {
-        resolve(null);
+        finish(null);
       }
     });
   });
@@ -61,11 +73,20 @@ export async function idbGet(key: string): Promise<string | null> {
 }
 
 export async function idbSet(key: string, value: string): Promise<boolean> {
-  mem.set(key, value);
   const db = await openDb();
-  if (!db) return false;
-  const ok = await tx('readwrite', (s) => s.put(value, key));
-  return ok !== null;
+  if (!db) {
+    // IndexedDB unavailable in this environment: keep the in-memory fallback only.
+    mem.set(key, value);
+    return false;
+  }
+  const committed = await tx('readwrite', (s) => s.put(value, key));
+  if (committed === null) {
+    // STORE-008: roll back the in-memory copy when the write did not commit.
+    mem.delete(key);
+    return false;
+  }
+  mem.set(key, value);
+  return true;
 }
 
 export async function idbRemove(key: string): Promise<void> {

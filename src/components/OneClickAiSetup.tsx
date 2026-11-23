@@ -13,6 +13,7 @@ import {
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  Square,
   Zap,
 } from 'lucide-react';
 import { Link } from 'react-router';
@@ -20,6 +21,7 @@ import { getLocale } from '@/lib/i18n';
 import { conversationRepository } from '@/conversation/storage';
 import type { AiConfig } from '@/conversation/types';
 import { browserSupportsLocalAI, prepareBrowserModel, testModelConnection } from '@/conversation/modelAdapters';
+import { downloadArrayBufferWithProgress, formatModelBytes } from '@/conversation/modelDownload';
 import { safeErrorMessage } from '@/conversation/privacy';
 import {
   localConfigFor,
@@ -30,7 +32,7 @@ import {
 } from '@/conversation/localRuntimeProbe';
 import { detectInstallerPlatform, downloadInstaller, installerFileName, siteOrigins } from '@/conversation/oneClickInstaller';
 import { LOCAL_MODEL_TIERS } from '@/conversation/localModelCatalog';
-import { loadCharLstmModel, preloadCharLstmModel } from '@/conversation/charlstmRuntime';
+import { isSiteBrowserModel, loadSiteModel, siteModelBytes, siteModelDisplayName, siteModelProvider, siteModelWeightsPath } from '@/conversation/siteModels';
 import './OneClickAiSetup.css';
 
 type Phase = 'checking' | 'ready' | 'empty' | 'waiting' | 'connecting' | 'browser' | 'connected' | 'error';
@@ -53,15 +55,19 @@ const MODEL_OPTIONS_EN: ModelOption[] = [
   { model: 'qwen2.5:7b', label: 'Stronger 7B', note: '~4.7 GB, best with 16 GB RAM or more' },
 ];
 
-/** 本站自己训练的 CharLSTM：权重就在站点里，浏览器直接加载，不需要任何环境。 */
+/** 本站自己训练的浏览器模型：权重就在站点里，直接加载，不需要任何环境。 */
 const OWN_MODELS = [
-  { id: 'nyaumae-charlstm-0.56m', label: 'NYM 0.56M', note: '2.3 MB · 原版' },
-  { id: 'nyaumae-charlstm-1.25m', label: 'NYM 1.25M', note: '4.6 MB · 改进版' },
+  { id: 'nyaumae-charlstm-0.56m', label: 'Nyaumae-Gibberisher 0.56M', note: '2.3 MB · 原版' },
+  { id: 'nyaumae-charlstm-1.25m', label: 'Nyaumae-Gibberisher 1.25M', note: '4.6 MB · 改进版' },
+  { id: 'nyaumae-gpt-storyteller-0.94m', label: 'Nyaumae-Storyteller 0.94M', note: '3.5 MB · 故事模型' },
+  { id: 'nyaumae-gpt-storyteller-5m', label: 'Nyaumae-Storyteller 5.0M', note: '18.6 MB · 新版故事模型' },
 ];
 
 const OWN_MODELS_EN = [
-  { id: 'nyaumae-charlstm-0.56m', label: 'NYM 0.56M', note: '2.3 MB · original' },
-  { id: 'nyaumae-charlstm-1.25m', label: 'NYM 1.25M', note: '4.6 MB · improved' },
+  { id: 'nyaumae-charlstm-0.56m', label: 'Nyaumae-Gibberisher 0.56M', note: '2.3 MB · original' },
+  { id: 'nyaumae-charlstm-1.25m', label: 'Nyaumae-Gibberisher 1.25M', note: '4.6 MB · improved' },
+  { id: 'nyaumae-gpt-storyteller-0.94m', label: 'Nyaumae-Storyteller 0.94M', note: '3.5 MB · storyteller' },
+  { id: 'nyaumae-gpt-storyteller-5m', label: 'Nyaumae-Storyteller 5.0M', note: '18.6 MB · new storyteller' },
 ];
 
 function deviceMemory(): number | undefined {
@@ -108,17 +114,26 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
   const [modelChoice, setModelChoice] = useState('');
   /** 云端已经在用的用户，默认不推「本机没 AI」，点「改用本地」才进入安装流程。 */
   const [localIntent, setLocalIntent] = useState(false);
-  /** 本站模型：默认选更大的 1.25M，点一下在浏览器里加载。 */
-  const [ownModel, setOwnModel] = useState('nyaumae-charlstm-1.25m');
+  /** 本站模型：默认选新加入的 5.0M，点一下在浏览器里加载。 */
+  const [ownModel, setOwnModel] = useState('nyaumae-gpt-storyteller-5m');
   const [ownLoading, setOwnLoading] = useState(false);
   const [ownStage, setOwnStage] = useState('');
+  const [ownProgress, setOwnProgress] = useState<number | null>(null);
+  const [ownFileDownload, setOwnFileDownload] = useState<{ progress: number | null; stage: string } | null>(null);
 
   const platform = detectInstallerPlatform();
   const webGpuReady = browserSupportsLocalAI();
   const busyRef = useRef(false);
+  const ownDownloadRef = useRef(false);
   const browserAbortRef = useRef<AbortController | null>(null);
+  const ownAbortRef = useRef<AbortController | null>(null);
+  const ownFileAbortRef = useRef<AbortController | null>(null);
 
-  useEffect(() => () => browserAbortRef.current?.abort(), []);
+  useEffect(() => () => {
+    browserAbortRef.current?.abort();
+    ownAbortRef.current?.abort();
+    ownFileAbortRef.current?.abort();
+  }, []);
 
   /**
    * 选模型的优先级：当前配置里正在用的那个（只要它还在本机模型列表里）>
@@ -286,23 +301,42 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
   const runOwnModel = async () => {
     if (busyRef.current) return;
     busyRef.current = true;
+    const controller = new AbortController();
+    ownAbortRef.current = controller;
     setOwnLoading(true);
-    setOwnStage(_en ? 'Downloading weights…' : '正在下载权重…');
+    setOwnProgress(0);
+    setOwnStage(_en ? 'Starting weights download…' : '正在开始下载权重…');
     setErrorText('');
     setStatus(_en ? 'Loading the site model…' : '正在加载本站模型…');
     try {
-      await loadCharLstmModel(ownModel, (stage) => {
+      await loadSiteModel(ownModel, (stage) => {
         if (stage === 'fetch') setOwnStage(_en ? 'Downloading weights…' : '正在下载权重…');
         else if (stage === 'parse') setOwnStage(_en ? 'Reading weights…' : '正在读取权重…');
         else setOwnStage(_en ? 'Ready' : '已就绪');
-      });
+      }, (progress) => {
+        if (progress.ratio !== null) setOwnProgress(Math.round(progress.ratio * 100));
+        if (progress.stage === 'fetch') {
+          const total = progress.totalBytes === null
+            ? (_en ? 'unknown size' : '大小未知')
+            : formatModelBytes(progress.totalBytes);
+          setOwnStage(_en
+            ? `Downloading ${formatModelBytes(progress.loadedBytes)} / ${total}`
+            : `正在下载 ${formatModelBytes(progress.loadedBytes)} / ${total}`);
+        } else if (progress.stage === 'parse') {
+          setOwnProgress(100);
+          setOwnStage(_en ? 'Download complete, reading weights…' : '下载完成，正在读取权重…');
+        } else {
+          setOwnProgress(100);
+          setOwnStage(_en ? 'Weights ready, testing…' : '权重已就绪，正在试跑…');
+        }
+      }, controller.signal);
       setOwnStage(_en ? 'Testing…' : '正在试跑…');
       const next: AiConfig = {
         ...configRef.current,
         enabled: true,
         provider: 'browser',
-        providerLabel: _en ? 'Nyaumae CharLSTM' : '本站模型 · 浏览器',
-        baseUrl: 'browser://charlstm',
+        providerLabel: siteModelProvider(ownModel),
+        baseUrl: 'browser://site-model',
         model: ownModel,
         apiKey: undefined,
         timeoutMs: Math.max(configRef.current.timeoutMs, 120_000),
@@ -312,7 +346,7 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
       const saved = conversationRepository.saveAiConfig(next);
       // 先让面板变成「已连接」，再通知设置页同步状态；
       // 设置页整页重渲染较重，不应挡在用户看到结果之前。
-      setConnected({ label: _en ? 'Nyaumae CharLSTM' : '本站模型', model: ownModel.replace('nyaumae-charlstm-', 'NYM ').toUpperCase() });
+      setConnected({ label: siteModelProvider(ownModel), model: siteModelDisplayName(ownModel) });
       setModelChoice(ownModel);
       setPhase('connected');
       setStatus(_en ? 'Loaded in this browser. You can start chatting.' : '已在本浏览器加载，可以开始对话了。');
@@ -324,8 +358,49 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
       setStatus(_en ? 'The site model could not start.' : '本站模型没能启动。');
     } finally {
       busyRef.current = false;
+      ownAbortRef.current = null;
       setOwnLoading(false);
       setOwnStage('');
+      setOwnProgress(null);
+    }
+  };
+
+  const downloadOwnWeights = async () => {
+    const path = siteModelWeightsPath(ownModel);
+    if (!path || ownDownloadRef.current) return;
+    ownDownloadRef.current = true;
+    const controller = new AbortController();
+    ownFileAbortRef.current = controller;
+    setErrorText('');
+    setOwnFileDownload({ progress: null, stage: _en ? 'Starting weight download…' : '正在开始下载权重…' });
+    try {
+      await downloadArrayBufferWithProgress(
+        `${import.meta.env.BASE_URL}${path}`,
+        path.split('/').at(-1) ?? 'model.npz',
+        (progress) => {
+          const total = progress.totalBytes === null
+            ? (_en ? 'unknown size' : '大小未知')
+            : formatModelBytes(progress.totalBytes);
+          setOwnFileDownload({
+            progress: progress.ratio === null ? null : Math.round(progress.ratio * 100),
+            stage: _en
+              ? `Downloading ${formatModelBytes(progress.loadedBytes)} / ${total}`
+              : `正在下载 ${formatModelBytes(progress.loadedBytes)} / ${total}`,
+          });
+        },
+        siteModelBytes(ownModel),
+        controller.signal,
+      );
+      setOwnFileDownload({ progress: 100, stage: _en ? 'Saved to your downloads folder.' : '已保存到下载目录。' });
+      window.setTimeout(() => {
+        setOwnFileDownload((current) => (current?.progress === 100 ? null : current));
+      }, 3000);
+    } catch (error) {
+      setErrorText(safeErrorMessage(error));
+      setOwnFileDownload(null);
+    } finally {
+      ownFileAbortRef.current = null;
+      ownDownloadRef.current = false;
     }
   };
 
@@ -337,7 +412,7 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
 
   const showCloudCard = config.enabled && config.provider === 'openai-compatible' && !localIntent && phase !== 'connected';
   const showBrowserCard = config.enabled && config.provider === 'browser' && !localIntent && phase !== 'connected';
-  const ownBrowserActive = showBrowserCard && config.model.startsWith('nyaumae-charlstm-');
+  const ownBrowserActive = showBrowserCard && isSiteBrowserModel(config.model);
   const ownModels = _en ? OWN_MODELS_EN : OWN_MODELS;
   const showActiveCard = showCloudCard || showBrowserCard;
   const isReady = phase === 'connected' || showActiveCard;
@@ -346,17 +421,9 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
   const readyModels = readyHit?.models ?? [];
 
   /**
-   * 没有本地服务时，用户最可能点的就是「在浏览器里运行」。
-   * 页面稳定后先把默认权重抓下来，点击时就不必再等下载。
-   * 流量敏感（Save-Data）的设备不预取。
+   * 不自动预取默认权重：用户点「在浏览器里运行」时应看到真实的字节下载进度，
+   * 而不是因为后台已经下完而直接跳到 100%。
    */
-  useEffect(() => {
-    if (ownBrowserActive || phase !== 'empty') return undefined;
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (connection?.saveData) return undefined;
-    const id = window.setTimeout(() => preloadCharLstmModel(OWN_MODELS[1].id), 800);
-    return () => window.clearTimeout(id);
-  }, [ownBrowserActive, phase]);
 
   return (
     <section className={`ai-quick-start${isReady ? ' is-connected' : ''}`} id="quick" data-motion-reveal>
@@ -377,8 +444,8 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
               : `正在使用 ${config.providerLabel || '云端服务'} · ${config.model}。想换成免费、可离线的本地模型，随时可以切。`)
             : ownBrowserActive
               ? (_en
-                ? 'Nyaumae CharLSTM is running in this page. The few-MB weights are fetched once, then the browser reuses them.'
-                : '本站的 Nyaumae CharLSTM 正在这个页面里跑。几 MB 权重只取一次，之后浏览器会复用。')
+                ? `${siteModelProvider(config.model)} is running in this page. The few-MB weights are fetched once, then the browser reuses them.`
+                : `${siteModelProvider(config.model)} 正在这个页面里跑。几 MB 权重只取一次，之后浏览器会复用。`)
               : showBrowserCard
                 ? (_en
                   ? 'The model is cached in this browser, so chat works without a local service. You can also switch to a local model.'
@@ -455,7 +522,7 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
           ) : ownBrowserActive ? (
             <>
               <strong>{_en ? 'Site model running' : '本站模型运行中'} · {_en ? 'browser' : '浏览器内'}</strong>
-              <span>{config.model.replace(/^nyaumae-charlstm-/i, 'NYM ').toUpperCase()}</span>
+              <span>{siteModelDisplayName(config.model)}</span>
             </>
           ) : showBrowserCard ? (
             <>
@@ -510,7 +577,7 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
         </div>
       )}
 
-      {(phase === 'empty' || phase === 'waiting') && !showActiveCard && (
+      {((phase === 'empty' || phase === 'waiting') || ownBrowserActive) && (
         <>
           <div className="ai-quick-own">
             <div className="ai-quick-own-head">
@@ -518,14 +585,17 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
               <div>
                 <strong>{_en ? 'Try the site\'s own model — zero install' : '先试本站自己的模型 · 零安装'}</strong>
                 <small>{_en
-                  ? 'Nyaumae CharLSTM, only a few MB. It runs right in this page: no Python, no terminal, no local service.'
-                  : 'Nyaumae CharLSTM，只有几 MB，直接在这个页面里跑：不用 Python、不用终端、不用起服务。'}</small>
+                  ? 'Nyaumae models (Gibberisher and Storyteller), from a few MB up to 18.6 MB. They run right in this page: no Python, no terminal, no local service.'
+                  : 'Nyaumae 自研模型（Gibberisher / Storyteller），从几 MB 到 18.6 MB，直接在这个页面里跑：不用 Python、不用终端、不用起服务。'}</small>
               </div>
             </div>
             <div className="ai-quick-own-row">
               <select
                 value={ownModel}
-                onChange={(event) => setOwnModel(event.target.value)}
+                onChange={(event) => {
+                  setOwnModel(event.target.value);
+                  setOwnFileDownload(null);
+                }}
                 disabled={ownLoading}
                 aria-label={_en ? 'Choose a site model' : '选择本站模型'}
               >
@@ -537,15 +607,50 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
                 {ownLoading ? <LoaderCircle className="is-spinning" data-motion-loop /> : <Zap />}
                 {ownLoading ? (ownStage || (_en ? 'Loading…' : '正在加载…')) : (_en ? 'Run in this browser' : '在浏览器里运行')}
               </button>
+              {ownLoading && (
+                <button type="button" className="ai-quick-own-run ai-quick-own-cancel" onClick={() => ownAbortRef.current?.abort()}>
+                  <Square />{_en ? 'Cancel' : '取消'}
+                </button>
+              )}
             </div>
+            {ownLoading && (
+              <div className="ai-quick-own-progress">
+                <div className="ai-quick-progress"><span style={{ width: `${ownProgress ?? 0}%` }} /></div>
+                <p><strong>{ownProgress ?? 0}%</strong>{ownStage || (_en ? 'Loading…' : '正在加载…')}</p>
+              </div>
+            )}
             <div className="ai-quick-own-foot">
-              <a href={`${import.meta.env.BASE_URL}models/nyaumae-charlstm/${ownModel}.npz`} download>
+              <a
+                href={`${import.meta.env.BASE_URL}${siteModelWeightsPath(ownModel) ?? ''}`}
+                download
+                onClick={(event) => {
+                  event.preventDefault();
+                  void downloadOwnWeights();
+                }}
+                aria-label={_en ? 'Download weights with progress' : '显示进度下载权重'}
+              >
                 <Download />{_en ? 'Download weights (.npz)' : '下载权重 .npz'}
               </a>
               <span>{_en ? 'The weights stay on your device.' : '权重只留在你自己的设备上。'}</span>
             </div>
+            {ownFileDownload && (
+              <div className="ai-quick-own-progress ai-quick-own-file-progress">
+                <div className="ai-quick-progress"><span style={{ width: `${ownFileDownload.progress ?? 0}%` }} /></div>
+                <p>
+                  {ownFileDownload.progress !== null && <strong>{ownFileDownload.progress}%</strong>}
+                  {ownFileDownload.stage}
+                </p>
+                {ownFileDownload.progress !== 100 && (
+                  <button type="button" className="ai-quick-mini" onClick={() => ownFileAbortRef.current?.abort()}>
+                    <Square />{_en ? 'Cancel' : '取消'}
+                  </button>
+                )}
+              </div>
+            )}
           </div>
-          <p className="ai-quick-or">{_en ? 'Or install a stronger local model:' : '或者，装一个更强的本地模型：'}</p>
+          {(phase === 'empty' || phase === 'waiting') && !showActiveCard && (
+            <p className="ai-quick-or">{_en ? 'Or install a stronger local model:' : '或者，装一个更强的本地模型：'}</p>
+          )}
         </>
       )}
 

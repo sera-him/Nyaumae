@@ -556,6 +556,33 @@
       1280
     ]
   },
+  "/dream-cloud-cat.png": {
+    "sourceWidth": 2017,
+    "sourceHeight": 2078,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
+  "/dream-cloud-house.png": {
+    "sourceWidth": 2048,
+    "sourceHeight": 2048,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
+  "/dream-leap-platform.png": {
+    "sourceWidth": 1007,
+    "sourceHeight": 524,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
   "/fox-penguin-ch01.png": {
     "sourceWidth": 2848,
     "sourceHeight": 1600,
@@ -705,6 +732,15 @@
       320
     ]
   },
+  "/liki-handwriting.png": {
+    "sourceWidth": 1132,
+    "sourceHeight": 637,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
   "/org-delan.jpg": {
     "sourceWidth": 1024,
     "sourceHeight": 1024,
@@ -761,6 +797,15 @@
   "/recursive-echo-rules.png": {
     "sourceWidth": 1600,
     "sourceHeight": 1878,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
+  "/rem-sleep-steps.png": {
+    "sourceWidth": 2624,
+    "sourceHeight": 1600,
     "widths": [
       320,
       640,

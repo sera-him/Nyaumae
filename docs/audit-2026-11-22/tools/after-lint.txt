@@ -1,0 +1,9 @@
+
+E:\app\src\conversation\charlstmRuntime.ts
+  388:7  error  'entry' is never reassigned. Use 'const' instead  prefer-const
+
+E:\app\src\conversation\nyauGptRuntime.ts
+  469:7  error  'entry' is never reassigned. Use 'const' instead  prefer-const
+
+✖ 2 problems (2 errors, 0 warnings)
+

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useDeferredValue, useEffect } from 'react';
 import { L } from '@/lib/translations/manual';
+import { getLocale } from '@/lib/i18n';
 
 import { Routes, Route, Navigate, useParams, Link, useLocation } from 'react-router';
 import PageState from '@/components/PageState';
@@ -21,6 +22,7 @@ import RouteErrorBoundary, { type RouteArea } from '@/components/RouteErrorBound
 import './pages/routes-polish.css';
 
 const Portal = lazy(routeLoaders.portal);
+const OpenWorld = lazy(routeLoaders.openWorld);
 const CharactersPage = lazy(routeLoaders.characters);
 const CharacterDetail = lazy(routeLoaders.characterDetail);
 const StoriesPage = lazy(routeLoaders.stories);
@@ -70,14 +72,35 @@ function RouteModuleReady() {
   return null;
 }
 
-function NotFoundPage({ domain, message }: { domain?: string; message?: string }) {
+function NotFoundPage({
+  domain,
+  domainEn,
+  message,
+  messageEn,
+}: {
+  domain?: string;
+  domainEn?: string;
+  message?: string;
+  messageEn?: string;
+}) {
+  const en = typeof window !== 'undefined' && getLocale() === 'en';
   const canGoBack = typeof window !== 'undefined' && window.history.length > 1;
+  const activeDomain = en ? domainEn ?? domain : domain;
+  const activeMessage = en ? messageEn ?? message : message;
+  const title = activeMessage || (en ? 'Not Found' : '没有找到这个页面');
+  const description = en
+    ? activeDomain
+      ? `This content path does not exist in ${activeDomain}. You can go back or return home.`
+      : 'This content path does not exist. You can go back or return home.'
+    : activeDomain
+      ? `${activeDomain}中不存在这条内容路径，可以返回上一层或回到首页。`
+      : '这条内容路径暂时不存在，可以返回上一层或回到首页。';
   return (
     <PageState
       kind="empty"
       eyebrow="404 / NOT FOUND"
-      title={message || '没有找到这个页面'}
-      description={domain ? `${domain}中不存在这条内容路径，可以返回上一层或回到首页。` : '这条内容路径暂时不存在，可以返回上一层或回到首页。'}
+      title={title}
+      description={description}
       fullPage
       actions={<>
         {canGoBack && (
@@ -93,7 +116,7 @@ function NotFoundPage({ domain, message }: { domain?: string; message?: string }
 function WorldGuard() {
   const { section } = useParams<{ section: string }>();
   if (section && !isKnownWorldSection(section)) {
-    return <NotFoundPage domain="世界" message={L(`世界领域未找到 "${section}"`)} />;
+    return <NotFoundPage domain="世界" domainEn="World" message={L(`世界领域未找到 "${section}"`)} messageEn={`Unknown world section "${section}"`} />;
   }
   return <SuspenseWrapper area="world"><WorldPage /></SuspenseWrapper>;
 }
@@ -101,7 +124,7 @@ function WorldGuard() {
 function MiiaGuard() {
   const { section } = useParams<{ section: string }>();
   if (section && !isKnownMiiaSection(section)) {
-    return <NotFoundPage domain="咪呀空间" message={L(`咪呀空间未找到 "${section}"`)} />;
+    return <NotFoundPage domain="咪呀空间" domainEn="Miia space" message={L(`咪呀空间未找到 "${section}"`)} messageEn={`Unknown Miia section "${section}"`} />;
   }
   return <SuspenseWrapper area="world"><MiiaSpace /></SuspenseWrapper>;
 }
@@ -109,7 +132,7 @@ function MiiaGuard() {
 function MathGuard() {
   const { section } = useParams<{ section: string }>();
   if (section && !isKnownMathSection(section)) {
-    return <NotFoundPage domain="数学模型" message={L(`数学模型未找到 "${section}"`)} />;
+    return <NotFoundPage domain="数学模型" domainEn="Math models" message={L(`数学模型未找到 "${section}"`)} messageEn={`Unknown math section "${section}"`} />;
   }
   return <SuspenseWrapper area="other"><MathModelsPage /></SuspenseWrapper>;
 }
@@ -120,7 +143,7 @@ function CharacterGuard() {
     return <Navigate to={id === 'all' ? '/characters' : `/characters?group=${encodeURIComponent(id)}`} replace />;
   }
   if (!id || !isKnownCharacterId(id)) {
-    return <NotFoundPage domain="角色档案" message={L(`角色未找到 "${id ?? ''}"`)} />;
+    return <NotFoundPage domain="角色档案" domainEn="Characters" message={L(`角色未找到 "${id ?? ''}"`)} messageEn={`Unknown character "${id ?? ''}"`} />;
   }
   return <SuspenseWrapper area="characters"><CharacterDetail /></SuspenseWrapper>;
 }
@@ -134,22 +157,22 @@ function StoriesGuard() {
   const story = storyGuardData.find((entry) => entry.id === storyId);
 
   if (!story) {
-    return <NotFoundPage domain="故事" message={L(`故事未找到 "${storyId ?? ''}"`)} />;
+    return <NotFoundPage domain="故事" domainEn="Stories" message={L(`故事未找到 "${storyId ?? ''}"`)} messageEn={`Unknown story "${storyId ?? ''}"`} />;
   }
 
   if ((chapterId && !isPositiveInteger(chapterId)) || (partId && !isPositiveInteger(partId))) {
-    return <NotFoundPage domain="故事" message="章节路径无效" />;
+    return <NotFoundPage domain="故事" domainEn="Stories" message="章节路径无效" messageEn="Invalid chapter or part path" />;
   }
 
   if (!story.contentSource && (partId || (chapterId && Number(chapterId) > story.chapterTitles.length))) {
-    return <NotFoundPage domain="故事" message="未找到该章节" />;
+    return <NotFoundPage domain="故事" domainEn="Stories" message="未找到该章节" messageEn="Unknown chapter" />;
   }
 
   if (story.contentSource && story.chapterCount && (
     (chapterId && Number(chapterId) > story.chapterCount)
     || (partId && Number(partId) > story.chapterCount)
   )) {
-    return <NotFoundPage domain="故事" message="未找到该章节" />;
+    return <NotFoundPage domain="故事" domainEn="Stories" message="未找到该章节" messageEn="Unknown chapter or part" />;
   }
 
   if (!chapterId && !partId) {
@@ -168,7 +191,13 @@ function PlaygroundGuard({ category }: { category: 'games' | 'scratch' | 'rules'
   const itemCategory = game ? getPlaygroundItemCategory(game) : null;
 
   if (!game || !isKnownPlaygroundItem(game) || itemCategory !== category) {
-    return <NotFoundPage domain="游戏实验场" message={L(`未找到该${category === 'scratch' ? ' Scratch 小游戏' : category === 'rules' ? '游戏规则' : '游戏'}${game ? ` "${game}"` : ''}`)} />;
+    const missingKind = category === 'scratch' ? 'Scratch mini-game' : category === 'rules' ? 'game rule' : 'game';
+    return <NotFoundPage
+      domain="游戏实验场"
+      domainEn="Playground"
+      message={L(`未找到该${category === 'scratch' ? ' Scratch 小游戏' : category === 'rules' ? '游戏规则' : '游戏'}${game ? ` "${game}"` : ''}`)}
+      messageEn={`Unknown ${missingKind}${game ? ` "${game}"` : ''}`}
+    />;
   }
 
   return <SuspenseWrapper area="games"><Playground /></SuspenseWrapper>;
@@ -177,7 +206,7 @@ function PlaygroundGuard({ category }: { category: 'games' | 'scratch' | 'rules'
 function ApiGuard() {
   const { provider } = useParams<{ provider?: string }>();
   if (!provider || !isKnownProviderId(provider)) {
-    return <NotFoundPage domain="API 目录" message={L(`未找到 API 供应商 "${provider ?? ''}"`)} />;
+    return <NotFoundPage domain="API 目录" domainEn="API directory" message={L(`未找到 API 供应商 "${provider ?? ''}"`)} messageEn={`Unknown API provider "${provider ?? ''}"`} />;
   }
   return <SuspenseWrapper area="settings"><ApiDocs /></SuspenseWrapper>;
 }
@@ -200,6 +229,7 @@ export default function AppRoutes() {
         />
       ) : <Routes location={deferredLocation}>
         <Route path="/" element={<SuspenseWrapper area="home"><Portal /></SuspenseWrapper>} />
+        <Route path="/open-world" element={<SuspenseWrapper area="games"><OpenWorld /></SuspenseWrapper>} />
 
         <Route path="/world" element={<Navigate to="/world/settings" replace />} />
         <Route path="/world/:section" element={<WorldGuard />} />
@@ -244,7 +274,7 @@ export default function AppRoutes() {
         <Route path="/neural-clash" element={<Navigate to="/playground/games/neural-clash" replace />} />
         <Route path="/okcomputer" element={<SuspenseWrapper area="other"><OKComputerPage /></SuspenseWrapper>} />
 
-        <Route path="*" element={<NotFoundPage message="页面未找到" />} />
+        <Route path="*" element={<NotFoundPage message="页面未找到" messageEn="Page not found" />} />
       </Routes>}
     </>
   );

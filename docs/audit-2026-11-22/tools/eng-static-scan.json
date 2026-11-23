@@ -1,0 +1,76 @@
+{
+  "totals": {
+    "linkTargets": 48,
+    "navigateCalls": 10,
+    "emptyHrefs": 3,
+    "broken": 0,
+    "dynamic": 9,
+    "orphans": [
+      "SettingsHub",
+      "ThemedChat"
+    ]
+  },
+  "broken": [],
+  "dynamic": [
+    {
+      "file": "pages/MathModelsPage.tsx",
+      "target": "/math/${tab.key}",
+      "kind": "navigate"
+    },
+    {
+      "file": "pages/MathModelsPage.tsx",
+      "target": "/math/${tab.key}",
+      "kind": "navigate"
+    },
+    {
+      "file": "pages/MiiaSpace.tsx",
+      "target": "/miia/${nextKey}",
+      "kind": "navigate"
+    },
+    {
+      "file": "pages/Playground.tsx",
+      "target": "/playground/${cat}",
+      "kind": "navigate"
+    },
+    {
+      "file": "pages/Playground.tsx",
+      "target": "/playground/${g.category}/${g.id}",
+      "kind": "navigate"
+    },
+    {
+      "file": "pages/Playground.tsx",
+      "target": "/playground/${category}",
+      "kind": "navigate"
+    },
+    {
+      "file": "pages/SettingsHub.tsx",
+      "target": "/settings/${t.key}",
+      "kind": "navigate"
+    },
+    {
+      "file": "pages/StoryReader.tsx",
+      "target": "/stories/${storyId}/chapters/${index + 1}",
+      "kind": "navigate"
+    },
+    {
+      "file": "pages/WorldPage.tsx",
+      "target": "/world/${nextKey}",
+      "kind": "navigate"
+    }
+  ],
+  "emptyHrefs": [
+    {
+      "file": "App.tsx",
+      "hash": "#/..."
+    },
+    {
+      "file": "components/SiteAids.tsx",
+      "hash": "#main"
+    },
+    {
+      "file": "sections/okcomputer/Header.tsx",
+      "hash": "#top"
+    }
+  ],
+  "note": "动态/模板字符串目标未参与校验；仅校验字面量绝对路径。"
+}

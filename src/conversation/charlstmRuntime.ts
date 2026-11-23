@@ -1,10 +1,12 @@
 /**
- * 在浏览器里直接运行本站的 Nyaumae CharLSTM 权重（.npz）。
+ * 在浏览器里直接运行本站的 Nyaumae-Gibberisher（字符级 LSTM）权重（.npz）。
  *
  * 权重来自 public/models/nyaumae-charlstm/*.npz：ZIP 里装的是 .npy 数组。
  * 这里只做三件事：解 ZIP、解 .npy、按 PyTorch LSTM 的门序做前向。
  * 模型很小（1.25M 版隐层 224、词表 2985），纯 JS 每字约 100 万次乘加，够用。
  */
+
+import { fetchArrayBufferWithProgress, type ModelDownloadProgress, type ModelDownloadProgressHandler } from './modelDownload.ts';
 
 const MODEL_PATH = 'models/nyaumae-charlstm';
 
@@ -53,6 +55,7 @@ function parseZipEntries(buffer: ArrayBuffer): ZipEntry[] {
   let cursor = readU32(view, eocd + 16);
   const entries: ZipEntry[] = [];
   for (let index = 0; index < total; index += 1) {
+    if (cursor < 0 || cursor + 46 > length) throw new CharLstmError('模型包目录损坏。');
     if (readU32(view, cursor) !== 0x02014b50) throw new CharLstmError('模型包目录损坏。');
     const method = readU16(view, cursor + 10);
     const compressedSize = readU32(view, cursor + 20);
@@ -60,9 +63,11 @@ function parseZipEntries(buffer: ArrayBuffer): ZipEntry[] {
     const extraLength = readU16(view, cursor + 30);
     const commentLength = readU16(view, cursor + 32);
     const localOffset = readU32(view, cursor + 42);
+    const dirEnd = cursor + 46 + nameLength + extraLength + commentLength;
+    if (dirEnd > length) throw new CharLstmError('模型包目录损坏。');
     const name = new TextDecoder().decode(new Uint8Array(buffer, cursor + 46, nameLength));
     entries.push({ name, method, compressedSize, localOffset });
-    cursor += 46 + nameLength + extraLength + commentLength;
+    cursor = dirEnd;
   }
   return entries;
 }
@@ -78,9 +83,11 @@ async function inflateRaw(bytes: Uint8Array): Promise<Uint8Array> {
 
 async function extractEntry(buffer: ArrayBuffer, entry: ZipEntry): Promise<Uint8Array> {
   const view = new DataView(buffer);
+  if (entry.localOffset < 0 || entry.localOffset + 30 > buffer.byteLength) throw new CharLstmError('模型包目录损坏。');
   const nameLength = readU16(view, entry.localOffset + 26);
   const extraLength = readU16(view, entry.localOffset + 28);
   const start = entry.localOffset + 30 + nameLength + extraLength;
+  if (start + entry.compressedSize > buffer.byteLength) throw new CharLstmError('模型包目录损坏。');
   const raw = new Uint8Array(buffer, start, entry.compressedSize);
   if (entry.method === 0) return raw.slice();
   if (entry.method === 8) return inflateRaw(raw);
@@ -318,12 +325,23 @@ function modelUrl(modelName: string): string {
   return `${base}${MODEL_PATH}/${modelName}.npz`;
 }
 
-async function readModel(modelName: string, onStage?: (stage: CharLstmStage) => void): Promise<CharLstmModel> {
+async function readModel(
+  modelName: string,
+  onStage?: (stage: CharLstmStage) => void,
+  onProgress?: ModelDownloadProgressHandler,
+  expectedBytes?: number,
+  signal?: AbortSignal,
+): Promise<CharLstmModel> {
   onStage?.('fetch');
-  const response = await fetch(modelUrl(modelName), { cache: 'force-cache' });
-  if (!response.ok) throw new CharLstmError(`权重下载失败（HTTP ${response.status}）。`);
-  const buffer = await response.arrayBuffer();
+  const buffer = await fetchArrayBufferWithProgress(
+    modelUrl(modelName),
+    (progress) => onProgress?.({ ...progress, stage: 'fetch' }),
+    expectedBytes,
+    '权重下载失败',
+    signal,
+  );
   onStage?.('parse');
+  onProgress?.({ loadedBytes: buffer.byteLength, totalBytes: buffer.byteLength, ratio: 1, stage: 'parse' });
 
   const entries = parseZipEntries(buffer);
   const byName = new Map(entries.map((entry) => [entry.name, entry]));
@@ -342,31 +360,73 @@ async function readModel(modelName: string, onStage?: (stage: CharLstmStage) => 
   const vocab = JSON.parse(decodeUcs4(vocabEntry.data)) as string[];
 
   onStage?.('ready');
+  onProgress?.({ loadedBytes: buffer.byteLength, totalBytes: buffer.byteLength, ratio: 1, stage: 'ready' });
   return new CharLstmModel(modelName, vocab, arrays);
 }
 
-const cache = new Map<string, Promise<CharLstmModel>>();
+interface ModelCacheEntry {
+  promise: Promise<CharLstmModel>;
+  listeners: Set<ModelDownloadProgressHandler>;
+  latest: ModelDownloadProgress | null;
+}
+
+const cache = new Map<string, ModelCacheEntry>();
+
+function subscribeProgress(entry: ModelCacheEntry, handler?: ModelDownloadProgressHandler): void {
+  if (!handler) return;
+  entry.listeners.add(handler);
+  if (entry.latest) handler(entry.latest);
+}
 
 /** 同一页内复用已解析的权重；切换会话不会重新下载。 */
-export function loadCharLstmModel(modelName: string, onStage?: (stage: CharLstmStage) => void): Promise<CharLstmModel> {
+export function loadCharLstmModel(
+  modelName: string,
+  onStage?: (stage: CharLstmStage) => void,
+  onProgress?: ModelDownloadProgressHandler,
+  expectedBytes?: number,
+  signal?: AbortSignal,
+): Promise<CharLstmModel> {
   const existing = cache.get(modelName);
   if (existing) {
-    void existing.then(() => onStage?.('ready'), () => undefined);
-    return existing;
+    subscribeProgress(existing, onProgress);
+    void existing.promise.then(() => onStage?.('ready'), () => undefined);
+    return existing.promise;
   }
-  const pending = readModel(modelName, onStage).catch((error: unknown) => {
+
+  const listeners = new Set<ModelDownloadProgressHandler>();
+  const state: { latest: ModelDownloadProgress | null } = { latest: null };
+  const pending = readModel(modelName, onStage, (progress) => {
+    state.latest = progress;
+    for (const listener of listeners) listener(progress);
+  }, expectedBytes, signal).catch((error: unknown) => {
     cache.delete(modelName);
     throw error;
   });
-  cache.set(modelName, pending);
+  const entry: ModelCacheEntry = { promise: pending, listeners, latest: state.latest };
+  cache.set(modelName, entry);
+  subscribeProgress(entry, onProgress);
+  void pending.then(
+    () => listeners.clear(),
+    () => listeners.clear(),
+  );
   return pending;
 }
 
 /** 页面空闲时预先抓取并解析权重，用户点按钮时直接可用；失败不提示。 */
-export function preloadCharLstmModel(modelName: string): void {
-  void loadCharLstmModel(modelName).catch(() => undefined);
+export function preloadCharLstmModel(modelName: string, expectedBytes?: number): void {
+  void loadCharLstmModel(modelName, undefined, undefined, expectedBytes).catch(() => undefined);
 }
 
 export function isCharLstmModelName(model: string): boolean {
   return /^nyaumae-charlstm-[0-9a-z.]+$/i.test(model);
+}
+
+/** 对外显示的名字。内部 ID（nyaumae-charlstm-*）和权重文件名保持不变，只换这层皮。 */
+const CHARLSTM_DISPLAY_NAME = 'Nyaumae-Gibberisher';
+
+/** nyaumae-charlstm-0.56m → Nyaumae-Gibberisher 0.56M；不是本站模型时原样返回。 */
+export function charLstmDisplayName(model: string): string {
+  if (!isCharLstmModelName(model)) return model;
+  const size = model.replace(/^nyaumae-charlstm-/i, '').toUpperCase();
+  return `${CHARLSTM_DISPLAY_NAME} ${size}`;
 }

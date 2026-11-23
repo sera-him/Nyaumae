@@ -57,6 +57,7 @@ interface PageSummary {
 }
 
 interface TransitionSummary {
+  key: string;
   from: string;
   to: string;
   count: number;
@@ -295,7 +296,7 @@ function summarize(data: AnalyticsData, range: RangeKey): {
     const current = orderedVisits[index];
     if (!previous || !current || previous.path === current.path) continue;
     const key = `${previous.path}→${current.path}`;
-    const transition = transitionMap.get(key) ?? { from: previous.label, to: current.label, count: 0 };
+    const transition = transitionMap.get(key) ?? { key, from: previous.label, to: current.label, count: 0 };
     transition.count += 1;
     transitionMap.set(key, transition);
   }
@@ -484,7 +485,7 @@ export default function DataStatsPage() {
 
           <article className="analytics-card">
             <header><div><p className="analytics-eyebrow">COMMON TRANSITIONS</p><h2>{L("常见跳转")}</h2></div><span>{L("相邻页面")}</span></header>
-            {summary.transitions.length === 0 ? <EmptyChart message={isEnglish() ? 'Browse a few more pages, and your common routes will show up here.' : '再浏览几个不同页面后，这里会显示你的常见路线。'} /> : <div className="analytics-transition-list">{summary.transitions.map((transition) => <div key={`${transition.from}-${transition.to}`}><span><strong>{transition.from}</strong><ArrowRight size={13} /><strong>{transition.to}</strong></span><em>{transition.count} {L("次")}</em></div>)}</div>}
+            {summary.transitions.length === 0 ? <EmptyChart message={isEnglish() ? 'Browse a few more pages, and your common routes will show up here.' : '再浏览几个不同页面后，这里会显示你的常见路线。'} /> : <div className="analytics-transition-list">{summary.transitions.map((transition) => <div key={transition.key}><span><strong>{L(transition.from)}</strong><ArrowRight size={13} /><strong>{L(transition.to)}</strong></span><em>{transition.count} {L("次")}</em></div>)}</div>}
           </article>
 
           <article className="analytics-card">

@@ -1,7 +1,8 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { L } from '@/lib/translations/manual';
+import { useLocale } from '@/hooks/useLocale';
 
-import { DIFFICULTIES, createMazeState, moveForward, turnLeft, turnRight, getFeedback, shortestPathLength, hexCellCount } from '@/game/hellMaze/mazeGen';
+import { DIFFICULTIES, DIFFICULTY_EN, createMazeState, moveForward, turnLeft, turnRight, getFeedback, shortestPathLength, hexCellCount } from '@/game/hellMaze/mazeGen';
 import type { MazeState } from '@/game/hellMaze/types';
 import { hexKey, hexNeighbor, DIR_NAMES } from '@/game/hellMaze/types';
 
@@ -173,6 +174,7 @@ function formatTime(ms: number): string {
 }
 
 export default function HellMaze() {
+  const _en = useLocale() === 'en';
   const [diffIdx, setDiffIdx] = useState(0);
   const [state, setState] = useState<MazeState | null>(null);
   const [elapsed, setElapsed] = useState(0);
@@ -197,6 +199,51 @@ export default function HellMaze() {
     setState((current) => current ? { ...current, surrendered: true } : current);
   }, []);
 
+  const turnLeftAction = useCallback(() => {
+    setState((current) => {
+      if (!current || current.won || current.surrendered) return current;
+      turnLeft(current);
+      return { ...current };
+    });
+  }, []);
+
+  const moveForwardAction = useCallback(() => {
+    setState((current) => {
+      if (!current || current.won || current.surrendered) return current;
+      moveForward(current);
+      return { ...current };
+    });
+  }, []);
+
+  const turnRightAction = useCallback(() => {
+    setState((current) => {
+      if (!current || current.won || current.surrendered) return current;
+      turnRight(current);
+      return { ...current };
+    });
+  }, []);
+
+  // MAZE-02: keyboard bindings for the three actions. Held-key repeat is
+  // ignored (one step per real keydown), and keys are not captured while
+  // focus is inside an input/select/textarea or a contenteditable region.
+  useEffect(() => {
+    if (!state || state.won || state.surrendered) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.repeat) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+      let action: (() => void) | null = null;
+      if (event.key === 'ArrowLeft' || event.code === 'KeyA') action = turnLeftAction;
+      else if (event.key === 'ArrowUp' || event.code === 'KeyW') action = moveForwardAction;
+      else if (event.key === 'ArrowRight' || event.code === 'KeyD') action = turnRightAction;
+      if (!action) return;
+      event.preventDefault();
+      action();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [state, turnLeftAction, moveForwardAction, turnRightAction]);
+
   if (!state) {
     return (
       <div className="min-h-screen bg-nc-bg text-nc-text flex flex-col items-center gap-6 p-6">
@@ -207,7 +254,7 @@ export default function HellMaze() {
           <p><span className="text-amber-400">●</span> {L("起点在正中央，初始方向朝右（→）。")}</p>
           <p><span className="text-amber-400">●</span> {L("终点是围墙上一道打开的边，找到它并朝外穿越即获胜。")}</p>
           <p><span className="text-amber-400">●</span> {L("仅三个操作键：↺ 左转 60° / ↑ 前进 / ↻ 右转 60°。")}</p>
-          <p><span className="text-amber-400">●</span> {L("三条布尔反馈：前进成功？目标点？终点了？")}</p>
+          <p><span className="text-amber-400">●</span> {_en ? 'Three boolean cues: path ahead? Target? Facing the exit door?' : L("三条布尔反馈：前进成功？目标点？终点了？")}</p>
           <p><span className="text-amber-400">●</span> {L("找到出口的边，面对它按下前进即可逃脱获胜。")}</p>
           <p><span className="text-amber-400">●</span> {L("投降后公布全图 + 位置 + 方向。")}</p>
         </div>
@@ -221,7 +268,7 @@ export default function HellMaze() {
           className="bg-nc-bg-secondary border border-white/10 rounded-lg px-4 py-2 text-nc-text"
         >
           {DIFFICULTIES.map((d, i) => (
-            <option key={i} value={i}>{d.name}{L("（半径")}{Math.floor(d.radius)}{L("，共 ")}{hexCellCount(d.radius)}{L("格 / ")}{d.targets}{L("目标）")}</option>
+            <option key={i} value={i}>{_en ? DIFFICULTY_EN[d.name] : d.name}{L("（半径")}{Math.floor(d.radius)}{L("，共 ")}{hexCellCount(d.radius)}{L("格 / ")}{d.targets}{L("目标）")}</option>
           ))}
         </select>
         <p id="hell-maze-difficulty-help" className="sr-only">{L("选择难度会改变迷宫半径和需要收集的目标数量。")}</p>
@@ -248,7 +295,7 @@ export default function HellMaze() {
     return (
       <div className="min-h-screen bg-nc-bg text-nc-text flex flex-col items-center gap-6 p-6">
         <h2 className="text-3xl font-bold text-red-400">{L("迷 宫 揭 秘")}</h2>
-        <p className="text-sm text-nc-text-muted">{DIFFICULTIES[diffIdx].name}</p>
+        <p className="text-sm text-nc-text-muted">{_en ? DIFFICULTY_EN[DIFFICULTIES[diffIdx].name] : DIFFICULTIES[diffIdx].name}</p>
 
         <div className="flex flex-wrap gap-3 justify-center text-xs bg-nc-bg-secondary rounded-lg px-4 py-2">
           <span>{L("😵 位置：(")}{state.playerPos.q}, {state.playerPos.r})</span>
@@ -282,27 +329,29 @@ export default function HellMaze() {
   }
 
   const [b1, b2, b3] = getFeedback(state);
-  const feedbackSummary = `前进${b1 ? '成功' : '受阻'}；${b2 ? '发现目标' : '当前没有目标'}；${b3 ? '到达出口' : '当前不在出口'}。`;
+  const feedbackSummary = _en
+    ? `Path ahead ${b1 ? 'clear' : 'blocked'}; ${b2 ? 'target found' : 'no target here'}; ${b3 ? 'on exit cell facing the door' : 'not on the exit cell or not facing the door'}.`
+    : `前方${b1 ? '可通行' : '受阻'}；${b2 ? '发现目标' : '当前没有目标'}；${b3 ? '正对出口门' : '不在出口格或未正对门'}。`;
 
   return (
     <div className="min-h-screen bg-nc-bg text-nc-text flex flex-col items-center gap-8 p-6">
       <div className="text-center">
         <h2 className="text-2xl font-bold">{L("地狱迷宫·VI")}</h2>
-        <p className="text-sm text-nc-text-muted">{DIFFICULTIES[diffIdx].name}</p>
+        <p className="text-sm text-nc-text-muted">{_en ? DIFFICULTY_EN[DIFFICULTIES[diffIdx].name] : DIFFICULTIES[diffIdx].name}</p>
       </div>
 
       <div className="grid grid-cols-3 gap-4 w-full max-w-xs" role="status" aria-live="polite" aria-atomic="true" aria-label={L("迷宫行动反馈")}>
         <span className="sr-only">{feedbackSummary}</span>
-        <div className={`maze-feedback rounded-xl p-4 text-center border ${b1 ? 'bg-emerald-900/40 border-emerald-500/40' : 'bg-red-900/40 border-red-500/40'}`} data-status={b1 ? 'success' : 'blocked'} aria-label={L(`前进${b1 ? '成功' : '受阻'}`)}>
-          <div className="text-xs text-nc-text-muted mb-1">{L("前进成功")}</div>
+        <div className={`maze-feedback rounded-xl p-4 text-center border ${b1 ? 'bg-emerald-900/40 border-emerald-500/40' : 'bg-red-900/40 border-red-500/40'}`} data-status={b1 ? 'success' : 'blocked'} aria-label={_en ? (b1 ? 'Path ahead clear' : 'Path ahead blocked') : (b1 ? '前方可通行' : '前方受阻')}>
+          <div className="text-xs text-nc-text-muted mb-1">{_en ? 'Path ahead' : '前方可通行'}</div>
           <div className="text-2xl">{b1 ? '✓' : '✗'}</div>
         </div>
-        <div className={`maze-feedback rounded-xl p-4 text-center border ${b2 ? 'bg-amber-900/40 border-amber-500/40' : 'bg-nc-bg-secondary border-white/10'}`} data-status={b2 ? 'target' : 'idle'} aria-label={b2 ? '发现目标点' : '当前没有目标点'}>
+        <div className={`maze-feedback rounded-xl p-4 text-center border ${b2 ? 'bg-amber-900/40 border-amber-500/40' : 'bg-nc-bg-secondary border-white/10'}`} data-status={b2 ? 'target' : 'idle'} aria-label={_en ? (b2 ? 'Target found' : 'No target here') : (b2 ? '发现目标点' : '当前没有目标点')}>
           <div className="text-xs text-nc-text-muted mb-1">{L("目标点")}</div>
           <div className="text-2xl">{b2 ? '●' : '○'}</div>
         </div>
-        <div className={`maze-feedback rounded-xl p-4 text-center border ${b3 ? 'bg-cyan-900/40 border-cyan-500/40' : 'bg-nc-bg-secondary border-white/10'}`} data-status={b3 ? 'finish' : 'idle'} aria-label={b3 ? '出口就在当前位置' : '当前不在出口'}>
-          <div className="text-xs text-nc-text-muted mb-1">{L("终点")}</div>
+        <div className={`maze-feedback rounded-xl p-4 text-center border ${b3 ? 'bg-cyan-900/40 border-cyan-500/40' : 'bg-nc-bg-secondary border-white/10'}`} data-status={b3 ? 'finish' : 'idle'} aria-label={_en ? (b3 ? 'On exit cell facing the door' : 'Not on exit cell or not facing the door') : (b3 ? '位于出口格且正对出口门' : '不在出口格或未正对出口门')}>
+          <div className="text-xs text-nc-text-muted mb-1">{_en ? 'Facing exit door' : '正对出口门'}</div>
           <div className="text-2xl">{b3 ? '★' : '☆'}</div>
         </div>
       </div>
@@ -310,19 +359,19 @@ export default function HellMaze() {
       <div className="flex gap-4 items-center">
         <button
           type="button"
-          onClick={() => { turnLeft(state); setState({ ...state }); }}
+          onClick={turnLeftAction}
           aria-label={L("向左转六十度")}
           className="maze-control w-16 h-16 rounded-full bg-nc-bg-secondary border border-white/10 text-2xl hover:bg-white/5 active:scale-95 transition-all"
         >↺</button>
         <button
           type="button"
-          onClick={() => { moveForward(state); setState({ ...state }); }}
+          onClick={moveForwardAction}
           aria-label={L("向前移动")}
           className="maze-control is-primary w-20 h-20 rounded-full bg-gradient-to-b from-amber-600/80 to-amber-800/80 text-3xl border border-amber-500/30 hover:from-amber-500/80 active:scale-95 transition-all"
         >↑</button>
         <button
           type="button"
-          onClick={() => { turnRight(state); setState({ ...state }); }}
+          onClick={turnRightAction}
           aria-label={L("向右转六十度")}
           className="maze-control w-16 h-16 rounded-full bg-nc-bg-secondary border border-white/10 text-2xl hover:bg-white/5 active:scale-95 transition-all"
         >↻</button>

@@ -218,6 +218,34 @@ export default function Portal() {
     return () => window.clearInterval(timer);
   }, [advance, carouselPaused, timerReset]);
 
+  // Hero background is the home-page LCP. Preload it only while the Portal is mounted,
+  // mirroring the media-matched <link rel="preload"> declarations that used to live in
+  // index.html. Sub-routes never mount the Portal, so they don't preload an image they
+  // never render. The media queries match the image-set breakpoints in PortalAurora.css.
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const heroPreloads = [
+      { href: '/optimized/hero-bg-1280.avif', media: '(min-width: 769px)' },
+      { href: '/optimized/hero-bg-640.avif', media: '(max-width: 768px)' },
+    ];
+    const injected: HTMLLinkElement[] = [];
+    for (const entry of heroPreloads) {
+      const existing = document.head.querySelector<HTMLLinkElement>(`link[rel="preload"][href="${entry.href}"]`);
+      if (existing) continue;
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = entry.href;
+      link.media = entry.media;
+      link.setAttribute('data-hero-preload', 'portal');
+      document.head.appendChild(link);
+      injected.push(link);
+    }
+    return () => {
+      for (const link of injected) link.remove();
+    };
+  }, []);
+
   const lastViewedTarget = lastViewed?.path ?? '/world/settings';
   const lastViewedDescription = lastViewed
     ? (_en ? `Back to: ${lastViewed.label}` : `回到：${lastViewed.label}`)
@@ -235,9 +263,12 @@ export default function Portal() {
             <p className="portal-kicker"><span>01</span> {L("AURORA ATLAS / 由意识编织")}</p>
             <h1><span>NEURAL</span><span>CONNECTION</span></h1>
             <p className="portal-lead">{L("一个由意识编织的")}<br />{L("数字宇宙")}</p>
-            <nav className="portal-primary-paths" aria-label={L("咪呀空间入口")}>
+            <nav className="portal-primary-paths" aria-label={L("主要世界入口")}>
               <Link to="/miia" className="portal-primary-path portal-primary-path--miia" data-motion-ripple="true">
                 <Sparkles aria-hidden="true" /><span><small>MIIA / INNER SPACE</small><strong>{L("咪呀空间")}</strong><em>{L("从内心独白、数学遐想与诗歌碎片，进入咪呀的空间。")}</em></span><ArrowRight aria-hidden="true" />
+              </Link>
+              <Link to="/open-world" className="portal-primary-path portal-primary-path--open-world" data-motion-ripple="true">
+                <Gamepad2 aria-hidden="true" /><span><small>OPEN WORLD / EXPLORE & RESTORE</small><strong>{L("进入开放世界")}</strong><em>{L("穿越八个真实内容区域，收集记忆碎片，重新点亮神经核心。")}</em></span><ArrowRight aria-hidden="true" />
               </Link>
             </nav>
           </div>

@@ -33,6 +33,7 @@ export interface TrialTaskMeta {
   title: string;
   english: string;
   tagline: string;
+  taglineEn: string;
   instructions: string[];
   accent: string;
 }
@@ -62,6 +63,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '闪电反应',
     english: 'REFLEX',
     tagline: '信号亮起的瞬间点击，直接测量 5 次纯反应时。',
+    taglineEn: 'Tap the instant the signal lights up; measures 5 pure reaction trials.',
     instructions: [
       '点击区域后进入待命，等待它变成亮青色。',
       '变色的瞬间立刻点击，共测 5 次。',
@@ -77,6 +79,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '记忆矩阵',
     english: 'SEQUENCE',
     tagline: '九宫格依次亮起，凭记忆按同样顺序点回去。',
+    taglineEn: 'Watch a 3×3 grid light up in sequence, then tap the cells back in the same order.',
     instructions: [
       '先看九宫格依次亮起的顺序，从 3 步开始。',
       '亮完后按相同顺序点击格子。',
@@ -92,6 +95,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '色词干扰',
     english: 'STROOP',
     tagline: '字义与墨色打架时，抑制字义、只认墨色。',
+    taglineEn: 'When word meaning clashes with ink color, suppress the meaning and match the ink.',
     instructions: [
       '屏幕中央会出现一个颜色词，但字的颜色是另一种。',
       '请点击字的「墨水颜色」，不要读字义。',
@@ -107,6 +111,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '旋转归位',
     english: 'ROTATION',
     tagline: '在脑中预判角度，把箭头转到与目标一致的方向。',
+    taglineEn: 'Predict the angle in your head and turn the arrow to match the target direction.',
     instructions: [
       '左侧是目标方向，右侧是你的箭头。',
       '用顺 / 逆时针按钮（或方向键）每次旋转 45°。',
@@ -122,6 +127,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '汉诺塔',
     english: 'TOWER',
     tagline: '把 4 层圆盘整体搬到另一根柱子，步数逼近最优解。',
+    taglineEn: 'Move all 4 disks onto the other peg; get as close to the optimal step count as possible.',
     instructions: [
       '点击柱子拿起最上层圆盘，再点击目标柱子放下。',
       '任何时刻大圆盘都不能压在小圆盘上。',
@@ -137,6 +143,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '目标搜索',
     english: 'SEARCH',
     tagline: '在 48 个相似符号里，用眼睛筛出全部 8 个目标。',
+    taglineEn: 'Find all 8 targets among 48 similar symbols by eye.',
     instructions: [
       '网格里混着 ○、◎ 和 8 个 ◉。',
       '找出并点击全部 ◉，点错会扣分。',
@@ -152,6 +159,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '数字广度',
     english: 'DIGIT SPAN',
     tagline: '韦氏经典分测验：数字逐个出现，先正背、再倒背。',
+    taglineEn: 'Classic Wechsler subtest: digits appear one by one; forward recall first, then backward.',
     instructions: [
       '数字会逐个闪现，每秒一个，看完用键盘复述。',
       '第一阶段按原顺序正背，从 3 位开始逐次加 1。',
@@ -167,6 +175,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '符号译码',
     english: 'CODING',
     tagline: '韦氏经典分测验：对照密码表，60 秒尽量多地破译符号。',
+    taglineEn: 'Classic Wechsler subtest: decode as many symbols as possible against the key table in 60 seconds.',
     instructions: [
       '顶部是 9 个符号对应的数字密码表。',
       '下方逐个出现符号，按它对应的数字键。',
@@ -182,6 +191,7 @@ export const TRIAL_TASKS: readonly TrialTaskMeta[] = [
     title: '符号检索',
     english: 'SYMBOL SEARCH',
     tagline: '韦氏经典分测验：判断目标符号是否藏在序列里。',
+    taglineEn: 'Classic Wechsler subtest: decide whether the target symbol appears in the sequence.',
     instructions: [
       '左侧给出 2 个目标符号，右侧是一排候选符号。',
       '只要任一目标出现就点「有」，都没出现就点「无」。',

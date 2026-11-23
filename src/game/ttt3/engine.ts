@@ -117,9 +117,11 @@ export function getSkillCost(state: TTT3GameState, skill: Skill, player: TTT3Pla
       const r = state.thunderLastTurn[player] < 0
         ? state.turnCount
         : state.turnCount - state.thunderLastTurn[player];
-      return applyTyrantTax(state, player, Math.max(1, Math.floor(25 + n * (n + 1) / 2 - r - r * r / 42)));
+      // 规则公式：max(1, 25 + n(n+1)/2 - r - ⌊r²/42⌋)；⌊r²/42⌋ 需先单独向下取整
+      const cooldownDiscount = Math.floor((r * r) / 42);
+      return applyTyrantTax(state, player, Math.max(1, Math.floor(25 + n * (n + 1) / 2 - r - cooldownDiscount)));
     }
-    case SkillEnum.BUY_ROD: return 0;
+    case SkillEnum.BUY_ROD: return getRodCost(1);
     case SkillEnum.DEPLOY_ROD: return 0;
     case SkillEnum.SWAP_FATES: return applyTyrantTax(state, player, 15);
     case SkillEnum.PROB_SURGE: return applyTyrantTax(state, player, 10);
@@ -321,6 +323,56 @@ export function computeFinalProb(state: TTT3GameState, player: TTT3Player, move:
   return prob;
 }
 
+/**
+ * 展示用成功率：与 computeFinalProb 同源（含刺客加成、Surge/Venture、透支 -3%/层）。
+ * 诱饵格保留虚假高概率展示——这是 Decoy Trap 机制本身的设计，真实判定仍走 trueR。
+ */
+export function computeDisplayProb(state: TTT3GameState, player: TTT3Player, pos: number): number {
+  const isDecoy = state.decoyPos[0] === pos || state.decoyPos[1] === pos;
+  if (isDecoy) return state.displayR[pos];
+  return computeFinalProb(state, player, pos);
+}
+
+/** 当前玩家是否还有可落子的合法格子（不含技能解锁/清盘路径） */
+export function hasLegalCellMove(state: TTT3GameState, player: TTT3Player): boolean {
+  for (let i = 0; i < 9; i++) {
+    if (state.board[i] !== 0) continue;
+    if (state.spatialSealPos === i) continue;
+    if (state.mindMaze[player] > 0) {
+      const allowed = state.mazeAllowed[player];
+      if (allowed && !allowed.includes(i)) continue;
+    }
+    if (state.gridRewriteActive[player] && !state.gridRewriteUnlocked[player][i]) continue;
+    return true;
+  }
+  return false;
+}
+
+/**
+ * 检测双方均无合法行动的软锁状态。
+ * 注意：本游戏规则没有平局判定，这里不自创平局规则，只如实报告“当前无合法行动”，
+ * 由界面提供重新开始入口。返回 null 表示仍可行动；否则返回可读原因。
+ */
+export function findStallReason(state: TTT3GameState): string | null {
+  if (state.phase !== 'playing') return null;
+  // 能改变/清空棋盘、或解除自身封锁的技能（跳回合类技能不改变棋盘，不计入“可推进局面”）
+  const boardOpeners: Skill[] = [
+    SkillEnum.ROLLING_THUNDER,
+    SkillEnum.GRID_REWRITE,
+  ];
+  for (const p of [0, 1] as TTT3Player[]) {
+    if (hasLegalCellMove(state, p)) return null;
+    for (const sk of boardOpeners) {
+      if (canUseSkill(state, sk, p).ok) return null;
+    }
+  }
+  const emptyCount = state.board.filter(c => c === 0).length;
+  if (emptyCount === 0) {
+    return '棋盘已无空格，且双方 SP 都不足以施放 Rolling Thunder 清盘，当前局面没有可推进的合法行动（规则不自动判平）。请重新开始一局。';
+  }
+  return '当前没有可落子的格子，也没有可用技能来改变局面（规则不自动判平）。请重新开始一局。';
+}
+
 /** 执行落子（成功/失败判定） */
 export function placePiece(
   state: TTT3GameState,
@@ -457,9 +509,17 @@ export function isBoardFull(board: CellValue[]): boolean {
 // 技能系统
 // ============================================================
 
+/** 最大透支次数 = round(SP 上限 / 6)（规则数据 skillTicTacToe.ts:204） */
+export function getMaxOverdraft(state: TTT3GameState, player: TTT3Player): number {
+  return Math.round(state.maxSp[player] / 6);
+}
+
 /** 检查技能是否可用 */
 export function canUseSkill(state: TTT3GameState, skill: Skill, player: TTT3Player): { ok: boolean; reason?: string } {
   if (state.fear[player]) return { ok: false, reason: '被恐惧，无法使用技能' };
+  if (skill === SkillEnum.OVERDRAFT && state.overdraft[player] >= getMaxOverdraft(state, player)) {
+    return { ok: false, reason: '已达到最大透支次数' };
+  }
   if (skill === SkillEnum.SP_SIPHON && state.skipPunishTurns[player] > 0) {
     return { ok: false, reason: '跳过惩罚阻止了 SP 虹吸' };
   }
@@ -504,7 +564,7 @@ export function applySkill(
   const opp = 1 - player as TTT3Player;
   const cost = getSkillCost(newState, skill, player);
 
-  // 扣除 SP（除了需要输入的技能在各自分支中处理）
+  // 扣除 SP（除了需要输入/自行核算费用的技能在各自分支中处理）
   const needsInputSkills: number[] = [
     SkillEnum.SWAP_FATES,
     SkillEnum.RENEW,
@@ -512,6 +572,7 @@ export function applySkill(
     SkillEnum.DECOY,
     SkillEnum.WHEEL,
     SkillEnum.MATTHEW_SHIFT,
+    SkillEnum.BUY_ROD,
   ];
   const needsInput = needsInputSkills.includes(skill);
 
@@ -536,7 +597,7 @@ export function applySkill(
     case SkillEnum.PROB_SURGE:
       newState.probSurge[player] = true;
       newState.skillUsedTurn[player][skill] = (newState.skillUsedTurn[player][skill] || 0) + 1;
-      return { state: newState, success: true, log: '概率 Surge 激活！下回合 +20%' };
+      return { state: newState, success: true, log: '概率 Surge 激活！本回合落子 +20%' };
 
     case SkillEnum.VENTURE:
       newState.venture[player] = true;
@@ -544,7 +605,7 @@ export function applySkill(
       return { state: newState, success: true, log: '风险投资激活！+15%，成功返 15 SP' };
 
     case SkillEnum.OVERDRAFT: {
-      const maxOd = Math.round(newState.maxSp[player] / 6);
+      const maxOd = getMaxOverdraft(newState, player);
       if (newState.overdraft[player] >= maxOd) {
         return { state: newState, success: false, log: '已达到最大透支次数' };
       }

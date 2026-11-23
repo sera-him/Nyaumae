@@ -1,0 +1,70 @@
+{
+  "echo": {
+    "rules": [
+      "当前阶段 · 萌生 建立树冠 · 暂无剪枝",
+      "每次点击一个己方生长点，生成三根计分子枝；第17轮起最多保留一根新生长枝。新枝端点距对手枝条不足6px时剪去该枝及后代。",
+      "每人最多16个有效生长点。回声在第9、17、25轮补充1次，最多储存2次；它会复刻对手最近一次的保留节奏。",
+      "键盘操作：先选择一个当前玩家的生长点，再选择至少一个保留的子枝；所有控件可用 Tab、Enter 或空格操作。"
+    ],
+    "opponentClick": {
+      "before": {
+        "notice": "点击发光的枝梢，安排下一次三叉生长。",
+        "previews": 0
+      },
+      "after": {
+        "notice": "点击发光的枝梢，安排下一次三叉生长。",
+        "previews": 0
+      }
+    }
+  },
+  "cat": {
+    "step0": {
+      "phase": "选择老鼠的新位置",
+      "msg": "第1回合：点击移动范围内的位置。你始终能看见猫。",
+      "coord": "在棋盘上点击一个有效位置",
+      "turn": "1/ 20",
+      "sprint": {
+        "text": "宣布疾跑移动上限 1",
+        "disabled": false
+      }
+    },
+    "step1": {
+      "phase": "选择老鼠的新位置",
+      "msg": "第1回合：点击移动范围内的位置。你始终能看见猫。",
+      "coord": "目标坐标 (-0.7, 5.5)",
+      "turn": "1/ 20",
+      "sprint": {
+        "text": "已宣布疾跑移动上限 2",
+        "disabled": false
+      }
+    },
+    "step2": {
+      "phase": "放置一个误导诱饵",
+      "msg": "现在放置诱饵：离真实位置不超过 4。猫只会看见它。",
+      "coord": "在棋盘上点击一个有效位置",
+      "turn": "1/ 20",
+      "sprint": null
+    },
+    "step3": {
+      "phase": "放置一个误导诱饵",
+      "msg": "现在放置诱饵：离真实位置不超过 4。猫只会看见它。",
+      "coord": "目标坐标 (-0.2, 5.5)",
+      "turn": "1/ 20",
+      "sprint": null
+    },
+    "step4": {
+      "phase": "选择老鼠的新位置",
+      "msg": "第2回合：先走位，再决定诱饵要讲一个怎样的故事。",
+      "coord": "在棋盘上点击一个有效位置",
+      "turn": "2/ 20",
+      "sprint": {
+        "text": "宣布疾跑冷却中或已耗尽",
+        "disabled": true
+      }
+    }
+  },
+  "console": [
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ]
+}

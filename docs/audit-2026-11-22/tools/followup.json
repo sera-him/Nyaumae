@@ -1,0 +1,146 @@
+{
+  "notFound": {
+    "btns": [
+      "EN",
+      "搜索\n/",
+      "导航",
+      "返回上一页",
+      "返回首页",
+      "反馈"
+    ],
+    "hasBack": true
+  },
+  "afterBackClick": {
+    "url": "/characters"
+  },
+  "en404": {
+    "cjk": [
+      "中文",
+      "世界领域",
+      "世界中不存在这条内容路径，可以返回上一层或回到首页"
+    ],
+    "buttons": [
+      "中文",
+      "Search\n/",
+      "Menu",
+      "Go back",
+      "Back to home",
+      "Feedback"
+    ]
+  },
+  "enCharacters": {
+    "rosterCjk": [],
+    "cardAge": [
+      "GPT\n165\nOther",
+      "Mi-iya\n0 yrs\nM/I/A Family",
+      "Mimi\n94\nM/I/A Family",
+      "Xiaohe\n6 yrs\nThe Little Girl in the Giant Country",
+      "Xiaogu\n6 yrs\nThe Little Girl in the Giant Country",
+      "Qicheng\n138\nM/I/A Family"
+    ]
+  },
+  "gamesList": {
+    "count": 15,
+    "hrefs": [
+      null
+    ]
+  },
+  "scratchList": [],
+  "rulesList": {
+    "text": "跳到正文\nEN\nNEURAL CONNECTION\nACTIVE SPACE / 游戏\n咪呀\n世界观\n故事\n角色\n数学\n游戏\nAI\n其他\n搜索\n/\n导航\n\n06 / INTERACTIVE LAB\n\nPlayground\n\n探索各种游戏、实验与互动体验\n\n可玩游戏\nScratch 小游戏\n游戏规则\n🏁\n到达终点\n赚钱升级、拉人过河、绕开 BOSS 抵达终点——9 个区域的策略棋盘。\nNEURAL CONNECTION\n\n© 2021-2026 nyaumæ · 由意识编织\n\nbilibili.com/space/396073700\n反馈\n\n世界观人口 0 · 人均寿命 0y 0m 0d · ",
+    "links": [
+      {
+        "href": "/",
+        "text": "NEURAL CONNECTION\nACTIVE SPACE"
+      },
+      {
+        "href": "/miia",
+        "text": "咪呀"
+      },
+      {
+        "href": "/world/settings",
+        "text": "世界观"
+      },
+      {
+        "href": "/stories",
+        "text": "故事"
+      },
+      {
+        "href": "/characters",
+        "text": "角色"
+      },
+      {
+        "href": "/math",
+        "text": "数学"
+      },
+      {
+        "href": "/playground",
+        "text": "游戏"
+      },
+      {
+        "href": "/chat",
+        "text": "AI"
+      },
+      {
+        "href": "/other",
+        "text": "其他"
+      },
+      {
+        "href": "/settings/ai",
+        "text": ""
+      }
+    ]
+  },
+  "storiesList": {
+    "count": 8,
+    "links": [
+      {
+        "href": "/stories/mia-world",
+        "text": "M/I/As' World\n\n背景设定 · 2025.7\n\n3 章节"
+      },
+      {
+        "href": "/stories/fox-penguin",
+        "text": "狐狸与企鹅的彩虹泡泡海\n\n9 章童话\n\n9 章节"
+      },
+      {
+        "href": "/stories/zhenhai-refining",
+        "text": "镇海炼化录\n\n东海之滨的炼器宗门\n\n8 章节"
+      },
+      {
+        "href": "/stories/agi-land",
+        "text": "AGI 应许之地\n\n咪呀的愿景\n\n1 章节"
+      },
+      {
+        "href": "/stories/star-child",
+        "text": "星尘之子\n\n恒星硅基文明 · 恒温层\n\n1 章节"
+      },
+      {
+        "href": "/stories/little-girl-in-giant-country",
+        "text": "大人国的小女孩\n\n两卷合订 · 小满与小谷的三十天\n\n85 章节"
+      },
+      {
+        "href": "/stories/delan-succession",
+        "text": "德澜思拓继位事件\n\n外传 · 深海公地的博弈\n\n5 章节"
+      },
+      {
+        "href": "/stories/delan-succession/chapters/5",
+        "text": "SERENDIPITY / 随机一章\n德澜思拓继位事件\n\n第 5 章，随手翻开"
+      }
+    ]
+  },
+  "codex": {
+    "hasInput": true,
+    "placeholder": "搜索人物、故事、设定、游戏……",
+    "bodyLen": 1090
+  },
+  "logs": [
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ]
+}

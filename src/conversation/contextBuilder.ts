@@ -106,7 +106,11 @@ export class ContextBuilder {
         ? 'story-context'
         : input.conversation.mode === 'nctb-proctor'
           ? 'nctb-proctor'
-          : 'website-assistant';
+          : input.conversation.mode === 'game-assistant'
+            ? 'game-assistant'
+            : input.conversation.mode === 'creative'
+              ? 'creative'
+              : 'website-assistant';
     addBlock('mode', modePromptType, promptText(this.prompts, modePromptType, {
       pageRoute: input.pageContext?.route ?? input.conversation.pageContext?.route ?? '/',
       storyId: input.pageContext?.entityId ?? '',
@@ -130,6 +134,10 @@ export class ContextBuilder {
     const selectedCharacter = input.conversation.mode === 'character' && characterId
       ? characters.find((character) => character.id === characterId)
       : undefined;
+    const characterMissing = input.conversation.mode === 'character' && Boolean(characterId) && !selectedCharacter;
+    if (characterMissing) {
+      addBlock('character-missing', 'character-missing', '当前角色档案在站内资料中找不到：角色 id 可能已失效或被移除，请重新选择角色。档案缺失前不要进入角色扮演。', budget.character);
+    }
     const knowledgeQuery = selectedCharacter
       ? [input.currentInput, selectedCharacter.name, selectedCharacter.alias].filter(Boolean).join(' ')
       : input.currentInput;

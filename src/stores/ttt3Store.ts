@@ -17,6 +17,7 @@ import {
   parseMoveInput,
   handleGridRewriteKey,
   getOverloadRate,
+  findStallReason,
 } from '@/game/ttt3/engine';
 
 function appendActionLog(state: TTT3GameState, message?: string): TTT3GameState {
@@ -68,6 +69,9 @@ interface TTT3Store {
   // 工具
   isHumanTurn: () => boolean;
   getControllerLabel: (player: TTT3Player) => string;
+
+  // 软锁检测：双方均无合法行动时返回可读原因，否则 null
+  getStallReason: () => string | null;
 }
 
 export const useTTT3Store = create<TTT3Store>((set, get) => ({
@@ -300,4 +304,6 @@ export const useTTT3Store = create<TTT3Store>((set, get) => ({
     if (ctrl === 0) return '玩家';
     return `AI Lv${ctrl}`;
   },
+
+  getStallReason: () => findStallReason(get().gameState),
 }));

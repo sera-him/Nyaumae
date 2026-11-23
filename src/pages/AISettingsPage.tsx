@@ -40,7 +40,8 @@ import { conversationRepository } from '@/conversation/storage';
 import type { AiConfig } from '@/conversation/types';
 import { exportSafeAiConfig, maskSecret, sanitizeImportedConfig, validateAiConfig } from '@/conversation/privacy';
 import { browserSupportsLocalAI, prepareBrowserModel, testModelConnection } from '@/conversation/modelAdapters';
-import { isCharLstmModelName } from '@/conversation/charlstmRuntime';
+import { formatModelBytes } from '@/conversation/modelDownload';
+import { isSiteBrowserModel, loadSiteModel, siteModelDisplayName } from '@/conversation/siteModels';
 import {
   getSyncConfig,
   getSyncStatus,
@@ -83,6 +84,16 @@ const AI_SETTINGS_DRAFT_KEY = 'neural-connection:ai-settings-draft:v1';
 
 function readSettingsDraft(fallback: AiConfig): AiConfig {
   const draft = readJsonStorage<Partial<AiConfig> | null>(AI_SETTINGS_DRAFT_KEY, null).value;
+  // 旧版默认配置是未启用的云端 GPT-5.4；站点默认模型已改为本站 5.0M，
+  // 仅丢弃“完全没被改过”的旧默认草稿，用户自己改过的草稿仍保留。
+  if (draft
+    && draft.enabled === false
+    && draft.provider === 'openai-compatible'
+    && draft.model === 'gpt-5.4'
+    && draft.baseUrl === 'https://api.openai.com/v1') {
+    clearSettingsDraft();
+    return fallback;
+  }
   return draft ? { ...fallback, ...draft, apiKey: fallback.apiKey } : fallback;
 }
 
@@ -259,7 +270,7 @@ export default function AISettingsPage() {
   const selectedTier = LOCAL_MODEL_TIERS.find((tier) => tier.id === selectedTierId) ?? LOCAL_MODEL_TIERS.find((tier) => tier.id === '1_7b')!;
   const recommended = recommendedTier(memoryGb, mode === 'browser' ? 'browser' : 'device');
   const webGpuReady = useMemo(() => browserSupportsLocalAI(), []);
-  const browserRunsInPage = mode === 'browser' && isCharLstmModelName(config.model);
+  const browserRunsInPage = mode === 'browser' && isSiteBrowserModel(config.model);
   const hasUsableKey = mode !== 'cloud' || Boolean(apiKeyDraft.trim() || config.apiKey);
   const isCustomCloudModel = cloudPreset.models.length === 0 || !cloudPreset.models.includes(config.model);
   const cloudModelNotice = (_en ? CLOUD_ONLY_MODEL_NOTICES_EN : CLOUD_ONLY_MODEL_NOTICES)[config.model.trim()];
@@ -277,6 +288,7 @@ export default function AISettingsPage() {
     setMode(nextMode);
     setNotice(null);
     setDownloadProgress(null);
+    setDownloadText('');
     if (nextMode === 'cloud') {
       const preset = CLOUD_PROVIDERS[0];
       setCloudPresetId(preset.id);
@@ -364,7 +376,7 @@ export default function AISettingsPage() {
       } : {}),
     }));
     if (mode === 'browser' && !tier.browserModel) {
-      setNotice({ kind: 'info', text: _en ? `${tier.label} selected. The browser has no built-in weights of this size yet; switch to "On this computer" to run it.` : `${tier.label} 已选择。浏览器暂时没有这个尺寸的内置权重，请切换到“电脑本地”模式运行。` });
+      setNotice({ kind: 'info', text: _en ? `${tier.displayName ?? tier.label} selected. The browser has no built-in weights of this size yet; switch to "On this computer" to run it.` : `${tier.displayName ?? tier.label} 已选择。浏览器暂时没有这个尺寸的内置权重，请切换到“电脑本地”模式运行。` });
     } else if (needsLocalService) {
       setNotice({ kind: 'info', text: _en ? 'Switched to "Other local service". Start the bundled server with the command below, then save and test.' : '已切到“其他本地服务”。先用下方命令启动自带服务，再保存并测试。' });
     } else {
@@ -401,15 +413,26 @@ export default function AISettingsPage() {
   const buildNextConfig = (): AiConfig => ({
     ...config,
     enabled: true,
+    model: config.model.trim(),
+    baseUrl: config.baseUrl.trim(),
     apiKey: mode === 'cloud' ? (apiKeyDraft.trim() || config.apiKey) : undefined,
     updatedAt: new Date().toISOString(),
   });
+
+  /** validateAiConfig 只对 local 分支校验协议头；云端自定义连接在这里补一道 http(s):// 检查。 */
+  const validateConfig = (next: AiConfig): string[] => {
+    const errors = validateAiConfig(next);
+    if (next.provider === 'openai-compatible' && next.baseUrl.trim() && !/^https?:\/\//i.test(next.baseUrl.trim())) {
+      errors.push('API 地址需要以 http:// 或 https:// 开头（例如 https://api.example.com/v1）。');
+    }
+    return errors;
+  };
 
   const saveOnly = () => {
     if (actionLockRef.current) return;
     actionLockRef.current = true;
     const next = buildNextConfig();
-    const errors = validateAiConfig(next);
+    const errors = validateConfig(next);
     if (errors.length) {
       setNotice({ kind: 'error', text: errors.join(' ') });
       actionLockRef.current = false;
@@ -434,7 +457,7 @@ export default function AISettingsPage() {
     if (actionLockRef.current) return;
     actionLockRef.current = true;
     const next = buildNextConfig();
-    const errors = validateAiConfig(next);
+    const errors = validateConfig(next);
     if (errors.length) {
       setNotice({ kind: 'error', text: errors.join(' ') });
       actionLockRef.current = false;
@@ -457,7 +480,27 @@ export default function AISettingsPage() {
     testAbortRef.current = controller;
     setNotice({ kind: 'info', text: mode === 'browser' ? (_en ? 'Preparing the local browser model…' : '正在准备浏览器本地模型…') : (_en ? 'Connecting to the model…' : '正在连接模型…') });
     try {
-      if (mode === 'browser' && !isCharLstmModelName(next.model)) {
+      if (mode === 'browser' && isSiteBrowserModel(next.model)) {
+        setDownloadProgress(0);
+        setDownloadText(_en ? 'Starting weights download…' : '正在开始下载权重…');
+        await loadSiteModel(next.model, undefined, (progress) => {
+          if (progress.ratio !== null) setDownloadProgress(Math.round(progress.ratio * 100));
+          if (progress.stage === 'fetch') {
+            const total = progress.totalBytes === null ? (_en ? 'unknown size' : '大小未知') : formatModelBytes(progress.totalBytes);
+            setDownloadText(_en
+              ? `Downloading ${formatModelBytes(progress.loadedBytes)} / ${total}`
+              : `正在下载 ${formatModelBytes(progress.loadedBytes)} / ${total}`);
+          } else if (progress.stage === 'parse') {
+            setDownloadProgress(100);
+            setDownloadText(_en ? 'Download complete, reading weights…' : '下载完成，正在读取权重…');
+          } else {
+            setDownloadProgress(100);
+            setDownloadText(_en ? 'Weights ready, running a test…' : '权重已就绪，正在试跑…');
+          }
+        }, controller.signal);
+        setDownloadProgress(100);
+        setDownloadText(_en ? 'Weights loaded, testing the model…' : '权重已加载，正在测试模型…');
+      } else if (mode === 'browser') {
         setDownloadProgress(0);
         await prepareBrowserModel(next.model, (progress, text) => {
           setDownloadProgress(progress);
@@ -471,13 +514,18 @@ export default function AISettingsPage() {
       setApiKeyDraft('');
       clearSettingsDraft();
       setDraftSaved(false);
-      setDownloadProgress(mode === 'browser' && !isCharLstmModelName(next.model) ? 100 : null);
+      setDownloadProgress(mode === 'browser' ? 100 : null);
+      setDownloadText(mode === 'browser' && isSiteBrowserModel(next.model)
+        ? (_en ? 'Model loaded and ready.' : '模型已加载完成。')
+        : '');
       setNotice({ kind: 'success', text: mode === 'browser'
-        ? (isCharLstmModelName(next.model)
+        ? (isSiteBrowserModel(next.model)
           ? (_en ? 'Loaded in this page. You can start chatting.' : '模型已在页面里加载，可以开始对话了。')
           : (_en ? 'Model saved to the browser cache; you can chat offline now.' : '模型已保存在浏览器缓存中，可以离线对话。'))
         : (_en ? 'Connected. Settings saved.' : '连接成功，设置已经保存。') });
     } catch (error) {
+      setDownloadProgress(null);
+      setDownloadText('');
       setNotice({ kind: 'error', text: error instanceof Error ? error.message : (_en ? 'Connection failed. Check what you entered and retry.' : '连接失败，请检查填写内容后重试。') });
     } finally {
       setTesting(false);
@@ -587,7 +635,7 @@ export default function AISettingsPage() {
             <div className="ai-current-status" data-motion-reveal>
               <span><CheckCircle2 />{L("已启用")}</span>
               <strong>{config.providerLabel || (_en ? 'AI service' : 'AI 服务')}</strong>
-              <small>{browserRunsInPage ? config.model.replace(/^nyaumae-charlstm-/i, 'NYM ').toUpperCase() : config.model}</small>
+              <small>{browserRunsInPage ? siteModelDisplayName(config.model) : config.model}</small>
             </div>
           )}
         </header>
@@ -692,7 +740,7 @@ export default function AISettingsPage() {
                 })}
               </div>
               <div className="ai-tier-detail">
-                <div><Cpu /><span><small>{L("已选尺寸")}</small><strong>{selectedTier.label}</strong></span></div>
+                <div><Cpu /><span><small>{L("已选尺寸")}</small><strong>{selectedTier.displayName ?? selectedTier.label}</strong></span></div>
                 <div><MemoryStick /><span><small>{L("权重/量化内存估算")}</small><strong>{selectedTier.quantizedMemory}</strong></span></div>
                 <div><Monitor /><span><small>{L("建议设备")}</small><strong>{selectedTier.hardware}</strong></span></div>
                 <p>{selectedTier.description}</p>
@@ -747,7 +795,7 @@ export default function AISettingsPage() {
               ) : (
                 <div className={`ai-browser-install${selectedTier.browserModel ? '' : ' is-model-unavailable'}`}>
                   {!selectedTier.browserModel && <div className="ai-capability-note is-warning"><CircleAlert /><span><strong>{L("此尺寸可以选择")}</strong> {L("浏览器暂时没有对应权重，请切换到“电脑本地”模式运行。")}</span></div>}
-                  <div className="ai-browser-model"><Globe2 /><div><small>{L("将下载到当前浏览器")}</small><strong>{selectedTier.label} · {selectedTier.browserModel ?? (_en ? 'No built-in browser weights' : '暂无内置浏览器权重')}</strong><span>{selectedTier.browserModel
+                  <div className="ai-browser-model"><Globe2 /><div><small>{L("将下载到当前浏览器")}</small><strong>{selectedTier.displayName ?? selectedTier.label} · {selectedTier.browserModel ?? (_en ? 'No built-in browser weights' : '暂无内置浏览器权重')}</strong><span>{selectedTier.browserModel
                     ? (_en ? `${selectedTier.browserDownload} · no API key · chats stay on-device` : `${selectedTier.browserDownload} · 无需 API Key · 对话不离开设备`)
                     : (_en ? 'Switch to "On this computer" mode to run this size.' : '请切换到“电脑本地”模式运行这个尺寸。')}</span></div></div>
                   <div className="ai-browser-facts"><span><Check />{L("刷新页面后仍可使用")}</span><span><Check />{L("模型由浏览器网站数据管理")}</span><span><Check />{L("首次下载需要网络")}</span></div>
@@ -786,7 +834,7 @@ export default function AISettingsPage() {
 
         <div className="ai-main-actions">
           <button type="button" className="ai-button ai-button-secondary" onClick={saveOnly} disabled={testing || !hasUsableKey}><Save />{L("仅保存")}</button>
-          <button type="button" className="ai-button ai-button-primary" data-motion-ripple="true" onClick={() => void saveAndTest()} disabled={testing || !hasUsableKey || (mode === 'browser' && !webGpuReady && !isCharLstmModelName(config.model)) || ollamaModelSelectionNeedsAttention}>{testing ? <LoaderCircle className="is-spinning" data-motion-loop /> : mode === 'browser' ? <Download /> : <Zap />}{testing ? (mode === 'browser' ? (_en ? 'Downloading & loading…' : '正在下载并加载…') : (_en ? 'Connecting…' : '正在连接…')) : mode === 'browser' ? (browserRunsInPage ? (_en ? 'Load this model' : '在页面里加载并启用') : (_en ? 'Download model & enable' : '下载模型并启用')) : (_en ? 'Save & test connection' : '保存并测试连接')}</button>
+          <button type="button" className="ai-button ai-button-primary" data-motion-ripple="true" onClick={() => void saveAndTest()} disabled={testing || !hasUsableKey || (mode === 'browser' && !webGpuReady && !isSiteBrowserModel(config.model)) || ollamaModelSelectionNeedsAttention}>{testing ? <LoaderCircle className="is-spinning" data-motion-loop /> : mode === 'browser' ? <Download /> : <Zap />}{testing ? (mode === 'browser' ? (_en ? 'Downloading & loading…' : '正在下载并加载…') : (_en ? 'Connecting…' : '正在连接…')) : mode === 'browser' ? (browserRunsInPage ? (_en ? 'Load this model' : '在页面里加载并启用') : (_en ? 'Download model & enable' : '下载模型并启用')) : (_en ? 'Save & test connection' : '保存并测试连接')}</button>
           {testing && <button type="button" className="ai-button ai-button-danger" onClick={() => testAbortRef.current?.abort()}><Square />{L("取消连接")}</button>}
         </div>
             </div>

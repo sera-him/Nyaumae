@@ -1,0 +1,16 @@
+
+> my-app@0.0.0 lint
+> eslint .
+
+
+E:\app\src\components\ui\chart.tsx
+  18:4  error  Unexpected control character(s) in regular expression: \x00, \x1f  no-control-regex
+
+E:\app\src\conversation\charlstmRuntime.ts
+  388:7  error  'entry' is never reassigned. Use 'const' instead  prefer-const
+
+E:\app\src\conversation\nyauGptRuntime.ts
+  469:7  error  'entry' is never reassigned. Use 'const' instead  prefer-const
+
+✖ 3 problems (3 errors, 0 warnings)
+

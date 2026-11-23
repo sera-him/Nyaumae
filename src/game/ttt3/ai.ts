@@ -6,7 +6,7 @@ import type { TTT3GameState, TTT3Player, CellValue, Skill } from './types';
 import { Skill as SkillEnum, Profession as ProfessionEnum } from './types';
 import {
   computeFinalProb, placePiece, endTurn, deepCloneState,
-  canUseSkill, getProfCost,
+  canUseSkill, getProfCost, getRodCost,
 } from './engine';
 import { randMod } from './probGen';
 
@@ -19,15 +19,31 @@ export interface AIAction {
   snatch?: boolean;
 }
 
+/** 无合法落子时的兜底：先尝试能改变局面/解除封锁的技能，最后才返回无行动 */
+function fallbackAction(state: TTT3GameState, player: TTT3Player, level: number, moves: number[]): AIAction {
+  if (moves.length > 0) {
+    return { type: 'move', move: aiChooseMove(state, player, level) };
+  }
+  const openers: Skill[] = [
+    SkillEnum.GRID_REWRITE,
+    SkillEnum.ROLLING_THUNDER,
+    SkillEnum.SP_SIPHON,
+    SkillEnum.SKIP_PROTOCOL,
+    SkillEnum.CAPACITOR,
+  ];
+  for (const sk of openers) {
+    if (canUseSkill(state, sk, player).ok) {
+      return { type: 'skill', skill: sk };
+    }
+  }
+  return { type: 'move', move: -1 };
+}
+
 /** AI 决定本回合动作 */
 export function aiDecideAction(state: TTT3GameState, player: TTT3Player, level: number): AIAction {
   const moves = getLegalMoves(state, player);
   if (moves.length === 0) {
-    // Grid Rewrite 封锁中且无解锁格子：尝试解除封锁
-    if (state.gridRewriteActive[player] && canUseSkill(state, SkillEnum.GRID_REWRITE, player).ok) {
-      return { type: 'skill', skill: SkillEnum.GRID_REWRITE };
-    }
-    return { type: 'move', move: -1 };
+    return fallbackAction(state, player, level, moves);
   }
 
   // 如果恐惧中，只能落子
@@ -64,7 +80,7 @@ export function aiDecideAction(state: TTT3GameState, player: TTT3Player, level: 
   if (level >= 2 && state.sp[player] >= state.maxSp[player] - 3 && state.sp[player] >= 10 && state.availableRods[player] < 10) {
     const needed = 10 - state.availableRods[player];
     const toBuy = Math.min(needed, Math.floor(state.sp[player] / 2));
-    if (toBuy >= 3) {
+    if (toBuy >= 3 && state.sp[player] >= getRodCost(toBuy)) {
       return { type: 'skill', skill: SkillEnum.BUY_ROD, params: { qty: toBuy } };
     }
   }
@@ -80,13 +96,28 @@ export function aiDecideAction(state: TTT3GameState, player: TTT3Player, level: 
   }
 
   // 根据等级选择技能策略
+  let action: AIAction;
   if (level === 1) {
-    return aiLv1SkillOrMove(state, player, moves);
+    action = aiLv1SkillOrMove(state, player, moves);
   } else if (level === 2) {
-    return aiLv2SkillOrMove(state, player, moves);
+    action = aiLv2SkillOrMove(state, player, moves);
   } else {
-    return aiLv3SkillOrMove(state, player, moves);
+    action = aiLv3SkillOrMove(state, player, moves);
   }
+
+  // 安全网：选中的技能若已不可用（费用/次数/透支上限等），回退到落子或 opener，
+  // 避免反复选中失效技能导致回合空转（P0-1）。
+  if (action.type === 'skill' && action.skill !== undefined) {
+    let available = canUseSkill(state, action.skill, player).ok;
+    if (available && action.skill === SkillEnum.BUY_ROD) {
+      const qty = (action.params?.qty as number) ?? 1;
+      available = state.sp[player] >= getRodCost(qty);
+    }
+    if (!available) {
+      return fallbackAction(state, player, level, moves);
+    }
+  }
+  return action;
 }
 
 /** AI 考虑购买职业 */

@@ -137,8 +137,8 @@ export default function CatMachine() {
 
   const event = EVENTS[((round - 1) * 5) % EVENTS.length];
   const isArrangePhase = phase === 'arrange';
-  const treatDrawerLevel = moduleLevel(modules, 'treat-drawer');
-  const extraMovePrice = Math.max(1, 4 - treatDrawerLevel);
+  // 文案（零食暗格）明确承诺：购买额外猫爪只需 2 鱼干，价格固定为 2，不随模块等级浮动。
+  const extraMovePrice = 2;
   const goldReady = energy >= 100;
   const shopLevel = getShopLevel(score);
   const currentRank = getRank(shopLevel);

@@ -113,8 +113,12 @@ function createGame(role: Role, presetKey: PresetKey): GameState {
         turn: 0,
         side: 'system',
         text: role === 'mouse'
-          ? '小满把指尖悬在停车场上空：“我们来玩抓小人！你跑，我轻轻地抓。”'
-          : '喵呜在石灰格子里缩了缩：“那……你数到一，就开始啦。”',
+          ? (logIsEn()
+            ? 'Manman holds her fingertip over the lot: "Let\'s play catch-you! You run, and I\'ll tap you gently."'
+            : '小满把指尖悬在停车场上空：“我们来玩抓小人！你跑，我轻轻地抓。”')
+          : (logIsEn()
+            ? 'Mew-mew huddles on the lime grid: "Okay… count to one, then we start."'
+            : '喵呜在石灰格子里缩了缩：“那……你数到一，就开始啦。”'),
       },
     ],
     nextLogId: 2,
@@ -130,6 +134,9 @@ function appendLog(state: GameState, side: LogEntry['side'], text: string): Game
 }
 
 const coordLabel = (p: Point) => `${String.fromCharCode(65 + p.x)}${p.y + 1}`;
+
+/** 日志在写入时按当前 locale 生成句子；L() 只做词典替换，整句中文在 EN 下会原样回退。 */
+const logIsEn = () => getLocale() === 'en';
 
 /** 喵呜的普通移动：1 格正交；冲刺：直线 2 格（中途格也必须可走）。 */
 function mouseMoveOptions(state: GameState): MoveOption[] {
@@ -262,8 +269,12 @@ function resolveGiantMove(state: GameState, option: MoveOption): GameState {
     next,
     'giant',
     caught
-      ? `小满的指尖轻轻落在 ${coordLabel(option.target)}——正好碰到你。`
-      : `小满的指尖落在 ${coordLabel(option.target)}，地面轻轻震了一下。`,
+      ? (logIsEn()
+        ? `Manman's fingertip lands on ${coordLabel(option.target)} — right on you.`
+        : `小满的指尖轻轻落在 ${coordLabel(option.target)}——正好碰到你。`)
+      : (logIsEn()
+        ? `Manman's fingertip lands on ${coordLabel(option.target)}; the ground gives a soft thud.`
+        : `小满的指尖落在 ${coordLabel(option.target)}，地面轻轻震了一下。`),
   );
   if (caught) {
     return {
@@ -279,13 +290,19 @@ function resolveGiantMove(state: GameState, option: MoveOption): GameState {
 }
 
 function resolveMouseMove(state: GameState, option: MoveOption): GameState {
-  const dashNote = option.dash ? '（冲刺！）' : '';
+  const dashNote = option.dash ? (logIsEn() ? ' (dash!)' : '（冲刺！）') : '';
   let next: GameState = {
     ...state,
     mouse: option.target,
     dashesLeft: state.dashesLeft - (option.dash ? 1 : 0),
   };
-  next = appendLog(next, 'mouse', `喵呜${dashNote}跑到了 ${coordLabel(option.target)}。`);
+  next = appendLog(
+    next,
+    'mouse',
+    logIsEn()
+      ? `Mew-mew scurries to ${coordLabel(option.target)}${dashNote}.`
+      : `喵呜${dashNote}跑到了 ${coordLabel(option.target)}。`,
+  );
   // 这里的「踏上指尖格即被抓」永远不会触发：mouseMoveOptions 在生成走法时
   // 已经用 same(target, state.giant) 过滤掉了小满所在格（冲刺的中间格同样过滤），
   // 所以 option.target 必定不等于 state.giant。
@@ -396,14 +413,32 @@ export default function GiantCatch() {
       if (!playerIsMouse && !pendingGiantTurn) {
         const option = aiMouseMove(current);
         if (!option) {
-          const stalled = appendLog(current, 'system', '喵呜被围住了，只能停在原地。');
+          const stalled = appendLog(current, 'system', _en ? 'Mew-mew is surrounded; it has to stay put.' : '喵呜被围住了，只能停在原地。');
           return { ...stalled, turn: stalled.turn + 1 };
         }
         return resolveMouseMove(current, option);
       }
       return current;
     });
-  }, [pendingGiantTurn, playerIsMouse]);
+  }, [pendingGiantTurn, playerIsMouse, _en]);
+
+  // 玩家操控喵呜且当前是自己回合、却找不到任何合法目标格：被围住。
+  // 与 AI 侧「被围住只能原地」兜底对齐，只解锁回合推进，不改判胜负。
+  const mouseTrapped = playerIsMouse && !pendingGiantTurn && mouseOptions.length === 0;
+
+  const skipMouseTurn = useCallback(() => {
+    setState((current) => {
+      if (current.phase !== 'playing') return current;
+      if (!playerIsMouse || pendingGiantTurn) return current;
+      if (mouseMoveOptions(current).length > 0) return current;
+      const stalled = appendLog(
+        current,
+        'system',
+        _en ? 'You are surrounded; stay in place this turn.' : '被围住了：只能停在原地。',
+      );
+      return { ...stalled, turn: stalled.turn + 1 };
+    });
+  }, [pendingGiantTurn, playerIsMouse, _en]);
 
   const statusText = state.phase === 'ended'
     ? (state.outcome === 'caught'
@@ -414,14 +449,16 @@ export default function GiantCatch() {
         ? (_en ? "Manman's turn — hold your breath…" : '小满的回合：屏住呼吸——')
         : (_en ? 'Your turn: pick a fingertip landing spot' : '你的回合：选择指尖落点'))
       : (playerIsMouse
-        ? (_en ? 'Your turn: run!' : '你的回合：跑！')
+        ? (mouseTrapped
+          ? (_en ? 'Surrounded — no open square; stay put this turn.' : '被围住了：没有可走的格子，只能停留本回合。')
+          : (_en ? 'Your turn: run!' : '你的回合：跑！'))
         : (_en ? "Mew-mew's turn: it's hunting for a gap…" : '喵呜的回合：它正在找空隙——'));
 
   return (
     <section className="giant-catch" aria-label={L("大人国抓小游戏")}>
       <header className="gc-hero">
         <div>
-          <div className="gc-kicker"><Sparkles size={13} /> {L("GIANT &amp; TINY · 停车场 · 石灰格子")}</div>
+          <div className="gc-kicker"><Sparkles size={13} /> {L("GIANT & TINY · 停车场 · 石灰格子")}</div>
           <h2>{L("大人国抓小人")}</h2>
           <p>{L("小满把停车场的石灰格子当成棋盘，用一根手指轻轻地“抓”你。撑过限定回合，或者被她碰到——都是这个下午的一部分。")}</p>
         </div>
@@ -496,6 +533,9 @@ export default function GiantCatch() {
           )}
           {playerIsMouse && state.phase === 'playing' && pendingGiantTurn && (
             <button type="button" className="gc-primary-button" onClick={passTurn}>{L("让小满伸手指")}</button>
+          )}
+          {mouseTrapped && state.phase === 'playing' && (
+            <button type="button" className="gc-primary-button" onClick={skipMouseTurn}>{_en ? 'Stay put this turn' : '停留本回合（跳过）'}</button>
           )}
         </div>
 

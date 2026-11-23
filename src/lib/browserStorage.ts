@@ -56,17 +56,35 @@ function createIssue(area: BrowserStorageArea, code: BrowserStorageIssueCode, ke
   return { area, code, key, message: issueMessage(code) };
 }
 
+function issueToken(issue: BrowserStorageIssue): string {
+  return `${issue.area}:${issue.code}:${issue.key}`;
+}
+
 function emitIssue(issue: BrowserStorageIssue): void {
   latestIssue = issue;
   if (typeof window === 'undefined') return;
-  const token = `${issue.area}:${issue.code}:${issue.key}`;
-  if (emittedIssues.has(token)) return;
-  emittedIssues.add(token);
+  // STORE-009: quota-exceeded is re-raised on every failure so another
+  // refilled write attempt still surfaces; other codes keep per-session dedup
+  // until the user dismisses the notice (see dismissBrowserStorageIssue).
+  if (issue.code !== 'quota-exceeded') {
+    const token = issueToken(issue);
+    if (emittedIssues.has(token)) return;
+    emittedIssues.add(token);
+  }
   window.dispatchEvent(new CustomEvent<BrowserStorageIssue>(BROWSER_STORAGE_ISSUE_EVENT, { detail: issue }));
 }
 
 export function getLatestBrowserStorageIssue(): BrowserStorageIssue | null {
   return latestIssue;
+}
+
+/** STORE-009: drop the dedup mark for a dismissed notice so the next recurrence reminds again. */
+export function dismissBrowserStorageIssue(issue: BrowserStorageIssue | null): void {
+  if (!issue) return;
+  emittedIssues.delete(issueToken(issue));
+  if (latestIssue && issueToken(latestIssue) === issueToken(issue)) {
+    latestIssue = null;
+  }
 }
 
 function isQuotaError(error: unknown): boolean {

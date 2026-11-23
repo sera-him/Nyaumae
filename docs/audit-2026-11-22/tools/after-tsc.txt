@@ -1,0 +1,3 @@
+src/lib/translations/manualExtra.ts(549,3): error TS1117: An object literal cannot have multiple properties with the same name.
+src/sections/FractalEcho.tsx(218,40): error TS2741: Property 'en' is missing in type '{ controller: Controller; }' but required in type '{ controller: Controller; en: boolean; }'.
+src/stores/chessStore.ts(210,7): error TS1117: An object literal cannot have multiple properties with the same name.

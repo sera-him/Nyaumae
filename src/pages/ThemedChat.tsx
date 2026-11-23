@@ -16,7 +16,7 @@ import { LEVEL_RULES, levelSystem } from '@/conversation/levelSystem';
 import { memoryManager } from '@/conversation/memoryManager';
 import { maskSecret } from '@/conversation/privacy';
 import { conversationRepository } from '@/conversation/storage';
-import { preloadCharLstmModel } from '@/conversation/charlstmRuntime';
+import { isSiteBrowserModel, preloadSiteModel, siteModelDisplayName } from '@/conversation/siteModels';
 import type {
   Citation, Conversation, ConversationMode, Message, MessageStatus,
 } from '@/conversation/types';
@@ -98,7 +98,7 @@ interface ChatDeepLink {
 }
 
 function displayModelName(model: string): string {
-  return /^nyaumae-charlstm-/i.test(model) ? model.replace(/^nyaumae-charlstm-/i, 'NYM ').toUpperCase() : model;
+  return siteModelDisplayName(model);
 }
 
 function readChatDeepLink(search: string): ChatDeepLink {
@@ -244,6 +244,12 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
   const controlsRef = useRef<HTMLElement | null>(null);
   const controlsButtonRef = useRef<HTMLButtonElement | null>(null);
   const composerRef = useRef<HTMLTextAreaElement | null>(null);
+  const selectedIdRef = useRef(selectedId);
+  const isGeneratingRef = useRef(isGenerating);
+  const atBottomRef = useRef(true);
+  const dialogRef = useRef<HTMLElement | null>(null);
+  const dialogTriggerRef = useRef<HTMLElement | null>(null);
+  const dialogInputRef = useRef<HTMLInputElement | null>(null);
   const consumedDeepLinkRef = useRef('');
 
   const selectedConversation = conversations.find((conversation) => conversation.id === selectedId);
@@ -287,6 +293,32 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
     return nextId;
   };
 
+  const refreshRef = useRef(refresh);
+  useEffect(() => {
+    refreshRef.current = refresh;
+  });
+  useEffect(() => {
+    selectedIdRef.current = selectedId;
+  }, [selectedId]);
+  useEffect(() => {
+    isGeneratingRef.current = isGenerating;
+  }, [isGenerating]);
+
+  // STORE-003：其它标签页改了会话后，仓库通知监听者，页面重读列表与消息。
+  // 订阅只在挂载时建立一次；回调走 ref 取最新 refresh，避免闭包旧状态。
+  // 生成中跳过整页重读，避免流式 token 的本地提交把消息列表刷成半成品副本。
+  useEffect(() => {
+    const refreshLatest = () => {
+      if (isGeneratingRef.current) return;
+      refreshRef.current();
+    };
+    const engine = conversationEngine as unknown as { subscribe?: (listener: () => void) => () => void };
+    const unsubscribe = typeof engine.subscribe === 'function'
+      ? engine.subscribe(refreshLatest)
+      : conversationRepository.subscribe(refreshLatest);
+    return () => unsubscribe();
+  }, []);
+
   useEffect(() => {
     queueMicrotask(() => {
       const existing = conversationEngine.listConversations();
@@ -316,10 +348,10 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
    */
   useEffect(() => {
     const config = conversationRepository.getAiConfig();
-    if (!config.enabled || config.provider !== 'browser' || !config.model.startsWith('nyaumae-charlstm-')) {
+    if (!config.enabled || config.provider !== 'browser' || !isSiteBrowserModel(config.model)) {
       return undefined;
     }
-    const id = window.setTimeout(() => preloadCharLstmModel(config.model), 600);
+    const id = window.setTimeout(() => preloadSiteModel(config.model), 600);
     return () => window.clearTimeout(id);
   }, []);
 
@@ -400,9 +432,23 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
 
   useEffect(() => {
     const chatScroll = chatScrollRef.current;
-    if (!chatScroll) return;
+    if (!chatScroll || !atBottomRef.current) return;
     chatScroll.scrollTo({ top: chatScroll.scrollHeight, behavior: 'smooth' });
   }, [messages, streamingText]);
+
+  // 记录用户是否贴底：只有贴底时新消息 / 流式 token 才自动跟随到底部；
+  // 上滑阅读历史期间不强制拽回。
+  useEffect(() => {
+    const chatScroll = chatScrollRef.current;
+    if (!chatScroll) return undefined;
+    const updateAtBottom = () => {
+      const distance = chatScroll.scrollHeight - chatScroll.scrollTop - chatScroll.clientHeight;
+      atBottomRef.current = distance <= 80;
+    };
+    updateAtBottom();
+    chatScroll.addEventListener('scroll', updateAtBottom);
+    return () => chatScroll.removeEventListener('scroll', updateAtBottom);
+  }, []);
 
   useEffect(() => {
     if (!selectedId) return;
@@ -517,24 +563,53 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
     return () => document.removeEventListener('mousedown', closeOnOutsideClick);
   }, [showControls]);
 
+  /** 中断进行中的流式请求并复位共享流式状态，避免跨会话串扰。 */
+  const abortActiveStream = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setIsGenerating(false);
+    setStreamingText('');
+    resetStreamTail();
+  };
+
+  /** 切换/新建会话前先把防抖窗口内的当前输入落盘，避免丢字。 */
+  const flushDraft = (): Record<string, string> => {
+    if (!selectedId) return drafts;
+    const nextDrafts = { ...drafts, [selectedId]: input };
+    if (!input) delete nextDrafts[selectedId];
+    setDrafts(nextDrafts);
+    writeLocalValue(CHAT_DRAFTS_KEY, JSON.stringify(nextDrafts));
+    return nextDrafts;
+  };
+
   const selectConversation = (id: string) => {
     if (id === selectedId) {
       if (window.innerWidth <= 820) setSidebarOpen(false);
       return;
     }
+    abortActiveStream();
+    const nextDrafts = flushDraft();
     setSelectedId(id);
     const nextMessages = conversationEngine.getMessages(id);
     setMessages(nextMessages);
     restoreInspector(nextMessages);
     setEditingId('');
-    setInput(drafts[id] ?? '');
+    setInput(nextDrafts[id] ?? '');
     setNotice('');
     setShowControls(false);
     setShowContext(false);
+    setShowStickers(false);
+    atBottomRef.current = true;
     if (window.innerWidth <= 820) setSidebarOpen(false);
   };
 
   const newConversation = () => {
+    abortActiveStream();
+    flushDraft();
+    setConfirmation(null);
+    setShowStickers(false);
+    setShowControls(false);
+    setShowContext(false);
     const created = conversationEngine.createConversation({
       mode: activeMode,
       characterId: selectedCharacter || undefined,
@@ -543,7 +618,7 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
     refresh(created.id);
     setEditingId('');
     setInput('');
-    setShowControls(false);
+    atBottomRef.current = true;
     window.setTimeout(() => composerRef.current?.focus(), 0);
     if (window.innerWidth <= 820) setSidebarOpen(false);
   };
@@ -562,11 +637,16 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
     if (!selectedConversation || !confirmation) return;
     if (confirmation.type === 'rename') {
       const title = confirmation.value.trim();
-      if (!title) return;
+      if (!title) {
+        setNotice('名称不能为空或全为空格。');
+        dialogInputRef.current?.focus();
+        return;
+      }
       conversationRepository.updateConversation(selectedConversation.id, { title: title.slice(0, 80) });
       refresh(selectedConversation.id);
       setNotice('对话名称已更新。');
     } else if (confirmation.type === 'delete') {
+      abortActiveStream();
       const deletedId = selectedConversation.id;
       conversationRepository.softDeleteConversation(deletedId);
       const nextDrafts = { ...drafts };
@@ -575,12 +655,14 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
       writeLocalValue(CHAT_DRAFTS_KEY, JSON.stringify(nextDrafts));
       const nextId = refresh();
       setInput(nextDrafts[nextId] ?? '');
+      atBottomRef.current = true;
       setNotice('对话已移到本机回收状态。');
     } else {
       conversationEngine.clearConversationContext(selectedConversation.id);
       refresh(selectedConversation.id);
       setCitations([]);
       setMemoryIds([]);
+      atBottomRef.current = true;
       setNotice('会话上下文已清空。');
     }
     setConfirmation(null);
@@ -627,12 +709,24 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
   const send = async (event?: FormEvent, explicitContent?: string) => {
     event?.preventDefault();
     const content = (explicitContent ?? input).trim();
-    if (!content || !selectedConversation || isGenerating) return;
+    if (!content || isGenerating) return;
     if (activeMode === 'character' && !selectedCharacter) {
       setShowControls(true);
       setNotice('请先在对话设置中选择一位角色。');
       return;
     }
+    let conversation = selectedConversation;
+    if (!conversation) {
+      // 空会话态（如刚删完全部对话）：先自动建会话再发送，避免静默忽略。
+      conversation = conversationEngine.createConversation({
+        mode: activeMode,
+        characterId: selectedCharacter || undefined,
+        title: activeMode === 'nctb-proctor' ? NCTB_PROCTOR_TITLE : '新对话',
+      });
+      refresh(conversation.id);
+    }
+    const conversationId = conversation.id;
+    const conversationModel = conversation.model ?? undefined;
     setInput('');
     setNotice('');
     setStreamingText('');
@@ -642,15 +736,17 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
     abortRef.current = controller;
     try {
       const result = await conversationEngine.sendMessage({
-        conversationId: selectedConversation.id,
+        conversationId,
         content,
-        model: selectedConversation.model ?? undefined,
+        model: conversationModel,
         characterId: selectedCharacter || undefined,
         pageContext: { route: location.pathname, title: document.title, section: activeMode },
         replaceMessageId: editingId || undefined,
         signal: controller.signal,
         onToken: (_token, accumulated) => handleStreamToken(accumulated),
       });
+      // 请求 settle 后按当前会话 id 校验：已切走/新建/删除时，旧结果不得回写新会话。
+      if (selectedIdRef.current !== conversationId) return;
       setCitations(result.context.citations);
       setMemoryIds(result.context.memoryIds);
       if (result.assistantMessage.status === 'failed') setNotice(result.assistantMessage.content);
@@ -658,13 +754,15 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
       setEditingId('');
       setStreamingText('');
       resetStreamTail();
-      refresh(selectedConversation.id);
+      refresh(conversationId);
     } catch (error) {
+      if (selectedIdRef.current !== conversationId) return;
       setNotice(error instanceof Error ? error.message : '发送失败。');
       setInput(content);
     } finally {
-      abortRef.current = null;
+      if (abortRef.current === controller) abortRef.current = null;
       setIsGenerating(false);
+      composerRef.current?.focus();
     }
   };
 
@@ -727,14 +825,16 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
     resetStreamTail();
     const controller = new AbortController();
     abortRef.current = controller;
+    const conversationId = selectedConversation.id;
     try {
-      const result = await conversationEngine.regenerateLatest(selectedConversation.id, {
+      const result = await conversationEngine.regenerateLatest(conversationId, {
         characterId: selectedCharacter || undefined,
         model: selectedConversation.model ?? undefined,
         pageContext: { route: location.pathname, title: document.title, section: activeMode },
         signal: controller.signal,
         onToken: (_token, accumulated) => handleStreamToken(accumulated),
       });
+      if (selectedIdRef.current !== conversationId) return;
       if (result) {
         setCitations(result.context.citations);
         setMemoryIds(result.context.memoryIds);
@@ -743,11 +843,12 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
       }
       setStreamingText('');
       resetStreamTail();
-      refresh(selectedConversation.id);
+      refresh(conversationId);
     } catch (error) {
+      if (selectedIdRef.current !== conversationId) return;
       setNotice(error instanceof Error ? error.message : '重新生成失败。');
     } finally {
-      abortRef.current = null;
+      if (abortRef.current === controller) abortRef.current = null;
       setIsGenerating(false);
     }
   };
@@ -768,6 +869,9 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLocaleLowerCase() === 'k') {
         event.preventDefault();
+        setConfirmation(null);
+        setShowStickers(false);
+        setShowControls(false);
         newConversation();
         return;
       }
@@ -781,6 +885,46 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   });
+
+  // CHAT-007：确认对话框焦点陷阱——打开时聚焦首个控件，Tab 循环留在弹窗内，关闭后归还触发元素焦点。
+  const dialogOpen = confirmation !== null;
+  useEffect(() => {
+    if (!dialogOpen) return undefined;
+    const dialog = dialogRef.current;
+    const previousActive = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialogTriggerRef.current = previousActive;
+    const focusableNodes = (): HTMLElement[] => Array.from(
+      dialog?.querySelectorAll<HTMLElement>('button, input, select, textarea, a[href]') ?? [],
+    ).filter((node) => !node.hasAttribute('disabled'));
+    if (confirmation?.type === 'rename') {
+      dialogInputRef.current?.focus();
+    } else {
+      focusableNodes()[0]?.focus();
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab' || !dialog) return;
+      const nodes = focusableNodes();
+      if (nodes.length === 0) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    dialog?.addEventListener('keydown', onKeyDown);
+    return () => {
+      dialog?.removeEventListener('keydown', onKeyDown);
+      const trigger = dialogTriggerRef.current;
+      if (trigger && document.contains(trigger)) trigger.focus();
+      dialogTriggerRef.current = null;
+    };
+    // 弹窗打开期间类型不变；仅按开关状态建立/拆除陷阱。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dialogOpen]);
 
   const memoryRecords = memoryIds
     .map((id) => memoryManager.getSource(id).memory)
@@ -830,7 +974,9 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
               <MessageCircle /><b>{conversation.title}</b><small>{formatTime(conversation.updatedAt)}</small>
             </button>
           ))}
-          {visibleConversations.length === 0 && <small className="original-chat-empty">{L("没有匹配的对话")}</small>}
+          {!isHydrated
+            ? <small className="original-chat-empty">{L("正在加载对话…")}</small>
+            : visibleConversations.length === 0 && <small className="original-chat-empty">{L("没有匹配的对话")}</small>}
         </div>
         <div className={`${p}-voyage-card`}>
           <div><Compass /><span>{LEVEL_NAMES[profile.aiLevel] ?? '世界探索'}</span><strong>{L("旅程等级 ")}{profile.aiLevel}</strong></div>
@@ -886,7 +1032,15 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
         <section ref={chatScrollRef} className={`${p}-chat-scroll`} aria-label={L("消息记录")} tabIndex={0}>
         <div className={`${p}-conversation`} aria-live="polite">
           <div className={`${p}-date`}>{L("今天 · 在这里安心地聊聊吧")}</div>
-          {messages.length === 0 && (
+          {!isHydrated && (
+            <article className={`${p}-message`}>
+              <div className={`${p}-avatar`}><Sparkles /></div>
+              <div className={`${p}-message-content`}>
+                <div className={`${p}-bubble`}><p>{L("正在加载对话…")}</p></div>
+              </div>
+            </article>
+          )}
+          {messages.length === 0 && isHydrated && (
             <article className={`${p}-message`}>
               <div className={`${p}-avatar`}><Sparkles /></div>
               <div className={`${p}-message-content`}>
@@ -1000,11 +1154,11 @@ export default function ThemedChat({ theme }: ThemedChatProps) {
       {confirmation && <div className="original-chat-dialog-backdrop" role="presentation" onMouseDown={(event) => {
         if (event.currentTarget === event.target) setConfirmation(null);
       }}>
-        <section className="original-chat-dialog" role="dialog" aria-modal="true" aria-labelledby="chat-dialog-title">
+        <section ref={dialogRef} className="original-chat-dialog" role="dialog" aria-modal="true" aria-labelledby="chat-dialog-title">
           <header><div className={confirmation.type === 'rename' ? '' : 'is-danger'}>{confirmation.type === 'rename' ? <Edit3 /> : <Trash2 />}</div><button type="button" onClick={() => setConfirmation(null)} aria-label={L("关闭")}><X /></button></header>
           <h2 id="chat-dialog-title">{confirmationTitle}</h2>
           {confirmation.type === 'rename'
-            ? <><p>{L("取一个方便回看的名字，最多 80 个字符。")}</p><input autoFocus value={confirmation.value} maxLength={80} onChange={(event) => setConfirmation({ type: 'rename', value: event.target.value })} onKeyDown={(event) => {
+            ? <><p>{L("取一个方便回看的名字，最多 80 个字符。")}</p><input ref={dialogInputRef} autoFocus value={confirmation.value} maxLength={80} onChange={(event) => setConfirmation({ type: 'rename', value: event.target.value })} onKeyDown={(event) => {
               if (event.key === 'Enter') confirmAction();
             }} aria-label={L("对话名称")} /></>
             : <p>{confirmation.type === 'delete' ? '这段对话会从列表中移除，但底层仍保留为可恢复状态。' : '当前消息、摘要和会话级记忆会被清除；全局与角色长期记忆不受影响。'}</p>}

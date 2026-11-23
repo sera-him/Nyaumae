@@ -14,6 +14,7 @@ import { roundTo5 } from '@/game/ttt3/probGen';
 import type { Skill as GameSkill } from '@/game/ttt3/types';
 import {
   canUseSkill, getSkillCost, getProfCost, hasProf, getRodCost, isSkillOncePerTurn,
+  computeDisplayProb,
 } from '@/game/ttt3/engine';
 import {
   professions as profData,
@@ -200,8 +201,10 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
     makeMove, activeSkill, setActiveSkill, executeSkill,
     showProfShop, setShowProfShop,
     buyProf, forgetProf,
-    isHumanTurn, getControllerLabel,
+    isHumanTurn, getControllerLabel, getStallReason,
   } = store;
+
+  const stallReason = getStallReason();
 
   const [buyRodQty, setBuyRodQty] = useState(1);
   const [skillModal, setSkillModal] = useState<{ open: boolean; skill: GameSkill | null }>({ open: false, skill: null });
@@ -225,6 +228,8 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
   // AI 自动回合
   useEffect(() => {
     if (phase !== 'playing' || isHuman) return;
+    // 双方均无合法行动：不再排程空转，由横幅给出可见提示与重开入口（P2-6）
+    if (getStallReason()) return;
     const ctrl = player === 0 ? gameState.controllerO : gameState.controllerX;
     if (ctrl < 1 || ctrl > 3) return;
 
@@ -243,10 +248,11 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
           makeMove(action.move);
         }
       }
+      // move === -1：无合法行动，静默不动作由 stallReason 横幅兜底，不再空转
     }, 600);
 
     return () => clearTimeout(timer);
-  }, [gameState.currentPlayer, phase, isHuman, player, gameState.controllerO, gameState.controllerX, gameState, makeMove, executeSkill, buyProf]);
+  }, [gameState.currentPlayer, phase, isHuman, player, gameState.controllerO, gameState.controllerX, gameState, makeMove, executeSkill, buyProf, getStallReason]);
 
   if (phase === 'menu') {
     return (
@@ -330,6 +336,38 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
           </button>
         </div>
       </div>
+
+      {/* 无合法行动兜底横幅（P2-6）：如实描述现状，不承诺自动判平，提供重开入口 */}
+      {stallReason && (
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+            <div className="flex-1 min-w-0">
+              <h4 className="text-sm font-bold text-amber-300 mb-1">{s('无合法行动')}</h4>
+              <p className="text-xs text-nc-text-secondary leading-relaxed">{s(stallReason)}</p>
+            </div>
+          </div>
+          <div className="flex gap-2 mt-3">
+            <button
+              type="button"
+              onClick={() => {
+                if (confirmAction({ title: '重新开始技能井字棋？', consequence: '当前棋盘、回合、技能与双方资源都会重置。' })) restartWithSameSettings();
+              }}
+              className="px-4 py-2 rounded-lg font-bold text-white bg-nc-violet hover:bg-violet-500 transition-all flex items-center gap-2 text-xs"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              {s('重新开始')}
+            </button>
+            <button
+              type="button"
+              onClick={resetGame}
+              className="px-4 py-2 rounded-lg font-medium text-nc-text border border-nc-violet/20 hover:border-nc-violet/40 transition-all text-xs"
+            >
+              {s('返回菜单')}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* SP Panels */}
       <div className="grid grid-cols-2 gap-3">
@@ -508,7 +546,7 @@ function Board({
       <div className="grid grid-cols-3 gap-2 max-w-[360px] mx-auto">
         {Array.from({ length: 9 }, (_, physicalPos) => {
           const cellValue = gameState.board[physicalPos];
-          const displayProb = gameState.displayR[physicalPos];
+          const displayProb = computeDisplayProb(gameState, currentPlayer, physicalPos);
           const isSealed = gameState.spatialSealPos === physicalPos;
           const isMazeBlocked = !!(gameState.mindMaze[currentPlayer] > 0 &&
             gameState.mazeAllowed[currentPlayer] &&
@@ -722,6 +760,7 @@ function SkillBar({
 
             const btn = (
               <button
+                disabled={!check.ok}
                 onClick={() => {
                   if (!check.ok) return;
                   if (needsInput) {
@@ -808,6 +847,9 @@ function SkillParamModal({
 
   // Buy Rod
   if (skill === SkillEnum.BUY_ROD) {
+    const rodQty = Math.max(1, buyRodQty);
+    const rodCost = getRodCost(rodQty);
+    const rodAffordable = gameState.sp[player] >= rodCost;
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={onClose}>
         <div className="bg-nc-bg-secondary border border-nc-violet/20 rounded-xl p-5 max-w-[240px] w-full mx-4" onClick={(e) => e.stopPropagation()}>
@@ -817,8 +859,9 @@ function SkillParamModal({
               {buyRodQty}
             </div>
             <div className="text-[10px] text-nc-text-muted text-right leading-tight">
-              <div>{s('Cost')}: {getRodCost(buyRodQty)} SP</div>
+              <div>{s('Cost')}: {rodCost} SP</div>
               <div>{s('Have')}: {gameState.sp[player]} SP</div>
+              {!rodAffordable && <div className="text-red-400">{s('SP 不足')}</div>}
             </div>
           </div>
           <div className="grid grid-cols-3 gap-1.5 mb-3">
@@ -830,8 +873,10 @@ function SkillParamModal({
               className="h-9 rounded bg-nc-violet/15 hover:bg-nc-violet/25 text-xs text-nc-text flex items-center justify-center">←</button>
             <button onClick={() => setBuyRodQty(q => q.toString().length < 5 ? q * 10 : q)}
               className="h-9 rounded bg-nc-violet/15 hover:bg-nc-violet/25 text-xs text-nc-text flex items-center justify-center">0</button>
-            <button onClick={() => { onConfirm({ qty: Math.max(1, buyRodQty) }); onClose(); }}
-              className="h-9 rounded bg-green-500/20 hover:bg-green-500/30 text-xs text-green-400 flex items-center justify-center font-bold">OK</button>
+            <button
+              disabled={!rodAffordable}
+              onClick={() => { if (rodAffordable) { onConfirm({ qty: rodQty }); onClose(); } }}
+              className="h-9 rounded bg-green-500/20 hover:bg-green-500/30 text-xs text-green-400 flex items-center justify-center font-bold disabled:opacity-30 disabled:cursor-not-allowed">OK</button>
           </div>
           <button onClick={onClose} className="w-full py-1.5 rounded-lg text-[10px] text-nc-text-muted hover:text-nc-text border border-nc-violet/10 hover:border-nc-violet/20 transition-all">Cancel</button>
         </div>

@@ -1,0 +1,3769 @@
+[
+  {
+    "slug": "home",
+    "path": "/",
+    "status": 200,
+    "respErr": null,
+    "title": "Neural Connection — nyaumæ 的故事宇宙",
+    "metaDesc": "由 nyaumæ 创作的故事宇宙，收录长篇故事、角色档案、世界观设定、可玩游戏、数学实验与创作工具。",
+    "textLen": 1248,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 主页 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 ✦ 移动指针唤醒星尘 · 点击生成新粒子 01 AURORA ATLAS / 由意",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": [],
+    "shot": "shots/eng-home.png",
+    "resources": [
+      {
+        "name": "/@vite/client",
+        "initiatorType": "script",
+        "encodedBodySize": 178940,
+        "decodedBodySize": 178940,
+        "transferSize": 179240,
+        "duration": 40
+      },
+      {
+        "name": "/fonts.css",
+        "initiatorType": "link",
+        "encodedBodySize": 737020,
+        "decodedBodySize": 737020,
+        "transferSize": 737320,
+        "duration": 220
+      },
+      {
+        "name": "/optimized/hero-bg-1280.avif",
+        "initiatorType": "link",
+        "encodedBodySize": 67349,
+        "decodedBodySize": 67349,
+        "transferSize": 67649,
+        "duration": 132
+      },
+      {
+        "name": "/src/main.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 5195,
+        "decodedBodySize": 5195,
+        "transferSize": 5495,
+        "duration": 52
+      },
+      {
+        "name": "/@react-refresh",
+        "initiatorType": "script",
+        "encodedBodySize": 111894,
+        "decodedBodySize": 111894,
+        "transferSize": 112194,
+        "duration": 78
+      },
+      {
+        "name": "/node_modules/vite/dist/client/env.mjs",
+        "initiatorType": "script",
+        "encodedBodySize": 3478,
+        "decodedBodySize": 3478,
+        "transferSize": 3778,
+        "duration": 47
+      },
+      {
+        "name": "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 12785,
+        "decodedBodySize": 12785,
+        "transferSize": 13085,
+        "duration": 37
+      },
+      {
+        "name": "/node_modules/.vite/deps/react-dom_client.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 1113340,
+        "decodedBodySize": 1113340,
+        "transferSize": 1113640,
+        "duration": 57
+      },
+      {
+        "name": "/node_modules/.vite/deps/react-router.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 464222,
+        "decodedBodySize": 464222,
+        "transferSize": 464522,
+        "duration": 63
+      },
+      {
+        "name": "/src/index.css",
+        "initiatorType": "script",
+        "encodedBodySize": 298112,
+        "decodedBodySize": 298112,
+        "transferSize": 298412,
+        "duration": 72
+      },
+      {
+        "name": "/src/styles/accessibility.css",
+        "initiatorType": "script",
+        "encodedBodySize": 17917,
+        "decodedBodySize": 17917,
+        "transferSize": 18217,
+        "duration": 74
+      },
+      {
+        "name": "/src/styles/motion-system.css",
+        "initiatorType": "script",
+        "encodedBodySize": 50248,
+        "decodedBodySize": 50248,
+        "transferSize": 50548,
+        "duration": 69
+      },
+      {
+        "name": "/src/styles/responsive-fixes.css",
+        "initiatorType": "script",
+        "encodedBodySize": 8113,
+        "decodedBodySize": 8113,
+        "transferSize": 8413,
+        "duration": 76
+      },
+      {
+        "name": "/src/styles/performance.css",
+        "initiatorType": "script",
+        "encodedBodySize": 6663,
+        "decodedBodySize": 6663,
+        "transferSize": 6963,
+        "duration": 76
+      },
+      {
+        "name": "/src/styles/readability.css",
+        "initiatorType": "script",
+        "encodedBodySize": 2541,
+        "decodedBodySize": 2541,
+        "transferSize": 2841,
+        "duration": 78
+      },
+      {
+        "name": "/src/styles/interaction-system.css",
+        "initiatorType": "script",
+        "encodedBodySize": 12700,
+        "decodedBodySize": 12700,
+        "transferSize": 13000,
+        "duration": 79
+      },
+      {
+        "name": "/src/App.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 41267,
+        "decodedBodySize": 41267,
+        "transferSize": 41567,
+        "duration": 91
+      },
+      {
+        "name": "/src/components/AppErrorBoundary.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 7944,
+        "decodedBodySize": 7944,
+        "transferSize": 8244,
+        "duration": 96
+      },
+      {
+        "name": "/src/lib/asyncModuleRecovery.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 8471,
+        "decodedBodySize": 8471,
+        "transferSize": 8771,
+        "duration": 97
+      },
+      {
+        "name": "/src/lib/motionPolicy.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6631,
+        "decodedBodySize": 6631,
+        "transferSize": 6931,
+        "duration": 106
+      },
+      {
+        "name": "/src/conversation/syncBridge.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 18591,
+        "decodedBodySize": 18591,
+        "transferSize": 18891,
+        "duration": 99
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-R6VANOXX.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 47306,
+        "decodedBodySize": 47306,
+        "transferSize": 47606,
+        "duration": 64
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-ZPWHCABL.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 10491,
+        "decodedBodySize": 10491,
+        "transferSize": 10791,
+        "duration": 70
+      },
+      {
+        "name": "/node_modules/.vite/deps/react.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 1024,
+        "decodedBodySize": 1024,
+        "transferSize": 1324,
+        "duration": 15
+      },
+      {
+        "name": "/node_modules/.vite/deps/framer-motion.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 456869,
+        "decodedBodySize": 456869,
+        "transferSize": 457169,
+        "duration": 32
+      },
+      {
+        "name": "/src/sections/Navigation.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 52874,
+        "decodedBodySize": 52874,
+        "transferSize": 53174,
+        "duration": 28
+      },
+      {
+        "name": "/src/sections/Footer.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 26920,
+        "decodedBodySize": 26920,
+        "transferSize": 27220,
+        "duration": 31
+      },
+      {
+        "name": "/src/contexts/MusicContext.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 16157,
+        "decodedBodySize": 16157,
+        "transferSize": 16457,
+        "duration": 32
+      },
+      {
+        "name": "/src/contexts/OverloadContext.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 5354,
+        "decodedBodySize": 5354,
+        "transferSize": 5654,
+        "duration": 33
+      },
+      {
+        "name": "/src/components/SiteAids.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 17556,
+        "decodedBodySize": 17556,
+        "transferSize": 17856,
+        "duration": 37
+      },
+      {
+        "name": "/src/components/SearchModal.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 93453,
+        "decodedBodySize": 93453,
+        "transferSize": 93753,
+        "duration": 38
+      },
+      {
+        "name": "/src/components/SiteMotionController.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 24131,
+        "decodedBodySize": 24131,
+        "transferSize": 24431,
+        "duration": 38
+      },
+      {
+        "name": "/src/components/RouteMetadata.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 55377,
+        "decodedBodySize": 55377,
+        "transferSize": 55677,
+        "duration": 36
+      },
+      {
+        "name": "/src/components/ResilienceNotices.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 23962,
+        "decodedBodySize": 23962,
+        "transferSize": 24262,
+        "duration": 50
+      },
+      {
+        "name": "/src/routes.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 69031,
+        "decodedBodySize": 69031,
+        "transferSize": 69331,
+        "duration": 54
+      },
+      {
+        "name": "/src/lib/visualTheme.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 7937,
+        "decodedBodySize": 7937,
+        "transferSize": 8237,
+        "duration": 57
+      },
+      {
+        "name": "/src/lib/searchDataLoader.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2246,
+        "decodedBodySize": 2246,
+        "transferSize": 2546,
+        "duration": 56
+      },
+      {
+        "name": "/src/lib/routePreload.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 20211,
+        "decodedBodySize": 20211,
+        "transferSize": 20511,
+        "duration": 60
+      },
+      {
+        "name": "/src/lib/lastViewed.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 11767,
+        "decodedBodySize": 11767,
+        "transferSize": 12067,
+        "duration": 62
+      },
+      {
+        "name": "/src/lib/analytics.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 33333,
+        "decodedBodySize": 33333,
+        "transferSize": 33633,
+        "duration": 70
+      },
+      {
+        "name": "/src/contexts/SearchSessionContext.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 5654,
+        "decodedBodySize": 5654,
+        "transferSize": 5954,
+        "duration": 70
+      },
+      {
+        "name": "/src/lib/browserStorage.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 25478,
+        "decodedBodySize": 25478,
+        "transferSize": 25778,
+        "duration": 71
+      },
+      {
+        "name": "/src/hooks/useLocale.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2025,
+        "decodedBodySize": 2025,
+        "transferSize": 2325,
+        "duration": 73
+      },
+      {
+        "name": "/src/lib/translations/manual.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6979,
+        "decodedBodySize": 6979,
+        "transferSize": 7279,
+        "duration": 67
+      },
+      {
+        "name": "/src/components/PageState.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 12634,
+        "decodedBodySize": 12634,
+        "transferSize": 12934,
+        "duration": 68
+      },
+      {
+        "name": "/src/conversation/storage.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 44924,
+        "decodedBodySize": 44924,
+        "transferSize": 45224,
+        "duration": 64
+      },
+      {
+        "name": "/src/conversation/privacy.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 15317,
+        "decodedBodySize": 15317,
+        "transferSize": 15617,
+        "duration": 70
+      },
+      {
+        "name": "/src/lib/cloudSync.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 8189,
+        "decodedBodySize": 8189,
+        "transferSize": 8489,
+        "duration": 72
+      },
+      {
+        "name": "/src/lib/remoteCloudAdapter.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 19514,
+        "decodedBodySize": 19514,
+        "transferSize": 19814,
+        "duration": 73
+      },
+      {
+        "name": "/src/hooks/useScrollReveal.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2917,
+        "decodedBodySize": 2917,
+        "transferSize": 3217,
+        "duration": 50
+      },
+      {
+        "name": "/node_modules/.vite/deps/lucide-react.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 958478,
+        "decodedBodySize": 958478,
+        "transferSize": 958778,
+        "duration": 78
+      },
+      {
+        "name": "/src/lib/semanticHighlight.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 112500,
+        "decodedBodySize": 112500,
+        "transferSize": 112800,
+        "duration": 56
+      },
+      {
+        "name": "/src/components/AnimatedStats.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 18465,
+        "decodedBodySize": 18465,
+        "transferSize": 18765,
+        "duration": 72
+      },
+      {
+        "name": "/src/components/ParticleField.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 31266,
+        "decodedBodySize": 31266,
+        "transferSize": 31566,
+        "duration": 74
+      },
+      {
+        "name": "/src/components/FeedbackModal.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 29670,
+        "decodedBodySize": 29670,
+        "transferSize": 29970,
+        "duration": 77
+      },
+      {
+        "name": "/src/lib/routeManifest.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 47928,
+        "decodedBodySize": 47928,
+        "transferSize": 48228,
+        "duration": 82
+      },
+      {
+        "name": "/src/lib/i18n.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 4358,
+        "decodedBodySize": 4358,
+        "transferSize": 4658,
+        "duration": 82
+      },
+      {
+        "name": "/src/lib/generated/routeGuardData.generated.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 36208,
+        "decodedBodySize": 36208,
+        "transferSize": 36508,
+        "duration": 83
+      },
+      {
+        "name": "/src/data/storyCovers.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2284,
+        "decodedBodySize": 2284,
+        "transferSize": 2584,
+        "duration": 83
+      },
+      {
+        "name": "/src/data/wordFrequency.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 5620,
+        "decodedBodySize": 5620,
+        "transferSize": 5920,
+        "duration": 83
+      },
+      {
+        "name": "/src/data/wordFrequencyEn.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 4569,
+        "decodedBodySize": 4569,
+        "transferSize": 4869,
+        "duration": 83
+      },
+      {
+        "name": "/src/hooks/useSearchSession.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1281,
+        "decodedBodySize": 1281,
+        "transferSize": 1581,
+        "duration": 85
+      },
+      {
+        "name": "/src/components/RouteErrorBoundary.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 13998,
+        "decodedBodySize": 13998,
+        "transferSize": 14298,
+        "duration": 5
+      },
+      {
+        "name": "/src/pages/routes-polish.css",
+        "initiatorType": "script",
+        "encodedBodySize": 3241,
+        "decodedBodySize": 3241,
+        "transferSize": 3541,
+        "duration": 4
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-WGVRIUJA.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 13389,
+        "decodedBodySize": 13389,
+        "transferSize": 13689,
+        "duration": 5
+      },
+      {
+        "name": "/src/contexts/searchSessionStore.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1170,
+        "decodedBodySize": 1170,
+        "transferSize": 1470,
+        "duration": 5
+      },
+      {
+        "name": "/src/lib/translations/dictionary.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 66211,
+        "decodedBodySize": 66211,
+        "transferSize": 66511,
+        "duration": 8
+      },
+      {
+        "name": "/src/lib/translations/entries/rules.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 44637,
+        "decodedBodySize": 44637,
+        "transferSize": 44937,
+        "duration": 9
+      },
+      {
+        "name": "/src/lib/translations/manualExtra.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 185584,
+        "decodedBodySize": 185584,
+        "transferSize": 185884,
+        "duration": 14
+      },
+      {
+        "name": "/src/conversation/utils.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 4235,
+        "decodedBodySize": 4235,
+        "transferSize": 4535,
+        "duration": 16
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-MT2R3FWM.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 16922,
+        "decodedBodySize": 16922,
+        "transferSize": 17222,
+        "duration": 17
+      },
+      {
+        "name": "/src/lib/idbStorage.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 7955,
+        "decodedBodySize": 7955,
+        "transferSize": 8255,
+        "duration": 18
+      },
+      {
+        "name": "/src/hooks/useMotionActivity.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 10740,
+        "decodedBodySize": 10740,
+        "transferSize": 11040,
+        "duration": 18
+      },
+      {
+        "name": "/src/data/wordFrequencyEngine.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 51229,
+        "decodedBodySize": 51229,
+        "transferSize": 51529,
+        "duration": 21
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-nctb-tasks.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 14640,
+        "decodedBodySize": 14640,
+        "transferSize": 14940,
+        "duration": 8
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-nctb-card.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2582,
+        "decodedBodySize": 2582,
+        "transferSize": 2882,
+        "duration": 8
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-games.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2278,
+        "decodedBodySize": 2278,
+        "transferSize": 2578,
+        "duration": 9
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-lore.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1293,
+        "decodedBodySize": 1293,
+        "transferSize": 1593,
+        "duration": 9
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-chrome.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1370,
+        "decodedBodySize": 1370,
+        "transferSize": 1670,
+        "duration": 13
+      },
+      {
+        "name": "/src/lib/translations/entries/batch1.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 28202,
+        "decodedBodySize": 28202,
+        "transferSize": 28502,
+        "duration": 13
+      },
+      {
+        "name": "/src/lib/translations/entries/batch3.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 61082,
+        "decodedBodySize": 61082,
+        "transferSize": 61382,
+        "duration": 17
+      },
+      {
+        "name": "/src/lib/translations/entries/batch2.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 30185,
+        "decodedBodySize": 30185,
+        "transferSize": 30485,
+        "duration": 15
+      },
+      {
+        "name": "/src/lib/translations/entries/chrome.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 10781,
+        "decodedBodySize": 10781,
+        "transferSize": 11081,
+        "duration": 22
+      },
+      {
+        "name": "/src/lib/translations/entries/ui.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 21194,
+        "decodedBodySize": 21194,
+        "transferSize": 21494,
+        "duration": 24
+      },
+      {
+        "name": "/src/lib/translations/entries/batch4.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 172056,
+        "decodedBodySize": 172056,
+        "transferSize": 172356,
+        "duration": 23
+      },
+      {
+        "name": "/src/lib/translations/entries/overflow.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 170261,
+        "decodedBodySize": 170261,
+        "transferSize": 170561,
+        "duration": 28
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-nctb-tasks.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 8846,
+        "decodedBodySize": 8846,
+        "transferSize": 9146,
+        "duration": 29
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-nctb-card.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 16283,
+        "decodedBodySize": 16283,
+        "transferSize": 16583,
+        "duration": 29
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-games.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 28611,
+        "decodedBodySize": 28611,
+        "transferSize": 28911,
+        "duration": 30
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-lore.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 24053,
+        "decodedBodySize": 24053,
+        "transferSize": 24353,
+        "duration": 32
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-chrome.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6216,
+        "decodedBodySize": 6216,
+        "transferSize": 6516,
+        "duration": 35
+      },
+      {
+        "name": "/src/hooks/usePageVisibility.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1725,
+        "decodedBodySize": 1725,
+        "transferSize": 2025,
+        "duration": 38
+      },
+      {
+        "name": "/src/data/segmenterLexicon.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 201688,
+        "decodedBodySize": 201688,
+        "transferSize": 201988,
+        "duration": 43
+      },
+      {
+        "name": "/src/data/wordSegmenter.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 14640,
+        "decodedBodySize": 14640,
+        "transferSize": 14940,
+        "duration": 42
+      },
+      {
+        "name": "/src/pages/Portal.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 129355,
+        "decodedBodySize": 129355,
+        "transferSize": 129655,
+        "duration": 5
+      },
+      {
+        "name": "/fonts/jetbrains-mono-latin-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 21860,
+        "decodedBodySize": 21860,
+        "transferSize": 22160,
+        "duration": 172
+      },
+      {
+        "name": "/fonts/noto-sans-sc-116-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 28120,
+        "decodedBodySize": 28120,
+        "transferSize": 28420,
+        "duration": 173
+      },
+      {
+        "name": "/fonts/noto-sans-sc-107-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 32380,
+        "decodedBodySize": 32380,
+        "transferSize": 32680,
+        "duration": 174
+      },
+      {
+        "name": "/fonts/jetbrains-mono-latin-500-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 21832,
+        "decodedBodySize": 21832,
+        "transferSize": 22132,
+        "duration": 175
+      },
+      {
+        "name": "/fonts/noto-sans-sc-118-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 24720,
+        "decodedBodySize": 24720,
+        "transferSize": 25020,
+        "duration": 176
+      },
+      {
+        "name": "/fonts/noto-sans-sc-latin-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 13304,
+        "decodedBodySize": 13304,
+        "transferSize": 13604,
+        "duration": 177
+      },
+      {
+        "name": "/fonts/jetbrains-mono-latin-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 21168,
+        "decodedBodySize": 21168,
+        "transferSize": 21468,
+        "duration": 200
+      },
+      {
+        "name": "/fonts/jetbrains-mono-latin-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 21908,
+        "decodedBodySize": 21908,
+        "transferSize": 22208,
+        "duration": 202
+      },
+      {
+        "name": "/fonts/noto-sans-sc-latin-500-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 13324,
+        "decodedBodySize": 13324,
+        "transferSize": 13624,
+        "duration": 203
+      },
+      {
+        "name": "/fonts/noto-sans-sc-118-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 25016,
+        "decodedBodySize": 25016,
+        "transferSize": 25316,
+        "duration": 205
+      },
+      {
+        "name": "/fonts/noto-serif-sc-110-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 41872,
+        "decodedBodySize": 41872,
+        "transferSize": 42172,
+        "duration": 204
+      },
+      {
+        "name": "/fonts/noto-serif-sc-latin-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 18632,
+        "decodedBodySize": 18632,
+        "transferSize": 18932,
+        "duration": 206
+      },
+      {
+        "name": "/fonts/noto-serif-sc-118-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 30640,
+        "decodedBodySize": 30640,
+        "transferSize": 30940,
+        "duration": 222
+      },
+      {
+        "name": "/fonts/noto-serif-sc-119-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 53688,
+        "decodedBodySize": 53688,
+        "transferSize": 53988,
+        "duration": 223
+      },
+      {
+        "name": "/fonts/noto-serif-sc-latin-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 18540,
+        "decodedBodySize": 18540,
+        "transferSize": 18840,
+        "duration": 224
+      },
+      {
+        "name": "/fonts/noto-sans-sc-latin-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 13272,
+        "decodedBodySize": 13272,
+        "transferSize": 13572,
+        "duration": 224
+      },
+      {
+        "name": "/fonts/noto-sans-sc-117-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 27864,
+        "decodedBodySize": 27864,
+        "transferSize": 28164,
+        "duration": 189
+      },
+      {
+        "name": "/fonts/noto-sans-sc-116-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 28564,
+        "decodedBodySize": 28564,
+        "transferSize": 28864,
+        "duration": 189
+      },
+      {
+        "name": "/fonts/noto-sans-sc-114-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 30712,
+        "decodedBodySize": 30712,
+        "transferSize": 31012,
+        "duration": 206
+      },
+      {
+        "name": "/fonts/noto-sans-sc-115-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 29968,
+        "decodedBodySize": 29968,
+        "transferSize": 30268,
+        "duration": 206
+      },
+      {
+        "name": "/fonts/noto-serif-sc-116-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 35444,
+        "decodedBodySize": 35444,
+        "transferSize": 35744,
+        "duration": 167
+      },
+      {
+        "name": "/fonts/noto-serif-sc-112-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 39948,
+        "decodedBodySize": 39948,
+        "transferSize": 40248,
+        "duration": 170
+      },
+      {
+        "name": "/fonts/noto-serif-sc-117-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 35088,
+        "decodedBodySize": 35088,
+        "transferSize": 35388,
+        "duration": 170
+      },
+      {
+        "name": "/fonts/noto-serif-sc-114-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 39360,
+        "decodedBodySize": 39360,
+        "transferSize": 39660,
+        "duration": 171
+      },
+      {
+        "name": "/fonts/noto-serif-sc-113-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 39828,
+        "decodedBodySize": 39828,
+        "transferSize": 40128,
+        "duration": 189
+      },
+      {
+        "name": "/fonts/noto-serif-sc-115-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 38144,
+        "decodedBodySize": 38144,
+        "transferSize": 38444,
+        "duration": 190
+      },
+      {
+        "name": "/fonts/noto-serif-sc-115-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 38576,
+        "decodedBodySize": 38576,
+        "transferSize": 38876,
+        "duration": 186
+      },
+      {
+        "name": "/fonts/noto-serif-sc-112-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 40452,
+        "decodedBodySize": 40452,
+        "transferSize": 40752,
+        "duration": 188
+      },
+      {
+        "name": "/fonts/noto-serif-sc-118-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 31176,
+        "decodedBodySize": 31176,
+        "transferSize": 31476,
+        "duration": 177
+      },
+      {
+        "name": "/fonts/noto-serif-sc-117-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 35484,
+        "decodedBodySize": 35484,
+        "transferSize": 35784,
+        "duration": 178
+      },
+      {
+        "name": "/fonts/noto-serif-sc-108-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 43852,
+        "decodedBodySize": 43852,
+        "transferSize": 44152,
+        "duration": 202
+      },
+      {
+        "name": "/fonts/noto-serif-sc-111-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 42724,
+        "decodedBodySize": 42724,
+        "transferSize": 43024,
+        "duration": 201
+      },
+      {
+        "name": "/fonts/noto-sans-sc-113-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 30996,
+        "decodedBodySize": 30996,
+        "transferSize": 31296,
+        "duration": 201
+      },
+      {
+        "name": "/fonts/noto-sans-sc-109-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 32056,
+        "decodedBodySize": 32056,
+        "transferSize": 32356,
+        "duration": 174
+      },
+      {
+        "name": "/fonts/noto-sans-sc-118-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 24940,
+        "decodedBodySize": 24940,
+        "transferSize": 25240,
+        "duration": 168
+      },
+      {
+        "name": "/fonts/noto-sans-sc-117-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 28236,
+        "decodedBodySize": 28236,
+        "transferSize": 28536,
+        "duration": 169
+      },
+      {
+        "name": "/fonts/noto-sans-sc-116-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 28416,
+        "decodedBodySize": 28416,
+        "transferSize": 28716,
+        "duration": 183
+      },
+      {
+        "name": "/fonts/noto-sans-sc-119-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 41288,
+        "decodedBodySize": 41288,
+        "transferSize": 41588,
+        "duration": 183
+      },
+      {
+        "name": "/icons/icon-192x192.png",
+        "initiatorType": "other",
+        "encodedBodySize": 26469,
+        "decodedBodySize": 26469,
+        "transferSize": 26769,
+        "duration": 147
+      },
+      {
+        "name": "/src/components/ResponsiveImage.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 24379,
+        "decodedBodySize": 24379,
+        "transferSize": 24679,
+        "duration": 129
+      },
+      {
+        "name": "/src/pages/PortalAurora.css",
+        "initiatorType": "script",
+        "encodedBodySize": 42695,
+        "decodedBodySize": 42695,
+        "transferSize": 42995,
+        "duration": 131
+      },
+      {
+        "name": "/src/lib/utils.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1431,
+        "decodedBodySize": 1431,
+        "transferSize": 1731,
+        "duration": 5
+      },
+      {
+        "name": "/src/lib/generated/imageVariants.json?import",
+        "initiatorType": "script",
+        "encodedBodySize": 15766,
+        "decodedBodySize": 15766,
+        "transferSize": 16066,
+        "duration": 6
+      },
+      {
+        "name": "/src/lib/imagePreference.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 3853,
+        "decodedBodySize": 3853,
+        "transferSize": 4153,
+        "duration": 6
+      },
+      {
+        "name": "/node_modules/.vite/deps/clsx.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 1157,
+        "decodedBodySize": 1157,
+        "transferSize": 1457,
+        "duration": 2
+      },
+      {
+        "name": "/node_modules/.vite/deps/tailwind-merge.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 102889,
+        "decodedBodySize": 102889,
+        "transferSize": 103189,
+        "duration": 5
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-U7P2NEEE.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 626,
+        "decodedBodySize": 626,
+        "transferSize": 926,
+        "duration": 6
+      },
+      {
+        "name": "/optimized/1-1280.avif",
+        "initiatorType": "img",
+        "encodedBodySize": 52534,
+        "decodedBodySize": 52534,
+        "transferSize": 52834,
+        "duration": 8
+      },
+      {
+        "name": "/fonts/noto-serif-sc-106-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 43140,
+        "decodedBodySize": 43140,
+        "transferSize": 43440,
+        "duration": 119
+      },
+      {
+        "name": "/fonts/noto-sans-sc-117-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 28384,
+        "decodedBodySize": 28384,
+        "transferSize": 28684,
+        "duration": 116
+      },
+      {
+        "name": "/fonts/noto-sans-sc-109-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 32444,
+        "decodedBodySize": 32444,
+        "transferSize": 32744,
+        "duration": 116
+      },
+      {
+        "name": "/fonts/noto-sans-sc-107-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 32964,
+        "decodedBodySize": 32964,
+        "transferSize": 33264,
+        "duration": 117
+      },
+      {
+        "name": "/fonts/noto-sans-sc-112-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 30472,
+        "decodedBodySize": 30472,
+        "transferSize": 30772,
+        "duration": 115
+      },
+      {
+        "name": "/fonts/noto-sans-sc-110-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 32676,
+        "decodedBodySize": 32676,
+        "transferSize": 32976,
+        "duration": 136
+      },
+      {
+        "name": "/fonts/noto-sans-sc-32-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 27604,
+        "decodedBodySize": 27604,
+        "transferSize": 27904,
+        "duration": 137
+      },
+      {
+        "name": "/fonts/noto-serif-sc-90-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 5952,
+        "decodedBodySize": 5952,
+        "transferSize": 6252,
+        "duration": 128
+      },
+      {
+        "name": "/fonts/noto-sans-sc-111-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 33164,
+        "decodedBodySize": 33164,
+        "transferSize": 33464,
+        "duration": 117
+      },
+      {
+        "name": "/fonts/noto-sans-sc-90-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 5324,
+        "decodedBodySize": 5324,
+        "transferSize": 5624,
+        "duration": 118
+      },
+      {
+        "name": "/fonts/noto-sans-sc-115-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 30368,
+        "decodedBodySize": 30368,
+        "transferSize": 30668,
+        "duration": 106
+      },
+      {
+        "name": "/fonts/noto-sans-sc-114-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 31232,
+        "decodedBodySize": 31232,
+        "transferSize": 31532,
+        "duration": 121
+      },
+      {
+        "name": "/fonts/noto-sans-sc-115-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 30484,
+        "decodedBodySize": 30484,
+        "transferSize": 30784,
+        "duration": 107
+      },
+      {
+        "name": "/fonts/noto-sans-sc-106-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 33208,
+        "decodedBodySize": 33208,
+        "transferSize": 33508,
+        "duration": 108
+      },
+      {
+        "name": "/fonts/noto-sans-sc-119-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 41472,
+        "decodedBodySize": 41472,
+        "transferSize": 41772,
+        "duration": 103
+      },
+      {
+        "name": "/fonts/noto-serif-sc-116-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 35996,
+        "decodedBodySize": 35996,
+        "transferSize": 36296,
+        "duration": 95
+      },
+      {
+        "name": "/fonts/noto-serif-sc-114-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 39852,
+        "decodedBodySize": 39852,
+        "transferSize": 40152,
+        "duration": 97
+      },
+      {
+        "name": "/fonts/noto-serif-sc-106-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 43736,
+        "decodedBodySize": 43736,
+        "transferSize": 44036,
+        "duration": 121
+      },
+      {
+        "name": "/fonts/noto-serif-sc-113-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 40464,
+        "decodedBodySize": 40464,
+        "transferSize": 40764,
+        "duration": 112
+      },
+      {
+        "name": "/optimized/2-generated-1280.avif",
+        "initiatorType": "img",
+        "encodedBodySize": 64785,
+        "decodedBodySize": 64785,
+        "transferSize": 65085,
+        "duration": 27
+      },
+      {
+        "name": "/fonts/noto-sans-sc-104-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 32552,
+        "decodedBodySize": 32552,
+        "transferSize": 32852,
+        "duration": 75
+      },
+      {
+        "name": "/fonts/noto-sans-sc-108-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 34144,
+        "decodedBodySize": 34144,
+        "transferSize": 34444,
+        "duration": 73
+      },
+      {
+        "name": "/fonts/noto-sans-sc-80-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 17304,
+        "decodedBodySize": 17304,
+        "transferSize": 17604,
+        "duration": 74
+      },
+      {
+        "name": "/src/data/fullSearchIndex.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 203939,
+        "decodedBodySize": 203939,
+        "transferSize": 204239,
+        "duration": 7
+      },
+      {
+        "name": "/src/data/characters.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 68723,
+        "decodedBodySize": 68723,
+        "transferSize": 69023,
+        "duration": 6
+      },
+      {
+        "name": "/src/data/extraCharacters.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 14665,
+        "decodedBodySize": 14665,
+        "transferSize": 14965,
+        "duration": 10
+      },
+      {
+        "name": "/src/game/cityBuilder/model.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 40934,
+        "decodedBodySize": 40934,
+        "transferSize": 41234,
+        "duration": 7
+      },
+      {
+        "name": "/src/data/characterImages.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 12994,
+        "decodedBodySize": 12994,
+        "transferSize": 13294,
+        "duration": 10
+      },
+      {
+        "name": "/src/data/stories.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 113812,
+        "decodedBodySize": 113812,
+        "transferSize": 114112,
+        "duration": 16
+      },
+      {
+        "name": "/src/data/storyText.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2437186,
+        "decodedBodySize": 2437186,
+        "transferSize": 2437486,
+        "duration": 75
+      },
+      {
+        "name": "/src/data/storyText.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1869752,
+        "decodedBodySize": 1869752,
+        "transferSize": 1870052,
+        "duration": 108
+      },
+      {
+        "name": "/src/data/gameHintTexts.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6707,
+        "decodedBodySize": 6707,
+        "transferSize": 7007,
+        "duration": 99
+      },
+      {
+        "name": "/src/data/dictionary.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 67448,
+        "decodedBodySize": 67448,
+        "transferSize": 67748,
+        "duration": 105
+      },
+      {
+        "name": "/src/data/extraStories.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 244615,
+        "decodedBodySize": 244615,
+        "transferSize": 244915,
+        "duration": 114
+      },
+      {
+        "name": "/src/data/organizations.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 12463,
+        "decodedBodySize": 12463,
+        "transferSize": 12763,
+        "duration": 113
+      },
+      {
+        "name": "/src/data/timeline.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6609,
+        "decodedBodySize": 6609,
+        "transferSize": 6909,
+        "duration": 116
+      },
+      {
+        "name": "/src/data/relationships.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 34106,
+        "decodedBodySize": 34106,
+        "transferSize": 34406,
+        "duration": 142
+      },
+      {
+        "name": "/src/data/chess.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 19866,
+        "decodedBodySize": 19866,
+        "transferSize": 20166,
+        "duration": 144
+      },
+      {
+        "name": "/src/nctb/catalog.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 9654,
+        "decodedBodySize": 9654,
+        "transferSize": 9954,
+        "duration": 145
+      },
+      {
+        "name": "/src/lib/pemsLModel.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 10972,
+        "decodedBodySize": 10972,
+        "transferSize": 11272,
+        "duration": 146
+      },
+      {
+        "name": "/src/nctb/specs/index.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 19661,
+        "decodedBodySize": 19661,
+        "transferSize": 19961,
+        "duration": 176
+      },
+      {
+        "name": "/src/nctb/banks/formal-a.v1.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 46310,
+        "decodedBodySize": 46310,
+        "transferSize": 46610,
+        "duration": 175
+      },
+      {
+        "name": "/src/nctb/banks/formal-foundation.v1.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 30000,
+        "decodedBodySize": 30000,
+        "transferSize": 30300,
+        "duration": 175
+      },
+      {
+        "name": "/src/data/skillTicTacToe.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 26704,
+        "decodedBodySize": 26704,
+        "transferSize": 27004,
+        "duration": 176
+      },
+      {
+        "name": "/src/data/worldSettings.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 184202,
+        "decodedBodySize": 184202,
+        "transferSize": 184502,
+        "duration": 179
+      },
+      {
+        "name": "/src/data/poems.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 8305,
+        "decodedBodySize": 8305,
+        "transferSize": 8605,
+        "duration": 174
+      },
+      {
+        "name": "/src/data/fragments.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 20331,
+        "decodedBodySize": 20331,
+        "transferSize": 20631,
+        "duration": 193
+      },
+      {
+        "name": "/src/data/miiaTexts.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 23647,
+        "decodedBodySize": 23647,
+        "transferSize": 23947,
+        "duration": 196
+      },
+      {
+        "name": "/src/data/worldview.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 11706,
+        "decodedBodySize": 11706,
+        "transferSize": 12006,
+        "duration": 196
+      },
+      {
+        "name": "/src/data/landAllocationPolicy.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 66266,
+        "decodedBodySize": 66266,
+        "transferSize": 66566,
+        "duration": 197
+      },
+      {
+        "name": "/src/data/neuralConnectionPlan.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 7469,
+        "decodedBodySize": 7469,
+        "transferSize": 7769,
+        "duration": 197
+      },
+      {
+        "name": "/src/data/characters.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 71136,
+        "decodedBodySize": 71136,
+        "transferSize": 71436,
+        "duration": 199
+      },
+      {
+        "name": "/src/data/extraCharacters.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 17479,
+        "decodedBodySize": 17479,
+        "transferSize": 17779,
+        "duration": 200
+      },
+      {
+        "name": "/src/data/stories.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 124818,
+        "decodedBodySize": 124818,
+        "transferSize": 125118,
+        "duration": 202
+      },
+      {
+        "name": "/src/data/dictionary.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 65297,
+        "decodedBodySize": 65297,
+        "transferSize": 65597,
+        "duration": 204
+      },
+      {
+        "name": "/src/data/organizations.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 19088,
+        "decodedBodySize": 19088,
+        "transferSize": 19388,
+        "duration": 205
+      },
+      {
+        "name": "/src/data/timeline.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6601,
+        "decodedBodySize": 6601,
+        "transferSize": 6901,
+        "duration": 206
+      },
+      {
+        "name": "/src/data/relationships.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 32187,
+        "decodedBodySize": 32187,
+        "transferSize": 32487,
+        "duration": 207
+      },
+      {
+        "name": "/src/data/worldSettings.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 210101,
+        "decodedBodySize": 210101,
+        "transferSize": 210401,
+        "duration": 215
+      },
+      {
+        "name": "/src/data/poems.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 8833,
+        "decodedBodySize": 8833,
+        "transferSize": 9133,
+        "duration": 214
+      },
+      {
+        "name": "/src/data/fragments.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 21896,
+        "decodedBodySize": 21896,
+        "transferSize": 22196,
+        "duration": 215
+      },
+      {
+        "name": "/src/data/nyaumae8.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 11350,
+        "decodedBodySize": 11350,
+        "transferSize": 11650,
+        "duration": 215
+      },
+      {
+        "name": "/src/data/nyaumae8.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 12684,
+        "decodedBodySize": 12684,
+        "transferSize": 12984,
+        "duration": 216
+      },
+      {
+        "name": "/src/data/miiaTexts.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 26339,
+        "decodedBodySize": 26339,
+        "transferSize": 26639,
+        "duration": 218
+      },
+      {
+        "name": "/src/data/chess.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 23510,
+        "decodedBodySize": 23510,
+        "transferSize": 23810,
+        "duration": 219
+      },
+      {
+        "name": "/src/data/skillTicTacToe.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 26730,
+        "decodedBodySize": 26730,
+        "transferSize": 27030,
+        "duration": 220
+      },
+      {
+        "name": "/src/data/gameHintTexts.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 5842,
+        "decodedBodySize": 5842,
+        "transferSize": 6142,
+        "duration": 221
+      },
+      {
+        "name": "/src/data/worldview.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 12584,
+        "decodedBodySize": 12584,
+        "transferSize": 12884,
+        "duration": 221
+      },
+      {
+        "name": "/src/data/landAllocationPolicy.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 73943,
+        "decodedBodySize": 73943,
+        "transferSize": 74243,
+        "duration": 223
+      },
+      {
+        "name": "/src/data/neuralConnectionPlan.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 7336,
+        "decodedBodySize": 7336,
+        "transferSize": 7636,
+        "duration": 223
+      },
+      {
+        "name": "/src/data/extraStories.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 165161,
+        "decodedBodySize": 165161,
+        "transferSize": 165461,
+        "duration": 226
+      },
+      {
+        "name": "/src/nctb/catalog.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 7379,
+        "decodedBodySize": 7379,
+        "transferSize": 7679,
+        "duration": 227
+      },
+      {
+        "name": "/src/nctb/specs/index.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 22173,
+        "decodedBodySize": 22173,
+        "transferSize": 22473,
+        "duration": 228
+      },
+      {
+        "name": "/src/nctb/banks/formal-foundation.v1.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 31691,
+        "decodedBodySize": 31691,
+        "transferSize": 31991,
+        "duration": 231
+      },
+      {
+        "name": "/src/nctb/banks/formal-a.v1.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 49461,
+        "decodedBodySize": 49461,
+        "transferSize": 49761,
+        "duration": 230
+      },
+      {
+        "name": "/src/lib/pemsLModel.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2644,
+        "decodedBodySize": 2644,
+        "transferSize": 2944,
+        "duration": 230
+      },
+      {
+        "name": "/src/data/pacificIslands.zh.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 14507,
+        "decodedBodySize": 14507,
+        "transferSize": 14807,
+        "duration": 232
+      },
+      {
+        "name": "/src/data/pacificIslands.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 17006,
+        "decodedBodySize": 17006,
+        "transferSize": 17306,
+        "duration": 232
+      },
+      {
+        "name": "/src/data/hyperCommunication.zh.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 9214,
+        "decodedBodySize": 9214,
+        "transferSize": 9514,
+        "duration": 233
+      },
+      {
+        "name": "/src/data/hyperCommunication.en.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 9873,
+        "decodedBodySize": 9873,
+        "transferSize": 10173,
+        "duration": 233
+      },
+      {
+        "name": "/src/data/generated/frequencyCorpus.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2355104,
+        "decodedBodySize": 2355104,
+        "transferSize": 2355404,
+        "duration": 294
+      },
+      {
+        "name": "/src/lib/fsiii.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 965,
+        "decodedBodySize": 965,
+        "transferSize": 1265,
+        "duration": 258
+      },
+      {
+        "name": "/src/nctb/questionBank.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 7106,
+        "decodedBodySize": 7106,
+        "transferSize": 7406,
+        "duration": 93
+      },
+      {
+        "name": "/src/nctb/banks/helpers.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 5488,
+        "decodedBodySize": 5488,
+        "transferSize": 5788,
+        "duration": 93
+      },
+      {
+        "name": "/src/nctb/difficulty.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 11393,
+        "decodedBodySize": 11393,
+        "transferSize": 11693,
+        "duration": 7
+      },
+      {
+        "name": "/src/nctb/banks/formal-a.v2.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 111133,
+        "decodedBodySize": 111133,
+        "transferSize": 111433,
+        "duration": 14
+      },
+      {
+        "name": "/src/nctb/banks/formal-a.v2.en.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 116470,
+        "decodedBodySize": 116470,
+        "transferSize": 116770,
+        "duration": 17
+      }
+    ]
+  },
+  {
+    "slug": "world-settings",
+    "path": "/world/settings",
+    "status": 200,
+    "respErr": null,
+    "title": "世界设定 — Neural Connection",
+    "metaDesc": "探索 Neural Connection 的世界观：编年史、组织机构、世界设定、QET 选拔、词典与未来线。",
+    "textLen": 5813,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 世界观 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 01 / WORLD ARCHIVE 世界 12 亿人口的平行数字宇宙。沿着时",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/world/settings:0"
+      }
+    ],
+    "shot": "shots/eng-world-settings.png"
+  },
+  {
+    "slug": "characters",
+    "path": "/characters",
+    "status": 200,
+    "respErr": null,
+    "title": "角色档案｜角色档案 — Neural Connection",
+    "metaDesc": "浏览 Neural Connection 的角色档案角色档案与关系设定。",
+    "textLen": 1232,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 角色 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 02 / CONSCIOUSNESS INDEX 角色档案 39 位主角色与 6",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/characters:0"
+      }
+    ],
+    "shot": "shots/eng-characters.png"
+  },
+  {
+    "slug": "character-detail",
+    "path": "/characters/high-school-student",
+    "status": 200,
+    "respErr": null,
+    "title": "陈予安｜角色档案 — Neural Connection",
+    "metaDesc": "阅读 陈予安 的角色档案：来自现实世界的高中生。来自现实世界的高中生，只是出现在《大人国的小女孩》的故事中，并不来自大人国。谨慎、安静，遇到异常事件时仍会尽力帮助别人。",
+    "textLen": 654,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 角色 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 返回角色总览 示意图，非立绘 陈予安 来自现实世界的高中生 · high sch",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/characters/high-school-student:0"
+      }
+    ],
+    "shot": "shots/eng-character-detail.png"
+  },
+  {
+    "slug": "stories",
+    "path": "/stories",
+    "status": 200,
+    "respErr": null,
+    "title": "故事目录 — Neural Connection",
+    "metaDesc": "阅读 Neural Connection 的 5 个叙事宇宙与24+诗歌碎片，从星界馆的午后到大人国的三十天，进入不同时间流速的故事。",
+    "textLen": 730,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 故事 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 03 / STORY DIRECTORY 故事章节 7 个叙事宇宙，等待神经连接",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": [],
+    "shot": "shots/eng-stories.png"
+  },
+  {
+    "slug": "story-reader",
+    "path": "/stories/mia-world/chapters/1",
+    "status": 200,
+    "respErr": null,
+    "title": "M/I/As' World｜Chap1 星界馆里的涟漪 — Neural Connection",
+    "metaDesc": "阅读 《M/I/As' World》第 1 章「Chap1 星界馆里的涟漪」。",
+    "textLen": 2458,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 故事 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 返回故事列表 章节目录 16px 行距 1.90 键盘翻章 STORY READER",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/stories/mia-world/chapters/1:0"
+      }
+    ],
+    "shot": "shots/eng-story-reader.png"
+  },
+  {
+    "slug": "miia-world",
+    "path": "/miia/world",
+    "status": 200,
+    "respErr": null,
+    "title": "咪呀的世界 — Neural Connection",
+    "metaDesc": "进入咪呀的内心空间，阅读咪呀的世界、数学笔记与诗歌碎片，感受一个二年级生对存在与被爱的温柔质问。",
+    "textLen": 2748,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 咪呀 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 04 / INNER SPACE 咪呀的空间 mī yā 内心独白 · 数学遐想",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/miia/world:0"
+      }
+    ],
+    "shot": "shots/eng-miia-world.png"
+  },
+  {
+    "slug": "math-fsiii",
+    "path": "/math/fsiii",
+    "status": 200,
+    "respErr": null,
+    "title": "数学模型 — Neural Connection",
+    "metaDesc": "查看 FSIII 排名、PEMS-L FLA 与身高体重模型，用公式和数据理解 Neural Connection 中的认知体系。",
+    "textLen": 1712,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 数学 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 05 / COGNITION MODELS MathModels 数学模型、排名",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/math/fsiii:0"
+      }
+    ],
+    "shot": "shots/eng-math-fsiii.png"
+  },
+  {
+    "slug": "codex",
+    "path": "/codex",
+    "status": 200,
+    "respErr": null,
+    "title": "全站搜索｜Neural Connection — Neural Connection",
+    "metaDesc": "统一搜索角色、章节正文、词典、人物关系、世界设定、数学资料与游戏内容。",
+    "textLen": 1127,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 其他 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 SEARCH / ALL CONTENT 全站搜索 全站搜索 从故事、角色、世界",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/codex:0"
+      }
+    ],
+    "shot": "shots/eng-codex.png"
+  },
+  {
+    "slug": "nctb",
+    "path": "/nctb",
+    "status": 200,
+    "respErr": null,
+    "title": "NCTB 认知实验室 — Neural Connection",
+    "metaDesc": "十个认知维度、完整标准考试、可恢复进度和能力图谱。结果用于个人探索，不替代医疗、心理或教育诊断。",
+    "textLen": 2266,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 其他 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 NCTB / 05 NEURAL COGNITION TEST BATTERY 认",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/nctb:0"
+      }
+    ],
+    "shot": "shots/eng-nctb.png"
+  },
+  {
+    "slug": "analytics",
+    "path": "/analytics",
+    "status": 200,
+    "respErr": null,
+    "title": "数据统计 — Neural Connection",
+    "metaDesc": "查看 Neural Connection 的本机浏览时间、内容分布、搜索记录、浏览路径与可导入导出的本地存档。",
+    "textLen": 1857,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 其他 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 08 / OTHER LOCAL OBSERVATORY 数据统计 把你在这个宇",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/analytics:0"
+      }
+    ],
+    "shot": "shots/eng-analytics.png"
+  },
+  {
+    "slug": "okcomputer",
+    "path": "/okcomputer",
+    "status": 200,
+    "respErr": null,
+    "title": "页面未找到 — Neural Connection",
+    "metaDesc": "这条内容路径不存在。请返回首页，或按 / 打开全站搜索。",
+    "textLen": 6733,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 其他 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 自我观察档案 ARCHIVE 46 ENTRIES · DEVELOPMENT → N",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/okcomputer:0"
+      }
+    ],
+    "shot": "shots/eng-okcomputer.png"
+  },
+  {
+    "slug": "other",
+    "path": "/other",
+    "status": 200,
+    "respErr": null,
+    "title": "其他入口 — Neural Connection",
+    "metaDesc": "从全站搜索、NCTB 认知实验室与本机数据统计，进入 Neural Connection 的其他工具空间。",
+    "textLen": 782,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 其他 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 OTHER CONSOLE / 工具选择 选择你的其他工具 全站搜索、认知实验与",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/other:0"
+      }
+    ],
+    "shot": "shots/eng-other.png"
+  },
+  {
+    "slug": "playground-games",
+    "path": "/playground/games",
+    "status": 200,
+    "respErr": null,
+    "title": "游戏实验场 — Neural Connection",
+    "metaDesc": "进入 Neural Connection 游戏实验场，探索规则、概率与互动体验。",
+    "textLen": 1361,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 06 / INTERACTIVE LAB Playground 探索各种游戏、实",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games:0"
+      }
+    ],
+    "shot": "shots/eng-playground-games.png"
+  },
+  {
+    "slug": "playground-scratch",
+    "path": "/playground/scratch",
+    "status": 200,
+    "respErr": null,
+    "title": "Scratch 小游戏 — Neural Connection",
+    "metaDesc": "进入 Neural Connection Scratch 小游戏，探索规则、概率与互动体验。",
+    "textLen": 842,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 06 / INTERACTIVE LAB Playground 探索各种游戏、实",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/scratch:0"
+      }
+    ],
+    "shot": "shots/eng-playground-scratch.png"
+  },
+  {
+    "slug": "playground-rules",
+    "path": "/playground/rules",
+    "status": 200,
+    "respErr": null,
+    "title": "页面未找到 — Neural Connection",
+    "metaDesc": "这条内容路径不存在。请返回首页，或按 / 打开全站搜索。",
+    "textLen": 526,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 06 / INTERACTIVE LAB Playground 探索各种游戏、实",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/rules:0"
+      }
+    ],
+    "shot": "shots/eng-playground-rules.png"
+  },
+  {
+    "slug": "game-cat-machine",
+    "path": "/playground/games/cat-machine",
+    "status": 200,
+    "respErr": null,
+    "title": "猫咪机｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「猫咪机」。",
+    "textLen": 1429,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 猫咪机 PLAYABLE / 站内游戏 🐾 猫咪机 自动保存到本机 玩法说明 暂停 ",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/cat-machine:0"
+      }
+    ],
+    "shot": "shots/eng-game-cat-machine.png"
+  },
+  {
+    "slug": "game-city-builder",
+    "path": "/playground/games/city-builder",
+    "status": 200,
+    "respErr": null,
+    "title": "建设城市｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「建设城市」。",
+    "textLen": 923,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 建设城市 PLAYABLE / 站内游戏 🏙️ 建设城市 当前局仅在本页保留 玩法说",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/city-builder:0"
+      }
+    ],
+    "shot": "shots/eng-game-city-builder.png"
+  },
+  {
+    "slug": "game-stellar",
+    "path": "/playground/games/stellar",
+    "status": 200,
+    "respErr": null,
+    "title": "星际战线 Stellar｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「星际战线 Stellar」。",
+    "textLen": 632,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 星际战线 Stellar PLAYABLE / 站内游戏 ✦ 星际战线 Stellar",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/stellar:0"
+      }
+    ],
+    "shot": "shots/eng-game-stellar.png"
+  },
+  {
+    "slug": "game-compound-chess",
+    "path": "/playground/games/compound-chess",
+    "status": 200,
+    "respErr": null,
+    "title": "复合象棋｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「复合象棋」。",
+    "textLen": 1029,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 复合象棋 PLAYABLE / 站内游戏 ♝ 复合象棋 当前局仅在本页保留 玩法说明 ",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/compound-chess:0"
+      }
+    ],
+    "shot": "shots/eng-game-compound-chess.png"
+  },
+  {
+    "slug": "game-box-battle",
+    "path": "/playground/games/box-battle",
+    "status": 200,
+    "respErr": null,
+    "title": "箱子对决｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「箱子对决」。",
+    "textLen": 772,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 箱子对决 PLAYABLE / 站内游戏 💼 箱子对决 当前局仅在本页保留 玩法说明",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/box-battle:0"
+      }
+    ],
+    "shot": "shots/eng-game-box-battle.png"
+  },
+  {
+    "slug": "game-super-24",
+    "path": "/playground/games/super-24",
+    "status": 200,
+    "respErr": null,
+    "title": "超级24点｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「超级24点」。",
+    "textLen": 873,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 超级24点 PLAYABLE / 站内游戏 🔢 超级24点 当前局仅在本页保留 玩法",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/super-24:0"
+      }
+    ],
+    "shot": "shots/eng-game-super-24.png"
+  },
+  {
+    "slug": "game-skill-tic-tac-toe",
+    "path": "/playground/games/skill-tic-tac-toe",
+    "status": 200,
+    "respErr": null,
+    "title": "技能井字棋｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「技能井字棋」。",
+    "textLen": 573,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 技能井字棋 PLAYABLE / 站内游戏 ✦ 技能井字棋 当前局仅在本页保留 玩法说",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/skill-tic-tac-toe:0"
+      }
+    ],
+    "shot": "shots/eng-game-skill-tic-tac-toe.png"
+  },
+  {
+    "slug": "game-hell-maze-vi",
+    "path": "/playground/games/hell-maze-vi",
+    "status": 200,
+    "respErr": null,
+    "title": "地狱迷宫·VI｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「地狱迷宫·VI」。",
+    "textLen": 955,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 地狱迷宫·VI PLAYABLE / 站内游戏 🔥 地狱迷宫·VI 当前局仅在本页保",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/hell-maze-vi:0"
+      }
+    ],
+    "shot": "shots/eng-game-hell-maze-vi.png"
+  },
+  {
+    "slug": "game-cunning-rabbit",
+    "path": "/playground/games/cunning-rabbit",
+    "status": 200,
+    "respErr": null,
+    "title": "狡兔三窟｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「狡兔三窟」。",
+    "textLen": 718,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 狡兔三窟 PLAYABLE / 站内游戏 🐰 狡兔三窟 当前局仅在本页保留 玩法说明",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/cunning-rabbit:0"
+      }
+    ],
+    "shot": "shots/eng-game-cunning-rabbit.png"
+  },
+  {
+    "slug": "game-fractal-echo",
+    "path": "/playground/games/fractal-echo",
+    "status": 200,
+    "respErr": null,
+    "title": "递归回响｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「递归回响」。",
+    "textLen": 1857,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 递归回响 PLAYABLE / 站内游戏 ❋ 递归回响 当前局仅在本页保留 玩法说明 ",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 0,
+    "errors": [],
+    "warnings": [],
+    "shot": "shots/eng-game-fractal-echo.png"
+  },
+  {
+    "slug": "game-neural-echo",
+    "path": "/playground/games/neural-echo",
+    "status": 200,
+    "respErr": null,
+    "title": "神经回响｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「神经回响」。",
+    "textLen": 816,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 神经回响 PLAYABLE / 站内游戏 ✦ 神经回响 当前局仅在本页保留 玩法说明 ",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/neural-echo:0"
+      }
+    ],
+    "shot": "shots/eng-game-neural-echo.png"
+  },
+  {
+    "slug": "game-neural-clash",
+    "path": "/playground/games/neural-clash",
+    "status": 200,
+    "respErr": null,
+    "title": "神经交锋｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「神经交锋」。",
+    "textLen": 983,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 神经交锋 PLAYABLE / 站内游戏 🧠 神经交锋 当前局仅在本页保留 玩法说明",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/neural-clash:0"
+      }
+    ],
+    "shot": "shots/eng-game-neural-clash.png"
+  },
+  {
+    "slug": "game-cat-mouse",
+    "path": "/playground/games/cat-mouse",
+    "status": 200,
+    "respErr": null,
+    "title": "猫鼠迷踪｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「猫鼠迷踪」。",
+    "textLen": 811,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 猫鼠迷踪 PLAYABLE / 站内游戏 🐱 猫鼠迷踪 当前局仅在本页保留 玩法说明",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/cat-mouse:0"
+      }
+    ],
+    "shot": "shots/eng-game-cat-mouse.png"
+  },
+  {
+    "slug": "game-giant-catch",
+    "path": "/playground/games/giant-catch",
+    "status": 200,
+    "respErr": null,
+    "title": "大人国抓小人｜游戏实验场 — Neural Connection",
+    "metaDesc": "在 Neural Connection 游戏实验场体验「大人国抓小人」。",
+    "textLen": 1041,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 游戏 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 大人国抓小人 PLAYABLE / 站内游戏 👆 大人国抓小人 当前局仅在本页保留 ",
+    "hasBoundary": false,
+    "has404": false,
+    "stillLoading": false,
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/playground/games/giant-catch:0"
+      }
+    ],
+    "shot": "shots/eng-game-giant-catch.png",
+    "resources": [
+      {
+        "name": "/@vite/client",
+        "initiatorType": "script",
+        "encodedBodySize": 178940,
+        "decodedBodySize": 178940,
+        "transferSize": 300,
+        "duration": 4
+      },
+      {
+        "name": "/fonts.css",
+        "initiatorType": "link",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/optimized/hero-bg-1280.avif",
+        "initiatorType": "link",
+        "encodedBodySize": 67349,
+        "decodedBodySize": 67349,
+        "transferSize": 300,
+        "duration": 18
+      },
+      {
+        "name": "/src/main.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 5195,
+        "decodedBodySize": 5195,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/@react-refresh",
+        "initiatorType": "script",
+        "encodedBodySize": 111894,
+        "decodedBodySize": 111894,
+        "transferSize": 300,
+        "duration": 12
+      },
+      {
+        "name": "/node_modules/vite/dist/client/env.mjs",
+        "initiatorType": "script",
+        "encodedBodySize": 3478,
+        "decodedBodySize": 3478,
+        "transferSize": 300,
+        "duration": 5
+      },
+      {
+        "name": "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 12785,
+        "decodedBodySize": 12785,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/node_modules/.vite/deps/react-dom_client.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 1113340,
+        "decodedBodySize": 1113340,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/node_modules/.vite/deps/react-router.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 464222,
+        "decodedBodySize": 464222,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/src/index.css",
+        "initiatorType": "script",
+        "encodedBodySize": 298112,
+        "decodedBodySize": 298112,
+        "transferSize": 300,
+        "duration": 5
+      },
+      {
+        "name": "/src/styles/motion-system.css",
+        "initiatorType": "script",
+        "encodedBodySize": 50248,
+        "decodedBodySize": 50248,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/src/styles/accessibility.css",
+        "initiatorType": "script",
+        "encodedBodySize": 17917,
+        "decodedBodySize": 17917,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/src/styles/responsive-fixes.css",
+        "initiatorType": "script",
+        "encodedBodySize": 8113,
+        "decodedBodySize": 8113,
+        "transferSize": 300,
+        "duration": 10
+      },
+      {
+        "name": "/src/styles/performance.css",
+        "initiatorType": "script",
+        "encodedBodySize": 6663,
+        "decodedBodySize": 6663,
+        "transferSize": 300,
+        "duration": 11
+      },
+      {
+        "name": "/src/styles/readability.css",
+        "initiatorType": "script",
+        "encodedBodySize": 2541,
+        "decodedBodySize": 2541,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/src/styles/interaction-system.css",
+        "initiatorType": "script",
+        "encodedBodySize": 12700,
+        "decodedBodySize": 12700,
+        "transferSize": 300,
+        "duration": 8
+      },
+      {
+        "name": "/src/App.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 41267,
+        "decodedBodySize": 41267,
+        "transferSize": 300,
+        "duration": 10
+      },
+      {
+        "name": "/src/components/AppErrorBoundary.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 7944,
+        "decodedBodySize": 7944,
+        "transferSize": 300,
+        "duration": 10
+      },
+      {
+        "name": "/src/lib/asyncModuleRecovery.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 8471,
+        "decodedBodySize": 8471,
+        "transferSize": 300,
+        "duration": 10
+      },
+      {
+        "name": "/src/lib/motionPolicy.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6631,
+        "decodedBodySize": 6631,
+        "transferSize": 300,
+        "duration": 10
+      },
+      {
+        "name": "/src/conversation/syncBridge.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 18591,
+        "decodedBodySize": 18591,
+        "transferSize": 300,
+        "duration": 12
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-R6VANOXX.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 47306,
+        "decodedBodySize": 47306,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-ZPWHCABL.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 10491,
+        "decodedBodySize": 10491,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-MT2R3FWM.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 16922,
+        "decodedBodySize": 16922,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/node_modules/.vite/deps/react.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 1024,
+        "decodedBodySize": 1024,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/src/lib/translations/manual.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6979,
+        "decodedBodySize": 6979,
+        "transferSize": 300,
+        "duration": 2
+      },
+      {
+        "name": "/src/components/PageState.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 12634,
+        "decodedBodySize": 12634,
+        "transferSize": 300,
+        "duration": 3
+      },
+      {
+        "name": "/src/lib/browserStorage.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 25478,
+        "decodedBodySize": 25478,
+        "transferSize": 300,
+        "duration": 6
+      },
+      {
+        "name": "/src/conversation/storage.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 44924,
+        "decodedBodySize": 44924,
+        "transferSize": 300,
+        "duration": 7
+      },
+      {
+        "name": "/src/conversation/privacy.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 15317,
+        "decodedBodySize": 15317,
+        "transferSize": 300,
+        "duration": 8
+      },
+      {
+        "name": "/src/lib/remoteCloudAdapter.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 19514,
+        "decodedBodySize": 19514,
+        "transferSize": 300,
+        "duration": 13
+      },
+      {
+        "name": "/src/lib/cloudSync.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 8189,
+        "decodedBodySize": 8189,
+        "transferSize": 300,
+        "duration": 12
+      },
+      {
+        "name": "/node_modules/.vite/deps/framer-motion.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 456869,
+        "decodedBodySize": 456869,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/src/sections/Navigation.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 52874,
+        "decodedBodySize": 52874,
+        "transferSize": 300,
+        "duration": 13
+      },
+      {
+        "name": "/src/sections/Footer.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 26920,
+        "decodedBodySize": 26920,
+        "transferSize": 300,
+        "duration": 14
+      },
+      {
+        "name": "/src/contexts/MusicContext.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 16157,
+        "decodedBodySize": 16157,
+        "transferSize": 300,
+        "duration": 15
+      },
+      {
+        "name": "/src/contexts/OverloadContext.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 5354,
+        "decodedBodySize": 5354,
+        "transferSize": 300,
+        "duration": 15
+      },
+      {
+        "name": "/src/components/SearchModal.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 93453,
+        "decodedBodySize": 93453,
+        "transferSize": 300,
+        "duration": 17
+      },
+      {
+        "name": "/src/components/SiteAids.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 17556,
+        "decodedBodySize": 17556,
+        "transferSize": 300,
+        "duration": 17
+      },
+      {
+        "name": "/src/components/ResilienceNotices.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 23962,
+        "decodedBodySize": 23962,
+        "transferSize": 300,
+        "duration": 19
+      },
+      {
+        "name": "/src/components/SiteMotionController.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 24131,
+        "decodedBodySize": 24131,
+        "transferSize": 300,
+        "duration": 17
+      },
+      {
+        "name": "/src/components/RouteMetadata.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 55377,
+        "decodedBodySize": 55377,
+        "transferSize": 300,
+        "duration": 19
+      },
+      {
+        "name": "/src/routes.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 69031,
+        "decodedBodySize": 69031,
+        "transferSize": 300,
+        "duration": 19
+      },
+      {
+        "name": "/src/lib/visualTheme.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 7937,
+        "decodedBodySize": 7937,
+        "transferSize": 300,
+        "duration": 20
+      },
+      {
+        "name": "/src/lib/searchDataLoader.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2246,
+        "decodedBodySize": 2246,
+        "transferSize": 300,
+        "duration": 22
+      },
+      {
+        "name": "/src/lib/routePreload.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 20211,
+        "decodedBodySize": 20211,
+        "transferSize": 300,
+        "duration": 22
+      },
+      {
+        "name": "/src/lib/lastViewed.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 11767,
+        "decodedBodySize": 11767,
+        "transferSize": 300,
+        "duration": 26
+      },
+      {
+        "name": "/src/lib/analytics.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 33333,
+        "decodedBodySize": 33333,
+        "transferSize": 300,
+        "duration": 26
+      },
+      {
+        "name": "/src/contexts/SearchSessionContext.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 5654,
+        "decodedBodySize": 5654,
+        "transferSize": 300,
+        "duration": 27
+      },
+      {
+        "name": "/src/hooks/useLocale.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2025,
+        "decodedBodySize": 2025,
+        "transferSize": 300,
+        "duration": 28
+      },
+      {
+        "name": "/node_modules/.vite/deps/chunk-WGVRIUJA.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 13389,
+        "decodedBodySize": 13389,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/src/lib/i18n.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 4358,
+        "decodedBodySize": 4358,
+        "transferSize": 300,
+        "duration": 15
+      },
+      {
+        "name": "/src/lib/translations/dictionary.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 66211,
+        "decodedBodySize": 66211,
+        "transferSize": 300,
+        "duration": 15
+      },
+      {
+        "name": "/src/lib/translations/entries/rules.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 44637,
+        "decodedBodySize": 44637,
+        "transferSize": 300,
+        "duration": 15
+      },
+      {
+        "name": "/src/lib/translations/manualExtra.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 185584,
+        "decodedBodySize": 185584,
+        "transferSize": 300,
+        "duration": 16
+      },
+      {
+        "name": "/node_modules/.vite/deps/lucide-react.js?v=e39280f6",
+        "initiatorType": "script",
+        "encodedBodySize": 958478,
+        "decodedBodySize": 958478,
+        "transferSize": 0,
+        "duration": 0
+      },
+      {
+        "name": "/src/conversation/utils.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 4235,
+        "decodedBodySize": 4235,
+        "transferSize": 300,
+        "duration": 6
+      },
+      {
+        "name": "/src/lib/routeManifest.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 47928,
+        "decodedBodySize": 47928,
+        "transferSize": 300,
+        "duration": 5
+      },
+      {
+        "name": "/src/hooks/useScrollReveal.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2917,
+        "decodedBodySize": 2917,
+        "transferSize": 300,
+        "duration": 7
+      },
+      {
+        "name": "/src/lib/semanticHighlight.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 112500,
+        "decodedBodySize": 112500,
+        "transferSize": 300,
+        "duration": 7
+      },
+      {
+        "name": "/src/components/AnimatedStats.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 18465,
+        "decodedBodySize": 18465,
+        "transferSize": 300,
+        "duration": 7
+      },
+      {
+        "name": "/src/components/FeedbackModal.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 29670,
+        "decodedBodySize": 29670,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/src/components/ParticleField.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 31266,
+        "decodedBodySize": 31266,
+        "transferSize": 300,
+        "duration": 7
+      },
+      {
+        "name": "/src/lib/idbStorage.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 7955,
+        "decodedBodySize": 7955,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/src/data/wordFrequency.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 5620,
+        "decodedBodySize": 5620,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/src/data/wordFrequencyEn.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 4569,
+        "decodedBodySize": 4569,
+        "transferSize": 300,
+        "duration": 12
+      },
+      {
+        "name": "/src/hooks/useSearchSession.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1281,
+        "decodedBodySize": 1281,
+        "transferSize": 300,
+        "duration": 15
+      },
+      {
+        "name": "/src/contexts/searchSessionStore.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1170,
+        "decodedBodySize": 1170,
+        "transferSize": 300,
+        "duration": 14
+      },
+      {
+        "name": "/src/lib/generated/routeGuardData.generated.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 36208,
+        "decodedBodySize": 36208,
+        "transferSize": 300,
+        "duration": 13
+      },
+      {
+        "name": "/src/data/storyCovers.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2284,
+        "decodedBodySize": 2284,
+        "transferSize": 300,
+        "duration": 13
+      },
+      {
+        "name": "/src/components/RouteErrorBoundary.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 13998,
+        "decodedBodySize": 13998,
+        "transferSize": 300,
+        "duration": 15
+      },
+      {
+        "name": "/src/pages/routes-polish.css",
+        "initiatorType": "script",
+        "encodedBodySize": 3241,
+        "decodedBodySize": 3241,
+        "transferSize": 300,
+        "duration": 16
+      },
+      {
+        "name": "/src/lib/translations/entries/batch1.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 28202,
+        "decodedBodySize": 28202,
+        "transferSize": 300,
+        "duration": 16
+      },
+      {
+        "name": "/src/lib/translations/entries/batch2.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 30185,
+        "decodedBodySize": 30185,
+        "transferSize": 300,
+        "duration": 17
+      },
+      {
+        "name": "/src/lib/translations/entries/batch3.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 61082,
+        "decodedBodySize": 61082,
+        "transferSize": 300,
+        "duration": 18
+      },
+      {
+        "name": "/src/lib/translations/entries/batch4.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 172056,
+        "decodedBodySize": 172056,
+        "transferSize": 300,
+        "duration": 18
+      },
+      {
+        "name": "/src/lib/translations/entries/chrome.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 10781,
+        "decodedBodySize": 10781,
+        "transferSize": 300,
+        "duration": 21
+      },
+      {
+        "name": "/src/lib/translations/entries/ui.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 21194,
+        "decodedBodySize": 21194,
+        "transferSize": 300,
+        "duration": 21
+      },
+      {
+        "name": "/src/lib/translations/entries/overflow.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 170261,
+        "decodedBodySize": 170261,
+        "transferSize": 300,
+        "duration": 21
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-nctb-tasks.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 8846,
+        "decodedBodySize": 8846,
+        "transferSize": 300,
+        "duration": 25
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-nctb-card.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 16283,
+        "decodedBodySize": 16283,
+        "transferSize": 300,
+        "duration": 26
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-games.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 28611,
+        "decodedBodySize": 28611,
+        "transferSize": 300,
+        "duration": 27
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-lore.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 24053,
+        "decodedBodySize": 24053,
+        "transferSize": 300,
+        "duration": 29
+      },
+      {
+        "name": "/src/lib/translations/entries/batch5-chrome.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 6216,
+        "decodedBodySize": 6216,
+        "transferSize": 300,
+        "duration": 29
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-nctb-tasks.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 14640,
+        "decodedBodySize": 14640,
+        "transferSize": 300,
+        "duration": 29
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-games.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2278,
+        "decodedBodySize": 2278,
+        "transferSize": 300,
+        "duration": 31
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-nctb-card.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 2582,
+        "decodedBodySize": 2582,
+        "transferSize": 300,
+        "duration": 30
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-lore.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1293,
+        "decodedBodySize": 1293,
+        "transferSize": 300,
+        "duration": 31
+      },
+      {
+        "name": "/src/lib/translations/entries/rules-chrome.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1370,
+        "decodedBodySize": 1370,
+        "transferSize": 300,
+        "duration": 32
+      },
+      {
+        "name": "/src/data/wordFrequencyEngine.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 51229,
+        "decodedBodySize": 51229,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/src/hooks/useMotionActivity.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 10740,
+        "decodedBodySize": 10740,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/src/data/segmenterLexicon.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 201688,
+        "decodedBodySize": 201688,
+        "transferSize": 300,
+        "duration": 3
+      },
+      {
+        "name": "/src/data/wordSegmenter.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 14640,
+        "decodedBodySize": 14640,
+        "transferSize": 300,
+        "duration": 3
+      },
+      {
+        "name": "/src/hooks/usePageVisibility.ts",
+        "initiatorType": "script",
+        "encodedBodySize": 1725,
+        "decodedBodySize": 1725,
+        "transferSize": 300,
+        "duration": 4
+      },
+      {
+        "name": "/src/pages/Playground.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 150894,
+        "decodedBodySize": 150894,
+        "transferSize": 300,
+        "duration": 3
+      },
+      {
+        "name": "/fonts/jetbrains-mono-latin-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 5
+      },
+      {
+        "name": "/fonts/jetbrains-mono-latin-500-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 14
+      },
+      {
+        "name": "/fonts/noto-sans-sc-107-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 16
+      },
+      {
+        "name": "/fonts/noto-sans-sc-116-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 20
+      },
+      {
+        "name": "/fonts/noto-sans-sc-118-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 25
+      },
+      {
+        "name": "/fonts/noto-sans-sc-117-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 33
+      },
+      {
+        "name": "/fonts/noto-sans-sc-latin-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 35
+      },
+      {
+        "name": "/fonts/jetbrains-mono-latin-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 38
+      },
+      {
+        "name": "/fonts/jetbrains-mono-latin-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 49
+      },
+      {
+        "name": "/fonts/noto-sans-sc-latin-500-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 67
+      },
+      {
+        "name": "/fonts/noto-sans-sc-118-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 72
+      },
+      {
+        "name": "/fonts/noto-serif-sc-110-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 82
+      },
+      {
+        "name": "/fonts/noto-serif-sc-latin-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 88
+      },
+      {
+        "name": "/fonts/noto-serif-sc-118-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 90
+      },
+      {
+        "name": "/fonts/noto-serif-sc-119-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 97
+      },
+      {
+        "name": "/fonts/noto-serif-sc-latin-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 103
+      },
+      {
+        "name": "/fonts/noto-sans-sc-latin-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 106
+      },
+      {
+        "name": "/fonts/noto-sans-sc-117-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 96
+      },
+      {
+        "name": "/fonts/noto-sans-sc-116-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 103
+      },
+      {
+        "name": "/fonts/noto-sans-sc-114-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 105
+      },
+      {
+        "name": "/fonts/noto-sans-sc-115-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 108
+      },
+      {
+        "name": "/fonts/noto-serif-sc-116-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 104
+      },
+      {
+        "name": "/fonts/noto-serif-sc-112-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 108
+      },
+      {
+        "name": "/fonts/noto-serif-sc-117-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 119
+      },
+      {
+        "name": "/fonts/noto-serif-sc-114-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 124
+      },
+      {
+        "name": "/fonts/noto-serif-sc-113-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 137
+      },
+      {
+        "name": "/fonts/noto-serif-sc-115-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 165
+      },
+      {
+        "name": "/fonts/noto-serif-sc-115-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 178
+      },
+      {
+        "name": "/fonts/noto-serif-sc-112-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 184
+      },
+      {
+        "name": "/fonts/noto-serif-sc-118-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 195
+      },
+      {
+        "name": "/fonts/noto-serif-sc-117-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 205
+      },
+      {
+        "name": "/fonts/noto-serif-sc-108-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 217
+      },
+      {
+        "name": "/fonts/noto-serif-sc-111-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 227
+      },
+      {
+        "name": "/fonts/noto-sans-sc-113-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 234
+      },
+      {
+        "name": "/fonts/noto-sans-sc-109-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 239
+      },
+      {
+        "name": "/fonts/noto-sans-sc-116-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 244
+      },
+      {
+        "name": "/fonts/noto-sans-sc-118-600-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 242
+      },
+      {
+        "name": "/fonts/noto-sans-sc-119-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 253
+      },
+      {
+        "name": "/icons/icon-192x192.png",
+        "initiatorType": "other",
+        "encodedBodySize": 26469,
+        "decodedBodySize": 26469,
+        "transferSize": 300,
+        "duration": 178
+      },
+      {
+        "name": "/src/styles/playground-lab.css",
+        "initiatorType": "script",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 178
+      },
+      {
+        "name": "/src/sections/GiantCatch.tsx",
+        "initiatorType": "script",
+        "encodedBodySize": 94790,
+        "decodedBodySize": 94790,
+        "transferSize": 95090,
+        "duration": 286
+      },
+      {
+        "name": "/fonts/noto-sans-sc-112-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 147
+      },
+      {
+        "name": "/src/sections/GiantCatch.css",
+        "initiatorType": "script",
+        "encodedBodySize": 7637,
+        "decodedBodySize": 7637,
+        "transferSize": 7937,
+        "duration": 40
+      },
+      {
+        "name": "/fonts/noto-sans-sc-111-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 4
+      },
+      {
+        "name": "/fonts/noto-sans-sc-112-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/fonts/noto-sans-sc-110-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 6
+      },
+      {
+        "name": "/fonts/noto-sans-sc-latin-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 4
+      },
+      {
+        "name": "/fonts/noto-sans-sc-108-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 4
+      },
+      {
+        "name": "/fonts/noto-sans-sc-80-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 10
+      },
+      {
+        "name": "/fonts/noto-sans-sc-102-400-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 11
+      },
+      {
+        "name": "/fonts/noto-sans-sc-108-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 12
+      },
+      {
+        "name": "/fonts/noto-sans-sc-80-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 17568,
+        "decodedBodySize": 17568,
+        "transferSize": 17868,
+        "duration": 54
+      },
+      {
+        "name": "/fonts/noto-sans-sc-115-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 9
+      },
+      {
+        "name": "/fonts/noto-sans-sc-117-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 6
+      },
+      {
+        "name": "/fonts/noto-sans-sc-87-700-normal.woff2",
+        "initiatorType": "css",
+        "encodedBodySize": 0,
+        "decodedBodySize": 0,
+        "transferSize": 300,
+        "duration": 4
+      }
+    ]
+  },
+  {
+    "slug": "notfound-route",
+    "path": "/eng-nonexistent-route-xyz",
+    "status": 200,
+    "title": "页面未找到 — Neural Connection",
+    "metaDesc": "这条内容路径不存在。请返回首页，或按 / 打开全站搜索。",
+    "textLen": 472,
+    "has404": true,
+    "textHead": "跳到正文 EN NEURAL CONNECTION ACTIVE SPACE / 主页 咪呀 世界观 故事 角色 数学 游戏 AI 其他 搜索 / 导航 404 / NOT FOUND 页面未找到 这条内容路径暂时不存在，可以返回上一",
+    "errorCount": 0,
+    "warningCount": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "type": "warning",
+        "text": "The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+        "loc": " @ http://127.0.0.1:5173/eng-nonexistent-route-xyz:0"
+      }
+    ],
+    "shot": "shots/eng-notfound-route.png"
+  }
+]

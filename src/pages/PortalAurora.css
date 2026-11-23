@@ -495,8 +495,9 @@
   .portal-support-layout--single{grid-template-columns:1fr}
 }
 
-/* First viewport: Miia is the only primary content path. */
-.portal-primary-paths{display:block;width:min(620px,100%);margin-top:30px}
+/* First viewport: the original inner space and the new playable world coexist. */
+.portal-primary-paths{display:grid;gap:10px;width:min(620px,100%);margin-top:30px}
+.portal-primary-path--open-world{--path-accent:#79f7e7;border-color:rgba(121,247,231,.32);background:linear-gradient(110deg,rgba(121,247,231,.12),rgba(130,181,255,.07) 58%,rgba(255,255,255,.025))}
 .portal-primary-path{--path-accent:var(--aurora-violet);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;min-width:0;min-height:58px;padding:11px 12px;border:1px solid color-mix(in srgb,var(--path-accent) 28%,transparent);border-radius:15px;color:#f8f4ff;background:linear-gradient(135deg,color-mix(in srgb,var(--path-accent) 11%,transparent),rgba(255,255,255,.025));box-shadow:inset 0 1px rgba(255,255,255,.055);transition:transform .2s,border-color .2s,background .2s}
 .portal-primary-path:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--path-accent) 68%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--path-accent) 17%,transparent),rgba(255,255,255,.045))}
 .portal-primary-path--miia{--path-accent:#ff9fc8;min-height:72px;padding:13px 15px;background:linear-gradient(110deg,rgba(255,159,200,.17),rgba(166,133,255,.09) 58%,rgba(255,255,255,.03))}

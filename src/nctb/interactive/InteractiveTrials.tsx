@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check, FileText, Grid3x3, Hash, Layers, Palette, Play, RotateCw, Search, Trophy, X, Zap } from 'lucide-react';
 import { L } from '@/lib/translations/manual';
+import { useLocale } from '@/hooks/useLocale';
 import { getNctbDimension } from '@/nctb/catalog';
 import { PRIMARY_INDICES } from '@/nctb/indices';
 import { TRIAL_TASK_COMPONENTS } from './tasks.tsx';
@@ -31,6 +32,7 @@ type OverlayStage = 'intro' | 'running' | 'result';
 
 export default function InteractiveTrials({ onOpenReportCard }: { onOpenReportCard?: () => void }) {
   const [records, setRecords] = useState<TrialRecords>(() => loadTrialRecords());
+  const _en = useLocale() === 'en';
   const [activeId, setActiveId] = useState<TrialTaskId | null>(null);
   const [stage, setStage] = useState<OverlayStage>('intro');
   const [result, setResult] = useState<TrialResult | null>(null);
@@ -99,10 +101,10 @@ export default function InteractiveTrials({ onOpenReportCard }: { onOpenReportCa
             <header className="nctb-trial-group-head">
               <span className="nctb-trial-group-code">{index.code}</span>
               <div>
-                <strong>{L(index.title)}</strong>
-                <small>{index.english}</small>
+                <strong>{_en ? index.english : index.title}</strong>
+                {!_en && <small>{index.english}</small>}
               </div>
-              <p>{L(index.description)}</p>
+              <p>{_en ? index.descriptionEn : L(index.description)}</p>
               <span className="nctb-trial-group-badge">
                 {tasks.length > 1 ? L(`${tasks.length} 选 1`) : tasks.length === 1 ? L('1 项分测验') : L('由考试维度覆盖')}
               </span>
@@ -127,9 +129,9 @@ export default function InteractiveTrials({ onOpenReportCard }: { onOpenReportCa
                         <span className="nctb-trial-index">{task.index}</span>
                         <span className="nctb-trial-icon"><Icon size={17} /></span>
                       </span>
-                      <strong>{L(task.title)}</strong>
-                      <small>{task.english} / {L(getNctbDimension(task.dimensionId).title)}</small>
-                      <p>{L(task.tagline)}</p>
+                      <strong>{_en ? task.english : L(task.title)}</strong>
+                      <small>{_en ? L(getNctbDimension(task.dimensionId).title) : `${task.english} / ${L(getNctbDimension(task.dimensionId).title)}`}</small>
+                      <p>{_en ? task.taglineEn : L(task.tagline)}</p>
                       <footer>
                         <span>{record ? L(`最佳 ${record.bestScore} 分 · ${record.attempts} 次`) : L('尚未挑战')}</span>
                         <span className="nctb-trial-go"><Play size={12} />{L('开始')}</span>
@@ -162,7 +164,7 @@ export default function InteractiveTrials({ onOpenReportCard }: { onOpenReportCa
             <header className="nctb-trial-panel-head">
               <div>
                 <p className="nctb-eyebrow">{activeTask.index} / {activeTask.english}</p>
-                <h3 id="nctb-trial-title">{L(activeTask.title)}</h3>
+                <h3 id="nctb-trial-title">{_en ? activeTask.english : L(activeTask.title)}</h3>
               </div>
               <span className="nctb-trial-dimension">{L(getNctbDimension(activeTask.dimensionId).title)}</span>
               <button type="button" className="nctb-dialog-close" onClick={closeOverlay} aria-label={L('关闭')}><X size={16} /></button>

@@ -1,0 +1,386 @@
+[
+  {
+    "vp": "375",
+    "route": "/",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyScrollWidth": 375,
+    "overflowX": false,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "",
+        "right": 396,
+        "left": 297,
+        "width": 99,
+        "text": ""
+      }
+    ],
+    "burgerVisible": true,
+    "primaryLinksVisible": false,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-home-375.png",
+    "logs": []
+  },
+  {
+    "vp": "375",
+    "route": "/characters",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyScrollWidth": 375,
+    "overflowX": false,
+    "offenders": [
+      {
+        "tag": "button",
+        "cls": "aurora-tab",
+        "right": 430,
+        "left": 350,
+        "width": 80,
+        "text": "德澜思拓"
+      },
+      {
+        "tag": "button",
+        "cls": "aurora-tab",
+        "right": 518,
+        "left": 438,
+        "width": 80,
+        "text": "大人国篇"
+      },
+      {
+        "tag": "button",
+        "cls": "aurora-tab",
+        "right": 580,
+        "left": 526,
+        "width": 54,
+        "text": "其他"
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1184,
+        "left": 680,
+        "width": 504,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1365,
+        "left": 861,
+        "width": 504,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1184,
+        "left": 680,
+        "width": 504,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1365,
+        "left": 861,
+        "width": 504,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1184,
+        "left": 680,
+        "width": 504,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1365,
+        "left": 861,
+        "width": 504,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1184,
+        "left": 680,
+        "width": 504,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1365,
+        "left": 861,
+        "width": 504,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1184,
+        "left": 680,
+        "width": 504,
+        "text": ""
+      }
+    ],
+    "burgerVisible": true,
+    "primaryLinksVisible": false,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-characters-375.png",
+    "logs": []
+  },
+  {
+    "vp": "375",
+    "route": "/stories",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyScrollWidth": 375,
+    "overflowX": false,
+    "offenders": [],
+    "burgerVisible": true,
+    "primaryLinksVisible": false,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-stories-375.png",
+    "logs": []
+  },
+  {
+    "vp": "375",
+    "route": "/world/settings",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyScrollWidth": 375,
+    "overflowX": false,
+    "offenders": [
+      {
+        "tag": "a",
+        "cls": "aurora-tab inline-flex items-center gap-2 ",
+        "right": 445,
+        "left": 365,
+        "width": 80,
+        "text": "词典与诗歌"
+      },
+      {
+        "tag": "a",
+        "cls": "aurora-tab inline-flex items-center gap-2 ",
+        "right": 521,
+        "left": 453,
+        "width": 68,
+        "text": "西太平洋"
+      },
+      {
+        "tag": "a",
+        "cls": "aurora-tab inline-flex items-center gap-2 ",
+        "right": 585,
+        "left": 529,
+        "width": 56,
+        "text": "未来线"
+      }
+    ],
+    "burgerVisible": true,
+    "primaryLinksVisible": false,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-world-settings-375.png",
+    "logs": []
+  },
+  {
+    "vp": "375",
+    "route": "/codex",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyScrollWidth": 375,
+    "overflowX": false,
+    "offenders": [],
+    "burgerVisible": true,
+    "primaryLinksVisible": false,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-codex-375.png",
+    "logs": []
+  },
+  {
+    "vp": "375",
+    "route": "/analytics",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyScrollWidth": 375,
+    "overflowX": false,
+    "offenders": [],
+    "burgerVisible": true,
+    "primaryLinksVisible": false,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-analytics-375.png",
+    "logs": []
+  },
+  {
+    "vp": "768",
+    "route": "/",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "bodyScrollWidth": 768,
+    "overflowX": false,
+    "offenders": [],
+    "burgerVisible": true,
+    "primaryLinksVisible": true,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-home-768.png",
+    "logs": []
+  },
+  {
+    "vp": "768",
+    "route": "/characters",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "bodyScrollWidth": 768,
+    "overflowX": false,
+    "offenders": [
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1841,
+        "left": 1159,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 2086,
+        "left": 1404,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 2331,
+        "left": 1649,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1841,
+        "left": 1159,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 2086,
+        "left": 1404,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 2331,
+        "left": 1649,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1841,
+        "left": 1159,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 2086,
+        "left": 1404,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 2331,
+        "left": 1649,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 1841,
+        "left": 1159,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 2086,
+        "left": 1404,
+        "width": 682,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "cls": "absolute -inset-[100%] bg-gradient-to-r from-transparent via-nc-violet/25 to-tra",
+        "right": 2331,
+        "left": 1649,
+        "width": 682,
+        "text": ""
+      }
+    ],
+    "burgerVisible": true,
+    "primaryLinksVisible": true,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-characters-768.png",
+    "logs": []
+  },
+  {
+    "vp": "768",
+    "route": "/stories",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "bodyScrollWidth": 768,
+    "overflowX": false,
+    "offenders": [],
+    "burgerVisible": true,
+    "primaryLinksVisible": true,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-stories-768.png",
+    "logs": []
+  },
+  {
+    "vp": "768",
+    "route": "/world/settings",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "bodyScrollWidth": 768,
+    "overflowX": false,
+    "offenders": [],
+    "burgerVisible": true,
+    "primaryLinksVisible": true,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-world-settings-768.png",
+    "logs": []
+  },
+  {
+    "vp": "768",
+    "route": "/codex",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "bodyScrollWidth": 768,
+    "overflowX": false,
+    "offenders": [],
+    "burgerVisible": true,
+    "primaryLinksVisible": true,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-codex-768.png",
+    "logs": []
+  },
+  {
+    "vp": "768",
+    "route": "/analytics",
+    "scrollWidth": 768,
+    "clientWidth": 768,
+    "bodyScrollWidth": 768,
+    "overflowX": false,
+    "offenders": [],
+    "burgerVisible": true,
+    "primaryLinksVisible": true,
+    "shot": "E:/app/docs/audit-2026-11-22/shots/site-responsive-analytics-768.png",
+    "logs": []
+  }
+]

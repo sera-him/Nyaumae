@@ -1,6 +1,15 @@
 import type { AiConfig, AiConfigExport } from './types.ts';
 
-const SECRET_KEYS = ['apiKey', 'apikey', 'authorization', 'token', 'secret', 'password'];
+/**
+ * Header names carrying secret semantics. A name is filtered when it contains
+ * any of these substrings (case-insensitive), so custom headers like
+ * `X-API-Key`, `X-Auth-Token` or `App-Secret` are removed too.
+ */
+const SECRET_HEADER_PATTERN = /(key|token|secret|authorization|password)/i;
+
+function isSecretHeaderName(name: string): boolean {
+  return SECRET_HEADER_PATTERN.test(name);
+}
 
 export function maskSecret(secret?: string): string {
   if (!secret) return '';
@@ -21,7 +30,7 @@ export function exportSafeAiConfig(config: AiConfig): AiConfigExport {
     stream: config.stream,
     timeoutMs: config.timeoutMs,
     retry: config.retry,
-    headers: Object.fromEntries(Object.entries(config.headers).filter(([key]) => !SECRET_KEYS.includes(key.toLowerCase()))),
+    headers: Object.fromEntries(Object.entries(config.headers).filter(([key]) => !isSecretHeaderName(key))),
     hasApiKey: Boolean(config.apiKey),
     semanticSearch: config.semanticSearch,
     embeddingModel: config.embeddingModel,
@@ -59,17 +68,36 @@ export function sanitizeImportedConfig(value: unknown, current: AiConfig): AiCon
 function filterHeaders(headers: Record<string, unknown>): Record<string, string> {
   return Object.fromEntries(
     Object.entries(headers)
-      .filter(([key, value]) => !SECRET_KEYS.includes(key.toLowerCase()) && typeof value === 'string')
+      .filter(([key, value]) => !isSecretHeaderName(key) && typeof value === 'string')
       .map(([key, value]) => [key, String(value)]),
   );
 }
 
+/**
+ * Redacts secrets and direct identifiers that may leak through error messages
+ * and downstream responses.
+ *
+ * Deliberately NOT redacted (boundary, kept intact to avoid false positives):
+ * - Timestamps: ISO dates/times (`2026-11-22T10:30:00.000Z`), Unix seconds
+ *   (`1732243200`) or millisecond epochs (`1732243200123`).
+ * - Plain record/message ids: `msg_abc123`, `char-a`, short alphanumeric ids.
+ * - Prices: `¥199.5`, `$1,200`, `199元` and other ordinary short numbers.
+ * Numeric patterns below use digit boundaries (`(?<!\d)` / `(?!\d)`) so they
+ * do not match inside longer digit runs.
+ */
 export function redactSensitiveText(value: string): string {
   return value
     .replace(/(authorization\s*:\s*bearer\s+)[^\s,;}]+/gi, '$1[redacted]')
-    .replace(/((?:api[-_ ]?key|token|secret|password)\s*[:=]\s*)[^\s,;}]+/gi, '$1[redacted]')
+    .replace(/((?:api[-_ ]?key|access[-_ ]?key[-_ ]?id|secret[-_ ]?key|access[-_ ]?secret|token|secret|password)\s*[:=]\s*)[^\s,;}]+/gi, '$1[redacted]')
+    .replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g, '[redacted-jwt]')
+    .replace(/\b(?:AKIA|LTAI|AKID)[A-Za-z0-9]{12,}\b/g, '[redacted-key]')
     .replace(/\bsk-[A-Za-z0-9_-]{8,}\b/g, '[redacted-key]')
-    .replace(/\bAIza[A-Za-z0-9_-]{12,}\b/g, '[redacted-key]');
+    .replace(/\bAIza[A-Za-z0-9_-]{12,}\b/g, '[redacted-key]')
+    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[redacted-email]')
+    .replace(/(?<!\d)\+86[-\s]?1[3-9]\d{9}(?!\d)/g, '[redacted-phone]')
+    .replace(/(?<!\d)1[3-9]\d{9}(?!\d)/g, '[redacted-phone]')
+    .replace(/(?<!\d)\d{17}[\dXx](?!\d)/g, '[redacted-id]')
+    .replace(/(?<!\d)(?:25[0-5]|2[0-4]\d|1\d\d|\d{1,2})(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|\d{1,2})){3}(?!\d)/g, '[redacted-ip]');
 }
 
 export function validateAiConfig(config: AiConfig): string[] {

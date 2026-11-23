@@ -235,8 +235,10 @@ function mouseMovesSep(
   const moves: Position[] = [];
   const captures: Position[] = [];
 
-  // 马步（滑动，沿方向重复直到被阻挡）
-  if (poisonCount < 6) {
+  // 面板老鼠阶梯：1层马步只能走一个日字；2层斜线≤2、直线≤2；3层斜线≤1、直线≤1；
+  // 4层无法马步、无法斜线；5层无法移动；6层不可吃子；7层失去被吃后继承毒；8层被移除。
+  // 马步：4 层起禁用
+  if (poisonCount < 4) {
     for (let ki = 0; ki < KNIGHT_MOVES.length; ki++) {
       const [dr, dc] = KNIGHT_MOVES[ki];
       if (poisonCount >= 1) {
@@ -256,9 +258,9 @@ function mouseMovesSep(
     }
   }
 
-  // 斜线
-  if (poisonCount < 7) {
-    const maxDiag = poisonCount >= 2 ? (poisonCount >= 4 ? 1 : 2) : Infinity;
+  // 斜线：4 层起禁用；2 层≤2，3 层≤1
+  if (poisonCount < 4) {
+    const maxDiag = poisonCount >= 3 ? 1 : poisonCount >= 2 ? 2 : Infinity;
     for (const [dr, dc] of DIAGONAL_DIRS) {
       for (let i = 1; i <= (maxDiag === Infinity ? BOARD_SIZE : maxDiag); i++) {
         const to = { row: pos.row + dr * i, col: pos.col + dc * i };
@@ -273,9 +275,9 @@ function mouseMovesSep(
     }
   }
 
-  // 直线
-  if (poisonCount < 6) {
-    const maxStraight = poisonCount >= 3 ? (poisonCount >= 5 ? 1 : 2) : Infinity;
+  // 直线：5 层起禁用；2 层≤2，3 层≤1（4 层仍保留直线 1 格）
+  if (poisonCount < 5) {
+    const maxStraight = poisonCount >= 3 ? 1 : poisonCount >= 2 ? 2 : Infinity;
     for (const [dr, dc] of STRAIGHT_DIRS) {
       for (let i = 1; i <= (maxStraight === Infinity ? BOARD_SIZE : maxStraight); i++) {
         const to = { row: pos.row + dr * i, col: pos.col + dc * i };
@@ -289,6 +291,9 @@ function mouseMovesSep(
       }
     }
   }
+
+  // 6 层起不可吃子
+  if (poisonCount >= 6) captures.length = 0;
 
   return { moves, captures };
 }
@@ -655,6 +660,8 @@ function filterMovesByPoison(
     case 'R': {
       const maxSteps = poisonCount >= 2 ? 1 : 2;
       return merged.filter(m => {
+        // 面板第 3 层：横竖最多 1 格且不可吃子
+        if (poisonCount >= 3 && m.isCapture) return false;
         const dr = Math.abs(m.to.row - pos.row);
         const dc = Math.abs(m.to.col - pos.col);
         // 横竖移动
@@ -662,6 +669,11 @@ function filterMovesByPoison(
         if (dc === 0) return dr <= maxSteps;
         return false; // 非直线不可能（R只有横竖走法）
       });
+    }
+    case 'T': {
+      // 面板：猫中毒 4–6 层「不能捕鼠」，≥4 层禁止一切吃子
+      if (poisonCount >= 4) return merged.filter(m => !m.isCapture);
+      break;
     }
     case 'Q':
     case 'O': {
@@ -681,8 +693,12 @@ function filterMovesByPoison(
       });
     }
     case 'C': {
-      // 中毒≥4：直线移动最多1格（吃子不受影响）
-      if (poisonCount >= 4) {
+      // 面板：1 层直线最多移动 1 格（攻击范围不变）；2–3 层不能移动，只能当炮架攻击；
+      // 第 4 层被移除（在 isPoisonedRemoved 中处理）。吃子（炮架攻击）各档均保留。
+      if (poisonCount >= 2) {
+        return merged.filter(m => m.isCapture);
+      }
+      if (poisonCount === 1) {
         return merged.filter(m => {
           if (m.isCapture) return true;
           const dr = Math.abs(m.to.row - pos.row);

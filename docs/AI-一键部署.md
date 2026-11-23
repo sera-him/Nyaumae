@@ -51,7 +51,7 @@
 | --- | --- | --- |
 | `127.0.0.1:11434/v1` | Ollama | 主力路径，脚本会自动安装 |
 | `127.0.0.1:1234/v1` | LM Studio | 已装 LM Studio 的用户直接可用 |
-| `127.0.0.1:8000/v1` | 本站 CharLSTM | `scripts/charlstm_serve.py` 启动的字符级模型 |
+| `127.0.0.1:8000/v1` | 本站 Nyaumae-Gibberisher | `scripts/charlstm_serve.py` 启动的字符级模型 |
 
 探测使用 `GET /v1/models`，2.5 秒超时。选模型时读取已有模型列表，用 `localModelCatalog` 里的参数规模挑「这台设备跑得动且尽量大」的一个。
 
@@ -85,48 +85,50 @@
 | Ollama 里已有的模型（含自己 `ollama create` 的模型） | 原样保留。脚本只执行 `ollama pull`，没有任何 `rm`/`delete` |
 | 自己训练、自己启动的服务（如 `scripts/charlstm_serve.py`） | 只要它在 `:8000` 提供 `/v1/models`，页面会发现它，直接连接，连安装包都不会出现 |
 | 自己命名、站内目录里没有的模型 | 不会被自动选中；但它会出现在「使用已安装的模型」下拉里，可手动指定 |
-| 本站自训的 CharLSTM（`public/models/nyaumae-charlstm/*.npz`） | 不用装任何东西：在「一键开启 AI」里点「在浏览器里运行」即可；也可以点「下载权重 .npz」把文件拿走 |
+| 本站自训的 Nyaumae-Gibberisher / Storyteller（`public/models/nyaumae-charlstm/*.npz`、`public/models/nyaumae-gpt/*.npz`） | 不用装任何东西：在「一键开启 AI」里点「在浏览器里运行」即可；也可以点「下载权重 .npz」把文件拿走 |
 | 已经选好模型的配置 | 一键连接会优先沿用当前配置里的模型（只要它还在本机列表里），不会悄悄换掉 |
 | 正在跑的生成任务 | 脚本为了写入 `OLLAMA_ORIGINS` 会重启 Ollama，正在生成的那一条会中断；模型权重不受影响 |
 
 自动选型的顺序：**当前配置的模型 → 按设备内存能跑的最大目录内模型 → 模型列表第一个**。所以「我的模型」优先于「推荐模型」。
 
-CharLSTM 的两个权重（`nyaumae-charlstm-0.56m` / `1.25m`）都在目录里，16GB 机器会自动选 1.25M；也可以在「手动配置」里指定 0.56M 或直接填任意 OpenAI 兼容地址。
+Nyaumae-Gibberisher 的两个权重（`nyaumae-charlstm-0.56m` / `1.25m`）和 Storyteller 的两个权重（`nyaumae-gpt-storyteller-0.94m` / `5m`）都在目录里；浏览器模式的默认选择已统一为本站自研里参数最多的 `Nyaumae-Storyteller 5.0M`（18.6 MB），也可以在「手动配置」里指定任意本站模型或直接填任意 OpenAI 兼容地址。
 
 ## 3. 零安装路径：本站模型直接跑在页面里
 
 卡片上「先试本站自己的模型 · 零安装」这一段，是给「不想装任何东西」的用户准备的最短路径：
 
-1. 选 `NYM 0.56M`（2.3 MB）或 `NYM 1.25M`（4.6 MB）；
+1. 选 `Nyaumae-Gibberisher 0.56M`（2.3 MB）、`Nyaumae-Gibberisher 1.25M`（4.6 MB）、`Nyaumae-Storyteller 0.94M`（3.5 MB）或 `Nyaumae-Storyteller 5.0M`（18.6 MB）；
 2. 点「在浏览器里运行」；
-3. 页面自己下载 `.npz`、解包、加载权重，几秒后直接变成「已连接 · 本站模型」。
+3. 页面自己下载 `.npz`，实时显示「已下载 MB / 总大小 MB」和百分比，再解包、加载权重，几秒后变成「已连接 · 本站模型」。
 
 用户不需要 Python、不需要终端、不需要启动任何服务。权重就是站点里的静态文件：
 
 ```
 public/models/nyaumae-charlstm/nyaumae-charlstm-0.56m.npz
 public/models/nyaumae-charlstm/nyaumae-charlstm-1.25m.npz
+public/models/nyaumae-gpt/nyaumae-gpt-storyteller-0.94m.npz
+public/models/nyaumae-gpt/nyaumae-gpt-storyteller-5m.npz
 ```
 
-同一段里还有「下载权重 .npz」，想离线保存或自己拿去研究的人可以直接下载。
+同一段里还有「下载权重 .npz」，想离线保存或自己拿去研究的人可以直接下载；点击后也先在页面里显示「已下载字节 / 总大小 / 百分比」，再保存到下载目录。
 
-实现：`src/conversation/charlstmRuntime.ts` 在浏览器里做三件事——解 ZIP（`.npz` 本质是 zip）、解 `.npy`、按 PyTorch 的 `i,f,g,o` 门序做 LSTM 前向。没有引入任何新依赖，也没有 WebAssembly。
+实现：`src/conversation/charlstmRuntime.ts` 和 `src/conversation/nyauGptRuntime.ts` 在浏览器里做三件事——解 ZIP（`.npz` 本质是 zip）、解 `.npy`、按训练时的网络结构做前向（LSTM 按 PyTorch 的 `i,f,g,o` 门序；GPT 按 pre-LN、GELU、KV cache）。没有引入新的推理依赖，也没有 WebAssembly。
 
-页面会在空闲时预取默认权重（设置页停在「一键开启 AI」时、以及已启用本站模型的聊天页打开时），所以用户真正点按钮/发第一条消息时通常不用再等下载；流量敏感（`Save-Data`）的设备不预取。权重按模型名缓存在页面内，切换会话不会重新下载。
+一键面板不会自动预取 5.0M 权重，用户点「在浏览器里运行」时才下载，从而能看到真实字节进度；已启用本站模型并进入聊天页时仍会在后台预取当前模型，发第一条消息通常不用再等下载。权重按模型名缓存在页面内，切换会话不会重新下载。
 
 性能（实测，1.25M）：
 
 | 指标 | 数值 |
 | --- | --- |
-| 权重下载 + 解析 | 通常 0.2–0.9 秒（4.6 MB；本机首次抓取偶发被系统扫描拖慢） |
-| 生成速度 | 约 3 ms/字（32 字约 170–250 ms） |
-| 与 Python 参考服务的贪心输出 | 逐字一致 |
+| 权重下载 + 解析 | 1.25M：通常 0.2–0.9 秒（4.6 MB）；5.0M：本机约 0.25–1 秒（18.6 MB） |
+| 生成速度 | Gibberisher 约 3 ms/字；Storyteller 5.0M 约 8–15 ms/字 |
+| 与 Python 参考服务 | Character LSTM 贪心输出逐字一致；Storyteller 5.0M 的贪心输出与本地 OpenAI 兼容服务逐字一致，首步 top-12 logits 误差约 1e-6 |
 
 如果浏览器不支持 `DecompressionStream('deflate-raw')`（老版本 Safari/Firefox），会提示加载失败，用户仍可走 Ollama 安装包路径。
 
 ### 还留着「浏览器跑 Llama 1B」
 
-同一张卡片上的「浏览器跑 Llama 1B（约 800 MB）」仍然保留，适合想要通用对话能力、又不想装本地服务的用户；它需要 WebGPU。本站 CharLSTM 不需要 WebGPU，两条路径互不影响。
+同一张卡片上的「浏览器跑 Llama 1B（约 800 MB）」仍然保留，适合想要通用对话能力、又不想装本地服务的用户；它需要 WebGPU。本站 Nyaumae-Gibberisher 不需要 WebGPU，两条路径互不影响。
 
 ## 4. 手动配置
 
@@ -135,7 +137,7 @@ public/models/nyaumae-charlstm/nyaumae-charlstm-1.25m.npz
 - 云端用户仍然走「选服务商 → 贴 Key」两步；
 - 需要指定尺寸或接自己的推理服务的高级用户不受影响；
 - 一键流程保存后会同步手动表单并清除草稿，避免两套值互相覆盖；
-- NYM 0.56M / 1.25M 在「浏览器」模式下也可选，选中后按钮变成「在页面里加载并启用」，不会触发 WebGPU 检查，也不会调用 llama 的下载器。
+- Nyaumae-Gibberisher 0.56M / 1.25M 在「浏览器」模式下也可选，选中后按钮变成「在页面里加载并启用」，不会触发 WebGPU 检查，也不会调用 llama 的下载器。
 
 ## 5. 聊天页引导
 
@@ -157,8 +159,8 @@ public/models/nyaumae-charlstm/nyaumae-charlstm-1.25m.npz
 
 - `node_modules/.bin/tsc -b`：类型检查通过；
 - `vite build`：构建通过；
-- 浏览器实测（Playwright + Edge）：权重已预取时，点「在浏览器里运行」约 1 秒内变成「已连接 · 本站模型」；首次抓取若被页面其他资源排队/系统扫描拖慢，进度文案会一直显示「正在下载权重…」，不会假装成功；进入 `/chat/ocean` 发一句话，约 1 秒开始出字；
-- 逐字对齐：同一句种子、`temperature=0.01`（贪心）下，浏览器输出与 `scripts/charlstm_serve.py` 的输出完全一致（0.56M 与 1.25M 都验证）；
+- 浏览器实测（Playwright + Edge）：权重已预取时，点「在浏览器里运行」约 1 秒内变成「已连接 · 本站模型」；首次抓取会在卡片内显示已下载字节、总大小、百分比与解析阶段，不会假装成功；直接点「下载权重 .npz」时同样显示真实进度并在完成后保存文件；进入 `/chat/ocean` 发一句话，约 1 秒开始出字；
+- 逐字对齐：同一句种子、贪心解码下，Nyaumae-Gibberisher 0.56M / 1.25M 的浏览器输出与 `scripts/charlstm_serve.py` 完全一致；Storyteller 5.0M 的贪心输出也与本地服务一致，首步 top-12 logits 最大差异约 1e-6；
 - 布局：中文 / 英文 / 390px 窄屏均无溢出。
 
 ## 8. 还没做的（可选）

@@ -46,8 +46,9 @@ export function applyPoisonFilter(
     if (poisonCount >= 1) return '走"田"且有"蹩腿"';
   }
 
-  // R: 1级横竖最多2格, 2级横竖最多1格
+  // R: 1级横竖最多2格, 2级横竖最多1格, 3级横竖最多1格且不可吃子
   if (type === 'R') {
+    if (poisonCount >= 3) return '横竖最多1格且不可吃子';
     if (poisonCount >= 2) return '横竖最多1格';
     if (poisonCount >= 1) return '横竖最多2格';
   }
@@ -59,14 +60,16 @@ export function applyPoisonFilter(
     if (poisonCount >= 1) return '8方向最多2格';
   }
 
-  // T/Y/L/A: 1-3免疫, 4-6失去技能
-  if ((type === 'T' || type === 'Y' || type === 'L' || type === 'A') && poisonCount >= 4) {
-    return '失去技能';
-  }
+  // T/Y/L/A: 1-3免疫, 4-6 各自失去面板写明的技能
+  if (type === 'T' && poisonCount >= 4) return '不能捕鼠';
+  if (type === 'Y' && poisonCount >= 4) return '恐惧失效';
+  if (type === 'L' && poisonCount >= 4) return '失效，禁区消失';
+  if (type === 'A' && poisonCount >= 4) return '失去推子/破译';
 
-  // C: 1-3免疫, 4-6直线最多移动1格
-  if (type === 'C' && poisonCount >= 4) {
-    return '直线最多移动1格';
+  // C: 1级直线最多移动1格（攻击范围不变）, 2-3级不能移动只能当炮架攻击
+  if (type === 'C') {
+    if (poisonCount >= 2) return '不能移动，只能当炮架攻击';
+    if (poisonCount >= 1) return '直线最多移动1格（攻击范围不变）';
   }
 
   // H: 1级被移除
@@ -84,20 +87,22 @@ export function isPoisonedRemoved(piece: Piece, poisonCount: number): boolean {
 
   const type = piece.type;
 
-  // P/E/Z/IZ: 2级移除
-  if ((type === 'P' || type === 'E' || type === 'Z' || type === 'IZ') && poisonCount >= 2) return true;
-  // N: 2级移除
-  if (type === 'N' && poisonCount >= 2) return true;
-  // B: 3级移除
-  if (type === 'B' && poisonCount >= 3) return true;
-  // R: 3级移除
-  if (type === 'R' && poisonCount >= 3) return true;
+  // 阈值以玩家可见规则面板 chessRulesModel.ts 的 poisonData 为准：
+  // P/E/Z/IZ/N/B/R/Q/O/C 均为第 4 层移除；T/Y/L/A 第 7 层；H 第 1 层；M 第 8 层。
+  // P/E/Z/IZ: 4级移除
+  if ((type === 'P' || type === 'E' || type === 'Z' || type === 'IZ') && poisonCount >= 4) return true;
+  // N: 4级移除
+  if (type === 'N' && poisonCount >= 4) return true;
+  // B: 4级移除
+  if (type === 'B' && poisonCount >= 4) return true;
+  // R: 4级移除
+  if (type === 'R' && poisonCount >= 4) return true;
   // Q/O: 4级移除
   if ((type === 'Q' || type === 'O') && poisonCount >= 4) return true;
   // T/Y/L/A: 7级移除
   if ((type === 'T' || type === 'Y' || type === 'L' || type === 'A') && poisonCount >= 7) return true;
-  // C: 7级移除
-  if (type === 'C' && poisonCount >= 7) return true;
+  // C: 4级移除
+  if (type === 'C' && poisonCount >= 4) return true;
   // H: 1级移除
   if (type === 'H' && poisonCount >= 1) return true;
   // M: 8级移除
@@ -485,17 +490,25 @@ export function maineCoonFear(
 // 天线推子
 // ============================================================
 
-/** 获取天线可推的相邻棋子（方向：把左边甩到右边） */
+/** 获取天线可推的相邻棋子（方向：把左边甩到右边）
+ *  面板：天线中毒 4–6 层「失去推子/破译」，≥4 层毒的天线不能推子。 */
 export function getAntennaPushTargets(
   board: Board,
   antennaPos: Position,
+  poisonMap?: Record<string, number>,
 ): { from: Position; to: Position; piece: Piece }[] {
   const targets: { from: Position; to: Position; piece: Piece }[] = [];
   const adjDirs: [number, number][] = [[-1,0],[1,0],[0,-1],[0,1]];
-  
+
+  const antenna = getPiece(board, antennaPos);
+  if (antenna && antenna.type === 'A') {
+    const aKey = pieceKey(antenna, antennaPos);
+    if ((poisonMap?.[aKey] || 0) >= 4) return targets;
+  }
+
   // 获取所有巨鲸排斥区，推子目标不能进入巨鲸区
   const whaleZones = getWhaleZones(board);
-  
+
   for (const [adr, adc] of adjDirs) {
     const adjPos = { row: antennaPos.row + adr, col: antennaPos.col + adc };
     const adjPiece = getPiece(board, adjPos);
@@ -522,8 +535,13 @@ export function getAntennaPushTargets(
 // 破译检测
 // ============================================================
 
-/** 检查玩家是否可以发动破译 */
-export function canDecrypt(board: Board, player: Player): boolean {
+/** 检查玩家是否可以发动破译
+ *  面板：天线中毒 4–6 层「失去推子/破译」，≥4 层毒的天线不计入破译条件。 */
+export function canDecrypt(
+  board: Board,
+  player: Player,
+  poisonMap?: Record<string, number>,
+): boolean {
   // 需要己方至少两个天线，且它们的理论移动范围内都存在己方火箭
   const antennas: Position[] = [];
   const rockets: Position[] = [];
@@ -532,7 +550,10 @@ export function canDecrypt(board: Board, player: Player): boolean {
     for (let col = 0; col < BOARD_SIZE; col++) {
       const p = getPiece(board, { row, col });
       if (p && p.owner === player) {
-        if (p.type === 'A') antennas.push({ row, col });
+        if (p.type === 'A') {
+          const aKey = pieceKey(p, { row, col });
+          if ((poisonMap?.[aKey] || 0) < 4) antennas.push({ row, col });
+        }
         if (p.type === 'X') rockets.push({ row, col });
       }
     }

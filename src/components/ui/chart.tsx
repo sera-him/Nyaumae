@@ -11,11 +11,21 @@ const THEMES = { light: "", dark: ".dark" } as const
 // 注入 <style> 前的最后一道字符级防线。
 // 即便将来有不可信数据流入 chart config，含 < > " ' \ 或控制字符的值也会被剔除，
 // 无法逃逸出样式上下文。CSP 的 script-src 'self' 已能拦住逃逸脚本，这里做纵深兜底。
+//
+// 控制字符按码点判定，而不是写进正则字面量：原正则 `[\u0000-\u001f\u007f]` 的
+// \x00/\x1f 区间会触发 no-control-regex。匹配集合与原正则等价——拒绝 C0 控制
+// 字符（U+0000–U+001F）与 DEL（U+007F），不含 C1 控制字符（U+0080–U+009F）。
+const hasControlChar = (value: string): boolean =>
+  [...value].some((char) => {
+    const code = char.codePointAt(0) ?? 0;
+    return (code >= 0x00 && code <= 0x1f) || code === 0x7f;
+  });
+
 const isCssSafe = (value: unknown): value is string =>
   typeof value === "string" &&
   value.length <= 64 &&
   !/[<>"'\\]/.test(value) &&
-  !/[\u0000-\u001f\u007f]/.test(value)
+  !hasControlChar(value)
 
 export type ChartConfig = {
   [k in string]: {

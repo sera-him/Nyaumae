@@ -40,6 +40,11 @@ export function getSyncConfig(): SyncConfig {
   return { ...DEFAULT_SYNC_CONFIG, ...stored };
 }
 
+// STORE-007 (design trade-off): like the BYOK apiKey, the syncKey must persist
+// on this device to authenticate offline sync, so it is stored in plaintext in
+// localStorage. The original design is unchanged; only the risk surface is
+// reduced: a single dedicated key, `clearSyncConfig()` as the one-click wipe,
+// and the settings UI must disclose that the key is kept in plaintext here.
 export function saveSyncConfig(config: SyncConfig): SyncConfig {
   const next = { ...config, updatedAt: new Date().toISOString() };
   writeJsonStorage(SYNC_CONFIG_KEY, next);

@@ -76,6 +76,66 @@ for (const symbol of uniqueResolved) {
   });
 }
 
+// ── 浏览器模型运行时模块的孤儿导出守卫 ──────────────────────────────────────
+// 本批新增的 siteModels / nyauGptRuntime / modelDownload / npzReader 在登记表
+// 中尚未收录，且导出符号都是 camelCase，不满足上面登记表的大写常量过滤条件，
+// 通用引用数断言对它们空转。这里把四个模块显式登记进扫描范围：逐文件解析导出的
+// 运行时值（函数 / 类 / 常量；`export type` / `export interface` 类型导出不在
+// 守卫范围内），要求每个符号在 src 内被 ≥2 次引用（定义 + 至少一处使用，模块
+// 内部使用计入），与登记表符号的门槛一致。
+const CONVERSATION_RUNTIME_MODULES = [
+  'src/conversation/nyauGptRuntime.ts',
+  'src/conversation/npzReader.ts',
+  'src/conversation/modelDownload.ts',
+  'src/conversation/siteModels.ts',
+];
+
+function exportedValueSymbols(source) {
+  const symbols = new Set();
+  for (const line of source.split('\n')) {
+    const match = line.match(/^export\s+(?:async\s+)?(?:function|class|const|let)\s+([A-Za-z_][A-Za-z0-9_]*)/);
+    if (match) symbols.add(match[1]);
+  }
+  return [...symbols];
+}
+
+test('registered conversation runtime modules are actually scanned', () => {
+  for (const rel of CONVERSATION_RUNTIME_MODULES) {
+    const source = readFileSync(rel, 'utf-8');
+    const symbols = exportedValueSymbols(source);
+    assert.ok(
+      symbols.length > 0,
+      `${rel} exports no value symbols; if the module was renamed or its exports changed ` +
+      'shape, update CONVERSATION_RUNTIME_MODULES instead of leaving the guard blind.',
+    );
+  }
+});
+
+test('conversation runtime modules export no definition-only values', () => {
+  const scanned = [];
+  for (const rel of CONVERSATION_RUNTIME_MODULES) {
+    const source = readFileSync(rel, 'utf-8');
+    for (const symbol of exportedValueSymbols(source)) {
+      scanned.push({ file: rel, symbol, refs: countReferences(symbol) });
+    }
+  }
+
+  // 四个模块都必须出现在扫描结果里；清单漏登记会在这里先失败，而不是静默空转。
+  const filesScanned = new Set(scanned.map((entry) => entry.file));
+  for (const rel of CONVERSATION_RUNTIME_MODULES) {
+    assert.ok(filesScanned.has(rel), `${rel} is not covered by the orphan-export guard`);
+  }
+
+  for (const { file, symbol, refs } of scanned) {
+    assert.ok(
+      refs >= 2,
+      `${file} exports "${symbol}" which appears ${refs} time(s) in src/ — it has regressed ` +
+      'to a definition-only export. Wire it up, or annotate it and record it under the ' +
+      '"still unresolved" section of docs/dead-code-registry.md.',
+    );
+  }
+});
+
 test('getMoves/getCaptures delegate to getRawMoves instead of re-switching', () => {
   const moves = readFileSync('src/game/chess/moves.ts', 'utf-8');
   const getMoves = moves.slice(moves.indexOf('export function getMoves'));

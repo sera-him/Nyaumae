@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useLocale } from '@/hooks/useLocale';
 import {
   DIM_LABEL,
   DOMAIN_LIST,
@@ -21,7 +22,32 @@ const tabLabel: Record<DimFilter, string> = {
   META: '时间标注',
 };
 
+const tabLabelEn: Record<DimFilter, string> = {
+  ALL: 'All 46',
+  ASD: 'Autism-related',
+  ADHD: 'ADHD-related',
+  CROSS: 'Shared overlap',
+  META: 'Timeline note',
+};
+
+const DOMAIN_EN: Record<Domain, string> = {
+  感觉处理: 'Sensory processing',
+  执行功能: 'Executive function',
+  注意调节: 'Attention regulation',
+  社交沟通: 'Social communication',
+  思维与想象: 'Thought & imagination',
+  记忆: 'Memory',
+};
+
+const DIM_LABEL_EN: Record<Dimension, string> = {
+  ASD: 'Autism-related',
+  ADHD: 'ADHD-related',
+  CROSS: 'Shared overlap',
+  META: 'Timeline note',
+};
+
 export default function Archive() {
+  const _en = useLocale() === 'en';
   const [dim, setDim] = useState<DimFilter>('ALL');
   const [domain, setDomain] = useState<Domain | 'ALL'>('ALL');
   const [query, setQuery] = useState('');
@@ -93,18 +119,20 @@ export default function Archive() {
             02 — Archive
           </span>
           <h2 className="font-display text-2xl font-semibold tracking-tight text-inkstrong md:text-4xl">
-            逐条档案
+            {_en ? 'Entries' : '逐条档案'}
           </h2>
         </div>
         <p className="mt-4 max-w-2xl text-[14px] leading-6 text-mute">
-          原文与整理注解分开呈现。可搜索编号或关键词、按维度与功能域筛选，也可切换成低干扰的纯原文模式。
+          {_en
+            ? 'Original wording and organizing notes are shown separately. Search by number or keyword, filter by dimension and domain, or switch to a low-distraction original-only mode.'
+            : '原文与整理注解分开呈现。可搜索编号或关键词、按维度与功能域筛选，也可切换成低干扰的纯原文模式。'}
         </p>
 
         {/* 搜索与阅读模式 */}
         <div className="mt-8 grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto]">
           <div>
             <label htmlFor="archive-search" className="sr-only">
-              搜索档案
+              {_en ? 'Search archive' : '搜索档案'}
             </label>
             <div className="relative">
               <svg
@@ -128,7 +156,7 @@ export default function Archive() {
                 onKeyDown={(event) => {
                   if (event.key === 'Escape') setQuery('');
                 }}
-                placeholder="搜索编号、原文或关键词，如“启动”“08”"
+                placeholder={_en ? 'Search by number, original wording or keyword, e.g. "initiation", "08"' : '搜索编号、原文或关键词，如“启动”“08”'}
                 autoComplete="off"
                 className="min-h-[48px] w-full border border-line bg-cardok py-3 pl-11 pr-12 text-[15px] text-inkstrong placeholder:text-mute focus:border-acc focus:outline-none"
               />
@@ -136,7 +164,7 @@ export default function Archive() {
                 <button
                   type="button"
                   onClick={() => setQuery('')}
-                  aria-label="清除搜索"
+                  aria-label={_en ? 'Clear search' : '清除搜索'}
                   className="absolute right-0 top-0 flex h-12 w-12 items-center justify-center text-mute transition-colors hover:text-acc-deep"
                 >
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -146,7 +174,7 @@ export default function Archive() {
               )}
             </div>
           </div>
-          <div className="flex border border-line bg-cream p-1" role="group" aria-label="阅读模式">
+          <div className="flex border border-line bg-cream p-1" role="group" aria-label={_en ? 'Reading mode' : '阅读模式'}>
             <button
               type="button"
               onClick={() => setShowNotes(true)}
@@ -155,7 +183,7 @@ export default function Archive() {
                 showNotes ? 'bg-inkstrong text-cardok' : 'text-ink hover:bg-paper'
               }`}
             >
-              原文 + 对照
+              {_en ? 'Original + notes' : '原文 + 对照'}
             </button>
             <button
               type="button"
@@ -165,13 +193,13 @@ export default function Archive() {
                 !showNotes ? 'bg-inkstrong text-cardok' : 'text-ink hover:bg-paper'
               }`}
             >
-              仅原文
+              {_en ? 'Original only' : '仅原文'}
             </button>
           </div>
         </div>
 
         {/* 维度筛选 */}
-        <div className="mt-4 flex flex-wrap gap-1 border border-line bg-cream p-1" role="group" aria-label="按维度筛选">
+        <div className="mt-4 flex flex-wrap gap-1 border border-line bg-cream p-1" role="group" aria-label={_en ? 'Filter by dimension' : '按维度筛选'}>
           {dimTabs.map((t) => (
             <button
               key={t}
@@ -184,13 +212,13 @@ export default function Archive() {
                   : 'text-ink hover:bg-paper focus-visible:bg-paper'
               }`}
             >
-              {tabLabel[t]}
+              {_en ? tabLabelEn[t] : tabLabel[t]}
             </button>
           ))}
         </div>
 
         {/* 功能域筛选 */}
-        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="按功能域筛选">
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={_en ? 'Filter by domain' : '按功能域筛选'}>
           <button
             type="button"
             onClick={() => setDomain('ALL')}
@@ -201,7 +229,7 @@ export default function Archive() {
                 : 'border-line bg-cardok text-mute hover:border-mute hover:text-ink'
             }`}
           >
-            全部功能域
+            {_en ? 'All domains' : '全部功能域'}
           </button>
           {DOMAIN_LIST.map((d) => (
             <button
@@ -215,14 +243,16 @@ export default function Archive() {
                   : 'border-line bg-cardok text-mute hover:border-mute hover:text-ink'
               }`}
             >
-              {d}
+              {_en ? DOMAIN_EN[d] : d}
             </button>
           ))}
         </div>
 
         <div className="mt-4 flex min-h-[36px] flex-wrap items-center justify-between gap-2">
           <p className="font-mono2 text-[12px] tracking-wider text-mute" aria-live="polite">
-            {list.length} / 46 条{query.trim() && ` · 搜索“${query.trim()}”`}
+            {_en
+              ? `${list.length} / 46 entries${query.trim() ? ` · search “${query.trim()}”` : ''}`
+              : `${list.length} / 46 条${query.trim() && ` · 搜索“${query.trim()}”`}`}
           </p>
           {hasFilters && (
             <button
@@ -230,7 +260,7 @@ export default function Archive() {
               onClick={resetFilters}
               className="min-h-[44px] px-2 font-mono2 text-[12px] tracking-wider text-acc-deep underline decoration-line underline-offset-4 transition-colors hover:decoration-acc"
             >
-              重置筛选
+              {_en ? 'Reset filters' : '重置筛选'}
             </button>
           )}
         </div>
@@ -243,7 +273,7 @@ export default function Archive() {
                 key={o.id}
                 id={`obs-${o.id}`}
                 tabIndex={-1}
-                aria-label={`第 ${o.id} 条观察`}
+                aria-label={_en ? `Entry ${o.id}` : `第 ${o.id} 条观察`}
                 className={`scroll-mt-28 bg-cardok p-5 outline-none transition-colors md:p-6 ${
                   highlighted === o.id ? 'bg-cream ring-2 ring-inset ring-acc' : ''
                 }`}
@@ -257,13 +287,13 @@ export default function Archive() {
                       <span
                         className={`px-2 py-0.5 font-mono2 text-[12px] tracking-wider ${dimTagClass[o.dim]}`}
                       >
-                        {DIM_LABEL[o.dim]}
+                        {_en ? DIM_LABEL_EN[o.dim] : DIM_LABEL[o.dim]}
                       </span>
                       {o.dimSecondary && (
                         <span
                           className={`px-2 py-0.5 font-mono2 text-[12px] tracking-wider ${dimTagClass[o.dimSecondary]}`}
                         >
-                          次 · {DIM_LABEL[o.dimSecondary]}
+                          {_en ? `secondary · ${DIM_LABEL_EN[o.dimSecondary]}` : `次 · ${DIM_LABEL[o.dimSecondary]}`}
                         </span>
                       )}
                       {o.domains.map((dm) => (
@@ -271,7 +301,7 @@ export default function Archive() {
                           key={dm}
                           className="border border-line px-2 py-0.5 font-mono2 text-[12px] tracking-wider text-mute"
                         >
-                          {dm}
+                          {_en ? DOMAIN_EN[dm] : dm}
                         </span>
                       ))}
                     </div>
@@ -281,7 +311,7 @@ export default function Archive() {
                     {showNotes && (
                       <p className="mt-3 border-t border-line pt-3 text-[13px] leading-6 text-mute">
                         <span className="font-mono2 mr-1.5 text-[12px] tracking-wider text-acc-deep">
-                          整理线索 · 非证据
+                          {_en ? 'Organizing clue · not evidence' : '整理线索 · 非证据'}
                         </span>
                         {o.note}
                       </p>
@@ -295,13 +325,13 @@ export default function Archive() {
 
         {list.length === 0 && (
           <div className="mt-2 border border-line bg-cardok p-8 text-center">
-            <p className="text-sm text-ink">当前条件下没有匹配条目。</p>
+            <p className="text-sm text-ink">{_en ? 'No entries match the current filters.' : '当前条件下没有匹配条目。'}</p>
             <button
               type="button"
               onClick={resetFilters}
               className="mt-3 min-h-[44px] px-4 font-mono2 text-[12px] tracking-wider text-acc-deep underline decoration-line underline-offset-4 hover:decoration-acc"
             >
-              清除条件并显示全部
+              {_en ? 'Clear filters and show all' : '清除条件并显示全部'}
             </button>
           </div>
         )}

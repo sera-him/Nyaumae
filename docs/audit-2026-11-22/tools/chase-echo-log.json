@@ -1,0 +1,582 @@
+{
+  "turns": [
+    {
+      "i": 0,
+      "round": "01",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        1,
+        1
+      ],
+      "notice": "点击发光的枝梢，安排下一次三叉生长。",
+      "finished": false
+    },
+    {
+      "i": 1,
+      "round": "01",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        2,
+        1
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 2,
+      "round": "02",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        2,
+        2
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 3,
+      "round": "02",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        2,
+        3
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 4,
+      "round": "03",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        3,
+        3
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 5,
+      "round": "03",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        3,
+        4
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 6,
+      "round": "04",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        4,
+        4
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 7,
+      "round": "04",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        5,
+        4
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 8,
+      "round": "05",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        5,
+        5
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 9,
+      "round": "05",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        5,
+        6
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 10,
+      "round": "06",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        6,
+        6
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 11,
+      "round": "06",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        7,
+        6
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 12,
+      "round": "07",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        7,
+        7
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 13,
+      "round": "07",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        8,
+        7
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 14,
+      "round": "08",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        8,
+        8
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 15,
+      "round": "08",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 1,
+        "B": 1
+      },
+      "activeCt": [
+        8,
+        9
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 16,
+      "round": "09",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        9,
+        9
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 17,
+      "round": "09",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        9,
+        10
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 18,
+      "round": "10",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        10,
+        10
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 19,
+      "round": "10",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        11,
+        10
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 20,
+      "round": "11",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        11,
+        11
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 21,
+      "round": "11",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        12,
+        11
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 22,
+      "round": "12",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        12,
+        12
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 23,
+      "round": "12",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        12,
+        13
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 24,
+      "round": "13",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        13,
+        13
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 25,
+      "round": "13",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        14,
+        13
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 26,
+      "round": "14",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        14,
+        14
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 27,
+      "round": "14",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        14,
+        15
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 28,
+      "round": "15",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        15,
+        15
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 29,
+      "round": "15",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        15,
+        16
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 30,
+      "round": "16",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        16,
+        16
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 31,
+      "round": "16",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        16,
+        16
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 32,
+      "round": "17",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        16,
+        16
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 33,
+      "round": "17",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        16,
+        16
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 34,
+      "round": "18",
+      "active": "青枝 A 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        16,
+        16
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    },
+    {
+      "i": 35,
+      "round": "18",
+      "active": "紫枝 B 行动",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "activeCt": [
+        16,
+        16
+      ],
+      "notice": "生长完成。现在轮到下一位玩家。",
+      "finished": false
+    }
+  ],
+  "console": [
+    "[warning] The resource http://127.0.0.1:5173/optimized/hero-bg-1280.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally."
+  ],
+  "replenish": [
+    {
+      "afterTurn": 16,
+      "round": "09",
+      "echoes": {
+        "A": 2,
+        "B": 2
+      },
+      "prev": {
+        "A": 1,
+        "B": 1
+      }
+    }
+  ],
+  "end": {
+    "cards": [
+      {
+        "label": "青枝 A",
+        "score": "7,980",
+        "meta": "16 / 16 生长点 · 2 回声"
+      },
+      {
+        "label": "紫枝 B",
+        "score": "7,982",
+        "meta": "16 / 16 生长点 · 2 回声"
+      }
+    ],
+    "round": "19",
+    "notice": "生长完成。现在轮到下一位玩家。",
+    "active": "青枝 A 行动",
+    "finished": false
+  },
+  "rulesText": [
+    "键盘操作：先选择一个当前玩家的生长点，再选择至少一个保留的子枝；所有控件可用 Tab、Enter 或空格操作。"
+  ]
+}

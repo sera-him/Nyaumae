@@ -1,0 +1,248 @@
+
+> my-app@0.0.0 test:unit
+> node --test --experimental-strip-types --experimental-specifier-resolution=node --import ./tests/ts-resolve-hooks.mjs tests/unit.test.mjs tests/core.test.mjs tests/dead-code.test.mjs tests/chess-confirmed-rules.test.mjs
+
+TAP version 13
+# Subtest: ostrich slides and captures like a queen without jumping
+ok 1 - ostrich slides and captures like a queen without jumping
+  ---
+  duration_ms: 4.6265
+  type: 'test'
+  ...
+# Subtest: antenna only offers a throw when the opposite square exists and is empty
+ok 2 - antenna only offers a throw when the opposite square exists and is empty
+  ---
+  duration_ms: 3.3759
+  type: 'test'
+  ...
+# Subtest: only the antenna that just jumped triggers a throw
+ok 3 - only the antenna that just jumped triggers a throw
+  ---
+  duration_ms: 16.7563
+  type: 'test'
+  ...
+# Subtest: antenna rejects a stale throw into an occupied square without removing either piece
+ok 4 - antenna rejects a stale throw into an occupied square without removing either piece
+  ---
+  duration_ms: 0.4147
+  type: 'test'
+  ...
+# Subtest: self-destruct never spawns inside a whale zone
+ok 5 - self-destruct never spawns inside a whale zone
+  ---
+  duration_ms: 1.0855
+  type: 'test'
+  ...
+# Subtest: newborn Z and IZ promote immediately on their qualifying baselines
+ok 6 - newborn Z and IZ promote immediately on their qualifying baselines
+  ---
+  duration_ms: 3.0444
+  type: 'test'
+  ...
+# Subtest: all engine-side generation paths reject whale zones
+ok 7 - all engine-side generation paths reject whale zones
+  ---
+  duration_ms: 1.3306
+  type: 'test'
+  ...
+# Subtest: anti-witch has the same poison and cheese generation skills as witch
+ok 8 - anti-witch has the same poison and cheese generation skills as witch
+  ---
+  duration_ms: 1.7072
+  type: 'test'
+  ...
+# Subtest: routeManifest resolves legacy aliases to canonical paths
+ok 9 - routeManifest resolves legacy aliases to canonical paths
+  ---
+  duration_ms: 1.2605
+  type: 'test'
+  ...
+# Subtest: routeManifest aliases always resolve to a known destination
+ok 10 - routeManifest aliases always resolve to a known destination
+  ---
+  duration_ms: 0.3231
+  type: 'test'
+  ...
+# Subtest: routeManifest guards known sections and rejects unknown ones
+ok 11 - routeManifest guards known sections and rejects unknown ones
+  ---
+  duration_ms: 0.3108
+  type: 'test'
+  ...
+# Subtest: routeManifest recognises real character ids and unknown ids are rejected
+ok 12 - routeManifest recognises real character ids and unknown ids are rejected
+  ---
+  duration_ms: 0.215
+  type: 'test'
+  ...
+# Subtest: routeManifest maps providers, playground items and navigation exclusions
+ok 13 - routeManifest maps providers, playground items and navigation exclusions
+  ---
+  duration_ms: 0.344
+  type: 'test'
+  ...
+# Subtest: routeManifest directory groups only contain canonicalised routes
+ok 14 - routeManifest directory groups only contain canonicalised routes
+  ---
+  duration_ms: 0.4175
+  type: 'test'
+  ...
+# Subtest: hybridSearch returns known story hits for a Chinese query on the real index
+ok 15 - hybridSearch returns known story hits for a Chinese query on the real index
+  ---
+  duration_ms: 9.8388
+  type: 'test'
+  ...
+# Subtest: hybridSearch handles empty and unmatched queries gracefully
+ok 16 - hybridSearch handles empty and unmatched queries gracefully
+  ---
+  duration_ms: 38.4285
+  type: 'test'
+  ...
+# Subtest: imagePreference defaults to off and notifies subscribers on change
+ok 17 - imagePreference defaults to off and notifies subscribers on change
+  ---
+  duration_ms: 0.7794
+  type: 'test'
+  ...
+# Subtest: dead-code registry documents every previously-orphaned symbol
+ok 18 - dead-code registry documents every previously-orphaned symbol
+  ---
+  duration_ms: 1.6401
+  type: 'test'
+  ...
+# Subtest: "BEST_SCORE_KEY" is no longer a definition-only export
+ok 19 - "BEST_SCORE_KEY" is no longer a definition-only export
+  ---
+  duration_ms: 119.9157
+  type: 'test'
+  ...
+# Subtest: "CRITICAL_PIECES" is no longer a definition-only export
+ok 20 - "CRITICAL_PIECES" is no longer a definition-only export
+  ---
+  duration_ms: 69.5046
+  type: 'test'
+  ...
+# Subtest: "UNBLOCKABLE" is no longer a definition-only export
+ok 21 - "UNBLOCKABLE" is no longer a definition-only export
+  ---
+  duration_ms: 85.2723
+  type: 'test'
+  ...
+# Subtest: "IMMOBILE_PIECES" is no longer a definition-only export
+ok 22 - "IMMOBILE_PIECES" is no longer a definition-only export
+  ---
+  duration_ms: 73.7196
+  type: 'test'
+  ...
+# Subtest: "DIR_NAMES" is no longer a definition-only export
+ok 23 - "DIR_NAMES" is no longer a definition-only export
+  ---
+  duration_ms: 67.1722
+  type: 'test'
+  ...
+# Subtest: "DIRECTIONS" is no longer a definition-only export
+ok 24 - "DIRECTIONS" is no longer a definition-only export
+  ---
+  duration_ms: 68.5143
+  type: 'test'
+  ...
+# Subtest: "GIANT_START" is no longer a definition-only export
+ok 25 - "GIANT_START" is no longer a definition-only export
+  ---
+  duration_ms: 69.5393
+  type: 'test'
+  ...
+# Subtest: getMoves/getCaptures delegate to getRawMoves instead of re-switching
+ok 26 - getMoves/getCaptures delegate to getRawMoves instead of re-switching
+  ---
+  duration_ms: 308.1883
+  type: 'test'
+  ...
+# Subtest: ttt3 fear is set by a real skill and cleared at end of the afflicted turn
+ok 27 - ttt3 fear is set by a real skill and cleared at end of the afflicted turn
+  ---
+  duration_ms: 1.0892
+  type: 'test'
+  ...
+# Subtest: chess decryption is handled before the piece lookup guard
+ok 28 - chess decryption is handled before the piece lookup guard
+  ---
+  duration_ms: 0.5282
+  type: 'test'
+  ...
+# Subtest: compound chess critical pieces come from the rule table, not inline literals
+ok 29 - compound chess critical pieces come from the rule table, not inline literals
+  ---
+  duration_ms: 0.3812
+  type: 'test'
+  ...
+# Subtest: cat-and-mouse replay actually renders the cat inference it records
+ok 30 - cat-and-mouse replay actually renders the cat inference it records
+  ---
+  duration_ms: 0.7141
+  type: 'test'
+  ...
+# Subtest: fullSearchIndex does not file one game's rules under another game
+ok 31 - fullSearchIndex does not file one game's rules under another game
+  ---
+  duration_ms: 0.9563
+  type: 'test'
+  ...
+# Subtest: giant-catch hints name the squares the code actually starts from
+ok 32 - giant-catch hints name the squares the code actually starts from
+  ---
+  duration_ms: 0.899
+  type: 'test'
+  ...
+# Subtest: playground descriptions match the implemented rules for the audited games
+ok 33 - playground descriptions match the implemented rules for the audited games
+  ---
+  duration_ms: 1.1289
+  type: 'test'
+  ...
+# Subtest: hybridSearch module exists and exports hybridSearch
+ok 34 - hybridSearch module exists and exports hybridSearch
+  ---
+  duration_ms: 1.6382
+  type: 'test'
+  ...
+# Subtest: storageSync has versioned migration + import guards
+ok 35 - storageSync has versioned migration + import guards
+  ---
+  duration_ms: 0.55
+  type: 'test'
+  ...
+# Subtest: cloudSync covers comments/likes/progress
+ok 36 - cloudSync covers comments/likes/progress
+  ---
+  duration_ms: 0.4375
+  type: 'test'
+  ...
+# Subtest: i18n defaults to zh-CN with en toggle
+ok 37 - i18n defaults to zh-CN with en toggle
+  ---
+  duration_ms: 0.6843
+  type: 'test'
+  ...
+# Subtest: site language switch translates via source-level L() dictionary instead of reloading
+ok 38 - site language switch translates via source-level L() dictionary instead of reloading
+  ---
+  duration_ms: 1.7076
+  type: 'test'
+  ...
+# Subtest: canon review flow wraps guard
+ok 39 - canon review flow wraps guard
+  ---
+  duration_ms: 0.3959
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1778.1868

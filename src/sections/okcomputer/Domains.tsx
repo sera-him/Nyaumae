@@ -1,3 +1,4 @@
+import { useLocale } from '@/hooks/useLocale';
 import { DOMAIN_LIST, observations, type Domain } from '@/data/okcomputerObservations';
 import ObservationLink from './ObservationLink';
 
@@ -10,7 +11,26 @@ const domainDesc: Record<Domain, string> = {
   记忆: '工作记忆保持困难，以及细节记忆与事件记忆的不对称。',
 };
 
+const domainDescEn: Record<Domain, string> = {
+  感觉处理: 'Touch, hearing, pain and repetitive actions are recorded separately; itch or bumps are not attributed to the same mechanism.',
+  执行功能: 'Difficulties with initiation, maintenance and wrap-up; “structure × meaning” is the current self-model used to understand them.',
+  注意调节: 'Attention allocation and stability: hearing without retaining, mind wandering, fluctuation, and on the other end, sustained immersion.',
+  社交沟通: 'Social steps run deliberately: eye contact, topics, going deeper in relationships; the need for closeness itself leans toward companionship.',
+  思维与想象: 'High output, strong associations and an immersive inner world; attention also goes to the gap between inner conception and actual output.',
+  记忆: 'Difficulty holding working memory, and the asymmetry between detail memory and event memory.',
+};
+
+const DOMAIN_EN: Record<Domain, string> = {
+  感觉处理: 'Sensory processing',
+  执行功能: 'Executive function',
+  注意调节: 'Attention regulation',
+  社交沟通: 'Social communication',
+  思维与想象: 'Thought & imagination',
+  记忆: 'Memory',
+};
+
 export default function Domains() {
+  const _en = useLocale() === 'en';
   const max = Math.max(
     ...DOMAIN_LIST.map((d) => observations.filter((o) => o.domains.includes(d)).length),
   );
@@ -22,11 +42,13 @@ export default function Domains() {
             03 — Domains
           </span>
           <h2 className="font-display text-2xl font-semibold tracking-tight text-inkstrong md:text-4xl">
-            功能域视图
+            {_en ? 'Domain view' : '功能域视图'}
           </h2>
         </div>
         <p className="mt-4 max-w-2xl text-[14px] leading-6 text-mute">
-          暂时抛开诊断标签，按“哪类日常功能受到影响”重新归类。一条观察可同时属于多个功能域，因此各域计数不能相加为总数。
+          {_en
+            ? 'Setting diagnostic labels aside, entries are regrouped by which kind of daily function is affected. One observation can belong to several domains, so the per-domain counts cannot be summed to the total.'
+            : '暂时抛开诊断标签，按“哪类日常功能受到影响”重新归类。一条观察可同时属于多个功能域，因此各域计数不能相加为总数。'}
         </p>
 
         <div className="mt-10 grid gap-px border border-line bg-line md:grid-cols-2">
@@ -36,10 +58,10 @@ export default function Domains() {
               <div key={d} className="bg-cardok p-5 md:p-6">
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="font-display text-lg font-semibold tracking-tight text-inkstrong">
-                    {d}
+                    {_en ? DOMAIN_EN[d] : d}
                   </h3>
                   <span className="font-mono2 text-sm text-mute">
-                    {items.length} 条
+                    {items.length} {_en ? 'entries' : '条'}
                   </span>
                 </div>
                 <div className="mt-3 h-1 w-full bg-paper">
@@ -48,7 +70,7 @@ export default function Domains() {
                     style={{ width: `${(items.length / max) * 100}%` }}
                   />
                 </div>
-                <p className="mt-4 text-[13px] leading-6 text-ink">{domainDesc[d]}</p>
+                <p className="mt-4 text-[13px] leading-6 text-ink">{_en ? domainDescEn[d] : domainDesc[d]}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {items.map((o) => (
                     <ObservationLink key={o.id} id={o.id} />

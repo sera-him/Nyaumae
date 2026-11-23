@@ -69,6 +69,8 @@ const IGNORE = [
   [/^data[\\/]generated[\\/]/, '生成产物（SKIP_PATH 已覆盖，双保险）'],
   [/^conversation[\\/]oneClickInstaller\.ts$/, '一键安装包脚本：生成下载用的 .bat/.sh 文本，非站点散文'],
   [/^conversation[\\/]charlstmRuntime\.ts$/, '浏览器端模型运行时：解包/解码错误提示，非站点散文'],
+  [/^conversation[\\/]npzReader\.ts$/, '模型权重解包工具：格式错误提示，非站点散文'],
+  [/^conversation[\\/]nyauGptRuntime\.ts$/, '浏览器端 GPT 运行时：解包/生成错误提示，非站点散文'],
 ];
 
 const zhCharCount = (s) => (s.match(/[㐀-䶿一-鿿豈-﫿]/g) || []).length;

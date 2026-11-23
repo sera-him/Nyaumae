@@ -41,6 +41,15 @@ function levelForPoints(points: number): number {
   return LEVEL_RULES.reduce((current, rule) => points >= rule.requiredPoints ? rule.level : current, 1);
 }
 
+function clampScore(value: number): number {
+  return Math.max(0, Math.min(100, value));
+}
+
+/** Idempotency key: one triggering message scores each event kind at most once. */
+function dedupKeyOf(triggeredBy: string | undefined, eventType: LevelEvent['eventType']): string | undefined {
+  return triggeredBy ? `${triggeredBy}::${eventType}` : undefined;
+}
+
 export class LevelSystem {
   private readonly persist: ConversationRepository;
 
@@ -69,6 +78,13 @@ export class LevelSystem {
     const userId = input.userId ?? 'local-user';
     const profile = this.getProfile(userId);
     const points = EVENT_POINTS[input.eventType];
+    const dedupKey = dedupKeyOf(input.triggeredBy, input.eventType);
+    if (dedupKey) {
+      const alreadyScored = this.persist.listLevelEvents(userId).find(
+        (event) => !event.isReverted && event.metadata.dedupKey === dedupKey,
+      );
+      if (alreadyScored) return alreadyScored;
+    }
     const previousLevel = profile.aiLevel;
     const previousRelationshipLevel = input.relationshipCharacterId
       ? profile.relationshipLevels[input.relationshipCharacterId] ?? 0
@@ -122,7 +138,17 @@ export class LevelSystem {
         : undefined,
       reversible: input.reversible ?? false,
       isReverted: false,
-      metadata: { ...(input.metadata ?? {}), userId },
+      metadata: {
+        ...(input.metadata ?? {}),
+        userId,
+        dedupKey,
+        relationshipCharacterId: input.relationshipCharacterId,
+        relationshipDelta: input.relationshipDelta,
+        trustDelta: input.trustDelta,
+        explorationId: input.explorationId,
+        explorationDelta: input.explorationDelta,
+        storyNodeId: input.storyNodeId,
+      },
     };
     return this.persist.saveLevelEvent(event);
   }
@@ -132,7 +158,45 @@ export class LevelSystem {
     if (!event) return undefined;
     const userId = typeof event.metadata.userId === 'string' ? event.metadata.userId : 'local-user';
     const profile = this.getProfile(userId);
+    const meta = event.metadata;
     profile.interactionPoints = Math.max(0, profile.interactionPoints - event.points);
+
+    const relationshipCharacterId = typeof meta.relationshipCharacterId === 'string' ? meta.relationshipCharacterId : undefined;
+    if (relationshipCharacterId) {
+      const relationshipDelta = typeof meta.relationshipDelta === 'number' ? meta.relationshipDelta : 0;
+      if (relationshipDelta) {
+        profile.relationshipLevels[relationshipCharacterId] = clampScore(
+          (profile.relationshipLevels[relationshipCharacterId] ?? 0) - relationshipDelta,
+        );
+      }
+      const trustDelta = typeof meta.trustDelta === 'number' ? meta.trustDelta : 0;
+      if (trustDelta) {
+        profile.trust[relationshipCharacterId] = clampScore(
+          (profile.trust[relationshipCharacterId] ?? 0) - trustDelta,
+        );
+      }
+    }
+
+    const explorationId = typeof meta.explorationId === 'string' ? meta.explorationId : undefined;
+    if (explorationId) {
+      const explorationDelta = typeof meta.explorationDelta === 'number' ? meta.explorationDelta : 0;
+      if (explorationDelta) {
+        profile.explorationProgress[explorationId] = clampScore(
+          (profile.explorationProgress[explorationId] ?? 0) - explorationDelta,
+        );
+      }
+    }
+
+    const storyNodeId = typeof meta.storyNodeId === 'string' ? meta.storyNodeId : undefined;
+    if (storyNodeId) {
+      const stillSupported = this.persist.listLevelEvents(userId).some(
+        (item) => item.id !== event.id && !item.isReverted && item.metadata.storyNodeId === storyNodeId,
+      );
+      if (!stillSupported) {
+        profile.unlockedStoryNodes = profile.unlockedStoryNodes.filter((node) => node !== storyNodeId);
+      }
+    }
+
     profile.aiLevel = levelForPoints(profile.interactionPoints);
     profile.updatedAt = nowIso();
     this.persist.saveLevelProfile(profile);

@@ -44,6 +44,8 @@ interface ChessStoreState {
 
   // ── 棋钟 ──
   clockRunning: boolean;
+  /** 外壳暂停遮罩状态：暂停期间冻结双方棋钟 */
+  sessionPaused: boolean;
 
   startGame: () => void;
   resetGame: () => void;
@@ -68,6 +70,7 @@ interface ChessStoreState {
   confirmStarshipDeploy: (type: PieceType) => void;
   // 棋钟
   tick: () => void;
+  setSessionPaused: (paused: boolean) => void;
   setClockConfig: (id: number) => void;
   // ── 回合上限 ──
   setMaxRoundsEnabled: (enabled: boolean) => void;
@@ -150,6 +153,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
   starshipDeployMode: false,
   starshipDeployTarget: null,
   clockRunning: false,
+  sessionPaused: false,
 
   startGame: () => {
     const prev = get().gameState;
@@ -190,6 +194,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
       },
       gameStarted: true,
       clockRunning: true,  // 所有模式开局即开始计时
+      sessionPaused: false,
       selectedPos: null,
       legalMoves: [],
       promoteChoice: null,
@@ -210,6 +215,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
       gameState: createInitialState(),
       gameStarted: false,
       clockRunning: false,
+      sessionPaused: false,
       selectedPos: null,
       legalMoves: [],
       promoteChoice: null,
@@ -246,9 +252,18 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
     }));
   },
 
+  setSessionPaused: (paused: boolean) => {
+    const { gameState, gameStarted } = get();
+    set({
+      sessionPaused: paused,
+      // 暂停时冻结棋钟；恢复时仅在对局进行中重新走表
+      clockRunning: paused ? false : (gameStarted && gameState.phase === 'playing'),
+    });
+  },
+
   tick: () => {
-    const { gameState } = get();
-    if (gameState.phase !== 'playing') return;
+    const { gameState, sessionPaused } = get();
+    if (gameState.phase !== 'playing' || sessionPaused) return;
 
     const preset = getPreset(gameState.clockConfigId ?? -1);
     if (!preset) return;
@@ -536,7 +551,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
     // 只有「本次跳跃移动的那枚天线」触发丢子；其他棋子走子、天线平移均不触发。
     // 丢子是免费附加行动，不二次消耗回合。
     if (movedType === 'A' && wasJump && getPiece(newState.board, to)?.type === 'A') {
-      const pushTargets = getAntennaPushTargets(newState.board, to);
+      const pushTargets = getAntennaPushTargets(newState.board, to, newState.poison);
       if (pushTargets.length > 0) {
         set({
           gameState: newState,
@@ -806,7 +821,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
   executeDecrypt: () => {
     const { gameState } = get();
     if (gameState.decryptionActive) return;
-    if (!canDecrypt(gameState.board, gameState.currentPlayer)) return;
+    if (!canDecrypt(gameState.board, gameState.currentPlayer, gameState.poison)) return;
 
     const move: Move = {
       from: { row: -1, col: -1 },
@@ -881,3 +896,19 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
     set({ gameState: newState, selectedPos: null, legalMoves: [], starshipDeployMode: false, starshipDeployTarget: null, clockRunning: true });
   },
 }));
+
+// ── 外壳事件订阅（仅复合象棋，按 gameId 过滤，不影响其它游戏）──
+// nc-game-session-state：外壳暂停遮罩 → 暂停冻结双方棋钟，恢复继续走表。
+// nc-game-restart：外壳「重新开始」→ 复位棋盘 / 时钟 / 历史 / 技能状态。
+if (typeof window !== 'undefined') {
+  window.addEventListener('nc-game-session-state', (event) => {
+    const detail = (event as CustomEvent<{ gameId?: string; paused?: boolean }>).detail;
+    if (detail?.gameId !== 'compound-chess') return;
+    useChessStore.getState().setSessionPaused(Boolean(detail.paused));
+  });
+  window.addEventListener('nc-game-restart', (event) => {
+    const detail = (event as CustomEvent<{ gameId?: string }>).detail;
+    if (detail?.gameId !== 'compound-chess') return;
+    useChessStore.getState().resetGame();
+  });
+}

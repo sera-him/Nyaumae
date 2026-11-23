@@ -1,0 +1,71 @@
+ M "docs/AI-\344\270\200\351\224\256\351\203\250\347\275\262.md"
+ M docs/SITE_AI.md
+ M "docs/\344\270\255\346\257\222\347\255\211\347\272\247\344\273\267\345\200\274\345\257\271\347\205\247\350\241\250.md"
+ M index.html
+ M package.json
+ M scripts/charlstm_serve.py
+ M scripts/verify-corpus-coverage.mjs
+ M src/components/OneClickAiSetup.css
+ M src/components/OneClickAiSetup.tsx
+ M src/components/RouteMetadata.tsx
+ M src/components/ui/chart.tsx
+ M src/conversation/charlstmRuntime.ts
+ M src/conversation/localModelCatalog.ts
+ M src/conversation/modelAdapters.ts
+ M src/conversation/storage.ts
+ M src/data/generated/frequencyCorpus.ts
+ M src/game/chess/engine.ts
+ M src/game/chess/moves.ts
+ M src/game/chess/rules.ts
+ M src/game/hellMaze/mazeGen.ts
+ M src/game/threeHoles/puzzleGen.ts
+ M src/game/ttt3/ai.ts
+ M src/game/ttt3/engine.ts
+ M src/lib/translations/manualExtra.ts
+ M src/nctb/indices.ts
+ M src/nctb/interactive/InteractiveTrials.tsx
+ M src/nctb/interactive/trials.ts
+ M src/pages/AISettingsPage.tsx
+ M src/pages/CatMouseGame.css
+ M src/pages/CatMouseGame.tsx
+ M src/pages/CharactersPage.tsx
+ M src/pages/DataStatsPage.tsx
+ M src/pages/MathModelsPage.tsx
+ M src/pages/Playground.tsx
+ M src/pages/Portal.tsx
+ M src/pages/ThemedChat.tsx
+ M src/routes.tsx
+ M src/sections/BoxDuel.tsx
+ M src/sections/CatMachine.tsx
+ M src/sections/ChessGameBoard.tsx
+ M src/sections/FractalEcho.tsx
+ M src/sections/GiantCatch.tsx
+ M src/sections/HellMaze.tsx
+ M src/sections/NeuralEcho.tsx
+ M src/sections/SkillTicTacToe.tsx
+ M src/sections/ThreeHoles.tsx
+ M src/sections/okcomputer/Archive.tsx
+ M src/sections/okcomputer/Clinic.tsx
+ M src/sections/okcomputer/Domains.tsx
+ M src/sections/okcomputer/Footer.tsx
+ M src/sections/okcomputer/Header.tsx
+ M src/sections/okcomputer/Hero.tsx
+ M src/sections/okcomputer/Insights.tsx
+ M src/sections/okcomputer/ObservationLink.tsx
+ M src/sections/okcomputer/Overview.tsx
+ M src/sections/okcomputer/Timeline.tsx
+ M src/stores/chessStore.ts
+ M src/stores/ttt3Store.ts
+?? docs/audit-2026-11-22/
+?? "docs/\347\275\221\347\253\231\351\227\256\351\242\230\345\256\241\346\237\245\346\212\245\345\221\212-2026-11-22.md"
+?? public/models/nyaumae-gpt/
+?? scripts/model-download-smoke.mjs
+?? scripts/nyaugpt-smoke.mjs
+?? scripts/train_nyaugpt.py
+?? src/conversation/modelDownload.ts
+?? src/conversation/npzReader.ts
+?? src/conversation/nyauGptRuntime.ts
+?? src/conversation/siteModels.ts
+?? tests/box-regression.test.mjs
+?? tests/chess-regression.test.mjs
+?? tests/ttt-regression.test.mjs

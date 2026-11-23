@@ -234,7 +234,9 @@ export type PromptType =
   | 'tool-use'
   | 'report-generation'
   | 'safety-privacy'
-  | 'nctb-proctor';
+  | 'nctb-proctor'
+  | 'game-assistant'
+  | 'creative';
 
 export interface PromptDefinition {
   id: string;

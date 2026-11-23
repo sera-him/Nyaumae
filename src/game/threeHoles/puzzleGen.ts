@@ -17,6 +17,7 @@ export interface PuzzleState {
 export interface Difficulty {
   id: string;
   name: string;
+  en: string;
   n: number;
   k: number;
 }
@@ -54,18 +55,18 @@ interface PuzzleBank {
 }
 
 export const DIFFICULTIES: Difficulty[] = [
-  { id: 'very-easy', name: '非常简单', n: 4, k: 1 },
-  { id: 'easy', name: '简单', n: 6, k: 1 },
-  { id: 'medium', name: '中等', n: 8, k: 1 },
-  { id: 'normal', name: '普通', n: 10, k: 1 },
-  { id: 'hard', name: '困难', n: 10, k: 2 },
-  { id: 'very-hard', name: '极难', n: 12, k: 2 },
-  { id: 'nightmare', name: '噩梦', n: 14, k: 2 },
-  { id: 'hell', name: '地狱', n: 14, k: 3 },
-  { id: 'purgatory', name: '炼狱', n: 18, k: 3 },
-  { id: 'dream', name: '梦魇', n: 20, k: 4 },
-  { id: 'dream-ex', name: '梦魇 EX', n: 24, k: 5 },
-  { id: 'ragnarok', name: '诸神黄昏', n: 32, k: 6 },
+  { id: 'very-easy', name: '非常简单', en: 'Very easy', n: 4, k: 1 },
+  { id: 'easy', name: '简单', en: 'Easy', n: 6, k: 1 },
+  { id: 'medium', name: '中等', en: 'Medium', n: 8, k: 1 },
+  { id: 'normal', name: '普通', en: 'Normal', n: 10, k: 1 },
+  { id: 'hard', name: '困难', en: 'Hard', n: 10, k: 2 },
+  { id: 'very-hard', name: '极难', en: 'Very hard', n: 12, k: 2 },
+  { id: 'nightmare', name: '噩梦', en: 'Nightmare', n: 14, k: 2 },
+  { id: 'hell', name: '地狱', en: 'Hell', n: 14, k: 3 },
+  { id: 'purgatory', name: '炼狱', en: 'Purgatory', n: 18, k: 3 },
+  { id: 'dream', name: '梦魇', en: 'Phantasm', n: 20, k: 4 },
+  { id: 'dream-ex', name: '梦魇 EX', en: 'Phantasm EX', n: 24, k: 5 },
+  { id: 'ragnarok', name: '诸神黄昏', en: 'Ragnarok', n: 32, k: 6 },
 ];
 
 const puzzleBank = puzzleBankJson as PuzzleBank;

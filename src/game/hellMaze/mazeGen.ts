@@ -16,6 +16,22 @@ export const DIFFICULTIES: Difficulty[] = [
   { name: '诸神黄昏', radius: 13.5, targets: 14 },
 ];
 
+/** English labels for the difficulty names above (rendered in EN locale). */
+export const DIFFICULTY_EN: Record<string, string> = {
+  '非常简单': 'Very easy',
+  '简单': 'Easy',
+  '中等': 'Medium',
+  '普通': 'Normal',
+  '困难': 'Hard',
+  '极难': 'Very hard',
+  '噩梦': 'Nightmare',
+  '地狱': 'Hell',
+  '炼狱': 'Purgatory',
+  '梦魇': 'Phantasm',
+  '梦魇EX': 'Phantasm EX',
+  '诸神黄昏': 'Ragnarok',
+};
+
 function hexCells(radius: number): HexCoord[] {
   const R = Math.floor(radius);
   const cells: HexCoord[] = [];

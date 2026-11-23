@@ -1,6 +1,6 @@
 import type { AiConfig, ModelAdapter, ModelMessage, ModelRequest, ModelResult } from './types.ts';
 import { redactSensitiveText, safeErrorMessage } from './privacy.ts';
-import { isCharLstmModelName, loadCharLstmModel } from './charlstmRuntime.ts';
+import { isSiteBrowserModel, loadSiteModel, siteModelProvider } from './siteModels.ts';
 import type { ChatCompletionMessageParam, MLCEngine } from '@mlc-ai/web-llm';
 
 export type ModelErrorCode =
@@ -30,12 +30,15 @@ export class ModelAdapterError extends Error {
 
 function endpointFor(baseUrl: string): string {
   const trimmed = baseUrl.trim().replace(/\/+$/, '');
+  if (!/^https?:\/\//i.test(trimmed)) {
+    throw new ModelAdapterError('network', 'API 地址需要以 http:// 或 https:// 开头，请检查 AI 设置。');
+  }
   return /\/chat\/completions$/i.test(trimmed) ? trimmed : `${trimmed}/chat/completions`;
 }
 
 function requestBody(request: ModelRequest, stream: boolean): Record<string, unknown> {
   return {
-    model: request.model,
+    model: request.model.trim(),
     messages: request.messages,
     temperature: request.temperature,
     max_tokens: request.maxTokens,
@@ -443,12 +446,13 @@ export class BrowserModelAdapter implements ModelAdapter {
   }
 }
 
-export class CharLstmAdapter implements ModelAdapter {
-  readonly provider = 'Nyaumae CharLSTM';
+export class SiteModelAdapter implements ModelAdapter {
+  readonly provider: string;
   private readonly config: AiConfig;
 
   constructor(config: AiConfig) {
     this.config = config;
+    this.provider = siteModelProvider(config.model);
   }
 
   private seed(messages: ModelMessage[]): string {
@@ -468,7 +472,7 @@ export class CharLstmAdapter implements ModelAdapter {
 
   async complete(request: ModelRequest, signal?: AbortSignal): Promise<ModelResult> {
     if (signal?.aborted) throw new ModelAdapterError('aborted', messageForCode('aborted', 'Generation stopped.'));
-    const model = await loadCharLstmModel(this.config.model);
+    const model = await loadSiteModel(this.config.model, undefined, undefined, signal);
     try {
       const content = await model.generate(this.seed(request.messages), {
         maxChars: Math.min(Math.max(request.maxTokens ?? 200, 1), 512),
@@ -485,7 +489,7 @@ export class CharLstmAdapter implements ModelAdapter {
 
   async stream(request: ModelRequest, onToken: (token: string) => void, signal?: AbortSignal): Promise<ModelResult> {
     if (signal?.aborted) throw new ModelAdapterError('aborted', messageForCode('aborted', 'Generation stopped.'));
-    const model = await loadCharLstmModel(this.config.model);
+    const model = await loadSiteModel(this.config.model, undefined, undefined, signal);
     let content = '';
     try {
       content = await model.generate(this.seed(request.messages), {
@@ -520,7 +524,7 @@ export class EchoModelAdapter implements ModelAdapter {
 
 export function createModelAdapter(config: AiConfig): ModelAdapter {
   if (config.provider === 'browser') {
-    return isCharLstmModelName(config.model) ? new CharLstmAdapter(config) : new BrowserModelAdapter(config);
+    return isSiteBrowserModel(config.model) ? new SiteModelAdapter(config) : new BrowserModelAdapter(config);
   }
   return config.provider === 'local' ? new LocalModelAdapter(config) : new OpenAICompatibleAdapter(config);
 }

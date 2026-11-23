@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import { L } from '@/lib/translations/manual';
+import { getLocale } from '@/lib/i18n';
 
 import {
   BookOpen, Cat, ChevronRight, Crosshair, Eye, Flag, Footprints,
@@ -233,6 +234,13 @@ function Board({
         <text x={pad+8} y={pad+19} className="cm-zone-label">{L("阻力区 · 速度减半")}</text>
       </svg>
       <span id="cat-mouse-board-help" className="sr-only">{L("可行动时，聚焦棋盘后使用方向键将目标移动半格，按住 Shift 移动一格，按 Home 重置到当前角色的位置。也可使用下方的目标控制按钮；鼠标和触控操作保持可用。")}</span>
+      <div className="cm-board-legend">
+        <span><i className="dot cat" />{L("猫")}</span>
+        {(revealMouse || replayAt != null) && <span><i className="dot mouse" />{L("老鼠")}</span>}
+        <span><i className="dot bait" />{L("诱饵")}</span>
+        {showCloud && <span><i className="dot fog" />{L("可能位置")}</span>}
+        {replayAt != null && <span><i className="dot aim" />{L("猫的推断点")}</span>}
+      </div>
       {canPick && <div className="cm-replay" role="group" aria-label={L("棋盘键盘操作")}>
         <b>{L("目标控制")}</b>
         <button type="button" onClick={() => moveKeyboardTarget(0, .5)} aria-label={L("目标向上移动半格")}>↑</button>
@@ -242,18 +250,12 @@ function Board({
         <button type="button" onClick={() => onPick(activeOrigin)} aria-label={L("将目标重置到当前角色的位置")}>{L("重置")}</button>
         <span className="sr-only" aria-live="polite">{selected ? `当前目标坐标 ${fmt(selected.x)}, ${fmt(selected.y)}。` : '目标位于当前角色的位置。'}</span>
       </div>}
-      <div className="cm-board-legend">
-        <span><i className="dot cat" />{L("猫")}</span>
-        {(revealMouse || replayAt != null) && <span><i className="dot mouse" />{L("老鼠")}</span>}
-        <span><i className="dot bait" />{L("诱饵")}</span>
-        {showCloud && <span><i className="dot fog" />{L("可能位置")}</span>}
-        {replayAt != null && <span><i className="dot aim" />{L("猫的推断点")}</span>}
-      </div>
     </div>
   );
 }
 
 export default function CatMouseGame() {
+  const _en = getLocale() === 'en';
   const [presetKey, setPresetKey] = useState<PresetKey>('standard');
   const [role, setRole] = useState<Role>('cat');
   const [tutorial, setTutorial] = useState(true);
@@ -473,7 +475,7 @@ export default function CatMouseGame() {
       <header className="cm-header">
         <div>
           <p className="cm-kicker"><Radar size={15} /> {L("非对称推理追逐")}</p>
-          <h2>{L("猫鼠")}<span>{L("迷踪")}</span></h2>
+          <h2>{L("猫鼠")}{_en ? ' ' : ''}<span>{L("迷踪")}</span></h2>
         </div>
         <div className="cm-header-actions">
           <button className="cm-ghost" onClick={() => setRulesOpen(true)}><BookOpen size={17} />{L("规则")}</button>
@@ -485,7 +487,7 @@ export default function CatMouseGame() {
         <div className="cm-setup">
           <section className="cm-hero-copy">
             <div className="cm-eyebrow">{L("灵感源自 IMO 2017 · 猎人与兔子")}</div>
-            <h2>{L("你追逐的，")}<br />{L("是真相还是")}<span>{L("诱饵？")}</span></h2>
+            <h2>{L("你追逐的，")}<br />{L("是真相还是")}{_en ? ' ' : ''}<span>{L("诱饵？")}</span></h2>
             <p>{L("在连续平面上展开一场信息不对称的推理追逐。猫与老鼠同速，猫唯一能做的就是从诱饵里推断真相，并用有限次真实气味强行揭穿；老鼠靠半径 4 的诱饵半径把猫的推断点带偏，用疾跑把距离撑开。")}</p>
             <div className="cm-principles">
               <div><Crosshair /><b>{L("推断")}</b><span>{L("从诱饵与轨迹收缩可能区域")}</span></div>

@@ -363,7 +363,7 @@ export default function MathModelsPage() {
             <div className="flex items-center gap-3 mb-2">
               <Calculator className="w-8 h-8 text-nc-cyan" />
               <h1 className="aurora-title">
-                MathModels
+                {_en ? 'Math Models' : '数学模型'}
               </h1>
             </div>
             <p className="text-nc-text-secondary">

@@ -20,6 +20,9 @@ function isVisibleToCharacter(memory: MemoryRecord, characterId?: string): boole
   return memory.applicableCharacters.length === 0 || memory.applicableCharacters.includes(characterId);
 }
 
+/** Cap on active (non-deleted) memories; oldest/lowest-importance entries are evicted first. */
+const MAX_ACTIVE_MEMORIES = 200;
+
 export class MemoryManager {
   private readonly persist: ConversationRepository;
 
@@ -59,7 +62,26 @@ export class MemoryManager {
       supersedes: existing?.id,
       isDeleted: false,
     };
-    return this.persist.saveMemory(next);
+    const saved = this.persist.saveMemory(next);
+    // A replaced previous version is archived (soft-deleted) instead of being
+    // kept active; version history stays readable through deleted records.
+    if (existing && !existing.isDeleted) {
+      this.persist.updateMemory(existing.id, { isDeleted: true });
+    }
+    this.enforceCapacity();
+    return saved;
+  }
+
+  private enforceCapacity(): void {
+    const active = this.persist.listMemories();
+    if (active.length <= MAX_ACTIVE_MEMORIES) return;
+    const overflow = active.length - MAX_ACTIVE_MEMORIES;
+    const evictable = active
+      .filter((memory) => !memory.userConfirmed)
+      .sort((a, b) => a.importance - b.importance || a.updatedAt.localeCompare(b.updatedAt));
+    for (const memory of evictable.slice(0, overflow)) {
+      this.persist.updateMemory(memory.id, { isDeleted: true });
+    }
   }
 
   query(query: MemoryQuery = {}): MemoryRecord[] {

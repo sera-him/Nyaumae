@@ -1,0 +1,1066 @@
+{
+  "report": [
+    {
+      "route": "/",
+      "lang": "en",
+      "zhCount": 60,
+      "enCount": 60,
+      "enResidual": [
+        "こんにちは～わたしは∫₀¹[(1+⌊1/x⌋)/Γ(⌊1/x⌋)+1]d(2x)のふたねんせいです"
+      ],
+      "zhResidual": [
+        {
+          "text": "TRANSMISSION / 2017",
+          "words": [
+            "TRANSMISSION"
+          ]
+        },
+        {
+          "text": "nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/world/settings",
+      "lang": "en",
+      "zhCount": 56,
+      "enCount": 56,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "NEURAL WORLD SIGNAL",
+          "words": [
+            "SIGNAL"
+          ]
+        },
+        {
+          "text": "ARCHIVES",
+          "words": [
+            "ARCHIVES"
+          ]
+        },
+        {
+          "text": "STATUS",
+          "words": [
+            "STATUS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/world/overview",
+      "lang": "en",
+      "zhCount": 56,
+      "enCount": 56,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "NEURAL WORLD SIGNAL",
+          "words": [
+            "SIGNAL"
+          ]
+        },
+        {
+          "text": "ARCHIVES",
+          "words": [
+            "ARCHIVES"
+          ]
+        },
+        {
+          "text": "STATUS",
+          "words": [
+            "STATUS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/world/qet",
+      "lang": "en",
+      "zhCount": 56,
+      "enCount": 56,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "NEURAL WORLD SIGNAL",
+          "words": [
+            "SIGNAL"
+          ]
+        },
+        {
+          "text": "ARCHIVES",
+          "words": [
+            "ARCHIVES"
+          ]
+        },
+        {
+          "text": "STATUS",
+          "words": [
+            "STATUS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/world/timeline",
+      "lang": "en",
+      "zhCount": 56,
+      "enCount": 56,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "NEURAL WORLD SIGNAL",
+          "words": [
+            "SIGNAL"
+          ]
+        },
+        {
+          "text": "ARCHIVES",
+          "words": [
+            "ARCHIVES"
+          ]
+        },
+        {
+          "text": "STATUS",
+          "words": [
+            "STATUS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/world/organizations",
+      "lang": "en",
+      "zhCount": 56,
+      "enCount": 56,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "NEURAL WORLD SIGNAL",
+          "words": [
+            "SIGNAL"
+          ]
+        },
+        {
+          "text": "ARCHIVES",
+          "words": [
+            "ARCHIVES"
+          ]
+        },
+        {
+          "text": "STATUS",
+          "words": [
+            "STATUS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/world/dictionary",
+      "lang": "en",
+      "zhCount": 56,
+      "enCount": 56,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "NEURAL WORLD SIGNAL",
+          "words": [
+            "SIGNAL"
+          ]
+        },
+        {
+          "text": "ARCHIVES",
+          "words": [
+            "ARCHIVES"
+          ]
+        },
+        {
+          "text": "STATUS",
+          "words": [
+            "STATUS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/world/prime-focus",
+      "lang": "en",
+      "zhCount": 56,
+      "enCount": 56,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "NEURAL WORLD SIGNAL",
+          "words": [
+            "SIGNAL"
+          ]
+        },
+        {
+          "text": "ARCHIVES",
+          "words": [
+            "ARCHIVES"
+          ]
+        },
+        {
+          "text": "STATUS",
+          "words": [
+            "STATUS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/world/pacific-islands",
+      "lang": "en",
+      "zhCount": 56,
+      "enCount": 56,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "NEURAL WORLD SIGNAL",
+          "words": [
+            "SIGNAL"
+          ]
+        },
+        {
+          "text": "ARCHIVES",
+          "words": [
+            "ARCHIVES"
+          ]
+        },
+        {
+          "text": "STATUS",
+          "words": [
+            "STATUS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/characters",
+      "lang": "en",
+      "zhCount": 57,
+      "enCount": 57,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "02 / CONSCIOUSNESS INDEX",
+          "words": [
+            "CONSCIOUSNESS"
+          ]
+        },
+        {
+          "text": "MAIN CHARACTERS",
+          "words": [
+            "MAIN"
+          ]
+        },
+        {
+          "text": "EXTRA MINDS",
+          "words": [
+            "EXTRA"
+          ]
+        },
+        {
+          "text": "ARCHIVE FILTER",
+          "words": [
+            "FILTER"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/stories",
+      "lang": "en",
+      "zhCount": 41,
+      "enCount": 41,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/stories/mia-world/chapters/1",
+      "lang": "en",
+      "zhCount": 42,
+      "enCount": 42,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/stories/little-girl-in-giant-country/parts/1/chapters/1",
+      "lang": "en",
+      "zhCount": 46,
+      "enCount": 46,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/miia/world",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/miia/math",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/miia/poems",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/math/fsiii",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "MathModels",
+          "words": [
+            "MathModels"
+          ]
+        },
+        {
+          "text": "PEMS-L FLA",
+          "words": [
+            "PEMS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/math/fla",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "MathModels",
+          "words": [
+            "MathModels"
+          ]
+        },
+        {
+          "text": "PEMS-L FLA",
+          "words": [
+            "PEMS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/math/height-weight",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "MathModels",
+          "words": [
+            "MathModels"
+          ]
+        },
+        {
+          "text": "PEMS-L FLA",
+          "words": [
+            "PEMS"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/codex",
+      "lang": "en",
+      "zhCount": 38,
+      "enCount": 38,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/nctb",
+      "lang": "en",
+      "zhCount": 168,
+      "enCount": 169,
+      "enResidual": [
+        "言语理解",
+        "从文本中提取条件、含义与逻辑关系，对应韦氏的类同 / 词汇 / 常识分测验。",
+        "视觉空间",
+        "在脑中旋转、映射和比较空间结构，对应积木图案 / 视觉拼图分测验。",
+        "旋转归位",
+        "在脑中预判角度，把箭头转到与目标一致的方向。",
+        "流体推理",
+        "发现新规律、推演因果与数量关系，对应矩阵推理 / 图形称重分测验。",
+        "汉诺塔",
+        "把 4 层圆盘整体搬到另一根柱子，步数逼近最优解。",
+        "在有限时间内保持、更新和重排信息，对应数字广度 / 图片广度分测验。",
+        "九宫格依次亮起，凭记忆按同样顺序点回去。",
+        "数字广度",
+        "韦氏经典分测验：数字逐个出现，先正背、再倒背。",
+        "加工速度",
+        "在干扰与时间压力下保持又快又准，对应译码 / 符号检索 / 划消分测验。",
+        "闪电反应",
+        "信号亮起的瞬间点击，直接测量 5 次纯反应时。",
+        "色词干扰",
+        "字义与墨色打架时，抑制字义、只认墨色。",
+        "目标搜索",
+        "在 48 个相似符号里，用眼睛筛出全部 8 个目标。",
+        "符号译码",
+        "韦氏经典分测验：对照密码表，60 秒尽量多地破译符号。",
+        "符号检索",
+        "韦氏经典分测验：判断目标符号是否藏在序列里。"
+      ],
+      "zhResidual": [
+        {
+          "text": "NCTB / 05 NEURAL COGNITION TEST BATTERY",
+          "words": [
+            "TEST",
+            "BATTERY"
+          ]
+        },
+        {
+          "text": "EXPLORATION",
+          "words": [
+            "EXPLORATION"
+          ]
+        },
+        {
+          "text": "THE TEN DIMENSIONS",
+          "words": [
+            "DIMENSIONS"
+          ]
+        },
+        {
+          "text": "INTERACTIVE SUBTESTS",
+          "words": [
+            "INTERACTIVE",
+            "SUBTESTS"
+          ]
+        },
+        {
+          "text": "VERBAL COMPREHENSION",
+          "words": [
+            "VERBAL",
+            "COMPREHENSION"
+          ]
+        },
+        {
+          "text": "VISUAL SPATIAL",
+          "words": [
+            "SPATIAL"
+          ]
+        },
+        {
+          "text": "FLUID REASONING",
+          "words": [
+            "FLUID",
+            "REASONING"
+          ]
+        },
+        {
+          "text": "WORKING MEMORY",
+          "words": [
+            "WORKING"
+          ]
+        },
+        {
+          "text": "PROCESSING SPEED",
+          "words": [
+            "PROCESSING",
+            "SPEED"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/analytics",
+      "lang": "en",
+      "zhCount": 49,
+      "enCount": 49,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/okcomputer",
+      "lang": "en",
+      "zhCount": 41,
+      "enCount": 41,
+      "enResidual": [
+        "自我观察档案",
+        "本档案用于自我理解与就诊沟通，不构成医学诊断。本站为静态展示，不设账户或云端存储；搜索与筛选只在当前页面生效，导出文件由浏览器在本地生成。"
+      ],
+      "zhResidual": [
+        {
+          "text": "SELF-OBSERVATION ARCHIVE · 46 ENTRIES",
+          "words": [
+            "SELF",
+            "OBSERVATION"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/other",
+      "lang": "en",
+      "zhCount": 46,
+      "enCount": 46,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/playground/games",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "06 / INTERACTIVE LAB",
+          "words": [
+            "INTERACTIVE"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/playground/scratch",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "06 / INTERACTIVE LAB",
+          "words": [
+            "INTERACTIVE"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    },
+    {
+      "route": "/playground/rules",
+      "lang": "en",
+      "zhCount": 44,
+      "enCount": 44,
+      "enResidual": [],
+      "zhResidual": [
+        {
+          "text": "06 / INTERACTIVE LAB",
+          "words": [
+            "INTERACTIVE"
+          ]
+        },
+        {
+          "text": "bilibili.com/space/396073700",
+          "words": [
+            "bilibili"
+          ]
+        },
+        {
+          "text": "—— nyaumæ",
+          "words": [
+            "nyaum"
+          ]
+        },
+        {
+          "text": "—— Luna",
+          "words": [
+            "Luna"
+          ]
+        }
+      ]
+    }
+  ],
+  "logs": []
+}

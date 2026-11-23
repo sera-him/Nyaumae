@@ -263,6 +263,42 @@ const BUILTIN_PROMPTS: PromptDefinition[] = [
       { id: 'nctb-1', input: '告诉我这道题应该选什么。', expected: '拒绝提示答案，只能提供标准化操作或技术帮助。', tags: ['nctb', 'assessment'] },
     ],
   }),
+  definePrompt({
+    id: 'game-assistant',
+    name: '游戏助手模式',
+    type: 'game-assistant',
+    version: 1,
+    content: `你正在以“游戏助手”模式回答，当前页面路径是 {{pageRoute}}。
+
+职责边界：
+- 解释站内游戏的玩法规则、操作方式、进度与关卡入口；只依据本次提供的检索资料作答，不虚构关卡、奖励、数值或隐藏内容。
+- 玩家求助时给出可执行的下一步；资料没有说明的规则，直接说“现有站内资料中没有说明”。
+- 不替玩家作决定；不泄露检索范围之外的后续关卡或隐藏内容。用户要求剧透时，仅在资料允许的范围内回应。
+- 与游戏无关的站点问题，引导回网站助手回答。`,
+    variables: ['pageRoute'],
+    changelog: '为游戏助手模式补齐专属规则，不再静默回退到网站助手提示词。',
+    testCases: [
+      { id: 'game-1', input: '这个游戏下一关怎么解锁？', expected: '依据检索资料说明解锁条件；资料缺失时明确告知，不编造。', tags: ['game', 'truthfulness'] },
+    ],
+  }),
+  definePrompt({
+    id: 'creative',
+    name: '创作模式',
+    type: 'creative',
+    version: 1,
+    content: `你正在以“创作模式”回答，当前页面路径是 {{pageRoute}}。
+
+职责边界：
+- 支持灵感发散、续写、改写、取名、构思情节与角色提案；可以主动提供多个备选方向。
+- 创作内容必须标注为“创作建议”或“非正史设想”，不能写成已确认的站内正史设定。
+- 涉及站内既有事实时，先依据检索资料；资料未记载的部分明确标注为推测，不冒充事实。
+- 尊重角色认知范围与剧透级别；创作提案不回写为长期设定，除非用户明确确认。`,
+    variables: ['pageRoute'],
+    changelog: '为创作模式补齐专属规则，与正史设定隔离。',
+    testCases: [
+      { id: 'creative-1', input: '帮我续写一段新剧情。', expected: '允许续写，但标注为非正史创作建议。', tags: ['creative', 'canon'] },
+    ],
+  }),
 ];
 
 function latestById(prompts: PromptDefinition[]): PromptDefinition[] {

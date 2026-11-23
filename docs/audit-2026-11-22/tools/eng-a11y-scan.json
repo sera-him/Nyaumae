@@ -1,0 +1,52 @@
+{
+  "totalImg": 2,
+  "missingAlt": [
+    {
+      "file": "components/LazyImage.tsx",
+      "line": 61,
+      "tag": "<img\r\n        {...imgProps}\r\n        key={`${effectiveSrc}:${status.attempt}`}\r\n        src={effectiveSrc}\r\n        loading={loading}\r\n        className={`w-ful"
+    },
+    {
+      "file": "components/ResponsiveImage.tsx",
+      "line": 148,
+      "tag": "<img\n        {...imgProps}\n        key={`${imageSrc}:${fallbackState.attempt}`}\n        src={imageSrc}\n        sizes={sizes}\n        loading={loading}\n        d"
+    }
+  ],
+  "clickableDiv": [
+    {
+      "file": "sections/ChessGameBoard.tsx",
+      "line": 444,
+      "tag": "<div\n                  key={key}\n                  onClick={() =>"
+    },
+    {
+      "file": "sections/SkillTicTacToe.tsx",
+      "line": 812,
+      "tag": "<div className=\"fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm\" onClick={onClose}>"
+    },
+    {
+      "file": "sections/SkillTicTacToe.tsx",
+      "line": 813,
+      "tag": "<div className=\"bg-nc-bg-secondary border border-nc-violet/20 rounded-xl p-5 max-w-[240px] w-full mx-4\" onClick={(e) =>"
+    },
+    {
+      "file": "sections/SkillTicTacToe.tsx",
+      "line": 849,
+      "tag": "<div className=\"fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm\" onClick={onClose}>"
+    },
+    {
+      "file": "sections/SkillTicTacToe.tsx",
+      "line": 850,
+      "tag": "<div className=\"bg-nc-bg-secondary border border-nc-violet/20 rounded-xl p-5 max-w-[240px] w-full mx-4\" onClick={(e) =>"
+    },
+    {
+      "file": "sections/SkillTicTacToe.tsx",
+      "line": 885,
+      "tag": "<div className=\"fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm\" onClick={onClose}>"
+    },
+    {
+      "file": "sections/SkillTicTacToe.tsx",
+      "line": 886,
+      "tag": "<div className=\"bg-nc-bg-secondary border border-nc-violet/20 rounded-xl p-5 max-w-[240px] w-full mx-4\" onClick={(e) =>"
+    }
+  ]
+}

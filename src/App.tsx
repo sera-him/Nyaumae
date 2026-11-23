@@ -64,7 +64,7 @@ function App() {
   const routeScrollKey = `route:${location.pathname}${location.search}`;
   const historyScrollKey = `history:${location.key}`;
   const normalizedPathname = normalizePathname(location.pathname);
-  const immersive = normalizedPathname === '/neural-clash';
+  const immersive = normalizedPathname === '/neural-clash' || normalizedPathname === '/open-world';
   const isThemedChatRoute = THEMED_CHAT_PATHS.has(normalizedPathname);
 
   const handleSearchIntent = useCallback(() => {
@@ -234,7 +234,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <SiteAids />
+      {!immersive && <SiteAids />}
       <SiteMotionController />
       <RouteMetadata />
       <MusicProvider>

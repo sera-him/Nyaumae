@@ -24,6 +24,7 @@ function memoizePageLoader<T extends LazyPageModule>(importer: () => Promise<T>)
 
 export const routeLoaders = {
   portal: memoizePageLoader(() => import('@/pages/Portal')),
+  openWorld: memoizePageLoader(() => import('@/pages/OpenWorld')),
   characters: memoizePageLoader(() => import('@/pages/CharactersPage')),
   characterDetail: memoizePageLoader(() => import('@/pages/CharacterDetail')),
   stories: memoizePageLoader(() => import('@/pages/StoriesPage')),
@@ -56,6 +57,7 @@ export function getRouteLoader(pathname: string): PageLoader | null {
   if (alias && alias !== path) return getRouteLoader(alias);
 
   if (path === '/') return routeLoaders.portal;
+  if (path === '/open-world') return routeLoaders.openWorld;
   if (path === '/cat-mouse') return routeLoaders.catMouse;
   if (path === '/neural-clash') return routeLoaders.playground;
   if (path === '/codex') return routeLoaders.codex;

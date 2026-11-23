@@ -28,6 +28,7 @@ export interface NctbIndexDef {
   title: string;
   english: string;
   description: string;
+  descriptionEn: string;
   dimensionIds: NctbDimensionId[];
   trialIds: TrialTaskId[];
   accent: string;
@@ -41,6 +42,7 @@ export const NCTB_INDICES: readonly NctbIndexDef[] = [
     title: '言语理解',
     english: 'VERBAL COMPREHENSION',
     description: '从文本中提取条件、含义与逻辑关系，对应韦氏的类同 / 词汇 / 常识分测验。',
+    descriptionEn: 'Extract conditions, meaning and logical relations from text — analogous to the similarities / vocabulary / information subtests.',
     dimensionIds: ['language'],
     trialIds: [],
     accent: '#ff9fc8',
@@ -51,6 +53,7 @@ export const NCTB_INDICES: readonly NctbIndexDef[] = [
     title: '视觉空间',
     english: 'VISUAL SPATIAL',
     description: '在脑中旋转、映射和比较空间结构，对应积木图案 / 视觉拼图分测验。',
+    descriptionEn: 'Mentally rotate, map and compare spatial structures — analogous to block design / visual puzzles.',
     dimensionIds: ['space'],
     trialIds: ['rotation'],
     accent: '#91c7ff',
@@ -61,6 +64,7 @@ export const NCTB_INDICES: readonly NctbIndexDef[] = [
     title: '流体推理',
     english: 'FLUID REASONING',
     description: '发现新规律、推演因果与数量关系，对应矩阵推理 / 图形称重分测验。',
+    descriptionEn: 'Discover new patterns and reason about causal and quantitative relations — analogous to matrix reasoning / figure weights.',
     dimensionIds: ['pattern', 'quantity', 'causality'],
     trialIds: ['hanoi'],
     accent: '#8deee0',
@@ -71,6 +75,7 @@ export const NCTB_INDICES: readonly NctbIndexDef[] = [
     title: '工作记忆',
     english: 'WORKING MEMORY',
     description: '在有限时间内保持、更新和重排信息，对应数字广度 / 图片广度分测验。',
+    descriptionEn: 'Hold, update and rearrange information under time limits — analogous to digit span / picture span.',
     dimensionIds: ['memory'],
     trialIds: ['memory-matrix', 'digit-span'],
     accent: '#bfa8ff',
@@ -81,6 +86,7 @@ export const NCTB_INDICES: readonly NctbIndexDef[] = [
     title: '加工速度',
     english: 'PROCESSING SPEED',
     description: '在干扰与时间压力下保持又快又准，对应译码 / 符号检索 / 划消分测验。',
+    descriptionEn: 'Stay fast and accurate under interference and time pressure — analogous to coding / symbol search / cancellation.',
     dimensionIds: ['speed', 'attention'],
     trialIds: ['reaction', 'stroop', 'coding', 'symbol-search', 'visual-search'],
     accent: '#ffbf7c',
@@ -91,6 +97,7 @@ export const NCTB_INDICES: readonly NctbIndexDef[] = [
     title: '策略与迁移',
     english: 'STRATEGY & TRANSFER',
     description: 'NCTB 特色补充指数：拆解目标、管理资源，并把策略迁移到新问题。',
+    descriptionEn: 'NCTB ancillary index: break down goals, manage resources and transfer strategies to new problems.',
     dimensionIds: ['planning', 'transfer'],
     trialIds: [],
     accent: '#a6d8ff',

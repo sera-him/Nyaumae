@@ -1,3 +1,4 @@
+import { useLocale } from '@/hooks/useLocale';
 import { revealObservation } from './archiveNavigation';
 
 interface ObservationLinkProps {
@@ -5,10 +6,11 @@ interface ObservationLinkProps {
 }
 
 export default function ObservationLink({ id }: ObservationLinkProps) {
+  const _en = useLocale() === 'en';
   return (
     <a
       href={`#obs-${id}`}
-      aria-label={`跳转到第 ${id} 条观察`}
+      aria-label={_en ? `Jump to entry ${id}` : `跳转到第 ${id} 条观察`}
       onClick={(event) => {
         event.preventDefault();
         revealObservation(id);

@@ -37,6 +37,7 @@ const NAVIGATION_EXCLUDED_PREFIXES = ['/api'];
 
 const canonicalRoutes: Record<string, RouteInfo> = {
   '/': { canonical: '/', domain: 'root', kind: 'page', label: '首页' },
+  '/open-world': { canonical: '/open-world', domain: 'other', kind: 'page', label: '开放世界' },
   '/world/overview': { canonical: '/world/overview', domain: 'world', kind: 'section', label: '世界概览' },
   '/world/qet': { canonical: '/world/qet', domain: 'world', kind: 'section', label: 'QET选拔' },
   '/world/timeline': { canonical: '/world/timeline', domain: 'world', kind: 'section', label: '编年史' },

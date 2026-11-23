@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { L } from '@/lib/translations/manual';
+import { getLocale } from '@/lib/i18n';
 
 import { Check, Copy, Info, Leaf, RotateCcw, Sparkles } from 'lucide-react';
 import './NeuralEcho.css';
@@ -36,7 +37,8 @@ interface EchoState {
 const WIDTH = 760;
 const HEIGHT = 560;
 const PLAYER_COLOR: Record<Player, string> = { A: '#5eead4', B: '#f0abfc' };
-const PLAYER_NAME: Record<Player, string> = { A: '青枝 A', B: '紫枝 B' };
+const PLAYER_NAME_ZH: Record<Player, string> = { A: '青枝 A', B: '紫枝 B' };
+const PLAYER_NAME_EN: Record<Player, string> = { A: 'Cyan A', B: 'Violet B' };
 
 const firstPlayer = (round: number): Player => {
   let value = round - 1;
@@ -49,10 +51,10 @@ const firstPlayer = (round: number): Player => {
 };
 
 const phaseFor = (round: number) => {
-  if (round <= 4) return { name: '萌生', maxTips: 2, note: '建立树冠 · 暂无剪枝' };
-  if (round <= 16) return { name: '扩张', maxTips: 2, note: '双枝扩张 · 开放剪枝' };
-  if (round <= 24) return { name: '收束', maxTips: 1, note: '每次仅保留一个生长枝' };
-  return { name: '决胜', maxTips: 1, note: '无紧急再生 · 空间定胜负' };
+  if (round <= 4) return { name: '萌生', nameEn: 'Sprout', maxTips: 2, note: '建立树冠 · 暂无剪枝', noteEn: 'Build the canopy · no pruning yet' };
+  if (round <= 16) return { name: '扩张', nameEn: 'Expand', maxTips: 2, note: '双枝扩张 · 开放剪枝', noteEn: 'Branches spread · open pruning' };
+  if (round <= 24) return { name: '收束', nameEn: 'Converge', maxTips: 1, note: '每次仅保留一个生长枝', noteEn: 'Keep only one growing tip each turn' };
+  return { name: '决胜', nameEn: 'Final', maxTips: 1, note: '无紧急再生 · 空间定胜负', noteEn: 'No emergency regrowth · space decides' };
 };
 
 const seedBranches = (): Branch[] => [
@@ -87,6 +89,8 @@ function descendantsOf(branches: Branch[], rootId: number) {
 }
 
 export default function NeuralEcho() {
+  const _en = getLocale() === 'en';
+  const playerName = (p: Player) => (_en ? PLAYER_NAME_EN[p] : PLAYER_NAME_ZH[p]);
   const [branches, setBranches] = useState<Branch[]>(seedBranches);
   const [turnIndex, setTurnIndex] = useState(0);
   const [selectedTip, setSelectedTip] = useState<number | null>(null);
@@ -247,7 +251,7 @@ export default function NeuralEcho() {
   };
 
   const reset = () => {
-    if (turnIndex > 0 && turnIndex < 32 && !confirmAction({
+    if (turnIndex > 0 && !confirmAction({
       title: '重新开始神经回响？',
       consequence: '当前枝条、回合、回响次数和得分都会清空。',
     })) return;
@@ -261,7 +265,11 @@ export default function NeuralEcho() {
     setNotice('点击发光的枝梢，安排下一次三叉生长。');
   };
 
-  const winner = scores.A === scores.B ? '平局' : scores.A > scores.B ? '青枝 A 获胜' : '紫枝 B 获胜';
+  const winner = scores.A === scores.B
+    ? (_en ? 'Draw' : '平局')
+    : scores.A > scores.B
+      ? (_en ? 'Cyan A wins' : '青枝 A 获胜')
+      : (_en ? 'Violet B wins' : '紫枝 B 获胜');
 
   return (
     <section className="fractal-game neural-echo-game">
@@ -282,21 +290,21 @@ export default function NeuralEcho() {
       <div className="fractal-scoreboard">
         {(['A', 'B'] as Player[]).map((side) => (
           <div key={side} className={`fractal-player-card player-${side.toLowerCase()} ${!finished && player === side ? 'is-active' : ''}`}>
-            <div className="fractal-player-label"><span /> {PLAYER_NAME[side]}</div>
+            <div className="fractal-player-label"><span /> {playerName(side)}</div>
             <strong>{scores[side].toLocaleString()}</strong>
             <small>{activeCounts[side]} {L("/ 16 生长点 · ")}{echoes[side]} {L("回声")}</small>
           </div>
         ))}
-        <div className="fractal-round-card"><div><span>ROUND</span><strong>{String(round).padStart(2, '0')}</strong><span>/ 32</span></div><p>{finished ? winner : `${PLAYER_NAME[player]} 行动`}</p></div>
+        <div className="fractal-round-card"><div><span>ROUND</span><strong>{String(round).padStart(2, '0')}</strong><span>/ 32</span></div><p>{finished ? winner : `${playerName(player)} ${_en ? 'to move' : '行动'}`}</p></div>
       </div>
 
       <div className="fractal-phase-track" aria-label={L("游戏阶段")}>
-        {[['萌生', '01–04'], ['扩张', '05–16'], ['收束', '17–24'], ['决胜', '25–32']].map(([name, range]) => (
-          <div key={name} className={phase.name === name ? 'is-current' : ''}><span>{name}</span><small>{range}</small></div>
+        {[['萌生', 'Sprout', '01–04'], ['扩张', 'Expand', '05–16'], ['收束', 'Converge', '17–24'], ['决胜', 'Final', '25–32']].map(([zh, en, range]) => (
+          <div key={zh} className={phase.name === zh ? 'is-current' : ''}><span>{_en ? en : zh}</span><small>{range}</small></div>
         ))}
       </div>
 
-      {showRules && <div className="fractal-rules"><p><b>{L("当前阶段 · ")}{phase.name}</b> {phase.note}</p><p>{L("每次点击一个己方生长点，生成三根计分子枝；第17轮起最多保留一根新生长枝。新枝端点距对手枝条不足6px时剪去该枝及后代。")}</p><p>{L("每人最多16个有效生长点。回声在第9、17、25轮补充1次，最多储存2次；它会复刻对手最近一次的保留节奏。")}</p></div>}
+      {showRules && <div className="fractal-rules"><p><b>{L("当前阶段 · ")}{_en ? phase.nameEn : phase.name}</b> {_en ? phase.noteEn : phase.note}</p><p>{L("每次点击一个己方生长点，生成三根计分子枝；第17轮起最多保留一根新生长枝。新枝端点距对手枝条不足6px时剪去该枝及后代。")}</p><p>{L("每人最多16个有效生长点。回声在第9、17、25轮补充1次，最多储存2次；它会复刻对手最近一次的保留节奏。")}</p></div>}
 
       <div className="fractal-board-shell">
         <svg
@@ -315,7 +323,7 @@ export default function NeuralEcho() {
           {branches.map((branch) => (
             <g key={branch.id}>
               <line x1={branch.x1} y1={branch.y1} x2={branch.x2} y2={branch.y2} stroke={PLAYER_COLOR[branch.owner]} strokeOpacity={0.38 + Math.min(0.5, branch.depth * 0.035)} strokeWidth={Math.max(1.4, 5.5 - branch.depth * 0.22)} strokeLinecap="round" />
-              {branch.active && <circle cx={branch.x2} cy={branch.y2} r={branch.owner === player && !finished ? 8 : 4.5} fill={PLAYER_COLOR[branch.owner]} className={branch.owner === player && !finished ? 'fractal-tip active-tip' : 'fractal-tip'} onClick={() => selectTip(branch)} role="button" aria-label={L(`${PLAYER_NAME[branch.owner]}生长点`)} />}
+              {branch.active && <circle cx={branch.x2} cy={branch.y2} r={branch.owner === player && !finished ? 8 : 4.5} fill={PLAYER_COLOR[branch.owner]} className={branch.owner === player && !finished ? 'fractal-tip active-tip' : 'fractal-tip'} onClick={() => selectTip(branch)} role="button" aria-label={L(`${playerName(branch.owner)}生长点`)} />}
             </g>
           ))}
           {tip && candidates.map((candidate, index) => (

@@ -42,7 +42,8 @@ export function stickerToken(id: string): string {
   return `[[sticker:${id}]]`;
 }
 
-export function parseMessageParts(content: string): MessagePart[] {
+export function parseMessageParts(content: unknown): MessagePart[] {
+  if (typeof content !== 'string') return [{ type: 'text', value: '' }];
   const parts: MessagePart[] = [];
   let cursor = 0;
 
@@ -51,12 +52,13 @@ export function parseMessageParts(content: string): MessagePart[] {
     if (index > cursor) parts.push({ type: 'text', value: content.slice(cursor, index) });
     const sticker = STICKER_BY_ID.get(match[1]);
     if (sticker) parts.push({ type: 'sticker', sticker });
-    else parts.push({ type: 'text', value: match[0] });
+    // Unknown sticker ids: strip the marker instead of echoing the raw
+    // `[[sticker:...]]` syntax into the message bubble.
     cursor = index + match[0].length;
   }
 
   if (cursor < content.length) parts.push({ type: 'text', value: content.slice(cursor) });
-  return parts.length ? parts : [{ type: 'text', value: content }];
+  return parts.length ? parts : [{ type: 'text', value: '' }];
 }
 
 export const STICKER_SYSTEM_PROMPT = [

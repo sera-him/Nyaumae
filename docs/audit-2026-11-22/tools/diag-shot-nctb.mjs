@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core';
+const OUT = 'E:/app/docs/audit-2026-11-22/shots';
+const BASE = 'http://127.0.0.1:5173';
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--no-proxy-server'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(BASE + '/nctb', { waitUntil: 'commit' });
+await page.waitForTimeout(4000);
+await page.evaluate(() => document.querySelector('button[data-no-translate]')?.click());
+await page.waitForTimeout(3000);
+await page.evaluate(() => { const el = document.querySelector('.nctb-trials-section'); el?.scrollIntoView(); });
+await page.waitForTimeout(800);
+await page.screenshot({ path: OUT + '/site-nctb-en-trials.png' });
+await browser.close();
+console.log('done');

@@ -11,7 +11,10 @@ export interface LocalModelDownload {
 
 export interface LocalModelTier {
   id: string;
+  /** 尺寸网格里的短标签：品牌代号 + 尺寸，例如 NG 0.56M。 */
   label: string;
+  /** 对外显示名；只有本站模型需要跟短标签分开时填写。 */
+  displayName?: string;
   parameters: number;
   quantizedMemory: string;
   hardware: string;
@@ -53,12 +56,12 @@ function huggingFaceDownload(repo: string): LocalModelDownload {
   };
 }
 
-function bundledWeights(fileName: string): LocalModelDownload {
+function bundledWeights(fileName: string, dir = 'nyaumae-charlstm', command?: string): LocalModelDownload {
   return {
     kind: 'local',
-    command: 'py scripts/charlstm_serve.py --models-dir public/models/nyaumae-charlstm --port 8000',
+    command: command ?? 'py scripts/charlstm_serve.py --models-dir public/models/nyaumae-charlstm --port 8000',
     sourceUrl: '',
-    note: `public/models/nyaumae-charlstm/${fileName}。普通用户不用跑这条命令：在 AI 设置页点「在浏览器里运行」即可，权重会直接在页面里加载；这条命令只是离线/自建服务的进阶用法。`,
+    note: `public/models/${dir}/${fileName}。普通用户不用跑这条命令：在 AI 设置页点「在浏览器里运行」即可，权重会直接在页面里加载；这条命令只是离线/自建服务的进阶用法。`,
   };
 }
 
@@ -120,16 +123,17 @@ const LOCAL_MODEL_TIER_DEFINITIONS: LocalModelTierDefinition[] = [
   { id: 'll_5b', label: 'LL 5B', parameters: 5e9, quantizedMemory: '~ 10 GB', hardware: '16 GB RAM', description: 'LittleLearner 5B Chatty', deviceModel: 'littlelearner/littlelearner-5b-chatty' },
 ];
 
-// 本站自己训练的两个字符级 LSTM，权重放在 public/models/nyaumae-charlstm/ 下。
-// parameters 决定它们在尺寸网格里的位置：0.56M 排在 1M 之前，1.25M 落在 1M 与 3M 之间。
+// 本站自己训练的字符级模型：两个 LSTM（对外叫 Nyaumae-Gibberisher）和一个 GPT（Nyaumae-Storyteller）；
+// 内部 ID 与权重文件名保持 nyaumae-*。parameters 决定它们在尺寸网格里的位置。
 const NYAUMAE_TIER_DEFINITIONS: LocalModelTierDefinition[] = [
   {
     id: 'nym_0_56m',
-    label: 'NYM 0.56M',
+    label: 'NG 0.56M',
+    displayName: 'Nyaumae-Gibberisher 0.56M',
     parameters: 564072,
     quantizedMemory: '约 2.3 MB',
     hardware: '任意现代设备',
-    description: 'Nyaumae CharLSTM 0.56M · 本站语料训练的原版字符级 LSTM',
+    description: 'Nyaumae-Gibberisher 0.56M · 本站语料训练的原版字符级 LSTM',
     deviceModel: 'nyaumae-charlstm-0.56m',
     browserModel: 'nyaumae-charlstm-0.56m',
     browserDownload: '约 2.3 MB',
@@ -137,15 +141,50 @@ const NYAUMAE_TIER_DEFINITIONS: LocalModelTierDefinition[] = [
   },
   {
     id: 'nym_1_25m',
-    label: 'NYM 1.25M',
+    label: 'NG 1.25M',
+    displayName: 'Nyaumae-Gibberisher 1.25M',
     parameters: 1246697,
     quantizedMemory: '约 5.0 MB',
     hardware: '任意现代设备',
-    description: 'Nyaumae CharLSTM 1.25M · 全类目语料加正则化的改进版',
+    description: 'Nyaumae-Gibberisher 1.25M · 全类目语料加正则化的改进版',
     deviceModel: 'nyaumae-charlstm-1.25m',
     browserModel: 'nyaumae-charlstm-1.25m',
     browserDownload: '约 4.6 MB',
     download: bundledWeights('nyaumae-charlstm-1.25m.npz'),
+  },
+  {
+    id: 'nym_storyteller',
+    label: 'NS 0.94M',
+    displayName: 'Nyaumae-Storyteller 0.94M',
+    parameters: 937344,
+    quantizedMemory: '约 3.5 MB',
+    hardware: '任意现代设备',
+    description: 'Nyaumae-Storyteller 0.94M · 本站语料训练的字符级 GPT，专写温暖的小故事',
+    deviceModel: 'nyaumae-gpt-storyteller-0.94m',
+    browserModel: 'nyaumae-gpt-storyteller-0.94m',
+    browserDownload: '约 3.5 MB',
+    download: bundledWeights(
+      'nyaumae-gpt-storyteller-0.94m.npz',
+      'nyaumae-gpt',
+      'py scripts/charlstm_serve.py --models-dir public/models/nyaumae-gpt --port 8000',
+    ),
+  },
+  {
+    id: 'nym_storyteller_5m',
+    label: 'NS 5.0M',
+    displayName: 'Nyaumae-Storyteller 5.0M',
+    parameters: 5004288,
+    quantizedMemory: '约 18.6 MB',
+    hardware: '桌面浏览器',
+    description: 'Nyaumae-Storyteller 5.0M · 新版字符级 GPT，6 层、256 隐层，语言与连贯性更强',
+    deviceModel: 'nyaumae-gpt-storyteller-5m',
+    browserModel: 'nyaumae-gpt-storyteller-5m',
+    browserDownload: '约 18.6 MB',
+    download: bundledWeights(
+      'nyaumae-gpt-storyteller-5m.npz',
+      'nyaumae-gpt',
+      'py scripts/charlstm_serve.py --models-dir public/models/nyaumae-gpt --port 8000',
+    ),
   },
 ];
 
@@ -159,7 +198,8 @@ export function findModelTier(model: string): LocalModelTier | undefined {
 }
 
 export function recommendedTier(memoryGb: number | undefined, mode: LocalRunMode): LocalModelTier {
-  if (mode === 'browser') return LOCAL_MODEL_TIERS.find((tier) => tier.id === '1b')!;
+  // 浏览器模式优先推荐本站自研里最强的 5.0M；它不需要 WebGPU，也不依赖本地服务。
+  if (mode === 'browser') return LOCAL_MODEL_TIERS.find((tier) => tier.id === 'nym_storyteller_5m')!;
   if ((memoryGb ?? 8) >= 64) return LOCAL_MODEL_TIERS.find((tier) => tier.id === '14b')!;
   if ((memoryGb ?? 8) >= 32) return LOCAL_MODEL_TIERS.find((tier) => tier.id === '8b')!;
   if ((memoryGb ?? 8) >= 16) return LOCAL_MODEL_TIERS.find((tier) => tier.id === '4b')!;

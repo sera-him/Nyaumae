@@ -72,6 +72,29 @@ const groupLabelColors: Record<string, string> = {
 // 角色一览表（基线数据，原样录入，不随阵营筛选）
 type RosterRow = { name: string; gender: string; age: string; occupation: string };
 
+const GENDER_EN: Record<string, string> = {
+  女: 'Female',
+  男: 'Male',
+  未知: 'Unknown',
+};
+
+const OCCUPATION_EN: Record<string, string> = {
+  猫兔子: 'Cat-rabbit',
+  学生: 'Student',
+  无: '—',
+  猫: 'Cat',
+  CEO: 'CEO',
+  赛博朋克游侠: 'Cyberpunk Ranger',
+  声优: 'Voice actor',
+  外卖员: 'Delivery rider',
+  工程师: 'Engineer',
+  纺织: 'Textile worker',
+  农民: 'Farmer',
+  教授: 'Professor',
+  院长: 'Dean',
+  退休: 'Retired',
+};
+
 const ROSTER_TABLE_ZH: RosterRow[] = [
   { name: '咪娅', gender: '女', age: '0', occupation: '猫兔子' },
   { name: '米迷', gender: '女', age: '2', occupation: '学生' },
@@ -347,9 +370,9 @@ export default function CharactersPage() {
                   {ROSTER_TABLE_ZH.map((row) => (
                     <tr key={row.name} className="border-b border-white/[0.04]">
                       <td className="py-2 pr-4 text-nc-text whitespace-nowrap">{row.name}</td>
-                      <td className="py-2 pr-4 text-nc-text whitespace-nowrap">{row.gender}</td>
+                      <td className="py-2 pr-4 text-nc-text whitespace-nowrap">{_en ? (GENDER_EN[row.gender] ?? row.gender) : row.gender}</td>
                       <td className="py-2 pr-4 font-mono text-nc-text whitespace-nowrap">{row.age} {_en ? 'yrs' : '岁'}</td>
-                      <td className="py-2 text-nc-text-secondary whitespace-nowrap">{row.occupation}</td>
+                      <td className="py-2 text-nc-text-secondary whitespace-nowrap">{_en ? (OCCUPATION_EN[row.occupation] ?? row.occupation) : row.occupation}</td>
                     </tr>
                   ))}
                 </tbody>

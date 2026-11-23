@@ -1,0 +1,23 @@
+ M "docs/AI-\344\270\200\351\224\256\351\203\250\347\275\262.md"
+ M docs/SITE_AI.md
+ M scripts/charlstm_serve.py
+ M scripts/verify-corpus-coverage.mjs
+ M src/components/OneClickAiSetup.css
+ M src/components/OneClickAiSetup.tsx
+ M src/conversation/charlstmRuntime.ts
+ M src/conversation/localModelCatalog.ts
+ M src/conversation/modelAdapters.ts
+ M src/conversation/storage.ts
+ M src/data/generated/frequencyCorpus.ts
+ M src/pages/AISettingsPage.tsx
+ M src/pages/ThemedChat.tsx
+?? docs/audit-2026-11-22/
+?? "docs/\347\275\221\347\253\231\351\227\256\351\242\230\345\256\241\346\237\245\346\212\245\345\221\212-2026-11-22.md"
+?? public/models/nyaumae-gpt/
+?? scripts/model-download-smoke.mjs
+?? scripts/nyaugpt-smoke.mjs
+?? scripts/train_nyaugpt.py
+?? src/conversation/modelDownload.ts
+?? src/conversation/npzReader.ts
+?? src/conversation/nyauGptRuntime.ts
+?? src/conversation/siteModels.ts

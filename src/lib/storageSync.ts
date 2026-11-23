@@ -57,6 +57,9 @@ export async function importAllStorage(
       continue;
     }
     writeJsonStorage(key, tryParse(value) ?? value, 'local');
+    // STORE-006: keep the IDB mirror in step with the imported local value so
+    // a stale mirror cannot resurrect an overwritten entry.
+    await idbSet(key, value);
     imported += 1;
   }
   for (const [key, value] of Object.entries(data.indexedDb ?? {})) {

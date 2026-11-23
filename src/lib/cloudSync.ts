@@ -1,5 +1,5 @@
-import { readJsonStorage, writeJsonStorage } from './browserStorage';
-import { idbGet, idbSet } from './idbStorage';
+import { readJsonStorage, removeStorageValue, writeJsonStorage } from './browserStorage';
+import { idbGet, idbRemove, idbSet } from './idbStorage';
 
 // Local-first cloud-sync abstraction for comments / likes / reading progress.
 // Today it persists locally (localStorage + IndexedDB mirror) and exposes a
@@ -43,15 +43,28 @@ async function readMerged<T>(key: string, fallback: T): Promise<T> {
       /* fall through to local */
     }
   }
-  const local = readJsonStorage<T>(key, fallback).value;
-  if (local !== fallback) return local;
-  try {
-    const mirrored = await idbGet(key);
-    if (mirrored !== null) return JSON.parse(mirrored) as T;
-  } catch {
-    /* ignore */
+  const localResult = readJsonStorage<T>(key, fallback);
+  if (localResult.status === 'ok') return localResult.value;
+  if (localResult.status === 'memory-fallback') {
+    // localStorage itself is unavailable: the IDB mirror is the last resort.
+    try {
+      const mirrored = await idbGet(key);
+      if (mirrored !== null) return JSON.parse(mirrored) as T;
+    } catch {
+      /* ignore */
+    }
+    return localResult.value;
   }
+  // STORE-006: localStorage is available but the key is missing/corrupt. Do not
+  // revive a stale mirror; purge it so a cleared entry cannot come back.
+  await idbRemove(key).catch(() => undefined);
   return fallback;
+}
+
+/** Remove a local entry together with its IndexedDB mirror (STORE-006). */
+export async function clearCloudEntry(key: string): Promise<void> {
+  removeStorageValue(key);
+  await idbRemove(key).catch(() => undefined);
 }
 
 // --- Comments ---

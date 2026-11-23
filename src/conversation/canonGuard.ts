@@ -24,9 +24,11 @@ const LOCKED_STATUSES = new Set<CanonStatus>(['canon', 'system-rule']);
 function comparable(memory: MemoryRecord, input: MemoryInput): boolean {
   if (memory.isDeleted || !LOCKED_STATUSES.has(memory.canonStatus)) return false;
   if (memory.scope !== input.scope) return false;
-  if (normalizeSearchText(memory.title) === normalizeSearchText(input.title)) return true;
-  const incomingTags = new Set((input.tags ?? []).map(normalizeSearchText));
-  return memory.tags.some((tag) => incomingTags.has(normalizeSearchText(tag)));
+  if (memory.type !== input.type) return false;
+  // Match on scope + type + normalized title only. Generic tags such as
+  // `preference` or `explicit` are reused across unrelated records, so a
+  // single shared tag must not count as a conflict.
+  return normalizeSearchText(memory.title) === normalizeSearchText(input.title);
 }
 
 export class CanonGuard {

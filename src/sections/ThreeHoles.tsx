@@ -9,6 +9,7 @@ import {
   type PointerEvent,
 } from 'react';
 import { L } from '@/lib/translations/manual';
+import { useLocale } from '@/hooks/useLocale';
 
 import { RotateCcw } from 'lucide-react';
 import { DIFFICULTIES, createPuzzleState } from '@/game/threeHoles/puzzleGen';
@@ -141,6 +142,7 @@ function hasAdjacentRabbit(marks: Mark[][], row: number, col: number): boolean {
 }
 
 export default function ThreeHoles() {
+  const _en = useLocale() === 'en';
   const [difficultyIndex, setDifficultyIndex] = useState(0);
   const [state, setState] = useState<PuzzleState | null>(null);
   const [paintMark, setPaintMark] = useState<PaintMark>(2);
@@ -165,9 +167,9 @@ export default function ThreeHoles() {
       setElapsed(0);
       dragRef.current = null;
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : '题目加载失败');
+      setError(cause instanceof Error ? cause.message : (_en ? 'Failed to load puzzle' : '题目加载失败'));
     }
-  }, [difficultyIndex]);
+  }, [difficultyIndex, _en]);
 
   useEffect(() => {
     if (!isActive) {
@@ -275,7 +277,7 @@ export default function ThreeHoles() {
             >
               {DIFFICULTIES.map((difficulty, index) => (
                 <option key={difficulty.id} value={index}>
-                  {difficulty.name}（{difficulty.n}×{difficulty.n}，k={difficulty.k}）
+                  {_en ? difficulty.en : difficulty.name}（{difficulty.n}×{difficulty.n}，k={difficulty.k}）
                 </option>
               ))}
             </select>
@@ -343,8 +345,8 @@ export default function ThreeHoles() {
 
   const resetToMenu = () => {
     if (state && !state.won && !state.surrendered && !confirmAction({
-      title: '放弃当前狡兔三窟谜题？',
-      consequence: '当前标记、用时和未完成进度都会清空。',
+      title: _en ? 'Abandon the current puzzle?' : '放弃当前狡兔三窟谜题？',
+      consequence: _en ? 'Current marks, time and unfinished progress will be cleared.' : '当前标记、用时和未完成进度都会清空。',
     })) return;
     dragRef.current = null;
     startTimeRef.current = 0;
@@ -364,7 +366,7 @@ export default function ThreeHoles() {
         <div>
           <p className="rabbit-kicker">{L("逻辑填格")}</p>
           <h2>{L("狡兔三窟")}</h2>
-          <p>{DIFFICULTIES[difficultyIndex].name} · {n}×{n} {L("· 每行 / 列 / 区 ")}{k} {L("洞")}</p>
+          <p>{_en ? DIFFICULTIES[difficultyIndex].en : DIFFICULTIES[difficultyIndex].name} · {n}×{n} {L("· 每行 / 列 / 区 ")}{k} {L("洞")}</p>
         </div>
         <button className="rabbit-secondary-button" type="button" onClick={resetToMenu}>
           <RotateCcw aria-hidden="true" />
@@ -373,12 +375,12 @@ export default function ThreeHoles() {
 
       {state.won || state.surrendered ? (
         <section className={`rabbit-result ${state.won ? 'rabbit-result--won' : ''}`} aria-live="polite">
-          <p className="rabbit-kicker">{state.won ? '完成' : '本局结束'}</p>
-          <h2>{state.won ? '全部兔子洞已找到' : '答案已揭示'}</h2>
+          <p className="rabbit-kicker">{state.won ? (_en ? 'Complete' : '完成') : (_en ? 'Round over' : '本局结束')}</p>
+          <h2>{state.won ? (_en ? 'All rabbit holes found' : '全部兔子洞已找到') : (_en ? 'Solution revealed' : '答案已揭示')}</h2>
           <p>
             {state.won
-              ? `用时 ${formatTime(elapsed)}，所有行、列和猞猁活动区均满足规则。`
-              : '下方显示本题答案；本局已停止操作。'}
+              ? (_en ? `Solved in ${formatTime(elapsed)}; every row, column and lynx zone satisfies the rules.` : `用时 ${formatTime(elapsed)}，所有行、列和猞猁活动区均满足规则。`)
+              : (_en ? 'The solution is shown below; this round is no longer playable.' : '下方显示本题答案；本局已停止操作。')}
           </p>
         </section>
       ) : null}
@@ -422,15 +424,22 @@ export default function ThreeHoles() {
                     : marks[row][col] as Mark;
                   const region = regions[row][col];
                   const conflict = hasAdjacentRabbit(marks as Mark[][], row, col);
-                  const label = isGiven
-                    ? `第${row + 1}行第${col + 1}列，${
-                      visibleMark === 2 ? '已知兔子洞' : '已知排除'
-                    }`
-                    : visibleMark === 2
-                    ? `第${row + 1}行第${col + 1}列，兔子洞`
-                    : visibleMark === 1
-                      ? `第${row + 1}行第${col + 1}列，已排除`
-                      : `第${row + 1}行第${col + 1}列，空`;
+                  const rowCol = _en ? `Row ${row + 1}, column ${col + 1}` : `第${row + 1}行第${col + 1}列`;
+                  const label = _en
+                    ? isGiven
+                      ? `${rowCol}, ${visibleMark === 2 ? 'given rabbit hole' : 'given exclusion'}`
+                      : visibleMark === 2
+                        ? `${rowCol}, rabbit hole`
+                        : visibleMark === 1
+                          ? `${rowCol}, excluded`
+                          : `${rowCol}, empty`
+                    : isGiven
+                      ? `${rowCol}，${visibleMark === 2 ? '已知兔子洞' : '已知排除'}`
+                      : visibleMark === 2
+                        ? `${rowCol}，兔子洞`
+                        : visibleMark === 1
+                          ? `${rowCol}，已排除`
+                          : `${rowCol}，空`;
                   return (
                     <button
                       key={`${row}-${col}`}
@@ -474,11 +483,11 @@ export default function ThreeHoles() {
         <aside className="rabbit-sidebar">
           <section className="rabbit-status" aria-label={L("当前状态")}>
             <div>
-              <span>{state.surrendered ? '答案中的兔子洞' : '已标记兔子洞'}</span>
+              <span>{state.surrendered ? (_en ? 'Rabbit holes in solution' : '答案中的兔子洞') : (_en ? 'Marked rabbit holes' : '已标记兔子洞')}</span>
               <strong>{displayedRabbitCount}<small> / {targetCount}</small></strong>
             </div>
             <div>
-              <span>{state.surrendered ? '答案中的非兔洞' : '已排除'}</span>
+              <span>{state.surrendered ? (_en ? 'Non-holes in solution' : '答案中的非兔洞') : (_en ? 'Excluded' : '已排除')}</span>
               <strong>{state.surrendered ? n * n - targetCount : excludedCount}</strong>
             </div>
             <div>
@@ -496,7 +505,7 @@ export default function ThreeHoles() {
           )}
           {(overfilled || adjacentConflictCount > 0) && isActive && (
             <p className="rabbit-warning" role="status">
-              {overfilled ? '有一行、列或活动区超过了规定数量。' : '兔子洞不能位于相邻格。'}
+              {overfilled ? (_en ? 'A row, column or zone exceeds the allowed count.' : '有一行、列或活动区超过了规定数量。') : (_en ? 'Rabbit holes cannot be on adjacent cells.' : '兔子洞不能位于相邻格。')}
             </p>
           )}
 

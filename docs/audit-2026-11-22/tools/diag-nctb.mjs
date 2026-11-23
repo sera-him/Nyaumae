@@ -1,0 +1,20 @@
+import { chromium } from 'playwright-core';
+const BASE = 'http://127.0.0.1:5173';
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--no-proxy-server'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(BASE + '/nctb', { waitUntil: 'commit' });
+await page.waitForTimeout(4000);
+console.log('before toggle ls:', await page.evaluate(() => localStorage.getItem('nc:locale:v1')));
+await page.evaluate(() => document.querySelector('button[data-no-translate]')?.click());
+await page.waitForTimeout(2500);
+console.log('after toggle ls:', await page.evaluate(() => localStorage.getItem('nc:locale:v1')));
+console.log('html lang:', await page.evaluate(() => document.documentElement.lang));
+const cards = await page.evaluate(() => Array.from(document.querySelectorAll('.nctb-part-card')).slice(0, 3).map(c => c.innerText.trim()));
+console.log('cards:', JSON.stringify(cards, null, 2));
+// reload after toggle: does grid become English?
+await page.reload({ waitUntil: 'commit' });
+await page.waitForTimeout(4000);
+console.log('after reload ls:', await page.evaluate(() => localStorage.getItem('nc:locale:v1')));
+const cards2 = await page.evaluate(() => Array.from(document.querySelectorAll('.nctb-part-card')).slice(0, 3).map(c => c.innerText.trim()));
+console.log('cards2:', JSON.stringify(cards2, null, 2));
+await browser.close();

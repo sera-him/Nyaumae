@@ -49,7 +49,7 @@ export default function BoxDuel() {
   const [openedCount, setOpenedCount] = useState(0);
   const [roles, setRoles] = useState<[string, string]>(['contestant', 'capitalist']);
   const [energy, setEnergy] = useState(1);
-  const [offer, setOffer] = useState(0);
+  const [, setOffer] = useState(0);
   const [history, setHistory] = useState<RoundHist[]>([]);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [hint, setHint] = useState('');
@@ -268,31 +268,31 @@ export default function BoxDuel() {
         buttons: [
           { text: '接受', cls: 'btn-accept', action: () => { setModal(null); resolveDeal(o, 'accept'); } },
           { text: '拒绝', cls: 'btn-reject', action: () => { setModal(null); onReject(); } },
-          { text: `议价${energy > 0 ? ' (-1精神力)' : ' (无精神力)'}`, cls: 'btn-negotiate', disabled: energy <= 0, action: () => showNegotiate() },
+          { text: `议价${energy > 0 ? ' (-1精神力)' : ' (无精神力)'}`, cls: 'btn-negotiate', disabled: energy <= 0, action: () => showNegotiate(o) },
         ],
       });
     }
   }
 
-  function showNegotiate() {
+  function showNegotiate(baseOffer: number) {
     setPhase('negotiate');
     setModal({
       title: '🤝 议价',
       desc: `${conName}，请输入你的议价金额`,
       showInput: true,
       inputPlaceholder: '输入议价金额',
-      inputHint: `当前出价: ${fmt(offer)}`,
+      inputHint: `当前出价: ${fmt(baseOffer)}`,
       buttons: [
-        { text: '提交议价', cls: 'btn-primary', action: () => submitNegotiate() },
-        { text: '取消', cls: 'btn-secondary', action: () => { setModal(null); proceedToDecision(offer); } },
+        { text: '提交议价', cls: 'btn-primary', action: () => submitNegotiate(baseOffer) },
+        { text: '取消', cls: 'btn-secondary', action: () => { setModal(null); proceedToDecision(baseOffer); } },
       ],
     });
   }
 
-  function submitNegotiate() {
+  function submitNegotiate(baseOffer: number) {
     const val = parseFloat(inputRef.current?.value || '');
     if (isNaN(val) || val < 0) return;
-    if (val < offer) return;
+    if (val < baseOffer) return;
     setEnergy(e => e - 1);
     addLog(`${conName} 议价至 ${fmt(val)}！（精神力已耗尽）`);
     setModal(null);
@@ -370,6 +370,10 @@ export default function BoxDuel() {
 
   function continueOpening() {
     const currentOpenedCount = openedCountRef.current;
+    // 拒绝出价 / 拒绝议价后，先解除开箱拦截：人类参赛者分支此前不复位，
+    // blockRef 一直保持 true，openCase 守卫会把后续点击全部静默吞掉导致软锁。
+    // 这里统一复位，AI 分支再在排程前重新上锁，保证重复调用与竞态下都能继续开箱。
+    blockRef.current = false;
     if (currentOpenedCount >= 25) {
       resolveKeep();
     } else {
@@ -573,7 +577,7 @@ export default function BoxDuel() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_280px] gap-4 mb-4">
-        <div className="grid grid-cols-7 sm:grid-cols-13 gap-1.5 p-4 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)' }}>
+        <div className="grid grid-cols-7 sm:grid-cols-[repeat(13,minmax(0,1fr))] gap-1.5 p-4 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)' }}>
           {sorted.map(c => {
             let cls = 'box-duel-case aspect-square flex items-center justify-center rounded-lg font-bold text-xs transition-all border-2 cursor-pointer select-none overflow-hidden text-center';
             let style: React.CSSProperties = {};

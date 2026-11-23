@@ -15,6 +15,7 @@ import { LevelSystem, levelSystem } from './levelSystem.ts';
 import { isAbortError, estimateTokens, nowIso } from './utils.ts';
 import { safeErrorMessage, validateAiConfig } from './privacy.ts';
 import { memoryManager, MemoryManager } from './memoryManager.ts';
+import { characters } from '../data/characters.ts';
 
 function messageTemplate(input: {
   conversationId: string;
@@ -129,6 +130,11 @@ export class ConversationEngine {
     return this.persist.listMessages(id);
   }
 
+  /** Subscribe to external storage changes (e.g. another tab modified state). */
+  subscribe(listener: () => void): () => void {
+    return this.persist.subscribe(() => listener());
+  }
+
   async sendMessage(options: SendMessageOptions): Promise<ConversationTurnResult> {
     const conversation = this.persist.getConversation(options.conversationId);
     if (!conversation) throw new Error('Conversation not found.');
@@ -139,6 +145,9 @@ export class ConversationEngine {
     const characterId = options.characterId ?? conversation.characterId;
     if (conversation.mode === 'character' && !characterId) {
       throw new Error('请先选择角色，再开始角色对话。');
+    }
+    if (conversation.mode === 'character' && characterId && !characters.find((character) => character.id === characterId)) {
+      throw new Error('角色不存在或已被移除，请重新选择角色。');
     }
 
     let userMessage: Message;

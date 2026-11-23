@@ -352,6 +352,7 @@ function GameCard({ game, onClick }: { game: GameEntry; onClick: () => void }) {
   const en = getLocale() === 'en';
   return (
     <button
+      type="button"
       onClick={onClick}
       className="playground-aurora-card playground-game-card motion-signal-card flex items-center gap-3 px-4 py-3 text-left w-full text-nc-text-secondary hover:text-nc-text"
       style={{ '--game-accent': game.color } as React.CSSProperties}
@@ -593,6 +594,10 @@ function PlayableGame({ game, onBack }: { game: GameEntry; onBack: () => void })
     setConfirmRestart(false);
     setPaused(false);
     setRestartKey((key) => key + 1);
+    // 通用重开事件：各游戏 store 自行按 gameId 决定是否复位；未订阅的游戏不受影响。
+    window.dispatchEvent(new CustomEvent('nc-game-restart', {
+      detail: { gameId: game.id },
+    }));
   };
 
   if (GameComponent) {

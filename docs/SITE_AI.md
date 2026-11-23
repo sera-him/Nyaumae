@@ -65,7 +65,7 @@ AI 设置页：`/settings/ai`
 ### 一键（推荐，默认路径）
 
 1. 打开 `/settings/ai`。
-2. 零安装先用本站模型：在「先试本站自己的模型」里选 `NYM 0.56M`（2.3 MB）或 `NYM 1.25M`（4.6 MB），点「在浏览器里运行」。权重直接在页面里加载，不需要 Python、终端或本地服务；点「下载权重 .npz」可把文件保存到本地。
+2. 零安装先用本站模型：默认选中 `Nyaumae-Storyteller 5.0M`（18.6 MB，本站自研里参数最多），也可以切换 `Nyaumae-Gibberisher 0.56M`（2.3 MB）、`Nyaumae-Gibberisher 1.25M`（4.6 MB）或 `Nyaumae-Storyteller 0.94M`（3.5 MB），点「在浏览器里运行」。权重直接在页面里加载，不需要 Python、终端或本地服务；首次下载会在页面里显示已下载字节、总大小和百分比。点「下载权重 .npz」把文件保存到本地时，页面里也会显示同一套真实下载进度。
 3. 想要更强的通用对话：点「一键开启本地 AI」下载 `nyaumae-one-click-ai.bat`（macOS 为 `.command`，Linux 为 `.sh`）并双击运行。安装包会自动安装 Ollama、把本站地址写进 `OLLAMA_ORIGINS`、下载模型；安装期间页面每 3 秒探测一次，就绪后自动变成「已连接」。
 4. 想用 WebGPU 跑通用模型：点「浏览器跑 Llama 1B（约 800MB）」，模型会缓存进浏览器。
 5. 打开 `/chat` 开始对话。

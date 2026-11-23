@@ -332,6 +332,25 @@
   font: 600 .7rem/1.2 inherit;
 }
 
+.ai-quick-own-progress {
+  display: grid;
+  gap: .4rem;
+}
+
+.ai-quick-own-progress p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0;
+  color: rgba(211, 203, 238, .58);
+  font-size: .64rem;
+  line-height: 1.45;
+}
+
+.ai-quick-own-progress strong {
+  color: #aef8ea;
+}
+
 .ai-quick-own-run {
   display: inline-flex;
   align-items: center;

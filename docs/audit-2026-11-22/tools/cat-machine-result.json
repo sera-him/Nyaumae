@@ -1,0 +1,72 @@
+{
+  "steps": [
+    {
+      "s": "guide-loaded",
+      "guideText": "🐾 一分钟上手 不是抽奖，是一台会“贴贴连锁”的猫咪服务机 这里没有最后一班。每班用两只猫爪调整工位与座位，摇铃赚呼噜、升级店铺，再把永久模块一层层叠高。 01 👀 看愿望 鱼、羽毛、纸箱分别对应吃、玩、睡。 02 🐾 花猫爪 改一层工位，或交换两只相邻猫。 03 🔔 摇铃连锁 整层满意、天赋、事件和模块一起结算。 进度保存在这台设备；金色毛球可以留到最漂亮的一班再释放。 懂了，开第一班",
+      "saveBefore": null
+    },
+    {
+      "s": "start-clicked"
+    },
+    {
+      "s": "shift-1-actions",
+      "stationChanged": true,
+      "swapped": true,
+      "bellClicked": true
+    },
+    {
+      "s": "shift-1-result",
+      "resultText": "😺 SHIFT 01 · 结算完成 有几只猫还在等合适的工位 +20 本班呼噜 3/9 只满意 · 0 条完美整层 基础照顾 +12 猫咪天赋 +6 整层与连班 +0 机器模块 +0 ☀️ 午后阳光 +2 +0 鱼干 +27 毛球能量 进入下一班 →"
+    },
+    {
+      "s": "shift-2-actions",
+      "stationChanged": true,
+      "swapped": true,
+      "bellClicked": true
+    },
+    {
+      "s": "shift-2-result",
+      "resultText": "😺 SHIFT 02 · 结算完成 有几只猫还在等合适的工位 +8 本班呼噜 2/9 只满意 · 0 条完美整层 基础照顾 +8 猫咪天赋 +0 整层与连班 +0 机器模块 +0 🐟 猫条发薪日 +0 +0 鱼干 +18 毛球能量 进入下一班 →"
+    },
+    {
+      "s": "scoreboard-after-2",
+      "board": "无限营业中 SHIFT 02 再过 2 班选模块 累计呼噜 28 最高 28 🐾 店铺 LV.1 实习铲屎官 鱼干 4 金色毛球 45%",
+      "save": "{\"version\":1,\"savedAt\":1795354845663,\"round\":2,\"cats\":[{\"id\":\"ju-bao\",\"need\":\"play\"},{\"id\":\"mo-mo\",\"need\":\"snack\"},{\"id\":\"bai-wa\",\"need\":\"play\"},{\"id\":\"hua-juan\",\"need\":\"snack\"},{\"id\":\"dou-bao\",\"need\":\"snack\"},{\"id\":\"tuan-zhang\",\"need\":\"snack\"},{\"id\":\"nai-tang\",\"need\":\"nap\"},{\"id\":\"zhi-ma\",\"need\":\"play\"},{\"id\":\"bu-ding\",\"need\":\"snack\"}],\"stations\":[\"snack\",\"play\",\"nap\"],\"score\":28,\"fish\":4,\"energy\":45,\"streak\":0,\"moduleIds\":[]}"
+    },
+    {
+      "s": "shift-3-actions",
+      "stationChanged": true,
+      "swapped": true,
+      "bellClicked": true
+    },
+    {
+      "s": "shift-3-result",
+      "resultText": "😺 SHIFT 03 · 结算完成 有几只猫还在等合适的工位 +6 本班呼噜 1/9 只满意 · 0 条完美整层 基础照顾 +4 猫咪天赋 +0 整层与连班 +0 机器模块 +0 🦋 飞蛾大会 +2 +0 鱼干 +9 毛球能量 选择永久模块 →"
+    },
+    {
+      "s": "shift3-upgrade",
+      "upgradeVisible": false,
+      "board": "无限营业中 SHIFT 03 再过 1 班选模块 累计呼噜 34 最高 34 🐾 店铺 LV.1 实习铲屎官 鱼干 4 金色毛球 54%"
+    },
+    {
+      "s": "after-refresh",
+      "guideAfter": "🐾 一分钟上手 不是抽奖，是一台会“贴贴连锁”的猫咪服务机 这里没有最后一班。每班用两只猫爪调整工位与座位，摇铃赚呼噜、升级店铺，再把永久模块一层层叠高。 01 👀 看愿望 鱼、羽毛、纸箱分别对应吃、玩、睡。 02 🐾 花猫爪 改一层工位，或交换两只相邻猫。 03 🔔 摇铃连锁 整层满意、天赋、事件和模块一起结算。 进度保存在这台设备；金色毛球可以留到最漂亮的一班再释放。 继续营业 清空本机进度",
+      "save": "{\"version\":1,\"savedAt\":1795354851577,\"round\":3,\"cats\":[{\"id\":\"mo-mo\",\"need\":\"nap\"},{\"id\":\"ju-bao\",\"need\":\"nap\"},{\"id\":\"dou-bao\",\"need\":\"play\"},{\"id\":\"hua-juan\",\"need\":\"nap\"},{\"id\":\"bai-wa\",\"need\":\"nap\"},{\"id\":\"tuan-zhang\",\"need\":\"nap\"},{\"id\":\"nai-tang\",\"need\":\"snack\"},{\"id\":\"zhi-ma\",\"need\":\"snack\"},{\"id\":\"bu-ding\",\"need\":\"play\"}],\"stations\":[\"snack\",\"snack\",\"play\"],\"score\":34,\"fish\":4,\"energy\":54,\"streak\":0,\"moduleIds\":[]}",
+      "board": "无限营业中 SHIFT 03 再过 1 班选模块 累计呼噜 34 最高 34 🐾 店铺 LV.1 实习铲屎官 鱼干 4 金色毛球 54%"
+    },
+    {
+      "s": "exception",
+      "message": "page.$(...)?.getAttribute is not a function",
+      "stack": "TypeError: page.$(...)?.getAttribute is not a function\n    at file:///E:/app/docs/audit-2026-11-22/tools/cat-machine-test.mjs:104:112"
+    }
+  ],
+  "errors": [
+    "fatal: page.$(...)?.getAttribute is not a function"
+  ],
+  "saveSnapshots": {
+    "beforeStart": null,
+    "afterShift2": "{\"version\":1,\"savedAt\":1795354845663,\"round\":2,\"cats\":[{\"id\":\"ju-bao\",\"need\":\"play\"},{\"id\":\"mo-mo\",\"need\":\"snack\"},{\"id\":\"bai-wa\",\"need\":\"play\"},{\"id\":\"hua-juan\",\"need\":\"snack\"},{\"id\":\"dou-bao\",\"need\":\"snack\"},{\"id\":\"tuan-zhang\",\"need\":\"snack\"},{\"id\":\"nai-tang\",\"need\":\"nap\"},{\"id\":\"zhi-ma\",\"need\":\"play\"},{\"id\":\"bu-ding\",\"need\":\"snack\"}],\"stations\":[\"snack\",\"play\",\"nap\"],\"score\":28,\"fish\":4,\"energy\":45,\"streak\":0,\"moduleIds\":[]}",
+    "afterShift3": "{\"version\":1,\"savedAt\":1795354851577,\"round\":3,\"cats\":[{\"id\":\"mo-mo\",\"need\":\"nap\"},{\"id\":\"ju-bao\",\"need\":\"nap\"},{\"id\":\"dou-bao\",\"need\":\"play\"},{\"id\":\"hua-juan\",\"need\":\"nap\"},{\"id\":\"bai-wa\",\"need\":\"nap\"},{\"id\":\"tuan-zhang\",\"need\":\"nap\"},{\"id\":\"nai-tang\",\"need\":\"snack\"},{\"id\":\"zhi-ma\",\"need\":\"snack\"},{\"id\":\"bu-ding\",\"need\":\"play\"}],\"stations\":[\"snack\",\"snack\",\"play\"],\"score\":34,\"fish\":4,\"energy\":54,\"streak\":0,\"moduleIds\":[]}",
+    "afterRefresh": "{\"version\":1,\"savedAt\":1795354851577,\"round\":3,\"cats\":[{\"id\":\"mo-mo\",\"need\":\"nap\"},{\"id\":\"ju-bao\",\"need\":\"nap\"},{\"id\":\"dou-bao\",\"need\":\"play\"},{\"id\":\"hua-juan\",\"need\":\"nap\"},{\"id\":\"bai-wa\",\"need\":\"nap\"},{\"id\":\"tuan-zhang\",\"need\":\"nap\"},{\"id\":\"nai-tang\",\"need\":\"snack\"},{\"id\":\"zhi-ma\",\"need\":\"snack\"},{\"id\":\"bu-ding\",\"need\":\"play\"}],\"stations\":[\"snack\",\"snack\",\"play\"],\"score\":34,\"fish\":4,\"energy\":54,\"streak\":0,\"moduleIds\":[]}"
+  }
+}

@@ -4,6 +4,7 @@ import { L } from '@/lib/translations/manual';
 import { CloudOff, DatabaseZap, RefreshCw, Wifi } from 'lucide-react';
 import {
   BROWSER_STORAGE_ISSUE_EVENT,
+  dismissBrowserStorageIssue,
   getLatestBrowserStorageIssue,
   type BrowserStorageIssue,
 } from '@/lib/browserStorage';
@@ -111,7 +112,14 @@ export default function ResilienceNotices() {
         <div className="aurora-notice aurora-notice--warning pointer-events-auto" role="alert">
           <DatabaseZap className="mt-0.5 h-5 w-5 text-amber-300" />
           <div className="min-w-0 flex-1"><strong>{L("本机存档需要注意")}</strong><p className="mt-1 text-xs leading-5 text-nc-text-muted">{storageIssue.message}</p></div>
-          <button type="button" onClick={() => setStorageIssue(null)} className="aurora-button">{L("知道了")}</button>
+          <button
+            type="button"
+            onClick={() => {
+              dismissBrowserStorageIssue(storageIssue);
+              setStorageIssue(null);
+            }}
+            className="aurora-button"
+          >{L("知道了")}</button>
         </div>
       )}
     </aside>

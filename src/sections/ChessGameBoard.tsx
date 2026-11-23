@@ -10,8 +10,9 @@ import type { CheeseType, PieceType, Player } from '@/game/chess/types';
 import { BOARD_SIZE, POISON_IMMUNE } from '@/game/chess/types';
 import { getPiece } from '@/game/chess/board';
 import { applyPoisonFilter, canDecrypt, getNonCriticalVariety } from '@/game/chess/rules';
+import { tierColorClass, tierIcon } from '@/data/chessValue';
 import { CATEGORY_ORDER, CLOCK_PRESETS } from '@/game/chess/clockPresets';
-import { formatClock, formatDuration, formatSignedClock } from './chessRulesModel';
+import { formatClock, formatDuration, formatSignedClock, poisonData } from './chessRulesModel';
 
 export function ChessGameBoard() {
   const {
@@ -56,9 +57,25 @@ export function ChessGameBoard() {
   const pushToSet = new Set(antennaPushTargets.map(t => `${t.to.row},${t.to.col}`));
 
   // Color helpers
-  const getPieceColor = (letter: string, owner: Player): string => {
-    const key = owner === 'white' ? letter.toUpperCase() : letter.toLowerCase();
-    return pieceTierColorMap[key] || (owner === 'white' ? 'text-nc-cyan' : 'text-nc-rose');
+  /** 按面板 poisonData 取该毒层对应的价值等级；无条目/免疫返回 null */
+  const poisonTierOf = (type: string, count: number): string | null => {
+    if (count <= 0) return null;
+    const entry = poisonData.find(e => e.letter === type);
+    if (!entry || entry.immune) return null;
+    const stage = entry.levels.find(s => count >= s.from && (s.to === undefined || count <= s.to));
+    return stage?.tier ?? null;
+  };
+
+  const getPieceColor = (piece: { type: string; owner: Player }, poisonCount: number): string => {
+    const { type, owner } = piece;
+    const key = owner === 'white' ? type.toUpperCase() : type.toLowerCase();
+    const base = pieceTierColorMap[key] || (owner === 'white' ? 'text-nc-cyan' : 'text-nc-rose');
+    // 猫娘(G)为关键棋子，中毒后仍是钻，保留其专属粉色，不套用档位颜色
+    if (poisonCount > 0 && type !== 'G') {
+      const tier = poisonTierOf(type, poisonCount);
+      if (tier) return tierColorClass(tier);
+    }
+    return base;
   };
 
   const getPieceLabel = (piece: ReturnType<typeof getPiece>): string => {
@@ -163,7 +180,8 @@ export function ChessGameBoard() {
               {L("开始对弈\n            ")}</button>
           ) : (
             <>
-              {/* Turn Indicator */}
+              {/* Turn Indicator（终局后只保留胜方/和棋徽标，不再显示走子方） */}
+              {phase === 'playing' && (
               <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-medium ${
                 antennaPushMode
                   ? antennaPushPlayer === 'white'
@@ -183,6 +201,7 @@ export function ChessGameBoard() {
                   : currentPlayer === 'white' ? '白方走子' : '黑方走子'
                 }
               </div>
+              )}
 
               {/* Blue Cheese Indicator */}
               {gameState.blueCheeseControl && (
@@ -370,7 +389,7 @@ export function ChessGameBoard() {
       })()}
 
       {/* Decryption Button */}
-      {gameStarted && phase === 'playing' && !gameState.decryptionActive && canDecrypt(board, currentPlayer) && (
+      {gameStarted && phase === 'playing' && !gameState.decryptionActive && canDecrypt(board, currentPlayer, poison) && (
         <div className="flex items-center gap-2">
           <button
             onClick={executeDecrypt}
@@ -423,6 +442,8 @@ export function ChessGameBoard() {
               const isPermImmune = piece ? POISON_IMMUNE.includes(piece.type) : false;
               const poisonEffect = piece && !isPermImmune && poisonCount > 0 ? applyPoisonFilter(piece, poisonCount) : null;
               const isTempImmune = poisonEffect === null && poisonCount > 0 && !isPermImmune;
+              // 面板该毒层对应的价值等级（免疫层/无条目为 null）；猫娘保留专属色
+              const poisonTier = piece && poisonCount > 0 && piece.type !== 'G' ? poisonTierOf(piece.type, poisonCount) : null;
 
               // 格子阵营：0-3行=黑方，4-7行=中立，8-11行=白方
               // 角标颜色：根据该格棋子的归属方
@@ -488,17 +509,17 @@ export function ChessGameBoard() {
                   )}
 
                   {/* 左上角中毒次数 */}
-                  {/* 左上角中毒次数：永久免疫不显示，暂时免疫绿色，有影响红色 */}
+                  {/* 左上角中毒次数 + 等级徽章：永久免疫不显示；暂时免疫绿色；有影响按面板档位着色并显示等级图标 */}
                   {!isPermImmune && poisonCount > 0 && (
                     <span className={`absolute top-0 left-0 text-[9px] font-bold leading-none px-0.5 z-20 ${
-                      isTempImmune ? 'text-green-400' : 'text-red-400'
+                      poisonTier ? tierColorClass(poisonTier) : isTempImmune ? 'text-green-400' : 'text-red-400'
                     }`}>
-                      {poisonCount}
+                      {poisonTier ? `${tierIcon(poisonTier)}${poisonCount}` : poisonCount}
                     </span>
                   )}
 
                   {piece && (
-                    <span className={`${getPieceColor(piece.type, piece.owner)} drop-shadow-sm`}>
+                    <span className={`${getPieceColor(piece, poisonCount)} drop-shadow-sm`}>
                       {getPieceLabel(piece)}
                     </span>
                   )}
