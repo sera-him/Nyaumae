@@ -145,7 +145,7 @@ export const moralPrinciplesEn = [
   { id: '3', title: 'Moral Universalism', content: 'Any act A can enter the discussion of "whether its punishment should be reduced"; there is no a priori "unforgivable" category.' },
   { id: '4', title: 'Separation of Responsibility', content: 'Attribution of the foreseeable consequences of a victim\'s own autonomous act must be strictly separated from evaluation of the moral or legal responsibility of the perpetrator\'s act; no discourse about the former may weaken the independence and integrity of the latter, logically, institutionally or pragmatically.' },
   { id: '5', title: 'Reversibility Test', content: 'If an act A causes substantial harm to another, and that harm was not necessary to avoid a greater irreversible harm, or was not carried out on an understandable, exitable consent basis, then whoever claims A is justified must be able to accept becoming the object of A under the same objective conditions; if they refuse, then A is not universalizable in practical reason.' },
-  { id: '6', title: 'The nyaumæ Rule', content: 'nyaumæ is a 2nd-grade student.' },
+  { id: '6', title: 'The nyaumæ Rule', content: 'nyaumæ is the author of this site, and this principle was proposed by the author.' },
   { id: '7', title: 'Autonomy Barrier', content: 'Moral responsibility cannot be achieved at the cost of personal autonomy.' },
   { id: '8', title: 'Inaction Exemption', content: 'Even if someone "is capable of preventing harm", as long as intervening would restrict others\' free choice, that "inaction" should not be condemned.' },
   { id: '9', title: 'The Evil of Paternalism', content: 'The real "evil" is not "failing to save someone", but "deciding for others".' },
@@ -1081,3 +1081,118 @@ M → Mimo / Minimax / Mistral`;
 /** Yin-yang and feng-shui pairings */
 export const yinYangFengShuiNoteEn = `Yin-yang · insomnia
 Feng-shui · vertigo`;
+
+/** Importance scoring rules */
+export const importanceScoreNoteEn = `A person's importance is the maximum among what everyone (including the person themselves) considers their importance. People without cognitive capacity have no self-rating and do not take part.
+
+Then take the maximum over all importance values "now and in all futures".
+
+If someone who considered you important has died, that dead person still takes part in the rating, but the importance they assign to you is multiplied by the survival rate they would have at their age if they were still alive.
+
+Scores are for quantification only, never for ranking: you cannot say a 5/6 person is more important than a 0.8 person. They are only used to allocate resources, for example strides of 1.2 and 1.25.`;
+
+/** The Glove Charter — concise version */
+export const gloveCharterNoteEn = `Article 0 (Executor)
+The Infinity Gauntlet is the sole executor: omniscient, automatic, never stopping. Once the parameters are delivered, no one may touch, modify, or interpret it. It has no appeal mechanism and no retirement mechanism.
+
+Article 1 (Trigger)
+For every new life born, the species' current top resource holder is executed with probability p:
+p = min(1, g + h)
+
+Article 2 (Gap term g)
+Let r = the richest one's resources ÷ the poorest one's resources, and T the tolerated ratio. When r ≤ T, g = 0 (everyone is close, no kill); when r > T, g rises with r; when the poorest holds zero (r = ∞), g = 1, so every birth costs a life.
+
+Article 3 (Head-count term h)
+h rises linearly with the amount by which the species' total population N exceeds the target N*. Effect: ordinary species are pinned near N*; immortal species automatically saturate to p = 100%, their population nailed to the ceiling — no one gets to multiply without limit.
+
+Article 4 (Who counts as first)
+Pierce through to economic substance: companies are spread to shareholders, trusts to beneficiaries, the treasury to citizens; whoever a major decision serves, the resources count as theirs. No entity can hide money, and no accounting convention can be negotiated.
+
+Article 5 (Founder)
+T, N*, and the slope are written at the second of delivery and can never change afterwards. The founder's privilege ends at delivery, and so does the founder's responsibility.
+
+Known properties, included free, no warranty: someone at zero triggers the highest alarm; holders of physical assets are in the most dangerous position — survival depends on being destroyable within 0.4 seconds; society must support its poorest members forever; private property is eventually abolished and power migrates to places the Gauntlet cannot see.
+
+It can hold the gap and the number.
+It still does not know what "enough to eat" means.`;
+
+/** City asset reset mechanism */
+export const cityAssetResetNoteEn = `Executor
+Carried out by a superintelligence: it finds every asset, and no one can hide or move anything.
+
+Trigger
+Every city has a 0.0002354 (2.354 in ten thousand) chance per day of being "reset" — on average each city is picked about once every 11.6 years.
+
+Scope of confiscation
+In a picked city, every asset inside is confiscated, regardless of whether the owner is a local or an outsider.
+
+Distribution
+All confiscated property belongs to every person in that city: divisible assets (cash, stocks) are split equally among all residents; indivisible ones (houses, artworks) go to a global public auction, and the proceeds are also split equally among all residents.
+
+Population adjustment
+Let T be the target population, N the actual population, and M those aged 25 or over with no children: people aged 25+ with no children get weight = N − M; everyone else gets weight = T − M.`;
+
+/** Age opt-in system */
+export const ageOptInNoteEn = `Core principle
+Age stages do not upgrade automatically; each person must choose (opt in) to enter the next stage. Anyone who does nothing and learns nothing counts as an "infant" forever.
+
+Stage order
+Infant → Toddler → Child → Adolescent → Youth → Middle-aged. Higher stages carry more rights; only at "Middle-aged" may one run for leader (analogous to the real-world threshold of 45).
+
+How the score works
+Score = points from age + points from exams. The score only counts if you sit the exam: not sitting means negative infinity, forever an infant; scoring zero on every question still lets you climb slowly on age points alone. So people who are bad at exams are not stuck, only slower; anyone who never wants to upgrade may simply never take the exam.
+
+One line
+Want to upgrade, enter the exam hall — even a blank paper lets you grow slowly. Never enter, and you stay an infant forever, enjoying an infant's treatment (no prison for crimes, for instance) and bearing an infant's limits.`;
+
+/** Secret school-seat trading scheme */
+export const schoolSeatTradingNoteEn = `1. Only the admission letter is traded; the buyer's child must pass every exam on their own to graduate.
+2. Each person may sell only once in a lifetime, tied to an ID, to prevent professional exam-taking.
+3. The seller keeps 95%; the school takes 5% as brand compensation.
+4. A superintelligence reads everyone's willingness-to-buy and willingness-to-sell, runs a double auction inside the machine, and settles all trades at a single clearing price; no perfect price discrimination.
+5. Total invisibility: sellers believe it is "compensation for a system failure", buyers believe they "donated to a research program for admission"; afterwards both forget and find it natural; HR and uninvolved parties never know.
+6. The superintelligence writes the story.`;
+
+/** Child liability: conviction, record, sentencing */
+export const childLiabilityLayersNoteEn = `Layer one, conviction: ordinary standards, no longer special.
+Layer two, criminal record: a first minor offence leaves no record; if the other party did nothing wrong, there is a record; all other cases leave no record.
+Layer three, sentencing: all the leniency for children moves here.
+
+Fault threshold: for wrongs against children, unintentional ones count; for wrongs against adults, only intentional ones count. Minor wrongs count too, but they must be wrongs aimed at the wrongdoer.
+
+If A spreads C's wrongdoing to another person B, regardless of whether the content is true, A is sentenced directly and the record cannot be sealed — the preceding clauses are ignored.`;
+
+/** Parents bear all of a child's liability */
+export const parentFullResponsibilityNoteEn = `Parents bear all of a child's liability.
+
+Rationale (the original scenario): a parent promises to buy the child a computer, then goes back on the promise and does not buy it; the child smashes a computer in a shop. The shop did nothing wrong, so making the child bear the liability would be unreasonable.
+
+Therefore: all liability a child causes is borne by the parents.`;
+
+/** Twelve-hour food chain */
+export const hourlyFoodChainNoteEn = `12:00 · 🐦 The young bird sings, knowing nothing
+1:00 · 🐱 A cat eats the bird
+2:00 · 🐺 A wolf eats the cat
+3:00 · 🐆 A lynx kills the wolf
+4:00 · 🐺 The pack avenges the wolf; the lynx falls
+5:00 · 🐯 A tiger wipes out the pack
+6:00 · 🐘 An elephant sends the tiger flying
+7:00 · 🏹 A hunter shoots the elephant
+8:00 · 🐺 A werewolf knifes the hunter
+9:00 · 🧙‍♀️ A witch poisons the werewolf
+10:00 · 👑 Medieval Europeans burn the witch
+11:00 · 🐭 Mice wipe out the Europeans with a virus
+12:00 · 🐦 The bird eats the mouse — the young bird is back!`;
+
+/** Superintelligence society rules (four articles) */
+export const superintelligenceSocietyNoteEn = `1. Physical harm
+The superintelligence blocks everything; no one can injure your body.
+
+2. Speech and information
+If someone insults you, or spreads your photos and real name, you don't have to take it — block them. Once you block them, everything they said about you "vanishes from the universe" — insinuation, talking behind your back, screenshots, reposts, all the same. Whoever passes on your information, you are notified at once and can block them one after another.
+
+3. Money
+Don't give money away; if you are cheated after giving it, that is on you. To help someone, lend it: the superintelligence guarantees that the borrower must repay (with no money, it is deducted from their future income, leaving them enough to eat). Loans carry no interest, because there is no risk of default.
+
+4. The general principle
+No law, no police, no courts. Every person is "the sovereign of their own information"; the superintelligence only carries out your decisions.`;

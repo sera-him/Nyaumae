@@ -32,7 +32,7 @@ import {
 } from '@/conversation/localRuntimeProbe';
 import { detectInstallerPlatform, downloadInstaller, installerFileName, siteOrigins } from '@/conversation/oneClickInstaller';
 import { LOCAL_MODEL_TIERS } from '@/conversation/localModelCatalog';
-import { isSiteBrowserModel, loadSiteModel, siteModelBytes, siteModelDisplayName, siteModelProvider, siteModelWeightsPath } from '@/conversation/siteModels';
+import { isSiteBrowserModel, loadSiteModel, siteModelBytes, siteModelDisplayName, siteModelProvider, siteModelWeightsUrls } from '@/conversation/siteModels';
 import './OneClickAiSetup.css';
 
 type Phase = 'checking' | 'ready' | 'empty' | 'waiting' | 'connecting' | 'browser' | 'connected' | 'error';
@@ -57,17 +57,21 @@ const MODEL_OPTIONS_EN: ModelOption[] = [
 
 /** 本站自己训练的浏览器模型：权重就在站点里，直接加载，不需要任何环境。 */
 const OWN_MODELS = [
-  { id: 'nyaumae-charlstm-0.56m', label: 'Nyaumae-Gibberisher 0.56M', note: '2.3 MB · 原版' },
-  { id: 'nyaumae-charlstm-1.25m', label: 'Nyaumae-Gibberisher 1.25M', note: '4.6 MB · 改进版' },
-  { id: 'nyaumae-gpt-storyteller-0.94m', label: 'Nyaumae-Storyteller 0.94M', note: '3.5 MB · 故事模型' },
+  { id: 'nyaumae-v1.1', label: 'Nyaumae V1.1', note: '147.9 MB · 旗舰模型' },
+  { id: 'nyaumae-v1', label: 'Nyaumae V1', note: '15.0 MB · 轻量' },
   { id: 'nyaumae-gpt-storyteller-5m', label: 'Nyaumae-Storyteller 5.0M', note: '18.6 MB · 新版故事模型' },
+  { id: 'nyaumae-gpt-storyteller-0.94m', label: 'Nyaumae-Storyteller 0.94M', note: '3.5 MB · 故事模型' },
+  { id: 'nyaumae-charlstm-1.25m', label: 'Nyaumae-Gibberisher 1.25M', note: '4.6 MB · 改进版' },
+  { id: 'nyaumae-charlstm-0.56m', label: 'Nyaumae-Gibberisher 0.56M', note: '2.3 MB · 原版' },
 ];
 
 const OWN_MODELS_EN = [
-  { id: 'nyaumae-charlstm-0.56m', label: 'Nyaumae-Gibberisher 0.56M', note: '2.3 MB · original' },
-  { id: 'nyaumae-charlstm-1.25m', label: 'Nyaumae-Gibberisher 1.25M', note: '4.6 MB · improved' },
-  { id: 'nyaumae-gpt-storyteller-0.94m', label: 'Nyaumae-Storyteller 0.94M', note: '3.5 MB · storyteller' },
+  { id: 'nyaumae-v1.1', label: 'Nyaumae V1.1', note: '147.9 MB · flagship' },
+  { id: 'nyaumae-v1', label: 'Nyaumae V1', note: '15.0 MB · light' },
   { id: 'nyaumae-gpt-storyteller-5m', label: 'Nyaumae-Storyteller 5.0M', note: '18.6 MB · new storyteller' },
+  { id: 'nyaumae-gpt-storyteller-0.94m', label: 'Nyaumae-Storyteller 0.94M', note: '3.5 MB · storyteller' },
+  { id: 'nyaumae-charlstm-1.25m', label: 'Nyaumae-Gibberisher 1.25M', note: '4.6 MB · improved' },
+  { id: 'nyaumae-charlstm-0.56m', label: 'Nyaumae-Gibberisher 0.56M', note: '2.3 MB · original' },
 ];
 
 function deviceMemory(): number | undefined {
@@ -114,8 +118,8 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
   const [modelChoice, setModelChoice] = useState('');
   /** 云端已经在用的用户，默认不推「本机没 AI」，点「改用本地」才进入安装流程。 */
   const [localIntent, setLocalIntent] = useState(false);
-  /** 本站模型：默认选新加入的 5.0M，点一下在浏览器里加载。 */
-  const [ownModel, setOwnModel] = useState('nyaumae-gpt-storyteller-5m');
+  /** 本站模型：默认选 V1.1（旗舰模型），点一下在浏览器里加载。 */
+  const [ownModel, setOwnModel] = useState('nyaumae-v1.1');
   const [ownLoading, setOwnLoading] = useState(false);
   const [ownStage, setOwnStage] = useState('');
   const [ownProgress, setOwnProgress] = useState<number | null>(null);
@@ -314,7 +318,7 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
         else if (stage === 'parse') setOwnStage(_en ? 'Reading weights…' : '正在读取权重…');
         else setOwnStage(_en ? 'Ready' : '已就绪');
       }, (progress) => {
-        if (progress.ratio !== null) setOwnProgress(Math.round(progress.ratio * 100));
+        if (progress.ratio !== null) setOwnProgress(progress.ratio * 100);
         if (progress.stage === 'fetch') {
           const total = progress.totalBytes === null
             ? (_en ? 'unknown size' : '大小未知')
@@ -366,8 +370,8 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
   };
 
   const downloadOwnWeights = async () => {
-    const path = siteModelWeightsPath(ownModel);
-    if (!path || ownDownloadRef.current) return;
+    const paths = siteModelWeightsUrls(ownModel);
+    if (!paths?.length || ownDownloadRef.current) return;
     ownDownloadRef.current = true;
     const controller = new AbortController();
     ownFileAbortRef.current = controller;
@@ -375,14 +379,14 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
     setOwnFileDownload({ progress: null, stage: _en ? 'Starting weight download…' : '正在开始下载权重…' });
     try {
       await downloadArrayBufferWithProgress(
-        `${import.meta.env.BASE_URL}${path}`,
-        path.split('/').at(-1) ?? 'model.npz',
+        paths.map((path) => `${import.meta.env.BASE_URL}${path}`),
+        `${ownModel}.npz`,
         (progress) => {
           const total = progress.totalBytes === null
             ? (_en ? 'unknown size' : '大小未知')
             : formatModelBytes(progress.totalBytes);
           setOwnFileDownload({
-            progress: progress.ratio === null ? null : Math.round(progress.ratio * 100),
+            progress: progress.ratio === null ? null : progress.ratio * 100,
             stage: _en
               ? `Downloading ${formatModelBytes(progress.loadedBytes)} / ${total}`
               : `正在下载 ${formatModelBytes(progress.loadedBytes)} / ${total}`,
@@ -616,12 +620,12 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
             {ownLoading && (
               <div className="ai-quick-own-progress">
                 <div className="ai-quick-progress"><span style={{ width: `${ownProgress ?? 0}%` }} /></div>
-                <p><strong>{ownProgress ?? 0}%</strong>{ownStage || (_en ? 'Loading…' : '正在加载…')}</p>
+                <p><strong>{Math.round(ownProgress ?? 0)}%</strong>{ownStage || (_en ? 'Loading…' : '正在加载…')}</p>
               </div>
             )}
             <div className="ai-quick-own-foot">
               <a
-                href={`${import.meta.env.BASE_URL}${siteModelWeightsPath(ownModel) ?? ''}`}
+                href={`${import.meta.env.BASE_URL}${siteModelWeightsUrls(ownModel)?.[0] ?? ''}`}
                 download
                 onClick={(event) => {
                   event.preventDefault();
@@ -637,7 +641,7 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
               <div className="ai-quick-own-progress ai-quick-own-file-progress">
                 <div className="ai-quick-progress"><span style={{ width: `${ownFileDownload.progress ?? 0}%` }} /></div>
                 <p>
-                  {ownFileDownload.progress !== null && <strong>{ownFileDownload.progress}%</strong>}
+                  {ownFileDownload.progress !== null && <strong>{Math.round(ownFileDownload.progress)}%</strong>}
                   {ownFileDownload.stage}
                 </p>
                 {ownFileDownload.progress !== 100 && (

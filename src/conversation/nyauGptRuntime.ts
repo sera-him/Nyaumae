@@ -7,9 +7,18 @@
  */
 
 import { arrayOf, decodeUcs4, extractEntry, parseNpy, parseZipEntries, type NpyArray } from './npzReader.ts';
-import { fetchArrayBufferWithProgress, type ModelDownloadProgress, type ModelDownloadProgressHandler } from './modelDownload.ts';
+import { fetchArrayBufferWithProgress, fetchChunkedArrayBuffer, type ModelDownloadProgress, type ModelDownloadProgressHandler } from './modelDownload.ts';
 
 const MODEL_PATH = 'models/nyaumae-gpt';
+
+/**
+ * 超过 Cloudflare Pages 单文件 25 MiB 上限的权重，按固定大小切片存放，
+ * 文件名形如 nyaumae-v1.1.npz.part0；加载时按顺序拼接还原。
+ */
+const CHUNKED_MODELS: Record<string, { parts: number; totalBytes: number; version: string }> = {
+  // version 会拼进分片 URL：同名覆盖权重时必须改这个值，否则浏览器会一直用缓存的旧分片。
+  'nyaumae-v1.1': { parts: 6, totalBytes: 147_992_380, version: '1' },
+};
 
 export type NyauGptStage = 'fetch' | 'parse' | 'ready';
 
@@ -243,7 +252,26 @@ export class NyauGptModel {
     return this.logits;
   }
 
-  private sample(temperature: number, topP: number, allowEos: boolean): number {
+  private sample(
+    temperature: number,
+    topP: number,
+    allowEos: boolean,
+    history: number[] = [],
+    repetitionPenalty = 1,
+  ): number {
+    // 重复惩罚：最近 64 个 token 里出现过的字，概率按 penalty 压低。
+    // 这是为了压住"小猴子"、"夏天"这种同一个词反复刷屏，而不是禁止正常的复沓。
+    if (repetitionPenalty > 1 && history.length) {
+      const seen = new Set<number>();
+      const start = Math.max(0, history.length - 64);
+      for (let index = start; index < history.length; index += 1) {
+        const id = history[index];
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const value = this.logits[id];
+        this.logits[id] = value > 0 ? value / repetitionPenalty : value * repetitionPenalty;
+      }
+    }
     if (temperature <= 0.01) {
       let best = -1;
       let bestLogit = -Infinity;
@@ -307,11 +335,12 @@ export class NyauGptModel {
     maxChars: number;
     temperature: number;
     topP?: number;
+    repetitionPenalty?: number;
     signal?: AbortSignal;
     onChar?: (char: string) => void;
     onStage?: (stage: 'warm' | 'write') => void;
   }): Promise<string> {
-    const { maxChars, temperature, topP = 0.9, signal, onChar, onStage } = options;
+    const { maxChars, temperature, topP = 0.9, repetitionPenalty = 1.2, signal, onChar, onStage } = options;
     const block = this.cfg.block_size;
     const fallback = this.stoi.get('她') ?? 0;
     const eosId = this.stoi.get('<|eos|>');
@@ -324,6 +353,7 @@ export class NyauGptModel {
     const maxPrompt = Math.max(1, block - 49);
     if (ids.length > maxPrompt) ids = ids.slice(-maxPrompt);
     const limit = Math.max(0, Math.min(maxChars, block - ids.length - 1));
+    const history = ids.slice();
 
     this.reset();
     onStage?.('warm');
@@ -340,11 +370,12 @@ export class NyauGptModel {
     onStage?.('write');
     let text = '';
     for (let index = 0; index < limit; index += 1) {
-      const next = this.sample(temperature, topP, text.length >= 16);
+      const next = this.sample(temperature, topP, text.length >= 16, history, repetitionPenalty);
       if (eosId !== undefined && next === eosId && text.length >= 16) break;
       if (eosId !== undefined && next === eosId) continue;
       const char = this.vocab[next] ?? '';
       text += char;
+      history.push(next);
       onChar?.(char);
       if (index + 1 >= limit) break;
       this.step(next);
@@ -410,12 +441,36 @@ export async function parseNyauGptNpz(name: string, buffer: ArrayBuffer, onStage
   return new NyauGptModel(name, vocab, cfg, arrays);
 }
 
+/** 改名前的旧标识：老的本地配置里存的是这些名字，映射到新名字后照常加载。 */
+const LEGACY_MODEL_ALIASES: Record<string, string> = {
+  'nyaumae-gpt-storyteller-4m': 'nyaumae-v1',
+};
+
+/** 自研故事模型标识规则：新版 nyaumae-v1 / nyaumae-v1.1，兼容旧版 nyaumae-gpt-storyteller-*。 */
+const NYAU_GPT_MODEL_PATTERN = /^nyaumae-(v[0-9]+(?:\.[0-9]+)?|gpt-storyteller-[0-9a-z.]+)$/i;
+
+export function normalizeNyauGptModelName(model: string): string {
+  return LEGACY_MODEL_ALIASES[model.toLowerCase()] ?? model;
+}
+
 function modelUrl(modelName: string): string {
-  if (!/^nyaumae-gpt-storyteller-[0-9a-z.]+$/i.test(modelName)) {
+  const name = normalizeNyauGptModelName(modelName);
+  if (!NYAU_GPT_MODEL_PATTERN.test(name)) {
     throw new NyauGptError('模型名称不合法。');
   }
   const base = import.meta.env.BASE_URL || '/';
-  return `${base}${MODEL_PATH}/${modelName}.npz`;
+  return `${base}${MODEL_PATH}/${name}.npz`;
+}
+
+/** 分片权重的相对路径列表；不是分片模型时返回 null。 */
+export function nyauGptPartPaths(modelName: string): string[] | null {
+  const name = normalizeNyauGptModelName(modelName);
+  const chunked = CHUNKED_MODELS[name];
+  if (!chunked) return null;
+  return Array.from(
+    { length: chunked.parts },
+    (_, index) => `${MODEL_PATH}/${name}.npz.part${index}?v=${chunked.version}`,
+  );
 }
 
 async function readModel(
@@ -426,13 +481,24 @@ async function readModel(
   signal?: AbortSignal,
 ): Promise<NyauGptModel> {
   onStage?.('fetch');
-  const buffer = await fetchArrayBufferWithProgress(
-    modelUrl(modelName),
-    (progress) => onProgress?.({ ...progress, stage: 'fetch' }),
-    expectedBytes,
-    '权重下载失败',
-    signal,
-  );
+  const chunked = CHUNKED_MODELS[normalizeNyauGptModelName(modelName)];
+  const partPaths = chunked ? nyauGptPartPaths(modelName) : null;
+  const base = import.meta.env.BASE_URL || '/';
+  const buffer = partPaths && chunked
+    ? await fetchChunkedArrayBuffer(
+      partPaths.map((path) => `${base}${path}`),
+      expectedBytes ?? chunked.totalBytes,
+      (progress) => onProgress?.({ ...progress, stage: 'fetch' }),
+      '权重下载失败',
+      signal,
+    )
+    : await fetchArrayBufferWithProgress(
+      modelUrl(modelName),
+      (progress) => onProgress?.({ ...progress, stage: 'fetch' }),
+      expectedBytes,
+      '权重下载失败',
+      signal,
+    );
   onStage?.('parse');
   onProgress?.({ loadedBytes: buffer.byteLength, totalBytes: buffer.byteLength, ratio: 1, stage: 'parse' });
   const model = await parseNyauGptNpz(modelName, buffer, onStage);
@@ -494,13 +560,16 @@ export function preloadNyauGptModel(modelName: string, expectedBytes?: number): 
 }
 
 export function isNyauGptModelName(model: string): boolean {
-  return /^nyaumae-gpt-storyteller-[0-9a-z.]+$/i.test(model);
+  return NYAU_GPT_MODEL_PATTERN.test(normalizeNyauGptModelName(model));
 }
 
-/** nyaumae-gpt-storyteller-0.94m → Nyaumae-Storyteller 0.94M。 */
+/** nyaumae-v1 → Nyaumae V1；nyaumae-v1.1 → Nyaumae V1.1；旧名nyaumae-gpt-storyteller-0.94m → Nyaumae-Storyteller 0.94M。 */
 export function nyauGptDisplayName(model: string): string {
-  if (!isNyauGptModelName(model)) return model;
-  const rest = model.replace(/^nyaumae-gpt-/i, '');
+  const name = normalizeNyauGptModelName(model);
+  if (!NYAU_GPT_MODEL_PATTERN.test(name)) return model;
+  const version = /^nyaumae-v([0-9]+(?:\.[0-9]+)?)$/i.exec(name);
+  if (version) return `Nyaumae V${version[1]}`;
+  const rest = name.replace(/^nyaumae-gpt-/i, '');
   const [family, ...sizeParts] = rest.split('-');
   const rawSize = sizeParts.join('-');
   const familyName = family ? family.charAt(0).toUpperCase() + family.slice(1) : 'Model';

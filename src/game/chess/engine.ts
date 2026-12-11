@@ -25,6 +25,7 @@ import {
   applyCheese, paladinCleanse, whaleCleanse,
   maineCoonFear,
   isPoisonedRemoved, isInWhaleZone, placeGeneratedPiece,
+  getAntennaPushTargets,
 } from './rules';
 import type { PieceType } from './types';
 
@@ -62,6 +63,88 @@ function migrateBoardTransformPoison(
       }
     }
   }
+}
+
+// ============================================================
+// 猫娘 ↔ 鸵鸟 同步不变量
+// ============================================================
+
+/**
+ * 「猫娘依赖鸵鸟」是全局不变量：己方场上有鸵鸟 ⇔ 王是猫娘 G。
+ * 鸵鸟一旦消失——被吃、中毒移除、进入英语禁区、被巨鲸清场——猫娘必须立即变回王；
+ * 鸵鸟一旦出现——后变身、象升变、星舰部署——王必须立即变为猫娘。
+ * 这里按棋盘实际内容结算，不信任任何路径里提前算好的 hasOstrich 标记，
+ * 并在 finalizeMove 里统一调用，所有生成/移除路径无需各自记得处理。
+ */
+export function syncCatgirls(state: GameState): void {
+  for (const player of ['white', 'black'] as Player[]) {
+    const has = hasOwnOstrich(state.board, player);
+    const before = state.board;
+    state.board = has
+      ? transformKingToCatgirl(state.board, player)
+      : transformCatgirlToKing(state.board, player);
+    migrateBoardTransformPoison(before, state.board, state.poison);
+    state.hasOstrich[player] = has;
+  }
+}
+
+/** 清理毒表里已经不在棋盘上的棋子键（英语/巨鲸/圣骑士/献祭等移除路径共用） */
+export function prunePoisonKeys(state: GameState): void {
+  const validKeys = new Set<string>();
+  for (let r = 0; r < BOARD_SIZE; r++) {
+    for (let c = 0; c < BOARD_SIZE; c++) {
+      const p = state.board[r][c];
+      if (p && typeof p === 'object') validKeys.add(pieceKey(p, { row: r, col: c }));
+    }
+  }
+  for (const key of Object.keys(state.poison)) {
+    if (!validKeys.has(key)) delete state.poison[key];
+  }
+  // 恐惧表同理：只保留仍在棋盘上的棋子键
+  for (const key of Object.keys(state.fears)) {
+    if (!validKeys.has(key)) delete state.fears[key];
+  }
+}
+
+// ============================================================
+// 历史记录快照
+// ============================================================
+
+/**
+ * 为一次行动生成可精确撤销的历史条目：完整快照棋盘 / 中毒 / 恐惧 / 各类标记 /
+ * 棋钟，并记录行动前的走子方、手数、哈希条数——推子、编辑等不切回合的行动
+ * 靠这三项才能在撤销时恢复到正确状态（此前撤销固定「换边 + 手数 -1」）。
+ */
+export function snapshotHistoryEntry(
+  state: GameState,
+  move: Move,
+  extra: Partial<HistoryEntry> = {},
+): HistoryEntry {
+  return {
+    move,
+    boardBefore: cloneBoard(state.board),
+    poisonBefore: { ...state.poison },
+    fearsBefore: { ...state.fears },
+    hasOstrichBefore: { ...state.hasOstrich },
+    rocketPosBefore: {
+      white: state.rocketPos.white ? { ...state.rocketPos.white } : null,
+      black: state.rocketPos.black ? { ...state.rocketPos.black } : null,
+    },
+    decryptionActiveBefore: state.decryptionActive,
+    decryptionStepBefore: state.decryptionStep,
+    blueCheeseControlBefore: state.blueCheeseControl,
+    blueCheeseMouseKeyBefore: state.blueCheeseMouseKey,
+    sacrificeCountBefore: { ...state.sacrificeCount },
+    clockBefore: { ...state.clock },
+    clockAccelStepBefore: { ...state.clockAccelStep },
+    clockPoolMsBefore: state.clockPoolMs,
+    clockPerMoveMsBefore: state.clockPerMoveMs,
+    clockBountyCellsBefore: { ...state.clockBountyCells },
+    playerBefore: state.currentPlayer,
+    moveCountBefore: state.moveCount,
+    hashCountBefore: state.stateHashes.length,
+    ...extra,
+  };
 }
 
 // ============================================================
@@ -160,7 +243,7 @@ export function getLegalMoves(
 
   // 鸵鸟过滤：不可入敌方攻击范围
   if (piece.type === 'O') {
-    moves = filterOstrichDanger(board, currentPlayer, moves);
+    moves = filterOstrichDanger(board, currentPlayer, moves, poison);
   }
 
   // 巨鲸排斥：不可进入巨鲸周围8格（含己方和敌方）
@@ -209,9 +292,13 @@ export function isStalemate(state: GameState, player: Player): boolean {
 
 /**
  * 终局检测 + 三次重复 → 封装函数
- * 供 executeMove 中正常走子/女巫技能共用
+ * 供 executeMove 中正常走子/女巫技能共用；棋盘编辑（editor.ts）也走这里结算。
+ * 顺序：先按棋盘实际内容结算猫娘↔鸵鸟，再清理毒/恐惧表，再做终局与重复判定。
  */
-function finalizeMove(newState: GameState, oldState: GameState): GameState {
+export function finalizeMove(newState: GameState, oldState: GameState): GameState {
+  // 猫娘依赖鸵鸟：任何路径（吃子/毒/英语/巨鲸/部署/升变/编辑）结算完都以此为准
+  syncCatgirls(newState);
+  prunePoisonKeys(newState);
   // 吃王即赢（含巨鲸清除吃掉王）：谁先让对方无关键子（K/G），谁直接赢
   const whiteCriticals = findCriticalPieces(newState.board, 'white');
   const blackCriticals = findCriticalPieces(newState.board, 'black');
@@ -230,7 +317,10 @@ function finalizeMove(newState: GameState, oldState: GameState): GameState {
     return newState;
   }
   const nextPlayer = newState.currentPlayer;
-  if (isCheckmate(newState, nextPlayer)) {
+  if (newState.decryptionActive && hasNoLegalMoves(newState, nextPlayer)) {
+    // 破译流程中任一行动方无法完成其行动 → 按规则文字“若无法满足则逼和”
+    newState.phase = 'draw';
+  } else if (isCheckmate(newState, nextPlayer)) {
     newState.phase = nextPlayer === 'white' ? 'black_wins' : 'white_wins';
   } else if (isStalemate(newState, nextPlayer)) {
     newState.phase = 'draw';
@@ -285,8 +375,8 @@ export function executeMove(state: GameState, move: Move): GameState {
   // 但执行不到）。破译不依赖 piece/key，所以提前返回是安全的。
   if (move.isDecryption) {
     newState.decryptionActive = true;
-    newState.decryptionStep = 1;
-    // 破译消耗当前行动，切换回合给对手（步骤2）
+    // 破译本身是步骤 1；发动后立即交给对手做步骤 2，后续由末尾状态机继续。
+    newState.decryptionStep = 2;
     newState.currentPlayer = opponent(currentPlayer);
     newState.moveCount++;
     newState.clock = { ...state.clock };
@@ -294,25 +384,7 @@ export function executeMove(state: GameState, move: Move): GameState {
     newState.clockPoolMs = state.clockPoolMs;
     newState.clockPerMoveMs = state.clockPerMoveMs;
     newState.clockBountyCells = { ...state.clockBountyCells };
-    const dEntry: HistoryEntry = {
-      move,
-      boardBefore: cloneBoard(board),
-      poisonBefore: { ...state.poison },
-      fearsBefore: { ...state.fears },
-      hasOstrichBefore: { ...state.hasOstrich },
-      rocketPosBefore: { white: state.rocketPos.white ? { ...state.rocketPos.white } : null, black: state.rocketPos.black ? { ...state.rocketPos.black } : null },
-      decryptionActiveBefore: state.decryptionActive,
-      decryptionStepBefore: state.decryptionStep,
-      blueCheeseControlBefore: state.blueCheeseControl,
-      blueCheeseMouseKeyBefore: state.blueCheeseMouseKey,
-      sacrificeCountBefore: { ...state.sacrificeCount },
-      clockBefore: { ...state.clock },
-      clockAccelStepBefore: { ...state.clockAccelStep },
-      clockPoolMsBefore: state.clockPoolMs,
-      clockPerMoveMsBefore: state.clockPerMoveMs,
-      clockBountyCellsBefore: { ...state.clockBountyCells },
-    };
-    newState.history.push(dEntry);
+    newState.history.push(snapshotHistoryEntry(state, move));
     // 破译也要过终局判定（重复局面/将死），与女巫/变身分支一致
     return finalizeMove(newState, state);
   }
@@ -328,8 +400,14 @@ export function executeMove(state: GameState, move: Move): GameState {
     newState.sacrificeCount = { ...state.sacrificeCount };
 
     if (move.isWitchSkill === 'sacrifice' && move.witchSkillTarget) {
-      // 献祭：移除己方 Z/IZ，獻祭次数 +1
-      newState.board[move.witchSkillTarget.row][move.witchSkillTarget.col] = null;
+      // 献祭：移除己方 Z 或 IZ，献祭次数 +1
+      const target = move.witchSkillTarget;
+      const targetPiece = getPiece(newState.board, target);
+      if (!targetPiece || targetPiece.owner !== player) return state;
+      if (targetPiece.type !== 'Z' && targetPiece.type !== 'IZ') return state;
+      newState.board[target.row][target.col] = null;
+      const targetKey = pieceKey(targetPiece, target);
+      if (newState.poison[targetKey] !== undefined) delete newState.poison[targetKey];
       newState.sacrificeCount[player] = (state.sacrificeCount[player] || 0) + 1;
     } else if (move.isWitchSkill === 'poison' && move.witchSkillTarget) {
       // 下毒也是生成：引擎直接拒绝巨鲸周围 8 格，不能只依赖 UI 拦截。
@@ -340,6 +418,8 @@ export function executeMove(state: GameState, move: Move): GameState {
       // 自爆的三个出生格都受巨鲸禁区约束；新生 Z/IZ 到底线会立即升变。
       const spawnType: PieceType = piece.type === 'W' ? 'Z' : 'IZ';
       newState.board[from.row][from.col] = null;
+      const witchKey = pieceKey(piece, from);
+      if (newState.poison[witchKey] !== undefined) delete newState.poison[witchKey];
       placeGeneratedPiece(newState.board, from, { type: spawnType, owner: player });
       const leftPos = { row: from.row, col: from.col - 1 };
       const rightPos = { row: from.row, col: from.col + 1 };
@@ -361,25 +441,7 @@ export function executeMove(state: GameState, move: Move): GameState {
     newState.moveCount++;
 
     // 记录历史
-    const entry: HistoryEntry = {
-      move,
-      boardBefore: cloneBoard(board),
-      poisonBefore: { ...state.poison },
-      fearsBefore: { ...state.fears },
-      hasOstrichBefore: { ...state.hasOstrich },
-      rocketPosBefore: { white: state.rocketPos.white ? { ...state.rocketPos.white } : null, black: state.rocketPos.black ? { ...state.rocketPos.black } : null },
-      decryptionActiveBefore: state.decryptionActive,
-      decryptionStepBefore: state.decryptionStep,
-      blueCheeseControlBefore: state.blueCheeseControl,
-      blueCheeseMouseKeyBefore: state.blueCheeseMouseKey,
-      sacrificeCountBefore: { ...state.sacrificeCount },
-      clockBefore: { ...state.clock },
-      clockAccelStepBefore: { ...state.clockAccelStep },
-      clockPoolMsBefore: state.clockPoolMs,
-      clockPerMoveMsBefore: state.clockPerMoveMs,
-      clockBountyCellsBefore: { ...state.clockBountyCells },
-    };
-    newState.history.push(entry);
+    newState.history.push(snapshotHistoryEntry(state, move));
     // 检测终局
     return finalizeMove(newState, state);
   }
@@ -391,49 +453,8 @@ export function executeMove(state: GameState, move: Move): GameState {
     migratePoisonOnTypeChange(newState.poison, player, from, 'Q', 'O');
     newState.currentPlayer = opponent(currentPlayer);
     newState.moveCount++;
-    const qEntry: HistoryEntry = {
-      move,
-      boardBefore: cloneBoard(board),
-      poisonBefore: { ...state.poison },
-      fearsBefore: { ...state.fears },
-      hasOstrichBefore: { ...state.hasOstrich },
-      rocketPosBefore: { white: state.rocketPos.white ? { ...state.rocketPos.white } : null, black: state.rocketPos.black ? { ...state.rocketPos.black } : null },
-      decryptionActiveBefore: state.decryptionActive,
-      decryptionStepBefore: state.decryptionStep,
-      blueCheeseControlBefore: state.blueCheeseControl,
-      blueCheeseMouseKeyBefore: state.blueCheeseMouseKey,
-      sacrificeCountBefore: { ...state.sacrificeCount },
-      clockBefore: { ...state.clock },
-      clockAccelStepBefore: { ...state.clockAccelStep },
-      clockPoolMsBefore: state.clockPoolMs,
-      clockPerMoveMsBefore: state.clockPerMoveMs,
-      clockBountyCellsBefore: { ...state.clockBountyCells },
-    };
-    newState.history.push(qEntry);
-
-    // ---- 猫娘规则：Q→O 后触发（保留毒） ----
-    const hasO = hasOwnOstrich(newState.board, 'white');
-    const hasOb = hasOwnOstrich(newState.board, 'black');
-    if (hasO && !newState.hasOstrich.white) {
-      const before = cloneBoard(newState.board);
-      newState.board = transformKingToCatgirl(newState.board, 'white');
-      migrateBoardTransformPoison(before, newState.board, newState.poison);
-    } else if (!hasO && newState.hasOstrich.white) {
-      const before = cloneBoard(newState.board);
-      newState.board = transformCatgirlToKing(newState.board, 'white');
-      migrateBoardTransformPoison(before, newState.board, newState.poison);
-    }
-    if (hasOb && !newState.hasOstrich.black) {
-      const before = cloneBoard(newState.board);
-      newState.board = transformKingToCatgirl(newState.board, 'black');
-      migrateBoardTransformPoison(before, newState.board, newState.poison);
-    } else if (!hasOb && newState.hasOstrich.black) {
-      const before = cloneBoard(newState.board);
-      newState.board = transformCatgirlToKing(newState.board, 'black');
-      migrateBoardTransformPoison(before, newState.board, newState.poison);
-    }
-    newState.hasOstrich = { white: hasO, black: hasOb };
-
+    newState.history.push(snapshotHistoryEntry(state, move));
+    // 猫娘规则（王→猫娘）由 finalizeMove 的 syncCatgirls 统一结算
     return finalizeMove(newState, state);
   }
 
@@ -443,41 +464,8 @@ export function executeMove(state: GameState, move: Move): GameState {
     migratePoisonOnTypeChange(newState.poison, player, from, 'O', 'Q');
     newState.currentPlayer = opponent(currentPlayer);
     newState.moveCount++;
-
-    // 猫娘同步变回王（保留毒）
-    const hasO = hasOwnOstrich(newState.board, 'white');
-    const hasOb = hasOwnOstrich(newState.board, 'black');
-    if (!hasO && newState.hasOstrich.white) {
-      const before = cloneBoard(newState.board);
-      newState.board = transformCatgirlToKing(newState.board, 'white');
-      migrateBoardTransformPoison(before, newState.board, newState.poison);
-    }
-    if (!hasOb && newState.hasOstrich.black) {
-      const before = cloneBoard(newState.board);
-      newState.board = transformCatgirlToKing(newState.board, 'black');
-      migrateBoardTransformPoison(before, newState.board, newState.poison);
-    }
-    newState.hasOstrich = { white: hasO, black: hasOb };
-
-    const oEntry: HistoryEntry = {
-      move,
-      boardBefore: cloneBoard(board),
-      poisonBefore: { ...state.poison },
-      fearsBefore: { ...state.fears },
-      hasOstrichBefore: { ...state.hasOstrich },
-      rocketPosBefore: { white: state.rocketPos.white ? { ...state.rocketPos.white } : null, black: state.rocketPos.black ? { ...state.rocketPos.black } : null },
-      decryptionActiveBefore: state.decryptionActive,
-      decryptionStepBefore: state.decryptionStep,
-      blueCheeseControlBefore: state.blueCheeseControl,
-      blueCheeseMouseKeyBefore: state.blueCheeseMouseKey,
-      sacrificeCountBefore: { ...state.sacrificeCount },
-      clockBefore: { ...state.clock },
-      clockAccelStepBefore: { ...state.clockAccelStep },
-      clockPoolMsBefore: state.clockPoolMs,
-      clockPerMoveMsBefore: state.clockPerMoveMs,
-      clockBountyCellsBefore: { ...state.clockBountyCells },
-    };
-    newState.history.push(oEntry);
+    // 猫娘同步变回王由 finalizeMove 的 syncCatgirls 统一结算（保留毒）
+    newState.history.push(snapshotHistoryEntry(state, move));
     return finalizeMove(newState, state);
   }
 
@@ -489,25 +477,7 @@ export function executeMove(state: GameState, move: Move): GameState {
     if (!placeGeneratedPiece(newState.board, to, { type: move.starshipDeployType, owner: player })) return state;
     newState.currentPlayer = opponent(currentPlayer);
     newState.moveCount++;
-    const sEntry: HistoryEntry = {
-      move,
-      boardBefore: cloneBoard(board),
-      poisonBefore: { ...state.poison },
-      fearsBefore: { ...state.fears },
-      hasOstrichBefore: { ...state.hasOstrich },
-      rocketPosBefore: { white: state.rocketPos.white ? { ...state.rocketPos.white } : null, black: state.rocketPos.black ? { ...state.rocketPos.black } : null },
-      decryptionActiveBefore: state.decryptionActive,
-      decryptionStepBefore: state.decryptionStep,
-      blueCheeseControlBefore: state.blueCheeseControl,
-      blueCheeseMouseKeyBefore: state.blueCheeseMouseKey,
-      sacrificeCountBefore: { ...state.sacrificeCount },
-      clockBefore: { ...state.clock },
-      clockAccelStepBefore: { ...state.clockAccelStep },
-      clockPoolMsBefore: state.clockPoolMs,
-      clockPerMoveMsBefore: state.clockPerMoveMs,
-      clockBountyCellsBefore: { ...state.clockBountyCells },
-    };
-    newState.history.push(sEntry);
+    newState.history.push(snapshotHistoryEntry(state, move));
     return finalizeMove(newState, state);
   }
 
@@ -517,25 +487,7 @@ export function executeMove(state: GameState, move: Move): GameState {
     migratePoisonOnTypeChange(newState.poison, player, from, 'U', 'S');
     newState.currentPlayer = opponent(currentPlayer);
     newState.moveCount++;
-    const uEntry: HistoryEntry = {
-      move,
-      boardBefore: cloneBoard(board),
-      poisonBefore: { ...state.poison },
-      fearsBefore: { ...state.fears },
-      hasOstrichBefore: { ...state.hasOstrich },
-      rocketPosBefore: { white: state.rocketPos.white ? { ...state.rocketPos.white } : null, black: state.rocketPos.black ? { ...state.rocketPos.black } : null },
-      decryptionActiveBefore: state.decryptionActive,
-      decryptionStepBefore: state.decryptionStep,
-      blueCheeseControlBefore: state.blueCheeseControl,
-      blueCheeseMouseKeyBefore: state.blueCheeseMouseKey,
-      sacrificeCountBefore: { ...state.sacrificeCount },
-      clockBefore: { ...state.clock },
-      clockAccelStepBefore: { ...state.clockAccelStep },
-      clockPoolMsBefore: state.clockPoolMs,
-      clockPerMoveMsBefore: state.clockPerMoveMs,
-      clockBountyCellsBefore: { ...state.clockBountyCells },
-    };
-    newState.history.push(uEntry);
+    newState.history.push(snapshotHistoryEntry(state, move));
     return finalizeMove(newState, state);
   }
 
@@ -641,29 +593,9 @@ export function executeMove(state: GameState, move: Move): GameState {
   // 此功能需要 UI 交互支持，通过 move 中的特殊标记实现
   // 简化处理：在 UI 中提供按钮
 
-  // ---- 检测是否有鸵鸟（影响猫娘规则，变身保留毒） ----
-  const hasO = hasOwnOstrich(newState.board, 'white');
-  const hasOb = hasOwnOstrich(newState.board, 'black');
-
-  if (hasO && !newState.hasOstrich.white) {
-    const before = cloneBoard(newState.board);
-    newState.board = transformKingToCatgirl(newState.board, 'white');
-    migrateBoardTransformPoison(before, newState.board, newState.poison);
-  } else if (!hasO && newState.hasOstrich.white) {
-    const before = cloneBoard(newState.board);
-    newState.board = transformCatgirlToKing(newState.board, 'white');
-    migrateBoardTransformPoison(before, newState.board, newState.poison);
-  }
-  if (hasOb && !newState.hasOstrich.black) {
-    const before = cloneBoard(newState.board);
-    newState.board = transformKingToCatgirl(newState.board, 'black');
-    migrateBoardTransformPoison(before, newState.board, newState.poison);
-  } else if (!hasOb && newState.hasOstrich.black) {
-    const before = cloneBoard(newState.board);
-    newState.board = transformCatgirlToKing(newState.board, 'black');
-    migrateBoardTransformPoison(before, newState.board, newState.poison);
-  }
-  newState.hasOstrich = { white: hasO, black: hasOb };
+  // 猫娘↔鸵鸟同步已移至 finalizeMove（syncCatgirls）：
+  // 必须等毒/英语/巨鲸等所有移除效果结算完再判定鸵鸟是否还在，
+  // 否则鸵鸟因这些效果消失时猫娘会残留。
 
   // ---- 处理踏中毒药 ----
   const finalPiece = getPiece(newState.board, to);
@@ -735,35 +667,29 @@ export function executeMove(state: GameState, move: Move): GameState {
   }
 
   // ---- 记录历史 ----
-  const entry: HistoryEntry = {
-    move,
-    boardBefore: cloneBoard(board),
-    poisonBefore: { ...state.poison },
-    fearsBefore: { ...state.fears },
+  newState.history.push(snapshotHistoryEntry(state, move, {
     captured: captured && typeof captured === 'object' ? { ...(captured as Piece) } : undefined,
-    hasOstrichBefore: { ...state.hasOstrich },
-    rocketPosBefore: { white: state.rocketPos.white ? { ...state.rocketPos.white } : null, black: state.rocketPos.black ? { ...state.rocketPos.black } : null },
-    decryptionActiveBefore: state.decryptionActive,
-    decryptionStepBefore: state.decryptionStep,
-    blueCheeseControlBefore: state.blueCheeseControl,
-    clockBefore: { ...state.clock },
-    clockAccelStepBefore: { ...state.clockAccelStep },
-    clockPoolMsBefore: state.clockPoolMs,
-    clockPerMoveMsBefore: state.clockPerMoveMs,
-    clockBountyCellsBefore: { ...state.clockBountyCells },
-  };
-  newState.history.push(entry);
+  }));
 
   // ---- 切换回合 & 破译步骤推进 ----
+  // 玩家操作顺序：1 破译 → 2 对手 → 4 对手 → 3 破译者；判定口径视作 1→2→3→4。
+  // 破译发动后交给对手；对手连续完成第二、第四行动后，才交给破译者执行第三行动。
   if (newState.decryptionActive) {
-    if (newState.decryptionStep === 3) {
-      // 第四行动（对手）完成，破译结束
+    if (newState.decryptionStep === 1) {
+      newState.decryptionStep = 2;
+      newState.currentPlayer = opponent(currentPlayer);
+    } else if (newState.decryptionStep === 2) {
+      newState.decryptionStep = 4;
+      // 保持 currentPlayer 不变：对手继续做第四行动
+    } else if (newState.decryptionStep === 4) {
+      newState.decryptionStep = 3;
+      newState.currentPlayer = opponent(currentPlayer);
+    } else {
+      // 破译者的第三行动完成，破译结束，恢复正常轮转
       newState.decryptionActive = false;
       newState.decryptionStep = 0;
-    } else {
-      newState.decryptionStep = (newState.decryptionStep + 1) as 0 | 1 | 2 | 3;
+      newState.currentPlayer = opponent(currentPlayer);
     }
-    newState.currentPlayer = opponent(currentPlayer);
   } else {
     newState.currentPlayer = opponent(currentPlayer);
   }
@@ -786,23 +712,75 @@ export function executeMove(state: GameState, move: Move): GameState {
 }
 
 // ============================================================
+// 天线推子（免费附加行动：记历史、可撤销、不切换回合）
+// ============================================================
+
+/**
+ * 天线跳跃后把相邻一枚棋子丢到天线正对面。
+ * 由 getAntennaPushTargets 做几何与巨鲸禁区校验；带毒一起搬；被控老鼠键跟随；
+ * 判吃王胜负沿用 finalizeMove（含猫娘同步 / 将死 / 重复局面）。
+ * 返回 null 表示该推子不合法，状态不变。
+ */
+export function executeAntennaPush(
+  state: GameState,
+  antenna: Position,
+  from: Position,
+  to: Position,
+): GameState | null {
+  const piece = getPiece(state.board, from);
+  if (!piece) return null;
+  const legal = getAntennaPushTargets(state.board, antenna, state.poison)
+    .some(t => t.from.row === from.row && t.from.col === from.col && t.to.row === to.row && t.to.col === to.col);
+  if (!legal) return null;
+
+  const newState: GameState = {
+    ...state,
+    board: cloneBoard(state.board),
+    poison: { ...state.poison },
+    fears: { ...state.fears },
+    history: [...state.history],
+  };
+  newState.board[to.row][to.col] = piece;
+  newState.board[from.row][from.col] = null;
+
+  const oldKey = pieceKey(piece, from);
+  const newKey = pieceKey(piece, to);
+  if (newState.poison[oldKey]) {
+    newState.poison[newKey] = (newState.poison[newKey] || 0) + newState.poison[oldKey];
+    delete newState.poison[oldKey];
+  }
+  if (newState.blueCheeseMouseKey !== null && newState.blueCheeseMouseKey === oldKey) {
+    newState.blueCheeseMouseKey = newKey;
+  }
+
+  const move: Move = { from, to, isAntennaPush: true, antennaPos: antenna };
+  newState.history.push(snapshotHistoryEntry(state, move));
+  return finalizeMove(newState, state);
+}
+
+// ============================================================
 // 撤销走法
 // ============================================================
 
+/**
+ * 撤销一条历史记录。走子方 / 手数 / 哈希条数都按条目里记录的「行动前」值恢复，
+ * 推子、编辑这类不切回合的行动才能撤回到正确状态。
+ */
 export function undoMove(state: GameState): GameState | null {
   if (state.history.length === 0) return null;
 
   const lastEntry = state.history[state.history.length - 1];
   const newHistory = state.history.slice(0, -1);
 
-  const prevHashes = (state.stateHashes || []).slice(0, -1);
+  const hashCut = lastEntry.hashCountBefore ?? Math.max(0, (state.stateHashes || []).length - 1);
+  const prevHashes = (state.stateHashes || []).slice(0, hashCut);
 
   return {
     ...state,
     board: cloneBoard(lastEntry.boardBefore),
-    currentPlayer: opponent(state.currentPlayer), // 恢复到之前的玩家
+    currentPlayer: lastEntry.playerBefore ?? opponent(state.currentPlayer),
     phase: 'playing',
-    moveCount: state.moveCount - 1,
+    moveCount: lastEntry.moveCountBefore ?? Math.max(0, state.moveCount - 1),
     poison: lastEntry.poisonBefore ? { ...lastEntry.poisonBefore } : { ...state.poison },
     fears: lastEntry.fearsBefore ? { ...lastEntry.fearsBefore } : { ...state.fears },
     history: newHistory,

@@ -259,7 +259,7 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
       filterLabel ? `${filterLabel}｜角色档案` : '角色档案',
       filterLabel
         ? `浏览 Neural Connection 的${filterLabel}角色档案与关系设定。`
-        : '浏览 Neural Connection 的37个意识体角色档案，了解 M/I/A 家族、哲华系、因派系、德澜思拓与《大人国的小女孩》角色群。',
+        : `浏览 Neural Connection 的${characterGuardData.length}份意识体角色档案，了解 M/I/A 家族、哲华系、因派系、德澜思拓与《大人国的小女孩》角色群。`,
       canonicalWithFilter,
     );
   }
@@ -270,7 +270,7 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
       if (id === 'all') {
         return page(
           '角色档案',
-          '浏览 Neural Connection 的37个意识体角色档案，了解 M/I/A 家族、哲华系、因派系、德澜思拓与《大人国的小女孩》角色群。',
+          `浏览 Neural Connection 的${characterGuardData.length}份意识体角色档案，了解 M/I/A 家族、哲华系、因派系、德澜思拓与《大人国的小女孩》角色群。`,
           '/characters',
         );
       }
@@ -294,7 +294,7 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
   if (canonicalPath === '/stories') {
     return page(
       '故事目录',
-      '阅读 Neural Connection 的 5 个叙事宇宙与24+诗歌碎片，从星界馆的午后到大人国的三十天，进入不同时间流速的故事。',
+      '阅读 Neural Connection 的 7 部原创故事：群像短篇、独立童话、行业寓言、科学幻想与两卷长篇，共约 112 章，另有诗歌碎片与角色私稿。',
       canonicalPath,
     );
   }
@@ -367,6 +367,22 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
     canonicalPath === '/chat'
     || canonicalPath.startsWith('/chat/')
   ) {
+    const chatThemes: Record<string, [string, string]> = {
+      '/chat/ocean': [
+        '星海甜梦 · AI 对话',
+        '在星海甜梦主题的聊天空间与角色对话：浅色海洋梦境、云朵与行星，配合可切换的 AI 模型配置。',
+      ],
+      '/chat/sweetdream': [
+        '甜梦小屋 · AI 对话',
+        '在甜梦小屋主题的聊天空间与泡芙和角色对话：粉色糖果、奶油云与柔和泡泡，支持自定义模型。',
+      ],
+      '/chat/aurora': [
+        '极光星语 · AI 对话',
+        '在极光星语主题的聊天空间与角色对话：深色极光夜空、星光与暗夜玻璃，支持自定义模型。',
+      ],
+    };
+    const themed = chatThemes[canonicalPath];
+    if (themed) return page(themed[0], themed[1], canonicalPath);
     return page(
       'AI 对话',
       '进入 Neural Connection AI 对话空间，与角色交流，选择不同的聊天场景与模型配置。',
@@ -418,6 +434,22 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
     return page(
       '自我观察档案',
       '46 条自我观察，与孤独症谱系、注意缺陷多动两套神经多样性描述的逐条对照编目。',
+      canonicalPath,
+    );
+  }
+
+  if (canonicalPath === '/ocr') {
+    return page(
+      '手写识别',
+      '上传手写汉字采集纸，在浏览器本地把 20 字 × 15 遍的字格逐个读出来，模型不上传、不出网。',
+      canonicalPath,
+    );
+  }
+
+  if (canonicalPath === '/about') {
+    return page(
+      '关于本站',
+      'Neural Connection 是作者 Nyaumæ 创建的数字故事宇宙：原创故事、角色档案、世界观设定、数学实验、可玩游戏与站内 AI 对话。',
       canonicalPath,
     );
   }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { L } from '@/lib/translations/manual';
+import { foldSearchLigatures } from '@/lib/searchText';
 
 import {
   ArrowUpRight,
@@ -180,8 +181,8 @@ function resolveRoute(item: FullSearchItem): string {
 }
 
 function getSnippet(content: string, query: string, maxLength = 210): string {
-  const normalizedContent = content.toLocaleLowerCase('zh-CN');
-  const words = query.toLocaleLowerCase('zh-CN').trim().split(/[\s·.,，。！？：；/()（）-]+/).filter(Boolean);
+  const normalizedContent = foldSearchLigatures(content.toLocaleLowerCase('zh-CN'));
+  const words = foldSearchLigatures(query.toLocaleLowerCase('zh-CN').trim()).split(/[\s·.,，。！？：；/()（）-]+/).filter(Boolean);
   const matchIndex = words.reduce((best, word) => {
     const index = normalizedContent.indexOf(word);
     if (index < 0) return best;
@@ -193,10 +194,10 @@ function getSnippet(content: string, query: string, maxLength = 210): string {
 }
 
 function HighlightText({ text, query }: { text: string; query: string }) {
-  const words = query.trim().split(/[\s·.,，。！？：；/()（）-]+/).filter(Boolean);
+  const words = foldSearchLigatures(query.toLocaleLowerCase('zh-CN').trim()).split(/[\s·.,，。！？：；/()（）-]+/).filter(Boolean);
   if (words.length === 0) return <>{text}</>;
-  const pattern = new RegExp(`(${words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
-  return <>{text.split(pattern).map((part, index) => words.some((word) => word.toLocaleLowerCase('zh-CN') === part.toLocaleLowerCase('zh-CN')) ? <mark key={`${part}-${index}`}>{part}</mark> : <span key={`${part}-${index}`}>{part}</span>)}</>;
+  const pattern = new RegExp(`(${words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ae/g, '(?:ae|æ)')).join('|')})`, 'gi');
+  return <>{text.split(pattern).map((part, index) => words.some((word) => foldSearchLigatures(part.toLocaleLowerCase('zh-CN')) === word) ? <mark key={`${part}-${index}`}>{part}</mark> : <span key={`${part}-${index}`}>{part}</span>)}</>;
 }
 
 function getScoreLabel(score: number, locale: Locale): string {
@@ -370,7 +371,7 @@ export default function CodexPage() {
       }
       if (!searchIndex) return;
       setSearchState({ status: 'loading', resultCount: null });
-      const effectiveQuery = trimmedQuery.toLocaleLowerCase('zh-CN') === 'sera-him' ? `${query} nyaumæ` : query;
+      const effectiveQuery = trimmedQuery.toLocaleLowerCase('zh-CN') === 'sera-him' ? `${query} nyaumae` : query;
       const nextResults = searchIndex.fullTextSearch(effectiveQuery, locale);
       if (!cancelled) {
         setResults(nextResults);
@@ -752,7 +753,7 @@ export default function CodexPage() {
           <h2>{trimmedQuery ? (isEn ? 'Searching site content' : '正在搜索全站内容') : (isEn ? 'Loading the site index' : '正在载入全站索引')}</h2>
           <p>{isEn ? 'Stories, characters, lore, dictionary and games are merging into one result list.' : '故事、角色、设定、词典和游戏资料正在汇入同一个结果列表。'}</p>
         </div> : (hasQueryResults || hasBrowseResults) ? <div className="full-search-results-wrap">
-          {trimmedQuery.toLocaleLowerCase('zh-CN') === 'sera-him' && <div className="full-search-easter"><strong>{isEn ? 'Easter egg found' : '发现彩蛋'}</strong><span>sera-him → nyaumæ</span></div>}
+          {trimmedQuery.toLocaleLowerCase('zh-CN') === 'sera-him' && <div className="full-search-easter"><strong>{isEn ? 'Easter egg found' : '发现彩蛋'}</strong><span>sera-him → nyaumae</span></div>}
           <div className="full-search-refine">
             <div className="full-search-refine-heading">
               <span><BarChart3 size={14} /> {trimmedQuery ? (isEn ? 'Result distribution' : '结果分布') : (isEn ? 'Filter by content' : '按内容筛选')}</span>

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { L } from '@/lib/translations/manual';
 import { getLocale } from '@/lib/i18n';
 
@@ -347,10 +348,16 @@ function FsiiiTab() {
    MAIN PAGE
    ═══════════════════════════════════════════════ */
 
-export default function MathModelsPage() {
+export default function MathModelsPage({ embeddedSection }: { embeddedSection?: string } = {}) {
   const { section = 'fsiii' } = useParams<{ section: string }>();
   const navigate = useNavigate();
-  const activeTab = section;
+  // Inside the open world the tab switches locally instead of navigating away.
+  const [localSection, setLocalSection] = useState(embeddedSection ?? 'fsiii');
+  const activeTab = embeddedSection ? localSection : section;
+  const selectTab = (key: string) => {
+    if (embeddedSection) setLocalSection(key);
+    else navigate(`/math/${key}`, { replace: true });
+  };
   const _en = getLocale() === 'en';
 
   return (
@@ -378,11 +385,11 @@ export default function MathModelsPage() {
               return (
                 <button
                   key={tab.key}
-                  onClick={() => navigate(`/math/${tab.key}`, { replace: true })}
+                  onClick={() => selectTab(tab.key)}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault();
-                      navigate(`/math/${tab.key}`, { replace: true });
+                      selectTab(tab.key);
                     }
                   }}
                   role="tab" aria-selected={isActive} className="aurora-tab inline-flex items-center gap-1.5"

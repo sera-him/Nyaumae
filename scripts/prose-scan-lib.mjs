@@ -58,6 +58,8 @@ export const EXTRA_SCAN_FILES = [
   'lib/corpusExport.ts',
   'game/ttt3/engine.ts',
   'game/ttt3/types.ts',
+  'game/ai/difficulty.ts',
+  'game/neuralEcho/engine.ts',
   'game/neuralClash/engine.ts',
   'game/recursiveEcho/engine.ts',
   'game/hellMaze/mazeGen.ts',
@@ -68,8 +70,6 @@ export const EXTRA_SCAN_FILES = [
   'game/chess/clockPresets.ts',
   'game/chess/rules.ts',
   'game/cityBuilder/engine.ts',
-  'game/openWorld/content.ts',
-  'game/openWorld/game.ts',
   'routes.tsx',
 ];
 
@@ -90,8 +90,6 @@ export const EXTRA_HREF = {
   'game/chess/clockPresets.ts': '/playground/games/compound-chess',
   'game/chess/rules.ts': '/playground/games/compound-chess',
   'game/cityBuilder/engine.ts': '/playground/games/city-builder',
-  'game/openWorld/content.ts': '/open-world',
-  'game/openWorld/game.ts': '/open-world',
   'data/okcomputerObservations.ts': '/okcomputer',
 };
 

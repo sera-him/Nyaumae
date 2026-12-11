@@ -22,6 +22,7 @@ import { frequencyMeta, getWordDocumentCount, getWordFrequencyClouds, getWordFre
 import { frequencyMetaEn, getEnWordDocumentCount, getWordFrequencyCloudsEn, getWordFrequencyDetailedEn, loadWordFrequencyEn } from '@/data/wordFrequencyEn';
 import { buildMergedFrequency, getMergedWordDocumentCount, type MergedFrequency } from '@/data/wordFrequencyMerge';
 import { getLocale } from '@/lib/i18n';
+import { additionalCharacterAppearances, characterEditorial, storyEditorial } from '@/data/contentGuide';
 
 const DEFAULT_WORD_CLOUD_ALPHA = 1.35;
 
@@ -121,9 +122,10 @@ export default function CharacterDetail() {
   const localVideos = getCharacterVideoSetLocal(char.id);
 
   const related = characterRelations.filter((r) => r.from === id || r.to === id);
-  const charStories = stories.filter((s) =>
-    s.chapters.some((ch) => ch.content.includes(char.name))
-  );
+  const isEn = getLocale() === 'en';
+  const editorial = isEn ? undefined : characterEditorial[char.id];
+  const charStories = stories.filter((story) => storyEditorial[story.id]?.characterIds.includes(char.id));
+  const additionalAppearances = isEn ? [] : (additionalCharacterAppearances[char.id] ?? []);
 
   // 当前语言范围下实际展示的词频数据（云图 / 明细 / 汇总数字 / 文档篇数解析器）
   const activeFrequency = freqSource === 'en'
@@ -300,6 +302,53 @@ export default function CharacterDetail() {
         </section>
       )}
 
+      {editorial && (
+        <section className="char-section" aria-labelledby={`character-editorial-${char.id}`}>
+          <h2 id={`character-editorial-${char.id}`} className="char-section-title">
+            <BookOpen className="w-5 h-5 text-nc-cyan" /> 人物导读 · 无剧透
+          </h2>
+          <p className="max-w-3xl text-sm leading-[1.95] text-nc-text-secondary">{semanticHighlight(editorial.introduction)}</p>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-nc-cyan/10 bg-nc-cyan/[0.025] p-4">
+              <h3 className="mb-3 text-sm font-semibold text-nc-text">目标与创造</h3>
+              <ul className="space-y-2.5 text-xs leading-[1.85] text-nc-text-secondary">
+                {editorial.motivations.map((item) => <li key={item} className="flex gap-2"><span className="text-nc-cyan">·</span><span>{semanticHighlight(item)}</span></li>)}
+              </ul>
+            </div>
+            <div className="rounded-xl border border-nc-violet/10 bg-nc-violet/[0.025] p-4">
+              <h3 className="mb-3 text-sm font-semibold text-nc-text">内在矛盾</h3>
+              <ul className="space-y-2.5 text-xs leading-[1.85] text-nc-text-secondary">
+                {editorial.tensions.map((item) => <li key={item} className="flex gap-2"><span className="text-nc-violet">·</span><span>{semanticHighlight(item)}</span></li>)}
+              </ul>
+            </div>
+          </div>
+          <div className="mt-4 grid gap-2 sm:grid-cols-3">
+            {editorial.reading.map((entry) => (
+              <Link key={entry.href} to={entry.href} className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3.5 transition-colors hover:border-nc-cyan/25 hover:bg-nc-cyan/[0.035]">
+                <strong className="block text-xs font-medium text-nc-text">{entry.title}</strong>
+                <small className="mt-1.5 block text-[10px] leading-[1.7] text-nc-text-muted">{entry.description}</small>
+              </Link>
+            ))}
+          </div>
+          {editorial.future && (
+            <details className="mt-4 overflow-hidden rounded-xl border border-fuchsia-300/15 bg-fuchsia-300/[0.025]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-medium text-fuchsia-100">
+                <span>未来线 · 含剧透 · 默认折叠</span><ChevronDown className="h-4 w-4" aria-hidden="true" />
+              </summary>
+              <div className="space-y-3 border-t border-fuchsia-300/10 px-4 py-4">
+                {editorial.future.map((event) => (
+                  <div key={event.year} className="text-xs leading-[1.8] text-nc-text-secondary">
+                    <p><strong className="mr-2 font-mono text-fuchsia-100">{event.year}</strong><strong className="text-nc-text">{event.title}</strong></p>
+                    <p className="mt-1">{event.description}</p>
+                    <p className="mt-1 text-[10px] text-nc-text-muted">来源：{event.source}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
+        </section>
+      )}
+
       {(id === 'miia' || mainChar?.extra || extraCharacters.find((c) => c.id === id)?.hidden) && (
         <section className="char-section">
           {id === 'miia' && (
@@ -374,6 +423,7 @@ export default function CharacterDetail() {
         <section className="char-section">
           <h2 className="char-section-title">
             <Network className="w-5 h-5 text-nc-violet" /> {L("关联\n          ")}</h2>
+          <p className="mb-4 text-[11px] leading-relaxed text-nc-text-muted">连线只表示档案中已有记录的亲友、创造或指导关联；具体关系以角色档案和故事原文为准。</p>
           <div className="char-relation-grid">
             {related.map((r, i) => {
               const otherId = r.from === id ? r.to : r.from;
@@ -418,10 +468,11 @@ export default function CharacterDetail() {
         </section>
       )}
 
-      {charStories.length > 0 && (
+      {(charStories.length > 0 || additionalAppearances.length > 0) && (
         <section className="char-section">
           <h2 className="char-section-title">
             <BookOpen className="w-5 h-5 text-nc-cyan" /> {L("出场故事\n          ")}</h2>
+          <p className="mb-4 text-[11px] leading-relaxed text-nc-text-muted">按作品正文与栏目来源人工整理，覆盖主故事、长篇和角色专栏，不再依赖姓名自动匹配。</p>
           <div className="char-story-grid">
             {charStories.map((s) => {
               const cover = getStoryCover(s.id);
@@ -448,6 +499,16 @@ export default function CharacterDetail() {
               );
             })}
           </div>
+          {additionalAppearances.length > 0 && (
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {additionalAppearances.map((entry) => (
+                <Link key={`${entry.href}-${entry.title}`} to={entry.href} className="rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 transition-colors hover:border-nc-violet/25 hover:bg-nc-violet/[0.035]">
+                  <strong className="block text-xs font-medium text-nc-text">{entry.title}</strong>
+                  <small className="mt-1 block text-[10px] leading-relaxed text-nc-text-muted">{entry.description}</small>
+                </Link>
+              ))}
+            </div>
+          )}
         </section>
       )}
 

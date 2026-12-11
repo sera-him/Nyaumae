@@ -1,25 +1,39 @@
-import { DISTRICTS } from './content';
-import { MUTE_KEY, QUALITY_KEY, STORAGE_KEY } from './config';
-import type { DistrictId, Quality, SaveData } from './types';
+import { ENTITY_BY_ID } from './atlas';
+import { ACHIEVEMENT_BY_ID } from './achievements';
+import { SHARD_BY_ID } from './collectibles';
+import { MUTE_KEY, QUALITY_KEY, STORAGE_KEY, WORLD_CONFIG } from './config';
+import { DIFFICULTY_IDS, UPGRADES } from './progression';
+import { TRIAL_BY_ID, medalForTime } from './trials';
+import type { Difficulty, Quality, SaveData, TrialRecord, UpgradeId, ZoneId } from './types';
 
-const districtIds = new Set(DISTRICTS.map((district) => district.id));
-const shardIds = new Set(DISTRICTS.flatMap((district) => [0, 1, 2].map((index) => `${district.id}:${index}`)));
-const enemyIds = new Set(DISTRICTS.flatMap((district) => [0, 1].map((index) => `${district.id}:${index}`)));
+const UPGRADE_IDS = new Set<string>(UPGRADES.map((item) => item.id));
+const ZONE_IDS = new Set<string>(['hub', 'miia', 'world', 'stories', 'characters', 'math', 'playground', 'ai', 'other']);
+const ACHIEVEMENT_IDS = new Set<string>(Object.keys(ACHIEVEMENT_BY_ID));
 
 export function defaultSave(): SaveData {
   return {
-    version: 2,
-    collectedIds: [],
-    syncedIds: [],
-    defeatedIds: [],
-    inspiration: 0,
-    health: 100,
-    energy: 100,
+    version: 5,
     playerX: 0,
-    playerZ: 9,
+    playerZ: 15,
+    yaw: 0,
+    visited: [],
+    favorites: [],
     elapsed: 0,
-    won: false,
-    bestTime: null,
+    difficulty: 'standard',
+    stardust: 0,
+    shards: [],
+    upgrades: [],
+    solved: 0,
+    bestStreak: 0,
+    completedZones: [],
+    meteorTimer: 0,
+    meteors: 0,
+    peakHeight: 0,
+    glideSeconds: 0,
+    peakFlow: 0,
+    airSeconds: 0,
+    trialRecords: {},
+    achievements: [],
   };
 }
 
@@ -27,31 +41,85 @@ function finite(value: unknown, fallback: number, min = -Infinity, max = Infinit
   return typeof value === 'number' && Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : fallback;
 }
 
+function knownIds(value: unknown, table: Record<string, unknown>): string[] {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.filter((id): id is string => typeof id === 'string' && id in table))];
+}
+
+function knownStrings(value: unknown, allowed: ReadonlySet<string>): string[] {
+  if (!Array.isArray(value)) return [];
+  return [...new Set(value.filter((id): id is string => typeof id === 'string' && allowed.has(id)))];
+}
+
+function knownDifficulty(value: unknown): Difficulty {
+  return typeof value === 'string' && (DIFFICULTY_IDS as string[]).includes(value) ? value as Difficulty : 'standard';
+}
+
+/** Keeps only records for real courses, with a medal consistent with the stored time. */
+function knownTrialRecords(value: unknown): Record<string, TrialRecord> {
+  if (!value || typeof value !== 'object') return {};
+  const records: Record<string, TrialRecord> = {};
+  for (const [id, raw] of Object.entries(value as Record<string, unknown>)) {
+    const course = TRIAL_BY_ID[id];
+    if (!course || !raw || typeof raw !== 'object') continue;
+    const time = (raw as { time?: unknown }).time;
+    if (typeof time !== 'number' || !Number.isFinite(time) || time <= 0) continue;
+    const clamped = Math.min(time, 9999);
+    records[id] = { time: clamped, medal: medalForTime(course, clamped) };
+  }
+  return records;
+}
+
+/** Accepts v3/v4 saves and upgrades them in place so nobody loses their progress. */
 export function validateSave(value: unknown): SaveData | null {
   if (!value || typeof value !== 'object') return null;
-  const raw = value as Partial<SaveData>;
-  if (raw.version !== 2 || !Array.isArray(raw.collectedIds) || !Array.isArray(raw.syncedIds) || !Array.isArray(raw.defeatedIds)) return null;
+  const raw = value as Partial<Omit<SaveData, 'version'>> & { version?: number };
+  if (raw.version !== 3 && raw.version !== 4 && raw.version !== 5) return null;
   const fallback = defaultSave();
+  const limit = WORLD_CONFIG.worldRadius - 4;
+  const upgrades = knownStrings(raw.upgrades, UPGRADE_IDS) as UpgradeId[];
+  // Drop upgrades whose prerequisite is missing so the shop can never deadlock.
+  for (const upgrade of UPGRADES) {
+    if (upgrade.requires && upgrades.includes(upgrade.id) && !upgrades.includes(upgrade.requires)) {
+      upgrades.splice(upgrades.indexOf(upgrade.id), 1);
+    }
+  }
   return {
-    version: 2,
-    collectedIds: [...new Set(raw.collectedIds.filter((id): id is string => typeof id === 'string' && shardIds.has(id)))],
-    syncedIds: [...new Set(raw.syncedIds.filter((id): id is DistrictId => typeof id === 'string' && districtIds.has(id as DistrictId)))],
-    defeatedIds: [...new Set(raw.defeatedIds.filter((id): id is string => typeof id === 'string' && enemyIds.has(id)))],
-    inspiration: finite(raw.inspiration, 0, 0, 9999),
-    health: finite(raw.health, fallback.health, 1, 125),
-    energy: finite(raw.energy, fallback.energy, 0, 100),
-    playerX: finite(raw.playerX, fallback.playerX, -96, 96),
-    playerZ: finite(raw.playerZ, fallback.playerZ, -96, 96),
-    elapsed: finite(raw.elapsed, 0, 0, 86400),
-    won: raw.won === true,
-    bestTime: raw.bestTime === null ? null : finite(raw.bestTime, 0, 1, 86400) || null,
+    version: 5,
+    playerX: finite(raw.playerX, fallback.playerX, -limit, limit),
+    playerZ: finite(raw.playerZ, fallback.playerZ, -limit, limit),
+    yaw: finite(raw.yaw, 0),
+    visited: knownIds(raw.visited, ENTITY_BY_ID),
+    favorites: knownIds(raw.favorites, ENTITY_BY_ID),
+    elapsed: finite(raw.elapsed, 0, 0, 864000),
+    difficulty: knownDifficulty(raw.difficulty),
+    stardust: Math.round(finite(raw.stardust, 0, 0, 99999)),
+    shards: knownIds(raw.shards, SHARD_BY_ID),
+    upgrades,
+    solved: Math.round(finite(raw.solved, 0, 0, 99999)),
+    bestStreak: Math.round(finite(raw.bestStreak, 0, 0, 99999)),
+    completedZones: knownStrings(raw.completedZones, ZONE_IDS) as ZoneId[],
+    meteorTimer: finite(raw.meteorTimer, 0, 0, 600),
+    meteors: Math.round(finite(raw.meteors, 0, 0, 99999)),
+    peakHeight: finite(raw.peakHeight, 0, 0, 200),
+    glideSeconds: finite(raw.glideSeconds, 0, 0, 864000),
+    peakFlow: finite(raw.peakFlow, 0, 0, 100),
+    airSeconds: finite(raw.airSeconds, 0, 0, 9999),
+    trialRecords: knownTrialRecords(raw.trialRecords),
+    achievements: knownStrings(raw.achievements, ACHIEVEMENT_IDS),
   };
 }
 
 export function loadSave(): SaveData | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? validateSave(JSON.parse(raw)) : null;
+    if (raw) return validateSave(JSON.parse(raw));
+    // Fall back to the previous keys so an existing v3/v4 journey carries over.
+    for (const key of ['neural-connection.open-world.v4', 'neural-connection.open-world.v3']) {
+      const legacy = localStorage.getItem(key);
+      if (legacy) return validateSave(JSON.parse(legacy));
+    }
+    return null;
   } catch {
     return null;
   }
@@ -67,7 +135,11 @@ export function writeSave(save: SaveData): boolean {
 }
 
 export function clearSave(): void {
-  try { localStorage.removeItem(STORAGE_KEY); } catch { /* Storage is optional. */ }
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('neural-connection.open-world.v4');
+    localStorage.removeItem('neural-connection.open-world.v3');
+  } catch { /* Storage is optional. */ }
 }
 
 export function readMuted(): boolean {

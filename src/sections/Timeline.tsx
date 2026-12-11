@@ -11,6 +11,12 @@ const timelineImages = [
   { src: "/timeline-4.png", alt: "Timeline 4" },
 ];
 
+const timelineLayerLabels = {
+  current: '现阶段档案',
+  inferred: '编辑推定',
+  future: '未来线',
+} as const;
+
 export default function Timeline() {
   const { ref, isVisible } = useScrollReveal();
 
@@ -39,6 +45,9 @@ export default function Timeline() {
         </div>
 
         {/* Single timeline */}
+        <p className="mb-5 rounded-xl border border-nc-violet/10 bg-white/[0.02] px-4 py-3 text-xs leading-relaxed text-nc-text-muted">
+          年表同时收录现阶段档案、编辑推定与未来线。请先查看每条事件的层级和来源；未来线可能包含剧透。
+        </p>
         <div className="relative">
           {/* Vertical line */}
           <motion.div
@@ -52,7 +61,8 @@ export default function Timeline() {
           <div className="space-y-1">
             {timelineEvents.map((event, i) => (
               <motion.div
-                key={`${event.year}-${event.title}`}
+                key={event.id ?? `${event.year}-${event.title}`}
+                data-content-layer={event.layer ?? 'current'}
                 initial={{ opacity: 0, x: -20 }}
                 animate={isVisible ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.1 + Math.min(i * 0.035, 0.45) }}
@@ -66,12 +76,18 @@ export default function Timeline() {
                     {event.year}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <span className="text-base font-semibold text-nc-text mr-2">
-                      {semanticHighlight(event.title)}
-                    </span>
-                    <span className="text-sm text-nc-text-secondary">
-                      {event.desc}
-                    </span>
+                    <div className="mb-1 flex flex-wrap items-center gap-2">
+                      <span className="text-base font-semibold text-nc-text">
+                        {semanticHighlight(event.title)}
+                      </span>
+                      {event.layer && (
+                        <span className={`rounded-full border px-2 py-0.5 text-[9px] ${event.layer === 'future' ? 'border-fuchsia-300/20 text-fuchsia-200' : event.layer === 'inferred' ? 'border-amber-200/20 text-amber-100' : 'border-nc-cyan/15 text-nc-cyan'}`}>
+                          {timelineLayerLabels[event.layer]}{event.spoiler ? ' · 剧透' : ''}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm leading-relaxed text-nc-text-secondary">{event.desc}</p>
+                    {event.source && <p className="mt-1.5 text-[10px] leading-relaxed text-nc-text-muted">来源：{event.source}</p>}
                   </div>
                 </div>
               </motion.div>

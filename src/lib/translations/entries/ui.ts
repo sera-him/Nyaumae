@@ -50,8 +50,8 @@ export const UI_ENTRIES: Record<string, string> = {
 
   // ── Cognitive lab (/nctb) ──
   '认知实验室': 'Cognitive Lab',
-  '十个维度，五十道题，一套可中断、可恢复、可解释的本地能力探索闭环。':
-    'Ten dimensions, fifty questions — an interruptible, resumable, explainable local loop for exploring ability.',
+  '十个维度，八十道题，一套可中断、可恢复、可解释的本地能力探索闭环。':
+    'Ten dimensions, eighty questions — an interruptible, resumable, explainable local loop for exploring ability.',
   '开始考试': 'Start the test',
   '历史与趋势': 'History & trends',
   '等待首份报告': 'Awaiting the first report',

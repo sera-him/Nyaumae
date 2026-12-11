@@ -51,7 +51,7 @@ const DEFAULT_AI_CONFIG: AiConfig = {
   provider: 'browser',
   providerLabel: 'Nyaumae-Storyteller',
   baseUrl: 'browser://site-model',
-  model: 'nyaumae-gpt-storyteller-5m',
+  model: 'nyaumae-v1.1',
   temperature: 0.7,
   maxTokens: 1200,
   contextWindow: 16_000,

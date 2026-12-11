@@ -24,6 +24,7 @@ import {
   type GameConfig,
   type ProjectState,
 } from './model.ts';
+import type { AiDifficultyLevel } from '../ai/difficulty.ts';
 
 const BUILD_COSTS: Record<BuildingTier, readonly [number, number, number]> = {
   1: [3, 2, 1],
@@ -935,6 +936,7 @@ export function runAutomatedCityStep(
   state: CityBuilderGameState,
   cityId: string,
   styleOverride?: AiStyle,
+  level: AiDifficultyLevel = 3,
 ): CityBuilderGameState {
   const city = findCity(state, cityId);
   if (!city || state.status !== 'running') return state;
@@ -942,6 +944,7 @@ export function runAutomatedCityStep(
   let next = cloneGame(state);
   let workingCity = findCity(next, cityId);
   if (!workingCity) return state;
+  const skill = Math.max(1, Math.min(5, Math.round(level)));
 
   const responseCity = workingCity;
   const event = getEventDefinition(next);
@@ -962,6 +965,7 @@ export function runAutomatedCityStep(
     && neededResponseUnits > 0
     && availableResponseUnits >= neededResponseUnits
     && neededResponseUnits <= responseBudget
+    && (skill >= 3 || nextRandom(next) < (skill === 1 ? 0.45 : 0.75))
   ) {
     const responseColor = [...event.responses]
       .filter((color) => responseCity.reserves[color] >= 1)
@@ -1002,6 +1006,7 @@ export function runAutomatedCityStep(
       * Math.max(0.35, 0.8 * durationScale(next));
   const shouldCooperate = project
     && next.activeProject
+    && skill >= 2
     && cooperationCap + 0.0001 >= minimumProjectContribution
     && ownProjectContribution < cooperationCap
     && canReachMinimumBeforeClose
@@ -1027,7 +1032,9 @@ export function runAutomatedCityStep(
     return check.ok ? [{ building, tileIndex, utility: buildingUtility(next, cityAfterResponses, building, style, tileIndex) }] : [];
   }).sort((a, b) => b.utility - a.utility);
   if (buildOptions.length > 0) {
-    const best = buildOptions[0];
+    // 低难度从靠前的候选中随机挑，高难度稳定选当前最优。
+    const poolSize = skill === 1 ? Math.min(4, buildOptions.length) : skill === 2 ? Math.min(2, buildOptions.length) : 1;
+    const best = buildOptions[Math.floor(nextRandom(next) * poolSize)] ?? buildOptions[0];
     next = queueBuilding(next, cityId, best.building.id, best.tileIndex);
     return scheduleNextAi(next, cityId);
   }
@@ -1038,20 +1045,27 @@ export function runAutomatedCityStep(
       - buildingUtility(next, cityAfterResponses, a, style, CITY_HALL_INDEX - 1))[0];
   if (targetBuilding) {
     const targetCost = getBuildingCost(targetBuilding);
-    const missingColor = ATTRIBUTE_IDS
+    const missingColors = ATTRIBUTE_IDS
       .filter((color) => (targetCost[color] ?? 0) > cityAfterResponses.reserves[color] + 0.001)
-      .sort((a, b) => ((targetCost[b] ?? 0) - cityAfterResponses.reserves[b]) - ((targetCost[a] ?? 0) - cityAfterResponses.reserves[a]))[0];
+      .sort((a, b) => ((targetCost[b] ?? 0) - cityAfterResponses.reserves[b]) - ((targetCost[a] ?? 0) - cityAfterResponses.reserves[a]));
+    const missingColor = skill <= 1 && missingColors.length > 1
+      ? missingColors[Math.floor(nextRandom(next) * Math.min(3, missingColors.length))]
+      : missingColors[0];
     if (missingColor) {
       const source = chooseExchangeSource(cityAfterResponses, missingColor);
       if (source && next.elapsed >= cityAfterResponses.nextExchangeAt) {
-        next = exchangeColor(next, cityId, source, missingColor);
+        // 新手偶尔忘记交换，普通及以上不会。
+        if (skill >= 3 || nextRandom(next) > 0.3) next = exchangeColor(next, cityId, source, missingColor);
+        else next = setCityFocus(next, cityId, missingColor);
       } else {
         next = setCityFocus(next, cityId, missingColor);
       }
     } else {
       const dependencies = ATTRIBUTE_BY_ID[targetBuilding.color].dependencies;
       const weakestDependency = [...dependencies].sort((a, b) => cityAfterResponses.attributes[a] - cityAfterResponses.attributes[b])[0];
-      next = setCityFocus(next, cityId, weakestDependency);
+      next = setCityFocus(next, cityId, skill <= 1 && nextRandom(next) < 0.5
+        ? dependencies[Math.floor(nextRandom(next) * dependencies.length)]
+        : weakestDependency);
     }
   }
   return scheduleNextAi(next, cityId);
@@ -1141,6 +1155,7 @@ function finishGame(state: CityBuilderGameState): CityBuilderGameState {
 export function tickCityBuilderGame(
   state: CityBuilderGameState,
   deltaSeconds: number,
+  aiLevel: AiDifficultyLevel = 3,
 ): CityBuilderGameState {
   if (state.status !== 'running' || deltaSeconds <= 0) return state;
   let next = cloneGame(state);
@@ -1178,7 +1193,7 @@ export function tickCityBuilderGame(
 
   for (const cityId of next.cities.filter((city) => !city.isHuman).map((city) => city.id)) {
     const aiCity = findCity(next, cityId);
-    if (aiCity && next.elapsed >= aiCity.nextAiAt) next = runAutomatedCityStep(next, cityId);
+    if (aiCity && next.elapsed >= aiCity.nextAiAt) next = runAutomatedCityStep(next, cityId, undefined, aiLevel);
   }
 
   return next.elapsed >= next.durationSeconds ? finishGame(next) : next;

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, rmSync, copyFileSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 
-import { generateSeoFiles } from './generate-seo-files.mjs';
+import { generateStaticPages } from './generate-static-pages.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const serverDirectory = resolve(root, 'dist', 'server');
@@ -90,4 +90,4 @@ function pruneOriginalsWithVariants() {
 }
 
 pruneOriginalsWithVariants();
-await generateSeoFiles();
+await generateStaticPages();

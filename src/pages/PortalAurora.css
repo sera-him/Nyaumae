@@ -568,3 +568,62 @@
       );
   }
 }
+
+/* Readable archive controls and copy, without changing the Aurora visual language. */
+.portal-carousel-frame { position: relative; }
+.portal-autoplay-toggle {
+  position: absolute;
+  z-index: 5;
+  top: 34px;
+  left: 40px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  color: #f8f4ff;
+  background: rgba(8,7,16,.72);
+  box-shadow: 0 8px 24px rgba(0,0,0,.22);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: border-color .18s, color .18s, background-color .18s;
+}
+.portal-autoplay-toggle svg { width: 16px; height: 16px; }
+.portal-autoplay-toggle:hover,
+.portal-autoplay-toggle[aria-pressed='true'] {
+  border-color: rgba(102,233,218,.68);
+  color: var(--aurora-cyan);
+  background: rgba(8,7,16,.9);
+}
+.portal-primary-path em {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #b9b0c5;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.portal-activity-card em { color: #b9b0c5; font-size: 12px; }
+.portal-slide-meta span { font-size: 9px; }
+.portal-command-actions { font-size: 11px; }
+.portal-command-actions button,
+.portal-command-examples button { font-size: 11px; }
+.portal-command-examples button { padding: .5rem .7rem; }
+
+@media (max-width: 620px) {
+  .portal-autoplay-toggle { top: 18px; left: 18px; }
+  .portal-primary-path { padding-block: 13px; }
+  .portal-slide-meta span { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-autoplay-toggle { transition: none; }
+}
+
+/* Home hero ambient video: quiet loop behind the HTML title. */
+.portal-hero-video{position:absolute;z-index:-4;inset:0;pointer-events:none;opacity:.72;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%)}.portal-hero-video-media{object-position:center right}
+@media(max-width:767px){.portal-hero-video{opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%)}}

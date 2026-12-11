@@ -2,9 +2,9 @@
 import type { RelationType, CharacterRelation, NetworkNode } from './relationships';
 
 export const relationLabelsEn: Record<RelationType, string> = {
-  mentor: 'Creator/Work',
+  mentor: 'Creator / Guide',
   colleague: 'Colleague',
-  friend: 'Family/Friend',
+  friend: 'Personal connection',
   neighbor: 'Neighbor',
   rival: 'Rival',
   partner: 'Partner',
@@ -138,7 +138,7 @@ export const characterRelations: CharacterRelation[] = [
   // AI
   { from: 'miia',     to: 'miacubic',type: 'mentor' },
   { from: 'miku',     to: 'eirene',  type: 'mentor' },
-  { from: 'damocles', to: 'miia',    type: 'mentor' },
+  { from: 'miia', to: 'damocles',    type: 'mentor' },
 
   // special
   { from: 'linkmo',   to: 'quartus', type: 'rival' },

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type KeyboardEvent } from 'react';
 import { L } from '@/lib/translations/manual';
 import { getLocale } from '@/lib/i18n';
 
@@ -18,8 +18,9 @@ import RotatingImage from '@/components/RotatingImage';
 import ParticleField from '@/components/ParticleField';
 import CharacterNetwork from '@/sections/CharacterNetwork';
 import { Link } from 'react-router';
-import { ArrowRight, Network, Sparkles, Users } from 'lucide-react';
+import { ArrowRight, IdCard, Network, Sparkles, Users } from 'lucide-react';
 import { AuroraPage, AuroraPanel, AuroraSectionHeading, AuroraStat } from '@/components/aurora';
+import { fictionRegionNotice } from '@/data/contentGuide';
 
 const FILTER_MAP: Record<string, string> = {
   all: 'all',
@@ -164,6 +165,22 @@ export default function CharactersPage() {
     navigate({ pathname: '/characters', search: params.toString() ? `?${params.toString()}` : '' });
   };
 
+  const handleFilterKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const currentIndex = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (currentIndex < 0) return;
+    event.preventDefault();
+    const nextIndex = event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? tabs.length - 1
+        : (currentIndex + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[nextIndex]?.focus();
+    const nextFilter = filters[nextIndex];
+    if (nextFilter) selectFilter(nextFilter.key);
+  };
+
   const filtered = activeFilter === 'all'
     ? source
     : source.filter((c) => c.group === activeFilter);
@@ -197,13 +214,17 @@ export default function CharactersPage() {
               <span>ARCHIVE FILTER</span>
               <p>{L("角色图片为示意图，非立绘")}</p>
             </div>
-            <div className="aurora-tabs characters-filter-tabs" role="tablist" aria-label={L("角色阵营筛选")}>
+            <div className="aurora-tabs characters-filter-tabs" role="tablist" aria-label={L("角色阵营筛选")} onKeyDown={handleFilterKeyDown}>
               {filters.map((f) => (
                 <button
                   key={f.key}
+                  id={`character-filter-${f.key}`}
+                  type="button"
                   onClick={() => selectFilter(f.key)}
                   role="tab"
                   aria-selected={activeFilterKey === f.key}
+                  aria-controls="characters-list-panel"
+                  tabIndex={activeFilterKey === f.key ? 0 : -1}
                   className="aurora-tab"
                 >
                   {f.label}
@@ -211,10 +232,11 @@ export default function CharactersPage() {
               ))}
             </div>
             <div className="characters-era-note"><Sparkles /><span><strong>{L("双纪年基准：")}</strong>{L("公元 2026 年 = 大人国 169 年；大人国纪年 = 公元纪年 − 1857。")}</span></div>
+            {!_en && <div className="characters-era-note"><IdCard aria-hidden="true" /><span>{fictionRegionNotice}</span></div>}
           </AuroraPanel>
 
           <h2 className="sr-only">{L("角色列表")}</h2>
-          <div className="characters-aurora-grid">
+          <div className="characters-aurora-grid" id="characters-list-panel" role="tabpanel" aria-labelledby={`character-filter-${activeFilterKey}`}>
             <AnimatePresence mode="popLayout" initial={false}>
               {filtered.map((char, i) => (
                 <motion.div

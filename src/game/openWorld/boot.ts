@@ -1,6 +1,6 @@
 import { OpenWorldGame } from './game';
 import { readQuality } from './storage';
-import type { DistrictId, OpenWorldCallbacks } from './types';
+import type { OpenWorldCallbacks } from './types';
 
 let session: OpenWorldGame | null = null;
 
@@ -11,11 +11,18 @@ declare global {
     __openWorldTest?: {
       startNew: () => void;
       continueSaved: () => void;
-      teleport: (id: DistrictId | 'hub') => void;
-      prepareDistrict: (id: DistrictId) => void;
-      approachEnemy: (id: DistrictId) => void;
-      interact: () => void;
-      damage: (amount: number) => void;
+      travel: (id: string) => void;
+      open: (id: string) => void;
+      closePanel: () => void;
+      place: (x: number, y: number, z: number) => void;
+      grant: (stardust: number) => void;
+      buy: (id: string) => boolean;
+      scan: () => boolean;
+      reroll: () => void;
+      startTrial: (id: string) => boolean;
+      abortTrial: () => void;
+      trialGates: (id: string) => Array<{ x: number; y: number; z: number }>;
+      dismissAchievement: () => void;
       snapshot: () => Record<string, unknown>;
     };
   }
@@ -30,11 +37,18 @@ export function startOpenWorld(canvas: HTMLCanvasElement, callbacks: OpenWorldCa
     window.__openWorldTest = {
       startNew: () => session?.startNew(),
       continueSaved: () => session?.continueSaved(),
-      teleport: (id) => session?.debugTeleport(id),
-      prepareDistrict: (id) => session?.debugPrepareDistrict(id),
-      approachEnemy: (id) => session?.debugApproachEnemy(id),
-      interact: () => session?.action('interact'),
-      damage: (amount) => session?.debugDamage(amount),
+      travel: (id) => session?.debugTravel(id),
+      open: (id) => session?.openEntity(id),
+      closePanel: () => session?.closePanel(),
+      place: (x, y, z) => session?.debugPlace(x, y, z),
+      grant: (stardust) => session?.debugGrant(stardust),
+      buy: (id) => session?.buyUpgrade(id as never) ?? false,
+      scan: () => session?.triggerScan() ?? false,
+      reroll: () => session?.rerollCommission(),
+      startTrial: (id) => session?.startTrial(id) ?? false,
+      abortTrial: () => session?.abortTrial(),
+      trialGates: (id) => session?.debugTrialGates(id) ?? [],
+      dismissAchievement: () => session?.dismissAchievement(),
       snapshot: () => session?.getDebugSnapshot() ?? {},
     };
   }

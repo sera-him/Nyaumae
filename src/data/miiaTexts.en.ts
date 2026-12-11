@@ -107,19 +107,6 @@ The doctor looks up at the clock. I look too. The second hand is moving. I watch
 
 export const miiaWishEn = `My wish is to develop artificial intelligence — with top-tier algorithms, to provide high-quality services for everyone`;
 
-export const miiaAgiLandEn = [
-  { level: 'First layer: material & capability guarantee', content: 'AGI provides unlimited resources and solutions. All instrumental behavior (work, competition, problem-solving) is fully outsourced. FSIQ, origin, wealth — every attribute that once ranked humans — collapses in value to "personal preference data".' },
-  { level: 'Second layer: the purification of behavior', content: 'All human activity degenerates into self-stimulation. Solving IMO problems, memorizing timetables, painting, socializing, even violence — all become equal neural discharge patterns: no hierarchy, no utilitarian purpose.' },
-  { level: 'Third layer: the privatization of perception', content: 'AGI builds an independent sensory bubble for each individual. Your behavior exists only in your world. Others\' behavior, if it doesn\'t match yours, is transparent to you — muted, traceless. The receptors for exclusion, boredom and harm are technically deleted.' },
-  { level: 'Final definition', content: 'This is a set of countless non-interfering private playgrounds, underpinned by AGI. The only right humans retain — and the only real behavior — is choosing which kind of stimming to enter. Beyond that, all is silent, and no one disturbs anyone.' },
-];
-
-export const miiaAgiPoemEn = `AGI is coming, AGI is coming,
-The volume-king is gone,
-tourist is still above me,
-But does it matter? It doesn't
-— would you care whether someone else memorizes their timetable more accurately than you?`;
-
 export const lilaAnalysisEn = [
   `A girl posts on SNS looking for someone to live with — any gender — but requires them to tolerate her mechanical behavior. Her post is a bit long; everything else is all story, no requirements. (Her behavior is normal and taken for granted to her, not dissociation/depression/CPTSD/catatonia/...)`,
   `If she wrote this herself, then none of the following questions can be explained. There is only one possibility.`,

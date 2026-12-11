@@ -4,7 +4,7 @@
 
 import type { Board, Position, Player, Piece, PieceType } from './types';
 import {
-  BOARD_SIZE, CANNOT_CAPTURE, IMMOBILE_PIECES,
+  BOARD_SIZE, CANNOT_CAPTURE, CRITICAL_PIECES, IMMOBILE_PIECES,
 } from './types';
 import {
   inBounds, getPiece, isEmptyOrExtra, isEmpty,
@@ -34,7 +34,7 @@ function canEatAt(board: Board, pos: Position, player: Player, eaterType: PieceT
   if (target.owner === player) return false;
   if (CANNOT_CAPTURE.includes(eaterType)) return false;
   if (eaterType === 'T' && target.type !== 'M') return false;
-  if (eaterType === 'S' && (target.type === 'K' || target.type === 'G')) return false;
+  if (eaterType === 'S' && CRITICAL_PIECES.includes(target.type)) return false;
   return true;
 }
 
@@ -55,8 +55,8 @@ function slideMovesSep(
         if (target.owner !== player) {
           // 猫只能吃老鼠
           if (pieceType === 'T' && target.type !== 'M') break;
-          // 星舰不能吃关键棋子
-          if (pieceType === 'S' && (target.type === 'K' || target.type === 'G')) break;
+          // 星舰不能吃关键棋子（K/G/U/S）
+          if (pieceType === 'S' && CRITICAL_PIECES.includes(target.type)) break;
           if (!CANNOT_CAPTURE.includes(pieceType)) {
             captures.push(to);
           }
@@ -237,15 +237,11 @@ function mouseMovesSep(
 
   // 面板老鼠阶梯：1层马步只能走一个日字；2层斜线≤2、直线≤2；3层斜线≤1、直线≤1；
   // 4层无法马步、无法斜线；5层无法移动；6层不可吃子；7层失去被吃后继承毒；8层被移除。
-  // 马步：4 层起禁用
+  // 马步：4 层起禁用；1～3 层只能走一个日字（8 个方向任选其一，只走 1 步）
   if (poisonCount < 4) {
-    for (let ki = 0; ki < KNIGHT_MOVES.length; ki++) {
-      const [dr, dc] = KNIGHT_MOVES[ki];
-      if (poisonCount >= 1) {
-        // 中毒1级后马步只能走1个特定方向
-        if (dr !== KNIGHT_MOVES[0][0] || dc !== KNIGHT_MOVES[0][1]) continue;
-      }
-      for (let i = 1; i < BOARD_SIZE; i++) {
+    const maxKnightSteps = poisonCount >= 1 ? 1 : BOARD_SIZE;
+    for (const [dr, dc] of KNIGHT_MOVES) {
+      for (let i = 1; i <= maxKnightSteps; i++) {
         const to = { row: pos.row + dr * i, col: pos.col + dc * i };
         if (!inBounds(to)) break;
         const target = getPiece(board, to);
@@ -373,7 +369,7 @@ function cannonMovesSep(board: Board, pos: Position, player: Player): SeparatedM
       moves.push(to);
     }
 
-    // 吃子：沿直线方向，遇到的第一个任意棋子为炮架（不限距离），
+    // 吃子：炮架必须位于自身相邻的 4 格（上下左右）且在炮与目标之间；
     // 跳过炮架后遇到的第一个敌方棋子可被吃
     let foundMount = false;
     for (let i = 1; i < BOARD_SIZE; i++) {
@@ -381,7 +377,8 @@ function cannonMovesSep(board: Board, pos: Position, player: Player): SeparatedM
       if (!inBounds(to)) break;
       const target = getPiece(board, to);
       if (target && !foundMount) {
-        // 遇到的第一个棋子 = 炮架（任何人任意距离）
+        // 炮架必须在相邻 4 格；更远的第一个棋子不能当炮架
+        if (i !== 1) break;
         foundMount = true;
         continue;
       }
@@ -575,9 +572,27 @@ function ostrichMovesSep(board: Board, pos: Position, player: Player): Separated
   return slideMovesSep(board, pos, player, 'O', ALL_8_DIRS);
 }
 
-/** G — 猫娘：8方向各1格 */
-function catgirlMovesSep(board: Board, pos: Position, player: Player): SeparatedMoves {
-  return kingMovesSep(board, pos, player);
+/** G — 猫娘：王 + 猫。未中毒时同时拥有 8 方向 1 格和猫的 5×5 走法；
+ *  中毒 1 层起失去猫能力，只能像王走 8 方向 1 格。 */
+function catgirlMovesSep(
+  board: Board, pos: Position, player: Player, poisonCount: number,
+): SeparatedMoves {
+  const king = kingMovesSep(board, pos, player);
+  if (poisonCount >= 1) return king;
+
+  const cat = tigerMovesSep(board, pos, player);
+  const moves: Position[] = [];
+  const captures: Position[] = [];
+  const seen = new Set<string>();
+  for (const [isCapture, list] of [[false, king.moves], [true, king.captures], [false, cat.moves], [true, cat.captures]] as const) {
+    for (const to of list) {
+      const key = `${isCapture ? 'c' : 'm'}:${to.row},${to.col}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      (isCapture ? captures : moves).push(to);
+    }
+  }
+  return { moves, captures };
 }
 
 // ---- 工具：中毒移动限制过滤 ----
@@ -763,7 +778,7 @@ export function getRawMoves(
     case 'U': sep = spacemanMovesSep(board, pos); break;
     case 'S': sep = starshipMovesSep(board, pos, player); break;
     case 'O': sep = ostrichMovesSep(board, pos, player); break;
-    case 'G': sep = catgirlMovesSep(board, pos, player); break;
+    case 'G': sep = catgirlMovesSep(board, pos, player, poisonCount); break;
   }
 
   return filterMovesByPoison(board, pos, piece, poisonCount, mergeSep(sep));

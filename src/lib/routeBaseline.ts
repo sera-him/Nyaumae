@@ -507,6 +507,13 @@ export const ROUTE_MANIFEST: RouteEntry[] = [
     theme: 'other',
     imageAssets: [],
   },
+  {
+    path: '/ocr',
+    title: '手写识别',
+    description: '上传手写汉字采集纸，在本机浏览器里逐格识别 20×15 个手写字',
+    theme: 'other',
+    imageAssets: [],
+  },
   // ── 纯重定向 / 兼容别名：无独立页面，仅作清单交叉校验登记 ──
   {
     path: '/world',

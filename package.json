@@ -18,7 +18,7 @@
     "nctb:freeze": "node --experimental-strip-types scripts/nctb/freeze-item.ts",
     "test:conversation": "node --experimental-strip-types --experimental-specifier-resolution=node scripts/conversation-smoke.mjs",
     "test:site": "node scripts/site-smoke.mjs",
-    "test:unit": "node --test --experimental-strip-types --experimental-specifier-resolution=node --import ./tests/ts-resolve-hooks.mjs tests/unit.test.mjs tests/core.test.mjs tests/dead-code.test.mjs tests/chess-confirmed-rules.test.mjs tests/chess-regression.test.mjs tests/ttt-regression.test.mjs tests/box-regression.test.mjs tests/fix-chat.test.mjs tests/fix-engine.test.mjs tests/fix-model.test.mjs tests/fix-store.test.mjs",
+    "test:unit": "node --test --experimental-strip-types --experimental-specifier-resolution=node --import ./tests/ts-resolve-hooks.mjs tests/unit.test.mjs tests/core.test.mjs tests/content-guide.test.mjs tests/interaction-features.test.mjs tests/reach-finish.test.mjs tests/dead-code.test.mjs tests/chess-confirmed-rules.test.mjs tests/chess-regression.test.mjs tests/chess-rule-text-alignment.test.mjs tests/chess-record-edit.test.mjs tests/ttt-regression.test.mjs tests/box-regression.test.mjs tests/ai-difficulty.test.mjs tests/fix-chat.test.mjs tests/fix-engine.test.mjs tests/fix-model.test.mjs tests/fix-store.test.mjs tests/media-manifest.test.mjs tests/open-world-gameplay.test.mjs",
     "test:e2e": "node scripts/site-smoke.mjs",
     "check:budget": "node scripts/check-budget.mjs",
     "content:report": "node --experimental-strip-types scripts/content-gap-report.ts",

@@ -50,6 +50,28 @@
 .site-search-full-page svg,
 .aurora-state__actions [data-action='retry'] svg { width: .9rem; height: .9rem; }
 
+.site-search-group-filters { display: flex; gap: .35rem; overflow-x: auto; margin: 0 1rem .45rem; padding: .2rem 0 .35rem; scrollbar-width: thin; }
+.site-search-group-filters button { display: inline-flex; align-items: center; gap: .35rem; flex: none; padding: .35rem .55rem; border: 1px solid color-mix(in srgb,var(--aurora-violet) 16%,transparent); border-radius: 999px; color: var(--aurora-text-muted); background: transparent; font-size: .66rem; cursor: pointer; }
+.site-search-group-filters button span { color: inherit; font: 600 .6rem/1 'JetBrains Mono',monospace; opacity: .75; }
+.site-search-group-filters button[aria-pressed='true'] { border-color: color-mix(in srgb,var(--aurora-cyan) 40%,transparent); color: var(--aurora-cyan); background: color-mix(in srgb,var(--aurora-cyan) 9%,transparent); }
+.site-search-feature-discovery { margin-bottom: 1.1rem; }
+.site-search-feature-discovery > header { display: grid; gap: .15rem; margin-bottom: .6rem; }
+.site-search-feature-discovery > header strong { color: var(--aurora-text); font-size: .76rem; }
+.site-search-feature-discovery > header span { color: var(--aurora-text-muted); font-size: .62rem; }
+.site-search-feature-discovery > div { display: grid; gap: .4rem; }
+.site-search-feature-discovery button { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .65rem; width: 100%; padding: .65rem .7rem; border: 1px solid color-mix(in srgb,var(--aurora-violet) 14%,transparent); border-radius: .7rem; color: var(--aurora-text-secondary); background: color-mix(in srgb,var(--aurora-bg-soft) 58%,transparent); text-align: left; cursor: pointer; }
+.site-search-feature-discovery button:hover,.site-search-feature-discovery button:focus-visible { border-color: color-mix(in srgb,var(--aurora-cyan) 36%,transparent); background: color-mix(in srgb,var(--aurora-cyan) 6%,transparent); }
+.site-search-feature-discovery button > svg { width: 17px; color: var(--aurora-cyan); }
+.site-search-feature-discovery button > svg:last-child { width: 13px; color: var(--aurora-text-muted); }
+.site-search-feature-discovery button > span { display: grid; gap: .15rem; }
+.site-search-feature-discovery button strong { color: var(--aurora-text); font-size: .72rem; }
+.site-search-feature-discovery button small { color: var(--aurora-text-muted); font-size: .61rem; line-height: 1.45; }
+.site-search-popular-title { margin-top: 1rem; }
+.site-search-empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: 0 1rem 1rem; }
+.site-search-empty-actions button { display: inline-flex; align-items: center; gap: .35rem; padding: .48rem .65rem; border: 1px solid color-mix(in srgb,var(--aurora-violet) 20%,transparent); border-radius: .65rem; color: var(--aurora-text-secondary); background: transparent; font-size: .68rem; cursor: pointer; }
+.site-search-empty-actions button:last-child { color: var(--aurora-cyan); }
+.site-search-empty-actions svg { width: 13px; height: 13px; }
+
 .full-search-session-state {
   margin-bottom: .9rem;
   padding: .65rem .8rem;
@@ -228,4 +250,40 @@
 
 @media (prefers-reduced-motion: reduce) {
   .story-chapter-drawer { scroll-behavior: auto; }
+}
+
+/* Keep the complete search workflow reachable on short and mobile viewports. */
+.site-search-overlay {
+  padding-top: clamp(1rem, 12vh, 9rem);
+  overscroll-behavior: contain;
+}
+.site-search-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 2rem);
+}
+.site-search-panel > :not(.site-search-results) { flex: none; }
+.site-search-results {
+  min-height: 0;
+  flex: 1 1 auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 640px) {
+  .site-search-overlay {
+    padding:
+      max(.75rem, env(safe-area-inset-top))
+      max(.75rem, env(safe-area-inset-right))
+      max(.75rem, env(safe-area-inset-bottom))
+      max(.75rem, env(safe-area-inset-left));
+  }
+  .site-search-panel {
+    width: 100%;
+    max-width: 36rem;
+    max-height: calc(100svh - 1.5rem);
+    margin-inline: 0;
+  }
+  .site-search-results { max-height: none; }
+  .site-search-panel input { font-size: 16px; }
 }

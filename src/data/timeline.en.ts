@@ -5,7 +5,7 @@ export const timelineEventsEn: TimelineEvent[] = [
   {
     year: '2016',
     title: 'Key proof',
-    desc: 'Zhao Zhao completes the non-constructive proof of QuaAGI and receives substantial resources',
+    desc: 'Zhao Zhao completes the non-constructive proof of Quantum AGI (QuaAGI) and receives substantial resources',
   },
   {
     year: '2017',
@@ -35,7 +35,7 @@ export const timelineEventsEn: TimelineEvent[] = [
   {
     year: '2025',
     title: "M/I/As' World",
-    desc: 'Star Realm Pavilion. Miya, Amiya, Mia, Miia and mia³ — five "selves" from different points in time share one spacetime',
+    desc: 'Star Realm Pavilion. Miya, Amiya, Mia, Miia and mia³ — five distinct individuals share one spacetime',
   },
   {
     year: '2026',

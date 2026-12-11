@@ -3,29 +3,31 @@ import { L } from '@/lib/translations/manual';
 import { getLocale } from '@/lib/i18n';
 
 import { Link, useNavigate } from 'react-router';
-import { ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Gamepad2, Globe2, History, MessageCircleMore, Search, Sigma, Sparkles, Users } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Gamepad2, Globe2, History, MessageCircleMore, Pause, Play, Search, Sigma, Sparkles, Users } from 'lucide-react';
 import { useMotionActivity } from '@/hooks/useMotionActivity';
 import { readLastViewed } from '@/lib/lastViewed';
 import { NAVIGATION_GROUPS } from '@/lib/routeManifest';
 import ResponsiveImage, { PORTAL_IMAGE_WIDTHS, THUMBNAIL_IMAGE_WIDTHS } from '@/components/ResponsiveImage';
+import AmbientVideo from '@/components/AmbientMedia';
 import { writeStorageValue } from '@/lib/browserStorage';
+import NewReaderGuide from '@/components/NewReaderGuide';
 import './PortalAurora.css';
 
 const slidesZh = [
-  { src: '/1.jpg', alt: '气球与糖果屋', title: '气球与糖果屋' },
+  { src: '/1.webp', alt: '气球与糖果屋', title: '气球与糖果屋' },
   { src: '/1-generated.png', alt: '数学世界', title: '数学世界' },
-  { src: '/2.jpg', alt: '公式与主页的庭院', title: '公式与主页的庭院' },
-  { src: '/2-time-nodes.png', alt: '五个时间节点', title: '五个时间节点' },
-  { src: '/3.jpg', alt: '云朵落进玉桂狗的房间', title: '云朵落进玉桂狗的房间' },
+  { src: '/2.webp', alt: '公式与主页的庭院', title: '公式与主页的庭院' },
+  { src: '/2-time-nodes.png', alt: '星界馆的五位角色', title: '星界馆的五位角色' },
+  { src: '/3.webp', alt: '云朵落进玉桂狗的房间', title: '云朵落进玉桂狗的房间' },
   { src: '/3-generated.png', alt: '六个世界入口', title: '六个世界入口' },
 ];
 
 const slidesEn = [
-  { src: '/1.jpg', alt: 'Balloons and the Candy House', title: 'Balloons and the Candy House' },
+  { src: '/1.webp', alt: 'Balloons and the Candy House', title: 'Balloons and the Candy House' },
   { src: '/1-generated.png', alt: 'Math World', title: 'Math World' },
-  { src: '/2.jpg', alt: 'The Courtyard of Formulas and the Home Page', title: 'The Courtyard of Formulas and the Home Page' },
-  { src: '/2-time-nodes.png', alt: 'Five Time Nodes', title: 'Five Time Nodes' },
-  { src: '/3.jpg', alt: 'Clouds Drift into Cinnamoroll’s Room', title: 'Clouds Drift into Cinnamoroll’s Room' },
+  { src: '/2.webp', alt: 'The Courtyard of Formulas and the Home Page', title: 'The Courtyard of Formulas and the Home Page' },
+  { src: '/2-time-nodes.png', alt: 'Five Characters in Star Hall', title: 'Five Characters in Star Hall' },
+  { src: '/3.webp', alt: 'Clouds Drift into Cinnamoroll’s Room', title: 'Clouds Drift into Cinnamoroll’s Room' },
   { src: '/3-generated.png', alt: 'Six World Entrances', title: 'Six World Entrances' },
 ];
 
@@ -54,7 +56,7 @@ const commandExamplesEn = ['Open the chapter where Xiaohe first appears', 'Map t
 const NAVIGATION_GROUP_EN: Record<string, { label: string; caption: string; description: string }> = {
   miia: { label: 'Miia', caption: 'MIIA', description: 'Miia’s world, math notes & poetry' },
   world: { label: 'World', caption: 'WORLD', description: 'Settings, history, organizations & the future line' },
-  stories: { label: 'Stories', caption: 'STORIES', description: 'Five story worlds & the full reading directory' },
+  stories: { label: 'Stories', caption: 'STORIES', description: 'The complete story collection & reading directory' },
   characters: { label: 'Characters', caption: 'CHARACTERS', description: 'Character profiles, relationships & faction filters' },
   math: { label: 'Math', caption: 'MATH', description: 'FSIII, FLA & height-weight models' },
   playground: { label: 'Playground', caption: 'PLAYGROUND', description: 'Playable games & Scratch works' },
@@ -188,10 +190,11 @@ export default function Portal() {
   const [slide, setSlide] = useState(0);
   const [carouselHovered, setCarouselHovered] = useState(false);
   const [carouselFocused, setCarouselFocused] = useState(false);
+  const [carouselUserPaused, setCarouselUserPaused] = useState(false);
   const [timerReset, setTimerReset] = useState(0);
   const [lastViewed] = useState(() => (typeof window === 'undefined' ? null : readLastViewed()));
   const { ref: carouselRef, isMotionActive: carouselMotionActive } = useMotionActivity<HTMLDivElement>('240px 0px');
-  const carouselPaused = carouselHovered || carouselFocused || !carouselMotionActive;
+  const carouselPaused = carouselUserPaused || carouselHovered || carouselFocused || !carouselMotionActive;
   const _en = getLocale() === 'en';
   const slides = _en ? slidesEn : slidesZh;
   const slideMetadata = _en ? slideMetadataEn : slideMetadataZh;
@@ -199,6 +202,9 @@ export default function Portal() {
 
   const go = useCallback((next: number) => {
     setSlide((next + slides.length) % slides.length);
+    // Manual selection is an explicit reading intent: stop rotation until the
+    // visitor deliberately resumes it with the playback control.
+    setCarouselUserPaused(true);
     setTimerReset((current) => current + 1);
   }, [slides.length]);
 
@@ -255,6 +261,15 @@ export default function Portal() {
     <div className="portal-aurora">
       <section className="portal-hero" data-motion-loop data-motion-kind="ambient">
         <div className="portal-hero-bg" />
+        <AmbientVideo
+          src="/media/home/portal-ambient.mp4"
+          poster="/media/home/portal-ambient-poster.webp"
+          alt={L("深紫近黑的数字故事宇宙，青色与暖金色光点缓慢呼吸并连接成网络")}
+          className="portal-hero-video"
+          imgClassName="portal-hero-video-media"
+          priority
+          rootMargin="0px"
+        />
         <div className="portal-hero-refraction" aria-hidden="true" />
         <NeuralParticles />
         <p className="portal-particle-hint">{L("✦ 移动指针唤醒星尘 · 点击生成新粒子")}</p>
@@ -287,10 +302,12 @@ export default function Portal() {
         <div className="portal-activity-grid">
           <Link to={lastViewedTarget} className="portal-activity-card portal-activity-resume"><History /><span><small>CONTINUE / LAST VIEWED</small><strong>{L("上次在看")}</strong><em>{lastViewedDescription}</em></span><ArrowRight /></Link>
           <Link to="/world/settings" className="portal-activity-card portal-activity-world"><Globe2 /><span><small>WORLD LORE / CANON</small><strong>{L("世界观")}</strong><em>{L("从地点、规则、组织和时间线，找到这座世界的坐标。")}</em></span><ArrowRight /></Link>
-          <Link to="/stories" className="portal-activity-card portal-activity-story"><BookOpen /><span><small>STORY DIRECTORY / READ</small><strong>{L("故事")}</strong><em>{L("打开故事目录，选择一个宇宙和一段章节开始阅读。")}</em></span><ArrowRight /></Link>
+          <Link to="/stories" className="portal-activity-card portal-activity-story"><BookOpen /><span><small>STORY DIRECTORY / READ</small><strong>{L("故事")}</strong><em>{L("打开故事目录，选择一部作品和一段章节开始阅读。")}</em></span><ArrowRight /></Link>
           <Link to="/characters" className="portal-activity-card portal-activity-character"><Users /><span><small>CHARACTER NETWORK / MEET</small><strong>{L("角色")}</strong><em>{L("从人物档案、阵营和关系网，认识每一次相遇。")}</em></span><ArrowRight /></Link>
         </div>
       </section>
+
+      {!_en && <NewReaderGuide />}
 
       <section className="portal-section portal-visions">
         <div className="portal-section-head"><div><p>02 / VISUAL ARCHIVE</p><h2>{L("世界的六个切面")}</h2></div><span>{L("在时间、角色与规则之间，图像是通往宇宙的第一道门。")}</span></div>
@@ -311,7 +328,20 @@ export default function Portal() {
           </figcaption>
         </figure>
         <div className="portal-archive-divider" aria-hidden="true"><span>SIX PERSPECTIVES</span><span>01 — 06</span></div>
-        <div
+        <div className="portal-carousel-frame">
+          <button
+            type="button"
+            className="portal-autoplay-toggle"
+            data-motion-click="none"
+            onClick={() => setCarouselUserPaused((paused) => !paused)}
+            aria-controls="portal-archive-slide"
+            aria-pressed={carouselUserPaused}
+            aria-label={carouselUserPaused ? (_en ? 'Resume automatic rotation' : '恢复自动轮播') : (_en ? 'Pause automatic rotation' : '暂停自动轮播')}
+            title={carouselUserPaused ? (_en ? 'Resume automatic rotation' : '恢复自动轮播') : (_en ? 'Pause automatic rotation' : '暂停自动轮播')}
+          >
+            {carouselUserPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+          </button>
+          <div
           ref={carouselRef}
           className="portal-carousel-shell"
           role="region"
@@ -354,31 +384,15 @@ export default function Portal() {
                 aria-hidden="true"
               />
             )}
-            {carouselMotionActive && (() => {
-              const prevSlide = slides[(slide - 1 + slides.length) % slides.length];
-              if (prevSlide.src === slides[slide].src || prevSlide.src === nextSlide.src) return null;
-              return (
-                <ResponsiveImage
-                  key={`preload-prev-${prevSlide.src}`}
-                  src={prevSlide.src}
-                  alt=""
-                  widths={PORTAL_IMAGE_WIDTHS}
-                  sizes="(max-width: 640px) calc(100vw - 32px), 1180px"
-                  loading="eager"
-                  fetchPriority="low"
-                  pictureClassName="portal-carousel-preload"
-                  aria-hidden="true"
-                />
-              );
-            })()}
-            <div className="portal-carousel-shade" />
-            <div className="portal-caption" aria-live="polite"><p>VISUAL ARCHIVE {String(slide + 1).padStart(2, '0')}</p><h3>{slides[slide].title}</h3><div className="portal-slide-meta"><span>{slideMetadata[slide].location}</span><span>{slideMetadata[slide].time}</span><span>{slideMetadata[slide].region}</span></div></div>
+            <div className="portal-carousel-shade" aria-hidden="true" />
+            <div className="portal-caption" aria-live={carouselPaused ? 'polite' : 'off'}><p>VISUAL ARCHIVE {String(slide + 1).padStart(2, '0')}</p><h3>{slides[slide].title}</h3><div className="portal-slide-meta"><span>{slideMetadata[slide].location}</span><span>{slideMetadata[slide].time}</span><span>{slideMetadata[slide].region}</span></div></div>
             <div className="portal-count"><strong>{String(slide + 1).padStart(2, '0')}</strong><span>/ 06</span></div>
             <button type="button" className="portal-arrow portal-prev" data-motion-click="none" onClick={() => go(slide - 1)} aria-controls="portal-archive-slide" aria-label={L(`上一张：${slides[(slide - 1 + slides.length) % slides.length].title}`)}><ArrowLeft aria-hidden="true" /></button>
             <button type="button" className="portal-arrow portal-next" data-motion-click="none" onClick={() => go(slide + 1)} aria-controls="portal-archive-slide" aria-label={L(`下一张：${slides[(slide + 1) % slides.length].title}`)}><ArrowRight aria-hidden="true" /></button>
           </div>
           <div className="portal-thumbs" role="group" aria-label={L("选择视觉档案")}>{slides.map((item, index) => <button key={item.src} type="button" className={index === slide ? 'active' : ''} onClick={() => go(index)} aria-label={L(`查看第 ${index + 1} 张：${item.alt}`)} aria-controls="portal-archive-slide" aria-pressed={index === slide} aria-current={index === slide ? 'true' : undefined}><ResponsiveImage src={item.src} alt="" widths={THUMBNAIL_IMAGE_WIDTHS} sizes="(max-width: 640px) 30vw, 180px" loading="lazy" /><span>{String(index + 1).padStart(2, '0')}</span></button>)}</div>
           <span className="portal-carousel-status" aria-live="polite">{carouselPaused ? (_en ? 'Auto-play paused' : '自动轮播已暂停') : (_en ? 'Auto-play playing' : '自动轮播播放中')}</span>
+          </div>
         </div>
       </section>
 

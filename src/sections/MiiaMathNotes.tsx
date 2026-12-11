@@ -5,6 +5,8 @@ import { motion, useInView } from 'framer-motion';
 import { BookOpenText, Eraser } from 'lucide-react';
 import { theoremFragments } from '@/data/extraStories';
 import { theoremFragmentsEn } from '@/data/extraStories.en';
+import { mathFormulas } from '@/data/fragments';
+import { mathFormulasEn } from '@/data/fragments.en';
 import { semanticHighlightProse } from '@/lib/semanticHighlight';
 import { getLocale } from '@/lib/i18n';
 import {
@@ -360,6 +362,7 @@ export default function MiiaMathNotes() {
   const highlights = _en ? miiaMathHighlightsEn : highlightsZh;
   const redMarks = _en ? miiaMathRedMarksEn : redMarksZh;
   const theoremText = _en ? theoremFragmentsEn : theoremFragments;
+  const formulas = _en ? mathFormulasEn : mathFormulas;
 
   return (
     <section id="miia-math-notes" className="miia-subpage miia-math-page py-20 px-4 sm:px-6 bg-[var(--aurora-brand-bg-deep)] relative overflow-hidden">
@@ -506,6 +509,21 @@ export default function MiiaMathNotes() {
           <div className="space-y-4 text-sm text-[var(--aurora-brand-stone)] leading-relaxed whitespace-pre-wrap" style={{ fontFamily: '"ZCOOL KuaiLe", "Ma Shan Zheng", cursive' }}>
             {theoremText.split('\n\n').map((para, i) => (
               <p key={i}>{semanticHighlightProse(para)}</p>
+            ))}
+          </div>
+        </div>
+
+        {/* 身高-体重模型的十条公式；搜索里的「数学公式」也指向这里 */}
+        <div className="max-w-3xl mx-auto mt-10 rounded-lg p-6 sm:p-8 shadow-xl" style={{ backgroundColor: '#faf6ed' }}>
+          <h3 className="text-lg font-bold text-[var(--aurora-brand-stone)] mb-4 flex items-center gap-2">
+            <BookOpenText className="w-5 h-5 text-violet-600" />
+            {L("公式")}</h3>
+          <div className="space-y-2">
+            {formulas.map((item) => (
+              <div key={item.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-violet-900/10 pb-2">
+                <span className="text-xs font-semibold text-[var(--aurora-brand-stone)]">{item.name}</span>
+                <code className="font-mono text-xs text-violet-700 break-all">{item.formula}</code>
+              </div>
             ))}
           </div>
         </div>

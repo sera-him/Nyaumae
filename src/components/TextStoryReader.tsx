@@ -16,6 +16,7 @@ import { useReadingPreferences } from '@/hooks/useReadingPreferences';
 import { useKeepActiveEntryVisible } from '@/hooks/useKeepActiveEntryVisible';
 import { useLocale } from '@/hooks/useLocale';
 import { recordReadingProgress } from '@/lib/readingState';
+import { RelatedContentLinks, StoryReaderGuide } from '@/components/StoryGuide';
 
 interface TextStoryPart {
   title: string;
@@ -415,6 +416,8 @@ export default function TextStoryReader({ story }: TextStoryReaderProps) {
           {story.subtitle && <p>{story.subtitle}</p>}
         </motion.div>
 
+        {!englishReader && <StoryReaderGuide storyId={story.id} defaultOpen={validPartIndex === 0 && validChapterIndex === 0} />}
+
         <details className="story-reader-directory story-reader-directory--mobile">
           <summary><ListTree aria-hidden="true" />{L("章节目录")}<span>{validPartIndex + 1}.{validChapterIndex + 1}</span></summary>
           <div className="story-reader-directory-collapse">
@@ -484,6 +487,8 @@ export default function TextStoryReader({ story }: TextStoryReaderProps) {
               </button>
             )}
           </nav>
+
+          {!englishReader && !hasNextChapter && <RelatedContentLinks storyId={story.id} />}
           </div>
         </div>
       </div>

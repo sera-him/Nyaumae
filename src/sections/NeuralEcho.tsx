@@ -1,10 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { L } from '@/lib/translations/manual';
 import { getLocale } from '@/lib/i18n';
 
 import { Check, Copy, Info, Leaf, RotateCcw, Sparkles } from 'lucide-react';
 import './NeuralEcho.css';
 import { confirmAction } from '@/lib/confirmAction';
+import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
+import { chooseNeuralEchoMove } from '@/game/neuralEcho/ai';
+import { applyGrowth as applyEchoGrowth } from '@/game/neuralEcho/engine';
+import { DEFAULT_AI_DIFFICULTY, type AiDifficultyLevel } from '@/game/ai/difficulty';
 
 type Player = 'A' | 'B';
 
@@ -100,6 +104,8 @@ export default function NeuralEcho() {
   const [lastPattern, setLastPattern] = useState<Record<Player, number[]>>({ A: [0, 2], B: [0, 2] });
   const [notice, setNotice] = useState('点击发光的枝梢，安排下一次三叉生长。');
   const [showRules, setShowRules] = useState(false);
+  const [opponent, setOpponent] = useState<'human' | 'ai'>('ai');
+  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
 
   const finished = turnIndex >= 64;
   const round = Math.min(32, Math.floor(turnIndex / 2) + 1);
@@ -112,6 +118,34 @@ export default function NeuralEcho() {
     B: branches.filter((branch) => branch.owner === 'B' && branch.active).length,
   };
   const scores = { A: scoreOf(branches, 'A'), B: scoreOf(branches, 'B') };
+  const aiTurn = opponent === 'ai' && player === 'B' && !finished;
+
+  // 紫枝 B 由 AI 接管；它只使用与玩家相同的合法生长/回声规则。
+  useEffect(() => {
+    if (!aiTurn) return undefined;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      const state = { branches, turnIndex, echoes, lastPattern };
+      const choice = chooseNeuralEchoMove(state, 'B', aiLevel);
+      if (!choice) return;
+      const outcome = applyEchoGrowth(state, 'B', choice.move.tipId, choice.move.children, choice.move.usingEcho);
+      setBranches(outcome.state.branches);
+      setTurnIndex(outcome.state.turnIndex);
+      setEchoes(outcome.state.echoes);
+      setLastPattern(outcome.state.lastPattern);
+      setSelectedTip(null);
+      setSelectedChildren([]);
+      setUsingEcho(false);
+      setNotice(outcome.cuts > 0
+        ? `紫枝 AI 生长完成，剪落 ${outcome.cuts} 根青枝。现在轮到青枝 A。`
+        : '紫枝 AI 生长完成。现在轮到青枝 A。');
+    }, 700);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [aiTurn, aiLevel, branches, turnIndex, echoes, lastPattern]);
 
   const candidates = useMemo<Candidate[]>(() => {
     if (!tip) return [];
@@ -138,7 +172,7 @@ export default function NeuralEcho() {
    * 点在小圆点或子枝预览上时仍走原有精确逻辑。
    */
   const handleBoardPointerDown = (event: React.PointerEvent<SVGSVGElement>) => {
-    if (finished) return;
+    if (finished || aiTurn) return;
     const target = event.target as Element | null;
     if (target?.closest('.fractal-preview') || target?.closest('.fractal-tip')) return;
 
@@ -163,7 +197,7 @@ export default function NeuralEcho() {
   };
 
   const selectTip = (branch: Branch) => {
-    if (finished || branch.owner !== player || !branch.active) return;
+    if (finished || aiTurn || branch.owner !== player || !branch.active) return;
     const remainingCapacity = 16 - (activeCounts[player] - 1);
     const allowed = Math.max(0, Math.min(phase.maxTips, remainingCapacity));
     if (allowed < 1) {
@@ -194,6 +228,7 @@ export default function NeuralEcho() {
   };
 
   const toggleEcho = () => {
+    if (aiTurn) return;
     if (echoes[player] <= 0 || !lastPattern[player === 'A' ? 'B' : 'A'].length) return;
     setUsingEcho((value) => !value);
     setSelectedTip(null);
@@ -202,6 +237,7 @@ export default function NeuralEcho() {
   };
 
   const confirmGrowth = () => {
+    if (aiTurn) return;
     if (!tip || candidates.length !== 3) return;
     if (selectedChildren.length < 1) {
       setNotice('请至少保留一个子枝后再确认生长。');
@@ -287,6 +323,32 @@ export default function NeuralEcho() {
         </div>
       </header>
 
+      <div className="fractal-ai-setup" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: '10px 14px', marginBottom: 14, border: '1px solid rgba(255,255,255,.1)', borderRadius: 12, background: 'rgba(10,18,28,.55)' }}>
+        <span style={{ fontSize: 11, color: 'rgba(255,255,255,.55)', letterSpacing: '.08em' }}>{L("对手")}</span>
+        <div style={{ display: 'flex', gap: 6 }}>
+          <button
+            type="button"
+            onClick={() => setOpponent('ai')}
+            style={{ padding: '5px 10px', borderRadius: 7, fontSize: 12, border: '1px solid rgba(255,255,255,.14)', background: opponent === 'ai' ? 'rgba(94,234,212,.18)' : 'rgba(255,255,255,.04)', color: opponent === 'ai' ? '#5eead4' : 'rgba(255,255,255,.7)' }}
+          >
+            {L("人机对战")} · {L("你执青枝")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setOpponent('human')}
+            style={{ padding: '5px 10px', borderRadius: 7, fontSize: 12, border: '1px solid rgba(255,255,255,.14)', background: opponent === 'human' ? 'rgba(240,171,252,.18)' : 'rgba(255,255,255,.04)', color: opponent === 'human' ? '#f0abfc' : 'rgba(255,255,255,.7)' }}
+          >
+            {L("双人同屏")}
+          </button>
+        </div>
+        {opponent === 'ai' && (
+          <div style={{ flex: '1 1 240px', minWidth: 220 }}>
+            <AiDifficultyPicker value={aiLevel} onChange={setAiLevel} label="AI 难度" compact showDescription />
+          </div>
+        )}
+        {aiTurn && <span style={{ fontSize: 11, color: '#f0abfc' }}>{L("紫枝 AI 正在计算生长")}</span>}
+      </div>
+
       <div className="fractal-scoreboard">
         {(['A', 'B'] as Player[]).map((side) => (
           <div key={side} className={`fractal-player-card player-${side.toLowerCase()} ${!finished && player === side ? 'is-active' : ''}`}>
@@ -349,8 +411,8 @@ export default function NeuralEcho() {
       <footer className="fractal-controls">
         <div className="fractal-notice"><span style={{ background: PLAYER_COLOR[player] }} /> {finished ? '点击“再生一局”重新开始。' : notice}</div>
         <div className="fractal-buttons">
-          <button type="button" className={`fractal-echo-button ${usingEcho ? 'is-on' : ''}`} onClick={toggleEcho} disabled={finished || echoes[player] <= 0}><Copy size={15} /> {L("克隆回声 ")}<b>{echoes[player]}</b></button>
-          <button type="button" className="fractal-confirm-button" onClick={confirmGrowth} disabled={!tip || !selectedChildren.length || finished}><Check size={16} /> {L("确认生长")}</button>
+          <button type="button" className={`fractal-echo-button ${usingEcho ? 'is-on' : ''}`} onClick={toggleEcho} disabled={finished || aiTurn || echoes[player] <= 0}><Copy size={15} /> {L("克隆回声 ")}<b>{echoes[player]}</b></button>
+          <button type="button" className="fractal-confirm-button" onClick={confirmGrowth} disabled={!tip || !selectedChildren.length || finished || aiTurn}><Check size={16} /> {L("确认生长")}</button>
         </div>
       </footer>
 

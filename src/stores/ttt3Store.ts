@@ -78,7 +78,7 @@ export const useTTT3Store = create<TTT3Store>((set, get) => ({
   gameState: createInitialState(0, 0),
   phase: 'menu',
   controllerO: 0,
-  controllerX: 0,
+  controllerX: 3,
   activeSkill: null,
   showProfShop: false,
   matthewShiftCells: null,

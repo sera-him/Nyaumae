@@ -1,5 +1,6 @@
 // English mirror of ./chess — same structure, English text.
 import type { ChessPiece } from './chess';
+import { describeInitialBoard, measureInitialBoard } from './chessBoardText';
 
 export const chessPiecesEn: ChessPiece[] = [
   { letter: 'K', name: 'King', move: '1 square in any of 8 directions', eat: '1 square in any of 8 directions', notes: 'Key piece — checkmate loses the game' },
@@ -25,7 +26,7 @@ export const chessPiecesEn: ChessPiece[] = [
   { letter: 'U', name: 'Astronaut', move: 'Any square within a 9×9 range', eat: 'Cannot capture', notes: 'Key piece; Astronaut + all non-key pieces can fuse into a Starship S' },
   { letter: 'S', name: 'Starship', move: 'Any square within a 9×9 range', eat: 'Cannot capture key pieces', notes: 'Each turn may add 1 non-key piece to an empty square in range; key piece' },
   { letter: 'O', name: 'Ostrich', move: 'Any number of squares orthogonally/diagonally', eat: 'Any number of squares orthogonally/diagonally', notes: 'Transformed from the Queen Q; cannot jump; cannot enter any enemy piece\'s attack range' },
-  { letter: 'G', name: 'Catgirl', move: '1 square in 8 directions', eat: '1 square in 8 directions', notes: 'Equivalent to King + Cat. Key piece — checkmate loses the game' },
+  { letter: 'G', name: 'Catgirl', move: '1 square in 8 directions', eat: '1 square in 8 directions', notes: 'Equivalent to King + Cat. Key piece — checkmate loses the game. Exists only while you have an Ostrich O: once the Ostrich is gone she reverts to the King' },
 ];
 
 export const chessBoardLayout = [
@@ -50,11 +51,11 @@ export const chessSpecialRulesEn = [
   },
   {
     title: 'Catgirl rules',
-    content: 'The Queen Q may transform into an Ostrich O before moving.\nOstrich O: any number of squares orthogonally/diagonally, can capture but cannot jump; cannot enter any enemy piece\'s attack range (the Cat has no attack range, so it doesn\'t matter).\nWhen you have an Ostrich, your King automatically becomes a Catgirl G (King + Cat).',
+    content: 'The Queen Q may transform into an Ostrich O before moving.\nOstrich O: any number of squares orthogonally/diagonally, can capture but cannot jump; cannot enter any enemy piece\'s attack range (the Cat has no attack range, so it doesn\'t matter).\nWhen you have an Ostrich, your King automatically becomes a Catgirl G (King + Cat). The Catgirl depends on the Ostrich: the moment the Ostrich disappears — captured, removed by poison, taken by the English exclusion zone, or cleared by the Whale — the Catgirl immediately reverts to the King; the moment an Ostrich appears (Queen transform, Elephant promotion, Starship deployment) the King immediately becomes the Catgirl.',
   },
   {
     title: 'Poison rules',
-    content: 'Poison D: a neutral unit; any piece stepping on it removes the poison and gains 1 poison stack.\nPoison mark: -n (n = poison count). Different pieces get different restrictions when poisoned; color tier drops as poison deepens (white→gray→…).\nEach poison stack reduces the Mouse\'s saturation by 10; at R-1 the color tier drops 2 levels.',
+    content: 'Poison D: a neutral unit; any piece stepping on it removes the poison and gains 1 poison stack.\nPoison mark: -n (n = poison count). Different pieces get different restrictions when poisoned; color tier drops as poison deepens (white→gray→…).',
   },
   {
     title: 'Cheese rules',
@@ -64,4 +65,41 @@ export const chessSpecialRulesEn = [
     title: 'Decipher rules',
     content: 'On any of your action turns, as long as your own Rocket lies within the movement range of at least two of your Antennas on the board, you may decipher (costs one action).\nSequence: the first action triggers deciphering; the opponent takes their second action normally, then immediately takes their fourth action; the decipherer executes their third action; normal order resumes afterward.\nLogic order: third action first, then fourth. If it cannot be satisfied, the game ends in a draw.',
   },
+  {
+    title: 'Record and board editing rules',
+    content: 'Coordinates: columns A–L left to right, rows 1–12 top to bottom (A1 is Black\'s top-left corner). Piece codes: White uppercase, Black lowercase; D is poison; CY/CO/CB/CP/CK are cheese.\nBoard editing (available at any time, costs no turn, undoable): 【INC L11 R】 places a white Rook on an empty square; 【DEC C4 C】 removes the white Cannon on C4; 【CLR】 clears the board; 【STK L11 2】 sets poison stacks; 【SWP L11 C4】 swaps two squares; 【TURN W】 sets the side to move.\nGame actions are recorded automatically: 【MOV】【CAP】 move/capture (append the promotion code); 【TRF sq O】 Queen to Ostrich, 【TRF sq Q】 Ostrich back to Queen, 【TRF sq S】 Astronaut assembles into Starship; 【PSN】 poison, 【CHS】 craft cheese, 【SAC】 sacrifice, 【BOM】 Witch self-destruct; 【THR antenna from to】 Antenna throw; 【DEP starship target piece】 Starship deployment; 【CRY W】 start deciphering.\nA whole record can be pasted back and replayed from the initial position in order; replay stops at the first illegal command.',
+  },
 ];
+
+// Starting position as searchable text — same generator as the Chinese side,
+// driven by this file's own chessBoardLayout (data/chessBoardText.ts).
+export const chessInitialPositionTextEn: string = (() => {
+  const rows = describeInitialBoard(chessBoardLayout, chessPiecesEn, {
+    emptyRow: 'empty row',
+    rowPrefix: (row) => `Row ${row}: `,
+    squareSeparator: ', ',
+    square: ({ side, name, column, row }) => `${column}${row} ${side === 'white' ? 'White' : 'Black'} ${name}`,
+  });
+  const occupancy = measureInitialBoard(chessBoardLayout);
+  const counts = occupancy.perSideCounts;
+  const material = counts
+    ? chessPiecesEn
+        .map((piece) => ({ name: piece.name, count: counts.get(piece.letter.toUpperCase()) ?? 0 }))
+        .filter((entry) => entry.count > 0)
+        .map((entry) => `${entry.name} ${entry.count}`)
+        .join(', ')
+    : '';
+  const total = occupancy.whiteCount + occupancy.blackCount;
+  const sideCounts = occupancy.whiteCount === occupancy.blackCount
+    ? `${occupancy.whiteCount} pieces per side (${total} in total)`
+    : `${occupancy.whiteCount} White and ${occupancy.blackCount} Black pieces (${total} in total)`;
+  const lines = [
+    'Initial position Starting position Initial setup Opening setup Starting board Opening position Standard opening Startboard',
+    `Compound Chess 12×12 starting position: Black occupies rows ${occupancy.blackRows[0]}–${occupancy.blackRows[1]} at the top, White rows ${occupancy.whiteRows[0]}–${occupancy.whiteRows[1]} at the bottom, and the rows in between are empty; ${sideCounts}; White moves first.`,
+    'Coordinates: columns A–L left to right, rows 1–12 top to bottom; A1 is Black\'s top-left corner and L12 White\'s bottom-right corner. Piece codes: White uppercase, Black lowercase.',
+    ...rows,
+  ];
+  if (material) lines.push(`Starting material per side: ${material}`);
+  lines.push('Pieces not on the starting board: Ostrich O, Catgirl G, Rocket X, Astronaut U, Starship S, Anti-Witch IW, Anti-Skeleton IZ — they only appear through transformation, promotion, deployment or self-destruction.');
+  return lines.join('\n');
+})();

@@ -170,6 +170,23 @@ const NYAUMAE_TIER_DEFINITIONS: LocalModelTierDefinition[] = [
     ),
   },
   {
+    id: 'nym_v1',
+    label: 'V1',
+    displayName: 'Nyaumae V1',
+    parameters: 4044288,
+    quantizedMemory: '约 15.0 MB',
+    hardware: '桌面浏览器',
+    description: 'Nyaumae V1 · 默认字符级 GPT，4 层、256 隐层，44.7 万字语料上过拟合最轻的一档',
+    deviceModel: 'nyaumae-v1',
+    browserModel: 'nyaumae-v1',
+    browserDownload: '约 15.0 MB',
+    download: bundledWeights(
+      'nyaumae-v1.npz',
+      'nyaumae-gpt',
+      'py scripts/charlstm_serve.py --models-dir public/models/nyaumae-gpt --port 8000',
+    ),
+  },
+  {
     id: 'nym_storyteller_5m',
     label: 'NS 5.0M',
     displayName: 'Nyaumae-Storyteller 5.0M',
@@ -186,6 +203,23 @@ const NYAUMAE_TIER_DEFINITIONS: LocalModelTierDefinition[] = [
       'py scripts/charlstm_serve.py --models-dir public/models/nyaumae-gpt --port 8000',
     ),
   },
+  {
+    id: 'nym_v1_1',
+    label: 'V1.1',
+    displayName: 'Nyaumae V1.1',
+    parameters: 39_840_258,
+    quantizedMemory: '约 147.9 MB',
+    hardware: '桌面浏览器',
+    description: 'Nyaumae V1.1 · 旗舰字符级 GPT，12 层、512 隐层、1024 上下文，本站主线语料训练的默认模型',
+    deviceModel: 'nyaumae-v1.1',
+    browserModel: 'nyaumae-v1.1',
+    browserDownload: '约 147.9 MB',
+    download: bundledWeights(
+      'nyaumae-v1.1.npz',
+      'nyaumae-gpt',
+      'py scripts/charlstm_serve.py --models-dir public/models/nyaumae-gpt --port 8000',
+    ),
+  },
 ];
 
 export const LOCAL_MODEL_TIERS: LocalModelTier[] = [
@@ -198,8 +232,8 @@ export function findModelTier(model: string): LocalModelTier | undefined {
 }
 
 export function recommendedTier(memoryGb: number | undefined, mode: LocalRunMode): LocalModelTier {
-  // 浏览器模式优先推荐本站自研里最强的 5.0M；它不需要 WebGPU，也不依赖本地服务。
-  if (mode === 'browser') return LOCAL_MODEL_TIERS.find((tier) => tier.id === 'nym_storyteller_5m')!;
+  // 浏览器模式优先推荐本站自研的旗舰 V1.1；它不需要 WebGPU，也不依赖本地服务。
+  if (mode === 'browser') return LOCAL_MODEL_TIERS.find((tier) => tier.id === 'nym_v1_1')!;
   if ((memoryGb ?? 8) >= 64) return LOCAL_MODEL_TIERS.find((tier) => tier.id === '14b')!;
   if ((memoryGb ?? 8) >= 32) return LOCAL_MODEL_TIERS.find((tier) => tier.id === '8b')!;
   if ((memoryGb ?? 8) >= 16) return LOCAL_MODEL_TIERS.find((tier) => tier.id === '4b')!;

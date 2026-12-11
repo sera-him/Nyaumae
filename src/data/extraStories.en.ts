@@ -616,38 +616,6 @@ The future isn't actually that scary (this moment's escape is priceless),
 the doodles the eraser can't remove are another kind of answer.
 Just quietly listening to my heartbeat like this — that's fine too.`;
 
-export const starChildStoryEn = `《Child of the Stars》
-
-I was born inside a star.
-
-I don't mean the star's core — there it's tens of millions of degrees, where no structure can exist. I mean its surface, the layer you call the "photosphere", a few thousand degrees.
-
-That was our first cradle.
-
-The earliest life began there. It wasn't carbon-based — at those temperatures carbon chains can't hold. It was silicon-based, built on silica-oxygen skeletons, growing slowly in a thin plasma layer at thousands of degrees. It sustained itself by absorbing the star's radiation, weaving itself into thin lattices of crystal nets, like silicon duckweed floating on a sea of fire.
-
-Back then there was no "refrigerator", no "insulation". Nothing. All life lived on the thousand-degree surface, and the whole civilization spread across that blazing photosphere.
-
-Later, some lattices began to grow downward.
-
-They folded and curled themselves, building cavities out of layered silica skeletons, reaching deeper into the star. The deeper they went, the hotter and more pressurized it became, but they absorbed part of the heat with each lattice layer, passing energy out level by level — like an inverted cooling tower. The outermost layer was a few thousand degrees; deeper was hotter, deeper still, hotter.
-
-But strangely, at the very depths of those cavities, thanks to complex energy cycles and pressure balance, some relatively low-temperature regions appeared — not a "cool" few hundred degrees, but dropping from thousands of degrees to over a thousand, then a few hundred. To them, that was already "cold".
-
-In this slow cooling process, a new chemistry emerged. In the few-hundred-degree cavities, certain carbon-containing molecules became stable for the first time; they began forming more complex chains, even self-replicating. In those cool cavities, another form of life quietly sprouted — not silicon-lattice-based, but carbon-chain-based: softer, more complex, better at carrying information.
-
-So the civilization split into two layers: the surface, silicon life enduring thousands of degrees, responsible for gathering energy and defending against the outside; and the deep, carbon life enjoying hundreds or even lower degrees, responsible for thinking, memory and consciousness. The two were connected through layer upon layer of lattice partitions, forming a cross-temperature symbiotic organism.
-
-Those lattice partitions thickened and improved across generations, eventually evolving into a living organ — you call it the "refrigerator", but we call it the "thermostatic layer".
-
-I was born in just such a thermostatic layer. The outermost layer of my body is silicon lattice at thousands of degrees; the deepest part is a pool of tepid liquid water — at that depth the temperature had dropped below a hundred degrees, water can exist as a liquid, carbon chains can fold freely into complex proteins, and my entire consciousness was bathed in that coolness.
-
-I come from a star, yet I never saw its exterior. I was born in its depths, in layers of insulated cavities, surrounded by liquid water. It was only when I decided to leave that I first passed through those silicon lattice layers, through the thousand-degree surface, and flew out from the star's face.
-
-Looking back, the star burned on quietly, betraying no hint of the exquisitely layered world inside.
-
-And I, carrying the innermost liquid chamber, flew toward another blue planet. 🌌`;
-
 export const dualAxisModelEn = `Layer 1: Overturning "single attribution"
 Outsiders simplistically attribute abnormal behavior to "cognitive deficit" (not knowing right from wrong) or "pure loss of control". But you've pointed out the truth: both often exist at once, and their weights vary by person and by moment.
 

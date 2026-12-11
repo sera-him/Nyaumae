@@ -109,6 +109,11 @@ export const rawCharacterVideos: Record<string, CharacterVideo[]> = {
       poster: 'characters/miiya/clip-01-poster.jpg',
       caption: '咪娅的第一段影像：草地上的白色蝴蝶',
     },
+    {
+      src: 'characters/miiya/clip-02.mp4',
+      poster: 'characters/miiya/clip-02-poster.jpg',
+      caption: '咪娅的第二段影像：月面上追逐发光的蝴蝶',
+    },
   ],
 };
 

@@ -1,10 +1,18 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { L } from '@/lib/translations/manual';
+import { MediaImage } from '@/components/AmbientMedia';
 import { getLocale } from '@/lib/i18n';
 
 import { useLocation, useNavigate } from 'react-router';
-import { ExternalLink, ArrowLeft, CircleHelp, LoaderCircle, LogOut, Pause, Play, RotateCcw, Save, X } from 'lucide-react';
+import { ExternalLink, ArrowLeft, ArrowRight, CircleHelp, Clock3, LoaderCircle, LogOut, Pause, Play, RotateCcw, Save, Search, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import {
+  filterPlaygroundEntries,
+  readLastOpenedPlayground,
+  rememberLastOpenedPlayground,
+  type LastOpenedPlayground,
+  type PlaygroundCategory,
+} from '@/lib/playgroundDirectory';
 import '@/styles/playground-lab.css';
 const LazyChessRules = lazy(() => import('@/sections/ChessRules'));
 const LazySkillTicTacToe = lazy(() => import('@/sections/SkillTicTacToe'));
@@ -21,6 +29,7 @@ const LazyCatMachine = lazy(() => import('@/sections/CatMachine'));
 const LazyNeuralClash = lazy(() => import('@/pages/NeuralClash'));
 const LazyCatMouseGame = lazy(() => import('@/pages/CatMouseGame'));
 const LazyCityBuilder = lazy(() => import('@/pages/CityBuilderGame'));
+const LazyReachFinishGame = lazy(() => import('@/sections/ReachFinishGame'));
 
 /* ─── Types ─── */
 
@@ -28,7 +37,7 @@ interface GameEntry {
   id: string;
   name: string;
   desc: string;
-  category: 'games' | 'scratch' | 'rules';
+  category: PlaygroundCategory;
   icon: string;
   color: string;
   component?: React.ComponentType;
@@ -36,12 +45,15 @@ interface GameEntry {
   sessionNote?: string;
   sessionNoteEn?: string;
   rulesText?: string;
+  /** 主视觉封面路径（站点根目录起算），仅用于有明确视觉设定的作品。 */
+  cover?: string;
+  coverAlt?: string;
+  coverAltEn?: string;
 }
 
 const CATEGORIES: { key: GameEntry['category']; label: string }[] = [
   { key: 'games', label: '可玩游戏' },
   { key: 'scratch', label: 'Scratch 小游戏' },
-  { key: 'rules', label: '游戏规则' },
 ];
 
 /* ─── Game data ─── */
@@ -67,7 +79,7 @@ const games: GameEntry[] = [
   },
   {
     id: 'compound-chess', name: '复合象棋',
-    desc: '传统象棋与多种机制的融合变体，包含立体空间、相位变换和召唤单位等创新玩法。',
+    desc: '传统象棋与多种机制的融合变体，包含召唤单位、升变、中毒与奶酪等原创玩法。',
     category: 'games', icon: '♝', color: '#7c3aed',
     component: LazyChessRules,
   },
@@ -134,6 +146,15 @@ const games: GameEntry[] = [
     category: 'games', icon: '👆', color: '#f0a4c0',
     component: LazyGiantCatch, sessionNote: '当前局仅在本页保留', sessionNoteEn: 'This session stays on this page',
   },
+  {
+    id: 'reach-finish', name: '到达终点',
+    desc: '赚钱升级、拉人同行，在九个区域中行动并设法到达终点。守门者非常难打。',
+    category: 'games', icon: '🏁', color: '#73e2b2',
+    component: LazyReachFinishGame, sessionNote: '自动保存到本机', sessionNoteEn: 'Auto-saved on this device',
+    cover: '/media/games/reach-finish-cover.webp',
+    coverAlt: '一名很小的旅人站在关闭的巨大关隘前，远处是终点旗帜的微光',
+    coverAltEn: 'A tiny traveler before a closed gate, with the faint light of the finish flag far away',
+  },
 
   /* ─── Scratch games ─── */
   { id: 'dont-touch-cat-2', name: '别碰另一只猫和边缘2', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🐈', color: '#f59e0b', scratchId: 301511 },
@@ -147,34 +168,6 @@ const games: GameEntry[] = [
   { id: 'cat-mouse-38', name: '猫捉老鼠38', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🐭', color: '#ec4899', scratchId: 1696466 },
   { id: 'honeycomb-maze', name: '蜂巢迷宫', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🐝', color: '#f59e0b', scratchId: 1783262 },
   { id: 'reinforcement-simulator', name: '强化模拟器', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '⚡', color: '#f59e0b', scratchId: 1896461 },
-
-  /* ─── Game rules ─── */
-  {
-    id: 'reach-finish', name: '到达终点',
-    desc: '赚钱升级、拉人过河、绕开 BOSS 抵达终点——9 个区域的策略棋盘。',
-    category: 'rules', icon: '🏁', color: '#10b981',
-    rulesText: `赚钱效率 → 荣誉等级
-等级 → 战斗等级
-
-地图（错位布局）：
-
-  1 - 2   3
-      |   |
-  4 - 5 - 6
-  |   |   |
-  7 - 8   9
-
-各区说明：
-1  赚钱区：左上角外卖 / 左下角 pdd 拉人 / 右上角狩猎 / 右下角采集（有时间限制，可升级）
-2  集市：可以升级
-3  拉人区
-4  BOSS 区：BOSS 守着终点
-5  初始区
-6  被过河拆桥区：河对岸有木头，到达终点可以获得木头
-7  暗道：可以绕开 BOSS 到达终点
-8  暗道：有木头，但不够造桥
-9  彩蛋区：只是玩游戏`,
-  },
 ];
 
 /* ─── English overrides (only consulted when getLocale() === 'en') ─── */
@@ -206,7 +199,7 @@ const EN_GAMES: Record<string, GameEn> = {
   },
   'compound-chess': {
     name: 'Compound Chess',
-    desc: 'A fusion variant of classic chess with 3D space, phase shifting and summoned units.',
+    desc: 'A fusion variant of traditional chess with summoned units, promotions, poison and cheese.',
   },
   'box-battle': {
     name: 'Briefcase Showdown',
@@ -263,7 +256,7 @@ const EN_GAMES: Record<string, GameEn> = {
   'reinforcement-simulator': { name: 'Reinforcement Simulator', desc: SCRATCH_DESC_EN },
   'reach-finish': {
     name: 'Reach the Finish',
-    desc: 'Earn, upgrade, ferry people, dodge the BOSS — a 9-zone strategy board.',
+    desc: 'Earn, upgrade and recruit companions across nine areas. The gatekeeper is extremely difficult to defeat.',
   },
 };
 
@@ -350,6 +343,11 @@ function GameIcon({ icon, color }: { icon: string; color: string }) {
 
 function GameCard({ game, onClick }: { game: GameEntry; onClick: () => void }) {
   const en = getLocale() === 'en';
+  const sessionNote = game.category === 'games'
+    ? (en ? (game.sessionNoteEn ?? game.sessionNote ?? 'This session stays on this page') : (game.sessionNote ?? '当前局仅在本页保留'))
+    : game.scratchId
+      ? (en ? 'Managed by the third-party platform' : '存档由第三方平台管理')
+      : null;
   return (
     <button
       type="button"
@@ -359,11 +357,22 @@ function GameCard({ game, onClick }: { game: GameEntry; onClick: () => void }) {
       data-game={game.id}
       data-motion-interactive="true"
     >
-      <GameIcon icon={game.icon} color={game.color} />
-      <div className="min-w-0">
-        <div className="text-sm font-medium truncate">{displayGameName(game, en)}</div>
-        <div className="text-xs text-nc-text-muted/50 truncate">{displayGameDescription(game, en)}</div>
+      {game.cover ? (
+        <MediaImage
+          src={game.cover}
+          alt={en ? (game.coverAltEn ?? game.coverAlt ?? game.name) : (game.coverAlt ?? game.name)}
+          aspectRatio="16 / 9"
+          className="playground-game-cover w-20 shrink-0 rounded-md"
+        />
+      ) : (
+        <GameIcon icon={game.icon} color={game.color} />
+      )}
+      <div className="min-w-0 flex-1">
+        <div className="playground-game-title text-sm font-medium truncate">{displayGameName(game, en)}</div>
+        <div className="playground-game-description text-xs text-nc-text-muted/60">{displayGameDescription(game, en)}</div>
+        {sessionNote && <span className="playground-session-badge"><Save aria-hidden="true" />{sessionNote}</span>}
       </div>
+      <ArrowRight className="playground-game-arrow" aria-hidden="true" />
     </button>
   );
 }
@@ -613,6 +622,15 @@ function PlayableGame({ game, onBack }: { game: GameEntry; onBack: () => void })
           <span className="text-xs font-mono font-semibold" style={{ color: game.color }}>{name}</span>
           <span className="text-xs text-nc-text-muted/50">{L("PLAYABLE / 站内游戏")}</span>
         </div>
+        {game.cover && (
+          <MediaImage
+            src={game.cover}
+            alt={en ? (game.coverAltEn ?? game.coverAlt ?? name) : (game.coverAlt ?? name)}
+            aspectRatio="16 / 9"
+            className="playable-game-cover w-full"
+            priority
+          />
+        )}
         <div className="game-session-toolbar">
           <div className="game-session-title"><GameIcon icon={game.icon} color={game.color} /><span><strong>{name}</strong><small><Save />{en ? (game.sessionNoteEn ?? sessionFallback) : (game.sessionNote ?? sessionFallback)}</small></span></div>
           <div className="game-session-actions">
@@ -640,20 +658,47 @@ function PlayableGame({ game, onBack }: { game: GameEntry; onBack: () => void })
 
 /* ─── Landing Page (no category selected) ─── */
 
-function LandingPage({ onCategory }: { onCategory: (cat: GameEntry['category']) => void }) {
+function LandingPage({
+  entries,
+  lastOpened,
+  onCategory,
+  onOpen,
+}: {
+  entries: readonly GameEntry[];
+  lastOpened: LastOpenedPlayground | null;
+  onCategory: (cat: PlaygroundCategory) => void;
+  onOpen: (game: GameEntry) => void;
+}) {
   const en = getLocale() === 'en';
+  const recent = lastOpened
+    ? entries.find((entry) => entry.id === lastOpened.id && entry.category === lastOpened.category) ?? null
+    : null;
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      {CATEGORIES.map(c => (
-        <button
-          key={c.key}
-          onClick={() => onCategory(c.key)}
-          className="playground-aurora-card motion-signal-card flex items-center justify-center px-4 py-8 text-nc-text-secondary hover:text-nc-text"
-          data-motion-interactive="true"
-        >
-          <span className="text-lg font-medium">{en ? EN_CATEGORY[c.key] : c.label}</span>
-        </button>
-      ))}
+    <div className="playground-landing">
+      {recent && <button type="button" className="playground-recent-entry" onClick={() => onOpen(recent)}>
+        <Clock3 aria-hidden="true" />
+        <span><small>{en ? 'Recently opened · entry only, not a save' : '最近打开 · 只记录入口，不代表游戏存档'}</small><strong>{displayGameName(recent, en)}</strong><p>{displayGameDescription(recent, en)}</p></span>
+        <ArrowRight aria-hidden="true" />
+      </button>}
+      <div className="playground-category-grid">
+        {CATEGORIES.map((category) => {
+          const categoryEntries = entries.filter((entry) => entry.category === category.key);
+          return <button
+            key={category.key}
+            type="button"
+            onClick={() => onCategory(category.key)}
+            className="playground-aurora-card playground-category-card motion-signal-card"
+            data-motion-interactive="true"
+          >
+            <span><strong>{en ? EN_CATEGORY[category.key] : category.label}</strong><em>{categoryEntries.length}</em></span>
+            <p>{categoryEntries.slice(0, 3).map((entry) => displayGameName(entry, en)).join(' · ')}</p>
+            <small>{en ? 'Browse this category' : '查看这一类全部项目'}<ArrowRight aria-hidden="true" /></small>
+          </button>;
+        })}
+      </div>
+      <p className="playground-directory-note">{en
+        ? 'In-site games keep their own session rules. Scratch projects load and save through the third-party platform.'
+        : '站内游戏分别标明本局保存方式；Scratch 项目的加载与存档由第三方平台管理。'}</p>
     </div>
   );
 }
@@ -665,6 +710,10 @@ export default function Playground() {
   const navigate = useNavigate();
   const en = getLocale() === 'en';
   const { category, item } = useMemo(() => resolvePlaygroundPath(location.pathname), [location.pathname]);
+  const [directoryQuery, setDirectoryQuery] = useState('');
+  const lastOpened = useMemo(() => (
+    location.pathname.startsWith('/playground') ? readLastOpenedPlayground() : null
+  ), [location.pathname]);
 
   const allGames = useMemo(() => {
     const q = KEPT_LEGACY_GAMES.find(g => g.id === 'quiz');
@@ -672,11 +721,28 @@ export default function Playground() {
   }, []);
 
   const selectedGame = item ? allGames.find(g => g.id === item) ?? null : null;
-  const filtered = allGames.filter(g => g.category === category);
+  const directorySource = category ? allGames.filter((game) => game.category === category) : allGames;
+  const localizedDirectory = directorySource.map((game) => ({
+    ...game,
+    name: displayGameName(game, en),
+    desc: displayGameDescription(game, en),
+  }));
+  const visibleGames = filterPlaygroundEntries(localizedDirectory, directoryQuery);
+
+  useEffect(() => {
+    if (!selectedGame) return;
+    rememberLastOpenedPlayground(selectedGame.id, selectedGame.category);
+  }, [selectedGame]);
 
   /* Navigate helper */
-  const goToCategory = (cat: GameEntry['category']) => navigate(`/playground/${cat}`);
-  const goToGame = (g: GameEntry) => navigate(`/playground/${g.category}/${g.id}`);
+  const goToCategory = (cat: PlaygroundCategory) => {
+    setDirectoryQuery('');
+    navigate(`/playground/${cat}`);
+  };
+  const goToGame = (game: GameEntry) => {
+    setDirectoryQuery('');
+    navigate(`/playground/${game.category}/${game.id}`);
+  };
   const goBack = () => { if (category) navigate(`/playground/${category}`); else navigate('/playground'); };
 
   return (
@@ -695,15 +761,35 @@ export default function Playground() {
         </div>
       )}
 
-      {!category && <LandingPage onCategory={goToCategory} />}
+      {!selectedGame && <div className="playground-directory-search">
+        <Search aria-hidden="true" />
+        <input
+          type="search"
+          value={directoryQuery}
+          onChange={(event) => setDirectoryQuery(event.target.value)}
+          placeholder={en ? 'Search game names or descriptions…' : '搜索游戏名称或简介…'}
+          aria-label={en ? 'Search playground directory' : '搜索游戏目录'}
+        />
+        {directoryQuery && <span role="status">{visibleGames.length} {en ? 'matches' : '个结果'}</span>}
+        {directoryQuery && <button type="button" onClick={() => setDirectoryQuery('')} aria-label={en ? 'Clear game search' : '清除游戏搜索'}><X aria-hidden="true" /></button>}
+      </div>}
 
-      {category && !selectedGame && (
+      {!selectedGame && !directoryQuery.trim() && <LandingPage entries={allGames} lastOpened={lastOpened} onCategory={goToCategory} onOpen={goToGame} />}
+
+      {(category || directoryQuery.trim()) && visibleGames.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {filtered.map(g => (
-            <GameCard key={g.id} game={g} onClick={() => goToGame(g)} />
+          {visibleGames.map(game => (
+            <GameCard key={game.id} game={game} onClick={() => goToGame(game)} />
           ))}
         </div>
       )}
+
+      {(category || directoryQuery.trim()) && visibleGames.length === 0 && <div className="playground-directory-empty" role="status">
+        <CircleHelp aria-hidden="true" />
+        <strong>{en ? 'No matching playground entries' : '没有找到匹配的游戏或规则'}</strong>
+        <p>{en ? 'Try a shorter keyword, or clear the search to restore this directory.' : '可以试试更短的关键词，或清除搜索恢复完整目录。'}</p>
+        <button type="button" onClick={() => setDirectoryQuery('')}>{en ? 'Clear search' : '清除搜索'}</button>
+      </div>}
 
       {/* Selected game detail */}
       <AnimatePresence mode="wait">

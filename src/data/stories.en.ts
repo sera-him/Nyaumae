@@ -183,6 +183,8 @@ Fox and little Penguin became the best of friends. They chatted, played, and tho
       {
         title: 'Chapter 4: The Magic Rainbow Bubble Water',
         image: '/fox-penguin-ch04.png',
+        // Key scene illustration: the fox and penguin mixing rainbow bubble water by the sea.
+        images: ['/media/stories/fox-penguin-chapter.webp'],
         content: `The next summer they had a wonderful idea! Using seaweed, sparkling shell powder, and a little rainbow spray from the whale, they stirred and stirred until — they had brewed a magical "rainbow bubble water"!
 
 Just a drop in the seawater, and whoosh! The sea became as comfortable as home. All the little animals could play, sleep, and whisper secrets in it freely, warm and safe.`,

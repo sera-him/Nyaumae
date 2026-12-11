@@ -19,7 +19,7 @@ export interface NeuralSystem {
 export const NEURAL_SYSTEMS: NeuralSystem[] = [
   {
     id: 'stories', index: '01', title: '故事目录', english: 'STORY DIRECTORY', tier: 'S',
-    description: '五个故事世界、卷章阅读、阅读进度与正史资料都从这里展开。', route: '/stories', accent: '#ff9fc8', icon: 'book',
+    description: '全部故事作品、卷章阅读、阅读进度与正史资料都从这里展开。', route: '/stories', accent: '#ff9fc8', icon: 'book',
   },
   {
     id: 'characters', index: '02', title: '角色网络', english: 'CHARACTER NETWORK', tier: 'S',

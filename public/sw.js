@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'neural-connection-';
-const CACHE_VERSION = 'v12';
+const CACHE_VERSION = 'v13';
 const PRECACHE_NAME = `${CACHE_PREFIX}precache-${CACHE_VERSION}`;
 const STATIC_CACHE_NAME = `${CACHE_PREFIX}static-${CACHE_VERSION}`;
 const CURRENT_CACHE_NAMES = [PRECACHE_NAME, STATIC_CACHE_NAME];
@@ -9,6 +9,7 @@ const MAX_STATIC_ENTRIES = 80;
 const STATIC_ASSETS = [
   '/',
   OFFLINE_FALLBACK_URL,
+  '/text',
   '/manifest.json',
 ];
 
@@ -65,7 +66,9 @@ async function networkFirstNavigation(event) {
 
     return response;
   } catch {
-    return caches.match(OFFLINE_FALLBACK_URL);
+    // Prefer the exact page the visitor asked for (for example the text
+    // edition at /text), then fall back to the cached text-first homepage.
+    return (await caches.match(event.request)) || caches.match(OFFLINE_FALLBACK_URL);
   }
 }
 

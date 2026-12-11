@@ -1,11 +1,11 @@
-import { useState, useEffect, useCallback, useLayoutEffect, useRef } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback, useLayoutEffect, useRef } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import { useLocation, useNavigate, useNavigationType } from 'react-router';
 import Navigation from '@/sections/Navigation';
 import Footer from '@/sections/Footer';
 import { MusicProvider } from '@/contexts/MusicContext';
 import { OverloadProvider } from '@/contexts/OverloadContext';
-import SearchModal from '@/components/SearchModal';
+import PageState from '@/components/PageState';
 import SiteAids from '@/components/SiteAids';
 import SiteMotionController from '@/components/SiteMotionController';
 import RouteMetadata from '@/components/RouteMetadata';
@@ -25,6 +25,8 @@ const SCROLL_STORAGE_KEY = 'kimi:scrollPositions';
 // 沉浸式/无页脚布局的路径。线上 Cloudflare Pages 会给预渲染目录补尾斜杠
 // （/chat/ocean → /chat/ocean/），所以比对前必须走 normalizePathname。
 const THEMED_CHAT_PATHS = new Set(['/chat/ocean', '/chat/sweetdream', '/chat/aurora']);
+const SearchModal = lazy(() => import('@/components/SearchModal'));
+const loadSearchModal = () => import('@/components/SearchModal');
 
 interface ScrollPosition {
   scrollX: number;
@@ -56,8 +58,12 @@ function App() {
   // re-render cascade through every section on a language switch.
   useLocale();
   const [searchOpen, setSearchOpen] = useState(false);
+  // Keep the modal mounted after its first use so AnimatePresence can finish
+  // the closing transition, without paying for its code on the initial route.
+  const [searchMounted, setSearchMounted] = useState(false);
   const activePageViewRef = useRef<ActivePageView | null>(null);
   const location = useLocation();
+  const previousLocationRef = useRef({ pathname: location.pathname, search: location.search });
   const navigate = useNavigate();
   const navigationType = useNavigationType();
   const siteTheme = resolveSiteTheme(location.pathname);
@@ -68,12 +74,13 @@ function App() {
   const isThemedChatRoute = THEMED_CHAT_PATHS.has(normalizedPathname);
 
   const handleSearchIntent = useCallback(() => {
-    void loadSearchData().catch(() => {
+    void Promise.all([loadSearchData(), loadSearchModal()]).catch(() => {
       // Opening the search remains the user-visible retry path.
     });
   }, []);
   const handleSearchOpen = useCallback(() => {
     handleSearchIntent();
+    setSearchMounted(true);
     setSearchOpen(true);
   }, [handleSearchIntent]);
   const handleSearchClose = useCallback(() => setSearchOpen(false), []);
@@ -197,40 +204,54 @@ function App() {
   }, [historyScrollKey, routeScrollKey]);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const persistPosition = () => {
       const position = { scrollX: window.scrollX, scrollY: window.scrollY };
       saveScrollPosition(historyScrollKey, position);
       saveScrollPosition(routeScrollKey, position);
     };
-    let ticking = false;
+    let frame = 0;
+    let lastPersistedAt = 0;
     const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const now = performance.now();
+        // sessionStorage is synchronous; avoid serialising the position map on
+        // every animation frame during a smooth scroll.
+        if (now - lastPersistedAt < 140) return;
+        lastPersistedAt = now;
+        persistPosition();
+      });
     };
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+      // Preserve the final position when navigating between routes.
+      persistPosition();
+    };
   }, [historyScrollKey, routeScrollKey]);
 
   useLayoutEffect(() => {
+    const previousLocation = previousLocationRef.current;
+    const isQueryOnlyPush = navigationType === 'PUSH'
+      && previousLocation.pathname === location.pathname
+      && previousLocation.search !== location.search;
+    previousLocationRef.current = { pathname: location.pathname, search: location.search };
     const saved = navigationType === 'POP'
       ? getSavedScrollPosition(historyScrollKey) ?? getSavedScrollPosition(routeScrollKey)
       : null;
     const frame = requestAnimationFrame(() => {
       if (saved) {
         window.scrollTo(saved.scrollX, saved.scrollY);
-      } else if (navigationType === 'PUSH') {
-        // 只有真正打开新页面才回到顶部；REPLACE（如 /codex 打字时同步 ?q=）
-        // 不能动视口，否则输入框会跨过吸顶阈值重建 DOM，打断中文输入。
+      } else if (navigationType === 'PUSH' && !isQueryOnlyPush) {
+        // Only a genuinely new page returns to the top. Filter/search query
+        // updates and REPLACE navigation keep the visitor's reading position.
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [historyScrollKey, navigationType, routeScrollKey]);
+  }, [historyScrollKey, location.pathname, location.search, navigationType, routeScrollKey]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -256,8 +277,10 @@ function App() {
               </motion.div>
             </main>
             {!immersive && !isThemedChatRoute && <Footer />}
-            {!immersive && <div className="aurora-search-host">
-              <SearchModal isOpen={searchOpen} onClose={handleSearchClose} />
+            {!immersive && searchMounted && <div className="aurora-search-host">
+              <Suspense fallback={<div className="site-search-overlay fixed inset-0 z-[60] grid place-items-center bg-nc-bg/80 px-4"><PageState kind="loading" compact /></div>}>
+                <SearchModal isOpen={searchOpen} onClose={handleSearchClose} />
+              </Suspense>
             </div>}
             <ResilienceNotices />
           </div>

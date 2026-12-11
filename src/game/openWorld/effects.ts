@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GAME_CONFIG } from './config';
+import { WORLD_CONFIG } from './config';
 
 interface PulseWave {
   mesh: THREE.Mesh<THREE.RingGeometry, THREE.MeshBasicMaterial>;
@@ -11,19 +11,19 @@ interface PulseWave {
 export class Effects {
   private readonly scene: THREE.Scene;
   private readonly points: THREE.Points;
-  private readonly positions = new Float32Array(GAME_CONFIG.maxParticles * 3);
-  private readonly colors = new Float32Array(GAME_CONFIG.maxParticles * 3);
-  private readonly baseColors = new Float32Array(GAME_CONFIG.maxParticles * 3);
-  private readonly velocities = new Float32Array(GAME_CONFIG.maxParticles * 3);
-  private readonly lives = new Float32Array(GAME_CONFIG.maxParticles);
-  private readonly maxLives = new Float32Array(GAME_CONFIG.maxParticles);
+  private readonly positions = new Float32Array(WORLD_CONFIG.maxParticles * 3);
+  private readonly colors = new Float32Array(WORLD_CONFIG.maxParticles * 3);
+  private readonly baseColors = new Float32Array(WORLD_CONFIG.maxParticles * 3);
+  private readonly velocities = new Float32Array(WORLD_CONFIG.maxParticles * 3);
+  private readonly lives = new Float32Array(WORLD_CONFIG.maxParticles);
+  private readonly maxLives = new Float32Array(WORLD_CONFIG.maxParticles);
   private readonly waves: PulseWave[] = [];
   private cursor = 0;
   private seed = 918273;
 
   constructor(scene: THREE.Scene) {
     this.scene = scene;
-    for (let index = 0; index < GAME_CONFIG.maxParticles; index += 1) this.positions[index * 3 + 1] = -1000;
+    for (let index = 0; index < WORLD_CONFIG.maxParticles; index += 1) this.positions[index * 3 + 1] = -1000;
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(this.positions, 3));
     geometry.setAttribute('color', new THREE.BufferAttribute(this.colors, 3));
@@ -38,7 +38,7 @@ export class Effects {
     this.points = new THREE.Points(geometry, material);
     this.points.frustumCulled = false;
     scene.add(this.points);
-    for (let index = 0; index < GAME_CONFIG.maxPulseWaves; index += 1) {
+    for (let index = 0; index < WORLD_CONFIG.maxPulseWaves; index += 1) {
       const material = new THREE.MeshBasicMaterial({ color: 0x79f7e7, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
       const mesh = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 48), material);
       mesh.rotation.x = -Math.PI / 2;
@@ -57,7 +57,7 @@ export class Effects {
     const color = new THREE.Color(colorValue);
     for (let amount = 0; amount < count; amount += 1) {
       const index = this.cursor;
-      this.cursor = (this.cursor + 1) % GAME_CONFIG.maxParticles;
+      this.cursor = (this.cursor + 1) % WORLD_CONFIG.maxParticles;
       const offset = index * 3;
       const angle = this.random() * Math.PI * 2;
       const horizontal = speed * (0.35 + this.random() * 0.65);
@@ -87,7 +87,7 @@ export class Effects {
   }
 
   update(dt: number): void {
-    for (let index = 0; index < GAME_CONFIG.maxParticles; index += 1) {
+    for (let index = 0; index < WORLD_CONFIG.maxParticles; index += 1) {
       if (this.lives[index] <= 0) continue;
       this.lives[index] -= dt;
       const offset = index * 3;
@@ -118,7 +118,7 @@ export class Effects {
         wave.mesh.visible = false;
         continue;
       }
-      wave.mesh.scale.setScalar(0.5 + progress * GAME_CONFIG.pulseRadius * 1.25);
+      wave.mesh.scale.setScalar(0.5 + progress * WORLD_CONFIG.pulseRadius * 1.25);
       wave.mesh.material.opacity = (1 - progress) * 0.8;
     }
   }

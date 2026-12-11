@@ -228,7 +228,7 @@ export const BATCH4: Record<string, string> = {
   "橘宝，想吃鱼。天赋分一口：在投喂舱满意时，左右每只满意猫再加 2 呼噜。": 'Tangerine wants fish. Talent Share a Bite: when a feed pod is satisfied, each satisfied neighbour gets +2 snore.',
   "墨墨，想玩耍。天赋夜巡：满意且同列三只猫的愿望各不相同时，加 4 呼噜。": 'Momo wants to play. Talent Night Patrol: when satisfied and the three cats in a column wish for different things, +4 snore.',
   "AI 可能会犯错，请通过引用核对重要信息 · API Key 仅保存在本机": 'AI can be wrong — check important information against the citations · API Key is stored only on this device',
-  "传统象棋与多种机制的融合变体，包含立体空间、相位变换和召唤单位等创新玩法。": 'A fusion variant of traditional chess with three-dimensional space, phase shifts and summoned units.',
+  "传统象棋与多种机制的融合变体，包含召唤单位、升变、中毒与奶酪等原创玩法。": 'A fusion variant of traditional chess with summoned units, promotions, poison and cheese.',
   "六边形蜂窝迷宫，全盲。只有左/前/右三键、三条布尔反馈。玩家什么也看不见。": 'A hexagonal honeycomb maze, fully blind. Only left/forward/right keys and three boolean signals. You see nothing.',
   "100节点·666突触的大图博弈。神经核控场、强化突触主攻、脉冲自动结算。": 'A 100-node, 666-synapse graph game. Neural cores hold the board, reinforced synapses attack, pulses settle automatically.',
   "花卷，想睡觉。天赋三色：满意且这一层三只猫的愿望各不相同时，加 4 呼噜。": 'Flower Roll wants to sleep. Talent Tri-colour: when satisfied and all three cats on the tier wish for different things, +4 snore.',

@@ -4,7 +4,7 @@ import type { NeuralSystem } from './neuralConnectionPlan';
 export const NEURAL_SYSTEMS_EN: NeuralSystem[] = [
   {
     id: 'stories', index: '01', title: 'Story Directory', english: 'STORY DIRECTORY', tier: 'S',
-    description: 'Five story worlds, volume-by-volume reading, reading progress and canon materials all unfold from here.', route: '/stories', accent: '#ff9fc8', icon: 'book',
+    description: 'The complete story collection, volume-by-volume reading, reading progress and canon materials all unfold from here.', route: '/stories', accent: '#ff9fc8', icon: 'book',
   },
   {
     id: 'characters', index: '02', title: 'Character Network', english: 'CHARACTER NETWORK', tier: 'S',

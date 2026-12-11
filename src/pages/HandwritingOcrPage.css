@@ -1,0 +1,161 @@
+/* 手写采集纸识别页 */
+
+.ocr-page {
+  padding-bottom: 80px;
+}
+
+.ocr-drop {
+  margin-top: 28px;
+  border: 2px dashed rgba(140, 160, 190, 0.45);
+  border-radius: 16px;
+  padding: 34px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--nc-text, #e8ecf2);
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+.ocr-drop:hover,
+.ocr-drop:focus-visible {
+  border-color: rgba(120, 180, 255, 0.75);
+  background: rgba(120, 180, 255, 0.06);
+  outline: none;
+}
+
+.ocr-drop.is-busy {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.ocr-drop-main {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ocr-drop-sub {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.ocr-status {
+  margin-top: 14px;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.ocr-error {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #ff9a8a;
+}
+
+.ocr-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 22px 0 10px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.ocr-facts b {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.ocr-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.ocr-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ocr-table th,
+.ocr-table td {
+  padding: 5px 4px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.ocr-table thead th {
+  font-weight: 500;
+  opacity: 0.6;
+  font-size: 11px;
+}
+
+.ocr-table tbody th {
+  font-weight: 700;
+  width: 46px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ocr-table td.is-low {
+  color: #ffb266;
+  font-weight: 700;
+}
+
+.ocr-anno {
+  margin-top: 26px;
+}
+
+.ocr-anno-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.ocr-anno-head a {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+
+.ocr-anno canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #fff;
+}
+
+.ocr-low {
+  margin-top: 22px;
+  font-size: 13px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 178, 102, 0.08);
+  border: 1px solid rgba(255, 178, 102, 0.25);
+}
+
+.ocr-low ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 8px;
+  list-style: none;
+  padding: 0;
+  opacity: 0.9;
+}
+
+.ocr-note {
+  margin-top: 34px;
+  font-size: 13px;
+  line-height: 1.75;
+  opacity: 0.72;
+  display: grid;
+  gap: 8px;
+}

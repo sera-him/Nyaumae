@@ -55,6 +55,7 @@ export interface Piece {
 
 /** 格子内容：棋子 | 毒药 | 奶酪 | 空 */
 export type CheeseType = 'CY' | 'CO' | 'CB' | 'CP' | 'CK';
+export const CHEESE_TYPES: CheeseType[] = ['CY', 'CO', 'CB', 'CP', 'CK'];
 export type CellExtra = 'poison' | CheeseType;
 export type CellContent = Piece | CellExtra | null;
 
@@ -81,7 +82,30 @@ export interface Move {
   isQueenToOstrich?: boolean; // 后变鸵鸟
   isOstrichToQueen?: boolean; // 鸵鸟变回后（同时猫娘变回王）
   isSpacemanToStarship?: boolean; // 太空人合成星舰
+  isAntennaPush?: boolean; // 天线推子（免费附加行动，不消耗回合）
+  antennaPos?: Position; // 推子的那枚天线位置（推子记录用）
+  isEdit?: boolean; // 棋盘编辑（不消耗回合）
+  editOps?: EditOp[]; // 编辑指令批次
 }
+
+// ============================================================
+// 棋盘编辑指令（与棋谱记法一一对应，见 record.ts）
+// ============================================================
+
+/** INC：在空格放置棋子 / 毒药 / 奶酪 */
+export interface EditInc { op: 'INC'; pos: Position; cell: Piece | 'poison' | CheeseType }
+/** DEC：移除该格内容；expect 为指令里写明的棋子码，与格上内容不符时拒绝 */
+export interface EditDec { op: 'DEC'; pos: Position; expect?: string }
+/** CLR：清空整个棋盘 */
+export interface EditClr { op: 'CLR' }
+/** STK：设置该格棋子的中毒层数（0 = 清除） */
+export interface EditStk { op: 'STK'; pos: Position; count: number }
+/** SWP：交换两格内容 */
+export interface EditSwp { op: 'SWP'; a: Position; b: Position }
+/** TURN：设置轮到哪一方走子 */
+export interface EditTurn { op: 'TURN'; player: Player }
+
+export type EditOp = EditInc | EditDec | EditClr | EditStk | EditSwp | EditTurn;
 
 /** 历史记录条目 */
 export interface HistoryEntry {
@@ -95,10 +119,14 @@ export interface HistoryEntry {
   hasOstrichBefore?: { white: boolean; black: boolean };
   rocketPosBefore?: { white: Position | null; black: Position | null };
   decryptionActiveBefore?: boolean;
-  decryptionStepBefore?: 0 | 1 | 2 | 3;
+  decryptionStepBefore?: 0 | 1 | 2 | 3 | 4;
   blueCheeseControlBefore?: Player | null;
   blueCheeseMouseKeyBefore?: string | null;
   sacrificeCountBefore?: { white: number; black: number };
+  // ── 回合元数据（撤销时精确恢复；推子/编辑等不切回合的行动必须有）──
+  playerBefore?: Player;
+  moveCountBefore?: number;
+  hashCountBefore?: number;
   // ── 棋钟历史 ──
   clockBefore?: { white: number; black: number };
   clockAccelStepBefore?: { white: number; black: number };
@@ -128,7 +156,7 @@ export interface GameState {
   rocketPos: { white: Position | null; black: Position | null }; // 火箭位置
   // 破译相关
   decryptionActive: boolean;
-  decryptionStep: 0 | 1 | 2 | 3; // 0=未激活, 1=第一行动已执行, 2=对手第二行动, 3=破译者执行第三行动
+  decryptionStep: 0 | 1 | 2 | 3 | 4; // 0=未激活, 1=破译发动, 2=对手第二行动, 4=对手第四行动, 3=破译者第三行动
   // 蓝奶酪控制
   blueCheeseControl: Player | null;
   blueCheeseMouseKey: string | null; // 被控制的老鼠坐标键
@@ -149,8 +177,8 @@ export interface GameState {
   clockBountyCells: Record<string, number>;
 }
 
-/** 关键棋子列表（被将死则负） */
-export const CRITICAL_PIECES: PieceType[] = ['K', 'G'];
+/** 关键棋子列表（被将死则负）。U/S 是王→太空人→星舰链上的关键身份，不能丢。 */
+export const CRITICAL_PIECES: PieceType[] = ['K', 'G', 'U', 'S'];
 
 /** 不可移动的棋子 */
 export const IMMOBILE_PIECES: PieceType[] = ['X'];

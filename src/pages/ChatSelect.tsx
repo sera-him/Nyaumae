@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { L } from '@/lib/translations/manual';
 import { getLocale } from '@/lib/i18n';
@@ -7,6 +8,8 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router';
 import ResponsiveImage, { DETAIL_IMAGE_WIDTHS } from '@/components/ResponsiveImage';
+import { conversationRepository } from '@/conversation/storage';
+import { summarizeAiConfig } from '@/lib/aiConfigSummary';
 import './ChatSelect.css';
 
 const CHAT_THEMES = [
@@ -62,6 +65,12 @@ const CHAT_THEMES_EN: Record<string, { name: string; description: string }> = {
 
 export default function ChatSelect() {
   const _en = getLocale() === 'en';
+  const aiSummary = useMemo(() => summarizeAiConfig(conversationRepository.getAiConfig()), []);
+  const setupLabel = aiSummary.kind === 'cloud'
+    ? (_en ? 'Cloud API' : '云端 API')
+    : aiSummary.kind === 'device'
+      ? (_en ? 'On this computer' : '电脑本地')
+      : (_en ? 'In this browser' : '浏览器本地');
   return (
     <div className="chat-select-page aurora-ui">
       <div className="chat-select-atmosphere" aria-hidden="true" />
@@ -71,6 +80,16 @@ export default function ChatSelect() {
           <h1 className="aurora-title">{L("选择你的聊天空间")}</h1>
           <p className="aurora-lead">{L("三个主题，同一颗 AI 核心。对话、记忆与角色设置都会跟着你走。")}</p>
         </header>
+
+        <section className="chat-select-status" aria-label={_en ? 'Saved AI configuration' : '当前保存的 AI 配置'}>
+          <div className="chat-select-status-heading"><BrainCircuit /><span><strong>{L("当前 AI 配置")}</strong><small>{L("只显示本机保存的设置，不代表实时连接测试")}</small></span></div>
+          <dl>
+            <div><dt>{L("状态")}</dt><dd data-enabled={aiSummary.enabled}>{aiSummary.enabled ? L('已启用') : L('未启用')}</dd></div>
+            <div><dt>{L("运行方式")}</dt><dd>{setupLabel}</dd></div>
+            <div><dt>{L("模型")}</dt><dd title={aiSummary.model || undefined}>{aiSummary.hasModel ? aiSummary.model : L('未选择模型')}</dd></div>
+          </dl>
+          <Link to="/settings/ai">{L("检查或修改设置")}<ArrowUpRight /></Link>
+        </section>
 
         <div className="chat-select-grid">
           {CHAT_THEMES.map((theme, index) => {
@@ -111,6 +130,12 @@ export default function ChatSelect() {
             );
           })}
         </div>
+
+        <ol className="chat-select-steps" aria-label={_en ? 'How to start chatting' : '如何开始对话'}>
+          <li><span>01</span><div><strong>{L("先确认连接")}</strong><p>{L("查看上方模型与启用状态；尚未配置时，可以先打开 AI 设置。")}</p></div></li>
+          <li><span>02</span><div><strong>{L("再选择喜欢的外观")}</strong><p>{L("三个主题共享对话、角色与模型设置，不分别虚构不同 AI 身份。")}</p></div></li>
+          <li><span>03</span><div><strong>{L("从问题或已有建议开始")}</strong><p>{L("进入后可以直接输入，也可以使用站内故事、角色与世界观建议。")}</p></div></li>
+        </ol>
 
         <div className="chat-select-workbench">
           <BrainCircuit />

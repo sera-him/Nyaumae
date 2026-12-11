@@ -114,16 +114,120 @@ export async function fetchArrayBufferWithProgress(
   }
 }
 
-/** 把权重先流式读进内存，显示真实进度后再交给浏览器的“保存文件”流程。 */
+/**
+ * 分片存放的权重：逐片下载并按顺序拼回完整 buffer。
+ * Cloudflare Pages 单文件上限 25 MiB，超过这个体积的权重只能切片发布。
+ */
+export async function fetchChunkedArrayBuffer(
+  urls: string[],
+  expectedBytes?: number | null,
+  onProgress?: ModelDownloadProgressHandler,
+  errorPrefix = '权重下载失败',
+  signal?: AbortSignal,
+): Promise<ArrayBuffer> {
+  if (!urls.length) throw new Error(`${errorPrefix}：没有可用的权重分片。`);
+  if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+  const totalBytes = expectedBytes && expectedBytes > 0 ? expectedBytes : null;
+  const target = totalBytes ? new Uint8Array(totalBytes) : null;
+  const pending: Uint8Array[] = [];
+  let loadedBytes = 0;
+  onProgress?.({ loadedBytes: 0, totalBytes, ratio: totalBytes ? 0 : null });
+
+  // 分片按流读取、边下边报进度，避免"一整片才跳一格"。
+  // 用 16ms 节流，148 MB 也不会触发上千次 setState。
+  let lastEmit = 0;
+  const emit = (force = false) => {
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (!force && now - lastEmit < 16) return;
+    lastEmit = now;
+    onProgress?.({
+      loadedBytes,
+      totalBytes,
+      ratio: totalBytes ? Math.min(1, loadedBytes / totalBytes) : null,
+    });
+  };
+
+  const readInto = async (
+    response: Response,
+    sink: Uint8Array | null,
+  ): Promise<Uint8Array> => {
+    const body = response.body;
+    const collected: Uint8Array[] = [];
+    let written = 0;
+    if (body && typeof body.getReader === 'function') {
+      const reader = body.getReader();
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (!value) continue;
+          const view = value instanceof Uint8Array ? value : new Uint8Array(value);
+          if (sink) sink.set(view, written);
+          else collected.push(view);
+          written += view.byteLength;
+          loadedBytes += view.byteLength;
+          emit();
+        }
+      } finally {
+        reader.releaseLock();
+      }
+    } else {
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      if (sink) sink.set(bytes, written);
+      else collected.push(bytes);
+      written += bytes.byteLength;
+      loadedBytes += bytes.byteLength;
+      emit(true);
+    }
+    if (sink) return new Uint8Array(0);
+    if (collected.length === 1) return collected[0];
+    const merged = new Uint8Array(written);
+    let offset = 0;
+    for (const bytes of collected) {
+      merged.set(bytes, offset);
+      offset += bytes.byteLength;
+    }
+    return merged;
+  };
+
+  for (const url of urls) {
+    if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    const response = await fetch(url, { cache: 'force-cache', signal });
+    if (!response.ok) throw new Error(`${errorPrefix}（HTTP ${response.status}）。`);
+    const start = loadedBytes;
+    const bytes = await readInto(response, target ? target.subarray(start) : null);
+    if (!target) pending.push(bytes);
+    emit(true);
+  }
+
+  let merged: Uint8Array;
+  if (target) {
+    merged = target;
+  } else {
+    merged = new Uint8Array(loadedBytes);
+    let offset = 0;
+    for (const bytes of pending) {
+      merged.set(bytes, offset);
+      offset += bytes.byteLength;
+    }
+  }
+  verifyDownloadBytes(loadedBytes, NaN, totalBytes, errorPrefix);
+  onProgress?.({ loadedBytes, totalBytes, ratio: 1 });
+  return merged.buffer as ArrayBuffer;
+}
+
+/** 把权重先流式读进内存，显示真实进度后再交给浏览器的“保存文件”流程。url 可以是单个文件，也可以是分片列表。 */
 export async function downloadArrayBufferWithProgress(
-  url: string,
+  url: string | string[],
   fileName: string,
   onProgress?: ModelDownloadProgressHandler,
   expectedBytes?: number | null,
   signal?: AbortSignal,
   timeoutMs?: number,
 ): Promise<void> {
-  const buffer = await fetchArrayBufferWithProgress(url, onProgress, expectedBytes, '权重下载失败', signal, timeoutMs);
+  const buffer = Array.isArray(url)
+    ? await fetchChunkedArrayBuffer(url, expectedBytes, onProgress, '权重下载失败', signal)
+    : await fetchArrayBufferWithProgress(url, onProgress, expectedBytes, '权重下载失败', signal, timeoutMs);
   const blob = new Blob([buffer], { type: 'application/octet-stream' });
   const objectUrl = URL.createObjectURL(blob);
   const anchor = document.createElement('a');

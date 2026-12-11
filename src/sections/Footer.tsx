@@ -95,6 +95,16 @@ export default function Footer() {
             {semanticHighlight("反馈")}
           </button>
 
+          <div className="mb-4">
+            <a
+              href="/text"
+              className="aurora-footer-text-edition footer-motion-link inline-flex items-center gap-1.5 text-xs text-nc-text-muted hover:text-nc-text transition-colors"
+              title="不加载图片、动效与站内脚本的纯文字首页"
+            >
+              {semanticHighlight("纯文字版 · 省流入口")}
+            </a>
+          </div>
+
           <div className="aurora-footer-stats footer-motion-stats inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-nc-bg-secondary border border-nc-cyan/20 mb-8">
             <p className="font-mono text-sm sm:text-base text-nc-text leading-relaxed">
               <AnimatedWorldStats active={isVisible} /> {L("· 国际几何日 6.26\n            ")}</p>

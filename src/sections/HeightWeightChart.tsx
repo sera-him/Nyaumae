@@ -5,7 +5,9 @@ import { getLocale } from '@/lib/i18n';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { semanticHighlight } from '@/lib/semanticHighlight';
-import { TrendingUp, Settings2, Crosshair } from 'lucide-react';
+import { mathFormulas } from '@/data/fragments';
+import { mathFormulasEn } from '@/data/fragments.en';
+import { TrendingUp, Settings2, Crosshair, FunctionSquare } from 'lucide-react';
 
 interface ModelDef {
   name: string;
@@ -27,6 +29,14 @@ const models: ModelDef[] = [
   { name: '无约束', nameEn: 'Unconstrained', color: '#64748B', fn: (x) => 6.74 * Math.pow(x, 3.78) + 8.75 - 175.10 * Math.exp(-6.44 * Math.max(x, 0.524)) },
 ];
 
+/** Chart order is reverse of the canonical formula ids (10 → 1). */
+const FORMULA_IDS = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
+
+function formulaEntry(index: number, en: boolean) {
+  const source = en ? mathFormulasEn : mathFormulas;
+  return source.find((entry) => entry.id === FORMULA_IDS[index]);
+}
+
 const PADDING = { top: 40, right: 40, bottom: 60, left: 70 };
 const CANVAS_H = 420;
 
@@ -41,7 +51,7 @@ interface TooltipData {
   y: number;      // canvas px
   popupLeft: number;
   heightM: number;
-  modelValues: { name: string; nameEn: string; color: string; weight: number }[];
+  modelValues: { name: string; nameEn: string; color: string; weight: number; formula: string }[];
 }
 
 function niceStep(range: number, maxTicks: number): number {
@@ -287,12 +297,18 @@ export default function HeightWeightChart() {
     const { xMin, xMax, yMax } = range;
     const heightM = xMin + ((canvasX - PADDING.left) / chartW) * (xMax - xMin);
 
-    const modelValues: { name: string; nameEn: string; color: string; weight: number }[] = [];
+    const modelValues: { name: string; nameEn: string; color: string; weight: number; formula: string }[] = [];
     models.forEach((model, idx) => {
       if (!activeModels.has(idx)) return;
       const weight = model.fn(heightM);
       if (weight >= 0 && weight <= yMax * 1.1) {
-        modelValues.push({ name: model.name, nameEn: model.nameEn, color: model.color, weight });
+        modelValues.push({
+          name: model.name,
+          nameEn: model.nameEn,
+          color: model.color,
+          weight,
+          formula: formulaEntry(idx, _en)?.formula ?? '',
+        });
       }
     });
 
@@ -301,7 +317,7 @@ export default function HeightWeightChart() {
     const maxLeft = Math.max(10, rect.width - 200);
     const popupLeft = Math.max(10, Math.min(maxLeft, canvasX));
     return { x: canvasX, y: 0, popupLeft, heightM, modelValues };
-  }, [range, activeModels]);
+  }, [range, activeModels, _en]);
 
   const handleCanvasClick = useCallback((e: React.MouseEvent<HTMLCanvasElement>) => {
     const pos = getCanvasPos(e);
@@ -382,6 +398,40 @@ export default function HeightWeightChart() {
             <span style={{ color: activeModels.has(i) ? m.color : '#5A4D6E' }}>{_en ? m.nameEn : m.name}</span>
           </button>
         ))}
+      </div>
+
+      {/* Formula list — always visible, colour-matched to the curves */}
+      <div className="px-6 py-3 border-b border-nc-violet/5">
+        <div className="flex items-center gap-2 mb-2">
+          <FunctionSquare className="w-3.5 h-3.5 text-nc-cyan" />
+          <h4 className="text-xs font-semibold text-nc-text">{L("公式")}</h4>
+          <span className="text-[10px] text-nc-text-muted/70 font-mono">y: kg · x: m</span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          {models.map((m, i) => {
+            const entry = formulaEntry(i, _en);
+            if (!entry) return null;
+            return (
+              <button
+                key={`formula-${m.name}`}
+                type="button"
+                onClick={() => toggleModel(i)}
+                title={_en ? 'Toggle curve' : '切换曲线'}
+                className={`flex items-center gap-2 rounded-md border px-2 py-1.5 text-left transition-all ${
+                  activeModels.has(i)
+                    ? 'bg-nc-bg-tertiary border-nc-violet/15 opacity-100'
+                    : 'bg-nc-bg border-transparent opacity-45 hover:opacity-75'
+                }`}
+              >
+                <span className="w-2.5 h-0.5 rounded-full inline-block shrink-0" style={{ backgroundColor: m.color }} />
+                <span className="text-[10px] shrink-0" style={{ color: activeModels.has(i) ? m.color : '#5A4D6E' }}>
+                  {_en ? m.nameEn : m.name}
+                </span>
+                <code className="text-[10px] font-mono text-nc-text-secondary break-all">{entry.formula}</code>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Range adjustment panel */}
@@ -472,14 +522,19 @@ export default function HeightWeightChart() {
                 </div>
                 <div className="space-y-1">
                   {tooltip.modelValues.map((mv) => (
-                    <div key={mv.name} className="flex items-center justify-between gap-3">
-                      <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-0.5 rounded-full inline-block shrink-0" style={{ backgroundColor: mv.color }} />
-                        <span className="text-[10px] text-nc-text-muted">{_en ? mv.nameEn : mv.name}</span>
+                    <div key={mv.name} className="space-y-0.5">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-0.5 rounded-full inline-block shrink-0" style={{ backgroundColor: mv.color }} />
+                          <span className="text-[10px] text-nc-text-muted">{_en ? mv.nameEn : mv.name}</span>
+                        </div>
+                        <span className="text-xs font-mono font-bold" style={{ color: mv.color }}>
+                          {mv.weight.toFixed(1)}kg
+                        </span>
                       </div>
-                      <span className="text-xs font-mono font-bold" style={{ color: mv.color }}>
-                        {mv.weight.toFixed(1)}kg
-                      </span>
+                      {mv.formula && (
+                        <code className="block pl-3.5 text-[9px] font-mono text-nc-text-muted/70 break-all">{mv.formula}</code>
+                      )}
                     </div>
                   ))}
                 </div>

@@ -18,6 +18,7 @@ const ROUTES = [
   { label: 'NCTB', path: '/nctb' },
   { label: '全站搜索', path: '/codex' },
   { label: '数据统计', path: '/analytics' },
+  { label: '手写识别', path: '/ocr' },
   { label: 'SweetDream', path: '/chat/sweetdream' },
   { label: 'SweetDream 旧链接', path: '/sweetdream' },
   { label: '404 路由', path: '/__site-smoke__-not-found' },

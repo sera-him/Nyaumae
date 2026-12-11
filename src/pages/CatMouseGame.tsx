@@ -7,6 +7,8 @@ import {
   HelpCircle, Mouse, Play, Radar, RotateCcw, Sparkles, Wind, X,
 } from 'lucide-react';
 import './CatMouseGame.css';
+import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
+import { DEFAULT_AI_DIFFICULTY, type AiDifficultyLevel } from '@/game/ai/difficulty';
 
 type Point = { x: number; y: number };
 type Role = 'cat' | 'mouse';
@@ -81,29 +83,161 @@ function randomMouseStart(radius: number): Point {
   return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
 }
 
-function aiMouseMove(mouse: Point, cat: Point, sprint: boolean): Point {
+function aiMouseMove(mouse: Point, cat: Point, sprint: boolean, skill: number, random: () => number = Math.random): Point {
   const limit = moveLimit(mouse, sprint ? SPRINT_MOVE : MOUSE_MOVE);
+  if (skill <= 1) {
+    const angle = random() * Math.PI * 2;
+    const radius = limit * (0.55 + random() * 0.45);
+    return toward(mouse, { x: mouse.x + Math.cos(angle) * radius, y: mouse.y + Math.sin(angle) * radius }, limit);
+  }
+
   const dx = mouse.x - cat.x;
   const dy = mouse.y - cat.y;
   const len = Math.hypot(dx, dy) || 1;
-  const tangent = Math.random() > .5 ? 1 : -1;
-  const target = {
-    x: mouse.x + dx / len * limit * .82 - tangent * dy / len * limit * .42,
-    y: mouse.y + dy / len * limit * .82 + tangent * dx / len * limit * .42,
-  };
-  return toward(mouse, target, limit);
+  const tangent = random() > .5 ? 1 : -1;
+
+  if (skill <= 2) {
+    const target = {
+      x: mouse.x + dx / len * limit * .82 - tangent * dy / len * limit * .42,
+      y: mouse.y + dy / len * limit * .82 + tangent * dx / len * limit * .42,
+    };
+    return toward(mouse, target, limit);
+  }
+
+  // 3 档以上：在 12 个方向里挑“离猫更远、离边界更安全”的点。
+  let best = mouse;
+  let bestScore = Number.NEGATIVE_INFINITY;
+  for (let i = 0; i < 12; i++) {
+    const angle = i / 12 * Math.PI * 2;
+    const raw = { x: mouse.x + Math.cos(angle) * limit, y: mouse.y + Math.sin(angle) * limit };
+    const candidate = toward(mouse, raw, limit);
+    const catDistance = distance(candidate, cat);
+    const wall = Math.min(18 - Math.abs(candidate.x), 18 - Math.abs(candidate.y));
+    let score = catDistance * 10 + Math.min(4, wall) * 1.2;
+    if (sprint) score += 0.5;
+    if (skill >= 4) {
+      // 预判猫下一步会朝候选点靠近：用“猫走一步后的距离”再评估一次。
+      const projectedCat = toward(cat, candidate, moveLimit(cat, CAT_MOVE));
+      score = distance(candidate, projectedCat) * 10 + Math.min(4, wall) * 1.2;
+    }
+    if (skill >= 5) {
+      // 专家更偏向保持多个逃脱方向，而不是贴边。
+      const openNeighbors = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([ox, oy]) => {
+        const p = { x: candidate.x + ox, y: candidate.y + oy };
+        return Math.abs(p.x) <= 18 && Math.abs(p.y) <= 18;
+      }).length;
+      score += openNeighbors * 0.4;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = candidate;
+    }
+  }
+  return best;
 }
 
-function aiBait(mouse: Point, cat: Point): Point {
+function aiBait(mouse: Point, cat: Point, skill: number, random: () => number = Math.random): Point {
+  if (skill <= 1) {
+    const angle = random() * Math.PI * 2;
+    const radius = random() * (BAIT_RADIUS - .1);
+    return { x: clamp(mouse.x + Math.cos(angle) * radius), y: clamp(mouse.y + Math.sin(angle) * radius) };
+  }
+
   const dx = cat.x - mouse.x;
   const dy = cat.y - mouse.y;
   const len = Math.hypot(dx, dy) || 1;
-  const side = Math.random() > .5 ? 1 : -1;
-  const r = 1.3 + Math.random() * .7;
-  return {
+  const side = random() > .5 ? 1 : -1;
+  const r = 1.3 + random() * .7;
+  const base = {
     x: clamp(mouse.x + (dx / len * .25 - side * dy / len * .97) * r),
     y: clamp(mouse.y + (dy / len * .25 + side * dx / len * .97) * r),
   };
+  if (skill <= 2) return base;
+
+  // 3 档以上：在 16 个方向中找“离真实位置最远、又尽量背对猫”的诱饵。
+  let best = base;
+  let bestScore = Number.NEGATIVE_INFINITY;
+  for (let i = 0; i < 16; i++) {
+    const angle = i / 16 * Math.PI * 2;
+    for (const radius of [BAIT_RADIUS - .15, BAIT_RADIUS * .78]) {
+      const candidate = {
+        x: clamp(mouse.x + Math.cos(angle) * radius),
+        y: clamp(mouse.y + Math.sin(angle) * radius),
+      };
+      const away = (candidate.x - cat.x) * (mouse.x - cat.x) + (candidate.y - cat.y) * (mouse.y - cat.y);
+      let score = distance(candidate, mouse) * 2 + (away > 0 ? 1.5 : -1.5);
+      if (skill >= 5) {
+        // 专家把诱饵放在猫的前进方向上，迫使它多绕一步。
+        const catToBait = distance(cat, candidate);
+        score += Math.max(0, 8 - catToBait) * 0.3;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = candidate;
+      }
+    }
+  }
+  return best;
+}
+
+function aiCatPlan(
+  catPos: Point,
+  mouseTruth: Point,
+  baitPoint: Point,
+  cloud: Point[],
+  turn: number,
+  lastScent: number,
+  scents: number,
+  skill: number,
+  random: () => number = Math.random,
+  maxMove = MOUSE_MOVE,
+): { nextCat: Point; aim: Point; usesScent: boolean; cloud: Point[] } {
+  const nearestBelief = cloud.length ? Math.min(...cloud.map((p) => distance(catPos, p))) : Infinity;
+  const canScent = scents > 0 && turn - lastScent > 1;
+  const scentThreshold = [2.2, 2.8, 3.5, 4.2, 5.0][Math.max(0, Math.min(4, skill - 1))];
+  const usesScent = canScent && (nearestBelief < scentThreshold || (skill <= 1 && random() < 0.08));
+  const knownCloud = evolveCloud(cloud, baitPoint, maxMove, usesScent ? mouseTruth : undefined);
+  let aim = centroid(knownCloud, baitPoint);
+
+  if (skill >= 4) {
+    // 朝“可能位置云”的外侧领前一点，避免永远追着上一帧的质心。
+    const dx = aim.x - catPos.x;
+    const dy = aim.y - catPos.y;
+    const len = Math.hypot(dx, dy) || 1;
+    aim = { x: aim.x + dx / len * 0.45, y: aim.y + dy / len * 0.45 };
+  }
+
+  if (skill >= 5) {
+    // 专家在云团周围取样，选“平均离所有可能位置最近”的落点，能处理双峰分布。
+    let best = aim;
+    let bestScore = Number.NEGATIVE_INFINITY;
+    for (let i = 0; i < 12; i++) {
+      const angle = i / 12 * Math.PI * 2;
+      const candidate = toward(aim, {
+        x: aim.x + Math.cos(angle) * Math.max(1, distance(catPos, aim)),
+        y: aim.y + Math.sin(angle) * Math.max(1, distance(catPos, aim)),
+      }, Math.max(1, distance(catPos, aim)));
+      const average = knownCloud.length
+        ? knownCloud.reduce((sum, p) => sum + distance(candidate, p), 0) / knownCloud.length
+        : distance(candidate, aim);
+      const score = -average * 2 - distance(catPos, candidate) * 0.35;
+      if (score > bestScore) {
+        bestScore = score;
+        best = candidate;
+      }
+    }
+    aim = best;
+  }
+
+  const limit = moveLimit(catPos, CAT_MOVE);
+  const nextCat = skill <= 1
+    ? (() => {
+      const angle = random() * Math.PI * 2;
+      return { x: clamp(catPos.x + Math.cos(angle) * limit), y: clamp(catPos.y + Math.sin(angle) * limit) };
+    })()
+    : toward(catPos, aim, limit);
+
+  return { nextCat, aim, usesScent, cloud: knownCloud };
 }
 
 function initialCloud(radius: number): Point[] {
@@ -278,6 +412,7 @@ export default function CatMouseGame() {
   const [replayAt, setReplayAt] = useState<number | null>(null);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [message, setMessage] = useState('选择阵营与模式，开始这场信息不对称的追逐。');
+  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
   const preset = PRESETS[presetKey];
 
   const statusText = useMemo(() => {
@@ -290,9 +425,10 @@ export default function CatMouseGame() {
 
   const beginTurnForCat = useCallback((n: number, currentMouse: Point, currentCat: Point, currentCloud: Point[]) => {
     const canSprint = sprints > 0 && n - lastSprint > 1;
-    const useSprint = canSprint && (distance(currentMouse, currentCat) < 4.2 || Math.random() < .13);
-    const nextMouse = aiMouseMove(currentMouse, currentCat, useSprint);
-    const nextBait = aiBait(nextMouse, currentCat);
+    const gap = distance(currentMouse, currentCat);
+    const useSprint = canSprint && (gap < (aiLevel >= 4 ? 5.5 : 4.2) || (aiLevel <= 2 && Math.random() < .13));
+    const nextMouse = aiMouseMove(currentMouse, currentCat, useSprint, aiLevel);
+    const nextBait = aiBait(nextMouse, currentCat, aiLevel);
     const nextCloud = evolveCloud(currentCloud, nextBait, useSprint ? 2 : 1);
     setTurn(n);
     setMousePos(nextMouse);
@@ -307,7 +443,7 @@ export default function CatMouseGame() {
     setSelected(null);
     setPhase('cat-move');
     setMessage(useSprint ? '老鼠公开宣布了疾跑。诱饵已出现——它在诱导你走向哪里？' : '诱饵已出现。先判断可信度，再决定是否使用真实气味。');
-  }, [lastSprint, sprints]);
+  }, [aiLevel, lastSprint, sprints]);
 
   const startGame = () => {
     const m = randomMouseStart(preset.start);
@@ -329,8 +465,8 @@ export default function CatMouseGame() {
     setReplayAt(null);
     if (role === 'cat') {
       const useSprint = Math.random() < .1;
-      const nextMouse = aiMouseMove(m, { x: 0, y: 0 }, useSprint);
-      const nextBait = aiBait(nextMouse, { x: 0, y: 0 });
+      const nextMouse = aiMouseMove(m, { x: 0, y: 0 }, useSprint, aiLevel);
+      const nextBait = aiBait(nextMouse, { x: 0, y: 0 }, aiLevel);
       setMousePos(nextMouse);
       setBait(nextBait);
       setCloud(evolveCloud(initial, nextBait, useSprint ? 2 : 1));
@@ -424,11 +560,8 @@ export default function CatMouseGame() {
     }
     if (phase === 'bait' && role === 'mouse') {
       const newBait = selected;
-      const aiCanScent = scents > 0 && turn - lastScent > 1;
-      const aiUsesScent = aiCanScent && (distance(catPos, mousePos) < 4.5 || Math.random() < .1);
-      const knownCloud = evolveCloud(cloud, newBait, sprintThisTurn ? SPRINT_MOVE : MOUSE_MOVE, aiUsesScent ? mousePos : undefined);
-      const aim = aiUsesScent ? mousePos : centroid(knownCloud, newBait);
-      const nextCat = toward(catPos, aim, moveLimit(catPos, CAT_MOVE));
+      const catPlan = aiCatPlan(catPos, mousePos, newBait, cloud, turn, lastScent, scents, aiLevel, Math.random, sprintThisTurn ? SPRINT_MOVE : MOUSE_MOVE);
+      const { nextCat, aim, usesScent: aiUsesScent, cloud: knownCloud } = catPlan;
       const frame: Frame = {
         turn, cat: nextCat, mouse: mousePos, bait: newBait, catAim: aim,
         belief: thinBelief(knownCloud), distance: distance(nextCat, mousePos),
@@ -510,6 +643,10 @@ export default function CatMouseGame() {
                   <b>{PRESETS[key].label}</b><small>{PRESETS[key].turns} {L("回合 · 起距 ")}{PRESETS[key].start}</small>
                 </button>
               ))}
+            </div>
+            <div className="cm-ai-level">
+              <b>{L("AI 难度")}</b>
+              <AiDifficultyPicker value={aiLevel} onChange={setAiLevel} label="AI 难度" compact showDescription={false} showLabel={false} />
             </div>
             <label className="cm-toggle-row">
               <span><Eye size={18} /><span><b>{L("教学模式")}</b><small>{L("为猫自动显示完整可能区域")}</small></span></span>

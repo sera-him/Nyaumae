@@ -1,3 +1,23 @@
+# Hashed build assets and font slices never change: cache them for a year.
+# Keep this block before `/*` so Cloudflare Pages applies it first.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/optimized/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=604800
+
+/og/*
+  Cache-Control: public, max-age=604800
+
+/audio/*
+  Cache-Control: public, max-age=604800
+
 /*
   # --- 内容安全策略 (CSP) ---
   # 核心：script-src 不带 'unsafe-inline'，从根上阻断 XSS 脚本执行。

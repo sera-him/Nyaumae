@@ -3,13 +3,16 @@
 // ============================================================
 
 import { create } from 'zustand';
-import type { Position, Piece, PieceType, CheeseType, GameState, Player, Move } from '../game/chess/types';
+import type { Position, Piece, PieceType, CheeseType, GameState, Player, Move, CellContent, EditOp } from '../game/chess/types';
 import { createInitialState } from '../game/chess/board';
-import { getLegalMoves, executeMove, undoMove } from '../game/chess/engine';
+import { getLegalMoves, executeMove, undoMove, executeAntennaPush } from '../game/chess/engine';
 import { getPiece, inBounds, isEmpty, pieceKey } from '../game/chess/board';
 import { pawnMustPromote, elephantMustPromote, skeletonMustPromote, antiSkeletonMustPromote, canDecrypt, getAntennaPushTargets, getWhaleZones, canSynthesizeStarship } from '../game/chess/rules';
 import { PAWN_PROMOTIONS, ELEPHANT_PROMOTIONS } from '../game/chess/rules';
 import { getPreset } from '../game/chess/clockPresets';
+import { applyEditOps } from '../game/chess/editor';
+import { parseNotation, extractTokens, applyCommand, replayRecord } from '../game/chess/record';
+import type { RecordCommand, RecordError } from '../game/chess/record';
 
 
 export interface PromoteChoice {
@@ -42,6 +45,18 @@ interface ChessStoreState {
   starshipDeployMode: boolean;
   starshipDeployTarget: Position | null;
 
+  // ── 棋盘编辑 ──
+  /** 编辑模式：棋钟暂停，点击格子按 editCell 画笔落子 */
+  editMode: boolean;
+  /** 画笔：要放置的内容；null = 擦除 */
+  editCell: CellContent;
+  editError: RecordError | null;
+
+  // ── 棋谱 ──
+  recordOpen: boolean;
+  replayError: (RecordError & { line: number; applied: number }) | null;
+  replayApplied: number | null;
+
   // ── 棋钟 ──
   clockRunning: boolean;
   /** 外壳暂停遮罩状态：暂停期间冻结双方棋钟 */
@@ -51,6 +66,8 @@ interface ChessStoreState {
   resetGame: () => void;
   selectCell: (pos: Position) => void;
   confirmMove: (to: Position) => void;
+  /** AI 走子：跳过选中/弹窗，直接按完整 Move 执行。 */
+  applyAiMove: (move: Move) => void;
   confirmPromotion: (type: PieceType) => void;
   cancelPromotion: () => void;
   undoLastMove: () => void;
@@ -75,12 +92,33 @@ interface ChessStoreState {
   // ── 回合上限 ──
   setMaxRoundsEnabled: (enabled: boolean) => void;
   setMaxRounds: (rounds: number) => void;
+  // ── 棋盘编辑 ──
+  setEditMode: (on: boolean) => void;
+  setEditCell: (cell: CellContent) => void;
+  editCellAt: (pos: Position) => void;
+  clearBoardEdit: () => void;
+  applyConsoleText: (text: string) => void;
+  clearEditError: () => void;
+  // ── 棋谱 ──
+  setRecordOpen: (open: boolean) => void;
+  replayText: (text: string) => void;
+  clearReplayError: () => void;
 }
 
 /**
  * 走子后处理：加时/扣时/拾取
  * 在 executeMove 返回后调用，newState.clock 已被 executeMove 从 oldState 复制
  */
+// Bounty 时间币固定序列：120→60→30→20→15→10→5 秒；取完保持 5s
+const BOUNTY_NEXT_REWARD: Record<number, number> = {
+  120_000: 60_000,
+  60_000: 30_000,
+  30_000: 20_000,
+  20_000: 15_000,
+  15_000: 10_000,
+  10_000: 5_000,
+};
+
 function applyClockAfterMove(newState: GameState, oldState: GameState): GameState {
   const preset = getPreset(oldState.clockConfigId ?? -1);
   if (!preset) return newState;
@@ -109,7 +147,7 @@ function applyClockAfterMove(newState: GameState, oldState: GameState): GameStat
       const reward = bountyCells[cellKey];
       if (reward !== undefined && reward > 0) {
         clock[movedPlayer] += reward;
-        bountyCells[cellKey] = Math.max(5000, Math.floor(reward / 2)); // 减半，下限5s
+        bountyCells[cellKey] = BOUNTY_NEXT_REWARD[reward] ?? 5_000;
         return { ...newState, clock, clockBountyCells: bountyCells };
       }
     }
@@ -137,6 +175,15 @@ function executeMoveWithClock(oldState: GameState, move: Move): GameState {
   return applyClockAfterMove(newState, oldState);
 }
 
+/** 棋盘编辑 / 棋谱相关 UI 状态的默认值（开局、重开、退出编辑时统一复位） */
+const EDIT_UI_DEFAULTS = {
+  editMode: false,
+  editCell: { type: 'P', owner: 'white' } as CellContent,
+  editError: null as RecordError | null,
+  replayError: null as (RecordError & { line: number; applied: number }) | null,
+  replayApplied: null as number | null,
+};
+
 export const useChessStore = create<ChessStoreState>((set, get) => ({
   gameState: createInitialState(),
   gameStarted: false,
@@ -152,8 +199,10 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
   ostrichRevertChoice: null,
   starshipDeployMode: false,
   starshipDeployTarget: null,
+  recordOpen: false,
   clockRunning: false,
   sessionPaused: false,
+  ...EDIT_UI_DEFAULTS,
 
   startGame: () => {
     const prev = get().gameState;
@@ -207,6 +256,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
       ostrichRevertChoice: null,
       starshipDeployMode: false,
       starshipDeployTarget: null,
+      ...EDIT_UI_DEFAULTS,
     });
   },
 
@@ -228,6 +278,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
       ostrichRevertChoice: null,
       starshipDeployMode: false,
       starshipDeployTarget: null,
+      ...EDIT_UI_DEFAULTS,
     });
   },
 
@@ -432,12 +483,11 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
           set({ gameState: newState, selectedPos: null, legalMoves: [], witchSkillMode: 'none', selectedCheeseType: 'CY', skillConfirmTarget: null, antennaPushMode: false, antennaPushTargets: [], clockRunning: true });
         };
 
-        // 献祭：点击己方 Z/IZ
+        // 献祭：点击己方 Z 或 IZ（女巫/反女巫都适用）
         if (witchSkillMode === 'sacrifice') {
           const targetPiece = getPiece(board, pos);
           if (!targetPiece || targetPiece.owner !== currentPlayer) return;
-          if (witchPiece.type === 'W' && targetPiece.type !== 'IZ') return;
-          if (witchPiece.type === 'IW' && targetPiece.type !== 'Z') return;
+          if (targetPiece.type !== 'Z' && targetPiece.type !== 'IZ') return;
           doWitchSkill({ isWitchSkill: 'sacrifice' });
           return;
         }
@@ -566,13 +616,36 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
       }
     }
 
-    // 鸵鸟移动后询问是否变回皇后
-    let ostrichRevert: { pos: Position; player: Player } | null = null;
-    if (piece.type === 'O' && (to.row !== selectedPos.row || to.col !== selectedPos.col)) {
-      ostrichRevert = { pos: to, player: piece.owner };
-    }
+    // 规则文字只定义了“后可变为鸵鸟”，没有定义“鸵鸟变回皇后”，因此不再提供变回入口。
+    set({ gameState: newState, selectedPos: null, legalMoves: [], clockRunning: true, ostrichRevertChoice: null });
+  },
 
-    set({ gameState: newState, selectedPos: null, legalMoves: [], clockRunning: true, ostrichRevertChoice: ostrichRevert });
+  // AI 走子：AI 已经完成升变选择，这里不再弹窗。
+  applyAiMove: (move: Move) => {
+    const { gameState } = get();
+    if (gameState.phase !== 'playing') return;
+    const piece = getPiece(gameState.board, move.from);
+    if (!piece || piece.owner !== gameState.currentPlayer) return;
+
+    const needsPromotion = pawnMustPromote(piece, move.to) || elephantMustPromote(piece, move.to);
+    const nextMove: Move = needsPromotion && !move.promoteTo
+      ? { ...move, promoteTo: 'Q' }
+      : move;
+    const newState = executeMoveWithClock(gameState, nextMove);
+    set({
+      gameState: newState,
+      selectedPos: null,
+      legalMoves: [],
+      witchSkillMode: 'none',
+      selectedCheeseType: 'CY',
+      skillConfirmTarget: null,
+      antennaPushMode: false,
+      antennaPushTargets: [],
+      antennaPushPlayer: null,
+      promoteChoice: null,
+      ostrichRevertChoice: null,
+      clockRunning: true,
+    });
   },
 
   confirmPromotion: (type: PieceType) => {
@@ -596,7 +669,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
     const { gameState } = get();
     const undone = undoMove(gameState);
     if (undone) {
-      set({ gameState: undone, selectedPos: null, legalMoves: [], witchSkillMode: 'none', selectedCheeseType: 'CY', skillConfirmTarget: null, antennaPushMode: false, antennaPushTargets: [], antennaPushPlayer: null, clockRunning: false });
+      set({ gameState: undone, selectedPos: null, legalMoves: [], witchSkillMode: 'none', selectedCheeseType: 'CY', skillConfirmTarget: null, antennaPushMode: false, antennaPushTargets: [], antennaPushPlayer: null, editError: null, clockRunning: false });
     }
   },
 
@@ -724,90 +797,17 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
   },
 
   executeAntennaPush: (from: Position) => {
-    const { gameState, antennaPushTargets } = get();
+    const { gameState, antennaPushTargets, selectedPos } = get();
     const target = antennaPushTargets.find(
       t => t.from.row === from.row && t.from.col === from.col
     );
-    if (!target) return;
-    // 执行前重验来源与正对面格：越界、被占用或进入巨鲸禁区都不能丢，
-    // 尤其禁止覆盖目标格棋子造成“被丢棋子/目标棋子消失”。
-    const sourcePiece = getPiece(gameState.board, target.from);
-    if (!sourcePiece || sourcePiece.type !== target.piece.type || sourcePiece.owner !== target.piece.owner) return;
-    if (!inBounds(target.to) || !isEmpty(gameState.board, target.to)) return;
-    if (getWhaleZones(gameState.board).has(`${target.to.row},${target.to.col}`)) return;
+    if (!target || !selectedPos) return;
+    // 几何校验、带毒搬运、被控老鼠键跟随、吃王判胜与历史记录统一在引擎里完成
+    const next = executeAntennaPush(gameState, selectedPos, target.from, target.to);
+    if (!next) return;
 
-    // 免费推子：记历史、可撤销；带毒一起搬；被控老鼠键跟随；判吃王胜负；不二次切换回合
-    const boardBefore = gameState.board.map(row => [...row]);
-    const poisonBefore = { ...gameState.poison };
-    const newBoard = gameState.board.map(row => [...row]);
-    newBoard[target.to.row][target.to.col] = target.piece;
-    newBoard[target.from.row][target.from.col] = null;
-
-    const newPoison: Record<string, number> = { ...gameState.poison };
-    const oldKey = pieceKey(target.piece, target.from);
-    const newKey = pieceKey(target.piece, target.to);
-    if (newPoison[oldKey]) {
-      newPoison[newKey] = (newPoison[newKey] || 0) + newPoison[oldKey];
-      delete newPoison[oldKey];
-    }
-    let newMouseKey = gameState.blueCheeseMouseKey;
-    if (newMouseKey !== null && newMouseKey === oldKey) newMouseKey = newKey;
-
-    // 吃王判胜（含被推子撞掉王的极端情况）：沿用终局规则
-    let phase = gameState.phase;
-    {
-      let whiteKing = false;
-      let blackKing = false;
-      for (let r = 0; r < newBoard.length; r++) {
-        for (let c = 0; c < newBoard[r].length; c++) {
-          const cell = newBoard[r][c];
-          if (cell && typeof cell === 'object' && 'type' in cell) {
-            const p = cell as Piece;
-            if (p.type === 'K' || p.type === 'G') {
-              if (p.owner === 'white') whiteKing = true;
-              else blackKing = true;
-            }
-          }
-        }
-      }
-      if (!whiteKing && !blackKing) phase = 'draw';
-      else if (!whiteKing) phase = 'black_wins';
-      else if (!blackKing) phase = 'white_wins';
-    }
-
-    const newState = {
-      ...gameState,
-      board: newBoard,
-      poison: newPoison,
-      blueCheeseMouseKey: newMouseKey,
-      phase,
-      history: [
-        ...gameState.history,
-        {
-          move: { from: target.from, to: target.to },
-          boardBefore,
-          poisonBefore,
-          fearsBefore: { ...gameState.fears },
-          hasOstrichBefore: { ...gameState.hasOstrich },
-          rocketPosBefore: {
-            white: gameState.rocketPos.white ? { ...gameState.rocketPos.white } : null,
-            black: gameState.rocketPos.black ? { ...gameState.rocketPos.black } : null,
-          },
-          decryptionActiveBefore: gameState.decryptionActive,
-          decryptionStepBefore: gameState.decryptionStep,
-          blueCheeseControlBefore: gameState.blueCheeseControl,
-          blueCheeseMouseKeyBefore: gameState.blueCheeseMouseKey,
-          sacrificeCountBefore: { ...gameState.sacrificeCount },
-          clockBefore: { ...gameState.clock },
-          clockAccelStepBefore: { ...gameState.clockAccelStep },
-          clockPoolMsBefore: gameState.clockPoolMs,
-          clockPerMoveMsBefore: gameState.clockPerMoveMs,
-          clockBountyCellsBefore: { ...gameState.clockBountyCells },
-        },
-      ],
-    };
     set({
-      gameState: newState,
+      gameState: applyClockAfterMove(next, gameState),
       antennaPushMode: false,
       antennaPushTargets: [],
       antennaPushPlayer: null,
@@ -894,6 +894,150 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
     };
     const newState = executeMoveWithClock(gameState, move);
     set({ gameState: newState, selectedPos: null, legalMoves: [], starshipDeployMode: false, starshipDeployTarget: null, clockRunning: true });
+  },
+
+  // ── 棋盘编辑 ──
+
+  setEditMode: (on: boolean) => {
+    const { gameStarted, gameState, sessionPaused } = get();
+    if (!gameStarted) return;
+    // 编辑期间冻结棋钟；退出后仅在对局进行中重新走表
+    set({
+      editMode: on,
+      editError: null,
+      selectedPos: null,
+      legalMoves: [],
+      witchSkillMode: 'none',
+      antennaPushMode: false,
+      antennaPushTargets: [],
+      antennaPushPlayer: null,
+      skillConfirmTarget: null,
+      starshipDeployMode: false,
+      starshipDeployTarget: null,
+      promoteChoice: null,
+      clockRunning: on ? false : (gameState.phase === 'playing' && !sessionPaused),
+    });
+  },
+
+  setEditCell: (cell: CellContent) => set({ editCell: cell, editError: null }),
+
+  clearEditError: () => set({ editError: null }),
+
+  /** 画笔落子：画笔为 null = 擦除；有内容 = 先擦后放（占用格记为 DEC + INC） */
+  editCellAt: (pos: Position) => {
+    const { gameState, editMode, editCell } = get();
+    if (!editMode) return;
+    const occupied = gameState.board[pos.row][pos.col] !== null;
+    const ops: EditOp[] = [];
+    if (occupied) ops.push({ op: 'DEC' as const, pos });
+    if (editCell !== null) ops.push({ op: 'INC' as const, pos, cell: editCell });
+    if (ops.length === 0) return;
+    const result = applyEditOps(gameState, ops);
+    if (!result.ok) { set({ editError: result.error }); return; }
+    set({ gameState: result.state, editError: null });
+  },
+
+  clearBoardEdit: () => {
+    const { gameState, editMode } = get();
+    if (!editMode) return;
+    const result = applyEditOps(gameState, [{ op: 'CLR' }]);
+    set(result.ok ? { gameState: result.state, editError: null } : { editError: result.error });
+  },
+
+  /**
+   * 指令台：解析一行/多行【…】指令并执行。连续的编辑指令合并为一批（一条历史），
+   * 对局行动逐条执行并走棋钟后处理；任一条出错即停，返回该条错误。
+   */
+  applyConsoleText: (text: string) => {
+    const { gameState } = get();
+    const cmds: RecordCommand[] = [];
+    for (const line of text.split(/\r?\n/)) {
+      for (const token of extractTokens(line)) {
+        const parsed = parseNotation(token);
+        if (!parsed.ok) { set({ editError: { code: parsed.code, param: parsed.param } }); return; }
+        cmds.push(parsed.cmd);
+      }
+    }
+    if (cmds.length === 0) { set({ editError: { code: 'BAD_ARGS' } }); return; }
+
+    let state = gameState;
+    let i = 0;
+    while (i < cmds.length) {
+      if (cmds[i].kind === 'edit') {
+        const batch: EditOp[] = [];
+        while (i < cmds.length) {
+          const c = cmds[i];
+          if (c.kind !== 'edit') break;
+          batch.push(c.op);
+          i++;
+        }
+        const r = applyEditOps(state, batch);
+        if (!r.ok) { set({ editError: r.error }); return; }
+        state = r.state;
+      } else {
+        const r = applyCommand(state, cmds[i]);
+        if (!r.ok) { set({ editError: { code: r.code, param: r.param } }); return; }
+        state = applyClockAfterMove(r.state, state);
+        i++;
+      }
+    }
+    set({
+      gameState: state,
+      editError: null,
+      selectedPos: null,
+      legalMoves: [],
+      witchSkillMode: 'none',
+      antennaPushMode: false,
+      antennaPushTargets: [],
+      antennaPushPlayer: null,
+      skillConfirmTarget: null,
+      starshipDeployMode: false,
+      starshipDeployTarget: null,
+      clockRunning: get().editMode ? false : (state.phase === 'playing' && !get().sessionPaused),
+    });
+  },
+
+  // ── 棋谱 ──
+
+  setRecordOpen: (open: boolean) => set({ recordOpen: open }),
+
+  clearReplayError: () => set({ replayError: null, replayApplied: null }),
+
+  /** 从初始局面回放整份棋谱；棋钟归零不走表，回合上限与棋钟预设沿用当前设置 */
+  replayText: (text: string) => {
+    const { gameState, editMode } = get();
+    const initial = createInitialState();
+    const start: GameState = {
+      ...initial,
+      maxRoundsEnabled: gameState.maxRoundsEnabled,
+      maxRounds: gameState.maxRounds,
+      clockConfigId: gameState.clockConfigId,
+    };
+    const result = replayRecord(start, text.split(/\r?\n/));
+    if (!result.ok) {
+      set({
+        replayError: { code: result.code, param: result.param, line: result.line, applied: result.applied },
+        replayApplied: result.applied,
+      });
+      return;
+    }
+    set({
+      gameState: result.state,
+      replayError: null,
+      replayApplied: result.applied,
+      editError: null,
+      selectedPos: null,
+      legalMoves: [],
+      witchSkillMode: 'none',
+      antennaPushMode: false,
+      antennaPushTargets: [],
+      antennaPushPlayer: null,
+      skillConfirmTarget: null,
+      starshipDeployMode: false,
+      starshipDeployTarget: null,
+      gameStarted: true,
+      clockRunning: !editMode && result.state.phase === 'playing' && !get().sessionPaused,
+    });
   },
 }));
 

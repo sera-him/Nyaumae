@@ -1,5 +1,13 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { L } from '@/lib/translations/manual';
+import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
+import { DEFAULT_AI_DIFFICULTY, type AiDifficultyLevel } from '@/game/ai/difficulty';
+import {
+  chooseCapitalistCounterDecision,
+  chooseCapitalistOffer,
+  chooseCaseIndex,
+  chooseContestantAction,
+} from '@/game/boxDuel/ai';
 
 
 const AMOUNTS = [0.01, 1, 5, 10, 25, 50, 75, 100, 200, 300, 400, 500, 750, 1000, 5000, 10000, 25000, 50000, 75000, 100000, 200000, 300000, 400000, 500000, 750000, 1000000];
@@ -17,10 +25,6 @@ function shuffle<T>(arr: T[]): T[] {
 
 function randomUnit(): number {
   return Math.random();
-}
-
-function pickRandom<T>(items: T[]): T | undefined {
-  return items.length > 0 ? items[Math.floor(randomUnit() * items.length)] : undefined;
 }
 
 function fmt(v: number) {
@@ -42,7 +46,8 @@ export default function BoxDuel() {
   const [phase, setPhase] = useState<'setup' | 'select' | 'opening' | 'offer' | 'decide' | 'negotiate' | 'capDecide' | 'end' | 'result'>('setup');
   const [totalRounds, setTotalRounds] = useState(4);
   const [round, setRound] = useState(1);
-  const [playerTypes, setPlayerTypes] = useState<[string, string]>(['human', 'human']);
+  const [playerTypes, setPlayerTypes] = useState<[string, string]>(['human', 'ai']);
+  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
   const [scores, setScores] = useState<[number, number]>([0, 0]);
   const [cases, setCases] = useState<Case[]>([]);
   const [playerCaseId, setPlayerCaseId] = useState<number | null>(null);
@@ -86,11 +91,6 @@ export default function BoxDuel() {
     const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
     return () => window.cancelAnimationFrame(frame);
   }, [modal]);
-
-  const getExpected = useCallback(() => {
-    const remaining = casesRef.current.filter(c => !c.opened);
-    return remaining.length ? remaining.reduce((s, c) => s + c.amount, 0) / remaining.length : 0;
-  }, []);
 
   const getNextStage = useCallback((count = openedCount) => {
     for (let i = 0; i < OFFER_NODES.length; i++) if (OFFER_NODES[i] > count) return { target: OFFER_NODES[i], roman: ROMAN[i] };
@@ -143,9 +143,8 @@ export default function BoxDuel() {
   }
 
   function aiSelectCase() {
-    const avail = casesRef.current.filter(c => !c.isPlayer);
-    const picked = pickRandom(avail);
-    if (picked) selectCase(picked.id);
+    const index = chooseCaseIndex(casesRef.current, aiLevel, randomUnit, true);
+    if (index >= 0) selectCase(casesRef.current[index].id);
   }
 
   useEffect(() => {
@@ -164,10 +163,8 @@ export default function BoxDuel() {
 
   function aiOpenCase() {
     if (blockRef.current) return;
-    const avail = casesRef.current.filter(c => !c.opened && !c.isPlayer);
-    if (avail.length === 0) return;
-    const picked = pickRandom(avail);
-    if (picked) openCase(picked.id);
+    const index = chooseCaseIndex(casesRef.current, aiLevel, randomUnit, true);
+    if (index >= 0) openCase(casesRef.current[index].id);
   }
 
   useEffect(() => {
@@ -220,15 +217,9 @@ export default function BoxDuel() {
   }
 
   function makeOffer(cs: Case[], oc: number) {
-    const expected = cs.filter(c => !c.opened).reduce((s, c) => s + c.amount, 0) / Math.max(1, cs.filter(c => !c.opened).length);
     if (isCapAI) {
-      const idx = OFFER_NODES.indexOf(oc);
-      const risk = 0.55 + (idx / OFFER_NODES.length) * 0.35;
-      const jitter = 0.9 + randomUnit() * 0.2;
-      let o = expected * risk * jitter;
-      o = Math.round(o / 100) * 100;
-      if (o < 100) o = Math.round(o);
-      o = Math.max(o, 0);
+      const idx = Math.max(0, OFFER_NODES.indexOf(oc));
+      const o = chooseCapitalistOffer(cs, idx, aiLevel, randomUnit);
       setOffer(o);
       addLog(`${capName}(资本家) 出价 ${fmt(o)}`);
       proceedToDecision(o);
@@ -318,24 +309,22 @@ export default function BoxDuel() {
   }
 
   function aiDecide(o: number) {
-    const expected = getExpected();
-    const remaining = casesRef.current.filter(c => !c.opened);
     const currentOpenedCount = openedCountRef.current;
-    const highCount = remaining.filter(c => c.amount > o).length;
-    const lowCount = remaining.filter(c => c.amount < o).length;
+    const stageIndex = Math.max(0, OFFER_NODES.indexOf(currentOpenedCount));
+    const decision = chooseContestantAction(
+      o,
+      casesRef.current,
+      energy,
+      stageIndex,
+      aiLevel,
+      randomUnit,
+    );
 
-    let action = 'reject';
-    if (o > expected * 1.25) action = 'accept';
-    else if (o > expected * 0.95 && lowCount > highCount * 1.5) action = 'accept';
-
-    if (action === 'reject' && energy > 0 && o < expected * 1.1 && randomUnit() < 0.35) action = 'negotiate';
-    if (currentOpenedCount >= 24 && o > expected * 0.75) action = 'accept';
-
-    if (action === 'accept') {
+    if (decision.action === 'accept') {
       resolveDeal(o, 'accept');
-    } else if (action === 'negotiate') {
+    } else if (decision.action === 'negotiate') {
       setEnergy(e => e - 1);
-      const newOffer = Math.max(1, Math.round(expected * 1.18 / 100) * 100);
+      const newOffer = decision.counter;
       addLog(`${conName} 议价至 ${fmt(newOffer)}！`);
       proceedToCapDecision(newOffer);
     } else {
@@ -344,16 +333,15 @@ export default function BoxDuel() {
   }
 
   function aiCapDecide(newOffer: number) {
-    const expected = getExpected();
-    const remaining = casesRef.current.filter(c => !c.opened);
-    const probHigh = remaining.length
-      ? remaining.filter(c => c.amount > newOffer).length / remaining.length
-      : 0;
-
-    let accept = newOffer < expected * 1.1 && probHigh > 0.4;
-    if (randomUnit() > 0.75) accept = !accept;
-    if (newOffer > expected * 1.3) accept = false;
-    if (newOffer < expected * 0.8) accept = true;
+    const currentOpenedCount = openedCountRef.current;
+    const stageIndex = Math.max(0, OFFER_NODES.indexOf(currentOpenedCount));
+    const accept = chooseCapitalistCounterDecision(
+      newOffer,
+      casesRef.current,
+      stageIndex,
+      aiLevel,
+      randomUnit,
+    );
 
     if (accept) {
       resolveDeal(newOffer, 'negotiate-accept');
@@ -471,6 +459,15 @@ export default function BoxDuel() {
           </div>
         ))}
       </div>
+      {(playerTypes.includes('ai')) && (
+        <div className="rounded-2xl border border-white/[0.06] bg-nc-bg-tertiary/20 p-6 mb-6">
+          <h3 className="text-center text-lg font-medium mb-3" style={{ color: '#e9c46a' }}>{L("🤖 AI 难度")}</h3>
+          <AiDifficultyPicker value={aiLevel} onChange={setAiLevel} label="AI 难度" showDescription showLabel={false} />
+          <p className="mt-2 text-[11px] text-center text-nc-text-muted">
+            {L("难度同时影响 AI 的出价、接受门槛与议价策略；两名 AI 对局时使用同一档位。")}
+          </p>
+        </div>
+      )}
       <div className="rounded-2xl border border-white/[0.06] bg-nc-bg-tertiary/20 p-6 mb-6">
         <h3 className="text-center text-lg font-medium mb-4" style={{ color: '#e9c46a' }}>{L("🔄 回合数（必须为偶数）")}</h3>
         <div className="flex justify-center gap-3 flex-wrap">

@@ -45,6 +45,13 @@
 
 .nctb-setup,.nctb-runner,.nctb-report,.nctb-history{padding-top:2.5rem}
 .nctb-setup .nctb-workspace-head{padding:1.1rem 0 1.8rem}
+.nctb-scope-note{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem;padding:.85rem 1rem;border:1px solid rgba(116,239,224,.18);border-radius:1rem;background:rgba(116,239,224,.045)}
+.nctb-scope-note>svg{flex:none;color:var(--aurora-cyan-soft)}
+.nctb-scope-note>div{min-width:0;flex:1}
+.nctb-scope-note strong{color:#effffc;font-size:.76rem}
+.nctb-scope-note p{margin:.25rem 0 0;color:#8fa8a6;font-size:.66rem;line-height:1.6}
+.nctb-scope-note button{flex:none;padding:.45rem .65rem;border:1px solid rgba(116,239,224,.22);border-radius:999px;color:var(--aurora-cyan-soft);background:transparent;font-size:.62rem;cursor:pointer}
+.nctb-part-card>footer button{display:inline-flex;align-items:center;gap:.2rem}
 .nctb-setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .nctb-setup-card{display:grid;gap:.65rem;margin:0;padding:1rem;border:1px solid rgba(255,255,255,.11);border-radius:1.1rem;background:rgba(255,255,255,.035)}
 .nctb-setup-card legend{padding:0 .45rem;color:var(--aurora-cyan-soft);font:600 .62rem/1 'JetBrains Mono',monospace;letter-spacing:.08em}
@@ -147,6 +154,11 @@
 .nctb-chart-card h3,.nctb-recommendation-card h3,.nctb-trend-card h3{margin:.45rem 0 0;font-size:1.2rem}
 .nctb-chart-card>header>span{color:#75908e;font-size:.6rem}
 .nctb-radar-chart{height:370px}
+.nctb-focused-result{display:grid;place-items:center;align-content:center;gap:.55rem;min-height:370px;padding:1.2rem;border:1px solid rgba(116,239,224,.12);border-radius:1rem;background:rgba(116,239,224,.035);text-align:center}
+.nctb-focused-result>span{color:#a7c2c0;font-size:.75rem}
+.nctb-focused-result>strong{color:var(--aurora-cyan-soft);font:500 4rem/1 'JetBrains Mono',monospace}
+.nctb-focused-result>p{margin:0;color:#effffc;font:500 .72rem/1.6 'JetBrains Mono',monospace}
+.nctb-focused-result>small{max-width:320px;color:#8fa8a6;font-size:.66rem;line-height:1.65}
 .nctb-chart-card>p,.nctb-trend-card>p{margin:.3rem 0 0;color:#6f8987;font-size:.62rem;text-align:center}
 .nctb-recommendation-card>p{color:#8da5a3;font-size:.7rem;line-height:1.65}
 .nctb-recommendation-card>div{display:grid;gap:.5rem;margin-top:1rem}
@@ -219,6 +231,8 @@
   .nctb-control-bar{grid-template-columns:repeat(2,1fr)}
   .nctb-control-bar>div:not(.nctb-control-note){padding:.45rem .2rem;border-right:0}
   .nctb-setup-options,.nctb-result-list>div:last-child{grid-template-columns:1fr}
+  .nctb-scope-note{align-items:flex-start;flex-wrap:wrap}
+  .nctb-scope-note button{margin-left:2rem}
   .nctb-setup-summary{align-items:flex-start;flex-wrap:wrap}
   .nctb-setup-summary>.nctb-primary-action{width:100%;margin-left:0;justify-content:center}
   .nctb-runner-header{padding-top:.2rem}

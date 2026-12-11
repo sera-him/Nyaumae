@@ -1,4 +1,5 @@
 import { fullTextSearch, type FullSearchItem } from '@/data/fullSearchIndex';
+import { foldSearchLigatures } from '@/lib/searchText';
 import type { Locale } from '@/lib/i18n';
 
 export interface HybridHit {
@@ -9,7 +10,7 @@ export interface HybridHit {
 
 /** Char-bigram vector for dependency-free semantic-ish similarity. */
 function bigrams(text: string): Map<string, number> {
-  const norm = text.toLowerCase().replace(/\s+/g, ' ').slice(0, 500);
+  const norm = foldSearchLigatures(text.toLowerCase()).replace(/\s+/g, ' ').slice(0, 500);
   const map = new Map<string, number>();
   for (let i = 0; i + 2 <= norm.length; i += 1) {
     const gram = norm.slice(i, i + 2);
@@ -33,8 +34,8 @@ function cosine(a: Map<string, number>, b: Map<string, number>): number {
 }
 
 function fuzzyScore(query: string, text: string): number {
-  const q = query.toLowerCase();
-  const t = text.toLowerCase();
+  const q = foldSearchLigatures(query.toLowerCase());
+  const t = foldSearchLigatures(text.toLowerCase());
   if (!q || !t) return 0;
   if (t.includes(q)) return 1;
   // Ordered-char recall: cheap typo tolerance for CJK + latin.

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "note": "所有说明文字由网页 HTML 呈现，不烧录进媒体。视频静音、循环、playsInline，并提供 poster 与静态回退。",
+  "items": [
+    {
+      "id": "portal-ambient",
+      "group": "home",
+      "type": "video",
+      "path": "/media/home/portal-ambient.mp4",
+      "poster": "/media/home/portal-ambient-poster.webp",
+      "fallback": "/media/home/portal-ambient-poster.webp",
+      "aspect": "16:9",
+      "durationSec": 8,
+      "alt": "深紫近黑的数字故事宇宙氛围动画，青色与暖金色光点如神经突触般缓慢呼吸并连接成网络",
+      "caption": "首页氛围动画，文字由网页叠加呈现",
+      "priority": "high",
+      "placement": "Portal 首屏背景"
+    },
+    {
+      "id": "fox-penguin-cover",
+      "group": "stories",
+      "type": "image",
+      "path": "/media/stories/fox-penguin-cover.webp",
+      "jpg": "/media/stories/fox-penguin-cover.webp",
+      "aspect": "4:5",
+      "alt": "红狐狸与白企鹅并肩坐在海边岩石上，望着肥皂泡映出的柔和彩虹",
+      "caption": "《狐狸与企鹅的彩虹泡泡海》故事封面",
+      "placement": "故事目录卡片"
+    },
+    {
+      "id": "fox-penguin-chapter",
+      "group": "stories",
+      "type": "image",
+      "path": "/media/stories/fox-penguin-chapter.webp",
+      "jpg": "/media/stories/fox-penguin-chapter.webp",
+      "aspect": "3:2",
+      "alt": "红狐狸与白企鹅在海边工作台前合作调配彩虹泡泡水，周围有玻璃瓶、贝壳与折射柔光的泡泡",
+      "caption": "《狐狸与企鹅的彩虹泡泡海》章节插图：合作调配泡泡水",
+      "placement": "故事阅读页关键章节"
+    },
+    {
+      "id": "quaagi-concept",
+      "group": "world",
+      "type": "video",
+      "path": "/media/world/quaagi-concept.mp4",
+      "poster": "/media/world/quaagi-concept-poster.webp",
+      "fallback": "/media/world/quaagi-concept-poster.webp",
+      "aspect": "16:9",
+      "durationSec": 10,
+      "alt": "抽象科学艺术动画：微小量子态光点在深靛色空间形成叠加与干涉波纹，并连接成多层几何智能网络",
+      "caption": "QuaAGI 概念动画，非真实技术演示；说明文字由网页正文呈现",
+      "placement": "世界观 QuaAGI 定义之后"
+    },
+    {
+      "id": "reach-finish-cover",
+      "group": "games",
+      "type": "image",
+      "path": "/media/games/reach-finish-cover.webp",
+      "jpg": "/media/games/reach-finish-cover.webp",
+      "aspect": "16:9",
+      "alt": "幽暗诗意幻想世界中，一名很小的旅人站在关闭的巨大关隘前，远处终点旗帜微光，九盏区域灯火散布但不构成路线",
+      "caption": "《到达终点》主视觉，不展示地图或隐藏路线",
+      "placement": "游戏目录卡片与详情页顶部"
+    }
+  ]
+}

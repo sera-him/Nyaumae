@@ -90,6 +90,10 @@ function DIMS() { return getLocale() === 'en' ? NCTB_DIMENSIONS_EN : NCTB_DIMENS
 function dimOf(id: NctbDimensionId) { return DIMS().find((dimension) => dimension.id === id) ?? getNctbDimension(id); }
 const MODE_LABELS: Record<NctbMode, string> = { formal: '标准考试' };
 const STRATEGY_LABELS: Record<NctbStrategy, string> = { fixed: '固定难度', adaptive: '自适应难度' };
+const FULL_EXAM_QUESTION_COUNT = NCTB_DIMENSIONS.reduce(
+  (total, dimension) => total + questionsRequiredForDimension(dimension.id, 'all', 'formal'),
+  0,
+);
 
 function formatDuration(milliseconds: number): string {
   const seconds = Math.max(0, Math.floor(milliseconds / 1_000));
@@ -130,17 +134,24 @@ function Dashboard({
   onReset,
 }: {
   state: NctbState;
-  onCreate: (mode: NctbMode) => void;
+  onCreate: (mode: NctbMode, focusDimension: NctbDimensionId | 'all') => void;
   onResume: (session: NctbSession) => void;
   onHistory: () => void;
   onReportCard: () => void;
   onReset: () => void;
 }) {
-  const latestReport = [...state.reports].sort((left, right) => right.createdAt.localeCompare(left.createdAt))[0];
+  const sortedReports = [...state.reports].sort((left, right) => right.createdAt.localeCompare(left.createdAt));
+  const latestReport = sortedReports[0];
+  const latestCompositeReport = sortedReports.find((report) => report.composite);
   const resumable = [...state.sessions]
     .filter((session) => ['setup', 'active', 'paused'].includes(session.phase))
     .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt));
-  const latestByDimension = new Map(latestReport?.dimensions.map((result) => [result.dimensionId, result]));
+  const latestByDimension = new Map<NctbDimensionId, NctbReport['dimensions'][number]>();
+  for (const report of sortedReports) {
+    for (const result of report.dimensions) {
+      if (!latestByDimension.has(result.dimensionId)) latestByDimension.set(result.dimensionId, result);
+    }
+  }
   const _en = getLocale() === 'en';
   return (
     <>
@@ -148,9 +159,11 @@ function Dashboard({
         <div className="nctb-hero-copy">
           <p className="nctb-eyebrow"><span>NCTB / 05</span> NEURAL COGNITION TEST BATTERY</p>
           <h1>{L("认知实验室")}</h1>
-          <p className="nctb-lead">{L("十个维度，五十道题，一套可中断、可恢复、可解释的本地能力探索闭环。")}</p>
+          <p className="nctb-lead">{_en
+            ? `Ten dimensions, ${FULL_EXAM_QUESTION_COUNT} questions — an interruptible, resumable and explainable local ability-exploration loop.`
+            : `十个维度，${FULL_EXAM_QUESTION_COUNT}道题，一套可中断、可恢复、可解释的本地能力探索闭环。`}</p>
           <div className="nctb-hero-actions">
-            <button type="button" className="nctb-primary-action" onClick={() => onCreate('formal')}><ShieldCheck size={17} />{L("开始考试")}<ArrowRight size={16} /></button>
+            <button type="button" className="nctb-primary-action" onClick={() => onCreate('formal', 'all')}><ShieldCheck size={17} />{L("开始完整考试")}<ArrowRight size={16} /></button>
             <button type="button" className="nctb-secondary-action" onClick={onReportCard}><FileText size={16} />{L("能力成绩单")}</button>
             <button type="button" className="nctb-secondary-action" onClick={onHistory}><History size={16} />{L("历史与趋势")}</button>
           </div>
@@ -158,7 +171,7 @@ function Dashboard({
         <div className="nctb-hero-orbit" aria-hidden="true">
           <div className="nctb-orbit-ring nctb-orbit-ring-a" />
           <div className="nctb-orbit-ring nctb-orbit-ring-b" />
-          <div className="nctb-orbit-core"><BrainCircuit size={34} /><span>EXPLORATION</span><strong>{latestReport?.composite?.score ?? '—'}</strong><small>{latestReport?.composite ? (_en ? 'Composite exploration score' : '综合探索分') : (_en ? 'Awaiting the first report' : '等待首份报告')}</small></div>
+          <div className="nctb-orbit-core"><BrainCircuit size={34} /><span>EXPLORATION</span><strong>{latestCompositeReport?.composite?.score ?? '—'}</strong><small>{latestCompositeReport?.composite ? (_en ? 'Latest complete composite score' : '最近完整考试综合分') : (_en ? 'Complete a ten-dimension exam first' : '完成十维考试后生成')}</small></div>
         </div>
       </header>
 
@@ -201,7 +214,7 @@ function Dashboard({
               <span className="nctb-part-index">{dimension.index}</span>
               <span className="nctb-part-status">{result ? <Check size={14} /> : <CircleHelp size={14} />}</span>
               <strong>{dimension.title}</strong><small>{dimension.english} / {dimension.skill}</small><p>{dimension.description}</p>
-              <footer><span>{result ? L(`${result.score} 分 · CI ${result.ciLow}–${result.ciHigh}`) : L('等待数据')}</span><span>{_en ? `${questionsRequiredForDimension(dimension.id, 'all', 'formal')} questions` : `考试题 ${questionsRequiredForDimension(dimension.id, 'all', 'formal')} 道`}</span></footer>
+              <footer><span>{result ? L(`${result.score} 分 · CI ${result.ciLow}–${result.ciHigh}`) : L('等待数据')}</span><button type="button" aria-label={`${dimension.title}${L('专项考试')}`} onClick={() => onCreate('formal', dimension.id)}>{_en ? 'Focused' : '专项'} · {questionsRequiredForDimension(dimension.id, dimension.id, 'formal')}{_en ? ' questions' : ' 题'}<ChevronRight size={12} /></button></footer>
             </article>;
           })}
         </div>
@@ -222,11 +235,20 @@ function SetupView({ session, onChange, onStart, onCancel }: {
 }) {
   const required = session.dimensionOrder.reduce((total, id) => total + requiredQuestionsForSessionDimension(session, id), 0);
   const perDimension = questionsRequiredForDimension('pattern', 'all', 'formal');
+  const focusedDimension = session.focusDimension === 'all' ? null : dimOf(session.focusDimension);
   const _en = getLocale() === 'en';
   return (
     <section className="nctb-setup" aria-labelledby="nctb-setup-title">
       <button type="button" className="nctb-back-button" onClick={onCancel}><ArrowLeft size={15} />{L("返回实验室")}</button>
       <div className="nctb-workspace-head"><div><p className="nctb-eyebrow">SESSION SETUP</p><h2 id="nctb-setup-title">{L("建立一次可复现的探索会话")}</h2><p>{L("开始后会锁定模式、题库版本、随机 seed 与难度策略。")}</p></div><span className="nctb-mode-badge">SEED / {session.seed.toString(16).toUpperCase()}</span></div>
+
+      <section className="nctb-scope-note" aria-label={L("本次测评范围")}>
+        <Target size={20} />
+        <div><strong>{focusedDimension ? `${focusedDimension.title}${L('专项考试')}` : L('十维完整考试')}</strong><p>{focusedDimension
+          ? L(`本次只作答${focusedDimension.title}的 ${required} 道题，报告只呈现这一维，不生成十维综合探索分。`)
+          : L(`本次依次覆盖十个维度，共 ${required} 道题；完整完成后才生成十维综合探索分。`)}</p></div>
+        {focusedDimension && <button type="button" onClick={() => onChange({ focusDimension: 'all' })}>{L("改为十维完整考试")}</button>}
+      </section>
 
       <div className="nctb-setup-grid">
         <fieldset className="nctb-setup-card"><legend>{L("01 · 考试模式")}</legend>
@@ -367,6 +389,11 @@ function ReportView({
   onBack: () => void;
   onRetest: () => void;
 }) {
+  const _en = getLocale() === 'en';
+  const focusedDimension = report.focusDimension === 'all' ? null : dimOf(report.focusDimension);
+  const focusedResult = focusedDimension
+    ? report.dimensions.find((result) => result.dimensionId === focusedDimension.id)
+    : undefined;
   const radarData = DIMS().map((dimension) => ({
     dimension: dimension.title,
     score: report.dimensions.find((result) => result.dimensionId === dimension.id)?.score ?? 0,
@@ -386,12 +413,18 @@ function ReportView({
       <div className="nctb-report-stat-grid"><div><span>{L("有效作答")}</span><strong>{report.totalAnswered}</strong></div><div><span>{L("正确")}</span><strong>{report.totalCorrect}</strong></div><div><span>{L("有效用时")}</span><strong>{formatDuration(report.totalActiveMs)}</strong></div><div><span>{L("中断次数")}</span><strong>{report.interruptionCount}</strong></div></div>
 
       <div className="nctb-report-grid">
-        <article className="nctb-chart-card"><header><div><p className="nctb-eyebrow">TEN-DIMENSION PROFILE</p><h3>{L("十维能力轮廓")}</h3></div><span>{L("0–100 描述性分数")}</span></header><div className="nctb-radar-chart" aria-label={L("十维能力雷达图")}><ResponsiveContainer width="100%" height="100%"><RadarChart data={radarData} outerRadius="72%"><PolarGrid stroke="rgba(255,255,255,.15)" /><PolarAngleAxis dataKey="dimension" tick={{ fill: '#b8cecc', fontSize: 11 }} /><Radar dataKey="score" stroke="#74efe0" fill="#74efe0" fillOpacity={0.24} strokeWidth={2} /><Tooltip contentStyle={{ background: '#0c1820', border: '1px solid rgba(116,239,224,.25)', borderRadius: 12 }} /></RadarChart></ResponsiveContainer></div><p>{L("雷达图只是视觉摘要；下方每一维的样本量与区间更重要。")}</p></article>
-        <article className="nctb-recommendation-card"><header><p className="nctb-eyebrow">NEXT EXAM</p><h3>{L("下一次考试建议")}</h3></header><p>{L("所有题目都属于标准考试题。下一次完整考试仍会覆盖十个维度和全部 50 道题，下面的维度可作为回顾重点。")}</p><div className="nctb-recommendation-list">{report.focusAreas.map((dimensionId) => { const dimension = getNctbDimension(dimensionId); return <div key={dimensionId}><span style={{ background: dimension.accent }} /><div><strong>{dimension.title}</strong><small>{L("下一次考试继续观察")}</small></div></div>; })}</div><button type="button" className="nctb-retest-button" onClick={onRetest}><RefreshCw size={14} />{L("重新开始考试")}</button></article>
+        <article className="nctb-chart-card"><header><div><p className="nctb-eyebrow">{focusedDimension ? 'FOCUSED PROFILE' : 'TEN-DIMENSION PROFILE'}</p><h3>{focusedDimension ? L('专项能力证据') : L('十维能力轮廓')}</h3></div><span>{L('0–100 描述性分数')}</span></header>{focusedDimension && focusedResult ? <div className="nctb-focused-result"><span>{focusedDimension.title}</span><strong>{focusedResult.score}</strong><p>{_en ? `${focusedResult.correct} / ${focusedResult.answered} correct · 95% CI ${focusedResult.ciLow}–${focusedResult.ciHigh}` : `正确 ${focusedResult.correct} / ${focusedResult.answered} · 95% CI ${focusedResult.ciLow}–${focusedResult.ciHigh}`}</p><small>{_en ? 'Only the dimension actually attempted is shown; the other nine are not filled with zeroes.' : '只展示实际作答的这一维，不用其他九维的零分补齐图形。'}</small></div> : <div className="nctb-radar-chart" aria-label={L('十维能力雷达图')}><ResponsiveContainer width="100%" height="100%"><RadarChart data={radarData} outerRadius="72%"><PolarGrid stroke="rgba(255,255,255,.15)" /><PolarAngleAxis dataKey="dimension" tick={{ fill: '#b8cecc', fontSize: 11 }} /><Radar dataKey="score" stroke="#74efe0" fill="#74efe0" fillOpacity={0.24} strokeWidth={2} /><Tooltip contentStyle={{ background: '#0c1820', border: '1px solid rgba(116,239,224,.25)', borderRadius: 12 }} /></RadarChart></ResponsiveContainer></div>}<p>{focusedDimension ? L('专项结果用于回顾本次局部样本，不与十维综合分混用。') : L('雷达图只是视觉摘要；下方每一维的样本量与区间更重要。')}</p></article>
+        <article className="nctb-recommendation-card"><header><p className="nctb-eyebrow">NEXT EXAM</p><h3>{L('下一次考试建议')}</h3></header><p>{focusedDimension
+          ? (_en
+            ? `The next focused run still covers only ${focusedDimension.title}. It remains a focused report and does not create a ten-dimension composite.`
+            : `下一次仍为${focusedDimension.title}专项，只覆盖这一维，不生成十维综合探索分；如需比较完整轮廓，请返回实验室开始完整考试。`)
+          : (_en
+            ? `All items belong to the standard exam. The next full run still covers ten dimensions and all ${FULL_EXAM_QUESTION_COUNT} items; treat the dimensions below as review focus.`
+            : `所有题目都属于标准考试题。下一次完整考试仍会覆盖十个维度和全部 ${FULL_EXAM_QUESTION_COUNT} 道题，下面的维度可作为回顾重点。`)}</p><div className="nctb-recommendation-list">{report.focusAreas.map((dimensionId) => { const dimension = dimOf(dimensionId); return <div key={dimensionId}><span style={{ background: dimension.accent }} /><div><strong>{dimension.title}</strong><small>{L('下一次考试继续观察')}</small></div></div>; })}</div><button type="button" className="nctb-retest-button" onClick={onRetest}><RefreshCw size={14} />{focusedDimension ? L('再次进行本维专项') : L('重新开始完整考试')}</button></article>
       </div>
 
       <section className="nctb-result-list" aria-labelledby="nctb-result-list-title"><div className="nctb-section-heading"><div><p className="nctb-eyebrow">DIMENSION DETAILS</p><h2 id="nctb-result-list-title">{L("每一维的证据")}</h2></div><span>{L("Wilson 区间只描述正确率的不确定性，不是综合分的置信区间；不同设置下的结果不应当作同一标准量表比较。")}</span></div><div>{report.dimensions.map((result) => { const dimension = dimOf(result.dimensionId); return <article key={result.dimensionId} style={{ '--dimension-accent': dimension.accent } as React.CSSProperties}><header><span>{dimension.index}</span><div><strong>{dimension.title}</strong><small>{dimension.english}</small></div><b>{result.score}</b></header><div className="nctb-result-track"><i style={{ width: `${result.score}%` }} /><span style={{ left: `${result.ciLow}%`, width: `${Math.max(1, result.ciHigh - result.ciLow)}%` }} /></div><footer><span>{result.correct} / {result.answered} {L("正确 · ")}{result.accuracy}%</span><span>{L("正确率 95% CI ")}{result.ciLow}–{result.ciHigh}</span><span>{L("中位用时 ")}{formatDuration(result.medianActiveMs)}</span><span>{result.scoreModel === 'speed-accuracy' ? L('分数含 25% 目标用时权重') : L(`平均难度 ${result.averageDifficulty}`)}</span></footer></article>; })}</div></section>
-      <aside className="nctb-report-disclaimer"><ShieldCheck size={19} /><p><strong>{L("解释边界：")}</strong>{L("综合探索分是十维描述性分数的平均；速度维含 25% 目标用时权重，其余维度使用平滑正确率。它不是 FSIQ，尚未经过心理测量标定，也没有调用角色世界观使用的 FSIII 公式。")}</p></aside>
+      <aside className="nctb-report-disclaimer"><ShieldCheck size={19} /><p><strong>{L("解释边界：")}</strong>{focusedDimension ? L('专项报告只汇总实际覆盖的维度，不生成综合探索分，也不提供医疗、心理、智力或教育诊断。') : L("综合探索分是十维描述性分数的平均；速度维含 25% 目标用时权重，其余维度使用平滑正确率。它不是 FSIQ，尚未经过心理测量标定，也没有调用角色世界观使用的 FSIII 公式。")}</p></aside>
     </section>
   );
 }
@@ -494,8 +527,8 @@ export default function NctbPage() {
     return () => { window.clearInterval(interval); document.removeEventListener('visibilitychange', onVisibility); };
   }, [activeSessionId, activeSessionPhase, commitSession]);
 
-  const createSession = () => {
-    const session = createNctbSession();
+  const createSession = (focusDimension: NctbDimensionId | 'all' = 'all') => {
+    const session = createNctbSession({ focusDimension });
     commitStore(putNctbSession(storeRef.current, session, true));
     setViewingReportId('');
     setScreen('session');
@@ -529,7 +562,7 @@ export default function NctbPage() {
 
   let sessionContent: React.ReactNode = null;
   if (screen === 'session' && activeReport && (viewingReportId || activeSession?.phase === 'report')) {
-    sessionContent = <ReportView report={activeReport} session={activeSession} onBack={backToDashboard} onRetest={createSession} />;
+    sessionContent = <ReportView report={activeReport} session={activeSession} onBack={backToDashboard} onRetest={() => createSession(activeReport.focusDimension)} />;
   } else if (screen === 'session' && activeSession?.phase === 'setup') {
     sessionContent = <SetupView session={activeSession} onChange={(patch) => commitSession(activeSession.id, (session) => configureNctbSession(session, patch))} onStart={() => commitSession(activeSession.id, startNctbSession)} onCancel={backToDashboard} />;
   } else if (screen === 'session' && activeSession?.phase === 'active') {
@@ -543,7 +576,7 @@ export default function NctbPage() {
   return (
     <div className="nctb-page aurora-ui" data-aurora-accent="math">
       <div className="nctb-shell">
-        {screen === 'dashboard' && <Dashboard state={store} onCreate={createSession} onResume={resumeSession} onHistory={() => setScreen('history')} onReportCard={() => setScreen('reportcard')} onReset={() => setShowReset(true)} />}
+        {screen === 'dashboard' && <Dashboard state={store} onCreate={(_mode, focusDimension) => createSession(focusDimension)} onResume={resumeSession} onHistory={() => setScreen('history')} onReportCard={() => setScreen('reportcard')} onReset={() => setShowReset(true)} />}
         {screen === 'history' && <HistoryView reports={store.reports} onBack={backToDashboard} onOpen={openHistoryReport} />}
         {screen === 'reportcard' && <ReportCard report={[...store.reports].sort((left, right) => right.createdAt.localeCompare(left.createdAt))[0]} onBack={backToDashboard} />}
         {screen === 'session' && (sessionContent ?? <div className="nctb-empty-state"><CircleHelp size={28} /><h2>{L("没有可显示的会话")}</h2><button type="button" className="nctb-primary-action" onClick={backToDashboard}>{L("返回实验室")}</button></div>)}

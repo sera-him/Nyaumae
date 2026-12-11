@@ -1,75 +1,120 @@
 import * as THREE from 'three';
 import { AudioSystem } from './audio';
-import { DISTRICTS, DISTRICT_BY_ID, PERKS } from './content';
-import { GAME_CONFIG } from './config';
+import { ENTITIES, ENTITIES_BY_ZONE, ENTITY_BY_ID, TOTAL_ENTITIES, ZONES, ZONE_BY_ID } from './atlas';
+import { newlyUnlocked, type AchievementStats } from './achievements';
+import { PLATFORMS, SHARDS, TOTAL_SHARDS } from './collectibles';
+import { PHYSICS_CONFIG, PLAY_CONFIG, WORLD_CONFIG } from './config';
 import { Effects } from './effects';
 import { GameLoop } from './engine';
+import { FLOW_GRACE, flowAfterAction, flowAfterIdle, flowMultiplier, type FlowAction } from './flow';
 import { Input } from './input';
-import { GameStateMachine } from './state';
+import { UPGRADE_BY_ID, upgradeBlocker } from './progression';
+import { drawCommission, isWrongAnswer } from './quests';
 import { clearSave, defaultSave, loadSave, writeQuality, writeSave } from './storage';
-import type { DistrictDefinition, DistrictId, EnemyEntity, GameSnapshot, OpenWorldCallbacks, Quality, SaveData } from './types';
+import { TRIAL_BY_ID, gateReached, medalForTime, trialBlocker } from './trials';
 import { OpenWorldScene } from './world';
+import type {
+  Commission,
+  Difficulty,
+  EntityModel,
+  MeteorState,
+  OpenWorldCallbacks,
+  ProjectedLabel,
+  Quality,
+  SaveData,
+  TrialRecord,
+  TrialState,
+  UpgradeId,
+  WorldPhase,
+  WorldSnapshot,
+  ZoneId,
+  ZoneProgress,
+} from './types';
 
 declare global {
   interface Window { __GAME_READY__?: boolean }
 }
 
-type Interaction =
-  | { kind: 'gate'; district: DistrictDefinition }
-  | { kind: 'beacon'; district: DistrictDefinition }
-  | { kind: 'core' }
-  | null;
+const PLAYER_RADIUS = 0.55;
+const WALK_BOUNDS = WORLD_CONFIG.worldRadius - 3;
+const JUMP_KEY = 'Space';
+const SCAN_KEY = 'KeyF';
 
 export class OpenWorldGame {
-  readonly input: Input;
-  readonly audio = new AudioSystem();
   private readonly canvas: HTMLCanvasElement;
   private readonly callbacks: OpenWorldCallbacks;
   private readonly renderer: THREE.WebGLRenderer;
-  private readonly camera = new THREE.PerspectiveCamera(58, 1, 0.1, 520);
+  private readonly camera = new THREE.PerspectiveCamera(58, 1, 0.1, 900);
   private readonly world = new OpenWorldScene();
+  private readonly input: Input;
+  private readonly audio = new AudioSystem();
   private readonly effects: Effects;
-  private readonly state = new GameStateMachine();
   private readonly loop: GameLoop;
+  private readonly raycaster = new THREE.Raycaster();
   private readonly player = new THREE.Group();
   private readonly playerBody: THREE.Mesh;
   private readonly playerHalo: THREE.Mesh;
   private readonly playerResources: Array<{ dispose: () => void }> = [];
-  private readonly enemies: EnemyEntity[] = [];
-  private readonly collectedIds = new Set<string>();
-  private readonly syncedIds = new Set<DistrictId>();
-  private readonly defeatedIds = new Set<string>();
+  private readonly projected = new THREE.Vector3();
+
+  private phase: WorldPhase = 'title';
   private quality: Quality;
-  private health: number = GAME_CONFIG.maxHealth;
-  private energy: number = GAME_CONFIG.maxEnergy;
-  private inspiration = 0;
-  private elapsed = 0;
-  private won = false;
-  private bestTime: number | null = null;
-  private hasSave = false;
   private yaw = 0;
-  private pitch = 0.5;
-  private cameraDistance: number = GAME_CONFIG.cameraDistance;
-  private pulseCooldown = 0;
+  private pitch = 0.46;
+  private cameraDistance: number = WORLD_CONFIG.cameraDistance;
+  private walkCycle = 0;
   private dashTimer = 0;
-  private invulnerable = 0;
-  private interaction: Interaction = null;
-  private prompt = '';
-  private currentDistrict: DistrictId | 'hub' = 'hub';
-  private notification = '';
-  private notificationKey = 0;
-  private notificationTimer = 0;
-  private mapOpen = false;
+  private dashCooldown = 0;
+  private elapsed = 0;
+  private time = 0;
   private autosaveTimer = 0;
   private snapshotTimer = 0;
-  private time = 0;
-  private shake = 0;
-  private walkCycle = 0;
-  private fps = 60;
-  private fpsFrames = 0;
-  private fpsLast = performance.now();
-  private readonly gpu: string;
+  private notificationTimer = 0;
+  private notification = '';
+  private notificationKey = 0;
+  private targetId: string | null = null;
+  private panelId: string | null = null;
+  private mapOpen = false;
+  private hasSave: boolean;
+  private zone: ZoneId = 'hub';
+  private readonly visited = new Set<string>();
+  private readonly favorites = new Set<string>();
   private disposed = false;
+
+  /* ── gameplay state ── */
+  private difficulty: Difficulty = 'standard';
+  private stardust = 0;
+  private readonly shards = new Set<string>();
+  private readonly upgrades = new Set<UpgradeId>();
+  private readonly completedZones = new Set<ZoneId>();
+  private commission: Commission | null = null;
+  private readonly recentTargets = new Set<string>();
+  private streak = 0;
+  private bestStreak = 0;
+  private solved = 0;
+  private meteor: MeteorState | null = null;
+  private meteorTimer: number = PLAY_CONFIG.meteorInterval.standard;
+  private scanCooldown = 0;
+  private scanReveal = 0;
+  private scanReach = 0;
+  private velocityY = 0;
+  private onGround = true;
+  private airJumps = 0;
+  private gliding = false;
+  private seed = 987654321;
+  /* ── flow / trials / achievements ── */
+  private flow = 0;
+  private flowIdle = 0;
+  private trial: TrialState | null = null;
+  private readonly trialRecords: Record<string, TrialRecord> = {};
+  private readonly achievements = new Set<string>();
+  private achievementBanner: string | null = null;
+  private meteors = 0;
+  private peakHeight = 0;
+  private glideSeconds = 0;
+  private peakFlow = 0;
+  private airSeconds = 0;
+  private airClock = 0;
 
   constructor(canvas: HTMLCanvasElement, callbacks: OpenWorldCallbacks, initialQuality: Quality) {
     this.canvas = canvas;
@@ -81,26 +126,26 @@ export class OpenWorldGame {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    const gl = this.renderer.getContext();
-    const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
-    this.gpu = debugInfo ? String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
-    this.input = new Input(canvas);
     this.effects = new Effects(this.world.scene);
-    const playerVisual = this.buildPlayer();
-    this.playerBody = playerVisual.body;
-    this.playerHalo = playerVisual.halo;
+    this.input = new Input(canvas);
+    this.input.onClick = (x, y) => this.handleClick(x, y);
+
+    const visual = this.buildPlayer();
+    this.playerBody = visual.body;
+    this.playerHalo = visual.halo;
     this.world.scene.add(this.player);
-    this.buildEnemies();
-    this.resetToSave(defaultSave());
+
+    this.applySave(defaultSave());
     this.setQuality(initialQuality);
     this.loop = new GameLoop({ update: (dt) => this.update(dt), render: () => this.render() });
     this.resize();
     window.addEventListener('resize', this.resize);
     document.addEventListener('visibilitychange', this.onVisibility);
-    this.state.onChange(() => this.emitSnapshot());
     this.loop.start();
     this.emitSnapshot();
   }
+
+  /* ── construction ── */
 
   private buildPlayer(): { body: THREE.Mesh; halo: THREE.Mesh } {
     const track = <T extends { dispose: () => void }>(resource: T): T => {
@@ -139,129 +184,58 @@ export class OpenWorldGame {
     return { body, halo };
   }
 
-  private buildEnemies(): void {
-    for (const district of DISTRICTS) {
-      for (let index = 0; index < 2; index += 1) {
-        const kind: EnemyEntity['kind'] = index === 0 ? 'chaser' : (DISTRICTS.indexOf(district) % 2 === 0 ? 'skitter' : 'guardian');
-        const color = kind === 'guardian' ? 0xffb174 : kind === 'skitter' ? 0xd893ff : 0xff718e;
-        const group = new THREE.Group();
-        const bodyMaterial = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.9, roughness: 0.36, metalness: 0.25 });
-        const body = new THREE.Mesh(new THREE.IcosahedronGeometry(kind === 'guardian' ? 0.95 : 0.7, 1), bodyMaterial);
-        body.position.y = 1.05;
-        body.castShadow = true;
-        group.add(body);
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(kind === 'guardian' ? 1.25 : 0.95, 0.07, 5, 24), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.7 }));
-        this.playerResources.push(bodyMaterial, body.geometry, ring.geometry, ring.material);
-        ring.position.y = 1.05;
-        ring.rotation.x = Math.PI / 2.4;
-        group.add(ring);
-        this.world.scene.add(group);
-        const localX = index === 0 ? -5 : 5;
-        const localZ = index === 0 ? 3.2 : -1.5;
-        const x = district.x + localX * Math.cos(district.angle) + localZ * Math.sin(district.angle);
-        const z = district.z - localX * Math.sin(district.angle) + localZ * Math.cos(district.angle);
-        const maxHp = kind === 'guardian' ? 3 : 2;
-        this.enemies.push({
-          id: `${district.id}:${index}`, district: district.id, kind, group, body, ring,
-          x, z, homeX: x, homeZ: z, hp: maxHp, maxHp, alive: true,
-          attackCooldown: 0, age: index * 1.7, hitFlash: 0, charge: 0,
-        });
-      }
-    }
-  }
-
-  private resetToSave(save: SaveData): void {
-    this.collectedIds.clear();
-    this.syncedIds.clear();
-    this.defeatedIds.clear();
-    for (const id of save.collectedIds) this.collectedIds.add(id);
-    for (const id of save.syncedIds) this.syncedIds.add(id);
-    for (const id of save.defeatedIds) this.defeatedIds.add(id);
-    this.inspiration = save.inspiration;
-    this.elapsed = save.elapsed;
-    this.won = save.won;
-    this.bestTime = save.bestTime;
-    for (const shard of this.world.shards) this.world.setShardCollected(shard.id, this.collectedIds.has(shard.id));
-    for (const district of DISTRICTS) this.world.setBeaconSynced(district.id, this.syncedIds.has(district.id));
-    for (const enemy of this.enemies) {
-      enemy.alive = !this.defeatedIds.has(enemy.id);
-      enemy.hp = enemy.maxHp;
-      enemy.x = enemy.homeX;
-      enemy.z = enemy.homeZ;
-      enemy.group.visible = enemy.alive;
-      enemy.group.position.set(enemy.x, 0.45, enemy.z);
-      enemy.attackCooldown = 0;
-      enemy.hitFlash = 0;
-    }
-    this.health = Math.min(save.health, this.maxHealth);
-    this.energy = save.energy;
-    this.player.position.set(save.playerX, 0.45, save.playerZ);
-    this.player.rotation.y = 0;
-    this.yaw = 0;
-    this.pitch = 0.5;
-    this.pulseCooldown = 0;
-    this.dashTimer = 0;
-    this.invulnerable = 0;
-    this.interaction = null;
-    this.mapOpen = false;
-    this.audio.setProgress(this.syncedIds.size);
-  }
-
-  get maxHealth(): number { return GAME_CONFIG.maxHealth + (this.syncedIds.size >= 6 ? 25 : 0); }
+  /* ── session control ── */
 
   startNew(): void {
     clearSave();
-    this.resetToSave(defaultSave());
-    this.hasSave = true;
-    this.save();
+    this.applySave(defaultSave());
     this.beginPlay();
-    this.notify('旅程开始：先收集附近碎片，再寻找各区域信标');
   }
 
   continueSaved(): void {
-    const save = loadSave() ?? defaultSave();
-    this.resetToSave(save);
+    const save = loadSave();
+    if (!save) {
+      this.startNew();
+      return;
+    }
+    this.applySave(save);
     this.beginPlay();
-    this.notify(this.won ? '世界已修复，可以自由探索或进入任意区域' : '已读取本机旅程，进度与位置恢复');
   }
 
   private beginPlay(): void {
-    if (this.state.state !== 'playing') this.state.transition('playing');
+    this.phase = 'playing';
+    this.mapOpen = false;
+    this.panelId = null;
+    this.input.setEnabled(true);
     this.audio.unlock();
     this.audio.startMusic();
-    this.input.resetAll();
-  }
-
-  restartCheckpoint(): void {
-    const save = loadSave() ?? defaultSave();
-    save.health = this.maxHealth;
-    save.energy = GAME_CONFIG.maxEnergy;
-    save.playerX = 0;
-    save.playerZ = 9;
-    this.resetToSave(save);
-    this.beginPlay();
-    this.notify('已从星界馆检查点恢复，区域进度保留');
+    if (!this.commission) this.nextCommission();
+    this.emitSnapshot();
   }
 
   pause(): void {
-    if (this.state.state !== 'playing') return;
-    this.mapOpen = false;
+    if (this.phase !== 'playing') return;
+    this.phase = 'paused';
     this.save();
-    this.state.transition('paused');
-    this.input.resetAll();
+    this.emitSnapshot();
   }
 
   resume(): void {
-    if (this.state.state !== 'paused') return;
-    this.state.transition('playing');
-    this.input.resetAll();
+    if (this.phase !== 'paused') return;
+    this.phase = 'playing';
+    this.emitSnapshot();
   }
 
   returnToTitle(): void {
-    if (this.state.state === 'playing' || this.state.state === 'paused') this.save();
-    if (this.state.state !== 'title') this.state.transition('title');
+    this.save();
+    this.phase = 'title';
     this.mapOpen = false;
-    this.input.resetAll();
+    this.panelId = null;
+    this.abortTrial(true);
+    this.world.setActive(null);
+    this.targetId = null;
+    this.input.setEnabled(true);
+    this.emitSnapshot();
   }
 
   toggleMute(): void {
@@ -271,112 +245,357 @@ export class OpenWorldGame {
 
   setQuality(quality: Quality): void {
     this.quality = quality;
-    writeQuality(quality);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, quality === 'high' ? 1.65 : 1));
     this.renderer.shadowMap.enabled = quality === 'high';
     this.world.setQuality(quality);
-    this.resize();
+    writeQuality(quality);
+    this.emitSnapshot();
+  }
+
+  setDifficulty(difficulty: Difficulty): void {
+    if (this.difficulty === difficulty) return;
+    this.difficulty = difficulty;
+    if (!this.meteor) this.meteorTimer = Math.min(this.meteorTimer, PLAY_CONFIG.meteorInterval[difficulty]);
+    this.save();
     this.emitSnapshot();
   }
 
   toggleMap(): void {
-    if (this.state.state !== 'playing') return;
+    if (this.phase !== 'playing') return;
     this.mapOpen = !this.mapOpen;
-    this.input.resetAll();
+    this.emitSnapshot();
+  }
+
+  closeMap(): void {
+    if (!this.mapOpen) return;
+    this.mapOpen = false;
+    this.emitSnapshot();
+  }
+
+  setVirtualMove(x: number, z: number): void {
+    this.input.setVirtualMove(x, z);
+  }
+
+  /** Jump, used by the on-screen touch buttons. */
+  pressJump(): void {
+    this.input.trigger(JUMP_KEY);
+  }
+
+  /* ── entities ── */
+
+  /** Opens a panel for an entity the visitor is standing next to. */
+  openEntity(id: string): void {
+    const model = this.world.modelById.get(id);
+    if (!model || this.phase !== 'playing') return;
+    const { entity } = model;
+    const firstVisit = !this.visited.has(id);
+    if (firstVisit) {
+      this.visited.add(id);
+      this.world.setVisited(id, true);
+      this.audio.setProgress(this.visited.size / TOTAL_ENTITIES);
+      const gained = this.addStardust(PLAY_CONFIG.visitReward);
+      this.gainFlow('visit');
+      this.notify(`已点亮 ${this.visited.size} / ${TOTAL_ENTITIES}　+${gained} 星尘`);
+      this.checkZoneComplete(entity.zone);
+      this.save();
+    }
+    this.judgeCommission(entity.id);
+    this.panelId = id;
+    this.mapOpen = false;
+    this.input.setEnabled(false);
+    this.audio.sfx('pickup');
+    const zone = ZONE_BY_ID[entity.zone];
+    this.effects.burst(entity.x, 2.2, entity.z, zone.color, 18, 4.5);
+    this.emitSnapshot();
+    this.callbacks.onOpenEntity(id);
+  }
+
+  /** Opens an entity from the atlas; only lit-up destinations may be opened remotely. */
+  remoteOpen(id: string): boolean {
+    if (!this.visited.has(id)) return false;
+    this.openEntity(id);
+    return true;
+  }
+
+  /** Stardust needed to teleport to an entity, or 0 when it is already lit up. */
+  warpCost(id: string): number {
+    return this.visited.has(id) ? 0 : PLAY_CONFIG.warpCost;
+  }
+
+  closePanel(): void {
+    if (!this.panelId) return;
+    this.panelId = null;
+    this.input.setEnabled(true);
     this.audio.sfx('ui');
     this.emitSnapshot();
   }
 
-  teleport(districtId: DistrictId): void {
-    if (!this.syncedIds.has(districtId)) return;
-    const district = DISTRICT_BY_ID[districtId];
-    const gate = this.world.gatePosition(district);
-    this.player.position.set(gate.x, 0.45, gate.z);
+  toggleFavorite(id: string): boolean {
+    if (!ENTITY_BY_ID[id]) return false;
+    const next = !this.favorites.has(id);
+    if (next) this.favorites.add(id); else this.favorites.delete(id);
+    this.save();
+    return next;
+  }
+
+  isFavorite(id: string): boolean {
+    return this.favorites.has(id);
+  }
+
+  isVisited(id: string): boolean {
+    return this.visited.has(id);
+  }
+
+  /** Moves the visitor next to an entity and turns the camera towards it. */
+  travelTo(id: string): boolean {
+    const entity = ENTITY_BY_ID[id];
+    if (!entity || this.phase !== 'playing') return false;
+    const cost = this.warpCost(id);
+    if (cost > 0) {
+      if (this.stardust < cost) {
+        this.notify(`跃迁需要 ${cost} 星尘，还差 ${cost - this.stardust}`);
+        this.emitSnapshot();
+        return false;
+      }
+      this.stardust -= cost;
+      this.notify(`跃迁 −${cost} 星尘`);
+    }
+    const zone = ZONE_BY_ID[entity.zone];
+    let dx = zone.x - entity.x;
+    let dz = zone.z - entity.z;
+    const length = Math.hypot(dx, dz);
+    if (length < 0.01) { dx = 0; dz = 1; } else { dx /= length; dz /= length; }
+    const reach = entity.radius + 2.6;
+    this.player.position.set(entity.x + dx * reach, PHYSICS_CONFIG.groundY, entity.z + dz * reach);
+    this.velocityY = 0;
+    this.onGround = true;
+    this.yaw = Math.atan2(this.player.position.x - entity.x, this.player.position.z - entity.z);
     this.mapOpen = false;
-    this.invulnerable = 1;
-    this.effects.burst(gate.x, 1, gate.z, district.color, 28, 5);
-    this.notify(`已沿神经连接抵达${district.label}`);
+    this.panelId = null;
+    this.input.setEnabled(true);
+    this.audio.sfx('dash');
+    this.effects.burst(this.player.position.x, 1.4, this.player.position.z, zone.color, 14, 4);
+    this.save();
+    this.emitSnapshot();
+    return true;
+  }
+
+  travelToZone(zoneId: ZoneId): void {
+    const zone = ZONE_BY_ID[zoneId];
+    if (!zone || this.phase !== 'playing') return;
+    if (zoneId === 'hub') {
+      this.player.position.set(0, PHYSICS_CONFIG.groundY, 15);
+      this.yaw = 0;
+    } else {
+      const reach = zone.radius - 6;
+      this.player.position.set(zone.x + Math.sin(zone.angle) * reach, PHYSICS_CONFIG.groundY, zone.z - Math.cos(zone.angle) * reach);
+      this.yaw = Math.atan2(this.player.position.x - zone.x, this.player.position.z - zone.z);
+    }
+    this.velocityY = 0;
+    this.onGround = true;
+    this.mapOpen = false;
+    this.panelId = null;
+    this.input.setEnabled(true);
+    this.audio.sfx('dash');
     this.emitSnapshot();
   }
 
-  action(action: 'pulse' | 'interact' | 'dash' | 'map'): void {
-    const codes = { pulse: 'Space', interact: 'KeyE', dash: 'ShiftLeft', map: 'KeyM' } as const;
-    this.input.trigger(codes[action]);
+  /* ── progression ── */
+
+  buyUpgrade(id: UpgradeId): boolean {
+    const upgrade = UPGRADE_BY_ID[id];
+    if (!upgrade || this.phase !== 'playing') return false;
+    if (upgradeBlocker(this.upgrades, this.stardust, upgrade)) return false;
+    this.stardust -= upgrade.cost;
+    this.upgrades.add(id);
+    this.audio.sfx('sync');
+    this.notify(`已解锁「${upgrade.name.zh}」`);
+    this.save();
+    this.emitSnapshot();
+    return true;
   }
 
-  setVirtualMove(x: number, z: number): void { this.input.setVirtualMove(x, z); }
+  rerollCommission(): void {
+    if (!this.commission) return;
+    this.recentTargets.add(this.commission.targetId);
+    this.streak = 0;
+    this.nextCommission();
+    this.audio.sfx('ui');
+    this.emitSnapshot();
+  }
+
+  /** Fires the scan pulse; returns false when it is locked or still cooling down. */
+  triggerScan(): boolean {
+    if (this.phase !== 'playing' || !this.upgrades.has('scan') || this.scanCooldown > 0) return false;
+    this.scanReach = this.upgrades.has('scanPlus') ? PLAY_CONFIG.scanRadiusUpgraded : PLAY_CONFIG.scanRadius;
+    this.scanReveal = PLAY_CONFIG.scanRevealSeconds;
+    this.scanCooldown = this.upgrades.has('scanPlus') ? PLAY_CONFIG.scanCooldownUpgraded : PLAY_CONFIG.scanCooldown;
+    this.world.triggerScan(this.player.position.x, this.player.position.z, this.scanReach);
+    this.audio.sfx('pulse');
+    this.effects.pulse(this.player.position.x, 0.6, this.player.position.z);
+    this.emitSnapshot();
+    return true;
+  }
+
+  private addStardust(base: number): number {
+    const gained = Math.max(1, Math.round(base * PLAY_CONFIG.difficultyScale[this.difficulty] * flowMultiplier(this.flow)));
+    this.stardust += gained;
+    return gained;
+  }
+
+  /** Feeds the flow meter and resets the idle clock. */
+  private gainFlow(action: FlowAction): void {
+    this.flow = flowAfterAction(this.flow, action);
+    this.flowIdle = 0;
+    if (this.flow > this.peakFlow) this.peakFlow = this.flow;
+  }
+
+  private penalize(amount: number, reason: string): void {
+    if (this.difficulty !== 'hard') return;
+    const lost = Math.min(this.stardust, amount);
+    this.stardust -= lost;
+    if (lost > 0) this.notify(`${reason}　−${lost} 星尘`);
+  }
+
+  private nextCommission(): void {
+    const drawn = drawCommission(this.visited, this.recentTargets, () => this.random());
+    if (this.recentTargets.size > 24) this.recentTargets.clear();
+    this.commission = drawn;
+  }
+
+  private judgeCommission(entityId: string): void {
+    const commission = this.commission;
+    if (!commission) return;
+    const entity = ENTITY_BY_ID[entityId];
+    if (!entity) return;
+    if (entityId === commission.targetId) {
+      const bonus = PLAY_CONFIG.commissionStreakBonus * Math.min(this.streak, PLAY_CONFIG.commissionMaxStreak);
+      const gained = this.addStardust(commission.reward + bonus);
+      this.gainFlow('commission');
+      this.streak += 1;
+      this.solved += 1;
+      this.bestStreak = Math.max(this.bestStreak, this.streak);
+      this.audio.sfx('win');
+      this.notify(`委托完成　+${gained} 星尘${this.streak > 1 ? `　连击 ×${this.streak}` : ''}`);
+      this.recentTargets.add(commission.targetId);
+      this.nextCommission();
+      return;
+    }
+    if (!isWrongAnswer(commission, entity)) return;
+    if (this.difficulty !== 'relaxed') this.streak = 0;
+    this.penalize(PLAY_CONFIG.hardPenalty, '认错了目标');
+    if (this.difficulty === 'relaxed') this.notify('不是这位，再读读线索');
+  }
+
+  private checkZoneComplete(zoneId: ZoneId): void {
+    if (this.completedZones.has(zoneId)) return;
+    const list = ENTITIES_BY_ZONE[zoneId];
+    if (list.length === 0) return;
+    for (const entity of list) if (!this.visited.has(entity.id)) return;
+    this.completedZones.add(zoneId);
+    this.world.setZoneComplete(zoneId, true);
+    const gained = this.addStardust(PLAY_CONFIG.zoneBonus);
+    this.gainFlow('zone');
+    const zone = ZONE_BY_ID[zoneId];
+    this.audio.sfx('sync');
+    this.notify(`「${zone.label.zh}」全部点亮　+${gained} 星尘`);
+    this.effects.pulse(zone.x, 0.7, zone.z, zone.color);
+  }
+
+  /* ── simulation ── */
 
   private update(dt: number): void {
     if (this.disposed) return;
     this.time += dt;
-    this.fpsFrames += 1;
-    if (this.state.state === 'title') {
-      if (this.input.consumeAction('Space')) {
-        if (this.hasSave) this.continueSaved();
-        else this.startNew();
+
+    if (this.phase === 'title') {
+      if (this.input.consumeAction(JUMP_KEY) || this.input.consumeAction('Enter')) {
+        if (this.hasSave) this.continueSaved(); else this.startNew();
       }
       this.input.consumeLook();
       this.world.update(this.time, dt);
       this.effects.update(dt);
       return;
     }
-    if (this.state.state === 'paused') {
+
+    if (this.phase === 'paused') {
       if (this.input.consumeAction('Escape') || this.input.consumeAction('KeyP')) this.resume();
       return;
     }
-    if (this.state.state === 'victory' || this.state.state === 'gameover') {
-      this.world.update(this.time, dt * 0.35);
-      this.effects.update(dt);
-      return;
-    }
+
     if (this.input.consumeAction('Escape') || this.input.consumeAction('KeyP')) {
-      if (this.mapOpen) this.toggleMap(); else this.pause();
+      if (this.mapOpen) this.closeMap(); else this.pause();
       return;
     }
     if (this.input.consumeAction('KeyM')) this.toggleMap();
     if (this.mapOpen) {
       this.input.consumeLook();
+      this.input.consumeZoom();
       return;
     }
 
     this.elapsed += dt;
     this.autosaveTimer += dt;
     this.snapshotTimer += dt;
-    this.notificationTimer -= dt;
-    if (this.notificationTimer <= 0 && this.notification) this.notification = '';
-    this.pulseCooldown = Math.max(0, this.pulseCooldown - dt);
     this.dashTimer = Math.max(0, this.dashTimer - dt);
-    this.invulnerable = Math.max(0, this.invulnerable - dt);
-    this.shake = Math.max(0, this.shake - dt * 2.6);
-    const look = this.input.consumeLook();
-    this.yaw += look.yaw;
-    this.pitch = THREE.MathUtils.clamp(this.pitch + look.pitch, 0.22, 0.95);
-    this.cameraDistance = THREE.MathUtils.clamp(this.cameraDistance + this.input.consumeZoom() * 0.8, 6.5, 15);
-    if (this.input.consumeAction('Space')) this.pulse();
-    if (this.input.consumeAction('ShiftLeft') || this.input.consumeAction('ShiftRight')) this.dash();
-    if (this.input.consumeAction('KeyE')) this.interact();
+    this.dashCooldown = Math.max(0, this.dashCooldown - dt);
+    this.scanCooldown = Math.max(0, this.scanCooldown - dt);
+    this.scanReveal = Math.max(0, this.scanReveal - dt);
+    if (this.notificationTimer > 0) {
+      this.notificationTimer -= dt;
+      if (this.notificationTimer <= 0) {
+        this.notification = '';
+        this.emitSnapshot();
+      }
+    }
 
-    this.updatePlayer(dt);
-    this.updateEnemies(dt);
-    this.updateShards();
-    this.updateBeacons(dt);
-    this.updateInteraction();
+    if (!this.panelId) {
+      const look = this.input.consumeLook();
+      this.yaw += look.yaw;
+      this.pitch = THREE.MathUtils.clamp(this.pitch + look.pitch, 0.2, 1.05);
+      this.cameraDistance = THREE.MathUtils.clamp(
+        this.cameraDistance + this.input.consumeZoom() * 0.9,
+        WORLD_CONFIG.cameraMinDistance,
+        WORLD_CONFIG.cameraMaxDistance,
+      );
+      if (this.input.consumeAction('ShiftLeft') || this.input.consumeAction('ShiftRight')) this.dash();
+      if (this.input.consumeAction(SCAN_KEY)) this.triggerScan();
+      if (this.input.consumeAction('KeyE')) this.interact();
+      if (this.input.consumeAction('KeyX')) this.abortTrial();
+      this.updatePlayer(dt);
+      this.updateInteraction();
+      this.updateShards();
+      this.updateMeteor(dt);
+      this.updateTrial(dt);
+      this.flowIdle += dt;
+      this.flow = flowAfterIdle(this.flow, this.flowIdle, dt, this.difficulty);
+    } else {
+      this.input.consumeLook();
+      this.input.consumeZoom();
+    }
+
     this.world.update(this.time, dt);
     this.effects.update(dt);
-    const regenBonus = this.syncedIds.size >= 2 ? 1.3 : 1;
-    this.energy = Math.min(GAME_CONFIG.maxEnergy, this.energy + GAME_CONFIG.energyRegen * regenBonus * dt);
-    if (this.currentDistrict !== 'hub' && this.syncedIds.has(this.currentDistrict)) {
-      const district = DISTRICT_BY_ID[this.currentDistrict];
-      if (this.distanceTo(district.x, district.z) < 6) this.health = Math.min(this.maxHealth, this.health + 4.5 * dt);
-    }
-    if (this.autosaveTimer >= GAME_CONFIG.autosaveSeconds) {
+
+    if (this.autosaveTimer >= WORLD_CONFIG.autosaveSeconds) {
       this.autosaveTimer = 0;
       this.save();
     }
-    if (this.snapshotTimer >= 0.12) {
+    if (this.snapshotTimer >= 0.15) {
       this.snapshotTimer = 0;
+      this.checkAchievements();
       this.emitSnapshot();
     }
+  }
+
+  /** Highest surface the visitor can stand on at a spot, given their height. */
+  private surfaceAt(x: number, z: number, y: number): number {
+    let surface: number = PHYSICS_CONFIG.groundY;
+    for (const platform of PLATFORMS) {
+      if (Math.hypot(x - platform.x, z - platform.z) > platform.radius) continue;
+      const top = PHYSICS_CONFIG.groundY + platform.height;
+      if (y >= top - PHYSICS_CONFIG.landTolerance && top > surface) surface = top;
+    }
+    return surface;
   }
 
   private updatePlayer(dt: number): void {
@@ -385,31 +604,84 @@ export class OpenWorldGame {
     const length = Math.hypot(moveX, moveZ);
     if (length > 1) { moveX /= length; moveZ /= length; }
     const moving = Math.abs(moveX) + Math.abs(moveZ) > 0.02;
-    const perkSpeed = this.syncedIds.size >= 4 ? 1.1 : 1;
-    const speed = GAME_CONFIG.playerSpeed * perkSpeed * (this.dashTimer > 0 ? GAME_CONFIG.dashMultiplier : 1);
+    const dashing = this.dashTimer > 0;
+    const speed = WORLD_CONFIG.playerSpeed * (dashing ? WORLD_CONFIG.dashMultiplier : 1);
     const sin = Math.sin(this.yaw);
     const cos = Math.cos(this.yaw);
     const velocityX = (moveX * cos - moveZ * sin) * speed;
     const velocityZ = (-moveX * sin - moveZ * cos) * speed;
     let nextX = this.player.position.x + velocityX * dt;
     let nextZ = this.player.position.z + velocityZ * dt;
+
     const radial = Math.hypot(nextX, nextZ);
-    if (radial > 96) { nextX = nextX / radial * 96; nextZ = nextZ / radial * 96; }
-    for (const collider of this.world.colliders) {
-      const dx = nextX - collider.x;
-      const dz = nextZ - collider.z;
-      const distance = Math.hypot(dx, dz);
-      const minimum = collider.radius + 0.55;
-      if (distance < minimum && distance > 0.001) {
-        nextX = collider.x + dx / distance * minimum;
-        nextZ = collider.z + dz / distance * minimum;
+    if (radial > WALK_BOUNDS) {
+      nextX = nextX / radial * WALK_BOUNDS;
+      nextZ = nextZ / radial * WALK_BOUNDS;
+    }
+    // Entities only block the visitor while they are down at ground level.
+    if (this.player.position.y < 2.6) {
+      for (const collider of this.world.colliders) {
+        const dx = nextX - collider.x;
+        const dz = nextZ - collider.z;
+        const distance = Math.hypot(dx, dz);
+        const minimum = collider.radius + PLAYER_RADIUS;
+        if (distance < minimum && distance > 0.001) {
+          nextX = collider.x + dx / distance * minimum;
+          nextZ = collider.z + dz / distance * minimum;
+        }
       }
     }
-    this.player.position.x = nextX;
-    this.player.position.z = nextZ;
+
+    /* vertical */
+    const jump = this.input.consumeAction(JUMP_KEY);
+    if (jump) {
+      if (this.onGround) {
+        this.velocityY = PHYSICS_CONFIG.jumpSpeed;
+        this.onGround = false;
+        this.airJumps = this.upgrades.has('doubleJump') ? 1 : 0;
+        this.audio.sfx('ui');
+      } else if (this.airJumps > 0) {
+        this.airJumps -= 1;
+        this.velocityY = PHYSICS_CONFIG.doubleJumpSpeed;
+        this.audio.sfx('dash');
+        this.effects.burst(nextX, this.player.position.y + 0.2, nextZ, 0x9dfff1, 10, 3);
+      }
+    }
+    this.gliding = !this.onGround && this.upgrades.has('glide') && this.input.isDown(JUMP_KEY) && this.velocityY < 0;
+    this.velocityY -= PHYSICS_CONFIG.gravity * dt;
+    if (this.gliding && this.velocityY < -PHYSICS_CONFIG.glideFall) this.velocityY = -PHYSICS_CONFIG.glideFall;
+    if (this.velocityY < -PHYSICS_CONFIG.maxFall) this.velocityY = -PHYSICS_CONFIG.maxFall;
+    const previousY = this.player.position.y;
+    let nextY = previousY + this.velocityY * dt;
+    const surface = this.surfaceAt(nextX, nextZ, Math.max(previousY, nextY));
+    if (nextY <= surface) {
+      if (!this.onGround && this.velocityY < -6) {
+        this.effects.burst(nextX, surface + 0.1, nextZ, 0x79f7e7, 8, 2.4);
+      }
+      nextY = surface;
+      this.velocityY = 0;
+      this.onGround = true;
+      this.gliding = false;
+      this.airJumps = this.upgrades.has('doubleJump') ? 1 : 0;
+    } else {
+      this.onGround = false;
+    }
+
+    this.player.position.set(nextX, nextY, nextZ);
+
+    const height = nextY - PHYSICS_CONFIG.groundY;
+    if (height > this.peakHeight) this.peakHeight = height;
+    if (this.onGround) {
+      this.airClock = 0;
+    } else {
+      this.airClock += dt;
+      if (this.airClock > this.airSeconds) this.airSeconds = this.airClock;
+      if (this.gliding) this.glideSeconds += dt;
+    }
+
     if (moving) {
       this.player.rotation.y = Math.atan2(-velocityX, -velocityZ);
-      this.walkCycle += dt * (this.dashTimer > 0 ? 18 : 11);
+      this.walkCycle += dt * (dashing ? 18 : 11);
       this.playerBody.position.y = 1.02 + Math.abs(Math.sin(this.walkCycle)) * 0.09;
       this.playerBody.rotation.z = Math.sin(this.walkCycle) * 0.045;
       this.playerHalo.rotation.z += dt * 2.2;
@@ -418,382 +690,535 @@ export class OpenWorldGame {
       this.playerBody.rotation.z *= 0.85;
       this.playerHalo.rotation.z += dt * 0.5;
     }
-    this.playerBody.scale.setScalar(this.invulnerable > 0 && Math.floor(this.time * 18) % 2 === 0 ? 0.92 : 1);
-    this.currentDistrict = 'hub';
-    let nearest = 20;
-    for (const district of DISTRICTS) {
-      const distance = this.distanceTo(district.x, district.z);
-      if (distance < nearest) { nearest = distance; this.currentDistrict = district.id; }
+
+    const zone = this.zoneAt(nextX, nextZ);
+    if (zone !== this.zone) {
+      this.zone = zone;
+      this.emitSnapshot();
     }
   }
 
-  private updateEnemies(dt: number): void {
-    for (const enemy of this.enemies) {
-      if (!enemy.alive) continue;
-      enemy.age += dt;
-      enemy.attackCooldown = Math.max(0, enemy.attackCooldown - dt);
-      enemy.hitFlash = Math.max(0, enemy.hitFlash - dt);
-      const dx = this.player.position.x - enemy.x;
-      const dz = this.player.position.z - enemy.z;
-      const distance = Math.max(0.001, Math.hypot(dx, dz));
-      let velocityX = 0;
-      let velocityZ = 0;
-      if (distance < 21) {
-        const difficulty = 1 + this.syncedIds.size * 0.035;
-        const speed = (enemy.kind === 'guardian' ? 1.65 : enemy.kind === 'skitter' ? 2.8 : 2.35) * difficulty;
-        if (enemy.kind === 'skitter' && distance > 4) {
-          const strafe = Math.sin(enemy.age * 1.8) * 0.85;
-          velocityX = (dx / distance + -dz / distance * strafe) * speed;
-          velocityZ = (dz / distance + dx / distance * strafe) * speed;
-        } else if (distance > (enemy.kind === 'guardian' ? 1.8 : 1.25)) {
-          velocityX = dx / distance * speed;
-          velocityZ = dz / distance * speed;
-        }
-        if (distance < 1.55 && enemy.attackCooldown <= 0) {
-          enemy.attackCooldown = enemy.kind === 'guardian' ? 1.45 : 1.05;
-          this.damage(enemy.kind === 'guardian' ? 16 : 11);
-          this.player.position.x += dx / distance * 0.85;
-          this.player.position.z += dz / distance * 0.85;
-        }
-      } else {
-        const homeDx = enemy.homeX - enemy.x;
-        const homeDz = enemy.homeZ - enemy.z;
-        const homeDistance = Math.hypot(homeDx, homeDz);
-        if (homeDistance > 1) {
-          velocityX = homeDx / homeDistance * 0.8;
-          velocityZ = homeDz / homeDistance * 0.8;
-        }
-      }
-      enemy.x += velocityX * dt;
-      enemy.z += velocityZ * dt;
-      enemy.group.position.set(enemy.x, 0.45 + Math.sin(enemy.age * 2.4) * 0.12, enemy.z);
-      enemy.group.rotation.y = Math.atan2(-velocityX, -velocityZ);
-      enemy.body.rotation.y += dt * (enemy.kind === 'skitter' ? 2.4 : 0.8);
-      enemy.ring.rotation.z += dt * (enemy.kind === 'guardian' ? 0.45 : 1.1);
-      const material = enemy.body.material as THREE.MeshStandardMaterial;
-      material.emissiveIntensity = enemy.hitFlash > 0 ? 3.2 : 0.9;
-      const hitScale = enemy.hitFlash > 0 ? 1.18 : 1;
-      enemy.body.scale.setScalar(hitScale);
+  private zoneAt(x: number, z: number): ZoneId {
+    for (const zone of ZONES) {
+      if (zone.id === 'hub') continue;
+      if (Math.hypot(x - zone.x, z - zone.z) <= zone.radius) return zone.id;
     }
-  }
-
-  private updateShards(): void {
-    for (const shard of this.world.shards) {
-      if (shard.collected || this.distanceTo(shard.x, shard.z) > 1.55) continue;
-      this.collectShard(shard.id);
-    }
-  }
-
-  private collectShard(id: string): void {
-    const shard = this.world.shards.find((item) => item.id === id);
-    if (!shard || shard.collected) return;
-    this.collectedIds.add(id);
-    this.world.setShardCollected(id, true);
-    this.inspiration += 1;
-    this.energy = Math.min(GAME_CONFIG.maxEnergy, this.energy + 22);
-    const district = DISTRICT_BY_ID[shard.district];
-    this.effects.burst(shard.x, 1.3, shard.z, district.color, 18, 4.5);
-    this.audio.sfx('pickup');
-    const localCount = this.localCollected(shard.district);
-    this.notify(`${district.label} · 记忆碎片 ${localCount}/3 · 能量恢复`);
-    this.save();
-  }
-
-  private updateBeacons(dt: number): void {
-    for (const district of DISTRICTS) {
-      const beacon = this.world.beacons.get(district.id)!;
-      if (beacon.channel <= 0 || beacon.synced) continue;
-      if (this.distanceTo(district.x, district.z) > 4.2) {
-        beacon.channel = 0;
-        this.notify('同步中断：请留在信标旁边');
-        continue;
-      }
-      beacon.channel += dt / 1.35;
-      beacon.group.scale.setScalar(1 + Math.sin(this.time * 18) * 0.035);
-      if (beacon.channel >= 1) this.syncDistrict(district.id);
-    }
+    return 'hub';
   }
 
   private updateInteraction(): void {
-    this.interaction = null;
-    this.prompt = '';
-    let nearestDistance = Infinity;
-    for (const district of DISTRICTS) {
-      const beaconDistance = this.distanceTo(district.x, district.z);
-      if (beaconDistance < 4.1 && beaconDistance < nearestDistance) {
-        nearestDistance = beaconDistance;
-        this.interaction = { kind: 'beacon', district };
-      }
-      const gate = this.world.gatePosition(district);
-      const gateDistance = this.distanceTo(gate.x, gate.z);
-      if (gateDistance < 3.4 && gateDistance < nearestDistance) {
-        nearestDistance = gateDistance;
-        this.interaction = { kind: 'gate', district };
+    const px = this.player.position.x;
+    const pz = this.player.position.z;
+    let best: EntityModel | null = null;
+    let bestDistance = Infinity;
+    for (const model of this.world.models) {
+      const { entity } = model;
+      const gap = Math.hypot(entity.x - px, entity.z - pz) - entity.radius;
+      if (gap < WORLD_CONFIG.interactionRange && gap < bestDistance) {
+        bestDistance = gap;
+        best = model;
       }
     }
-    if (this.distanceTo(0, 0) < 5.8 && nearestDistance > 3) this.interaction = { kind: 'core' };
-    if (!this.interaction) return;
-    if (this.interaction.kind === 'gate') {
-      this.prompt = `E 进入「${this.interaction.district.label}」原页面`;
-      return;
-    }
-    if (this.interaction.kind === 'core') {
-      this.prompt = this.won ? '中央核心运行稳定 · 世界已修复' : this.syncedIds.size === DISTRICTS.length ? 'E 重启中央神经核心' : `中央核心沉睡中 · 还需同步 ${DISTRICTS.length - this.syncedIds.size} 个区域`;
-      return;
-    }
-    const district = this.interaction.district;
-    const beacon = this.world.beacons.get(district.id)!;
-    if (beacon.synced) this.prompt = '信标已同步 · 靠近可恢复稳定度';
-    else if (beacon.channel > 0) this.prompt = `正在同步 ${Math.min(99, Math.floor(beacon.channel * 100))}% · 请保持靠近`;
-    else if (this.localCollected(district.id) < 2) this.prompt = `信标缺少共鸣 · 本区碎片 ${this.localCollected(district.id)}/2`;
-    else if (this.localEnemies(district.id) > 0) this.prompt = `信标受到干扰 · 剩余 ${this.localEnemies(district.id)} 个噪声`;
-    else this.prompt = 'E 开始同步信标 · 保持靠近片刻';
+    const id = best ? best.entity.id : null;
+    if (id === this.targetId) return;
+    this.targetId = id;
+    this.world.setActive(id);
+    this.emitSnapshot();
   }
 
   private interact(): void {
-    if (!this.interaction) return;
-    if (this.interaction.kind === 'gate') {
-      this.save();
-      this.audio.sfx('ui');
-      this.callbacks.onNavigate(this.interaction.district.route);
-      return;
-    }
-    if (this.interaction.kind === 'core') {
-      if (this.syncedIds.size === DISTRICTS.length && !this.won) this.victory();
-      else if (!this.won) this.notify(`核心还需要 ${DISTRICTS.length - this.syncedIds.size} 个区域的共鸣`);
-      return;
-    }
-    const id = this.interaction.district.id;
-    const beacon = this.world.beacons.get(id)!;
-    if (beacon.synced || beacon.channel > 0) return;
-    if (this.localCollected(id) < 2) {
-      this.notify('至少收集两枚本区碎片，才能建立共鸣');
-      return;
-    }
-    if (this.localEnemies(id) > 0) {
-      this.notify('先用能量脉冲净化本区噪声');
-      return;
-    }
-    beacon.channel = 0.001;
-    this.audio.sfx('ui');
-    this.notify('同步开始，请留在信标旁边');
+    if (this.targetId) this.openEntity(this.targetId);
   }
 
-  private syncDistrict(id: DistrictId): void {
-    if (this.syncedIds.has(id)) return;
-    const district = DISTRICT_BY_ID[id];
-    const beacon = this.world.beacons.get(id)!;
-    beacon.channel = 0;
-    beacon.group.scale.setScalar(1);
-    this.syncedIds.add(id);
-    this.world.setBeaconSynced(id, true);
-    this.inspiration += 3;
-    this.health = Math.min(this.maxHealth, this.health + 35);
-    this.energy = GAME_CONFIG.maxEnergy;
-    this.effects.burst(district.x, 2.4, district.z, district.color, 48, 7);
-    this.effects.pulse(district.x, 0.6, district.z, district.color);
+  private dash(): void {
+    if (this.dashCooldown > 0) return;
+    this.dashTimer = 0.34;
+    this.dashCooldown = this.upgrades.has('dash') ? PLAY_CONFIG.dashCooldownUpgraded : PLAY_CONFIG.dashCooldown;
+    this.audio.sfx('dash');
+    this.effects.burst(this.player.position.x, this.player.position.y + 1.2, this.player.position.z, 0x79f7e7, 10, 3.2);
+  }
+
+  private updateShards(): void {
+    const px = this.player.position.x;
+    const pz = this.player.position.z;
+    const py = this.player.position.y + 1;
+    const reach = this.upgrades.has('magnet') ? PLAY_CONFIG.pickupRadiusMagnet : PLAY_CONFIG.pickupRadius;
+    let collected = false;
+    for (const shard of SHARDS) {
+      if (this.shards.has(shard.id)) continue;
+      if (Math.abs(py - shard.y) > 1.9) continue;
+      if (Math.hypot(shard.x - px, shard.z - pz) > reach) continue;
+      this.shards.add(shard.id);
+      this.world.setShardCollected(shard.id, true);
+      const gained = this.addStardust(shard.value);
+      this.gainFlow('shard');
+      this.audio.sfx('pickup');
+      this.effects.burst(shard.x, shard.y, shard.z, 0xffd27d, 10, 3.4);
+      if (!collected) this.notify(`星屑 ${this.shards.size} / ${TOTAL_SHARDS}　+${gained} 星尘`);
+      collected = true;
+    }
+    if (collected) {
+      this.save();
+      this.emitSnapshot();
+    }
+  }
+
+  private random(): number {
+    this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
+    return this.seed / 4294967296;
+  }
+
+  private spawnMeteor(): void {
+    const px = this.player.position.x;
+    const pz = this.player.position.z;
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      const angle = this.random() * Math.PI * 2;
+      const radius = 30 + this.random() * (WORLD_CONFIG.worldRadius - 48);
+      const x = Math.sin(angle) * radius;
+      const z = -Math.cos(angle) * radius;
+      if (Math.hypot(x - px, z - pz) < 45) continue;
+      if (!this.world.isSpotClear(x, z, 3.5)) continue;
+      const duration = PLAY_CONFIG.meteorLifetime[this.difficulty];
+      this.meteor = { active: true, x, z, remaining: duration, duration, reward: PLAY_CONFIG.meteorReward };
+      this.world.setMeteor(x, z);
+      this.audio.sfx('sync');
+      this.notify('流星坠落！赶在熄灭前找到它');
+      this.emitSnapshot();
+      return;
+    }
+    this.meteorTimer = 15;
+  }
+
+  private clearMeteor(): void {
+    this.meteor = null;
+    this.world.setMeteor(null);
+    this.meteorTimer = PLAY_CONFIG.meteorInterval[this.difficulty];
+  }
+
+  private updateMeteor(dt: number): void {
+    if (!this.meteor) {
+      this.meteorTimer -= dt;
+      if (this.meteorTimer <= 0) this.spawnMeteor();
+      return;
+    }
+    const meteor = this.meteor;
+    meteor.remaining -= dt;
+    const distance = Math.hypot(meteor.x - this.player.position.x, meteor.z - this.player.position.z);
+    if (distance <= PLAY_CONFIG.meteorRadius) {
+      const speedBonus = Math.round((meteor.remaining / meteor.duration) * meteor.reward * 0.5);
+      const gained = this.addStardust(meteor.reward + speedBonus);
+      this.meteors += 1;
+      this.gainFlow('meteor');
+      this.audio.sfx('win');
+      this.effects.burst(meteor.x, 1.6, meteor.z, 0xffb347, 26, 6);
+      this.effects.pulse(meteor.x, 0.7, meteor.z, 0xffb347);
+      this.notify(`捕获流星　+${gained} 星尘`);
+      this.clearMeteor();
+      this.save();
+      this.emitSnapshot();
+      return;
+    }
+    if (meteor.remaining <= 0) {
+      this.audio.sfx('lose');
+      this.penalize(PLAY_CONFIG.hardPenalty, '流星熄灭了');
+      if (this.difficulty !== 'hard') this.notify('流星熄灭了');
+      this.clearMeteor();
+      this.emitSnapshot();
+    }
+  }
+
+  /* ── trials ── */
+
+  /** Starts a course: drops the visitor at the first gate and starts the clock. */
+  startTrial(id: string): boolean {
+    const course = TRIAL_BY_ID[id];
+    if (!course || this.phase !== 'playing' || this.panelId) return false;
+    if (trialBlocker(course, this.upgrades)) return false;
+    const first = course.gates[0];
+    const second = course.gates[1] ?? first;
+    this.player.position.set(first.x, PHYSICS_CONFIG.groundY, first.z);
+    this.velocityY = 0;
+    this.onGround = true;
+    this.yaw = Math.atan2(first.x - second.x, first.z - second.z);
+    this.trial = { courseId: id, gate: 0, gates: course.gates.length, elapsed: 0 };
+    this.world.setTrialCourse(course.gates);
+    this.world.setTrialNext(0);
+    this.mapOpen = false;
+    this.input.setEnabled(true);
     this.audio.sfx('sync');
-    this.audio.setProgress(this.syncedIds.size);
-    const perk = PERKS.find((item) => item.at === this.syncedIds.size);
-    this.notify(`${district.label}信标已同步${perk ? ` · 解锁：${perk.text}` : ' · 区域恢复运行'}`);
-    this.shake = 0.35;
+    this.notify(`赛道开始：${course.name.zh}`);
+    this.emitSnapshot();
+    return true;
+  }
+
+  abortTrial(silent = false): void {
+    if (!this.trial) return;
+    this.trial = null;
+    this.world.setTrialCourse(null);
+    if (!silent) this.notify('已退出赛道');
+    this.emitSnapshot();
+  }
+
+  private updateTrial(dt: number): void {
+    const trial = this.trial;
+    if (!trial) return;
+    const course = TRIAL_BY_ID[trial.courseId];
+    if (!course) {
+      this.abortTrial(true);
+      return;
+    }
+    trial.elapsed += dt;
+    const gate = course.gates[trial.gate];
+    const position = this.player.position;
+    if (gate && gateReached(gate, position.x, position.y, position.z)) {
+      trial.gate += 1;
+      this.gainFlow('gate');
+      this.audio.sfx('pickup');
+      this.effects.burst(gate.x, gate.y + 1, gate.z, 0xffd27d, 14, 4.5);
+      if (trial.gate >= course.gates.length) {
+        this.finishTrial(course.id, trial.elapsed);
+        return;
+      }
+      this.world.setTrialNext(trial.gate);
+      this.emitSnapshot();
+    }
+    // A run that can no longer earn bronze is not worth forcing to the end.
+    if (trial.elapsed > course.par.bronze * 1.5) {
+      this.notify('超时，赛道已结束');
+      this.abortTrial(true);
+    }
+  }
+
+  private finishTrial(id: string, seconds: number): void {
+    const course = TRIAL_BY_ID[id];
+    this.trial = null;
+    this.world.setTrialCourse(null);
+    if (!course) return;
+    const medal = medalForTime(course, seconds);
+    const previous = this.trialRecords[id];
+    const improved = !previous || seconds < previous.time;
+    if (improved) this.trialRecords[id] = { time: Math.round(seconds * 100) / 100, medal };
+    // A medal pays once; a better medal than before only pays the difference.
+    const payout = medal === 'none'
+      ? 0
+      : previous
+        ? Math.max(0, course.reward[medal] - course.reward[previous.medal === 'none' ? 'bronze' : previous.medal])
+        : course.reward[medal];
+    const gained = payout > 0 ? this.addStardust(payout) : 0;
+    this.audio.sfx(medal === 'none' ? 'lose' : 'win');
+    this.effects.pulse(this.player.position.x, 0.7, this.player.position.z, 0xffd27d);
+    const label = medal === 'gold' ? '金牌' : medal === 'silver' ? '银牌' : medal === 'bronze' ? '铜牌' : '完赛';
+    this.notify(`${course.name.zh}　${label}　${seconds.toFixed(1)}s${gained > 0 ? `　+${gained} 星尘` : ''}${previous && improved ? '　新纪录' : ''}`);
+    this.checkAchievements();
     this.save();
     this.emitSnapshot();
   }
 
-  private pulse(): void {
-    if (this.pulseCooldown > 0) return;
-    if (this.energy < GAME_CONFIG.pulseCost) {
-      this.notify('能量不足：收集碎片或稍等恢复');
-      this.audio.sfx('ui');
-      return;
+  /* ── achievements ── */
+
+  private buildStats(): AchievementStats {
+    return {
+      visited: this.visited.size,
+      shards: this.shards.size,
+      solved: this.solved,
+      bestStreak: this.bestStreak,
+      meteors: this.meteors,
+      zonesCompleted: this.completedZones.size,
+      upgrades: this.upgrades.size,
+      elapsed: this.elapsed,
+      peakHeight: this.peakHeight,
+      glideSeconds: this.glideSeconds,
+      peakFlow: this.peakFlow,
+      medals: Object.fromEntries(Object.entries(this.trialRecords).map(([id, record]) => [id, record.medal])),
+      favorites: this.favorites.size,
+      airSeconds: this.airSeconds,
+    };
+  }
+
+  private checkAchievements(): void {
+    const stats = this.buildStats();
+    const unlocked = newlyUnlocked(stats, this.achievements);
+    if (unlocked.length === 0) return;
+    for (const item of unlocked) {
+      this.achievements.add(item.id);
+      const gained = Math.max(1, Math.round(item.reward * PLAY_CONFIG.difficultyScale[this.difficulty]));
+      this.stardust += gained;
+      this.achievementBanner = item.id;
+      this.notify(`成就「${item.name.zh}」　+${gained} 星尘`);
     }
-    this.energy -= GAME_CONFIG.pulseCost;
-    this.pulseCooldown = GAME_CONFIG.pulseCooldown;
-    this.effects.pulse(this.player.position.x, 0.55, this.player.position.z);
-    this.effects.burst(this.player.position.x, 1, this.player.position.z, 0x79f7e7, 10, 3.5);
-    this.audio.sfx('pulse');
-    this.shake = Math.max(this.shake, 0.12);
-    const radius = GAME_CONFIG.pulseRadius + (this.syncedIds.size >= 2 ? 1.5 : 0);
-    let hits = 0;
-    for (const enemy of this.enemies) {
-      if (!enemy.alive) continue;
-      const dx = enemy.x - this.player.position.x;
-      const dz = enemy.z - this.player.position.z;
-      const distance = Math.hypot(dx, dz);
-      if (distance > radius) continue;
-      hits += 1;
-      enemy.hp -= 1;
-      enemy.hitFlash = 0.18;
-      if (distance > 0.01) {
-        enemy.x += dx / distance * 1.25;
-        enemy.z += dz / distance * 1.25;
-      }
-      this.effects.burst(enemy.x, 1.1, enemy.z, 0xff8da4, 12, 4);
-      if (enemy.hp <= 0) this.defeatEnemy(enemy);
-    }
-    if (hits > 0) this.audio.sfx('hit');
-  }
-
-  private defeatEnemy(enemy: EnemyEntity): void {
-    if (!enemy.alive) return;
-    enemy.alive = false;
-    enemy.group.visible = false;
-    this.defeatedIds.add(enemy.id);
-    this.inspiration += 2;
-    this.energy = Math.min(GAME_CONFIG.maxEnergy, this.energy + 18);
-    this.effects.burst(enemy.x, 1.1, enemy.z, 0xff88ae, 26, 6);
-    this.notify(`噪声已净化 · +2 灵感 · 本区剩余 ${this.localEnemies(enemy.district)}`);
-    this.save();
-  }
-
-  private dash(): void {
-    const cost = this.syncedIds.size >= 4 ? 12 : 18;
-    if (this.dashTimer > 0 || this.energy < cost) return;
-    this.energy -= cost;
-    this.dashTimer = 0.28;
-    this.invulnerable = Math.max(this.invulnerable, 0.2);
-    this.effects.burst(this.player.position.x, 0.7, this.player.position.z, 0x83dfff, 9, 2.5);
-    this.audio.sfx('dash');
-  }
-
-  private damage(amount: number): void {
-    if (this.invulnerable > 0 || this.state.state !== 'playing') return;
-    this.health -= amount;
-    this.invulnerable = 0.75;
-    this.shake = 0.6;
-    this.audio.sfx('hit');
-    this.effects.burst(this.player.position.x, 1, this.player.position.z, 0xff5f7e, 20, 5);
-    for (const beacon of this.world.beacons.values()) beacon.channel = 0;
-    if (this.health <= 0) {
-      this.health = 0;
-      this.state.transition('gameover');
-      this.audio.sfx('lose');
-      this.save(true);
-    } else {
-      this.notify(`稳定度受损 -${amount} · 冲刺可短暂回避伤害`);
-    }
-  }
-
-  private victory(): void {
-    this.won = true;
-    this.bestTime = this.bestTime === null ? this.elapsed : Math.min(this.bestTime, this.elapsed);
-    this.effects.burst(0, 6, 0, 0x79f7e7, 80, 11);
-    this.effects.pulse(0, 0.6, 0);
     this.audio.sfx('win');
-    this.state.transition('victory');
     this.save();
   }
 
-  continueAfterVictory(): void {
-    if (this.state.state === 'victory') this.state.transition('playing');
-    this.notify('自由探索已开启 · 所有原页面入口保持开放');
+  dismissAchievement(): void {
+    this.achievementBanner = null;
+    this.emitSnapshot();
   }
 
-  private localCollected(id: DistrictId): number {
-    let count = 0;
-    for (let index = 0; index < 3; index += 1) if (this.collectedIds.has(`${id}:${index}`)) count += 1;
-    return count;
+  private handleClick(clientX: number, clientY: number): void {
+    if (this.phase !== 'playing' || this.panelId || this.mapOpen) return;
+    const picked = this.pick(clientX, clientY);
+    if (picked) this.openEntity(picked);
   }
 
-  private localEnemies(id: DistrictId): number {
-    let count = 0;
-    for (const enemy of this.enemies) if (enemy.district === id && enemy.alive) count += 1;
-    return count;
+  /** Analytic pick against each entity's vertical cylinder — no mesh raycast needed. */
+  private pick(clientX: number, clientY: number): string | null {
+    const rect = this.canvas.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return null;
+    const ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const ray = this.raycaster.ray;
+    const flat = ray.direction.x * ray.direction.x + ray.direction.z * ray.direction.z;
+    if (flat < 1e-6) return null;
+    let best: string | null = null;
+    let bestT = Infinity;
+    for (const model of this.world.models) {
+      const { entity } = model;
+      const ox = ray.origin.x - entity.x;
+      const oz = ray.origin.z - entity.z;
+      const t = -(ox * ray.direction.x + oz * ray.direction.z) / flat;
+      if (t <= 0 || t >= bestT) continue;
+      const distance = Math.hypot(ox + ray.direction.x * t, oz + ray.direction.z * t);
+      if (distance > entity.radius + 0.7) continue;
+      const height = ray.origin.y + ray.direction.y * t;
+      if (height < 0 || height > model.labelY + 0.8) continue;
+      bestT = t;
+      best = entity.id;
+    }
+    return best;
   }
 
-  private distanceTo(x: number, z: number): number {
-    return Math.hypot(this.player.position.x - x, this.player.position.z - z);
+  /* ── persistence ── */
+
+  private applySave(save: SaveData): void {
+    this.player.position.set(save.playerX, PHYSICS_CONFIG.groundY, save.playerZ);
+    this.velocityY = 0;
+    this.onGround = true;
+    this.yaw = save.yaw;
+    this.elapsed = save.elapsed;
+    this.difficulty = save.difficulty;
+    this.stardust = save.stardust;
+    this.solved = save.solved;
+    this.bestStreak = save.bestStreak;
+    this.streak = 0;
+    this.meteorTimer = save.meteorTimer > 0 ? save.meteorTimer : PLAY_CONFIG.meteorInterval[save.difficulty];
+    this.meteor = null;
+    this.world.setMeteor(null);
+    this.scanCooldown = 0;
+    this.scanReveal = 0;
+    this.visited.clear();
+    this.favorites.clear();
+    this.shards.clear();
+    this.upgrades.clear();
+    this.completedZones.clear();
+    for (const model of this.world.models) {
+      const visited = save.visited.includes(model.entity.id);
+      this.world.setVisited(model.entity.id, visited);
+      if (visited) this.visited.add(model.entity.id);
+    }
+    for (const id of save.favorites) this.favorites.add(id);
+    for (const id of save.shards) {
+      this.shards.add(id);
+      this.world.setShardCollected(id, true);
+    }
+    for (const id of save.upgrades) this.upgrades.add(id);
+    for (const zone of ZONES) {
+      const done = save.completedZones.includes(zone.id);
+      this.world.setZoneComplete(zone.id, done);
+      if (done) this.completedZones.add(zone.id);
+    }
+    this.zone = this.zoneAt(save.playerX, save.playerZ);
+    this.audio.setProgress(this.visited.size / TOTAL_ENTITIES);
+    this.commission = null;
+    this.nextCommission();
+    this.meteors = save.meteors;
+    this.peakHeight = save.peakHeight;
+    this.glideSeconds = save.glideSeconds;
+    this.peakFlow = save.peakFlow;
+    this.airSeconds = save.airSeconds;
+    this.airClock = 0;
+    this.flow = 0;
+    this.flowIdle = 0;
+    for (const key of Object.keys(this.trialRecords)) delete this.trialRecords[key];
+    Object.assign(this.trialRecords, save.trialRecords);
+    this.achievements.clear();
+    for (const id of save.achievements) this.achievements.add(id);
+    this.achievementBanner = null;
+    this.trial = null;
+    this.world.setTrialCourse(null);
+  }
+
+  private save(): void {
+    const data: SaveData = {
+      version: 5,
+      playerX: this.player.position.x,
+      playerZ: this.player.position.z,
+      yaw: this.yaw,
+      visited: [...this.visited],
+      favorites: [...this.favorites],
+      elapsed: this.elapsed,
+      difficulty: this.difficulty,
+      stardust: this.stardust,
+      shards: [...this.shards],
+      upgrades: [...this.upgrades],
+      solved: this.solved,
+      bestStreak: this.bestStreak,
+      completedZones: [...this.completedZones],
+      meteorTimer: this.meteor ? 0 : Math.max(0, this.meteorTimer),
+      meteors: this.meteors,
+      peakHeight: this.peakHeight,
+      glideSeconds: this.glideSeconds,
+      peakFlow: this.peakFlow,
+      airSeconds: this.airSeconds,
+      trialRecords: { ...this.trialRecords },
+      achievements: [...this.achievements],
+    };
+    if (writeSave(data)) this.hasSave = true;
   }
 
   private notify(text: string): void {
     this.notification = text;
     this.notificationKey += 1;
-    this.notificationTimer = 3.4;
-    this.emitSnapshot();
+    this.notificationTimer = 2.8;
   }
 
-  private save(recoverAtHub = false): void {
-    const save: SaveData = {
-      version: 2,
-      collectedIds: [...this.collectedIds],
-      syncedIds: [...this.syncedIds],
-      defeatedIds: [...this.defeatedIds],
-      inspiration: this.inspiration,
-      health: recoverAtHub ? this.maxHealth : Math.max(1, this.health),
-      energy: recoverAtHub ? GAME_CONFIG.maxEnergy : this.energy,
-      playerX: recoverAtHub ? 0 : this.player.position.x,
-      playerZ: recoverAtHub ? 9 : this.player.position.z,
-      elapsed: this.elapsed,
-      won: this.won,
-      bestTime: this.bestTime,
-    };
-    this.hasSave = writeSave(save) || this.hasSave;
-  }
+  /* ── output ── */
 
-  private snapshot(): GameSnapshot {
+  private snapshot(): WorldSnapshot {
+    const zones = {} as Record<ZoneId, ZoneProgress>;
+    for (const zone of ZONES) {
+      const list = ENTITIES_BY_ZONE[zone.id];
+      let visited = 0;
+      for (const entity of list) if (this.visited.has(entity.id)) visited += 1;
+      zones[zone.id] = { visited, total: list.length };
+    }
+    const target = this.targetId ? ENTITY_BY_ID[this.targetId] : null;
+    let meteorBearing: number | null = null;
+    let meteorDistance: number | null = null;
+    if (this.meteor) {
+      const dx = this.meteor.x - this.player.position.x;
+      const dz = this.meteor.z - this.player.position.z;
+      const forwardX = -Math.sin(this.yaw);
+      const forwardZ = -Math.cos(this.yaw);
+      const rightX = Math.cos(this.yaw);
+      const rightZ = -Math.sin(this.yaw);
+      meteorBearing = Math.atan2(dx * rightX + dz * rightZ, dx * forwardX + dz * forwardZ);
+      meteorDistance = Math.hypot(dx, dz);
+    }
     return {
-      phase: this.state.state,
-      health: this.health,
-      maxHealth: this.maxHealth,
-      energy: this.energy,
-      inspiration: this.inspiration,
-      collected: this.collectedIds.size,
-      totalShards: this.world.shards.length,
-      synced: this.syncedIds.size,
-      currentDistrict: this.currentDistrict,
-      prompt: this.prompt,
-      notification: this.notification,
-      notificationKey: this.notificationKey,
+      phase: this.phase,
+      zone: this.zone,
+      targetId: this.targetId,
+      targetLabel: target ? target.label.zh : null,
+      targetHint: target ? target.hint.zh : null,
+      visited: this.visited.size,
+      total: TOTAL_ENTITIES,
+      playerX: this.player.position.x,
+      playerZ: this.player.position.z,
+      yaw: this.yaw,
       muted: this.audio.muted,
       quality: this.quality,
       mapOpen: this.mapOpen,
       hasSave: this.hasSave,
+      panelId: this.panelId,
+      zones,
+      notification: this.notification,
+      notificationKey: this.notificationKey,
       elapsed: this.elapsed,
-      bestTime: this.bestTime,
-      won: this.won,
-      playerX: this.player.position.x,
-      playerZ: this.player.position.z,
-      yaw: this.yaw,
-      districts: DISTRICTS.map((district) => ({
-        id: district.id,
-        collected: this.localCollected(district.id),
-        total: 3,
-        enemies: this.localEnemies(district.id),
-        synced: this.syncedIds.has(district.id),
-      })),
+      difficulty: this.difficulty,
+      stardust: this.stardust,
+      shards: this.shards.size,
+      shardsTotal: TOTAL_SHARDS,
+      upgrades: [...this.upgrades],
+      commission: this.commission,
+      streak: this.streak,
+      bestStreak: this.bestStreak,
+      solved: this.solved,
+      meteor: this.meteor ? { ...this.meteor } : null,
+      meteorBearing,
+      meteorDistance,
+      scanCooldown: this.scanCooldown,
+      scanUnlocked: this.upgrades.has('scan'),
+      completedZones: [...this.completedZones],
+      airborne: !this.onGround,
+      gliding: this.gliding,
+      flow: this.flow,
+      flowMultiplier: flowMultiplier(this.flow),
+      flowGrace: Math.max(0, FLOW_GRACE[this.difficulty] - this.flowIdle),
+      trial: this.trial ? { ...this.trial } : null,
+      trialRecords: { ...this.trialRecords },
+      achievements: [...this.achievements],
+      stats: this.buildStats(),
+      achievementBanner: this.achievementBanner,
     };
   }
 
   private emitSnapshot(): void {
-    if (!this.disposed) this.callbacks.onSnapshot(this.snapshot());
+    if (this.disposed) return;
+    this.callbacks.onSnapshot(this.snapshot());
+  }
+
+  private emitLabels(): void {
+    const px = this.player.position.x;
+    const pz = this.player.position.z;
+    const scanning = this.scanReveal > 0;
+    const candidates: Array<{ model: EntityModel; distance: number; revealed: boolean }> = [];
+    for (const model of this.world.models) {
+      const distance = Math.hypot(model.entity.x - px, model.entity.z - pz);
+      const near = distance <= WORLD_CONFIG.labelRange;
+      const revealed = scanning && !model.visited && distance <= this.scanReach;
+      if (near || revealed) candidates.push({ model, distance, revealed: revealed && !near });
+    }
+    candidates.sort((a, b) => a.distance - b.distance);
+    const labels: ProjectedLabel[] = [];
+    const limit = scanning ? WORLD_CONFIG.maxLabels + 10 : WORLD_CONFIG.maxLabels;
+    for (const { model, distance, revealed } of candidates.slice(0, limit)) {
+      const { entity } = model;
+      this.projected.set(entity.x, model.labelY, entity.z).project(this.camera);
+      if (this.projected.z < -1 || this.projected.z > 1) continue;
+      const x = (this.projected.x + 1) / 2;
+      const y = (1 - this.projected.y) / 2;
+      if (x < -0.05 || x > 1.05 || y < -0.05 || y > 1.05) continue;
+      labels.push({
+        id: entity.id,
+        text: entity.label.zh,
+        textEn: entity.label.en,
+        caption: entity.caption,
+        x,
+        y,
+        distance,
+        active: entity.id === this.targetId,
+        visited: model.visited,
+        kind: entity.kind,
+        color: ZONE_BY_ID[entity.zone].cssColor,
+        revealed,
+      });
+    }
+    this.callbacks.onLabels(labels);
   }
 
   private render(): void {
     if (this.disposed) return;
-    if (this.state.state === 'title') {
-      const orbit = this.time * 0.055;
-      this.camera.position.set(Math.sin(orbit) * 36, 18, Math.cos(orbit) * 36);
-      this.camera.lookAt(0, 3.2, 0);
+    if (this.phase === 'title') {
+      const orbit = this.time * 0.05;
+      this.camera.position.set(Math.sin(orbit) * 52, 24, Math.cos(orbit) * 52);
+      this.camera.lookAt(0, 4.5, 0);
     } else {
       const horizontal = Math.cos(this.pitch) * this.cameraDistance;
-      const shakeX = Math.sin(this.time * 83) * this.shake * 0.28;
-      const shakeY = Math.cos(this.time * 71) * this.shake * 0.2;
+      const yaw = this.panelId ? this.yaw + this.time * 0.05 : this.yaw;
       this.camera.position.set(
-        this.player.position.x + Math.sin(this.yaw) * horizontal + shakeX,
-        this.player.position.y + 1.3 + Math.sin(this.pitch) * this.cameraDistance + shakeY,
-        this.player.position.z + Math.cos(this.yaw) * horizontal,
+        this.player.position.x + Math.sin(yaw) * horizontal,
+        this.player.position.y + 1.3 + Math.sin(this.pitch) * this.cameraDistance,
+        this.player.position.z + Math.cos(yaw) * horizontal,
       );
-      this.camera.lookAt(this.player.position.x, this.player.position.y + 4, this.player.position.z);
+      this.camera.lookAt(this.player.position.x, this.player.position.y + 3.2, this.player.position.z);
     }
     this.renderer.render(this.world.scene, this.camera);
     window.__GAME_READY__ = true;
-    const now = performance.now();
-    if (now - this.fpsLast >= 1000) {
-      this.fps = this.fpsFrames * 1000 / (now - this.fpsLast);
-      this.fpsFrames = 0;
-      this.fpsLast = now;
-    }
+    if (this.phase === 'playing' && !this.panelId) this.emitLabels();
   }
 
   private readonly resize = (): void => {
@@ -806,8 +1231,10 @@ export class OpenWorldGame {
   };
 
   private readonly onVisibility = (): void => {
-    if (document.hidden && this.state.state === 'playing') this.pause();
+    if (document.hidden && this.phase === 'playing' && !this.panelId) this.pause();
   };
+
+  /* ── debug / probes ── */
 
   getProbe(): { x: number; y: number; z: number } {
     return { x: this.player.position.x, y: this.player.position.y, z: this.player.position.z };
@@ -815,52 +1242,60 @@ export class OpenWorldGame {
 
   getDebugSnapshot(): Record<string, unknown> {
     return {
-      ...this.snapshot(),
-      fps: this.fps,
-      drawCalls: this.renderer.info.render.calls,
-      triangles: this.renderer.info.render.triangles,
-      activeEnemies: this.enemies.filter((enemy) => enemy.alive).length,
-      gpu: this.gpu,
+      phase: this.phase,
+      zone: this.zone,
+      targetId: this.targetId,
+      panelId: this.panelId,
+      visited: this.visited.size,
+      total: TOTAL_ENTITIES,
+      entities: ENTITIES.length,
+      stardust: this.stardust,
+      shards: this.shards.size,
+      shardsTotal: TOTAL_SHARDS,
+      difficulty: this.difficulty,
+      upgrades: [...this.upgrades],
+      solved: this.solved,
+      streak: this.streak,
+      commission: this.commission ? this.commission.targetId : null,
+      meteor: this.meteor ? { ...this.meteor } : null,
+      platforms: PLATFORMS.length,
+      airborne: !this.onGround,
+      flow: this.flow,
+      flowMultiplier: flowMultiplier(this.flow),
+      trial: this.trial ? { ...this.trial } : null,
+      trialRecords: { ...this.trialRecords },
+      achievements: [...this.achievements],
+      meteors: this.meteors,
+      peakHeight: this.peakHeight,
+      peakFlow: this.peakFlow,
+      ...this.getProbe(),
     };
   }
 
-  debugTeleport(id: DistrictId | 'hub'): void {
-    const point = id === 'hub' ? { x: 0, z: 7 } : this.world.gatePosition(DISTRICT_BY_ID[id]);
-    this.player.position.set(point.x, 0.45, point.z);
-    this.invulnerable = 2;
+  debugTravel(id: string): void {
+    this.travelTo(id);
   }
 
-  debugApproachEnemy(id: DistrictId): void {
-    const enemy = this.enemies.find((item) => item.district === id && item.alive);
-    if (!enemy) return;
-    this.player.position.set(enemy.x, 0.45, enemy.z + 2);
-    this.energy = GAME_CONFIG.maxEnergy;
-    this.invulnerable = 2;
-    this.pulseCooldown = 0;
+  /** Test hook: puts the visitor somewhere and settles them on the ground. */
+  debugPlace(x: number, y: number, z: number): void {
+    this.player.position.set(x, y, z);
+    this.velocityY = 0;
+    this.onGround = false;
   }
 
-  debugPrepareDistrict(id: DistrictId): void {
-    for (let index = 0; index < 2; index += 1) {
-      const shard = this.world.shards.find((item) => item.id === `${id}:${index}`);
-      if (shard && !shard.collected) {
-        this.player.position.set(shard.x, 0.45, shard.z);
-        this.collectShard(shard.id);
-      }
-    }
-    for (const enemy of this.enemies) if (enemy.district === id && enemy.alive) this.defeatEnemy(enemy);
-    const district = DISTRICT_BY_ID[id];
-    this.player.position.set(district.x + 2.4, 0.45, district.z);
-    this.updateInteraction();
+  debugGrant(stardust: number): void {
+    this.stardust += stardust;
+    this.emitSnapshot();
   }
 
-  debugDamage(amount: number): void {
-    this.invulnerable = 0;
-    this.damage(amount);
+  /** Test hook: the gate positions of a course. */
+  debugTrialGates(id: string): Array<{ x: number; y: number; z: number }> {
+    const course = TRIAL_BY_ID[id];
+    return course ? course.gates.map((gate) => ({ x: gate.x, y: gate.y, z: gate.z })) : [];
   }
 
   dispose(): void {
     if (this.disposed) return;
-    if (this.state.state === 'playing') this.save();
     this.disposed = true;
     this.loop.stop();
     window.removeEventListener('resize', this.resize);
@@ -871,6 +1306,5 @@ export class OpenWorldGame {
     for (const resource of this.playerResources) resource.dispose();
     this.world.dispose();
     this.renderer.dispose();
-    window.__GAME_READY__ = false;
   }
 }

@@ -1,18 +1,22 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { L } from '@/lib/translations/manual';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { Play, RotateCcw, Undo2 } from 'lucide-react';
+import { Play, RotateCcw, Undo2, Pencil, ScrollText } from 'lucide-react';
 import { pieceTierColorMap } from '@/lib/highlightUtils';
 import { confirmAction } from '@/lib/confirmAction';
 import { useChessStore } from '@/stores/chessStore';
 import type { CheeseType, PieceType, Player } from '@/game/chess/types';
 import { BOARD_SIZE, POISON_IMMUNE } from '@/game/chess/types';
-import { getPiece } from '@/game/chess/board';
+import { getPiece, coordName } from '@/game/chess/board';
 import { applyPoisonFilter, canDecrypt, getNonCriticalVariety } from '@/game/chess/rules';
 import { tierColorClass, tierIcon } from '@/data/chessValue';
 import { CATEGORY_ORDER, CLOCK_PRESETS } from '@/game/chess/clockPresets';
 import { formatClock, formatDuration, formatSignedClock, poisonData } from './chessRulesModel';
+import { ChessEditPanel, ChessRecordPanel } from './ChessRecordPanels';
+import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
+import { chessAiThinkingTime, chooseChessAiMove } from '@/game/chess/ai';
+import { DEFAULT_AI_DIFFICULTY, normalizeAiDifficulty, type AiDifficultyLevel } from '@/game/ai/difficulty';
 
 export function ChessGameBoard() {
   const {
@@ -25,10 +29,35 @@ export function ChessGameBoard() {
     ostrichRevertChoice, confirmOstrichRevert, cancelOstrichRevert,
     starshipDeployMode, starshipDeployTarget, setStarshipDeployMode, confirmStarshipDeploy, synthesizeStarship,
     clockRunning, tick, setClockConfig, setMaxRoundsEnabled, setMaxRounds,
+    editMode, recordOpen, setEditMode, setRecordOpen, editCellAt,
   } = useChessStore();
 
-  const preset = gameState.clockConfigId ? (CLOCK_PRESETS.find(p => p.id === gameState.clockConfigId) ?? null) : null;
   const { board, currentPlayer, phase, moveCount, poison, clock, maxRoundsEnabled, maxRounds } = gameState;
+
+  const [opponentMode, setOpponentMode] = useState<'ai' | 'human'>('ai');
+  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
+  const aiEnabled = opponentMode === 'ai';
+  const aiColor: Player = 'black';
+  const isAiTurn = aiEnabled && gameStarted && phase === 'playing' && currentPlayer === aiColor;
+
+  // AI 自动走子：玩家执白，AI 执黑。AI 走完后由正式引擎结算棋钟/终局。
+  useEffect(() => {
+    if (!isAiTurn || editMode || recordOpen) return undefined;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      const live = useChessStore.getState();
+      if (live.gameState.phase !== 'playing' || live.gameState.currentPlayer !== aiColor) return;
+      const result = chooseChessAiMove(live.gameState, aiLevel);
+      if (!cancelled && result) live.applyAiMove(result.move);
+    }, chessAiThinkingTime(aiLevel));
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [isAiTurn, aiColor, aiLevel, editMode, recordOpen, moveCount, phase, currentPlayer]);
+
+  const preset = gameState.clockConfigId ? (CLOCK_PRESETS.find(p => p.id === gameState.clockConfigId) ?? null) : null;
   const currentRound = Math.floor(moveCount / 2) + 1;
 
   // 棋钟 tick —— 每秒一次
@@ -47,8 +76,17 @@ export function ChessGameBoard() {
   }, [currentPlayer, preset, phase]);
 
   const handleCellClick = useCallback((row: number, col: number) => {
+    if (editMode) {
+      editCellAt({ row, col });
+      return;
+    }
+    // AI 回合时锁住棋盘，避免玩家替 AI 走子。
+    if (aiEnabled && currentPlayer === aiColor && phase === 'playing') return;
     selectCell({ row, col });
-  }, [selectCell]);
+  }, [selectCell, editMode, editCellAt, aiEnabled, currentPlayer, aiColor, phase]);
+
+  // 编辑模式 / 棋谱打开时在格子角落显示坐标，方便对照记法
+  const showCoords = gameStarted && (editMode || recordOpen);
 
   const legalSet = new Set(legalMoves.map(m => `${m.to.row},${m.to.col}`));
   const captureSet = new Set(legalMoves.filter(m => m.isCapture).map(m => `${m.to.row},${m.to.col}`));
@@ -102,6 +140,49 @@ export function ChessGameBoard() {
       animate={{ opacity: 1, y: 0 }}
       className="space-y-4"
     >
+      {/* 对手设置（开局前） */}
+      {!gameStarted && (
+        <div className="rounded-xl border border-nc-violet/15 bg-nc-bg-secondary/60 p-3 space-y-3">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="text-xs text-nc-text-secondary font-medium">{L("对手")}</div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setOpponentMode('ai')}
+                aria-pressed={opponentMode === 'ai'}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all ${
+                  opponentMode === 'ai'
+                    ? 'bg-nc-violet/25 text-nc-violet border-nc-violet/45'
+                    : 'bg-nc-bg-tertiary text-nc-text-secondary border-transparent hover:border-nc-violet/20'
+                }`}
+              >
+                {L("人机对战")}{opponentMode === 'ai' ? ` · AI ${normalizeAiDifficulty(aiLevel)}档` : ''}
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpponentMode('human')}
+                aria-pressed={opponentMode === 'human'}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium border transition-all ${
+                  opponentMode === 'human'
+                    ? 'bg-nc-cyan/20 text-nc-cyan border-nc-cyan/40'
+                    : 'bg-nc-bg-tertiary text-nc-text-secondary border-transparent hover:border-nc-cyan/20'
+                }`}
+              >
+                {L("双人同屏")}
+              </button>
+            </div>
+          </div>
+          {opponentMode === 'ai' && (
+            <>
+              <AiDifficultyPicker value={aiLevel} onChange={setAiLevel} label="AI 棋力" showDescription compact />
+              <p className="text-[10px] text-nc-text-muted leading-relaxed">
+                {L("你执白先行，AI 执黑。AI 只使用与你相同的合法走法与规则，不会作弊读取未公开信息。")}
+              </p>
+            </>
+          )}
+        </div>
+      )}
+
       {/* 棋钟预设选择器（游戏未开始时显示） */}
       {!gameStarted && (<>
         <div className="space-y-2">
@@ -203,6 +284,12 @@ export function ChessGameBoard() {
               </div>
               )}
 
+              {isAiTurn && (
+                <div className="px-3 py-1.5 rounded-lg bg-nc-violet/10 border border-nc-violet/30 text-nc-violet text-xs font-medium">
+                  {L("AI 思考中")} · {L("AI 棋力")} {normalizeAiDifficulty(aiLevel)}
+                </div>
+              )}
+
               {/* Blue Cheese Indicator */}
               {gameState.blueCheeseControl && (
                 <div className="px-3 py-1.5 rounded-lg bg-[#6366F1]/10 border border-[#6366F1]/30 text-[var(--aurora-brand-indigo)] text-xs font-medium">
@@ -222,8 +309,32 @@ export function ChessGameBoard() {
         {gameStarted && (
           <div className="flex items-center gap-2">
             <button
+              onClick={() => setEditMode(!editMode)}
+              aria-pressed={editMode}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                editMode
+                  ? 'bg-nc-gold/20 text-nc-gold border-nc-gold/40'
+                  : 'bg-nc-bg-tertiary text-nc-text-secondary hover:text-nc-text border-nc-violet/10 hover:border-nc-gold/40'
+              }`}
+            >
+              <Pencil className="w-3.5 h-3.5" />
+              {editMode ? L("退出编辑") : L("编辑棋盘")}
+            </button>
+            <button
+              onClick={() => setRecordOpen(!recordOpen)}
+              aria-pressed={recordOpen}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                recordOpen
+                  ? 'bg-nc-cyan/20 text-nc-cyan border-nc-cyan/40'
+                  : 'bg-nc-bg-tertiary text-nc-text-secondary hover:text-nc-text border-nc-violet/10 hover:border-nc-cyan/40'
+              }`}
+            >
+              <ScrollText className="w-3.5 h-3.5" />
+              {L("棋谱")}
+            </button>
+            <button
               onClick={undoLastMove}
-              disabled={gameState.history.length === 0 || phase !== 'playing'}
+              disabled={gameState.history.length === 0 || (phase !== 'playing' && !gameState.history[gameState.history.length - 1]?.move.isEdit)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-nc-bg-tertiary text-nc-text-secondary hover:text-nc-text border border-nc-violet/10 hover:border-nc-violet/20 disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <Undo2 className="w-3.5 h-3.5" />
@@ -239,6 +350,12 @@ export function ChessGameBoard() {
           </div>
         )}
       </div>
+
+      {/* Board Edit Panel */}
+      {gameStarted && editMode && <ChessEditPanel />}
+
+      {/* Record (棋谱) Panel */}
+      {gameStarted && recordOpen && <ChessRecordPanel />}
 
       {/* Witch Skill Bar */}
       {/* Witch / Anti-Witch Skill Bar */}
@@ -307,7 +424,7 @@ export function ChessGameBoard() {
                       : 'bg-nc-bg-tertiary text-nc-text-secondary border-nc-violet/10 hover:border-purple-500/30'
                   }`}
                 >
-                  {L("🙏 献祭 ")}{isWitch ? 'IZ' : 'Z'}
+                  {L("🙏 献祭 ")}Z / IZ
                 </button>
                 {/* 自爆 */}
                 <button
@@ -389,7 +506,7 @@ export function ChessGameBoard() {
       })()}
 
       {/* Decryption Button */}
-      {gameStarted && phase === 'playing' && !gameState.decryptionActive && canDecrypt(board, currentPlayer, poison) && (
+      {gameStarted && !editMode && phase === 'playing' && !gameState.decryptionActive && canDecrypt(board, currentPlayer, poison) && (
         <div className="flex items-center gap-2">
           <button
             onClick={executeDecrypt}
@@ -450,7 +567,7 @@ export function ChessGameBoard() {
               const pieceOwner = piece?.owner;
               const triangleColor = pieceOwner === 'white' ? '#ffffff' : pieceOwner === 'black' ? '#111' : null;
               const cellLabel = [
-                `第 ${row + 1} 行，第 ${col + 1} 列`,
+                `${coordName({ row, col })}，第 ${row + 1} 行，第 ${col + 1} 列`,
                 piece ? `${piece.owner === 'white' ? '白方' : '黑方'} ${getPieceLabel(piece)} 棋子` : null,
                 isPoison ? '毒药' : null,
                 isCheese ? `奶酪 ${cell as string}` : null,
@@ -506,6 +623,13 @@ export function ChessGameBoard() {
                       borderWidth: '0 7px 7px 0',
                       borderColor: `transparent ${triangleColor} transparent transparent`,
                     }} />
+                  )}
+
+                  {/* 左下角棋谱坐标（编辑 / 棋谱模式） */}
+                  {showCoords && (
+                    <span className="absolute bottom-0 left-0 text-[8px] leading-none text-nc-text-muted/70 px-0.5 pointer-events-none select-none font-mono">
+                      {coordName({ row, col })}
+                    </span>
                   )}
 
                   {/* 左上角中毒次数 */}
@@ -770,7 +894,7 @@ export function ChessGameBoard() {
               <p className="text-sm text-nc-text-secondary mb-4">
                 {L("选择要部署的非关键棋子\n              ")}</p>
               <div className="grid grid-cols-6 gap-2 max-h-60 overflow-y-auto">
-                {['Q','R','B','N','P','T','Y','M','E','L','A','C','W','Z','J','H','X','O'].map(opt => (
+                {['Q','R','B','N','P','T','Y','M','E','L','A','C','W','IW','Z','IZ','J','H','O'].map(opt => (
                   <button
                     key={opt}
                     onClick={() => confirmStarshipDeploy(opt as PieceType)}

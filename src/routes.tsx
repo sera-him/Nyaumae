@@ -42,6 +42,8 @@ const CodexPage = lazy(routeLoaders.codex);
 const NctbPage = lazy(routeLoaders.nctb);
 const DataStatsPage = lazy(routeLoaders.analytics);
 const OKComputerPage = lazy(() => import('@/pages/OKComputer'));
+const AboutPage = lazy(() => import('@/pages/AboutPage'));
+const HandwritingOcrPage = lazy(() => import('@/pages/HandwritingOcrPage'));
 
 function PageLoader() {
   return (
@@ -255,7 +257,8 @@ export default function AppRoutes() {
         <Route path="/cat-mouse" element={<Navigate to="/playground/games/cat-mouse" replace />} />
         <Route path="/playground/scratch" element={<SuspenseWrapper area="games"><Playground /></SuspenseWrapper>} />
         <Route path="/playground/scratch/:game" element={<PlaygroundGuard category="scratch" />} />
-        <Route path="/playground/rules" element={<SuspenseWrapper area="games"><Playground /></SuspenseWrapper>} />
+        <Route path="/playground/rules" element={<Navigate to="/playground/games" replace />} />
+        <Route path="/playground/rules/reach-finish" element={<Navigate to="/playground/games/reach-finish" replace />} />
         <Route path="/playground/rules/:game" element={<PlaygroundGuard category="rules" />} />
 
         <Route path="/api" element={<SuspenseWrapper area="settings"><ApiDocs /></SuspenseWrapper>} />
@@ -264,9 +267,11 @@ export default function AppRoutes() {
         <Route path="/settings/ai" element={<SuspenseWrapper area="settings"><AISettingsPage /></SuspenseWrapper>} />
         <Route path="/codex" element={<SuspenseWrapper area="other"><CodexPage /></SuspenseWrapper>} />
         <Route path="/nctb" element={<SuspenseWrapper area="settings"><NctbPage /></SuspenseWrapper>} />
+        <Route path="/ocr" element={<SuspenseWrapper area="other"><HandwritingOcrPage /></SuspenseWrapper>} />
         <Route path="/analytics" element={<SuspenseWrapper area="settings"><DataStatsPage /></SuspenseWrapper>} />
         <Route path="/chat" element={<SuspenseWrapper area="chat"><ChatSelect /></SuspenseWrapper>} />
         <Route path="/other" element={<SuspenseWrapper area="other"><OtherSelect /></SuspenseWrapper>} />
+        <Route path="/about" element={<SuspenseWrapper area="other"><AboutPage /></SuspenseWrapper>} />
         <Route path="/chat/ocean" element={<SuspenseWrapper area="chat"><ChatSkin /></SuspenseWrapper>} />
         <Route path="/chat/sweetdream" element={<SuspenseWrapper area="chat"><SweetDreamChat /></SuspenseWrapper>} />
         <Route path="/chat/aurora" element={<SuspenseWrapper area="chat"><AuroraChat /></SuspenseWrapper>} />

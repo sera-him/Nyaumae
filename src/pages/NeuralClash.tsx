@@ -10,6 +10,9 @@ import {
 import './NeuralClash.css';
 import { confirmAction } from '@/lib/confirmAction';
 import '@/styles/playground-lab.css';
+import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
+import { chooseClashTurn } from '@/game/neuralClash/ai';
+import { DEFAULT_AI_DIFFICULTY, aiDifficultyName, type AiDifficultyLevel } from '@/game/ai/difficulty';
 
 const OWNER_COLOR: Record<Owner, string> = {
   neutral: '#8390a3', blue: '#4dc7ff', red: '#ff557d', dead: '#343a46',
@@ -201,11 +204,33 @@ function RuleBook({ onClose }: { onClose: () => void }) {
 export default function NeuralClash() {
   const [game, setGame] = useState(() => createGame());
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [opponent, setOpponent] = useState<'human' | 'ai'>('ai');
+  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
+  const aiSide: Side = 'red';
+  const aiTurn = opponent === 'ai' && game.phase === 'actions' && game.active === aiSide;
   const selectedNode = game.selected === null ? null : game.map.nodes[game.selected];
   const selectedPreview = selectedNode ? previewNode(game, selectedNode.id) : null;
   const selectedDegree = selectedNode ? nodeDegreeSummary(game.map, selectedNode.id) : null;
 
+  // 红方 AI：一次规划完当前回合，再把局面交还给玩家/脉冲。
+  useEffect(() => {
+    if (!aiTurn) return undefined;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      setGame((current) => {
+        if (current.phase !== 'actions' || current.active !== aiSide) return current;
+        return chooseClashTurn(current, aiSide, aiLevel);
+      });
+    }, 760);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [aiTurn, aiLevel, game.round]);
+
   const onNodeClick = (id: number) => {
+    if (aiTurn) return;
     setGame((current) => {
       if (current.phase !== 'actions' || !current.active || current.mode === 'inspect') return { ...current, selected: id };
       if (current.mode === 'reverse') return applyAction({ ...current, selected: id }, id);
@@ -217,6 +242,7 @@ export default function NeuralClash() {
   };
 
   const nextStep = () => {
+    if (aiTurn) return;
     if (game.phase === 'pulse-ready') setGame(resolvePulse);
     else if (game.phase === 'final-ready') setGame(resolveFinalPulse);
     else if (game.phase === 'actions') setGame(endAction);
@@ -246,15 +272,46 @@ export default function NeuralClash() {
 
       <div className="nc-layout">
         <aside className="nc-panel nc-command">
+          <div className="nc-ai-setup" style={{ borderBottom: '1px solid rgba(255,255,255,.08)', paddingBottom: 12, marginBottom: 12 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 8 }}>
+              <span style={{ fontSize: 11, color: 'rgba(255,255,255,.55)', letterSpacing: '.08em' }}>{L("对手")}</span>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button
+                  type="button"
+                  onClick={() => setOpponent('ai')}
+                  className={opponent === 'ai' ? 'active' : ''}
+                  style={{ padding: '5px 9px', borderRadius: 6, fontSize: 11, border: '1px solid rgba(255,255,255,.14)', background: opponent === 'ai' ? 'rgba(120,80,255,.28)' : 'rgba(255,255,255,.04)', color: opponent === 'ai' ? '#c9b6ff' : 'rgba(255,255,255,.65)' }}
+                >
+                  {L("人机")}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOpponent('human')}
+                  className={opponent === 'human' ? 'active' : ''}
+                  style={{ padding: '5px 9px', borderRadius: 6, fontSize: 11, border: '1px solid rgba(255,255,255,.14)', background: opponent === 'human' ? 'rgba(77,199,255,.18)' : 'rgba(255,255,255,.04)', color: opponent === 'human' ? '#9fe0ff' : 'rgba(255,255,255,.65)' }}
+                >
+                  {L("双人")}
+                </button>
+              </div>
+            </div>
+            {opponent === 'ai' && (
+              <>
+                <AiDifficultyPicker value={aiLevel} onChange={setAiLevel} label="AI 难度" compact showDescription={false} />
+                <p style={{ marginTop: 6, fontSize: 10, lineHeight: 1.5, color: 'rgba(255,255,255,.4)' }}>
+                  {L("你执蓝，AI 执红")}{aiTurn ? ` · ${L("AI 正在部署")}（${aiDifficultyName(aiLevel)}）` : ''}
+                </p>
+              </>
+            )}
+          </div>
           <div className={`nc-turn-card ${game.active ?? 'neutral'}`}>
-            <small>{L("当前阶段")}</small><strong>{game.phase === 'actions' ? `${sideName(game.active)}行动` : game.phase === 'pulse-ready' ? '神经脉冲' : game.phase === 'final-ready' ? '终局脉冲' : '对局结束'}</strong>
+            <small>{L("当前阶段")}</small><strong>{aiTurn ? `${L("红方 AI")} · ${aiDifficultyName(aiLevel)}` : game.phase === 'actions' ? `${sideName(game.active)}行动` : game.phase === 'pulse-ready' ? '神经脉冲' : game.phase === 'final-ready' ? '终局脉冲' : '对局结束'}</strong>
             {game.active && <div className="nc-ap">{[0, 1, 2].map((index) => <i key={index} className={index < game.ap[game.active!] ? 'filled' : ''} />)}<span>{game.ap[game.active]} AP</span></div>}
           </div>
           <div className="nc-section-label"><span>{L("行动协议")}</span><small>{game.phase === 'actions' ? MODE_COPY[game.mode].hint : '查看票数预测后释放脉冲。'}</small></div>
           <div className="nc-action-grid">
-            {actionButtons.map(({ mode, icon: Icon, disabled }) => <button key={mode} className={game.mode === mode ? 'active' : ''} disabled={disabled || game.phase !== 'actions'} onClick={() => setGame((current) => ({ ...current, mode, selected: null }))}><Icon size={18} /><span>{MODE_COPY[mode].title}</span></button>)}
+            {actionButtons.map(({ mode, icon: Icon, disabled }) => <button key={mode} className={game.mode === mode ? 'active' : ''} disabled={disabled || aiTurn || game.phase !== 'actions'} onClick={() => setGame((current) => ({ ...current, mode, selected: null }))}><Icon size={18} /><span>{MODE_COPY[mode].title}</span></button>)}
           </div>
-          <button className={`nc-primary ${game.phase !== 'actions' ? 'pulse' : ''}`} onClick={nextStep} disabled={game.phase === 'finished'}>
+          <button className={`nc-primary ${game.phase !== 'actions' ? 'pulse' : ''}`} onClick={nextStep} disabled={game.phase === 'finished' || aiTurn}>
             {game.phase === 'actions' ? <><Flag size={18} />{L("结束本方行动")}</> : game.phase === 'pulse-ready' ? <><Activity size={19} />{L("释放第")}{game.round}{L("轮脉冲")}</> : game.phase === 'final-ready' ? <><Sparkles size={19} />{L("释放终局脉冲")}</> : <><Shield size={19} />{L("对局已结束")}</>}
           </button>
           <div className="nc-log"><div className="nc-section-label"><span>{L("脉冲记录")}</span></div>{game.log.map((entry, index) => <p key={`${entry}-${index}`} className={index === 0 ? 'latest' : ''}><i />{entry}</p>)}</div>
@@ -266,7 +323,7 @@ export default function NeuralClash() {
             <div className="nc-network-counts"><span><b>200</b> {L("强化")}</span><span><b>466</b> {L("普通")}</span><span><b>10</b> {L("神经核")}</span></div>
           </div>
           <NeuralCanvas game={game} onNodeClick={onNodeClick} />
-          <div className="nc-tactical-hint"><Swords size={15} /><span>{game.mode === 'inspect' ? '选择节点聚焦一跳战场；双色环表示争议，断裂环表示将在本轮死亡。' : MODE_COPY[game.mode].hint}</span></div>
+          <div className="nc-tactical-hint"><Swords size={15} /><span>{aiTurn ? `${L("红方 AI 正在计算行动")} · ${aiDifficultyName(aiLevel)}` : game.mode === 'inspect' ? '选择节点聚焦一跳战场；双色环表示争议，断裂环表示将在本轮死亡。' : MODE_COPY[game.mode].hint}</span></div>
         </section>
 
         <aside className="nc-panel nc-inspector">

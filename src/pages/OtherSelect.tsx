@@ -3,7 +3,7 @@ import { L } from '@/lib/translations/manual';
 import { getLocale } from '@/lib/i18n';
 
 import {
-  ArrowRight, ArrowUpRight, BarChart3, BrainCircuit, Search, ShieldCheck,
+  ArrowRight, ArrowUpRight, BarChart3, BrainCircuit, Gamepad2, MessageCircle, Orbit, Search, ShieldCheck,
 } from 'lucide-react';
 import { Link } from 'react-router';
 import './OtherSelect.css';
@@ -23,7 +23,7 @@ const OTHER_TOOLS = [
     id: 'nctb',
     name: 'NCTB 认知实验室',
     code: 'COGNITION LAB / 02',
-    description: '十个维度、五十道题，一套可中断、可恢复、可解释的本地能力探索闭环。',
+    description: '十个维度、八十道题，一套可中断、可恢复、可解释的本地能力探索闭环。',
     to: '/nctb',
     icon: BrainCircuit,
     preview: 'linear-gradient(145deg, #f0edff 0%, #e6e0ff 55%, #fdf0ff 100%)',
@@ -48,13 +48,19 @@ const OTHER_TOOLS_EN: Record<string, { name: string; description: string }> = {
   },
   nctb: {
     name: 'NCTB Cognition Lab',
-    description: 'Ten dimensions, fifty questions — an interruptible, resumable, explainable local ability-exploration loop.',
+    description: 'Ten dimensions, eighty questions — an interruptible, resumable, explainable local ability-exploration loop.',
   },
   analytics: {
     name: 'Data Statistics',
     description: 'Turn the paths you walked, the time you stayed and the clues you searched into a local observatory report you can archive and restore.',
   },
 };
+
+const INTERACTIVE_LINKS = [
+  { id: 'playground', to: '/playground', icon: Gamepad2, name: '游戏与规则', nameEn: 'Games & Rules', description: '站内游戏、Scratch 项目与规则目录，可按名称或简介筛选。', descriptionEn: 'Browse in-site games, Scratch projects and rules by name or description.' },
+  { id: 'chat', to: '/chat', icon: MessageCircle, name: 'AI 对话', nameEn: 'AI Chat', description: '选择视觉主题，查看当前模型配置并继续共享对话。', descriptionEn: 'Choose a visual theme, review the saved model configuration and continue shared conversations.' },
+  { id: 'open-world', to: '/open-world', icon: Orbit, name: '三维开放世界', nameEn: '3D Open World', description: '进入已有的三维场景，从空间中的入口继续探索。', descriptionEn: 'Enter the existing 3D scene and continue through its spatial entrances.' },
+] as const;
 
 export default function OtherSelect() {
   const _en = getLocale() === 'en';
@@ -110,6 +116,16 @@ export default function OtherSelect() {
             {L("打开全站搜索")}<ArrowUpRight />
           </Link>
         </div>
+
+        <section className="other-select-related" aria-labelledby="other-select-related-title">
+          <header><p className="aurora-eyebrow">MORE WAYS TO EXPLORE</p><h2 id="other-select-related-title">{L("不止这三个工具")}</h2><span>{L("游戏、对话和三维世界也可以直接从这里进入。")}</span></header>
+          <div>
+            {INTERACTIVE_LINKS.map((item) => {
+              const Icon = item.icon;
+              return <Link key={item.id} to={item.to}><Icon /><span><strong>{_en ? item.nameEn : item.name}</strong><small>{_en ? item.descriptionEn : item.description}</small></span><ArrowUpRight /></Link>;
+            })}
+          </div>
+        </section>
 
         <footer className="other-select-foot">
           <Search /><span>{L("按 / 随时打开全站搜索")}</span><ShieldCheck /><span>{L("从顶部导航「其他」也可以随时回到这里")}</span>

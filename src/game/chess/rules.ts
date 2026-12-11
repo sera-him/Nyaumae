@@ -60,6 +60,9 @@ export function applyPoisonFilter(
     if (poisonCount >= 1) return '8方向最多2格';
   }
 
+  // G: 1-4 级失去猫能力，只能像王走 8 方向 1 格
+  if (type === 'G' && poisonCount >= 1) return '失去猫能力，只能像王走8方向1格';
+
   // T/Y/L/A: 1-3免疫, 4-6 各自失去面板写明的技能
   if (type === 'T' && poisonCount >= 4) return '不能捕鼠';
   if (type === 'Y' && poisonCount >= 4) return '恐惧失效';
@@ -285,8 +288,7 @@ export function filterWhaleZones(
   // 获取所有巨鲸的排斥区（含己方和敌方）
   const allZones = getWhaleZones(board);
   return moves.filter(m => {
-    // 吃子时允许进入巨鲸区域
-    if (m.isCapture) return true;
+    // 其他棋子一律不能进入巨鲸周围 8 格，吃子也不例外
     if (allZones.has(`${m.to.row},${m.to.col}`)) {
       return false;
     }
@@ -328,8 +330,9 @@ export function filterOstrichDanger(
   board: Board,
   player: Player,
   moves: { to: Position; isCapture: boolean }[],
+  poisonMap?: Record<string, number>,
 ): { to: Position; isCapture: boolean }[] {
-  const enemyRange = getAttackRange(board, opponent(player));
+  const enemyRange = getAttackRange(board, opponent(player), poisonMap);
   return moves.filter(m => !enemyRange.has(`${m.to.row},${m.to.col}`));
 }
 

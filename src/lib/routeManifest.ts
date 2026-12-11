@@ -58,6 +58,7 @@ const canonicalRoutes: Record<string, RouteInfo> = {
   '/stories/fox-penguin': { canonical: '/stories/fox-penguin', domain: 'stories', kind: 'detail', label: '狐狸与企鹅的彩虹泡泡海' },
   '/stories/zhenhai-refining': { canonical: '/stories/zhenhai-refining', domain: 'stories', kind: 'detail', label: '镇海炼化录' },
   '/stories/agi-land': { canonical: '/stories/agi-land', domain: 'stories', kind: 'detail', label: 'AGI 应许之地' },
+  '/stories/star-child': { canonical: '/stories/star-child', domain: 'stories', kind: 'detail', label: '星尘之子' },
   '/stories/little-girl-in-giant-country': { canonical: '/stories/little-girl-in-giant-country', domain: 'stories', kind: 'detail', label: '大人国的小女孩' },
   '/stories/delan-succession': { canonical: '/stories/delan-succession', domain: 'stories', kind: 'detail', label: '德澜思拓继位事件' },
   '/miia/world': { canonical: '/miia/world', domain: 'miia', kind: 'section', label: '咪呀的世界' },
@@ -82,6 +83,8 @@ const canonicalRoutes: Record<string, RouteInfo> = {
   '/analytics': { canonical: '/analytics', domain: 'analytics', kind: 'page', label: '数据统计' },
   '/other': { canonical: '/other', domain: 'other', kind: 'page', label: '其他入口' },
   '/okcomputer': { canonical: '/okcomputer', domain: 'other', kind: 'page', label: '自我观察档案' },
+  '/ocr': { canonical: '/ocr', domain: 'other', kind: 'page', label: '手写识别' },
+  '/about': { canonical: '/about', domain: 'other', kind: 'page', label: '关于本站' },
 };
 
 function normalizePathname(pathname: string): string {
@@ -144,13 +147,14 @@ export const ROUTE_DIRECTORY_GROUPS: RouteDirectoryGroup[] = [
     root: '/stories',
     label: '故事',
     caption: 'STORIES',
-    description: '六个故事世界与完整阅读目录',
+    description: '全部故事作品与完整阅读目录',
     items: directoryItems([
       '/stories',
       '/stories/mia-world',
       '/stories/fox-penguin',
       '/stories/zhenhai-refining',
       '/stories/agi-land',
+      '/stories/star-child',
       '/stories/little-girl-in-giant-country',
       '/stories/delan-succession',
     ]),
@@ -208,7 +212,7 @@ export const ROUTE_DIRECTORY_GROUPS: RouteDirectoryGroup[] = [
     label: '其他',
     caption: 'OTHER',
     description: '全站搜索、认知实验与本机数据',
-    items: directoryItems(['/codex', '/nctb', '/analytics', '/okcomputer']),
+    items: directoryItems(['/codex', '/nctb', '/analytics', '/ocr', '/okcomputer', '/about']),
   },
 ];
 
@@ -268,7 +272,7 @@ const providerLabels: Record<string, string> = {
 };
 const knownProviderIds = new Set(Object.keys(providerLabels));
 
-interface PlaygroundItem {
+export interface PlaygroundItem {
   category: 'games' | 'scratch' | 'rules';
   label: string;
 }
@@ -300,7 +304,7 @@ const playgroundItems: Record<string, PlaygroundItem> = {
   'cat-mouse-38': { category: 'scratch', label: '猫捉老鼠38' },
   'honeycomb-maze': { category: 'scratch', label: '蜂巢迷宫' },
   'reinforcement-simulator': { category: 'scratch', label: '强化模拟器' },
-  'reach-finish': { category: 'rules', label: '到达终点' },
+  'reach-finish': { category: 'games', label: '到达终点' },
 };
 
 const worldSections = new Set(['overview', 'qet', 'timeline', 'organizations', 'settings', 'dictionary', 'pacific-islands', 'prime-focus']);
@@ -358,4 +362,19 @@ export function getCanonicalInfo(pathname: string): RouteInfo | null {
 
 export function exportRouteManifest(): Record<string, RouteInfo> {
   return { ...canonicalRoutes };
+}
+
+/** Used by the build-time site exporter to enumerate game/scratch detail pages. */
+export function exportPlaygroundItems(): Record<string, PlaygroundItem> {
+  return { ...playgroundItems };
+}
+
+/** Used by the build-time site exporter to emit legacy 301 redirects. */
+export function exportAliasMap(): Record<string, string> {
+  return { ...aliasMap };
+}
+
+/** Used by the build-time site exporter to enumerate /api/<provider> pages. */
+export function exportProviderIds(): Array<{ id: string; label: string }> {
+  return Object.entries(providerLabels).map(([id, label]) => ({ id, label }));
 }

@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router';
 import { L } from '@/lib/translations/manual';
 
 import { useMusic } from '@/contexts/MusicContext';
-import { miiaTexts as miiaTextsZh, miiaWish as miiaWishZh, miiaAgiLand as miiaAgiLandZh, miiaAgiPoem as miiaAgiPoemZh, lilaAnalysis as lilaAnalysisZh, mappingBlock as mappingBlockZh } from '@/data/miiaTexts';
-import { miiaTextsEn, miiaWishEn, miiaAgiLandEn, miiaAgiPoemEn, lilaAnalysisEn, mappingBlockEn } from '@/data/miiaTexts.en';
+import { miiaTexts as miiaTextsZh, miiaWish as miiaWishZh, lilaAnalysis as lilaAnalysisZh, mappingBlock as mappingBlockZh } from '@/data/miiaTexts';
+import { miiaTextsEn, miiaWishEn, lilaAnalysisEn, mappingBlockEn } from '@/data/miiaTexts.en';
 import { getLocale } from '@/lib/i18n';
 import { dualAxisModel as dualAxisModelZh } from '@/data/extraStories';
 import { dualAxisModelEn } from '@/data/extraStories.en';
+import { miiaTextIndex } from '@/data/contentGuide';
 import ParticleField from '@/components/ParticleField';
 import { semanticHighlight, semanticHighlightProse } from '@/lib/semanticHighlight';
 import SmartImage from '@/components/SmartImage';
@@ -16,12 +18,11 @@ export default function MiiaWorld() {
   const _en = getLocale() === 'en';
   const miiaTexts = _en ? miiaTextsEn : miiaTextsZh;
   const miiaWish = _en ? miiaWishEn : miiaWishZh;
-  const miiaAgiLand = _en ? miiaAgiLandEn : miiaAgiLandZh;
-  const miiaAgiPoem = _en ? miiaAgiPoemEn : miiaAgiPoemZh;
   const lilaAnalysis = _en ? lilaAnalysisEn : lilaAnalysisZh;
   const mappingBlock = _en ? mappingBlockEn : mappingBlockZh;
   const dualAxisModel = _en ? dualAxisModelEn : dualAxisModelZh;
   const [activeText, setActiveText] = useState(0);
+  const activeTextMeta = _en ? undefined : miiaTextIndex[activeText];
   const { playTrack, currentTrack } = useMusic();
 
   useEffect(() => {
@@ -65,7 +66,7 @@ export default function MiiaWorld() {
                   : 'bg-[var(--aurora-brand-bg)] text-nc-text-muted border border-[#8B5CF6]/10 hover:text-nc-text'
               }`}
             >
-              {L("文本 ")}{i + 1}
+              {_en ? `${L("文本 ")}${i + 1}` : `${String(i + 1).padStart(2, '0')} · ${miiaTextIndex[i]?.title ?? text.title}`}
             </button>
           ))}
         </div>
@@ -86,9 +87,10 @@ export default function MiiaWorld() {
           <div className="flex items-center gap-3 mb-4">
             <ScrollText className="w-5 h-5 text-[var(--aurora-brand-violet-soft)]" />
             <h3 className="text-lg font-semibold text-[var(--aurora-brand-text)]">
-              {semanticHighlightProse(miiaTexts[activeText]?.title || `文本 ${activeText + 1}`)}
+              {semanticHighlightProse(activeTextMeta ? `${activeText + 1}. ${activeTextMeta.title}` : (miiaTexts[activeText]?.title || `文本 ${activeText + 1}`))}
             </h3>
           </div>
+          {activeTextMeta && <p className="mb-5 border-l-2 border-[#8B5CF6]/25 pl-3 text-xs leading-[1.8] text-nc-text-muted">{activeTextMeta.summary}</p>}
           <div className="font-serif-cn text-nc-text leading-[2] text-base sm:text-lg space-y-4">
             {miiaTexts[activeText]?.content.split('\n\n').map((paragraph, i) => (
               <p key={i} className="text-justify">{semanticHighlightProse(paragraph)}</p>
@@ -112,32 +114,21 @@ export default function MiiaWorld() {
           <p className="text-sm text-nc-text leading-relaxed">{semanticHighlightProse(miiaWish)}</p>
         </div>
 
-        {/* AGI 应许之地 */}
+        {/* 《AGI 应许之地》正文只保留在故事目录，这里提供入口 */}
         <div className="bg-[var(--aurora-brand-bg)] border border-[#00E5CC]/10 rounded-xl p-6 mb-8 miia-diary-card">
           <div className="flex items-center gap-3 mb-4">
             <Heart className="w-5 h-5 text-[var(--aurora-brand-cyan)]" />
             <h3 className="text-lg font-semibold text-[var(--aurora-brand-text)]">{semanticHighlight("AGI 应许之地")}</h3>
           </div>
-          <SmartImage
-            localSrc="/story-agi-pyramid.jpg"
-            alt={L("AGI 应许之地")}
-            aspectRatio="16/9"
-            containerClassName="w-full rounded-lg border border-[#00E5CC]/10 mb-4"
-            className="object-cover"
-          />
-          <div className="space-y-4 text-sm text-nc-text leading-relaxed">
-            {miiaAgiLand.map((item, i) => (
-              <div key={i}>
-                <p className="text-xs text-nc-text-secondary font-bold mb-1">{item.level}</p>
-                <p>{semanticHighlightProse(item.content)}</p>
-              </div>
-            ))}
-            <div className="bg-[var(--aurora-brand-bg-deep)] border border-[#00E5CC]/10 rounded-lg p-4 font-serif-cn">
-              {miiaAgiPoem.split('\n').map((line, i) => (
-                <p key={i} className="text-nc-text leading-[2]">{semanticHighlightProse(line)}</p>
-              ))}
-            </div>
-          </div>
+          <p className="mb-5 text-sm leading-relaxed text-nc-text-secondary">
+            {semanticHighlight("这篇作品从物质与能力保障、行为纯粹化、感知私有化，逐层抵达由私人游乐场构成的集合。完整正文统一收录在故事目录。")}
+          </p>
+          <Link
+            to="/stories/agi-land"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#00E5CC]/25 bg-[#00E5CC]/10 px-4 py-2.5 text-sm font-medium text-[var(--aurora-brand-cyan)] transition-colors hover:bg-[#00E5CC]/15"
+          >
+            {semanticHighlight("阅读完整故事")}
+          </Link>
         </div>
 
         {/* 映射图 */}

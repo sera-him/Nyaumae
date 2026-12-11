@@ -3,7 +3,7 @@ import { L } from '@/lib/translations/manual';
 
 import { motion } from 'framer-motion';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import { chessPieces, chessSpecialRules } from '@/data/chess';
+import { chessPieces, chessSpecialRules, chessStartingCounts, chessStartingTotal } from '@/data/chess';
 import { chessPieceTiers, chessDiamondWarning } from '@/data/fragments';
 import { Swords, ScrollText, Gem, Shield, AlertTriangle } from 'lucide-react';
 import { fullColorizeMultiline, pieceTierColorMap } from '@/lib/highlightUtils';
@@ -78,19 +78,33 @@ export default function ChessRules() {
             animate={{ opacity: 1, y: 0 }}
             className="bg-nc-bg-secondary border border-nc-violet/10 rounded-xl overflow-hidden"
           >
+            {/* 开局阵容：按布局实际统计，每方 N 枚 */}
+            <p className="px-3 sm:px-4 py-3 text-xs text-nc-text-secondary border-b border-nc-violet/10">
+              <span className="font-semibold text-nc-text">{L("每方开局")} {chessStartingTotal} {L("枚")}：</span>
+              {chessPieces.filter(p => (chessStartingCounts[p.letter] || 0) > 0).map(p => (
+                <span key={p.letter} className="mr-2 whitespace-nowrap">
+                  <span className={pieceTierColorMap[p.name] || 'text-nc-text'}>{p.name}</span>
+                  <span className="text-nc-text-muted">×{chessStartingCounts[p.letter]}</span>
+                </span>
+              ))}
+              <span className="block mt-1 text-nc-text-muted">{L("— 表示开局没有该棋子，只能通过升变、变身、部署或自爆获得")}</span>
+            </p>
             <div className="overflow-x-auto">
               <table className="min-w-[640px] w-full text-sm">
                 <thead>
                   <tr className="border-b border-nc-violet/10">
                     <th className="text-left px-3 sm:px-4 py-3 text-nc-text-muted font-medium">{L("字母")}</th>
                     <th className="text-left px-3 sm:px-4 py-3 text-nc-text-muted font-medium">{L("名称")}</th>
+                    <th className="text-left px-3 sm:px-4 py-3 text-nc-text-muted font-medium">{L("开局")}</th>
                     <th className="text-left px-3 sm:px-4 py-3 text-nc-text-muted font-medium">{L("移动")}</th>
                     <th className="text-left px-3 sm:px-4 py-3 text-nc-text-muted font-medium">{L("吃子")}</th>
                     <th className="text-left px-3 sm:px-4 py-3 text-nc-text-muted font-medium">{L("备注")}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {chessPieces.map((piece, idx) => (
+                  {chessPieces.map((piece, idx) => {
+                    const startCount = chessStartingCounts[piece.letter] || 0;
+                    return (
                     <tr
                       key={piece.letter}
                       className={`border-b border-nc-violet/5 hover:bg-nc-bg-tertiary/50 transition-colors ${
@@ -103,6 +117,11 @@ export default function ChessRules() {
                         </span>
                       </td>
                       <td className={`px-3 sm:px-4 py-3 font-medium ${pieceTierColorMap[piece.name] || 'text-nc-text'}`}>{piece.name}</td>
+                      <td className="px-3 sm:px-4 py-3 text-xs whitespace-nowrap">
+                        {startCount > 0
+                          ? <span className="font-mono font-bold text-nc-gold">×{startCount}</span>
+                          : <span className="text-nc-text-muted" title={L("仅升变、变身、部署或自爆获得")}>—</span>}
+                      </td>
                       <td className="px-3 sm:px-4 py-3 text-nc-text-secondary text-xs max-w-[200px]">
                         <span className="text-nc-violet">{piece.move}</span>
                       </td>
@@ -113,7 +132,8 @@ export default function ChessRules() {
                         {piece.notes ? fullColorizeMultiline(piece.notes) : <span className="text-nc-text-muted">-</span>}
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -212,6 +232,7 @@ export default function ChessRules() {
                 'border-l-nc-rose',
                 'border-l-nc-gold',
                 'border-l-green-400',
+                'border-l-fuchsia-400',
               ];
               const titleColors = [
                 'text-nc-cyan',
@@ -219,6 +240,7 @@ export default function ChessRules() {
                 'text-nc-rose',
                 'text-nc-gold',
                 'text-green-400',
+                'text-fuchsia-400',
               ];
               const borderColor = borderColors[i % borderColors.length];
               const titleColor = titleColors[i % titleColors.length];

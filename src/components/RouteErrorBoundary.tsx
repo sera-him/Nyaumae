@@ -26,11 +26,15 @@ interface BoundaryProps {
   children: ReactNode;
 }
 
+interface AreaBoundaryProps extends BoundaryProps {
+  navigationKey: string;
+}
+
 interface BoundaryState {
   error: Error | null;
 }
 
-class AreaBoundary extends Component<BoundaryProps, BoundaryState> {
+class AreaBoundary extends Component<AreaBoundaryProps, BoundaryState> {
   state: BoundaryState = { error: null };
 
   static getDerivedStateFromError(error: Error): BoundaryState {
@@ -39,6 +43,15 @@ class AreaBoundary extends Component<BoundaryProps, BoundaryState> {
 
   componentDidCatch(error: Error): void {
     if (isAsyncModuleLoadError(error)) attemptAsyncModuleRecovery();
+  }
+
+  componentDidUpdate(previousProps: AreaBoundaryProps): void {
+    // Query-only navigation must not remount an otherwise healthy page: it
+    // would lose focus, local component state and in-progress IME composition.
+    // If the boundary is already showing an error, navigation still retries it.
+    if (this.state.error && previousProps.navigationKey !== this.props.navigationKey) {
+      this.setState({ error: null });
+    }
   }
 
   private retry = () => this.setState({ error: null });
@@ -80,7 +93,11 @@ class AreaBoundary extends Component<BoundaryProps, BoundaryState> {
 export default function RouteErrorBoundary({ area, children }: BoundaryProps) {
   const location = useLocation();
   return (
-    <AreaBoundary area={area} key={`${area}:${location.pathname}:${location.search}`}>
+    <AreaBoundary
+      area={area}
+      navigationKey={`${location.pathname}:${location.search}`}
+      key={`${area}:${location.pathname}`}
+    >
       {children}
     </AreaBoundary>
   );

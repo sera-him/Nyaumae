@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { L } from '@/lib/translations/manual';
 import { useLocale } from '@/hooks/useLocale';
 
@@ -24,6 +24,9 @@ import {
 import './FractalEcho.css';
 import { confirmAction } from '@/lib/confirmAction';
 import ResponsiveImage, { READER_IMAGE_WIDTHS } from '@/components/ResponsiveImage';
+import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
+import { chooseEchoAiCoordinate } from '@/game/recursiveEcho/ai';
+import { DEFAULT_AI_DIFFICULTY, type AiDifficultyLevel } from '@/game/ai/difficulty';
 
 type Player = 'blue' | 'orange';
 type Actor = Exclude<EchoColor, 'empty'>;
@@ -248,6 +251,8 @@ export default function FractalEcho() {
   const [session, setSession] = useState<GameSession>(() => createSession(0));
   const [selected, setSelected] = useState(4);
   const [showRules, setShowRules] = useState(true);
+  const [opponent, setOpponent] = useState<'human' | 'ai'>('ai');
+  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
   const _en = useLocale() === 'en';
 
   const modeOption = MODES.find((option) => option.id === mode) ?? MODES[2];
@@ -282,25 +287,56 @@ export default function FractalEcho() {
     restart(nextMoves);
   };
 
-  const applyAction = () => {
-    if (finished) return;
-    const actor = currentPlayer;
-    const nextRoot = broadcast(session.root, selected, actor, session.store);
+  const advanceSession = (current: GameSession, coordinate: number, actor: Player): GameSession => {
+    if (current.turn >= modeOption.turns) return current;
+    if (actionPlayer(current.turn) !== actor) return current;
+    const nextRoot = broadcast(current.root, coordinate, actor, current.store);
     const nextStats = analyzeBoard(nextRoot);
     const entry: ActionLog = {
-      turn: session.turn + 1,
+      turn: current.turn + 1,
       actor,
-      coordinate: selected,
+      coordinate,
       boardCount: nextStats.boardCount,
-      detail: reactionDetail(targets, actor, _en),
+      detail: reactionDetail(getTargetStats(current.root, coordinate), actor, _en),
     };
-    setSession((current) => ({
+    return {
       ...current,
       root: nextRoot,
       turn: current.turn + 1,
       log: [entry, ...current.log].slice(0, 5),
-    }));
+    };
   };
+
+  const applyActionAt = (coordinate: number, actor: Player) => {
+    setSession((current) => advanceSession(current, coordinate, actor));
+  };
+
+  const applyAction = () => {
+    if (finished) return;
+    applyActionAt(selected, currentPlayer);
+  };
+
+  const aiTurn = opponent === 'ai' && !finished && currentPlayer === 'orange';
+
+  useEffect(() => {
+    if (!aiTurn) return undefined;
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      if (cancelled) return;
+      setSession((current) => {
+        if (current.turn >= modeOption.turns) return current;
+        if (actionPlayer(current.turn) !== 'orange') return current;
+        const choice = chooseEchoAiCoordinate(current.root, 'orange', aiLevel, current.store);
+        return advanceSession(current, choice.coordinate, 'orange');
+      });
+    }, 620);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+    // advanceSession depends on the current mode/locale only; root/turn drive the timer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aiTurn, aiLevel, session.turn, session.root, modeOption.turns]);
 
   const selectedChild = selectedCell?.kind === 'board' ? selectedCell.board : null;
   const selectionText = selectedCell ? cellDescription(selectedCell, _en) : (_en ? 'Empty cell' : '空格');
@@ -345,6 +381,51 @@ export default function FractalEcho() {
             ))}
           </div>
         </div>
+        <div className="re-setup-block">
+          <span className="re-setup-label">{L("对手")}</span>
+          <div className="re-mode-list">
+            <button
+              type="button"
+              className={opponent === 'ai' ? 'is-active' : ''}
+              onClick={() => {
+                if (opponent === 'ai' || !confirmRestart()) return;
+                setOpponent('ai');
+                setSession(createSession(aiMoves));
+                setSelected(4);
+              }}
+              aria-pressed={opponent === 'ai'}
+            >
+              <strong>{L("人机对战")}</strong>
+              <small>{_en ? 'You are Blue; the AI is Orange' : '你执蓝，AI 执橙'}</small>
+            </button>
+            <button
+              type="button"
+              className={opponent === 'human' ? 'is-active' : ''}
+              onClick={() => {
+                if (opponent === 'human' || !confirmRestart()) return;
+                setOpponent('human');
+                setSession(createSession(aiMoves));
+                setSelected(4);
+              }}
+              aria-pressed={opponent === 'human'}
+            >
+              <strong>{L("双人同屏")}</strong>
+              <small>{_en ? 'Both sides by players' : '蓝橙双方都由玩家操作'}</small>
+            </button>
+          </div>
+        </div>
+        {opponent === 'ai' && (
+          <div className="re-setup-block re-ai-level-block">
+            <AiDifficultyPicker
+              value={aiLevel}
+              onChange={setAiLevel}
+              en={_en}
+              label="AI 难度"
+              showDescription
+              compact
+            />
+          </div>
+        )}
         <label className="re-ai-select">
           <span className="re-setup-label">{L("开局 AI 地形")}</span>
           <select value={aiMoves} onChange={(event) => changeAiMoves(Number(event.target.value))}>
@@ -397,7 +478,7 @@ export default function FractalEcho() {
             <div><span className="re-eyebrow">ROOT BOARD · 3×3</span><h3>{L("选择一个坐标")}</h3></div>
             <div className="re-turn-counter"><span>{L("第")}</span><strong>{Math.min(session.turn + 1, modeOption.turns)}</strong><span>/ {modeOption.turns}</span></div>
           </div>
-          <RootBoard root={session.root} selected={selected} onSelect={setSelected} disabled={finished} en={_en} />
+          <RootBoard root={session.root} selected={selected} onSelect={setSelected} disabled={finished || aiTurn} en={_en} />
           <div className="re-board-legend">
             <span className="re-legend-blue">{L("蓝")}</span><span className="re-legend-orange">{L("橙")}</span><span className="re-legend-ai">{L("AI 地形")}</span><span className="re-legend-child">{L("↗ 子盘")}</span><span>{L("白框 = 当前坐标")}</span>
           </div>
@@ -406,8 +487,8 @@ export default function FractalEcho() {
 
         <aside className="re-inspector">
           <div className="re-turn-card" style={{ '--turn-color': PLAYER_COLORS[currentPlayer] } as React.CSSProperties}>
-            <div className="re-turn-top"><span>{L("当前行动方")}</span><strong>{finished ? (_en ? 'Finished' : '已结束') : currentPlayer === 'blue' ? (_en ? 'Blue' : '蓝方') : (_en ? 'Orange' : '橙方')}</strong></div>
-            <h3>{finished ? (_en ? 'Broadcast sequence complete' : '广播序列完成') : _en ? `Turn ${session.turn + 1}: broadcast a coordinate` : `第 ${session.turn + 1} 次：广播一个坐标`}</h3>
+            <div className="re-turn-top"><span>{L("当前行动方")}</span><strong>{finished ? (_en ? 'Finished' : '已结束') : aiTurn ? (_en ? 'AI thinking' : 'AI 思考中') : currentPlayer === 'blue' ? (_en ? 'Blue' : '蓝方') : (_en ? 'Orange' : '橙方')}</strong></div>
+            <h3>{finished ? (_en ? 'Broadcast sequence complete' : '广播序列完成') : aiTurn ? (_en ? 'Orange AI is choosing a coordinate' : '橙方 AI 正在选择坐标') : _en ? `Turn ${session.turn + 1}: broadcast a coordinate` : `第 ${session.turn + 1} 次：广播一个坐标`}</h3>
             <p>{finished ? (_en ? 'The root board and recursive sub-boards have finished final settlement.' : '根盘与递归子盘已经完成最终结算。') : (_en ? 'One choice on the root board lands on the same cell of every existing board at once.' : '根盘上的一次选择，会同时落到所有已存在棋盘的同一格。')}</p>
           </div>
 
@@ -429,8 +510,8 @@ export default function FractalEcho() {
             <p className="re-target-note">{reactionDetail(targets, currentPlayer, _en)}</p>
           </div>
 
-          <button type="button" className="re-broadcast-button" onClick={applyAction} disabled={finished}>
-            <Target size={16} /> {finished ? (_en ? 'This round has ended' : '本局已结束') : (_en ? `Broadcast ${coordinateLabel(selected)}` : `广播 ${coordinateLabel(selected)}`)}<span>{currentPlayer === 'blue' ? (_en ? 'Blue' : '蓝方') : (_en ? 'Orange' : '橙方')}</span>
+          <button type="button" className="re-broadcast-button" onClick={applyAction} disabled={finished || aiTurn}>
+            <Target size={16} /> {finished ? (_en ? 'This round has ended' : '本局已结束') : aiTurn ? (_en ? 'AI is broadcasting…' : 'AI 正在广播…') : (_en ? `Broadcast ${coordinateLabel(selected)}` : `广播 ${coordinateLabel(selected)}`)}<span>{currentPlayer === 'blue' ? (_en ? 'Blue' : '蓝方') : (_en ? 'Orange' : '橙方')}</span>
           </button>
         </aside>
       </div>

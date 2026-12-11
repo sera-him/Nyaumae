@@ -76,10 +76,20 @@ export default function Navigation({ onSearchClick, onSearchIntent }: Navigation
   const activeArea = useMemo(() => primaryItems.find((item) => routeIsActive(location.pathname, item.to, item.paths))?.label ?? L('主页'), [location.pathname, primaryItems]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let frame = 0;
+    const updateScrolled = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 24);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScrolled);
+    };
+    updateScrolled();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   const closeMenu = () => {
@@ -117,8 +127,10 @@ export default function Navigation({ onSearchClick, onSearchIntent }: Navigation
   }, [menuOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
   }, [menuOpen]);
 
   const toggleGroup = (id: string) => setExpandedGroups((current) => {

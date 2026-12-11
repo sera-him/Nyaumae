@@ -17,6 +17,7 @@ import { recordReadingProgress } from '@/lib/readingState';
 import SmartImage from '@/components/SmartImage';
 import { READER_IMAGE_WIDTHS } from '@/components/ResponsiveImage';
 import { useLocale } from '@/hooks/useLocale';
+import { RelatedContentLinks, StoryReaderGuide } from '@/components/StoryGuide';
 import '@/styles/story-themes.css';
 
 function getTabLabel(chapter: StoryChapter, style: ChapterButtonStyle, index: number): string {
@@ -235,6 +236,8 @@ export default function StoryReader() {
           })}
         </div>
 
+        {!isEn && <StoryReaderGuide storyId={story.id} defaultOpen={validIndex === 0} />}
+
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={validIndex}
@@ -290,6 +293,8 @@ export default function StoryReader() {
             </button>
           )}
         </div>
+
+        {!isEn && validIndex === story.chapters.length - 1 && <RelatedContentLinks storyId={story.id} />}
       </div>
     </div>
   );

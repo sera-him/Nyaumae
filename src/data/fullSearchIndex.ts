@@ -1,17 +1,21 @@
 import { characters, zeroChar } from './characters';
+import { foldSearchLigatures } from '@/lib/searchText';
 import { ATTRIBUTE_DEFINITIONS } from '@/game/cityBuilder/model';
 import { extraCharacters } from './extraCharacters';
 import { rawCharacterVideos } from './characterImages';
 import { stories } from './stories';
+import { storyEditorial, worldConcepts } from './contentGuide';
 import { storyText } from './storyText';
 import { storyTextEn } from './storyText.en';
 import { gameHintTexts } from './gameHintTexts';
 import { dictionary, bilingualText } from './dictionary';
-import { poems, extraPoems, miiaStoryFragments, absurdNarrative, tinyWish, primeFocus, fosStory, gaoKaiStory, chapterIndex, wishSection, correctOverdose, xishouStory, revolutionTable, vppRules, iqTests, gaoKaiTableData, jingBeiGouFragment, penPoemFragment, starChildStory, dualAxisModel, sanYiCollegeInfo, theoremFragments, sanCengNationInfo, wageFragment, shengYuQiYueInfo, superIntelligenceRule, gaoKaoVolunteerRule, subwayPricingRule, unifiedRecruitmentRule, agiEmploymentRegulation, openExamRegistrationRule, laborValueTheory, sumoAngleNote, emotionVectorNote, unnecessaryDoorStory, carefreeFairyTales, coldCoreStory, nordicReincarnationStory, dreamEnglishClass, driCultParody, commandTablePuzzle, emojiSequence01, highRiseBuffet, driDrumNarrative, likiHandwriting } from './extraStories';
+import { poems, extraPoems, miiaStoryFragments, absurdNarrative, tinyWish, primeFocus, fosStory, gaoKaiStory, chapterIndex, wishSection, correctOverdose, xishouStory, revolutionTable, vppRules, iqTests, gaoKaiTableData, jingBeiGouFragment, penPoemFragment, dualAxisModel, sanYiCollegeInfo, theoremFragments, sanCengNationInfo, wageFragment, shengYuQiYueInfo, superIntelligenceRule, gaoKaoVolunteerRule, subwayPricingRule, unifiedRecruitmentRule, agiEmploymentRegulation, openExamRegistrationRule, laborValueTheory, sumoAngleNote, emotionVectorNote, unnecessaryDoorStory, carefreeFairyTales, coldCoreStory, nordicReincarnationStory, dreamEnglishClass, driCultParody, commandTablePuzzle, emojiSequence01, highRiseBuffet, driDrumNarrative, likiHandwriting } from './extraStories';
 import { organizations, zhihuaClasses } from './organizations';
 import { timelineEvents } from './timeline';
 import { characterRelations, relationLabels } from './relationships';
-import { chessPieces, chessSpecialRules } from './chess';
+import { chessPieces, chessSpecialRules, chessInitialPositionText } from './chess';
+import { REACH_FINISH_PUBLIC_SEARCH_TEXT, REACH_FINISH_PUBLIC_SEARCH_TEXT_EN } from '@/game/reachFinishEngine';
+import { aboutBoundaries, aboutFacts, aboutSummary } from '@/data/aboutPage';
 import { NCTB_DIMENSIONS } from '@/nctb/catalog';
 import { PEMS_DIMENSIONS } from '@/lib/pemsLModel';
 import { FORMAL_A_V1_QUESTIONS } from '@/nctb/banks/formal-a.v1';
@@ -55,6 +59,9 @@ import {
   cacheHitPuzzleNote, noahWorldScenarioNote, willSpecialChildNote,
   jurisdictionFourRules, falsePainTestNote, ageDigitTitles, cayleyDicksonLedger,
   candyOmegaParadox, concurrencyLocksNote, csLayersNote, modelNameEmojiTable, yinYangFengShuiNote,
+  importanceScoreNote, gloveCharterNote, cityAssetResetNote, ageOptInNote,
+  schoolSeatTradingNote, childLiabilityLayersNote, parentFullResponsibilityNote, hourlyFoodChainNote,
+  superintelligenceSocietyNote,
 } from './worldSettings';
 import {
   mysticSayingNote, mathCoupletNote, lightPunNote, rulesAndCatPoem, catgirlLexicon,
@@ -81,7 +88,7 @@ import {
   f3wCodeLine,
   sheepsFull,
 } from './fragments';
-import { miiaTexts, miiaWish, miiaAgiLand, miiaAgiPoem, lilaAnalysis, mappingBlock } from './miiaTexts';
+import { miiaTexts, miiaWish, lilaAnalysis, mappingBlock } from './miiaTexts';
 import { worldviewStats, regionFsiiiStats, fsiiiRankings, heightWeightModel, worldviewInfo, modelNames } from './worldview';
 import { LAND_ALLOCATION_META, LAND_ALLOCATION_SEARCH_TEXT } from './landAllocationPolicy';
 import { NEURAL_SYSTEMS } from './neuralConnectionPlan';
@@ -106,6 +113,9 @@ import {
   cacheHitPuzzleNoteEn, noahWorldScenarioNoteEn, willSpecialChildNoteEn,
   jurisdictionFourRulesEn, falsePainTestNoteEn, ageDigitTitlesEn, cayleyDicksonLedgerEn,
   candyOmegaParadoxEn, concurrencyLocksNoteEn, csLayersNoteEn, modelNameEmojiTableEn, yinYangFengShuiNoteEn,
+  importanceScoreNoteEn, gloveCharterNoteEn, cityAssetResetNoteEn, ageOptInNoteEn,
+  schoolSeatTradingNoteEn, childLiabilityLayersNoteEn, parentFullResponsibilityNoteEn, hourlyFoodChainNoteEn,
+  superintelligenceSocietyNoteEn,
 } from './worldSettings.en';
 import {
   mysticSayingNoteEn, mathCoupletNoteEn, lightPunNoteEn, rulesAndCatPoemEn, catgirlLexiconEn,
@@ -120,9 +130,9 @@ import {
 import { nyaumae8SearchText } from './nyaumae8';
 import { nyaumae8SearchTextEn } from './nyaumae8.en';
 import {
-  miiaTextsEn, miiaWishEn, miiaAgiLandEn, miiaAgiPoemEn, lilaAnalysisEn, mappingBlockEn,
+  miiaTextsEn, miiaWishEn, lilaAnalysisEn, mappingBlockEn,
 } from './miiaTexts.en';
-import { chessPiecesEn, chessSpecialRulesEn } from './chess.en';
+import { chessPiecesEn, chessSpecialRulesEn, chessInitialPositionTextEn } from './chess.en';
 import {
   skillTicTacToeOverviewEn, probabilityAlgorithmEn, spSystemRulesEn,
   professionsEn, activeSkillsEn, lightningRodSystemEn,
@@ -135,7 +145,7 @@ import {
   poemsEn, extraPoemsEn, miiaStoryFragmentsEn, absurdNarrativeEn, tinyWishEn, primeFocusEn,
   fosStoryEn, gaoKaiStoryEn, chapterIndexEn, wishSectionEn, correctOverdoseEn, xishouStoryEn,
   revolutionTableEn, vppRulesEn, iqTestsEn, gaoKaiTableDataEn, jingBeiGouFragmentEn,
-  penPoemFragmentEn, starChildStoryEn, dualAxisModelEn, sanYiCollegeInfoEn, theoremFragmentsEn,
+  penPoemFragmentEn, dualAxisModelEn, sanYiCollegeInfoEn, theoremFragmentsEn,
   sanCengNationInfoEn, wageFragmentEn, shengYuQiYueInfoEn, superIntelligenceRuleEn,
   gaoKaoVolunteerRuleEn, subwayPricingRuleEn, unifiedRecruitmentRuleEn, agiEmploymentRegulationEn,
   openExamRegistrationRuleEn, laborValueTheoryEn,
@@ -248,7 +258,12 @@ for (const [id, videos] of Object.entries(rawCharacterVideos)) {
 
 for (const story of stories) {
   const chapterText = story.chapters.map((chapter, index) => `第 ${index + 1} 章 ${chapter.title} ${chapter.content}`).join(' ');
-  add(`story_${story.id}`, story.title, `${story.subtitle ?? ''} ${chapterText}`, '故事', '#stories');
+  const editorial = storyEditorial[story.id];
+  const editorialText = editorial ? `${editorial.summary} ${editorial.lengthLabel} ${editorial.layerLabel} ${editorial.prerequisite} ${editorial.contentNote ?? ''}` : '';
+  add(`story_${story.id}`, story.title, `${story.subtitle ?? ''} ${editorialText} ${chapterText}`, '故事', `/stories/${story.id}`);
+}
+for (const concept of worldConcepts) {
+  add(`concept_${concept.id}`, concept.name, `${concept.definition} ${concept.layerLabel} ${concept.source}`, '设定', concept.href ?? '/world/settings#world-concepts');
 }
 if (storyText) {
   add('storytext_little-girl-in-giant-country', '大人国的小女孩正文', storyText, '故事', '/stories/little-girl-in-giant-country');
@@ -287,7 +302,6 @@ for (const [index, entry] of iqTests.entries()) add(`iq-test_${index}`, '智商�
 add('extra-gaokai-table', '高考表', gaoKaiTableData, '设定', '#extra-stories');
 add('extra-jingbeigou', '京贝狗', jingBeiGouFragment, '故事', '#extra-stories');
 add('extra-pen-poem', '把笔放下', penPoemFragment, '故事', '#extra-stories');
-add('extra-star-child', '星尘之子', starChildStory, '故事', '#stories');
 add('extra-dual-axis', '双轴模型', dualAxisModel, '设定', '#miia-world');
 add('extra-sanyi-college', '三一学院', sanYiCollegeInfo, '设定', '#organizations');
 add('extra-theorem', '定理', theoremFragments, '设定', '#miia-math-notes');
@@ -322,6 +336,9 @@ for (const relation of characterRelations) add(`relation_${relation.from}_${rela
 
 for (const piece of chessPieces) add(`chess_${piece.letter}`, `${piece.letter} ${piece.name}`, piece, '棋子', '#chess');
 for (const [index, rule] of chessSpecialRules.entries()) add(`chess-rule_${index}`, rule, rule, '棋子', '#chess');
+// 初始局面不是散文，索引里原本一格也没有：搜「初始局面」「开局摆法」「K12」都空手。
+// 文本由 chessBoardLayout 渲染（data/chessBoardText.ts），改布局即同步。
+add('chess-initial-position', '复合象棋初始局面', chessInitialPositionText, '棋子', '#chess');
 for (const [index, tier] of chessPieceTiers.entries()) add(`chess-tier_${index}`, typeof tier === 'object' && tier !== null && 'name' in tier ? tier.name : `棋子阶级 ${index + 1}`, tier, '棋子', '#chess');
 add('chess-diamond-warning', '钻石警告', chessDiamondWarning, '棋子', '#chess');
 
@@ -374,6 +391,15 @@ const settingSources: Array<[string, string, unknown]> = [
   ['concurrency-locks', '五种锁算法与信号量流程', concurrencyLocksNote],
   ['cayley-dickson', 'Cayley–Dickson 数系扩张得失总账', cayleyDicksonLedger],
   ['candy-omega', '两年级糖果无穷悖论', candyOmegaParadox],
+  ['importance-score', '重要程度评分规则', importanceScoreNote],
+  ['glove-charter', '《手套宪章》', gloveCharterNote],
+  ['city-asset-reset', '城市资产重置机制', cityAssetResetNote],
+  ['age-opt-in', '年龄 Opt-in 系统', ageOptInNote],
+  ['school-seat-trading', '学籍秘密交易方案', schoolSeatTradingNote],
+  ['child-liability-layers', '儿童定罪·案底·量刑三层', childLiabilityLayersNote],
+  ['parent-full-responsibility', '家长承担一切孩子的责任', parentFullResponsibilityNote],
+  ['hourly-food-chain', '十二小时食物链', hourlyFoodChainNote],
+  ['superintelligence-society', '超级智能社会规则', superintelligenceSocietyNote],
 ];
 for (const [id, title, content] of settingSources) add(`setting_${id}`, title, content, '设定', '#world-settings');
 
@@ -428,8 +454,6 @@ add('game-session-rules', '游戏通用规则', '玩法说明 游戏内专用按
 
 for (const text of miiaTexts) add(`miia_${text.id}`, text.title, text, '故事', '#miia-world');
 add('miia-wish', '咪呀的愿望', miiaWish, '故事', '#miia-world');
-add('miia-agi-land', 'AGI Land', miiaAgiLand, '故事', '#miia-world');
-add('miia-agi-poem', 'AGI 诗', miiaAgiPoem, '故事', '#miia-world');
 add('miia-lila-analysis', 'Lila 分析', lilaAnalysis, '设定', '#miia-world');
 add('miia-mapping', '映射区块', mappingBlock, '设定', '#miia-world');
 
@@ -454,12 +478,13 @@ const pageRecords: Array<[string, string, string, string]> = [
   ['page-other', '其他入口', '其他工具 全站搜索 认知实验室 数据统计 本机观察报告 搜索记录 浏览路径 存档读档 可中断可恢复 本地优先', '/other'],
 ];
 for (const [id, title, content, href] of pageRecords) add(id, title, content, '页面', href);
+add('about-page', '关于本站', [aboutSummary, ...aboutFacts.map((fact) => `${fact.label} ${fact.value}`), ...aboutBoundaries].join(' '), '页面', '/about');
 
 const gameRecords: Array<[string, string, string, string]> = [
   ['game-cat-machine', '猫咪机', '九只猫 三层工位 换位 连锁 天赋 突发事件 模块升级', '/playground/games/cat-machine'],
   ['game-city-builder', '建设城市', `实时城市建设 默认3个AI 十二属性 彩色资源 地图规划 跨城项目 区域事件 竞争合作 排名 ${ATTRIBUTE_DEFINITIONS.map(({ label, role }) => `${label} ${role}`).join(' ')}`, '/playground/games/city-builder'],
   ['game-stellar', '星际战线 Stellar', '实时射击 十武器 Stellar Flow 弱点 切换武器', '/playground/games/stellar'],
-  ['game-compound-chess', '复合象棋', '传统象棋 立体空间 相位变换 召唤单位', '/playground/games/compound-chess'],
+  ['game-compound-chess', '复合象棋', '传统象棋 召唤单位 升变 中毒 奶酪', '/playground/games/compound-chess'],
   ['game-box-battle', '箱子对决', '26个箱子 参赛者 资本家 Deal or No Deal 出价 议价', '/playground/games/box-battle'],
   ['game-super-24', '超级24点', '数字 表达式 目标值 平方根 阶乘 幂运算', '/playground/games/super-24'],
   ['game-skill-tic-tac-toe', '技能井字棋', '概率三子棋 SP 技能 职业 落子概率 行动日志', '/playground/games/skill-tic-tac-toe'],
@@ -470,6 +495,7 @@ const gameRecords: Array<[string, string, string, string]> = [
   ['game-neural-clash', '神经交锋', 'Neural Clash 100节点 666突触 神经核 强化突触 脉冲', '/playground/games/neural-clash'],
   ['game-cat-mouse', '猫鼠迷踪', '回合制 连续平面 猫与老鼠同速 猫看不见老鼠 只看得见诱饵 半径4 真实气味 有限次 揭穿 疾跑 移动上限2 不可连续 复盘 推断点 推断误差 诱饵偏移 终局判定 距离阈值3 世界不收缩 人机对战 另一方由电脑控制', '/playground/games/cat-mouse'],
   ['game-giant-catch', '大人国抓小人', '停车场 石灰格子 非对称追逐 喵呜 小满的指尖 冲刺 温柔抓捕 双阵营', '/playground/games/giant-catch'],
+  ['game-reach-finish', '到达终点', REACH_FINISH_PUBLIC_SEARCH_TEXT, '/playground/games/reach-finish'],
   ['game-quiz', '题目', '烧脑挑战 填空 选择题 二维码 提交答案', '/playground/games/quiz'],
   ['okcomputer', '自我观察档案 OKComputer', '自我观察 档案 感觉处理 功能域 时间线 模式洞察 就诊摘要 门诊 发育', '/okcomputer'],
   ['scratch-dont-touch-cat-2', '别碰另一只猫和边缘2', 'Scratch 小游戏', '/playground/scratch/dont-touch-cat-2'],
@@ -491,7 +517,7 @@ for (const dimension of NCTB_DIMENSIONS) {
 }
 add('nctb-modes', 'NCTB考试模式', '标准考试 正式考试 全部题目统一作为考试题 整套完成后统一反馈 不显示提示 解释或单题对错', '测评', '/nctb');
 add('nctb-strategies', 'NCTB选题策略', '固定难度 自适应难度 题库按目标难度优先排序 并完整记录实际难度', '测评', '/nctb');
-add('nctb-hero', '认知实验室介绍', '十个维度 五十道题 一套可中断 可恢复 可解释的本地能力探索闭环', '测评', '/nctb');
+add('nctb-hero', '认知实验室介绍', '十个维度 八十道题 一套可中断 可恢复 可解释的本地能力探索闭环', '测评', '/nctb');
 add('nctb-safety', 'NCTB数据说明', '标准考试只是本地一致化操作 不是受监管或保密的心理测验 综合探索分是十维描述性分数的平均', '测评', '/nctb');
 
 for (const spec of DIMENSION_SPECS) {
@@ -617,6 +643,15 @@ const settingSourcesEn: Array<[string, string, unknown]> = [
   ['concurrency-locks', 'Five lock algorithms and the semaphore flow', concurrencyLocksNoteEn],
   ['cayley-dickson', 'The Cayley–Dickson ledger of gains and losses', cayleyDicksonLedgerEn],
   ['candy-omega', 'Two-grade candy infinity paradox', candyOmegaParadoxEn],
+  ['importance-score', 'Importance scoring rules', importanceScoreNoteEn],
+  ['glove-charter', 'The Glove Charter', gloveCharterNoteEn],
+  ['city-asset-reset', 'City asset reset mechanism', cityAssetResetNoteEn],
+  ['age-opt-in', 'Age opt-in system', ageOptInNoteEn],
+  ['school-seat-trading', 'Secret school-seat trading scheme', schoolSeatTradingNoteEn],
+  ['child-liability-layers', 'Child liability: conviction, record, sentencing', childLiabilityLayersNoteEn],
+  ['parent-full-responsibility', 'Parents bear all of a child\u2019s liability', parentFullResponsibilityNoteEn],
+  ['hourly-food-chain', 'Twelve-hour food chain', hourlyFoodChainNoteEn],
+  ['superintelligence-society', 'Superintelligence society rules', superintelligenceSocietyNoteEn],
 ];
 for (const [id, title, content] of settingSourcesEn) addEn(`setting_${id}`, title, content, '设定', '#world-settings');
 
@@ -652,8 +687,6 @@ for (const [id, title, content, href] of fragmentSourcesEn) addEn(`fragment_${id
 for (const text of miiaTextsEn) addEn(`miia_${text.id}`, text.title, text, '故事', '#miia-world');
 addEn('mia-background-data', 'M/I/As World background', miaWorldBackgroundEn, '设定', '#miia-world');
 addEn('miia-wish', "Miia's wish", miiaWishEn, '故事', '#miia-world');
-addEn('miia-agi-land', 'AGI Land', miiaAgiLandEn, '故事', '#miia-world');
-addEn('miia-agi-poem', 'AGI poem', miiaAgiPoemEn, '故事', '#miia-world');
 addEn('miia-lila-analysis', 'Līlā analysis', lilaAnalysisEn, '设定', '#miia-world');
 addEn('miia-mapping', 'Mapping Block', mappingBlockEn, '设定', '#miia-world');
 
@@ -662,6 +695,7 @@ addEn('chess-diamond-warning', 'Diamond warning', chessDiamondWarningEn, '棋子
 
 for (const piece of chessPiecesEn) addEn(`chess_${piece.letter}`, `${piece.letter} ${piece.name}`, piece, '棋子', '#chess');
 for (const [index, rule] of chessSpecialRulesEn.entries()) addEn(`chess-rule_${index}`, rule, rule, '棋子', '#chess');
+addEn('chess-initial-position', 'Compound Chess initial position', chessInitialPositionTextEn, '棋子', '#chess');
 
 addEn('skill-overview', skillTicTacToeOverviewEn.title, skillTicTacToeOverviewEn, '技能', '#skill-ttt');
 addEn('skill-probability', 'Probability generation algorithm', probabilityAlgorithmEn, '技能', '#skill-ttt');
@@ -701,7 +735,7 @@ const gameRecordsEn: Array<[string, string, string, string]> = [
   ['game-cat-machine', 'Cat Machine', 'Nine cats three-layer workstations swap chains talents random events module upgrades', '/playground/games/cat-machine'],
   ['game-city-builder', 'City Builder', 'Real-time city building 3 default AIs twelve attributes color resources map planning cross-city projects zone events competition cooperation ranking', '/playground/games/city-builder'],
   ['game-stellar', 'Stellar Frontline Stellar', 'Real-time shooting ten weapons Stellar Flow weak points weapon switching', '/playground/games/stellar'],
-  ['game-compound-chess', 'Compound Chess', 'Traditional chess three-dimensional space phase transformation summon units', '/playground/games/compound-chess'],
+  ['game-compound-chess', 'Compound Chess', 'Traditional chess summoned units promotions poison cheese', '/playground/games/compound-chess'],
   ['game-box-battle', 'Box Battle', '26 boxes participants capitalists Deal or No Deal bids bargaining', '/playground/games/box-battle'],
   ['game-super-24', 'Super 24', 'Numbers expressions target value square root factorial exponentiation', '/playground/games/super-24'],
   ['game-skill-tic-tac-toe', 'Skill Tic-Tac-Toe', 'Probability tic-tac-toe SP skills professions placement probability action log', '/playground/games/skill-tic-tac-toe'],
@@ -712,6 +746,7 @@ const gameRecordsEn: Array<[string, string, string, string]> = [
   ['game-neural-clash', 'Neural Clash', 'Neural Clash 100 nodes 666 synapses neural cores reinforced synapses pulses', '/playground/games/neural-clash'],
   ['game-cat-mouse', 'Cat and Mouse', 'turn-based deduction continuous plane cat and mouse move at the same speed the cat never sees the mouse only the bait bait radius 4 real scent limited unmasking sprint move limit 2 not on consecutive turns replay inference point inference error bait offset final verdict distance threshold 3 the world never shrinks single human versus computer', '/playground/games/cat-mouse'],
   ['game-giant-catch', 'Giant Country Catch the Little One', 'Parking lot chalk grid asymmetric chase Miaowu Xiaoman\'s fingertip dashes gentle capture two factions', '/playground/games/giant-catch'],
+  ['game-reach-finish', 'Reach the Finish', REACH_FINISH_PUBLIC_SEARCH_TEXT_EN, '/playground/games/reach-finish'],
   ['game-quiz', 'Quiz', 'Brain-teaser challenges fill-in blanks multiple choice QR codes submit answers', '/playground/games/quiz'],
   ['okcomputer', 'Self-Observation Archive OKComputer', 'self-observation archive sensory processing domains timeline insights clinic summary diagnosis development', '/okcomputer'],
   ['scratch-dont-touch-cat-2', "Don't Touch the Other Cat and the Edge 2", 'Scratch mini game', '/playground/scratch/dont-touch-cat-2'],
@@ -764,7 +799,6 @@ for (const [index, entry] of iqTestsEn.entries()) addEn(`iq-test_${index}`, 'IQ 
 addEn('extra-gaokai-table', 'Gaokai table', gaoKaiTableDataEn, '设定', '#extra-stories');
 addEn('extra-jingbeigou', 'Jing Bei Dog', jingBeiGouFragmentEn, '故事', '#extra-stories');
 addEn('extra-pen-poem', 'Putting the pen down', penPoemFragmentEn, '故事', '#extra-stories');
-addEn('extra-star-child', 'Child of the Stars', starChildStoryEn, '故事', '#stories');
 addEn('extra-dual-axis', 'Dual-axis model', dualAxisModelEn, '设定', '#miia-world');
 addEn('extra-sanyi-college', 'Trinity College', sanYiCollegeInfoEn, '设定', '#organizations');
 addEn('extra-theorem', 'Theorems', theoremFragmentsEn, '设定', '#miia-math-notes');
@@ -799,7 +833,7 @@ for (const dimension of NCTB_DIMENSIONS_EN) {
 }
 addEn('nctb-modes', 'NCTB exam modes', 'Standard exam formal exam all items treated uniformly as exam questions feedback given once after the whole set no hints no explanations no per-item right/wrong', '测评', '/nctb');
 addEn('nctb-strategies', 'NCTB question-selection strategies', 'Fixed difficulty adaptive difficulty question bank sorted by target difficulty first, with actual difficulty fully recorded', '测评', '/nctb');
-addEn('nctb-hero', 'Cognition Lab introduction', 'Ten dimensions fifty questions a local ability-exploration loop that is interruptible resumable and explainable', '测评', '/nctb');
+addEn('nctb-hero', 'Cognition Lab introduction', 'Ten dimensions eighty questions a local ability-exploration loop that is interruptible resumable and explainable', '测评', '/nctb');
 addEn('nctb-safety', 'NCTB data notes', 'The standard exam is only a local calibration exercise, not a regulated or confidential psychological test; the composite exploration score is the average of ten descriptive dimension scores', '测评', '/nctb');
 
 for (const spec of DIMENSION_SPECS_EN) {
@@ -841,7 +875,7 @@ const symbolAliases: Record<string, string[]> = {
   qet: ['QET'],
   pf: ['Prime Focus'],
   cf: ['Codeforces'],
-  'sera-him': ['nyaumæ'],
+  'sera-him': ['nyaumae'],
 };
 
 function expandAliases(words: string[]): string[] {
@@ -853,7 +887,9 @@ function expandAliases(words: string[]): string[] {
 }
 
 function normalizeUnicode(value: string): string {
-  return value.normalize('NFKC').replace(/\u00a0/g, ' ').toLowerCase();
+  return foldSearchLigatures(
+    value.normalize('NFKC').replace(/\u00a0/g, ' ').toLowerCase(),
+  );
 }
 
 /**

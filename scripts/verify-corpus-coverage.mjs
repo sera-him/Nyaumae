@@ -61,6 +61,7 @@ const IGNORE = [
   [/^nctb[\\/]scoring[\\/]/, '评分键位映射：题目 ID，非散文'],
   [/^data[\\/]segmenterLexicon\.ts$/, '分词词典冻结快照（词表，非散文）'],
   [/^data[\\/]chessValue\.ts$/, '价值等级数据表：钻/辉金/金III 等标签已由 data/fragments.ts 的 chessPieceTiers 索引，此处只是解析与排序工具'],
+  [/^game[\\/]chess[\\/]record\.ts$/, '棋谱记法说明（NOTATION_HELP）：界面词条，经翻译词典渲染，按设计不进词频；指令码本身是 ASCII'],
   [/^data[\\/]imageInventory\.ts$/, '图片审计产物，无任何渲染引用'],
   [/^lib[\\/]imageHostMap\.ts$/, '图片域名/URL 映射表'],
   [/^lib[\\/]fsiiiTiers\.ts$/, 'FSIII 层级样式配置（Tailwind 类名）'],
@@ -71,6 +72,9 @@ const IGNORE = [
   [/^conversation[\\/]charlstmRuntime\.ts$/, '浏览器端模型运行时：解包/解码错误提示，非站点散文'],
   [/^conversation[\\/]npzReader\.ts$/, '模型权重解包工具：格式错误提示，非站点散文'],
   [/^conversation[\\/]nyauGptRuntime\.ts$/, '浏览器端 GPT 运行时：解包/生成错误提示，非站点散文'],
+  [/^game[\\/]openWorld[\\/]/, '开放世界：实体标签与 HUD 界面词条；内容本身来自 data 模块并已由 fullSearchIndex 登记，按设计不重复进词频'],
+  [/^pages[\\/]openWorld[\\/]/, '世界内面板：界面词条，正文由被挂载的 section 组件与数据模块提供'],
+  [/^pages[\\/]OpenWorld\.tsx$/, '开放世界 HUD：界面词条，非散文'],
 ];
 
 const zhCharCount = (s) => (s.match(/[㐀-䶿一-鿿豈-﫿]/g) || []).length;

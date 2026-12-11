@@ -68,7 +68,10 @@ function resolveTarget(pathname) {
   const candidate = join(distDir, safe);
 
   if (existsSync(candidate) && statSync(candidate).isFile()) return candidate;
-  // Prerendered route folders: /characters/miia -> dist/characters/miia/index.html
+  // Flat prerendered pages: /about -> dist/about.html (matches Cloudflare Pages)
+  const asFlatHtml = `${candidate}.html`;
+  if (existsSync(asFlatHtml) && statSync(asFlatHtml).isFile()) return asFlatHtml;
+  // Legacy directory-style pages: /characters/miia -> dist/characters/miia/index.html
   const asDirectory = join(candidate, 'index.html');
   if (existsSync(asDirectory)) return asDirectory;
   // Directory-style path with trailing slash

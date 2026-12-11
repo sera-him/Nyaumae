@@ -58,6 +58,8 @@ import {
   tickCityBuilderGame,
 } from '@/game/cityBuilder/engine';
 import './CityBuilderGame.css';
+import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
+import { DEFAULT_AI_DIFFICULTY, type AiDifficultyLevel } from '@/game/ai/difficulty';
 
 const DURATION_OPTIONS = [
   { seconds: 6 * 60, label: '快速', detail: '6 分钟' },
@@ -454,20 +456,24 @@ function Rulebook({
 function SetupScreen({
   core,
   aiCount,
+  aiLevel,
   duration,
   rulesOpen,
   onCore,
   onAiCount,
+  onAiLevel,
   onDuration,
   onRules,
   onStart,
 }: {
   core: AttributeId;
   aiCount: number;
+  aiLevel: AiDifficultyLevel;
   duration: number;
   rulesOpen: boolean;
   onCore: (color: AttributeId) => void;
   onAiCount: (count: number) => void;
+  onAiLevel: (level: AiDifficultyLevel) => void;
   onDuration: (seconds: number) => void;
   onRules: () => void;
   onStart: () => void;
@@ -535,6 +541,10 @@ function SetupScreen({
               </button>
             ))}
           </div>
+        </div>
+        <div>
+          <span>{L("AI 难度")}</span>
+          <AiDifficultyPicker value={aiLevel} onChange={onAiLevel} label="AI 难度" compact showDescription={false} showLabel={false} />
         </div>
       </section>
 
@@ -971,6 +981,7 @@ function PauseDialog({
 export default function CityBuilderGame() {
   const [core, setCore] = useState<AttributeId>('technology');
   const [aiCount, setAiCount] = useState(3);
+  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
   const [duration, setDuration] = useState(12 * 60);
   const [game, setGame] = useState<CityBuilderGameState | null>(null);
   const [selectedColor, setSelectedColor] = useState<AttributeId>('technology');
@@ -1015,7 +1026,7 @@ export default function CityBuilderGame() {
         let next = current;
         let steps = 0;
         while (accumulator >= 0.25 && steps < 8) {
-          next = tickCityBuilderGame(next, 0.25);
+          next = tickCityBuilderGame(next, 0.25, aiLevel);
           accumulator -= 0.25;
           steps += 1;
         }
@@ -1023,7 +1034,7 @@ export default function CityBuilderGame() {
       });
     }, 100);
     return () => window.clearInterval(interval);
-  }, [paused, speed, status]);
+  }, [aiLevel, paused, speed, status]);
 
   useEffect(() => {
     if (!notice) return undefined;
@@ -1080,10 +1091,12 @@ export default function CityBuilderGame() {
       <SetupScreen
         core={core}
         aiCount={aiCount}
+        aiLevel={aiLevel}
         duration={duration}
         rulesOpen={rulesOpen}
         onCore={setCore}
         onAiCount={setAiCount}
+        onAiLevel={setAiLevel}
         onDuration={setDuration}
         onRules={() => setRulesOpen((value) => !value)}
         onStart={startGame}

@@ -227,3 +227,246 @@
 @media (prefers-reduced-motion: reduce) {
   .open-world-page *, .open-world-page *::before, .open-world-page *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ── gameplay HUD ─────────────────────────────────────────────────────────── */
+
+.ow-wallet { display: flex; align-items: center; gap: 6px; width: auto !important; padding: 0 12px; border: 1px solid rgba(255, 210, 125, .32); border-radius: 999px; color: #ffe2a6; background: rgba(40, 28, 8, .5); cursor: pointer; font: 600 12px/1 'JetBrains Mono', monospace; }
+.ow-wallet span { color: #c9a868; font-size: 9px; letter-spacing: .08em; }
+.ow-wallet:hover { background: rgba(70, 48, 12, .7); }
+
+.ow-commission { position: absolute; top: 18px; left: 50%; width: min(430px, 40vw); transform: translateX(-50%); padding: 12px 15px; border: 1px solid rgba(121, 247, 231, .2); border-radius: 8px; background: rgba(8, 12, 28, .72); backdrop-filter: blur(8px); }
+.ow-commission header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ow-commission-tag { color: var(--ow-cyan); font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+.ow-commission header button { border: 1px solid rgba(255, 255, 255, .14); border-radius: 4px; padding: 4px 8px; color: #b7c0d3; background: none; cursor: pointer; font-size: 9px; }
+.ow-commission header button:hover { color: #fff; border-color: rgba(255, 255, 255, .34); }
+.ow-commission p { margin: 9px 0; color: #e6ecf8; font-size: 12px; line-height: 1.7; }
+.ow-commission footer { display: flex; align-items: center; gap: 12px; color: #ffe2a6; font: 500 9px/1 'JetBrains Mono', monospace; }
+.ow-commission footer span { display: flex; align-items: center; gap: 4px; }
+.ow-commission footer em { color: #8ff7e6; font-style: normal; }
+.ow-commission footer i { margin-left: auto; color: #7f8aa1; font-style: normal; font-size: 8px; }
+
+.ow-meteor { position: absolute; top: 138px; left: 50%; display: flex; align-items: center; gap: 10px; width: min(300px, 34vw); transform: translateX(-50%); padding: 9px 13px; border: 1px solid rgba(255, 179, 71, .34); border-radius: 8px; background: rgba(34, 20, 4, .7); }
+.ow-meteor-arrow { color: #ffb347; font-size: 15px; line-height: 1; transition: transform .12s linear; }
+.ow-meteor div { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.ow-meteor b { color: #ffe2a6; font: 600 10px/1 'JetBrains Mono', monospace; letter-spacing: .08em; }
+.ow-meteor span { color: #d8b98a; font-size: 9px; }
+.ow-meteor-bar { height: 3px; margin-top: 2px; }
+.ow-meteor-bar i { background: #ffb347; }
+
+.ow-map-meteor { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 8px #ffb347; transform: translate(-50%, -50%); animation: ow-pulse 1s ease-in-out infinite; }
+@keyframes ow-pulse { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.6); } }
+
+.ow-label.is-revealed b { color: #ffe2a6; }
+.ow-label.is-revealed::after { content: ''; position: absolute; left: 50%; top: -12px; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: #ffe2a6; box-shadow: 0 0 8px #ffe2a6; }
+
+.ow-scan-button { margin-top: 9px; width: 100%; min-height: 26px; border: 1px solid rgba(121, 247, 231, .3); border-radius: 5px; color: var(--ow-cyan); background: rgba(121, 247, 231, .07); cursor: pointer; font: 500 9px/1 'JetBrains Mono', monospace; letter-spacing: .08em; }
+.ow-scan-button:disabled { color: #6c7890; border-color: rgba(255, 255, 255, .08); background: none; cursor: not-allowed; }
+
+.ow-difficulty { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+.ow-difficulty button { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 6px; background: rgba(255, 255, 255, .03); color: #aab4c8; cursor: pointer; text-align: left; }
+.ow-difficulty button b { color: #e8eefb; font-size: 11px; }
+.ow-difficulty button span { font-size: 9px; line-height: 1.6; color: #8590a8; }
+.ow-difficulty button.is-active { border-color: rgba(121, 247, 231, .5); background: rgba(121, 247, 231, .09); }
+.ow-difficulty button.is-active b { color: var(--ow-cyan); }
+
+.ow-shop { max-width: 620px; }
+.ow-shop-balance { display: flex; align-items: center; gap: 5px; padding: 5px 11px; border: 1px solid rgba(255, 210, 125, .32); border-radius: 999px; color: #ffe2a6; font: 600 12px/1 'JetBrains Mono', monospace; }
+.ow-shop-lead { margin: 0 0 16px; color: #96a1b8; font-size: 11px; line-height: 1.8; }
+.ow-shop-list { display: grid; gap: 9px; }
+.ow-shop-item { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 15px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 7px; background: rgba(255, 255, 255, .02); }
+.ow-shop-item.is-ready { border-color: rgba(255, 210, 125, .3); }
+.ow-shop-item.is-owned { border-color: rgba(121, 247, 231, .26); background: rgba(121, 247, 231, .05); }
+.ow-shop-item h3 { margin: 0 0 4px; color: #eef3fc; font-size: 13px; }
+.ow-shop-item p { margin: 0; color: #8f9ab1; font-size: 11px; line-height: 1.6; }
+.ow-shop-buy { display: flex; align-items: center; gap: 5px; flex: none; min-height: 32px; padding: 0 13px; border: 1px solid rgba(255, 210, 125, .45); border-radius: 5px; color: #ffe2a6; background: rgba(255, 210, 125, .1); cursor: pointer; font: 600 11px/1 'JetBrains Mono', monospace; }
+.ow-shop-buy:disabled { border-color: rgba(255, 255, 255, .08); color: #6f7a90; background: none; cursor: not-allowed; font-size: 10px; }
+.ow-shop-owned { display: flex; align-items: center; gap: 5px; flex: none; color: var(--ow-cyan); font-size: 10px; }
+
+@media (max-width: 1050px) {
+  .ow-commission { top: 96px; width: min(430px, 62vw); }
+  .ow-meteor { top: 232px; }
+}
+
+@media (max-width: 720px) {
+  .ow-commission { top: 132px; width: calc(100vw - 32px); padding: 10px 12px; }
+  .ow-commission p { font-size: 11px; }
+  .ow-meteor { top: 262px; width: calc(100vw - 32px); }
+  .ow-wallet span { display: none; }
+  .ow-difficulty { grid-template-columns: 1fr; }
+}
+
+
+/* Floating name labels (written straight to the DOM by the engine) */
+.ow-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ow-label { position: absolute; padding: 3px 9px; transform: translate(-50%, -100%); border: 1px solid color-mix(in srgb, var(--label-color) 34%, transparent); border-radius: 20px; background: rgba(7, 10, 26, .72); backdrop-filter: blur(6px); white-space: nowrap; transition: border-color .2s, background .2s, box-shadow .2s; }
+.ow-label b { display: block; color: #eef2ff; font-size: 11px; font-weight: 500; }
+.ow-label[data-kind='npc'] { border-radius: 11px; }
+.ow-label.is-visited { border-color: color-mix(in srgb, var(--label-color) 70%, transparent); }
+.ow-label.is-visited b { color: var(--label-color); }
+.ow-label.is-active { border-color: var(--label-color); background: color-mix(in srgb, var(--label-color) 20%, rgba(7, 10, 26, .92)); box-shadow: 0 0 18px color-mix(in srgb, var(--label-color) 34%, transparent); }
+button.ow-interaction { color: inherit; cursor: pointer; }
+.ow-objective > div span.partial { background: color-mix(in srgb, var(--district) 45%, transparent); }
+@keyframes ow-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* World panel: every destination opens right here */
+.ow-panel-backdrop { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: clamp(10px, 3vh, 32px); background: rgba(4, 5, 18, .72); backdrop-filter: blur(10px); animation: ow-fade-in .18s ease-out; }
+.ow-panel { display: flex; flex-direction: column; width: min(880px, 100%); max-height: 92dvh; border: 1px solid rgba(121, 247, 231, .16); border-radius: 14px; background: rgba(9, 12, 30, .97); box-shadow: 0 30px 110px rgba(0, 0, 0, .55); user-select: text; }
+.ow-panel.is-wide { width: min(1280px, 100%); }
+.ow-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 22px 14px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.ow-panel-title h2 { margin: 4px 0 0; font-size: 21px; font-weight: 600; }
+.ow-panel-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.ow-panel-link { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 6px; color: #aab3c6; font-size: 11px; text-decoration: none; }
+.ow-panel-link:hover { color: var(--ow-cyan); border-color: rgba(121, 247, 231, .35); }
+.ow-panel-body { flex: 1; min-height: 0; overflow: auto; padding: 20px 22px 26px; }
+.ow-panel-loading { display: grid; place-items: center; min-height: 180px; margin: 0; color: #8f99ae; font-size: 12px; }
+
+/* Reading surfaces */
+.ow-article { max-width: 760px; margin: 0 auto; color: #dfe4f2; font-size: 14px; line-height: 1.9; }
+.ow-article-title { margin: 0 0 14px; color: #f4f6ff; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.ow-article-lead { margin: 0 0 14px; color: #c3cadb; }
+.ow-article-image { display: block; max-width: 100%; margin: 14px auto; border-radius: 10px; }
+.ow-article-source { margin-top: 16px; color: #7f899f; font-size: 11px; }
+.ow-prose { margin: 0 0 14px; color: #d5dbea; white-space: pre-wrap; }
+.ow-facts { display: grid; gap: 8px; margin: 0 0 18px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .07); border-radius: 10px; background: rgba(255, 255, 255, .02); }
+.ow-facts > div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; font-size: 12px; line-height: 1.6; }
+.ow-facts dt { color: #7f899f; }
+.ow-facts dd { margin: 0; color: #e2e7f4; }
+
+.ow-rules { display: grid; gap: 12px; }
+.ow-rule-card { position: relative; padding: 16px 18px 16px 54px; border: 1px solid rgba(255, 143, 190, .18); border-radius: 12px; background: rgba(255, 143, 190, .04); }
+.ow-rule-index { position: absolute; top: 18px; left: 16px; color: #ff8fbe; font: 600 12px/1 'JetBrains Mono', monospace; }
+.ow-rule-card h3 { margin: 0 0 6px; font-size: 15px; }
+.ow-rule-body { margin: 0; color: #cfd5e6; font-size: 13px; line-height: 1.8; white-space: pre-wrap; }
+
+.ow-story { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; }
+.ow-story-toc { position: sticky; top: 0; align-self: start; max-height: 70dvh; overflow: auto; padding-right: 6px; }
+.ow-story-cover { display: block; width: 100%; margin-bottom: 12px; border-radius: 10px; }
+.ow-story-toc ol { display: grid; gap: 2px; margin: 10px 0 0; padding: 0; list-style: none; }
+.ow-story-toc button { width: 100%; padding: 7px 10px; border: 0; border-radius: 6px; background: none; color: #9aa3b8; text-align: left; cursor: pointer; font-size: 12px; line-height: 1.5; }
+.ow-story-toc button:hover { background: rgba(255, 255, 255, .05); color: #dfe5f4; }
+.ow-story-toc button.is-active { background: rgba(121, 247, 231, .1); color: var(--ow-cyan); }
+.ow-story-reader { min-width: 0; }
+.ow-story-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .07); color: #7f899f; font-size: 11px; }
+.ow-story-nav button { padding: 8px 14px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 6px; background: rgba(255, 255, 255, .03); color: #cdd4e4; cursor: pointer; font-size: 12px; }
+.ow-story-nav button:disabled { opacity: .35; cursor: not-allowed; }
+
+.ow-character-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.ow-character-portrait { width: 92px; height: 92px; flex: 0 0 auto; object-fit: cover; border: 2px solid rgba(182, 154, 255, .5); border-radius: 50%; }
+.ow-character-head h3 { margin: 0; font-size: 22px; }
+.ow-character-alias { margin: 4px 0 0; color: #8f99ae; font: 500 11px/1 'JetBrains Mono', monospace; }
+.ow-character-title { margin: 6px 0 0; color: #c3cadb; font-size: 13px; }
+.ow-character-relations { margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .07); }
+.ow-character-relations h4, .ow-character-hidden h4 { margin: 0 0 10px; color: #aab3c6; font-size: 13px; }
+.ow-relation-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ow-relation-chip { display: grid; gap: 2px; padding: 7px 11px; border: 1px solid rgba(182, 154, 255, .22); border-radius: 8px; background: rgba(182, 154, 255, .06); color: #e4e8f5; text-align: left; cursor: pointer; }
+.ow-relation-chip small { color: #9c8fd0; font-size: 10px; }
+.ow-relation-chip b { font-size: 12px; font-weight: 500; }
+.ow-relation-chip:disabled { opacity: .45; cursor: default; }
+.ow-character-hidden { margin-top: 18px; padding: 14px 16px; border: 1px dashed rgba(255, 207, 125, .25); border-radius: 10px; }
+
+/* Playable surfaces */
+.ow-game, .ow-scratch { display: flex; flex-direction: column; gap: 12px; min-height: 60dvh; }
+.ow-game-meta { display: flex; align-items: center; gap: 8px; margin: 0; color: #9aa3b8; font-size: 12px; line-height: 1.6; }
+.ow-game-stage { flex: 1; min-height: 0; }
+.ow-scratch-host { position: relative; width: 100%; overflow: hidden; border-radius: 10px; background: rgba(0, 0, 0, .3); }
+.ow-scratch-host iframe { position: absolute; top: 0; left: 0; border: 0; transition: opacity .3s; }
+.ow-scratch-state { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px; color: #aab3c6; font-size: 12px; }
+.ow-scratch-state button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 6px; background: rgba(255, 255, 255, .04); color: #dfe5f4; cursor: pointer; font-size: 11px; }
+.ow-spin { animation: ow-spin 1s linear infinite; }
+@keyframes ow-spin { to { transform: rotate(360deg); } }
+/* The chat layout uses position:fixed; a transform traps it inside the panel. */
+.ow-chat { position: relative; height: min(72dvh, 780px); overflow: hidden; border-radius: 12px; transform: translateZ(0); }
+
+/* Atlas lists */
+.ow-map-search { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 9px 12px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 8px; background: rgba(255, 255, 255, .03); color: #8893a9; }
+.ow-map-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: #e6eaf5; font-size: 12px; }
+.ow-map-search button { display: grid; place-items: center; border: 0; background: none; color: #8893a9; cursor: pointer; }
+.ow-map-list { display: grid; gap: 3px; margin-top: 12px; max-height: 230px; overflow: auto; }
+.ow-map-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.ow-map-entry-name { display: flex; align-items: flex-start; gap: 6px; min-width: 0; padding: 5px 8px; border: 0; border-radius: 5px; background: none; color: #b9c1d3; text-align: left; cursor: pointer; font-size: 11px; line-height: 1.5; white-space: normal; overflow-wrap: anywhere; }
+.ow-map-entry-name:hover { background: rgba(255, 255, 255, .06); color: #f0f3fb; }
+.ow-map-entry-name.is-visited { color: var(--district); }
+.ow-map-entry-open { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border: 1px solid color-mix(in srgb, var(--district) 25%, transparent); border-radius: 5px; background: none; color: var(--district); cursor: pointer; font-size: 10px; white-space: nowrap; }
+.ow-map-entry-open:hover { background: color-mix(in srgb, var(--district) 12%, transparent); }
+.ow-map-empty { margin: 12px 0 0; color: #7f899f; font-size: 11px; }
+.ow-map-card-top em { font-style: normal; }
+
+.ow-directory { display: grid; gap: 16px; }
+.ow-directory-zone { padding: 16px 18px; border: 1px solid color-mix(in srgb, var(--district) 20%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--district) 4%, transparent); }
+.ow-directory-zone > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.ow-directory-zone h3 { margin: 4px 0 0; font-size: 17px; }
+.ow-directory-zone > header > span { color: var(--district); font: 500 12px/1 'JetBrains Mono', monospace; }
+.ow-directory-desc { margin: 8px 0 0; color: #8f99ae; font-size: 12px; line-height: 1.7; }
+.ow-directory-list { display: grid; gap: 4px; margin-top: 12px; }
+.ow-directory .ow-map-entry-name { flex-direction: column; align-items: flex-start; gap: 2px; white-space: normal; }
+.ow-directory .ow-map-entry-name b { font-size: 12px; font-weight: 500; }
+.ow-directory .ow-map-entry-name small { color: #6f7a90; font: 500 8px/1 'JetBrains Mono', monospace; }
+
+@media (max-width: 720px) {
+  .ow-story { grid-template-columns: 1fr; }
+  .ow-story-toc { position: static; max-height: 220px; }
+  .ow-panel-head { padding: 14px 16px 12px; }
+  .ow-panel-body { padding: 16px; }
+  .ow-facts > div { grid-template-columns: 96px 1fr; }
+  .ow-label b { font-size: 10px; }
+}
+
+/* ── flow / trials / achievements ─────────────────────────────────────────── */
+
+.ow-flow-heading { margin-top: 12px; }
+.ow-flow-heading svg { color: #ffd27d; }
+.ow-flow-heading b { color: #ffe2a6; }
+.ow-flow-heading.tier-2 b, .ow-flow-heading.tier-3 b { color: #ffd27d; text-shadow: 0 0 10px rgba(255, 210, 125, .45); }
+.ow-bar.ow-flow i { background: linear-gradient(90deg, #c3a4ff, #ffd27d); box-shadow: 0 0 10px rgba(255, 210, 125, .32); transition: width .22s ease-out; }
+
+.ow-trial-hud { position: absolute; top: 138px; left: 50%; width: min(340px, 38vw); transform: translateX(-50%); padding: 10px 13px; border: 1px solid rgba(255, 210, 125, .32); border-radius: 8px; background: rgba(30, 22, 6, .74); backdrop-filter: blur(8px); }
+.ow-trial-hud-top { display: flex; align-items: center; gap: 10px; color: #ffe2a6; font: 600 11px/1 'JetBrains Mono', monospace; }
+.ow-trial-hud-top b { display: flex; align-items: center; gap: 6px; }
+.ow-trial-hud-top span { margin-left: auto; color: #d8c9a4; font-weight: 500; }
+.ow-trial-hud-top em { color: #fff; font-style: normal; font-size: 13px; }
+.ow-trial-hud-par { display: flex; align-items: center; gap: 9px; margin-top: 9px; font: 500 9px/1 'JetBrains Mono', monospace; }
+.ow-trial-hud-par span.is-gold { color: #ffd27d; }
+.ow-trial-hud-par span.is-silver { color: #cfd6e6; }
+.ow-trial-hud-par span.is-bronze { color: #e0a273; }
+.ow-trial-hud-par span.is-spent { color: #5c6479; text-decoration: line-through; }
+.ow-trial-hud-par button { margin-left: auto; border: 1px solid rgba(255, 255, 255, .16); border-radius: 4px; padding: 4px 8px; color: #c3c9d8; background: none; cursor: pointer; font-size: 9px; }
+.ow-trial-hud-par button:hover { color: #fff; border-color: rgba(255, 255, 255, .36); }
+
+.ow-achievement-banner { position: absolute; top: 190px; left: 50%; display: flex; align-items: center; gap: 12px; transform: translateX(-50%); padding: 11px 16px; border: 1px solid rgba(255, 210, 125, .45); border-radius: 10px; color: #ffe9bd; background: linear-gradient(120deg, rgba(52, 36, 8, .92), rgba(26, 18, 40, .92)); box-shadow: 0 12px 40px rgba(0, 0, 0, .35); cursor: pointer; text-align: left; animation: ow-notify-in .3s ease-out; }
+.ow-achievement-banner svg { color: #ffd27d; }
+.ow-achievement-banner small { display: block; color: #c9a868; font: 600 8px/1 'JetBrains Mono', monospace; letter-spacing: .14em; }
+.ow-achievement-banner b { display: block; margin-top: 5px; font-size: 13px; font-weight: 600; }
+.ow-achievement-banner span { display: flex; align-items: center; gap: 4px; padding: 5px 9px; border-radius: 999px; background: rgba(255, 210, 125, .14); font: 600 11px/1 'JetBrains Mono', monospace; }
+
+.ow-achievements, .ow-trials { max-width: 720px; }
+.ow-achievement-list { display: grid; gap: 8px; }
+.ow-achievement { display: flex; align-items: center; gap: 13px; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 7px; background: rgba(255, 255, 255, .02); }
+.ow-achievement.is-owned { border-color: rgba(255, 210, 125, .32); background: rgba(255, 210, 125, .05); }
+.ow-achievement-icon { display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 auto; border: 1px solid rgba(255, 255, 255, .12); border-radius: 50%; color: #7f899f; }
+.ow-achievement.is-owned .ow-achievement-icon { border-color: rgba(255, 210, 125, .5); color: #ffd27d; background: rgba(255, 210, 125, .1); }
+.ow-achievement-main { flex: 1; min-width: 0; }
+.ow-achievement-main h3 { margin: 0 0 3px; color: #eef3fc; font-size: 13px; }
+.ow-achievement-main p { margin: 0; color: #8f9ab1; font-size: 11px; line-height: 1.6; }
+.ow-achievement-bar { margin-top: 8px; height: 3px; }
+.ow-achievement-bar i { background: linear-gradient(90deg, #79f7e7, #ffd27d); }
+.ow-achievement-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: 0 0 auto; font: 500 9px/1 'JetBrains Mono', monospace; color: #7f899f; }
+.ow-achievement-reward { display: flex; align-items: center; gap: 4px; color: #ffe2a6; font-size: 11px; font-weight: 600; }
+
+.ow-trial-item h3 { display: flex; align-items: center; gap: 6px; }
+.ow-trial-par { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; color: #7f899f; font: 500 9px/1 'JetBrains Mono', monospace; }
+.ow-trial-par .is-gold { color: #ffd27d; }
+.ow-trial-par .is-silver { color: #cfd6e6; }
+.ow-trial-par .is-bronze { color: #e0a273; }
+.ow-trial-best { display: flex; align-items: center; gap: 9px; margin-top: 8px; color: #c3c9d8; font: 500 10px/1 'JetBrains Mono', monospace; }
+.ow-trial-best b { color: #ffe2a6; }
+.ow-trial-best em { display: flex; align-items: center; gap: 4px; color: #ffd27d; font-style: normal; }
+
+@media (max-width: 1050px) {
+  .ow-trial-hud { top: 232px; }
+  .ow-achievement-banner { top: 290px; }
+}
+
+@media (max-width: 720px) {
+  .ow-trial-hud { top: 262px; width: calc(100vw - 32px); }
+  .ow-achievement-banner { top: 330px; width: calc(100vw - 32px); }
+}

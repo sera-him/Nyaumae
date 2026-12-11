@@ -15,9 +15,9 @@ export interface NetworkNode {
 }
 
 export const relationLabels: Record<RelationType, string> = {
-  mentor: '作者作品',
+  mentor: '创造／指导',
   colleague: '同事',
-  friend: '亲人/朋友',
+  friend: '亲友／关联',
   neighbor: '邻居',
   rival: '对面',
   partner: '合作伙伴',
@@ -160,7 +160,7 @@ export const characterRelations: CharacterRelation[] = [
   { from: 'miia',     to: 'miacubic',type: 'mentor' },
   // nimfa→miacubic mentor 已删除（mia³是mia的脑波诞生，不是Nimfa的作品）
   { from: 'miku',     to: 'eirene',  type: 'mentor' },
-  { from: 'damocles', to: 'miia',    type: 'mentor' },
+  { from: 'miia', to: 'damocles',    type: 'mentor' },
 
   // 特殊
   { from: 'linkmo',   to: 'quartus', type: 'rival' },

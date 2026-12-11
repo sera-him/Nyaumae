@@ -103,6 +103,10 @@ export function aiDecideAction(state: TTT3GameState, player: TTT3Player, level: 
     action = aiLv2SkillOrMove(state, player, moves);
   } else {
     action = aiLv3SkillOrMove(state, player, moves);
+    // Lv4/Lv5 沿用成熟的技能决策，但落子换成更深、更稳定的模拟。
+    if (level >= 4 && action.type === 'move' && action.move !== undefined) {
+      action = { type: 'move', move: aiLv4MonteCarlo(state, player, moves, level) };
+    }
   }
 
   // 安全网：选中的技能若已不可用（费用/次数/透支上限等），回退到落子或 opener，
@@ -454,6 +458,9 @@ export function aiChooseMove(state: TTT3GameState, player: TTT3Player, level: nu
       return aiLv2Greedy(state, player, moves);
     case 3:
       return aiLv3MonteCarlo(state, player, moves);
+    case 4:
+    case 5:
+      return aiLv4MonteCarlo(state, player, moves, level);
     default:
       return moves[0];
   }
@@ -517,9 +524,22 @@ function aiLv2Greedy(state: TTT3GameState, player: TTT3Player, moves: number[]):
 }
 
 function aiLv3MonteCarlo(state: TTT3GameState, player: TTT3Player, moves: number[]): number {
-  const simulations = 200;
+  return aiMonteCarlo(state, player, moves, 200);
+}
+
+/**
+ * Lv4/5：更多模拟次数 + 同分时用位置价值破平。
+ * 仍使用随机 rollout，保证不会读取隐藏概率之外的信息。
+ */
+function aiLv4MonteCarlo(state: TTT3GameState, player: TTT3Player, moves: number[], level: number): number {
+  return aiMonteCarlo(state, player, moves, level >= 5 ? 420 : 300);
+}
+
+function aiMonteCarlo(state: TTT3GameState, player: TTT3Player, moves: number[], simulations: number): number {
   let bestMove = moves[0];
   let bestWinRate = -1;
+  let bestTiebreak = -Infinity;
+  const posWeight = [3, 2, 3, 2, 4, 2, 3, 2, 3];
 
   for (const m of moves) {
     let wins = 0;
@@ -527,8 +547,10 @@ function aiLv3MonteCarlo(state: TTT3GameState, player: TTT3Player, moves: number
       if (simulateOnce(state, player, m)) wins++;
     }
     const winRate = wins / simulations;
-    if (winRate > bestWinRate) {
+    const tiebreak = posWeight[m] + computeFinalProb(state, player, m) / 100;
+    if (winRate > bestWinRate || (winRate === bestWinRate && tiebreak > bestTiebreak)) {
       bestWinRate = winRate;
+      bestTiebreak = tiebreak;
       bestMove = m;
     }
   }

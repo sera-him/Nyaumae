@@ -1,7 +1,8 @@
-# Crawlers: nothing to see here
+# Robots policy is generated at build time by scripts/generate-static-pages.mjs
+# (allow all, explicit AI-crawler allows, and an absolute Sitemap line).
+# This source file is only a fallback for previews that skip the build step.
 User-agent: *
-Disallow: /api/
-Disallow: /api/*
-Disallow: /api/*/
-Disallow: /_api/
-Disallow: /docs/api
+Allow: /
+Disallow: /api
+
+Sitemap: https://nyaumae.pages.dev/sitemap.xml

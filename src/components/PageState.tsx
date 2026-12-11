@@ -86,7 +86,8 @@ export default function PageState({
     <section
       className={`aurora-state aurora-state--${kind}${compact ? ' aurora-state--compact' : ''}${fullPage ? ' aurora-state--page' : ''}${className ? ` ${className}` : ''}`}
       role={role}
-      aria-live={kind === 'loading' ? 'polite' : 'assertive'}
+      aria-live={role === 'alert' ? 'assertive' : 'polite'}
+      aria-atomic="true"
       aria-busy={kind === 'loading' || undefined}
     >
       <div className="aurora-state__icon" aria-hidden="true">

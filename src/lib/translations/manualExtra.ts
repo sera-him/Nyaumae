@@ -525,7 +525,7 @@ export const MANUAL_EXTRA: Record<string, string> = {
   "四种模式": "Four modes",
   "搜索词汇（支持中文、Dadi Sapichi）...": "Search words (Chinese or Dadi Sapichi)…",
   "所有城市同时生产、施工、合作和应对事件。没有回合、行动点或“轮到谁”。一局分为奠基、联动、都会三个等长时代，分别开放 1、2、3 级建筑。": "All cities produce, build, cooperate and respond together. No turns, no action points, no “whose move”. A session runs through three equal eras — Foundation, Linkage, Metropolis — unlocking tier-1/2/3 buildings.",
-  "所有题目都属于标准考试题。下一次完整考试仍会覆盖十个维度和全部 50 道题，下面的维度可作为回顾重点。": "All items belong to the standard exam. The next full run still covers ten dimensions and all 50 items; treat these as review focus.",
+  "所有题目都属于标准考试题。下一次完整考试仍会覆盖十个维度和全部 80 道题，下面的维度可作为回顾重点。": "All items belong to the standard exam. The next full run still covers ten dimensions and all 80 items; treat these as review focus.",
   "探索角色\n          ": "Explore characters",
   "提交答案\n              ": "Submit answers",
   "提交后将基于你当前填写的答案计算生成二维码，无需全部填完；答案全部正确时才能得到有效的二维码。\n          ": "On submit, a QR code is computed from your current answers — no need to fill everything; only a fully correct set yields a valid code.",

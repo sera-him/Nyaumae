@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, User, BookOpen, Sparkles, Settings, Swords, BookMarked, BarChart3, ArrowUpRight, RotateCcw } from 'lucide-react';
+import { Search, X, User, BookOpen, Sparkles, Settings, Swords, BookMarked, BarChart3, ArrowUpRight, RotateCcw, Gamepad2, BrainCircuit, MessageCircle } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import PageState from '@/components/PageState';
+import { matchesQuickSearchGroup, type QuickSearchGroup } from '@/lib/searchContentGroups';
 import { getPopularWords, getRelatedWords, getWordFreqScore, type WordFreq } from '@/data/wordFrequency';
 import { getWordFrequencyCloudsEn, getEnWordFreqScore } from '@/data/wordFrequencyEn';
 import { loadSearchData } from '@/lib/searchDataLoader';
+import { foldSearchLigatures } from '@/lib/searchText';
 import { recordSearch } from '@/lib/analytics';
 import { useSearchSession } from '@/hooks/useSearchSession';
 import { useLocale } from '@/hooks/useLocale';
@@ -45,8 +47,8 @@ interface SearchModalProps {
 }
 
 function getSnippet(content: string, query: string, maxLen = 80): string {
-  const lowerContent = content.toLowerCase();
-  const lowerQuery = query.toLowerCase().trim();
+  const lowerContent = foldSearchLigatures(content.toLowerCase());
+  const lowerQuery = foldSearchLigatures(query.toLowerCase().trim());
   const words = lowerQuery.split(/[\s·.\-—]+/).filter(w => w.length > 0);
   let bestIdx = -1;
   for (const word of words) {
@@ -64,15 +66,15 @@ function getSnippet(content: string, query: string, maxLen = 80): string {
 
 function HighlightText({ text, query }: { text: string; query: string }) {
   if (!query.trim()) return <>{text}</>;
-  const words = query.toLowerCase().trim().split(/[\s·.\-—]+/).filter(w => w.length > 0);
+  const words = foldSearchLigatures(query.toLowerCase().trim()).split(/[\s·.\-—]+/).filter(w => w.length > 0);
   if (words.length === 0) return <>{text}</>;
-  const escapedWords = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const escapedWords = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ae/g, '(?:ae|æ)'));
   const pattern = new RegExp('(' + escapedWords.join('|') + ')', 'gi');
   const parts = text.split(pattern);
   return (
     <>
       {parts.map((part, i) => {
-        const isMatch = words.some(w => w.toLowerCase() === part.toLowerCase());
+        const isMatch = words.some(w => foldSearchLigatures(part.toLowerCase()) === w);
         return isMatch ? (
           <mark key={i} className="bg-nc-text-muted/25 text-nc-text rounded px-0.5">{part}</mark>
         ) : (
@@ -136,17 +138,33 @@ function resolveRoute(item: FullSearchItem): string {
   return '/' + anchor;
 }
 
+const QUICK_GROUP_LABELS: Record<QuickSearchGroup, { zh: string; en: string }> = {
+  all: { zh: '全部', en: 'All' },
+  stories: { zh: '故事', en: 'Stories' },
+  characters: { zh: '角色', en: 'Characters' },
+  world: { zh: '世界观', en: 'World' },
+  games: { zh: '游戏', en: 'Games' },
+};
+
+const SEARCH_FEATURES = [
+  { href: '/playground', icon: Gamepad2, zh: '游戏目录', en: 'Playground', descZh: '查找站内游戏、Scratch 项目与规则', descEn: 'Browse in-site games, Scratch projects and rules' },
+  { href: '/nctb', icon: BrainCircuit, zh: 'NCTB 认知实验室', en: 'NCTB Cognition Lab', descZh: '开始完整考试或单维专项，进度可恢复', descEn: 'Start a full or focused session with local resume support' },
+  { href: '/chat', icon: MessageCircle, zh: 'AI 对话', en: 'AI Chat', descZh: '选择视觉主题，使用共享模型与会话设置', descEn: 'Choose a visual theme with shared model and conversation settings' },
+] as const;
+
 export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const { query, setQuery, setSearchState } = useSearchSession();
   const locale = useLocale();
   const isEn = locale === 'en';
   const [results, setResults] = useState<{ item: FullSearchItem; score: number }[]>([]);
+  const [activeGroup, setActiveGroup] = useState<QuickSearchGroup>('all');
   const [popularWords, setPopularWords] = useState<WordFreq[]>([]);
   const [isIndexReady, setIsIndexReady] = useState(false);
   const [searchedQuery, setSearchedQuery] = useState('');
   const [searchLoadError, setSearchLoadError] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const navigate = useNavigate();
   const trimmedQuery = query.trim();
@@ -176,6 +194,11 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     fullPageTitle: isEn ? 'Full search page' : '完整搜索页面',
     fullPageDesc: isEn ? 'For filtering and sharing; continues after refresh.' : '适合筛选、分享，刷新后仍可继续。',
     openFullPage: isEn ? 'Open full search' : '打开完整搜索页',
+    discoveryTitle: isEn ? 'Or explore an interactive feature' : '也可以直接进入互动功能',
+    discoveryDesc: isEn ? 'These are feature links, not search results.' : '以下是功能入口，不是搜索结果。',
+    clearSearch: isEn ? 'Clear search' : '清除搜索',
+    emptyFullSearch: isEn ? 'Try full search' : '去完整搜索页',
+    filterAria: isEn ? 'Filter current search results' : '筛选当前搜索结果',
     scoreLabel: (score: number) => isEn
       ? (score >= 1400 ? 'exact match' : score >= 850 ? 'phrase match' : score >= 700 ? 'prefix match' : score >= 500 ? 'title match' : score >= 400 ? 'word match' : score >= 250 ? 'content match' : score >= 150 ? 'prefix match' : score >= 100 ? 'fuzzy match' : 'related')
       : (score >= 1400 ? '完全匹配' : score >= 850 ? '短语匹配' : score >= 700 ? '前缀匹配' : score >= 500 ? '标题匹配' : score >= 400 ? '整词匹配' : score >= 250 ? '内容匹配' : score >= 150 ? '前缀匹配' : score >= 100 ? '模糊匹配' : '相关'),
@@ -249,6 +272,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     let cancelled = false;
     const timer = setTimeout(async () => {
       if (!isOpen) return;
+      setActiveGroup('all');
       if (!trimmedQuery) {
         setResults([]);
         setSearchedQuery('');
@@ -257,7 +281,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
         return;
       }
       setSearchState({ status: 'loading', resultCount: null });
-      const searchQuery = query.toLowerCase().trim() === 'sera-him' ? query + ' nyaumæ' : query;
+      const searchQuery = query.toLowerCase().trim() === 'sera-him' ? query + ' nyaumae' : query;
       try {
         const { fullTextSearch } = await loadSearchData();
         if (!cancelled) {
@@ -282,12 +306,40 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   }, [isOpen, query, setSearchState, trimmedQuery, locale, popularWordsFor]);
 
   useEffect(() => {
-    const handleKey = (e: KeyboardEvent) => {
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKey = (event: KeyboardEvent) => {
       // 输入法组词期间按 Escape 是取消组词，不应关闭搜索弹窗
-      if (e.key === 'Escape' && isOpen && !e.isComposing && e.keyCode !== 229) onClose();
+      if (event.key === 'Escape' && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(panelRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ) ?? []).filter((element) => element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) {
+        event.preventDefault();
+        panelRef.current?.focus();
+        return;
+      }
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
   }, [isOpen, onClose]);
 
   const handleClick = useCallback((item: FullSearchItem) => {
@@ -308,6 +360,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   }, [navigate, onClose, query, trimmedQuery]);
 
   const getScoreLabel = (score: number): string => ui.scoreLabel(score);
+  const displayedResults = results.filter(({ item }) => matchesQuickSearchGroup(item.category, activeGroup));
+  const groupOptions = (Object.keys(QUICK_GROUP_LABELS) as QuickSearchGroup[])
+    .filter((group) => group === 'all' || results.some(({ item }) => matchesQuickSearchGroup(item.category, group)));
 
   return (
     <AnimatePresence>
@@ -321,6 +376,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           role="dialog" aria-modal="true" aria-label={ui.ariaSearch}
         >
           <motion.div
+            ref={panelRef}
+            tabIndex={-1}
             initial={{ opacity: 0, y: -20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.95 }}
@@ -337,7 +394,12 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={ui.placeholder}
-                className="flex-1 bg-transparent text-nc-text placeholder:text-nc-text-muted outline-none text-sm"
+                aria-label={ui.ariaSearch}
+                aria-controls="site-search-results"
+                aria-busy={isIndexLoading || isSearchLoading}
+                autoComplete="off"
+                spellCheck={false}
+                className="flex-1 min-w-0 bg-transparent text-nc-text placeholder:text-nc-text-muted outline-none text-sm"
               />
               <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono bg-nc-bg-tertiary border border-nc-violet/20 rounded text-nc-text-muted">
                 ESC
@@ -347,7 +409,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               </button>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto">
+            <div id="site-search-results" className="site-search-results max-h-[60vh] overflow-y-auto">
               {isIndexLoading || isSearchLoading ? (
                 <PageState kind="loading" title={ui.loadingTitle} description={ui.loadingDesc} compact />
               ) : searchLoadError ? (
@@ -367,7 +429,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   {query.toLowerCase().trim() === 'sera-him' && (
                     <div className="mx-4 mb-2 px-3 py-2 rounded-lg bg-nc-rose/10 border border-nc-rose/20 text-xs">
                       <span className="text-nc-rose font-medium">{isEn ? 'Easter egg found!' : '发现彩蛋！'}</span>
-                      <span className="text-nc-text-secondary ml-1">sera-him → nyaumæ</span>
+                      <span className="text-nc-text-secondary ml-1">sera-him → nyaumae</span>
                     </div>
                   )}
                   {(() => {
@@ -390,15 +452,23 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       </div>
                     ) : null;
                   })()}
+                  {groupOptions.length > 1 && <div className="site-search-group-filters" role="group" aria-label={ui.filterAria}>
+                    {groupOptions.map((group) => {
+                      const count = group === 'all' ? results.length : results.filter(({ item }) => matchesQuickSearchGroup(item.category, group)).length;
+                      return <button key={group} type="button" aria-pressed={activeGroup === group} onClick={() => setActiveGroup(group)}>
+                        {isEn ? QUICK_GROUP_LABELS[group].en : QUICK_GROUP_LABELS[group].zh}<span>{count}</span>
+                      </button>;
+                    })}
+                  </div>}
                   {(() => {
                     const totalOccurrences = trimmedQuery.split(/[\s·.,，。！？：；/()（）-]+/).filter(Boolean).reduce((s, w) => s + (isEn ? getEnWordFreqScore(w) : getWordFreqScore(w)), 0);
                     return (
                       <p className="px-4 py-1 text-xs text-nc-text-muted">
-                        {ui.totalLabel(results.length)}{totalOccurrences ? ui.totalTimes(totalOccurrences) : ''}{ui.sortNote}
+                        {ui.totalLabel(displayedResults.length)}{activeGroup !== 'all' ? ` / ${results.length}` : ''}{totalOccurrences ? ui.totalTimes(totalOccurrences) : ''}{ui.sortNote}
                       </p>
                     );
                   })()}
-                  {results.map(({ item, score }, idx) => {
+                  {displayedResults.map(({ item, score }, idx) => {
                     const Icon = categoryIcons[item.category] || Search;
                     const snippet = getSnippet(item.content, query);
                     return (
@@ -437,10 +507,27 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     </div>
                   )}
                   <PageState kind="empty" title={ui.notFound(query)} description={ui.notFoundDesc} compact />
+                  <div className="site-search-empty-actions">
+                    <button type="button" onClick={() => setQuery('')}><X />{ui.clearSearch}</button>
+                    <button type="button" onClick={openFullSearch}>{ui.emptyFullSearch}<ArrowUpRight /></button>
+                  </div>
                 </div>
               ) : (
-                <div className="py-6 px-4">
-                  <p className="text-xs text-nc-text-muted mb-3">{ui.popularTitle}</p>
+                <div className="py-4 px-4">
+                  <section className="site-search-feature-discovery" aria-labelledby="site-search-feature-title">
+                    <header><strong id="site-search-feature-title">{ui.discoveryTitle}</strong><span>{ui.discoveryDesc}</span></header>
+                    <div>
+                      {SEARCH_FEATURES.map((feature) => {
+                        const Icon = feature.icon;
+                        return <button key={feature.href} type="button" onClick={() => { onClose(); navigate(feature.href); }}>
+                          <Icon aria-hidden="true" />
+                          <span><strong>{isEn ? feature.en : feature.zh}</strong><small>{isEn ? feature.descEn : feature.descZh}</small></span>
+                          <ArrowUpRight aria-hidden="true" />
+                        </button>;
+                      })}
+                    </div>
+                  </section>
+                  <p className="site-search-popular-title text-xs text-nc-text-muted mb-3">{ui.popularTitle}</p>
                   <div className="flex flex-wrap gap-1.5">
                     {popularWords.map(({ word: tag, count }) => (
                       <button

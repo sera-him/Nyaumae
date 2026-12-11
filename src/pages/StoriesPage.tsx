@@ -13,6 +13,7 @@ import RotatingImage from '@/components/RotatingImage';
 import '../styles/stories-index.css'
 import { getLatestReadingProgress, getReadingProgressMap } from '@/lib/readingState';
 import { getStoryCovers } from '@/data/storyCovers';
+import { StoryCardDetails } from '@/components/StoryGuide';
 
 function getStoryThemeClass(storyId: string): string {
   const map: Record<string, string> = {
@@ -64,7 +65,7 @@ export default function StoriesPage() {
             <p className="aurora-eyebrow">03 / STORY DIRECTORY</p>
             <h1 className="aurora-title">{L("故事章节")}</h1>
             <p className="aurora-lead">
-              {stories.length} {L("个叙事宇宙，等待神经连接\n            ")}</p>
+              {stories.length} {L("部作品，等待神经连接\n            ")}</p>
           </motion.div>
 
           {latestProgress && (
@@ -92,7 +93,10 @@ export default function StoriesPage() {
                   className={`story-aurora-card motion-signal-card group ${getStoryThemeClass(story.id)}`}
                   data-motion-interactive="true"
                 >
-                  <div className="story-motion-cover aspect-video relative overflow-hidden bg-nc-bg">
+                  <div className={`story-motion-cover relative overflow-hidden bg-nc-bg ${story.id === 'fox-penguin' ? 'aspect-[4/5]' : 'aspect-video'}`}>
+                    {story.id === 'fox-penguin' && (
+                      <span className="sr-only">{L("红狐狸与白企鹅并肩坐在海边，望着肥皂泡映出的彩虹")}</span>
+                    )}
                     {covers.length > 1 ? (
                       <div className="absolute inset-0">
                         <RotatingImage
@@ -120,6 +124,7 @@ export default function StoriesPage() {
                       )}
                     </div>
                   </div>
+                  {!_en && <StoryCardDetails storyId={story.id} />}
                   <div className="story-card-footer p-4 flex items-center justify-between gap-3">
                     <span className="flex items-center text-xs text-nc-text-muted shrink-0">
                       <span className="story-theme-dot" style={{ backgroundColor: getStoryDotColor(story.id) }} />
@@ -139,7 +144,7 @@ export default function StoriesPage() {
 
           <div className="stories-footer-band">
             <div className="stories-footer-stat">
-              <small>{L("UNIVERSES / 叙事宇宙")}</small>
+              <small>{L("STORIES / 作品")}</small>
               <strong>{stories.length}</strong>
             </div>
             <div className="stories-footer-stat">

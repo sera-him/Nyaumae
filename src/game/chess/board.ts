@@ -5,7 +5,7 @@
 import { chessBoardLayout } from '../../data/chess';
 import type {
   Board, Position, Player, Piece, PieceType,
-  GameState, PoisonMap,
+  GameState, PoisonMap, CellContent,
 } from './types';
 import { BOARD_SIZE, ALL_PIECE_TYPES, CRITICAL_PIECES } from './types';
 
@@ -138,6 +138,31 @@ export function getPoison(board: Board, pos: Position, poison: PoisonMap): numbe
 /** 生成棋子唯一键（用于中毒/恐惧跟踪） */
 export function pieceKey(piece: Piece, pos: Position): string {
   return `${piece.owner}_${piece.type}_${pos.row}_${pos.col}`;
+}
+
+/** 格子内容 → 棋谱记法代码：白方大写、黑方小写、毒药 D、奶酪 CY/CO/CB/CP/CK；空格为 null */
+export function cellCode(cell: CellContent): string | null {
+  if (cell === null) return null;
+  if (typeof cell === 'string') return cell === 'poison' ? 'D' : cell;
+  return cell.owner === 'white' ? cell.type : cell.type.toLowerCase();
+}
+
+/** 棋谱坐标：列 A–L（从左到右）+ 行 1–12（从上到下，A1 = 黑方左上角，L12 = 白方右下角） */
+export const COL_LETTERS = 'ABCDEFGHIJKL';
+
+/** 坐标 → 棋谱记法，如 {row:10,col:11} → "L11" */
+export function coordName(pos: Position): string {
+  return `${COL_LETTERS[pos.col]}${pos.row + 1}`;
+}
+
+/** 棋谱记法 → 坐标；格式不对返回 null */
+export function parseCoord(text: string): Position | null {
+  const m = /^([A-Za-z])\s*([1-9]|1[0-2])$/.exec(text.trim());
+  if (!m) return null;
+  const col = COL_LETTERS.indexOf(m[1].toUpperCase());
+  const row = Number(m[2]) - 1;
+  if (col < 0 || col >= BOARD_SIZE || row < 0 || row >= BOARD_SIZE) return null;
+  return { row, col };
 }
 
 /** 获取女巫相邻8格 */

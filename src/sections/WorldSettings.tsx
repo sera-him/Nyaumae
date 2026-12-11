@@ -15,6 +15,9 @@ import {
   cacheHitPuzzleNote, noahWorldScenarioNote, willSpecialChildNote,
   jurisdictionFourRules, falsePainTestNote, ageDigitTitles, cayleyDicksonLedger,
   candyOmegaParadox, concurrencyLocksNote, csLayersNote,
+  importanceScoreNote, gloveCharterNote, cityAssetResetNote, ageOptInNote,
+  schoolSeatTradingNote, childLiabilityLayersNote, parentFullResponsibilityNote, hourlyFoodChainNote,
+  superintelligenceSocietyNote,
 } from '@/data/worldSettings';
 import {
   citizenLevelSystemEn, teacherVotingRuleEn, workplaceBlindnessRuleEn, specialChildrenNotesEn, autismFeaturesEn,
@@ -24,6 +27,9 @@ import {
   cacheHitPuzzleNoteEn, noahWorldScenarioNoteEn, willSpecialChildNoteEn,
   jurisdictionFourRulesEn, falsePainTestNoteEn, ageDigitTitlesEn, cayleyDicksonLedgerEn,
   candyOmegaParadoxEn, concurrencyLocksNoteEn, csLayersNoteEn,
+  importanceScoreNoteEn, gloveCharterNoteEn, cityAssetResetNoteEn, ageOptInNoteEn,
+  schoolSeatTradingNoteEn, childLiabilityLayersNoteEn, parentFullResponsibilityNoteEn, hourlyFoodChainNoteEn,
+  superintelligenceSocietyNoteEn,
 } from '@/data/worldSettings.en';
 import {
   p2rDefinition,
@@ -35,6 +41,7 @@ import { Settings, Cat, Scale, Sparkles, Zap, GraduationCap, HeartPulse, BookMar
 import SmartImage from '@/components/SmartImage';
 import { confirmAction } from '@/lib/confirmAction';
 import LandAllocationPolicy from '@/sections/LandAllocationPolicy';
+import WorldConceptIndex from '@/sections/WorldConceptIndex';
 
 /** 4D Test result color: gradient from top to bottom (index-based), not id-based */
 const RESULT_COLORS = [
@@ -333,6 +340,15 @@ export default function WorldSettings() {
   const candyOmegaText = _en ? candyOmegaParadoxEn : candyOmegaParadox;
   const concurrencyLocksText = _en ? concurrencyLocksNoteEn : concurrencyLocksNote;
   const csLayersText = _en ? csLayersNoteEn : csLayersNote;
+  const importanceScoreText = _en ? importanceScoreNoteEn : importanceScoreNote;
+  const gloveCharterText = _en ? gloveCharterNoteEn : gloveCharterNote;
+  const cityResetText = _en ? cityAssetResetNoteEn : cityAssetResetNote;
+  const ageOptInText = _en ? ageOptInNoteEn : ageOptInNote;
+  const schoolSeatTradingText = _en ? schoolSeatTradingNoteEn : schoolSeatTradingNote;
+  const childLiabilityText = _en ? childLiabilityLayersNoteEn : childLiabilityLayersNote;
+  const parentFullText = _en ? parentFullResponsibilityNoteEn : parentFullResponsibilityNote;
+  const foodChainText = _en ? hourlyFoodChainNoteEn : hourlyFoodChainNote;
+  const superintelligenceText = _en ? superintelligenceSocietyNoteEn : superintelligenceSocietyNote;
   return (
     <section id="world-settings" className="py-24 px-4 sm:px-6 relative">
       <div className="max-w-[1100px] mx-auto">
@@ -373,6 +389,8 @@ export default function WorldSettings() {
           <p className="text-base text-nc-text mt-3 font-medium">{semanticHighlightProse(hypothesis)}</p>
         </div>
 
+        {!_en && <div className="mb-8"><WorldConceptIndex /></div>}
+
         {/* 国别来源提示：这些规则可能来自世界中的不同国家 */}
         <div className="bg-[var(--aurora-brand-bg-raised)] border border-[#FFD17A]/15 rounded-xl p-4 mb-8 scroll-mt-[100px]">
           <p className="text-sm text-nc-text-secondary leading-relaxed">
@@ -387,10 +405,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 01</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'Foundations & Judgment' : '总纲与评判'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '7 entries' : '7 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '8 entries' : '8 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'What this world measures by: relatedness, principles, external judgment, false pain, FIRE and the epoch.' : '这个世界的评判尺度从哪里来——亲缘公式、哲学原则、外部判定、假痛苦、FIRE 与纪元。'}
+            {_en ? 'What this world measures by: relatedness, importance, principles, external judgment, false pain, FIRE and the epoch.' : '这个世界的评判尺度从哪里来——亲缘公式、重要程度、哲学原则、外部判定、假痛苦、FIRE 与纪元。'}
           </p>
         </div>
 
@@ -495,7 +513,7 @@ export default function WorldSettings() {
         <CollapsibleCard
           id="setting-p2r"
           title={semanticHighlight("亲缘距离公式 p₂r")}
-          summary={semanticHighlight("角色之间亲密度由公式 p₂r = Σ(互动强度 × 情感共鸣) / Σ(时间衰减) 计算，例：墨璇玥.iv 与咪呀 p₂r=1.498")}
+          summary={semanticHighlight("p₂r = −log₂r；r 为公式输入的相关系数，现有角色数值是设定样本，不能据此反推具体亲属关系")}
           icon={<HeartPulse className="w-5 h-5 text-[var(--aurora-brand-cyan)]" />}
           titleColor="text-nc-text"
           borderColor="border-[#8B5CF6]/10"
@@ -505,6 +523,23 @@ export default function WorldSettings() {
             <p className="text-sm text-nc-text-secondary mt-2">
               {semanticHighlight("例：墨璇玥.iv 与咪呀 p₂r=1.498，与 Mia p₂r=0.970，与米娅 p₂r=0.970")}
             </p>
+            <p className="mt-3 text-xs leading-relaxed text-nc-text-muted">
+              {semanticHighlight("这些数值是站内设定样本。现有资料未给出各样本的完整计算过程，因此不再把它们解释为互动强度、情感共鸣或时间衰减指标。")}
+            </p>
+          </div>
+        </CollapsibleCard>
+
+        {/* 重要程度评分规则 */}
+        <CollapsibleCard
+          id="setting-importance-score"
+          title={semanticHighlight("重要程度评分规则")}
+          summary={semanticHighlight("重要程度 = 所有人（含本人）评价中的最大值，再取「现在与所有未来」的最大值；死者仍参与但乘以存活率；分数只用于定量分配（stride），不能用于定性排序")}
+          icon={<Scale className="w-5 h-5 text-[var(--aurora-brand-cyan)]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#00E5CC]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(importanceScoreText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -537,7 +572,7 @@ export default function WorldSettings() {
         <CollapsibleCard
           id="nyaumaeism"
           title={"nyaumæism"}
-          summary={L("nyaumæ 是一名 2 年级学生提出的哲学体系")}
+          summary={L("由本站作者 nyaumæ 提出的哲学体系")}
           icon={<BookMarked className="w-4 h-4 text-[var(--aurora-brand-cyan)]" />}
           borderColor="border-[#00E5CC]/20"
           titleColor="text-[var(--aurora-brand-cyan)]"
@@ -545,7 +580,7 @@ export default function WorldSettings() {
         >
           <div className="p-6 space-y-4">
             <p className="text-xs text-[var(--aurora-brand-cyan)] italic border-l-2 border-[#00E5CC]/20 pl-3">
-              {L("nyaumæ 是一名 2 年级学生。以下是这名学生提出的七条哲学原则。\r\n            ")}</p>
+              {L("nyaumæ 是本站作者。以下记录作者提出的七条哲学原则。\r\n            ")}</p>
             {nyaumaeismPrinciples.map((p) => (
               <div key={p.id} className="border-l-2 border-[#00E5CC]/20 pl-4">
                 <h4 className="text-base font-semibold text-nc-text mb-1">{p.id}. {p.title}</h4>
@@ -617,10 +652,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 02</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'World-Scale Speculation' : '世界推演'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '4 entries' : '4 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '7 entries' : '7 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Sacrifice, balance-or-random, ark admission, and the world after Noah.' : '献祭、配平还是随机、方舟准入、诺亚之后——大尺度抉择的几组推演。'}
+            {_en ? 'Sacrifice, balance-or-random, ark admission, the world after Noah, the Gauntlet Charter, city asset resets and the superintelligence society.' : '献祭、配平还是随机、方舟准入、诺亚之后、手套宪章、城市资产重置与超级智能社会——大尺度抉择的几组推演。'}
           </p>
         </div>
 
@@ -684,6 +719,48 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(noahScenarioText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 《手套宪章》 */}
+        <CollapsibleCard
+          id="setting-glove-charter"
+          title={semanticHighlight("《手套宪章》")}
+          summary={semanticHighlight("无限手套为唯一执行者：每次新生按 p = min(1, g + h) 处决资源占有第一者；差距项管贫富比、人头项管总人口；参数交付后永不可改")}
+          icon={<Zap className="w-5 h-5 text-[#00E5CC]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#00E5CC]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(gloveCharterText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 超级智能社会规则 */}
+        <CollapsibleCard
+          id="setting-superintelligence-society"
+          title={semanticHighlight("超级智能社会规则")}
+          summary={semanticHighlight("无法律、无警察、无法院：超级智能只执行你的决定——挡住一切身体伤害、拉黑即令对方关于你的言论全宇宙消失、钱只借不送且保证必还")}
+          icon={<Brain className="w-5 h-5 text-[#00E5CC]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#00E5CC]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(superintelligenceText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 城市资产重置机制 */}
+        <CollapsibleCard
+          id="setting-city-asset-reset"
+          title={semanticHighlight("城市资产重置机制")}
+          summary={semanticHighlight("每城每日 0.0002354 概率被重置，全城资产没收后拆分平分或拍卖平分；满 25 岁无子女者权重 N−M，其余 T−M")}
+          icon={<Landmark className="w-5 h-5 text-[#00E5CC]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#00E5CC]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(cityResetText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -816,10 +893,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 04</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'Childhood & Development' : '儿童与发育'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '15 entries' : '15 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '17 entries' : '17 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Age choice, reverse growth, permanent five, autonomy and privilege, medication, destigmatization, special children.' : '年龄自选、逆生长、永久五岁、儿童自治与优待、用药与痛苦、去污名、教师投票、特殊儿童与自闭症。'}
+            {_en ? 'Age choice and age opt-in, reverse growth, permanent five, autonomy and privilege, parents bearing all liability, medication, destigmatization, special children.' : '年龄自选与 opt-in、逆生长、永久五岁、儿童自治与优待、家长全责、用药与痛苦、去污名、教师投票、特殊儿童与自闭症。'}
           </p>
         </div>
 
@@ -833,6 +910,20 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(selfChosenAgeText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 年龄 Opt-in 系统 */}
+        <CollapsibleCard
+          id="setting-age-opt-in"
+          title={semanticHighlight("年龄 Opt-in 系统")}
+          summary={semanticHighlight("年龄不自动升级，必须自己 opt-in；不考试＝负无穷＝永远婴儿，交白卷也能靠年龄分慢慢升；中年才能参选领导人")}
+          icon={<IdCard className="w-5 h-5 text-[var(--aurora-brand-violet)]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#8B5CF6]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(ageOptInText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -891,6 +982,20 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(parentPayingLawText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 家长承担一切孩子的责任 */}
+        <CollapsibleCard
+          id="setting-parent-full-responsibility"
+          title={semanticHighlight("家长承担一切孩子的责任")}
+          summary={semanticHighlight("家长答应买电脑又反悔、孩子砸店，店无错——因此孩子造成的一切责任由家长承担")}
+          icon={<HandCoins className="w-5 h-5 text-[var(--aurora-brand-violet)]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#8B5CF6]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(parentFullText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -1057,10 +1162,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 05</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'Learning, Technology & Information' : '学习·技术与信息'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '11 entries' : '11 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '12 entries' : '12 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Miia\u2019s school, scheduling, parsing, concurrency, number systems, paradoxes, puns, AI energy, cache hit.' : '咪呀学校、秋千调度、LL(1)、SDD/SDT、并发锁、数系扩张、糖果悖论、星期谐音、寒假、AI 能耗、cache hit。'}
+            {_en ? 'Miia\u2019s school and secret seat trading, scheduling, parsing, concurrency, number systems, paradoxes, puns, AI energy, cache hit.' : '咪呀学校与学籍秘密交易、秋千调度、LL(1)、SDD/SDT、并发锁、数系扩张、糖果悖论、星期谐音、寒假、AI 能耗、cache hit。'}
           </p>
         </div>
 
@@ -1087,6 +1192,20 @@ export default function WorldSettings() {
                 </div>
               ))}
             </div>
+          </div>
+        </CollapsibleCard>
+
+        {/* 学籍秘密交易方案 */}
+        <CollapsibleCard
+          id="setting-school-seat-trading"
+          title={semanticHighlight("学籍秘密交易方案")}
+          summary={semanticHighlight("只交易录取通知书、买方孩子仍须自己考及格；终身限售一次、学校抽 5%；超级智能读心跑双边拍卖，并对买卖双方全场隐身")}
+          icon={<GraduationCap className="w-5 h-5 text-[var(--aurora-brand-cyan)]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#00E5CC]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(schoolSeatTradingText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -1237,10 +1356,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 06</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'Law & Punishment' : '法律与惩罚'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '6 entries' : '6 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '7 entries' : '7 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Sentencing, ranges, fairness rules, hate metrics, victim-capped penalties, jurisdiction.' : '量刑、量刑区间、公平十条、恨度量、受害封顶、管辖权四规则。'}
+            {_en ? 'Sentencing, ranges, fairness rules, hate metrics, victim-capped penalties, jurisdiction, child liability layers.' : '量刑、量刑区间、公平十条、恨度量、受害封顶、管辖权四规则、儿童责任三层。'}
           </p>
         </div>
 
@@ -1332,6 +1451,20 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(jurisdictionText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 儿童定罪·案底·量刑三层 */}
+        <CollapsibleCard
+          id="setting-child-liability-layers"
+          title={semanticHighlight("儿童定罪·案底·量刑三层")}
+          summary={semanticHighlight("定罪回归普通标准、案底单列一层、儿童宽容全部下移到量刑；过错门槛按对象分无意/故意；传播他人过错者直接判刑且不可封存")}
+          icon={<Gavel className="w-5 h-5 text-emerald-400" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(childLiabilityText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -1570,6 +1703,20 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-mono">{semanticHighlightProse(beanChainText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 十二小时食物链 */}
+        <CollapsibleCard
+          id="setting-hourly-food-chain"
+          title={semanticHighlight("十二小时食物链")}
+          summary={semanticHighlight("从 12:00 唱歌的青春小鸟开始，每小时被下一个吃掉，绕完 12 小时后小鸟吃老鼠、青春小鸟回归")}
+          icon={<Clock className="w-5 h-5 text-[var(--aurora-brand-red)]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#EF4444]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(foodChainText)}</pre>
           </div>
         </CollapsibleCard>
 

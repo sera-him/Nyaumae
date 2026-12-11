@@ -4,6 +4,8 @@ import { getLocale } from '@/lib/i18n';
 
 import { BookOpen, ChevronDown, ChevronUp, RotateCcw, Sparkles } from 'lucide-react';
 import './GiantCatch.css';
+import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
+import { DEFAULT_AI_DIFFICULTY, type AiDifficultyLevel } from '@/game/ai/difficulty';
 
 /**
  * 《大人国抓小人》——以《大人国的小女孩》停车场为舞台的非对称追逐游戏。
@@ -193,14 +195,40 @@ function bfsDistance(from: Point, to: Point): number {
 }
 
 /** AI 小满：从合法行动中挑“之后离喵呜 BFS 距离最近”的一步；能碰到就直接抓。 */
-function aiGiantMove(state: GameState): MoveOption {
+function aiGiantMove(state: GameState, level = 3): MoveOption {
   const options = giantMoveOptions(state);
+  if (options.length === 0) return { target: state.giant, path: [], dash: false };
+  if (level <= 1) return options[Math.floor(Math.random() * options.length)];
+
   let best = options[0];
   let bestKey = Number.POSITIVE_INFINITY;
   for (const option of options) {
-    if (option.path.some((cell) => same(cell, state.mouse))) return option;
-    const nextDist = bfsDistance(option.target, state.mouse);
-    const key = nextDist * 100 - option.path.length;
+    const catches = option.path.some((cell) => same(cell, state.mouse));
+    if (catches) return option;
+
+    let key = bfsDistance(option.target, state.mouse) * 100 - option.path.length;
+    if (level >= 4) {
+      // 高难度会看喵呜下一手能逃多远，而不只是当前距离。
+      const after = resolveGiantMove(state, option);
+      if (after.phase === 'ended') {
+        key = Number.NEGATIVE_INFINITY + 1;
+      } else {
+        const escapes = mouseMoveOptions(after);
+        const bestEscape = escapes.length === 0
+          ? 0
+          : Math.max(...escapes.map((escape) => {
+            const projected: GameState = {
+              ...after,
+              mouse: escape.target,
+              dashesLeft: after.dashesLeft - (escape.dash ? 1 : 0),
+              turn: after.turn + 1,
+            };
+            return giantDanger(projected);
+          }));
+        key = -bestEscape * 100 + bfsDistance(option.target, state.mouse);
+      }
+    }
+    if (level >= 2 && level <= 3 && Math.random() < 0.12) key += 8;
     if (key < bestKey) {
       bestKey = key;
       best = option;
@@ -210,23 +238,44 @@ function aiGiantMove(state: GameState): MoveOption {
 }
 
 /** AI 喵呜：最大化“小满下次行动可及范围中的最小距离”，冲刺留到危险时用。 */
-function aiMouseMove(state: GameState): MoveOption {
+function aiMouseMove(state: GameState, level = 3): MoveOption | null {
   const options = mouseMoveOptions(state);
-  let best = options[0] ?? null;
+  const fallback = options[0] ?? null;
+  if (!fallback) return null;
+  if (level <= 1) return options[Math.floor(Math.random() * options.length)];
+
+  let best: MoveOption = fallback;
   let bestKey = Number.NEGATIVE_INFINITY;
   for (const option of options) {
-    const projected: GameState = {
-      ...state,
-      mouse: option.target,
-      turn: state.turn + 1,
-      dashesLeft: state.dashesLeft - (option.dash ? 1 : 0),
-    };
-    const danger = giantDanger(projected);
+    const after = resolveMouseMove(state, option);
+    if (after.phase === 'ended') return option;
+    let danger = giantDanger(after);
+
+    if (level >= 5) {
+      // 专家：假设小满会选最难受的一步，再评估自己下一次能站在哪里。
+      let worst = Number.POSITIVE_INFINITY;
+      for (const giantOption of giantMoveOptions(after)) {
+        if (giantOption.path.some((cell) => same(cell, after.mouse))) {
+          worst = -1;
+          break;
+        }
+        const giantAfter = resolveGiantMove(after, giantOption);
+        if (giantAfter.phase === 'ended') {
+          worst = -1;
+          break;
+        }
+        worst = Math.min(worst, giantDanger(giantAfter));
+      }
+      danger = worst;
+    }
+
     const openness = ORTHO.filter((delta) => {
       const neighbor = { x: option.target.x + delta.x, y: option.target.y + delta.y };
       return inBounds(neighbor) && !obstacleAt(neighbor) && !same(neighbor, state.giant);
     }).length;
-    const key = danger * 10 + openness * 0.1 - (option.dash ? 2.5 : 0);
+    const dashPenalty = option.dash ? (level >= 4 && danger < 4 ? 0 : 2.5) : 0;
+    let key = danger * 10 + openness * 0.15 - dashPenalty;
+    if (level === 2 && Math.random() < 0.18) key += 20;
     if (key > bestKey) {
       bestKey = key;
       best = option;
@@ -361,6 +410,7 @@ function cellHint(p: Point, state: GameState, en: boolean): string {
 export default function GiantCatch() {
   const [state, setState] = useState<GameState>(() => createGame('mouse', 'standard'));
   const [showRules, setShowRules] = useState(true);
+  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
   const _en = getLocale() === 'en';
 
   const preset = PRESETS[state.presetKey];
@@ -408,10 +458,10 @@ export default function GiantCatch() {
     setState((current) => {
       if (current.phase !== 'playing') return current;
       if (playerIsMouse && pendingGiantTurn) {
-        return resolveGiantMove(current, aiGiantMove(current));
+        return resolveGiantMove(current, aiGiantMove(current, aiLevel));
       }
       if (!playerIsMouse && !pendingGiantTurn) {
-        const option = aiMouseMove(current);
+        const option = aiMouseMove(current, aiLevel);
         if (!option) {
           const stalled = appendLog(current, 'system', _en ? 'Mew-mew is surrounded; it has to stay put.' : '喵呜被围住了，只能停在原地。');
           return { ...stalled, turn: stalled.turn + 1 };
@@ -420,7 +470,7 @@ export default function GiantCatch() {
       }
       return current;
     });
-  }, [pendingGiantTurn, playerIsMouse, _en]);
+  }, [aiLevel, pendingGiantTurn, playerIsMouse, _en]);
 
   // 玩家操控喵呜且当前是自己回合、却找不到任何合法目标格：被围住。
   // 与 AI 侧「被围住只能原地」兜底对齐，只解锁回合推进，不改判胜负。
@@ -566,6 +616,10 @@ export default function GiantCatch() {
                   </button>
                 ))}
               </div>
+            </div>
+            <div className="gc-setup-block">
+              <span className="gc-setup-label">{L("AI 难度")}</span>
+              <AiDifficultyPicker value={aiLevel} onChange={setAiLevel} label="AI 难度" compact showDescription={false} showLabel={false} />
             </div>
           </section>
 

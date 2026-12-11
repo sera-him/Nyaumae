@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 import { isPoisonedRemoved, getAntennaPushTargets, canDecrypt } from '../src/game/chess/rules.ts';
 import { getRawMoves } from '../src/game/chess/moves.ts';
 import { executeMove } from '../src/game/chess/engine.ts';
-import { createInitialState } from '../src/game/chess/board.ts';
+import { createInitialBoard, createInitialState } from '../src/game/chess/board.ts';
+import { chessInitialPositionText, chessPieces } from '../src/data/chess.ts';
+import { fullTextSearch } from '../src/data/fullSearchIndex.ts';
 
 // 复合象棋中毒机制回归测试（P1-2）。
 // 权威依据：玩家可见规则面板 src/sections/chessRulesModel.ts 的 poisonData。
@@ -143,4 +145,46 @@ test('mouse poison under tier 7 inherits to the capturer; tier 7+ does not pass 
     to: { row: 5, col: 5 },
   });
   assert.equal(notInherited.poison['white_P_5_5'] || 0, 0, 'tier-7 mouse poison does not inherit');
+});
+
+// 全文搜索原本读不到初始局面（棋盘是字母矩阵，不是散文），
+// 于是「初始局面 / 开局摆法 / 某个坐标」搜不出任何东西。索引里补了一条由
+// chessBoardLayout 渲染的文本；这两条用例守住「文本 = 真实初始局面」和「能搜到」。
+test('searchable starting-position text matches createInitialBoard square by square', () => {
+  const board = createInitialBoard();
+  const columns = 'ABCDEFGHIJKL';
+  const nameByLetter = new Map(chessPieces.map((piece) => [piece.letter, piece.name]));
+  const lines = chessInitialPositionText.split('\n');
+  let occupied = 0;
+
+  for (let row = 1; row <= 12; row += 1) {
+    const line = lines.find((candidate) => candidate.startsWith(`第 ${row} 行：`));
+    assert.ok(line, `missing row ${row} in the starting-position text`);
+    for (let col = 0; col < 12; col += 1) {
+      const coordinate = `${columns[col]}${row}`;
+      const piece = board[row - 1][col];
+      if (!piece) {
+        assert.ok(
+          !new RegExp(`${coordinate}(?!\\d)`).test(line),
+          `row ${row} lists a piece on empty square ${coordinate}`,
+        );
+        continue;
+      }
+      occupied += 1;
+      const expected = `${coordinate} ${piece.owner === 'white' ? '白' : '黑'}${nameByLetter.get(piece.type)}`;
+      assert.ok(line.includes(expected), `row ${row} is missing "${expected}"`);
+    }
+  }
+
+  assert.equal(occupied, 64, 'the starting position should place 64 pieces');
+});
+
+test('full-text search reaches the compound chess starting position', () => {
+  for (const query of ['初始局面', '开局摆法', 'K12']) {
+    const hits = fullTextSearch(query);
+    assert.ok(
+      hits.some((hit) => hit.item.id === 'chess-initial-position'),
+      `"${query}" does not return the starting-position entry`,
+    );
+  }
 });

@@ -26,6 +26,7 @@ import { BATCH5_NCTB_CARD } from './entries/batch5-nctb-card';
 import { BATCH5_GAMES } from './entries/batch5-games';
 import { BATCH5_LORE } from './entries/batch5-lore';
 import { BATCH5_CHROME_MISC } from './entries/batch5-chrome';
+import { CHESS_RECORD_TRANSLATIONS } from './entries/chess-record';
 
 /** Whole-node replacements (trimmed text must equal the key). */
 export const EXACT_TRANSLATIONS: Record<string, string> = {
@@ -41,6 +42,7 @@ export const EXACT_TRANSLATIONS: Record<string, string> = {
   ...BATCH5_GAMES,
   ...BATCH5_LORE,
   ...BATCH5_CHROME_MISC,
+  ...CHESS_RECORD_TRANSLATIONS,
   // ---------- 站点结构与导航 ----------
   "首页": 'Home',
   "故事": 'Stories',
