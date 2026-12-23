@@ -3,7 +3,7 @@
 // ============================================================
 //
 // 坐标：列 A–L（从左到右）+ 行 1–12（从上到下）。A1 = 黑方左上角，L12 = 白方右下角。
-// 棋子码：白方大写、黑方小写（与棋盘显示一致）；毒药 D；奶酪 CY/CO/CB/CP/CK。
+// 棋子码：白方大写、黑方小写（与棋盘显示一致）；毒药 D；奶酪 CY/CO/CB/CP/CK/CM。
 //
 //   编辑棋盘（任意时刻可用，不消耗回合）
 //     【INC L11 R】        在空格 L11 放置白方车
@@ -58,7 +58,7 @@ export type ApplyResult = { ok: true; state: GameState } | ({ ok: false } & Reco
 // 代码 ↔ 格子内容
 // ============================================================
 
-/** 记法代码 → 格子内容。大写=白方、小写=黑方；D=毒药；CY/CO/CB/CP/CK=奶酪 */
+/** 记法代码 → 格子内容。大写=白方、小写=黑方；D=毒药；CY/CO/CB/CP/CK/CM=奶酪 */
 export function parseCellCode(code: string): Piece | 'poison' | CheeseType | null {
   const up = code.toUpperCase();
   if (up === 'D') return 'poison';

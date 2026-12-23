@@ -6,7 +6,8 @@
  * 模型很小（1.25M 版隐层 224、词表 2985），纯 JS 每字约 100 万次乘加，够用。
  */
 
-import { fetchArrayBufferWithProgress, type ModelDownloadProgress, type ModelDownloadProgressHandler } from './modelDownload.ts';
+import { readModelWeights } from './modelStore.ts';
+import type { ModelDownloadProgress, ModelDownloadProgressHandler } from './modelDownload.ts';
 
 const MODEL_PATH = 'models/nyaumae-charlstm';
 
@@ -333,13 +334,19 @@ async function readModel(
   signal?: AbortSignal,
 ): Promise<CharLstmModel> {
   onStage?.('fetch');
-  const buffer = await fetchArrayBufferWithProgress(
-    modelUrl(modelName),
-    (progress) => onProgress?.({ ...progress, stage: 'fetch' }),
-    expectedBytes,
-    '权重下载失败',
+  // 先查本机仓库：这份权重存过就直接读，刷新页面不会重下。
+  const { buffer } = await readModelWeights({
+    urls: [modelUrl(modelName)],
+    expectedBytes: expectedBytes ?? null,
+    errorPrefix: '权重下载失败',
     signal,
-  );
+    onProgress: (progress) => onProgress?.({
+      loadedBytes: progress.loadedBytes,
+      totalBytes: progress.totalBytes,
+      ratio: progress.ratio,
+      stage: 'fetch',
+    }),
+  });
   onStage?.('parse');
   onProgress?.({ loadedBytes: buffer.byteLength, totalBytes: buffer.byteLength, ratio: 1, stage: 'parse' });
 

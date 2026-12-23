@@ -1,10 +1,12 @@
 const CACHE_PREFIX = 'neural-connection-';
-const CACHE_VERSION = 'v13';
+const CACHE_VERSION = 'v17';
 const PRECACHE_NAME = `${CACHE_PREFIX}precache-${CACHE_VERSION}`;
 const STATIC_CACHE_NAME = `${CACHE_PREFIX}static-${CACHE_VERSION}`;
-const CURRENT_CACHE_NAMES = [PRECACHE_NAME, STATIC_CACHE_NAME];
+const MEDIA_CACHE_NAME = `${CACHE_PREFIX}media-${CACHE_VERSION}`;
+const CURRENT_CACHE_NAMES = [PRECACHE_NAME, STATIC_CACHE_NAME, MEDIA_CACHE_NAME];
 const OFFLINE_FALLBACK_URL = '/index.html';
 const MAX_STATIC_ENTRIES = 80;
+const MAX_MEDIA_ENTRIES = 60;
 
 const STATIC_ASSETS = [
   '/',
@@ -14,6 +16,14 @@ const STATIC_ASSETS = [
 ];
 
 const STATIC_ASSET_PATTERN = /\.(?:css|js)$/i;
+
+/**
+ * 图片与音频走 stale-while-revalidate：先给缓存，再在后台换成新的。
+ * 模型权重（.npz）故意不在这里：100 MB 级别的东西交给页面自己的
+ * IndexedDB 仓库（src/conversation/modelStore.ts），Cache API 的内存与配额
+ * 都撑不住，丢了还得整包重下。
+ */
+const MEDIA_ASSET_PATTERN = /\.(?:png|jpe?g|webp|avif|gif|svg|ico|mp3|ogg|wav|m4a|mp4|webm)$/i;
 
 function isSameOrigin(request) {
   return new URL(request.url).origin === self.location.origin;
@@ -92,6 +102,22 @@ async function cacheFirstStaticAsset(event) {
     // available. The document-level offline fallback is handled above.
     return Response.error();
   }
+}
+
+/** 图片与音频：先给缓存的旧图，同时后台取新的；网络失败也不影响已经看过的页面。 */
+async function staleWhileRevalidateMedia(event) {
+  const cache = await caches.open(MEDIA_CACHE_NAME);
+  const cached = await cache.match(event.request);
+
+  const network = fetch(event.request).then(async (response) => {
+    if (isSuccessfulStaticResponse(response)) {
+      await cache.put(event.request, response.clone());
+      await trimCache(MEDIA_CACHE_NAME, MAX_MEDIA_ENTRIES);
+    }
+    return response;
+  }).catch(() => cached || Response.error());
+
+  return cached || network;
 }
 
 self.addEventListener('install', (event) => {

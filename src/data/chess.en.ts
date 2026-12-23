@@ -9,9 +9,10 @@ export const chessPiecesEn: ChessPiece[] = [
   { letter: 'B', name: 'Bishop', move: 'Any number of squares diagonally', eat: 'Any number of squares diagonally' },
   { letter: 'N', name: 'Knight', move: 'L-shape ("sun" step)', eat: 'L-shape ("sun" step)', notes: 'Can jump over pieces' },
   { letter: 'P', name: 'Pawn', move: 'Forward 1 square only; 2 squares on first move', eat: '1 square diagonally forward', notes: 'Promotes upon reaching the opponent\'s back rank' },
-  { letter: 'T', name: 'Cat', move: 'Any square within a 5×5 range', eat: 'Can only eat the Mouse', notes: 'Cannot be blocked' },
-  { letter: 'Y', name: 'Maine Coon', move: 'Any square within a 5×5 range', eat: 'Cannot capture', notes: 'After moving, fires rays in 8 directions; the first enemy Mouse hit is frightened for 1 turn' },
-  { letter: 'M', name: 'Mouse', move: 'Any number of squares orthogonally/diagonally/L-shape', eat: 'Can capture', notes: 'Cannot jump over pieces' },
+  { letter: 'T', name: 'Cat', move: 'Any square within a 5×5 range', eat: 'Can only eat the Mouse, never the Rabbit', notes: 'Cannot be blocked' },
+  { letter: 'Y', name: 'Maine Coon', move: 'Any square within a 5×5 range', eat: 'Can only eat the Rabbit', notes: 'After moving, fires rays in 8 directions; the first enemy Mouse hit is frightened for 1 turn. Rabbits are never frightened' },
+  { letter: 'M', name: 'Mouse', move: 'Any number of squares orthogonally/diagonally/L-shape', eat: 'Can capture', notes: 'Cannot jump over pieces; morphing cheese turns it into a Rabbit' },
+  { letter: 'RB', name: 'Rabbit', move: 'Same as the Mouse', eat: 'Same as the Mouse', notes: 'Morphing cheese turns it back into a Mouse. Poison stacks and effects are identical to and inherited from the Mouse. Cats cannot eat it; Maine Coons can, but cannot frighten it' },
   { letter: 'E', name: 'Elephant', move: '1 square forward/left/right; 2 squares on first move', eat: '1 square diagonally forward', notes: 'Promotes upon reaching the opponent\'s back rank' },
   { letter: 'L', name: 'English', move: '1–2 squares orthogonally; the middle must be empty when moving 2', eat: 'Same as movement', notes: '*A piece entering the enemy English\'s cross 1–2 square exclusion zone is removed immediately (an English poisoned ≥4 is disabled)' },
   { letter: 'A', name: 'Antenna', move: '(r±2,c∓1), (r±2,c±1), (r,c±2); or 1 square in 8 directions', eat: 'Jump captures on (r±2,c∓1)/(r±2,c±1)/(r,c±2); no capture on 1-square moves', notes: 'Only after its own jump, may throw one adjacent piece to the opposite square; throwing is impossible if that square does not exist or is occupied, and the piece is never removed' },
@@ -55,11 +56,11 @@ export const chessSpecialRulesEn = [
   },
   {
     title: 'Poison rules',
-    content: 'Poison D: a neutral unit; any piece stepping on it removes the poison and gains 1 poison stack.\nPoison mark: -n (n = poison count). Different pieces get different restrictions when poisoned; color tier drops as poison deepens (white→gray→…).',
+    content: 'Poison D: a neutral unit; any piece stepping on it removes the poison and gains 1 poison stack.\nPoison mark: -n (n = poison count). Different pieces get different restrictions when poisoned; color tier drops as poison deepens (white→gray→…).\nMouse M and Rabbit RB share exactly the same poison ladder. M↔RB transformation preserves every poison stack, including the rule for passing poison to a capturer.',
   },
   {
     title: 'Cheese rules',
-    content: 'When a Mouse steps onto a square with cheese:\nYellow cheese CY: Mouse loses 1 poison stack\nOrange cheese CO: Mouse loses 4 poison stacks\nBlue cheese CB: the opponent can control this Mouse next turn\nPurple cheese CP: Mouse gains 2 poison stacks\nBlack cheese CK: Mouse gains 8 poison stacks\nA Witch must sacrifice one of your own Z/IZ in the surrounding 8 squares to craft orange or black cheese.',
+    content: 'When a Mouse steps onto ordinary cheese:\nYellow cheese CY: Mouse loses 1 poison stack\nOrange cheese CO: Mouse loses 4 poison stacks\nBlue cheese CB: the opponent can control this Mouse next turn\nPurple cheese CP: Mouse gains 2 poison stacks\nBlack cheese CK: Mouse gains 8 poison stacks\nMorphing cheese CM: Mouse becomes Rabbit RB, and Rabbit becomes Mouse M again. Poison stacks are inherited unchanged, and Rabbit uses exactly the same poison ladder as Mouse. Any other piece—including a Rabbit on ordinary cheese—merely spoils the cheese with no other effect.\nA Witch must sacrifice one friendly Z/IZ in the surrounding 8 squares before crafting orange, black, or morphing cheese; crafting consumes one sacrifice charge.',
   },
   {
     title: 'Decipher rules',
@@ -67,7 +68,7 @@ export const chessSpecialRulesEn = [
   },
   {
     title: 'Record and board editing rules',
-    content: 'Coordinates: columns A–L left to right, rows 1–12 top to bottom (A1 is Black\'s top-left corner). Piece codes: White uppercase, Black lowercase; D is poison; CY/CO/CB/CP/CK are cheese.\nBoard editing (available at any time, costs no turn, undoable): 【INC L11 R】 places a white Rook on an empty square; 【DEC C4 C】 removes the white Cannon on C4; 【CLR】 clears the board; 【STK L11 2】 sets poison stacks; 【SWP L11 C4】 swaps two squares; 【TURN W】 sets the side to move.\nGame actions are recorded automatically: 【MOV】【CAP】 move/capture (append the promotion code); 【TRF sq O】 Queen to Ostrich, 【TRF sq Q】 Ostrich back to Queen, 【TRF sq S】 Astronaut assembles into Starship; 【PSN】 poison, 【CHS】 craft cheese, 【SAC】 sacrifice, 【BOM】 Witch self-destruct; 【THR antenna from to】 Antenna throw; 【DEP starship target piece】 Starship deployment; 【CRY W】 start deciphering.\nA whole record can be pasted back and replayed from the initial position in order; replay stops at the first illegal command.',
+    content: 'Coordinates: columns A–L left to right, rows 1–12 top to bottom (A1 is Black\'s top-left corner). Piece codes: White uppercase, Black lowercase; D is poison; CY/CO/CB/CP/CK/CM are cheese.\nBoard editing (available at any time, costs no turn, undoable): 【INC L11 R】 places a white Rook on an empty square; 【DEC C4 C】 removes the white Cannon on C4; 【CLR】 clears the board; 【STK L11 2】 sets poison stacks; 【SWP L11 C4】 swaps two squares; 【TURN W】 sets the side to move.\nGame actions are recorded automatically: 【MOV】【CAP】 move/capture (append the promotion code); 【TRF sq O】 Queen to Ostrich, 【TRF sq Q】 Ostrich back to Queen, 【TRF sq S】 Astronaut assembles into Starship; 【PSN】 poison, 【CHS】 craft cheese, 【SAC】 sacrifice, 【BOM】 Witch self-destruct; 【THR antenna from to】 Antenna throw; 【DEP starship target piece】 Starship deployment; 【CRY W】 start deciphering.\nA whole record can be pasted back and replayed from the initial position in order; replay stops at the first illegal command.',
   },
 ];
 

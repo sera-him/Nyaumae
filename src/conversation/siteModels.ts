@@ -4,6 +4,7 @@
  */
 import { charLstmDisplayName, isCharLstmModelName, loadCharLstmModel, preloadCharLstmModel } from './charlstmRuntime.ts';
 import type { ModelDownloadProgress, ModelDownloadProgressHandler } from './modelDownload.ts';
+import { clearModelWeights, modelWeightsCacheInfo, type WeightsCacheInfo } from './modelStore.ts';
 import { isNyauGptModelName, loadNyauGptModel, normalizeNyauGptModelName, nyauGptDisplayName, nyauGptPartPaths, preloadNyauGptModel } from './nyauGptRuntime.ts';
 
 export type SiteModelStage = 'fetch' | 'parse' | 'ready';
@@ -78,6 +79,25 @@ export function siteModelWeightsUrls(model: string): string[] | null {
   }
   const single = siteModelWeightsPath(model);
   return single ? [single] : null;
+}
+
+/** 拼上部署路径后的真实地址；缓存仓库就是按这组地址认权重的。 */
+export function siteModelWeightsAbsoluteUrls(model: string): string[] {
+  const base = import.meta.env.BASE_URL || '/';
+  return (siteModelWeightsUrls(model) ?? []).map((path) => `${base}${path}`);
+}
+
+/** 这份权重在本机存了没有；null 表示当前环境没有可用的本机存储。 */
+export function siteModelCacheInfo(model: string): Promise<WeightsCacheInfo | null> {
+  const urls = siteModelWeightsAbsoluteUrls(model);
+  if (!urls.length) return Promise.resolve(null);
+  return modelWeightsCacheInfo(urls, siteModelBytes(model));
+}
+
+/** 清掉这份权重占的本机空间，下次打开会重新下载一次。 */
+export function clearSiteModelCache(model: string): Promise<boolean> {
+  const urls = siteModelWeightsAbsoluteUrls(model);
+  return clearModelWeights(urls);
 }
 
 export function loadSiteModel(

@@ -9,7 +9,7 @@ import { storyText } from './storyText';
 import { storyTextEn } from './storyText.en';
 import { gameHintTexts } from './gameHintTexts';
 import { dictionary, bilingualText } from './dictionary';
-import { poems, extraPoems, miiaStoryFragments, absurdNarrative, tinyWish, primeFocus, fosStory, gaoKaiStory, chapterIndex, wishSection, correctOverdose, xishouStory, revolutionTable, vppRules, iqTests, gaoKaiTableData, jingBeiGouFragment, penPoemFragment, dualAxisModel, sanYiCollegeInfo, theoremFragments, sanCengNationInfo, wageFragment, shengYuQiYueInfo, superIntelligenceRule, gaoKaoVolunteerRule, subwayPricingRule, unifiedRecruitmentRule, agiEmploymentRegulation, openExamRegistrationRule, laborValueTheory, sumoAngleNote, emotionVectorNote, unnecessaryDoorStory, carefreeFairyTales, coldCoreStory, nordicReincarnationStory, dreamEnglishClass, driCultParody, commandTablePuzzle, emojiSequence01, highRiseBuffet, driDrumNarrative, likiHandwriting } from './extraStories';
+import { poems, extraPoems, miiaStoryFragments, absurdNarrative, tinyWish, primeFocus, fosStory, gaoKaiStory, chapterIndex, wishSection, correctOverdose, xishouStory, revolutionTable, vppRules, iqTests, gaoKaiTableData, jingBeiGouFragment, penPoemFragment, dualAxisModel, sanYiCollegeInfo, theoremFragments, sanCengNationInfo, wageFragment, shengYuQiYueInfo, superIntelligenceRule, gaoKaoVolunteerRule, subwayPricingRule, unifiedRecruitmentRule, agiEmploymentRegulation, openExamRegistrationRule, laborValueTheory, sumoAngleNote, emotionVectorNote, unnecessaryDoorStory, carefreeFairyTales, coldCoreStory, nordicReincarnationStory, dreamEnglishClass, driCultParody, commandTablePuzzle, emojiSequence01, highRiseBuffet, driDrumNarrative, likiHandwriting, freeBuffetSecret, grandmaCatDream, rocketLaunchHallucination, appStoreToday } from './extraStories';
 import { organizations, zhihuaClasses } from './organizations';
 import { timelineEvents } from './timeline';
 import { characterRelations, relationLabels } from './relationships';
@@ -62,6 +62,9 @@ import {
   importanceScoreNote, gloveCharterNote, cityAssetResetNote, ageOptInNote,
   schoolSeatTradingNote, childLiabilityLayersNote, parentFullResponsibilityNote, hourlyFoodChainNote,
   superintelligenceSocietyNote,
+  regulationNote, concentricCirclesNote,
+  godOrSuperintelligenceNote, sixDistrictsNote, welfareDoubleStandardTestNote, taxRateMechanismV1Note,
+  androidFirstPurchaseRightNote, regulationSupplementNote, nyaumaeLawNote,
 } from './worldSettings';
 import {
   mysticSayingNote, mathCoupletNote, lightPunNote, rulesAndCatPoem, catgirlLexicon,
@@ -116,6 +119,9 @@ import {
   importanceScoreNoteEn, gloveCharterNoteEn, cityAssetResetNoteEn, ageOptInNoteEn,
   schoolSeatTradingNoteEn, childLiabilityLayersNoteEn, parentFullResponsibilityNoteEn, hourlyFoodChainNoteEn,
   superintelligenceSocietyNoteEn,
+  regulationNoteEn, concentricCirclesNoteEn,
+  godOrSuperintelligenceNoteEn, sixDistrictsNoteEn, welfareDoubleStandardTestNoteEn, taxRateMechanismV1NoteEn,
+  androidFirstPurchaseRightNoteEn, regulationSupplementNoteEn, nyaumaeLawNoteEn,
 } from './worldSettings.en';
 import {
   mysticSayingNoteEn, mathCoupletNoteEn, lightPunNoteEn, rulesAndCatPoemEn, catgirlLexiconEn,
@@ -328,6 +334,10 @@ add('extra-emoji-sequence-01', 'Emoji 序列（待释义）', emojiSequence01, '
 add('extra-high-rise-buffet', '高楼里的限时自助餐厅', highRiseBuffet, '故事', '#extra-stories');
 add('extra-dri-drum-narrative', '《千年之鼓》：DRI 教完整叙事与信仰演变', driDrumNarrative, '故事', '#extra-stories');
 add('extra-liki-handwriting', 'Liki 手绘符号与拟音草稿', likiHandwriting, '故事', '#extra-stories');
+add('extra-free-buffet-secret', '《免费自助餐的秘密》', freeBuffetSecret, '故事', '#extra-stories');
+add('extra-grandma-cat-dream', '梦见外婆家撸猫', grandmaCatDream, '故事', '#extra-stories');
+add('extra-rocket-launch-hallucination', '火箭发射是假的（幻觉）', rocketLaunchHallucination, '故事', '#extra-stories');
+add('extra-app-store-nyau-mae', '《App Store 今日推荐 · Nyau mæ》（虚构戏仿）', appStoreToday, '故事', '#extra-stories');
 
 for (const [index, entry] of organizations.entries()) add(`org_${index}`, entry.name, entry, '设定', '#organizations');
 for (const [index, entry] of zhihuaClasses.entries()) add(`class_${index}`, entry.name, entry, '设定', '#organizations');
@@ -400,6 +410,15 @@ const settingSources: Array<[string, string, unknown]> = [
   ['parent-full-responsibility', '家长承担一切孩子的责任', parentFullResponsibilityNote],
   ['hourly-food-chain', '十二小时食物链', hourlyFoodChainNote],
   ['superintelligence-society', '超级智能社会规则', superintelligenceSocietyNote],
+  ['regulation', '《规定》', regulationNote],
+  ['concentric-circles', '《规定》正式总结：封顶的同心圆（层级单调制）', concentricCirclesNote],
+  ['god-or-superintelligence', '成神与造出超级智能', godOrSuperintelligenceNote],
+  ['six-districts', '六区制度 · 简介', sixDistrictsNote],
+  ['welfare-double-standard-test', '福利领取资格：不双标测试', welfareDoubleStandardTestNote],
+  ['tax-rate-mechanism-v1', '税率机制 V1（自报税率 · 全民平分）', taxRateMechanismV1Note],
+  ['android-first-purchase-right', '仿生人的优先购买权', androidFirstPurchaseRightNote],
+  ['regulation-supplement', '《规定》补充三条：moral patient 与 moral agent', regulationSupplementNote],
+  ['nyaumae-law', "Nyaumae's Law（成年·民事行为能力·刑责年龄·童工）", nyaumaeLawNote],
 ];
 for (const [id, title, content] of settingSources) add(`setting_${id}`, title, content, '设定', '#world-settings');
 
@@ -652,6 +671,15 @@ const settingSourcesEn: Array<[string, string, unknown]> = [
   ['parent-full-responsibility', 'Parents bear all of a child\u2019s liability', parentFullResponsibilityNoteEn],
   ['hourly-food-chain', 'Twelve-hour food chain', hourlyFoodChainNoteEn],
   ['superintelligence-society', 'Superintelligence society rules', superintelligenceSocietyNoteEn],
+  ['regulation', '《规定》 (the Regulations)', regulationNoteEn],
+  ['concentric-circles', 'The Capped Concentric Circles (monotonic tier system)', concentricCirclesNoteEn],
+  ['god-or-superintelligence', 'Becoming God or Building a Superintelligence', godOrSuperintelligenceNoteEn],
+  ['six-districts', 'The Six-District System · Introduction', sixDistrictsNoteEn],
+  ['welfare-double-standard-test', 'Welfare Eligibility: the No-Double-Standards Test', welfareDoubleStandardTestNoteEn],
+  ['tax-rate-mechanism-v1', 'Tax-Rate Mechanism V1 (self-declared rate, split among all)', taxRateMechanismV1NoteEn],
+  ['android-first-purchase-right', 'The Right of First Purchase of Bionic Humans', androidFirstPurchaseRightNoteEn],
+  ['regulation-supplement', '《规定》 supplement: three articles (moral patient and moral agent)', regulationSupplementNoteEn],
+  ['nyaumae-law', "Nyaumae's Law (majority, civil capacity, criminal responsibility, child labour)", nyaumaeLawNoteEn],
 ];
 for (const [id, title, content] of settingSourcesEn) addEn(`setting_${id}`, title, content, '设定', '#world-settings');
 

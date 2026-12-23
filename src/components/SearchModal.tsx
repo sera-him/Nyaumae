@@ -100,7 +100,7 @@ function resolveRoute(item: FullSearchItem): string {
     const pageMap: Record<string, string> = {
       'hero': '/', 'footer': '/', 'worldview': '/world/settings',
       'characters': '/characters', 'extra-characters': '/characters?group=other', 'character-network': '/characters',
-      'stories': '/stories', 'extra-stories': '/miia/world', 'miia-world': '/miia/world',
+      'stories': '/stories', 'extra-stories': '/miia/poems', 'miia-world': '/miia/world',
       'miia-math-notes': '/miia/math', 'organizations': '/world/organizations',
       'prime-focus': '/world/prime-focus', 'world-settings': '/world/settings',
       'dictionary': '/world/dictionary', 'qet': '/world/qet', 'timeline': '/world/timeline',
@@ -116,7 +116,7 @@ function resolveRoute(item: FullSearchItem): string {
   const anchorMap: Record<string, string> = {
     'hero': '/', 'footer': '/', 'worldview': '/world/settings',
     'characters': '/characters', 'extra-characters': '/characters?group=other', 'character-network': '/characters',
-    'stories': '/stories', 'extra-stories': '/miia/world', 'miia-world': '/miia/world',
+    'stories': '/stories', 'extra-stories': '/miia/poems', 'miia-world': '/miia/world',
     'miia-math-notes': '/miia/math', 'organizations': '/world/organizations',
     'prime-focus': '/world/prime-focus', 'world-settings': '/world/settings',
     'dictionary': '/world/dictionary', 'qet': '/world/qet', 'timeline': '/world/timeline',

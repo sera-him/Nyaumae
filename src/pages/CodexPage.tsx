@@ -140,7 +140,7 @@ const anchorRoutes: Record<string, string> = {
   'extra-characters': '/characters?group=other',
   'character-network': '/characters',
   stories: '/stories',
-  'extra-stories': '/miia/world',
+  'extra-stories': '/miia/poems',
   'miia-world': '/miia/world',
   'miia-math-notes': '/miia/math',
   organizations: '/world/organizations',

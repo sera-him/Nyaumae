@@ -215,7 +215,7 @@ export function ChessRecordPanel() {
       {showHelp && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[11px]">
           <div className="text-nc-text-muted sm:col-span-2">
-            {L('棋子码：大写白方、小写黑方；D 毒药；CY/CO/CB/CP/CK 奶酪。坐标：列 A–L，行 1–12。')}
+            {L('棋子码：大写白方、小写黑方；D 毒药；CY/CO/CB/CP/CK/CM 奶酪。坐标：列 A–L，行 1–12。')}
           </div>
           {NOTATION_HELP.map(item => (
             <div key={item.code} className="flex gap-2">

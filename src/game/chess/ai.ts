@@ -34,59 +34,39 @@ import {
   normalizeAiDifficulty,
   type AiDifficultyLevel,
 } from '../ai/difficulty';
-
-const VALUE: Record<PieceType, number> = {
-  K: 120,
-  G: 118,
-  U: 110,
-  S: 130,
-  Q: 84,
-  O: 76,
-  R: 52,
-  C: 48,
-  B: 34,
-  N: 30,
-  M: 28,
-  L: 26,
-  J: 38,
-  H: 44,
-  T: 22,
-  Y: 16,
-  E: 15,
-  P: 10,
-  A: 12,
-  W: 18,
-  IW: 18,
-  Z: 8,
-  IZ: 8,
-  X: 2,
-};
+import {
+  CHESS_MATE_SCORE,
+  chessPieceValueAtMoveCount,
+} from './values';
 
 const CRITICAL: PieceType[] = ['K', 'G', 'U', 'S'];
 const CENTER = 5.5;
-const WIN_SCORE = 100000;
+const WIN_SCORE = CHESS_MATE_SCORE;
+/** 新分值约为旧表的 10 倍，位置分和“几乎一样好”的阈值同步放大。 */
+const POSITION_SCALE = 10;
 
 function isCritical(type: PieceType): boolean {
   return CRITICAL.includes(type);
 }
 
-function pieceScore(piece: Piece, poisonCount: number): number {
-  const base = VALUE[piece.type] ?? 10;
-  const poisonScale = isCritical(piece.type) ? 0.02 : 0.06;
+function pieceScore(piece: Piece, poisonCount: number, moveCount: number): number {
+  const base = chessPieceValueAtMoveCount(piece.type, moveCount, piece.owner);
+  // 核心棋子的 100000 是兜底分，不让中毒按 2% 产生 2000 分的失真惩罚。
+  const poisonScale = isCritical(piece.type) ? 0.00002 : 0.06;
   return base * Math.max(0.35, 1 - poisonCount * poisonScale);
 }
 
 /** 位置分：鼓励占中心、兵/象向前推进、关键棋子留在安全区域。 */
 function positionalScore(piece: Piece, pos: Position): number {
   const center = Math.max(0, 5.5 - (Math.abs(pos.row - CENTER) + Math.abs(pos.col - CENTER)));
-  let score = center * 0.32;
+  let score = center * 0.32 * POSITION_SCALE;
   if (piece.type === 'P' || piece.type === 'E' || piece.type === 'Z' || piece.type === 'IZ') {
     const advance = piece.owner === 'white' ? 11 - pos.row : pos.row;
-    score += advance * 0.22;
+    score += advance * 0.22 * POSITION_SCALE;
   }
   if (isCritical(piece.type)) {
     // 关键棋子越靠边越安全（复合象棋没有易位，边角更不容易被长距离棋子盯上）。
-    score += Math.max(0, Math.abs(pos.col - CENTER) - 2) * 0.18;
+    score += Math.max(0, Math.abs(pos.col - CENTER) - 2) * 0.18 * POSITION_SCALE;
   }
   return score;
 }
@@ -112,7 +92,7 @@ function evaluateState(state: GameState, me: Player): number {
       if (!cell || typeof cell === 'string') continue;
       const key = pieceKey(cell, { row, col });
       const poison = state.poison[key] || 0;
-      const value = pieceScore(cell, poison) + positionalScore(cell, { row, col });
+      const value = pieceScore(cell, poison, state.moveCount) + positionalScore(cell, { row, col });
       score += cell.owner === me ? value : -value;
     }
   }
@@ -126,28 +106,51 @@ function simulateMove(state: GameState, move: Move): GameState {
 
   const captured = getPiece(board, move.to);
   const poison = { ...state.poison };
+  const oldKey = pieceKey(piece, move.from);
+  const oldPoison = poison[oldKey] || 0;
+  let inheritedPoison = 0;
 
   if (captured) {
     const capturedKey = pieceKey(captured, move.to);
+    const capturedPoison = poison[capturedKey] || 0;
+    if ((captured.type === 'M' || captured.type === 'RB') && capturedPoison > 0 && capturedPoison < 7) {
+      inheritedPoison = capturedPoison;
+    }
     delete poison[capturedKey];
   }
+  delete poison[oldKey];
 
+  const before = state.board[move.to.row][move.to.col];
   board[move.from.row][move.from.col] = null;
   const nextPiece: Piece = { type: move.promoteTo ?? piece.type, owner: piece.owner };
-  board[move.to.row][move.to.col] = nextPiece;
-
-  // 踏中毒药：毒药留在格里，棋子中毒层数 +1（与正式引擎的结算顺序一致）。
-  const before = state.board[move.to.row][move.to.col];
-  if (before === 'poison') {
-    const nextKey = pieceKey(nextPiece, move.to);
-    poison[nextKey] = (poison[nextKey] || 0) + 1;
-  }
 
   // 升变（兵/象到对方底线）。
   if (piece.type === 'P' && pawnMustPromote(piece, move.to) && !move.promoteTo) {
     nextPiece.type = 'Q';
   } else if (piece.type === 'E' && elephantMustPromote(piece, move.to) && !move.promoteTo) {
     nextPiece.type = 'Q';
+  }
+  board[move.to.row][move.to.col] = nextPiece;
+
+  // 移动、吃毒老鼠/兔子及继承来的毒层，都跟随最终棋子键。
+  let nextKey = pieceKey(nextPiece, move.to);
+  const transferred = oldPoison + inheritedPoison;
+  if (transferred > 0) poison[nextKey] = transferred;
+
+  // 变形奶酪：搜索模拟与正式引擎一致，保留全部毒层。
+  if (before === 'CM' && (nextPiece.type === 'M' || nextPiece.type === 'RB')) {
+    const previousKey = nextKey;
+    nextPiece.type = nextPiece.type === 'M' ? 'RB' : 'M';
+    nextKey = pieceKey(nextPiece, move.to);
+    if (poison[previousKey] !== undefined) {
+      poison[nextKey] = poison[previousKey];
+      delete poison[previousKey];
+    }
+  }
+
+  // 踏中毒药：毒药留在格里，棋子中毒层数 +1。
+  if (before === 'poison') {
+    poison[nextKey] = (poison[nextKey] || 0) + 1;
   }
 
   // 英语禁区：可被英语移除的棋子进入敌方英语十字 1–2 格会被消灭。
@@ -181,7 +184,7 @@ function simulateMove(state: GameState, move: Move): GameState {
   };
 }
 
-const ENGLISH_TYPES: PieceType[] = ['P', 'E', 'Z', 'IZ', 'M', 'N', 'T', 'Y', 'W', 'IW', 'R', 'C', 'O', 'G', 'H'];
+const ENGLISH_TYPES: PieceType[] = ['P', 'E', 'Z', 'IZ', 'M', 'RB', 'N', 'T', 'Y', 'W', 'IW', 'R', 'C', 'O', 'G', 'H'];
 
 function isEnglishVulnerable(type: PieceType): boolean {
   return ENGLISH_TYPES.includes(type);
@@ -252,11 +255,11 @@ function moveOrderScore(state: GameState, move: Move, me: Player): number {
   const captured = getPiece(state.board, move.to);
   let score = 0;
   if (captured) {
-    score += pieceScore(captured, state.poison[pieceKey(captured, move.to)] || 0) * 2;
+    score += pieceScore(captured, state.poison[pieceKey(captured, move.to)] || 0, state.moveCount) * 2;
   }
   const piece = getPiece(state.board, move.from);
   if (piece) score += positionalScore(piece, move.to) * 0.2;
-  if (move.promoteTo) score += (VALUE[move.promoteTo] ?? 0) * 0.25;
+  if (move.promoteTo) score += chessPieceValueAtMoveCount(move.promoteTo, state.moveCount, piece?.owner ?? me) * 0.25;
   void me;
   return score;
 }
@@ -385,7 +388,7 @@ export function chooseChessAiMove(
   if (depthLevel === 3) {
     // 普通档：基本选最好，但允许在“几乎一样好”的两步里犹豫。
     const second = sorted[1];
-    if (second && Math.abs(second.score - sorted[0].score) < 2.5 && random() < 0.25) {
+    if (second && Math.abs(second.score - sorted[0].score) < 2.5 * POSITION_SCALE && random() < 0.25) {
       return { move: second.move, score: second.score, nodes: second.nodes };
     }
     return { move: sorted[0].move, score: sorted[0].score, nodes: sorted[0].nodes };

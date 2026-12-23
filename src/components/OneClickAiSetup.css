@@ -408,6 +408,28 @@
   height: .75rem;
 }
 
+/* 权重已经落到本机存储：明确告诉用户「这次不用再下载」，并给一个清理入口。 */
+.ai-quick-own-cached {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .6rem;
+  margin: .55rem 0 0;
+  padding: .45rem .6rem;
+  border: 1px solid rgba(120, 255, 214, .18);
+  border-radius: .55rem;
+  background: rgba(120, 255, 214, .05);
+  color: rgba(190, 255, 235, .82);
+  font-size: .64rem;
+  line-height: 1.5;
+}
+
+.ai-quick-own-cached svg {
+  flex: 0 0 auto;
+  width: .8rem;
+  height: .8rem;
+}
+
 .ai-quick-or {
   margin: 1rem 0 -.25rem;
   color: rgba(211, 203, 238, .42);

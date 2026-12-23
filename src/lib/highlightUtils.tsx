@@ -22,7 +22,9 @@ export const pieceTierColorMap: Record<string, string> = {
   '太空人': 'text-yellow-300',
   // 辉金 tier (amber-300)
   'M': 'text-amber-300', 'm': 'text-amber-300',
+  'RB': 'text-amber-300', 'rb': 'text-amber-300', 'Rb': 'text-amber-300', 'rB': 'text-amber-300',
   '老鼠': 'text-amber-300',
+  '兔子': 'text-amber-300',
   // 金色 tier (yellow-400)
   'Q': 'text-yellow-400', 'q': 'text-yellow-400',
   'H': 'text-yellow-400', 'h': 'text-yellow-400',
@@ -179,6 +181,7 @@ const CHEESE_NAMES: Record<string, string> = {
   '蓝奶酪': 'text-blue-400',
   '紫奶酪': 'text-purple-400',
   '黑奶酪': 'text-gray-400',
+  '变形奶酪': 'text-pink-400',
 };
 const CHEESE_CODES: Record<string, string> = {
   'CY': 'text-amber-400',
@@ -186,6 +189,7 @@ const CHEESE_CODES: Record<string, string> = {
   'CB': 'text-blue-400',
   'CP': 'text-purple-400',
   'CK': 'text-gray-400',
+  'CM': 'text-pink-400',
 };
 
 // ===== FULL COLORIZE: pieces + semantics =====

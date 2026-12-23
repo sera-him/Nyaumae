@@ -1,5 +1,5 @@
 // ============================================================
-// 复合象棋 — 25种棋子走法生成（走子/吃子逻辑分离）
+// 复合象棋 — 26种棋子走法生成（走子/吃子逻辑分离）
 // ============================================================
 
 import type { Board, Position, Player, Piece, PieceType } from './types';
@@ -32,6 +32,8 @@ function canEatAt(board: Board, pos: Position, player: Player, eaterType: PieceT
   const target = getPiece(board, pos);
   if (!target) return false;
   if (target.owner === player) return false;
+  // 缅因猫只能吃兔子；猫仍只能吃老鼠，不能吃兔子。
+  if (eaterType === 'Y') return target.type === 'RB';
   if (CANNOT_CAPTURE.includes(eaterType)) return false;
   if (eaterType === 'T' && target.type !== 'M') return false;
   if (eaterType === 'S' && CRITICAL_PIECES.includes(target.type)) return false;
@@ -211,20 +213,24 @@ function tigerMovesSep(board: Board, pos: Position, player: Player): SeparatedMo
   return { moves, captures };
 }
 
-/** Y — 缅因猫：5×5 范围任意走，不可吃子 */
-function maineCoonMovesSep(board: Board, pos: Position): SeparatedMoves {
+/** Y — 缅因猫：5×5 范围任意走，只能吃兔子 */
+function maineCoonMovesSep(board: Board, pos: Position, player: Player): SeparatedMoves {
   const moves: Position[] = [];
+  const captures: Position[] = [];
   for (let dr = -2; dr <= 2; dr++) {
     for (let dc = -2; dc <= 2; dc++) {
       if (dr === 0 && dc === 0) continue;
       const to = { row: pos.row + dr, col: pos.col + dc };
       if (!inBounds(to)) continue;
-      if (isEmptyOrExtra(board, to)) {
+      const target = getPiece(board, to);
+      if (!target) {
         moves.push(to);
+      } else if (target.owner !== player && target.type === 'RB') {
+        captures.push(to);
       }
     }
   }
-  return { moves, captures: [] };
+  return { moves, captures };
 }
 
 /** M — 老鼠：直线/斜线/马步任意格，不可越子 */
@@ -762,8 +768,9 @@ export function getRawMoves(
     case 'N': sep = knightMovesSep(board, pos, player); break;
     case 'P': sep = pawnMovesSep(board, pos, player); break;
     case 'T': sep = tigerMovesSep(board, pos, player); break;
-    case 'Y': sep = maineCoonMovesSep(board, pos); break;
-    case 'M': sep = mouseMovesSep(board, pos, player, poisonCount); break;
+    case 'Y': sep = maineCoonMovesSep(board, pos, player); break;
+    case 'M':
+    case 'RB': sep = mouseMovesSep(board, pos, player, poisonCount); break;
     case 'E': sep = elephantMovesSep(board, pos, player); break;
     case 'L': sep = englishMovesSep(board, pos, player); break;
     case 'A': sep = antennaMovesSep(board, pos, player); break;

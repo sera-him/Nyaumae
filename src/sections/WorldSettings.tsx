@@ -18,6 +18,9 @@ import {
   importanceScoreNote, gloveCharterNote, cityAssetResetNote, ageOptInNote,
   schoolSeatTradingNote, childLiabilityLayersNote, parentFullResponsibilityNote, hourlyFoodChainNote,
   superintelligenceSocietyNote,
+  regulationNote, concentricCirclesNote,
+  godOrSuperintelligenceNote, sixDistrictsNote, welfareDoubleStandardTestNote, taxRateMechanismV1Note,
+  androidFirstPurchaseRightNote, regulationSupplementNote, nyaumaeLawNote,
 } from '@/data/worldSettings';
 import {
   citizenLevelSystemEn, teacherVotingRuleEn, workplaceBlindnessRuleEn, specialChildrenNotesEn, autismFeaturesEn,
@@ -30,6 +33,9 @@ import {
   importanceScoreNoteEn, gloveCharterNoteEn, cityAssetResetNoteEn, ageOptInNoteEn,
   schoolSeatTradingNoteEn, childLiabilityLayersNoteEn, parentFullResponsibilityNoteEn, hourlyFoodChainNoteEn,
   superintelligenceSocietyNoteEn,
+  regulationNoteEn, concentricCirclesNoteEn,
+  godOrSuperintelligenceNoteEn, sixDistrictsNoteEn, welfareDoubleStandardTestNoteEn, taxRateMechanismV1NoteEn,
+  androidFirstPurchaseRightNoteEn, regulationSupplementNoteEn, nyaumaeLawNoteEn,
 } from '@/data/worldSettings.en';
 import {
   p2rDefinition,
@@ -349,6 +355,15 @@ export default function WorldSettings() {
   const parentFullText = _en ? parentFullResponsibilityNoteEn : parentFullResponsibilityNote;
   const foodChainText = _en ? hourlyFoodChainNoteEn : hourlyFoodChainNote;
   const superintelligenceText = _en ? superintelligenceSocietyNoteEn : superintelligenceSocietyNote;
+  const regulationText = _en ? regulationNoteEn : regulationNote;
+  const concentricCirclesText = _en ? concentricCirclesNoteEn : concentricCirclesNote;
+  const godOrSuperintelligenceText = _en ? godOrSuperintelligenceNoteEn : godOrSuperintelligenceNote;
+  const sixDistrictsText = _en ? sixDistrictsNoteEn : sixDistrictsNote;
+  const welfareDoubleStandardTestText = _en ? welfareDoubleStandardTestNoteEn : welfareDoubleStandardTestNote;
+  const taxRateMechanismV1Text = _en ? taxRateMechanismV1NoteEn : taxRateMechanismV1Note;
+  const androidFirstPurchaseRightText = _en ? androidFirstPurchaseRightNoteEn : androidFirstPurchaseRightNote;
+  const regulationSupplementText = _en ? regulationSupplementNoteEn : regulationSupplementNote;
+  const nyaumaeLawText = _en ? nyaumaeLawNoteEn : nyaumaeLawNote;
   return (
     <section id="world-settings" className="py-24 px-4 sm:px-6 relative">
       <div className="max-w-[1100px] mx-auto">
@@ -368,6 +383,7 @@ export default function WorldSettings() {
               ['ws-part-4', '儿童', 'Childhood'],
               ['ws-part-5', '技术', 'Technology'],
               ['ws-part-6', '法律', 'Law'],
+              ['setting-candy-trap', '诱捕器', 'Candy Trap'],
             ] as Array<[string, string, string]>).map(([id, zh, en]) => (
               <a
                 key={id}
@@ -652,10 +668,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 02</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'World-Scale Speculation' : '世界推演'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '7 entries' : '7 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '8 entries' : '8 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Sacrifice, balance-or-random, ark admission, the world after Noah, the Gauntlet Charter, city asset resets and the superintelligence society.' : '献祭、配平还是随机、方舟准入、诺亚之后、手套宪章、城市资产重置与超级智能社会——大尺度抉择的几组推演。'}
+            {_en ? 'Sacrifice, balance-or-random, ark admission, the world after Noah, the Gauntlet Charter, the superintelligence society, becoming God or building a superintelligence, and city asset resets.' : '献祭、配平还是随机、方舟准入、诺亚之后、手套宪章、超级智能社会、成神与造出超级智能、城市资产重置——大尺度抉择的几组推演。'}
           </p>
         </div>
 
@@ -750,6 +766,20 @@ export default function WorldSettings() {
           </div>
         </CollapsibleCard>
 
+        {/* 成神与造出超级智能（无敌防护罩） */}
+        <CollapsibleCard
+          id="setting-god-or-superintelligence"
+          title={semanticHighlight("成神与造出超级智能")}
+          summary={semanticHighlight("成为神，按我的主观判断或别人的主观判断杀人，都不行；造出超级智能则不同：它会给每个人一个无敌防护罩，阻断一切犯罪（包括错误的转账），从此不再存在犯罪")}
+          icon={<Brain className="w-5 h-5 text-[#00E5CC]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#00E5CC]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(godOrSuperintelligenceText)}</pre>
+          </div>
+        </CollapsibleCard>
+
         {/* 城市资产重置机制 */}
         <CollapsibleCard
           id="setting-city-asset-reset"
@@ -770,10 +800,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 03</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'Identity & Institutions' : '身份与社会制度'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '7 entries' : '7 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '11 entries' : '11 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Citizen tiers, age titles, living space, workplace blindness, elders, fundraising and mutual aid.' : '等级公民、年龄称谓、居所、职场盲化、长老制、认筹与互助基金。'}
+            {_en ? 'Citizen tiers, age titles, living space, workplace blindness, elders, fundraising, mutual aid, the six districts, welfare eligibility, the tax-rate mechanism and the right of first purchase of bionic humans.' : '等级公民、年龄称谓、居所、职场盲化、长老制、认筹、互助基金、六区制度、福利领取资格、税率机制与仿生人的优先购买权。'}
           </p>
         </div>
 
@@ -883,6 +913,62 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(dbPcfText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 六区制度 · 简介 */}
+        <CollapsibleCard
+          id="setting-six-districts"
+          title={semanticHighlight("六区制度 · 简介")}
+          summary={semanticHighlight("超级智能出现后把世界分成六个区，想用哪种生活就住哪个区：S 区连酒都不行、A 区酒、B 区 +烟草大麻、C 区 +鸦片可卡因、D 区 +海洛因冰毒、E 区芬太尼随便用；下行免检、上行查血查包，在不允许的区持有或制造毒品 = 直接死刑")}
+          icon={<Landmark className="w-5 h-5 text-[#34D399]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(sixDistrictsText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 福利领取资格：不双标测试 */}
+        <CollapsibleCard
+          id="setting-welfare-double-standard-test"
+          title={semanticHighlight("福利领取资格：不双标测试")}
+          summary={semanticHighlight("领福利者须过超级智能读心两关：对大人和小孩的死刑立场自洽；惩罚比例公式 小孩P×小孩A ≤ 大人P×小孩A ≤ 小孩P×大人A（死刑 = 预期剩余寿命年数）；未通过者福利为零。福利：20 元/餐、50 平米/人、水 100 立方米、电 1000 度、暖气 18°C、话费免费")}
+          icon={<HandCoins className="w-5 h-5 text-[#34D399]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(welfareDoubleStandardTestText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 税率机制 V1（自报税率 · 全民平分） */}
+        <CollapsibleCard
+          id="setting-tax-rate-mechanism-v1"
+          title={semanticHighlight("税率机制 V1（自报税率 · 全民平分）")}
+          summary={semanticHighlight("每个人自己填税率 d_i（填 0 就算 0）；取使 t × k(t) 最大的 t* 为税率，申报 ≥ t* 者劳动交税，税收全民平分；均衡下就业率 100%、t* ≈（零的人数 ÷ 总人口）× 50%；补丁：把 k(t) 换成产出之和 Σy")}
+          icon={<Coins className="w-5 h-5 text-[#34D399]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(taxRateMechanismV1Text)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 仿生人的优先购买权 */}
+        <CollapsibleCard
+          id="setting-android-first-purchase-right"
+          title={semanticHighlight("仿生人的优先购买权")}
+          summary={semanticHighlight("仿生人拥有自己的优先购买权，价格等同于其售价，由国家借给仿生人并向用户支付；购买后获得人的身份并视作 25 岁")}
+          icon={<IdCard className="w-5 h-5 text-[#34D399]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(androidFirstPurchaseRightText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -1356,10 +1442,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 06</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'Law & Punishment' : '法律与惩罚'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '7 entries' : '7 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '11 entries' : '11 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Sentencing, ranges, fairness rules, hate metrics, victim-capped penalties, jurisdiction, child liability layers.' : '量刑、量刑区间、公平十条、恨度量、受害封顶、管辖权四规则、儿童责任三层。'}
+            {_en ? 'Sentencing, ranges, fairness rules, hate metrics, victim-capped penalties, jurisdiction, child liability layers, the Regulations and its supplement, the capped concentric circles, Nyaumae\'s Law.' : '量刑、量刑区间、公平十条、恨度量、受害封顶、管辖权四规则、儿童责任三层、《规定》与补充三条、封顶的同心圆、Nyaumae\u2019s Law。'}
           </p>
         </div>
 
@@ -1465,6 +1551,62 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(childLiabilityText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 《规定》（一、二、三 + 下地狱） */}
+        <CollapsibleCard
+          id="setting-regulation"
+          title={semanticHighlight("《规定》")}
+          summary={semanticHighlight("一、不许讨厌我；二、惩罚单调性（认知 / 控制 / 犯罪，任何一项更高，惩罚不得更低）；三、启动线必须落在 ≤6 岁，或高于“你认为的我”的水平")}
+          icon={<Gavel className="w-5 h-5 text-emerald-400" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(regulationText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 《规定》补充三条：moral patient 与 moral agent */}
+        <CollapsibleCard
+          id="setting-regulation-supplement"
+          title={semanticHighlight("《规定》补充三条：moral patient 与 moral agent")}
+          summary={semanticHighlight("① 人人至少是 moral patient；② 否认某些人是 moral agent 可以，但必须同样否认我，或给我最惠待遇；③ 做不到 → 超级智能执行死刑。")}
+          icon={<Gavel className="w-5 h-5 text-emerald-400" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(regulationSupplementText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 《规定》正式总结：封顶的同心圆（层级单调制） */}
+        <CollapsibleCard
+          id="setting-concentric-circles"
+          title={semanticHighlight("封顶的同心圆（层级单调制）")}
+          summary={semanticHighlight("《规定》正式总结：对待必须沿层级单调不减（≥），近的 ≥ 远的，倒挂禁止，同一级内平等；层级随主体缩放（分形）；私德无上限、公法有封顶，地板无差别")}
+          icon={<Gavel className="w-5 h-5 text-emerald-400" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(concentricCirclesText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* Nyaumae's Law（成年年龄 / 民事行为能力 / 刑事责任年龄 / 童工规则） */}
+        <CollapsibleCard
+          id="setting-nyaumae-law"
+          title={semanticHighlight("Nyaumae's Law（成年·民事行为能力·刑责年龄·童工）")}
+          summary={semanticHighlight("14 岁成年（与九年义务教育结束、性同意年龄对齐）；不满 6 岁无民事行为能力、6 岁起限制、14 岁起完全；刑责三档：受害者无过错 6 岁起、有过失 10 岁起、有主动过错 14 岁起；读初中或高中不能工作，满 14 岁可申请助学贷")}
+          icon={<Gavel className="w-5 h-5 text-emerald-400" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(nyaumaeLawText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -1752,6 +1894,75 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(mindBallRaceText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 小朋友诱捕器：双重循环系统图 + 糖果乐园动画 */}
+        <CollapsibleCard
+          id="setting-candy-trap"
+          title={semanticHighlight("小朋友诱捕器 · 双重循环系统图")}
+          summary={semanticHighlight("外循环是糖果经济：工厂发糖抵债 → 农民投放过剩的糖 → 厕所产出肥料 → 农田产出粮食 → 回到工厂；内循环是诱捕闭环：糖果屋 → 饮水机 → 厕所 → 催眠钟 → 回到糖果屋。")}
+          icon={<Sparkles className="w-5 h-5 text-[var(--aurora-brand-pink)]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#F472B6]/15"
+          defaultExpanded
+        >
+          <div className="p-6 space-y-6">
+            <p className="text-sm sm:text-base text-nc-text-secondary leading-[1.9]">
+              {_en
+                ? 'One system diagram, two loops. The outer loop is the candy economy: factory → farmers → the trap → toilet → farmland → factory. The inner loop is the trapping cycle: candy house → water dispenser → toilet → hypnosis clock → back to the candy house. The children keep circling inside and never get out.'
+                : semanticHighlight("一张系统图，两重循环。外循环是糖果经济——工厂发糖果抵债，农民把过剩的糖投放进诱捕器；内循环是诱捕闭环——糖果屋、饮水机、厕所、催眠钟首尾相接，小朋友在诱捕器里绕圈，永远出不去。")}
+            </p>
+            <figure className="m-0">
+              <SmartImage
+                localSrc="/story-candy-trap-diagram.jpg"
+                alt={L("小朋友诱捕器·双重循环系统图（修正版）：外循环为糖果经济，内循环为诱捕闭环")}
+                sizes="(max-width: 768px) calc(100vw - 48px), 1000px"
+                responsiveWidths={[320, 640, 960, 1280]}
+                aspectRatio="1385/1416"
+                containerClassName="w-full rounded-xl border border-[#F472B6]/15 overflow-hidden bg-white"
+                className="object-contain"
+              />
+              <figcaption className="mt-2 text-xs text-nc-text-muted/70 leading-relaxed">
+                {L("系统图：小朋友诱捕器 · 双重循环系统图（修正版）。外循环是糖果经济，内循环是诱捕闭环。")}
+              </figcaption>
+            </figure>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-[#10B981]/20 bg-[#10B981]/5 p-4">
+                <h4 className="text-sm font-semibold text-[#34D399] mb-2">{_en ? 'Outer loop · Candy economy' : '外循环 · 糖果经济'}</h4>
+                <p className="text-sm text-nc-text-secondary leading-[1.85]">
+                  {_en
+                    ? 'Factory → gives candy to settle debts → Farmers → dump surplus candy into the trap → Toilet → produces fertilizer → Farmland → produces grain → back to Factory.'
+                    : '工厂 —发糖果抵债→ 农民 —投放过剩的糖→ 诱捕器 —厕所产出肥料→ 农田 —产出粮食→ 回到工厂。'}
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#8B5CF6]/20 bg-[#8B5CF6]/5 p-4">
+                <h4 className="text-sm font-semibold text-[#C4B5FD] mb-2">{_en ? 'Inner loop · Trapping cycle' : '内循环 · 诱捕闭环'}</h4>
+                <p className="text-sm text-nc-text-secondary leading-[1.85]">
+                  {_en
+                    ? 'Candy house (with a funny mirror that makes you look thin) → too sweet, go drink water → Water dispenser (anti-cavity + diuretic + nutrients) → want the toilet → Toilet → Hypnosis clock (clears memory + removes odor) → back to the candy house.'
+                    : '糖果屋（旁边有照出瘦子的哈哈镜）→ 太甜了去喝水 → 饮水机（防蛀 + 利尿 + 营养）→ 想上厕所 → 厕所 → 催眠钟（清记忆 + 除味）→ 回到糖果屋。'}
+                </p>
+              </div>
+            </div>
+            <figure className="m-0 overflow-hidden rounded-xl border border-[#F472B6]/15 bg-black/30">
+              <video
+                className="block w-full aspect-video bg-black"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/media/world/candy-park-poster.webp"
+                aria-label={L("动画《糖果乐园》：小朋友在糖果屋前玩耍，照哈哈镜、喝饮料、上厕所，催眠钟发光后回到糖果屋")}
+              >
+                <source src="/media/world/candy-park.mp4" type="video/mp4" />
+                {_en ? 'Your browser does not support HTML5 video.' : '你的浏览器暂不支持播放这段视频。'}
+              </video>
+              <figcaption className="border-t border-[#F472B6]/10 px-4 py-3 text-xs leading-relaxed text-nc-text-muted">
+                {_en
+                  ? 'Animation “Candy Land” (15 s): children play by the candy house, look into the funny mirror, drink from the dispenser, visit the toilet, and return to the candy house after the hypnosis clock glows — the inner loop in motion.'
+                  : '动画《糖果乐园》（15 秒）：小朋友们在糖果屋前玩耍 → 照哈哈镜 → 在饮水机喝水 → 上厕所 → 催眠钟发光后回到糖果屋——正是内循环的现场。'}
+              </figcaption>
+            </figure>
           </div>
         </CollapsibleCard>
 

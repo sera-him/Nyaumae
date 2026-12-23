@@ -171,6 +171,12 @@ export const charactersEn: Character[] = [
     fsiii: 158, color: 'from-violet-400 to-indigo-400',
   },
   {
+    id: 'xishizhi', name: '习时之', alias: 'xishizhi', birthYear: 2012, birthday: '12.19', age: 14,
+    group: 'other', groupLabel: 'Other',
+    bio: 'Born on 19 December 2012. Year of the Dragon, Sagittarius.',
+    color: 'from-amber-400 to-orange-500',
+  },
+  {
     id: 'linear', name: 'Linear Cypher Calcla', alias: 'linear cypher calcla', birthYear: 2011, birthday: '1.28', age: 15,
     group: 'other', groupLabel: 'Other', title: 'Born on International Algebra Day',
     bio: 'Passionate about mathematics and cryptography, skilled at decoding. Carries a notebook whose cover reads "pred=2³|23".',

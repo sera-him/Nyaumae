@@ -140,7 +140,7 @@ export function pieceKey(piece: Piece, pos: Position): string {
   return `${piece.owner}_${piece.type}_${pos.row}_${pos.col}`;
 }
 
-/** 格子内容 → 棋谱记法代码：白方大写、黑方小写、毒药 D、奶酪 CY/CO/CB/CP/CK；空格为 null */
+/** 格子内容 → 棋谱记法代码：白方大写、黑方小写、毒药 D、奶酪 CY/CO/CB/CP/CK/CM；空格为 null */
 export function cellCode(cell: CellContent): string | null {
   if (cell === null) return null;
   if (typeof cell === 'string') return cell === 'poison' ? 'D' : cell;

@@ -4,6 +4,8 @@ import {
   sumoAngleNote, emotionVectorNote, unnecessaryDoorStory, carefreeFairyTales,
   coldCoreStory, nordicReincarnationStory, dreamEnglishClass, driCultParody,
   commandTablePuzzle, emojiSequence01, highRiseBuffet, driDrumNarrative, likiHandwriting,
+  freeBuffetSecret, grandmaCatDream,
+  rocketLaunchHallucination, appStoreToday,
 } from '@/data/extraStories';
 import { L } from '@/lib/translations/manual';
 
@@ -15,11 +17,12 @@ import {
 } from '@/data/fragments';
 import {
   Feather, BookOpen, Skull, Sparkles, Hash, Rabbit, CloudRain, Flower2, Baby,
-  Code2, Sun, Cpu, Building2, Coins, Compass, Brain, DoorOpen,
+  Code2, Sun, Cpu, Building2, Coins, Compass, Brain, DoorOpen, Rocket,
 } from 'lucide-react';
 import { semanticHighlight, semanticHighlightProse } from '@/lib/semanticHighlight';
 import SmartImage from '@/components/SmartImage';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useLocation } from 'react-router';
 
 /**
  * Period 2 special coloring: color the Nth character of the Nth line.
@@ -109,7 +112,136 @@ function coloredLine(text: string, lineIndex: number): React.ReactNode {
   return <span className={`${color} font-semibold text-[1.1em]`}>{semanticHighlightProse(text)}</span>;
 }
 
+/**
+ * 《免费自助餐的秘密》正文。
+ * 第一幕写到「用这些真实的人类行为，训练仿生人的一举一动」之后，插入两张
+ * 仿生人如厕教学图（错误示范 / 正确示范），把「上厕所」这条训练数据用图讲出来。
+ */
+const FREE_BUFFET_TRAINING_ANCHOR = '训练仿生人的一举一动';
+
+function FreeBuffetSecretBody() {
+  const lines = freeBuffetSecret.split('\n');
+  const anchorIndex = lines.findIndex((line) => line.includes(FREE_BUFFET_TRAINING_ANCHOR));
+  const preClass = 'font-serif text-nc-text leading-[2] whitespace-pre-wrap text-base sm:text-lg';
+  const renderBlock = (block: string[], keyPrefix: string) => (
+    <pre className={preClass}>
+      {block.map((line, li) => (
+        <span key={`${keyPrefix}-${li}`} className="block">{semanticHighlightProse(line)}</span>
+      ))}
+    </pre>
+  );
+
+  if (anchorIndex < 0) return renderBlock(lines, 'ffs');
+
+  return (
+    <>
+      {renderBlock(lines.slice(0, anchorIndex + 1), 'ffs-a')}
+
+      <figure
+        className="my-7 rounded-2xl border border-rose-400/20 bg-rose-400/[0.04] p-4 sm:p-6"
+        aria-label="仿生人训练素材：怎么上厕所"
+      >
+        <figcaption className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <span className="flex items-center gap-2 text-sm sm:text-base font-bold text-rose-300">
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>训练素材 · 第 1 课：怎么上厕所</span>
+          </span>
+          <span className="text-xs text-nc-text-muted">两张图看懂 · 仿生人必学</span>
+        </figcaption>
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+          <div className="overflow-hidden rounded-xl border border-rose-400/25 bg-black/25">
+            <SmartImage
+              localSrc="/story-android-toilet-wrong.jpg"
+              alt="错误示范：小女孩穿着裤子坐在马桶上，会湿、会脏、会不舒服"
+              aspectRatio="998/1344"
+              containerClassName="w-full"
+              className="object-cover"
+            />
+            <p className="border-t border-rose-400/15 px-3 py-3 text-center text-xs sm:text-sm leading-relaxed text-nc-text-secondary">
+              <span className="font-bold text-rose-300">✗ 错误示范</span>
+              <span className="mt-1 block text-nc-text">裤子还穿在身上就坐下：会湿、会脏、会不舒服</span>
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-xl border border-emerald-400/25 bg-black/25">
+            <SmartImage
+              localSrc="/story-android-toilet-right.jpg"
+              alt="正确示范：小女孩先把裤子脱到脚踝，再坐上马桶，才不会湿、脏、不舒服"
+              aspectRatio="1330/1773"
+              containerClassName="w-full"
+              className="object-cover"
+            />
+            <p className="border-t border-emerald-400/15 px-3 py-3 text-center text-xs sm:text-sm leading-relaxed text-nc-text-secondary">
+              <span className="font-bold text-emerald-300">✓ 正确示范</span>
+              <span className="mt-1 block text-nc-text">先脱到脚踝，再坐上马桶：不会湿、不会脏、很舒服</span>
+            </p>
+          </div>
+        </div>
+      </figure>
+
+      {renderBlock(lines.slice(anchorIndex + 1), 'ffs-b')}
+    </>
+  );
+}
+
 export default function ExtraStories() {
+  const { hash } = useLocation();
+
+  // Links from the story directory carry an article anchor (#extra-…). The app
+  // scrolls to top on navigation, the archive is lazy-loaded, and index.css
+  // gives every <section> `content-visibility: auto` — cards far below the fold
+  // only have estimated offsets, so a single scrollIntoView lands far short.
+  // Wait for the target card, reveal the ancestor sections so it has a real
+  // box, then jump. Re-check for a few seconds afterwards: the route-change
+  // scroll reset and the content-visibility re-layout can still shift the page
+  // after our jump. Never fight the reader — only act while the card is still
+  // below the top of the viewport.
+  useEffect(() => {
+    const id = decodeURIComponent(hash.replace(/^#/, ''));
+    if (!id) return undefined;
+    let cancelled = false;
+    let timers: number[] = [];
+    const clearTimers = () => {
+      for (const t of timers) window.clearTimeout(t);
+      timers = [];
+    };
+    const jump = () => {
+      const target = document.getElementById(id);
+      if (!target) return false;
+      for (let node = target.parentElement; node; node = node.parentElement) {
+        if (getComputedStyle(node).contentVisibility === 'auto') node.style.contentVisibility = 'visible';
+      }
+      target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' });
+      return true;
+    };
+    const start = (waited: number) => {
+      if (cancelled) return;
+      if (!jump()) {
+        if (waited < 10000) timers.push(window.setTimeout(() => start(waited + 250), 250));
+        return;
+      }
+      // scroll-padding-top is 80px (index.css); top > 160 means we are not there.
+      for (const delay of [250, 600, 1100, 1700, 2400, 3200]) {
+        timers.push(window.setTimeout(() => {
+          if (cancelled) return;
+          const target = document.getElementById(id);
+          if (target && target.getBoundingClientRect().top > 160) jump();
+        }, delay));
+      }
+    };
+    start(0);
+    const stop = () => {
+      cancelled = true;
+      clearTimers();
+    };
+    window.addEventListener('wheel', stop, { passive: true, once: true });
+    window.addEventListener('touchstart', stop, { passive: true, once: true });
+    return () => {
+      stop();
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+    };
+  }, [hash]);
+
   return (
     // The page translator skips this subtree: story bodies, poems and fragments
     // are long-form Chinese content, not interface copy.
@@ -706,6 +838,62 @@ export default function ExtraStories() {
             />
             <pre className="font-serif text-nc-text leading-[2] whitespace-pre-wrap text-base sm:text-lg">
               {likiHandwriting.split('\n').map((line, li) => (
+                <span key={li} className="block">{semanticHighlightProse(line)}</span>
+              ))}
+            </pre>
+          </article>
+        </div>
+
+        {/* 《免费自助餐的秘密》：同一篇的上下两段（下段为《仿生人伴侣 购前须知》），合并为一篇呈现 */}
+        <div className="mb-10">
+          <article id="extra-free-buffet-secret" className="miia-story-card bg-nc-bg-secondary border border-rose-400/15 rounded-xl p-6 sm:p-8">
+            <h3 className="text-lg font-bold text-rose-300 mb-5 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 shrink-0" />
+              {semanticHighlight("《免费自助餐的秘密》")}
+            </h3>
+            <FreeBuffetSecretBody />
+          </article>
+        </div>
+
+        {/* 梦见外婆家撸猫（梦境记录，碎片） */}
+        <div className="mb-10">
+          <article id="extra-grandma-cat-dream" className="miia-story-card bg-nc-bg-secondary border border-teal-400/15 rounded-xl p-6 sm:p-8">
+            <h3 className="text-lg font-bold text-teal-300 mb-5 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 shrink-0" />
+              {semanticHighlight("梦见外婆家撸猫")}
+            </h3>
+            <pre className="font-serif text-nc-text leading-[2] whitespace-pre-wrap text-base sm:text-lg">
+              {grandmaCatDream.split('\n').map((line, li) => (
+                <span key={li} className="block">{semanticHighlightProse(line)}</span>
+              ))}
+            </pre>
+          </article>
+        </div>
+
+        {/* 火箭发射是假的（幻觉） */}
+        <div className="mb-10">
+          <article id="extra-rocket-launch-hallucination" className="miia-story-card bg-nc-bg-secondary border border-orange-400/15 rounded-xl p-6 sm:p-8">
+            <h3 className="text-lg font-bold text-orange-300 mb-5 flex items-center gap-2">
+              <Rocket className="w-5 h-5 shrink-0" />
+              {semanticHighlight("火箭发射是假的（幻觉）")}
+            </h3>
+            <pre className="font-serif text-nc-text leading-[2] whitespace-pre-wrap text-base sm:text-lg">
+              {rocketLaunchHallucination.split('\n').map((line, li) => (
+                <span key={li} className="block">{semanticHighlightProse(line)}</span>
+              ))}
+            </pre>
+          </article>
+        </div>
+
+        {/* 《App Store 今日推荐 · Nyau mæ》（虚构戏仿） */}
+        <div className="mb-10">
+          <article id="extra-app-store-nyau-mae" className="miia-story-card bg-nc-bg-secondary border border-sky-400/15 rounded-xl p-6 sm:p-8">
+            <h3 className="text-lg font-bold text-sky-300 mb-5 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 shrink-0" />
+              {semanticHighlight("《App Store 今日推荐 · Nyau mæ》（虚构戏仿）")}
+            </h3>
+            <pre className="font-serif text-nc-text leading-[2] whitespace-pre-wrap text-base sm:text-lg">
+              {appStoreToday.split('\n').map((line, li) => (
                 <span key={li} className="block">{semanticHighlightProse(line)}</span>
               ))}
             </pre>

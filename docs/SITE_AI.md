@@ -23,6 +23,7 @@
 | 站内知识来源 | `src/conversation/siteKnowledgeRetriever.ts` |
 | 检索与引用 | `src/conversation/knowledgeRetriever.ts` |
 | 模型适配 | `src/conversation/modelAdapters.ts` |
+| 本站模型权重持久化 | `src/conversation/modelStore.ts`（详见 [权重缓存](权重缓存-不重复下载.md)） |
 | BYOK 安全处理 | `src/conversation/privacy.ts` |
 | 本地状态与迁移入口 | `src/conversation/storage.ts` |
 | 对话界面 | `src/pages/ThemedChat.tsx`（`/chat/ocean`、`/chat/sweetdream`、`/chat/aurora` 三个主题共用） |

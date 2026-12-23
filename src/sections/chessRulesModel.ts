@@ -140,7 +140,7 @@ export const poisonData: PoisonEntry[] = [
     levels: [{ from: 1, effect: '被移除' }],
   },
   {
-    letter: 'M', piece: '老鼠', base: '辉金',
+    letter: 'M/RB', piece: '老鼠 / 兔子', base: '辉金',
     levels: [
       { from: 1, effect: '马步只能走一个日字', tier: '辉金' },
       { from: 2, effect: '斜线最多2格、直线最多2格', tier: '紫III' },
@@ -151,7 +151,7 @@ export const poisonData: PoisonEntry[] = [
       { from: 7, effect: '失去"被吃后继承毒"', tier: '白I' },
       { from: 8, effect: '被移除' },
     ],
-    note: '每次增加限制时，未提到的原有能力保留；被吃后继承毒',
+    note: '老鼠与兔子共用中毒阶梯；M↔RB 变形保留中毒层数，不会清毒或改变中毒效果',
   },
   {
     letter: 'T', piece: '猫', base: '绿III',
@@ -204,6 +204,7 @@ export const cheeseData = [
   { name: '蓝奶酪 CB', color: 'text-[var(--aurora-brand-indigo)]', bg: 'bg-[#6366F1]/10', border: 'border-[#6366F1]/20', effect: '下回合对手可操纵这只老鼠' },
   { name: '紫奶酪 CP', color: 'text-[var(--aurora-brand-red)]', bg: 'bg-[#EF4444]/10', border: 'border-[#EF4444]/20', effect: '增加 2 次中毒' },
   { name: '黑奶酪 CK', color: 'text-gray-400', bg: 'bg-gray-800/50', border: 'border-gray-700/30', effect: '增加 8 次中毒' },
+  { name: '变形奶酪 CM', color: 'text-pink-400', bg: 'bg-pink-500/10', border: 'border-pink-500/20', effect: '老鼠↔兔子，保留中毒层数；其他棋子踩坏奶酪，无其他效果' },
 ];
 
 export type TabKey = 'pieces' | 'tiers' | 'board' | 'rules' | 'poison';

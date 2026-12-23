@@ -32,7 +32,7 @@ import {
 } from '@/conversation/localRuntimeProbe';
 import { detectInstallerPlatform, downloadInstaller, installerFileName, siteOrigins } from '@/conversation/oneClickInstaller';
 import { LOCAL_MODEL_TIERS } from '@/conversation/localModelCatalog';
-import { isSiteBrowserModel, loadSiteModel, siteModelBytes, siteModelDisplayName, siteModelProvider, siteModelWeightsUrls } from '@/conversation/siteModels';
+import { isSiteBrowserModel, clearSiteModelCache, loadSiteModel, siteModelBytes, siteModelCacheInfo, siteModelDisplayName, siteModelProvider, siteModelWeightsAbsoluteUrls, siteModelWeightsUrls } from '@/conversation/siteModels';
 import './OneClickAiSetup.css';
 
 type Phase = 'checking' | 'ready' | 'empty' | 'waiting' | 'connecting' | 'browser' | 'connected' | 'error';
@@ -124,10 +124,14 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
   const [ownStage, setOwnStage] = useState('');
   const [ownProgress, setOwnProgress] = useState<number | null>(null);
   const [ownFileDownload, setOwnFileDownload] = useState<{ progress: number | null; stage: string } | null>(null);
+  /** 选中的本站权重在本机存了没有；存过就不该再看到一次下载。model 字段用来判断这条状态属于谁。 */
+  const [ownCache, setOwnCache] = useState<{ model: string; cachedBytes: number; complete: boolean; persistent: boolean } | null>(null);
 
   const platform = detectInstallerPlatform();
   const webGpuReady = browserSupportsLocalAI();
   const busyRef = useRef(false);
+  /** 异步查缓存回来时，用它判断用户是不是已经换了别的模型。 */
+  const ownModelRef = useRef('nyaumae-v1.1');
   const ownDownloadRef = useRef(false);
   const browserAbortRef = useRef<AbortController | null>(null);
   const ownAbortRef = useRef<AbortController | null>(null);
@@ -138,6 +142,25 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
     ownAbortRef.current?.abort();
     ownFileAbortRef.current?.abort();
   }, []);
+
+  /** 只读一次本机存储，用来在按钮旁边显示「已存好，不用再下载」。 */
+  const refreshOwnCache = useCallback(async (model: string) => {
+    try {
+      const info = await siteModelCacheInfo(model);
+      // 查询是异步的，回来时用户可能已经换了模型，那种结果直接丢掉。
+      if (model !== ownModelRef.current) return;
+      setOwnCache(info ? { model, ...info } : null);
+    } catch {
+      setOwnCache(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    ownModelRef.current = ownModel;
+    // 读的是浏览器本机存储（IndexedDB）这个外部系统，只能在挂载和换模型后查一次。
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void refreshOwnCache(ownModel);
+  }, [ownModel, refreshOwnCache]);
 
   /**
    * 选模型的优先级：当前配置里正在用的那个（只要它还在本机模型列表里）>
@@ -366,12 +389,19 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
       setOwnLoading(false);
       setOwnStage('');
       setOwnProgress(null);
+      // 加载成功后权重已经落到本机，刷新一下提示，别让用户以为下次还得再下一遍。
+      void refreshOwnCache(ownModel);
     }
   };
 
+  const clearOwnWeights = async (model: string) => {
+    await clearSiteModelCache(model);
+    await refreshOwnCache(model);
+  };
+
   const downloadOwnWeights = async () => {
-    const paths = siteModelWeightsUrls(ownModel);
-    if (!paths?.length || ownDownloadRef.current) return;
+    const paths = siteModelWeightsAbsoluteUrls(ownModel);
+    if (!paths.length || ownDownloadRef.current) return;
     ownDownloadRef.current = true;
     const controller = new AbortController();
     ownFileAbortRef.current = controller;
@@ -379,7 +409,7 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
     setOwnFileDownload({ progress: null, stage: _en ? 'Starting weight download…' : '正在开始下载权重…' });
     try {
       await downloadArrayBufferWithProgress(
-        paths.map((path) => `${import.meta.env.BASE_URL}${path}`),
+        paths,
         `${ownModel}.npz`,
         (progress) => {
           const total = progress.totalBytes === null
@@ -637,6 +667,22 @@ export default function OneClickAiSetup({ config, onSaved, onOpenManual }: OneCl
               </a>
               <span>{_en ? 'The weights stay on your device.' : '权重只留在你自己的设备上。'}</span>
             </div>
+            {ownCache?.complete && ownCache.model === ownModel && (
+              <p className="ai-quick-own-cached">
+                <HardDrive />
+                <span>{_en
+                  ? `Already stored on this device (${formatModelBytes(ownCache.cachedBytes)}). It loads without downloading again.`
+                  : `本机已存好 ${formatModelBytes(ownCache.cachedBytes)}，下次打开不用再下载。`}</span>
+                <button
+                  type="button"
+                  className="ai-quick-mini"
+                  onClick={() => void clearOwnWeights(ownModel)}
+                  aria-label={_en ? 'Clear the stored weights' : '清除本机权重'}
+                >
+                  <RefreshCw />{_en ? 'Clear' : '清除'}
+                </button>
+              </p>
+            )}
             {ownFileDownload && (
               <div className="ai-quick-own-progress ai-quick-own-file-progress">
                 <div className="ai-quick-progress"><span style={{ width: `${ownFileDownload.progress ?? 0}%` }} /></div>

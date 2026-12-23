@@ -282,6 +282,7 @@ const playgroundItems: Record<string, PlaygroundItem> = {
   'city-builder': { category: 'games', label: '建设城市' },
   stellar: { category: 'games', label: '星际战线 Stellar' },
   'compound-chess': { category: 'games', label: '复合象棋' },
+  'doomsday-chess': { category: 'games', label: '末日象棋：国王进化！' },
   'box-battle': { category: 'games', label: '箱子对决' },
   'super-24': { category: 'games', label: '超级24点' },
   'skill-tic-tac-toe': { category: 'games', label: '技能井字棋' },

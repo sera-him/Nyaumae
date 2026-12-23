@@ -22,6 +22,7 @@ export type PieceType =
   | 'T'    // 猫
   | 'Y'    // 缅因猫
   | 'M'    // 老鼠
+  | 'RB'   // 兔子（变形奶酪产物，走法与中毒效果同老鼠）
   | 'E'    // 象
   | 'L'    // 英语
   | 'A'    // 天线
@@ -40,7 +41,7 @@ export type PieceType =
 
 /** 所有棋子类型列表 */
 export const ALL_PIECE_TYPES: PieceType[] = [
-  'K','Q','R','B','N','P','T','Y','M','E','L','A','C',
+  'K','Q','R','B','N','P','T','Y','M','RB','E','L','A','C',
   'W','Z','IW','IZ','J','H','X','U','S','O','G',
 ];
 
@@ -54,8 +55,8 @@ export interface Piece {
 }
 
 /** 格子内容：棋子 | 毒药 | 奶酪 | 空 */
-export type CheeseType = 'CY' | 'CO' | 'CB' | 'CP' | 'CK';
-export const CHEESE_TYPES: CheeseType[] = ['CY', 'CO', 'CB', 'CP', 'CK'];
+export type CheeseType = 'CY' | 'CO' | 'CB' | 'CP' | 'CK' | 'CM';
+export const CHEESE_TYPES: CheeseType[] = ['CY', 'CO', 'CB', 'CP', 'CK', 'CM'];
 export type CellExtra = 'poison' | CheeseType;
 export type CellContent = Piece | CellExtra | null;
 
@@ -186,11 +187,11 @@ export const IMMOBILE_PIECES: PieceType[] = ['X'];
 /** 免疫中毒的棋子 */
 export const POISON_IMMUNE: PieceType[] = ['K', 'W', 'J', 'U', 'S', 'X', 'IW'];
 
-/** 不可吃子的棋子 */
-export const CANNOT_CAPTURE: PieceType[] = ['Y', 'W', 'IW', 'U'];
+/** 完全不可吃子的棋子（缅因猫只能吃兔子，在走法生成中单独限制） */
+export const CANNOT_CAPTURE: PieceType[] = ['W', 'IW', 'U'];
 
 /** 鹰（不可阻挡，不阻碍其他棋子吃子检查） */
 export const UNBLOCKABLE: PieceType[] = ['T'];
 
 /** 进入英语禁区会被消灭的棋子（* 标记） */
-export const ENGLISH_VULNERABLE: PieceType[] = ['P','E','Z','IZ','M','N','T','Y','W','IW','R','C','O','G','H'];
+export const ENGLISH_VULNERABLE: PieceType[] = ['P','E','Z','IZ','M','RB','N','T','Y','W','IW','R','C','O','G','H'];

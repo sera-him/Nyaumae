@@ -72,6 +72,7 @@ const IGNORE = [
   [/^conversation[\\/]charlstmRuntime\.ts$/, '浏览器端模型运行时：解包/解码错误提示，非站点散文'],
   [/^conversation[\\/]npzReader\.ts$/, '模型权重解包工具：格式错误提示，非站点散文'],
   [/^conversation[\\/]nyauGptRuntime\.ts$/, '浏览器端 GPT 运行时：解包/生成错误提示，非站点散文'],
+  [/^conversation[\\/]modelStore\.ts$/, '权重缓存仓库：下载/校验错误提示，非站点散文'],
   [/^game[\\/]openWorld[\\/]/, '开放世界：实体标签与 HUD 界面词条；内容本身来自 data 模块并已由 fullSearchIndex 登记，按设计不重复进词频'],
   [/^pages[\\/]openWorld[\\/]/, '世界内面板：界面词条，正文由被挂载的 section 组件与数据模块提供'],
   [/^pages[\\/]OpenWorld\.tsx$/, '开放世界 HUD：界面词条，非散文'],

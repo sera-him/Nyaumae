@@ -1196,3 +1196,117 @@ Don't give money away; if you are cheated after giving it, that is on you. To he
 
 4. The general principle
 No law, no police, no courts. Every person is "the sovereign of their own information"; the superintelligence only carries out your decisions.`;
+
+/** 《规定》 (articles 1–3, plus hell) */
+export const regulationNoteEn = `1. You are not allowed to dislike me.
+2. Monotonicity of punishment: if any of the three items (cognition / control / offence) is higher, the punishment must not be lower (it may be the same or higher); if all three are the same, the punishment must be the same.
+3. The activation line (which you may read as a position on the age of criminal responsibility) must fall in one of two ranges: ① ≤ 6 years old; ② above the level of "the me you think I am".
+If a person fails to satisfy the rules, they go to hell.
+Needless to say, "disliking me" is itself a crime.`;
+
+/** 《规定》 formal summary: the capped concentric circles (monotonic tier system) */
+export const concentricCirclesNoteEn = `Name: The Capped Concentric Circles (monotonic tier system)
+
+1. Core rule (one rule above all)
+Treatment must be monotonic (≥) along the tiers: nearer ≥ farther; inversion forbidden; equality within the same tier.
+
+2. Tiers scale with the subject (fractal)
+· Person: self → parents/spouse/children (same tier, values adjustable) → family/relatives (may be unequal within the tier) → ... → from strangers onward: strict equality within the tier
+· Class: classmates (equal) ≥ students outside the class (equal)
+· Country: all citizens (equal) ≥ foreigners (equal)
+· Every subject follows the same set of rules
+
+3. Two supplements
+· Private virtue has no ceiling; public law has a ceiling (cross the line and it is on you)
+· No difference at the floor (no steps allowed below the dignity line)`;
+
+/** Becoming God vs building a superintelligence (the invincible shield) */
+export const godOrSuperintelligenceNoteEn = `If I became God, then I could kill everyone I dislike. But that is not acceptable, because it would rest on my own subjective judgment, and that is unfair. So I could kill everyone who dislikes me instead — that is fine, because it rests on their own subjective judgment. And I could kill those people who consider the future — "future" is an abbreviation here: if, when sentencing, they take the offender's future into account, and give different punishments solely because the offender's future differs while everything else is identical, then kill those people too, and that is that.
+
+But at the same time, if I build a superintelligence, I believe the superintelligence would not do this. That is different from my becoming God. If I build a superintelligence, I believe the superintelligence would give everyone an invincible protective shield, and from then on there would be no crime at all. The invincible shield can block every crime, including financial crimes, because it can block erroneous transfers.`;
+
+/** The Six-District System · introduction (S/A/B/C/D/E) */
+export const sixDistrictsNoteEn = `This is a future world system: once the superintelligence appears, the world is divided into six districts, and each district permits different things. Live in whichever district suits the life you want.
+
+What each district allows:
+S district: not even alcohol
+A district: alcohol (all other drugs banned except in hospitals)
+B district: + tobacco, cannabis
+C district: + opium, cocaine
+D district: + heroin, methamphetamine
+E district: fentanyl, freely
+
+How it works:
+· Districts are linked by "special elevators": going down is inspection-free; going up means a blood test and a bag check, and contraband is destroyed on the spot
+· Whatever you used in a lower district stays until it clears your body after a few days (hair doesn't count), and then you can return to a higher district
+· Drugs are stored only in lower-district hospitals (for saving lives), and you are checked on discharge
+· Possessing or manufacturing drugs in a district where they are not allowed = immediate death penalty
+· The superintelligence enforces everything, with no one slipping through
+
+In one sentence:
+S district is like Saudi Arabia, A like an enhanced Japan, B like Canada, and nobody in the world has dared to try E. Let every choice have its own place — the price is the death penalty, and the ultimate problem of E district, the one "no one can save".`;
+
+/** Welfare eligibility: the no-double-standards test + welfare items (per person, per month) */
+export const welfareDoubleStandardTestNoteEn = `People drawing welfare must pass two checks at once in their thinking (judged by the superintelligence reading their minds, 100% accurate):
+
+Check one: consistency of stance. On "the death penalty for adults" and "the death penalty for children", either support both or oppose both. Those who waver or speak out of both sides of their mouths fail.
+
+Check two: the penalty proportion formula. For the adult version and the child version of the same case, the punishment P this person advocates and the effective age A (A = age − 4, negative counted as 0) must satisfy:
+
+childP × childA ≤ adultP × childA ≤ childP × adultA
+
+This one formula enforces three things at once:
+1. An adult may not be punished more lightly than a child (left half);
+2. An adult may be punished at most (adultA ÷ childA) times as much as a child (right half);
+3. If one side is punished with 0, both sides must be 0 — this is precisely why the rule exists.
+
+Special case: when the child is ≤ 4 years old, the effective age is 0, the formula automatically does not apply and does not intervene (this is how "no punishment under 4" is expressed in the setting). Before the death penalty enters the calculation it must be converted to a number: death penalty = expected remaining years of life.
+
+Those who fail: all of the following welfare is zero.
+
+Welfare (per person, per month)
+Food: 20 yuan per meal
+Housing: 50 square metres per person
+Water: 100 cubic metres free, charged beyond
+Electricity: 1,000 kWh free, beyond that a three-tier tariff, the top tier especially expensive
+Heating: free for the whole region; when room temperature drops below 18°C it may be switched on, and is raised automatically to exactly 18°C
+Phone: free
+
+Total about 3,000-odd yuan per person per month (about 40,000 a year). Funding source: the superintelligence and robots do the producing; welfare is only a small part of the output.`;
+
+/** Tax-rate mechanism V1 (self-declared rate · split equally among all) */
+export const taxRateMechanismV1NoteEn = `1. The rules
+1. Declaration: each person fills in a number d_i of their own (a tax rate between 0 and 100%), freely; 0 counts as 0.
+2. Find the rate: over 0 to 100%, find the t that maximises t × k(t), and call it t*. Here k(t) = the number of people declaring ≥ t.
+3. Assign status: those who declared ≥ t* are workers — they work, produce y_i, and pay tax at t*; those who declared < t* do not work and have no wage.
+4. Split the money: all tax revenue is split equally among everyone (working or not).
+
+2. How it actually runs (equilibrium)
+· Everyone works: declaring below t* = income zero, so everyone able to work declares into the worker set
+· Zero: those unable to work can only enter 0, and receive their share of the split
+· The rate settles by itself at: t* ≈ (number of zeros ÷ total population) × 50%
+· Nobody can cheat: faking a zero throws income away, over-declaring alone buries yourself, collusion is crushed by the formula — every cheat pays for itself
+
+3. One patch (the only bug we found in the derivation)
+In step 2, k(t) counts heads — which means "fake workers" (declaring very high but not working) can also push the tax rate up for others.
+Fix: change k(t) to the sum of output Σy of those declaring ≥ t. A fake worker produces 0, so no matter how high they declare they cannot move t*, and the attack fails.
+After the patch there is also a nice side effect: the declarations of zeros carry no weight at all in the formula, and the tax rate is decided entirely by the declaration structure of the worker group — the mechanism is honest about "who contributes" and merciful about "who cannot contribute".
+
+4. Final property (one sentence)
+Everyone declares their own tax rate; the mechanism takes the point where "tax rate × contributors" is largest; tax revenue is split among all. Employment is locked at 100%, the tax rate floats automatically with the share of those unable to work, capped at 50%, the weak are caught, every cheat pays for itself, and no approval or identification is needed.
+
+This is V1. The two principles you held on to today — "fill it in yourself" and "0 counts as 0" — are the entire foundation of this machine.`;
+
+/** The right of first purchase of bionic humans */
+export const androidFirstPurchaseRightNoteEn = `Bionic humans have their own right of first purchase: the price equals their sale price, and the state lends the money to the bionic human and pays it to the user. After purchase they gain human status and are treated as 25 years old.`;
+
+/** 《规定》 supplement, three articles (moral patient / moral agent) */
+export const regulationSupplementNoteEn = `① Everyone is at least a moral patient;
+② Denying that some people are moral agents is allowed, but you must equally deny it of me, or give me most-favoured treatment;
+③ Fail to do so → the superintelligence carries out the death penalty.`;
+
+/** Nyaumae's Law (age of majority / civil capacity / age of criminal responsibility / child labour) */
+export const nyaumaeLawNoteEn = `Age of majority: 14, aligned with the end of nine-year compulsory education and the age of consent
+Civil capacity: under 6 = a person with no civil capacity; from 6 = a person with limited civil capacity; from 14 = a person with full civil capacity
+Age of criminal responsibility: three tiers: victim completely without fault → liable from 6; victim negligent (e.g. walking into someone) → liable from 10; victim with active fault (e.g. insulting someone) → liable from 14
+Child labour rule: cannot work while in junior or senior high school; from 14 may apply for a student loan`;

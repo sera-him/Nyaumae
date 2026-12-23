@@ -59,7 +59,7 @@ export const CHESS_RECORD_TRANSLATIONS: Record<string, string> = {
   "回放停在第": "Replay stopped at entry",
   "条": "",
   "回放完成，共执行": "Replay complete — applied",
-  "棋子码：大写白方、小写黑方；D 毒药；CY/CO/CB/CP/CK 奶酪。坐标：列 A–L，行 1–12。": "Piece codes: White uppercase, Black lowercase; D poison; CY/CO/CB/CP/CK cheese. Coordinates: columns A–L, rows 1–12.",
+  "棋子码：大写白方、小写黑方；D 毒药；CY/CO/CB/CP/CK/CM 奶酪。坐标：列 A–L，行 1–12。": "Piece codes: White uppercase, Black lowercase; D poison; CY/CO/CB/CP/CK/CM cheese. Coordinates: columns A–L, rows 1–12.",
 
   // ── 记法说明（NOTATION_HELP）──
   "在空格放置棋子 / 毒药 D / 奶酪（大写白方，小写黑方）": "Place a piece / poison D / cheese on an empty square (White uppercase, Black lowercase)",

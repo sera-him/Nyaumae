@@ -507,7 +507,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
         // 奶酪
         if (witchSkillMode === 'cheese') {
           if (whaleZones.has(`${pos.row},${pos.col}`)) return;
-          if ((selectedCheeseType === 'CO' || selectedCheeseType === 'CK') && (gameState.sacrificeCount?.[currentPlayer] || 0) <= 0) return;
+          if ((selectedCheeseType === 'CO' || selectedCheeseType === 'CK' || selectedCheeseType === 'CM') && (gameState.sacrificeCount?.[currentPlayer] || 0) <= 0) return;
           doWitchSkill({ isWitchSkill: 'make_cheese', cheeseType: selectedCheeseType });
           return;
         }
@@ -882,8 +882,8 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
     if (!selectedPos || !starshipDeployTarget) return;
     const piece = getPiece(gameState.board, selectedPos);
     if (!piece || piece.type !== 'S') return;
-    // 星舰只能部署非关键子，且任何生成物都不能落在巨鲸周围 8 格。
-    if ((['K', 'G', 'U', 'S', 'X'] as PieceType[]).includes(type)) return;
+    // 兔子只能由变形奶酪产生，不能通过星舰直接部署。
+    if ((['K', 'G', 'U', 'S', 'X', 'RB'] as PieceType[]).includes(type)) return;
     if (getWhaleZones(gameState.board).has(`${starshipDeployTarget.row},${starshipDeployTarget.col}`)) return;
 
     const move: Move = {

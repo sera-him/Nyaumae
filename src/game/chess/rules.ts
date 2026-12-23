@@ -108,8 +108,8 @@ export function isPoisonedRemoved(piece: Piece, poisonCount: number): boolean {
   if (type === 'C' && poisonCount >= 4) return true;
   // H: 1级移除
   if (type === 'H' && poisonCount >= 1) return true;
-  // M: 8级移除
-  if (type === 'M' && poisonCount >= 8) return true;
+  // M/RB: 8级移除；兔子和老鼠的中毒阶梯完全一致。
+  if ((type === 'M' || type === 'RB') && poisonCount >= 8) return true;
 
   return false;
 }
@@ -207,9 +207,10 @@ export function transformOstrichToQueen(board: Board, player: Player): Board {
   return newBoard;
 }
 
-// 非关键棋子种类映射：IW→W, IZ→Z；关键棋子(K,G,U,S)不计入
+// 非关键棋子种类映射：IW→W, IZ→Z, RB→M；关键棋子(K,G,U,S)不计入。
+// 兔子是老鼠的变形身份，不增加星舰合成所需的基础 18 种素材。
 const NON_CRITICAL_VARIETY_MAP: Record<string, string> = {
-  Q:'Q',R:'R',B:'B',N:'N',P:'P',T:'T',Y:'Y',M:'M',E:'E',L:'L',A:'A',C:'C',
+  Q:'Q',R:'R',B:'B',N:'N',P:'P',T:'T',Y:'Y',M:'M',RB:'M',E:'E',L:'L',A:'A',C:'C',
   W:'W',IW:'W',Z:'Z',IZ:'Z',J:'J',H:'H',X:'X',O:'O',
 };
 

@@ -430,10 +430,11 @@ export function executeMove(state: GameState, move: Move): GameState {
       const target = move.witchSkillTarget;
       if (!isEmpty(newState.board, target) || isInWhaleZone(newState.board, target)) return state;
       const cheeseType = move.cheeseType || 'CY';
+      // 橙/黑/变形奶酪都消耗一次献祭；次数不足时引擎也必须拒绝，不能只靠 UI。
+      if ((cheeseType === 'CO' || cheeseType === 'CK' || cheeseType === 'CM') && (state.sacrificeCount[player] || 0) <= 0) return state;
       newState.board[target.row][target.col] = cheeseType;
-      // 橙/黑奶酪消耗献祭次数
-      if (cheeseType === 'CO' || cheeseType === 'CK') {
-        newState.sacrificeCount[player] = Math.max(0, (state.sacrificeCount[player] || 0) - 1);
+      if (cheeseType === 'CO' || cheeseType === 'CK' || cheeseType === 'CM') {
+        newState.sacrificeCount[player] = (state.sacrificeCount[player] || 0) - 1;
       }
     }
     // 女巫技能不移动位置，结束当前回合
@@ -471,7 +472,7 @@ export function executeMove(state: GameState, move: Move): GameState {
 
   // ---- 星舰部署（不移动星舰，在 9×9 内生成非关键棋子） ----
   if (move.isStarshipDeploy && piece.type === 'S' && move.starshipDeployType) {
-    const forbidden: PieceType[] = ['K', 'G', 'U', 'S', 'X'];
+    const forbidden: PieceType[] = ['K', 'G', 'U', 'S', 'X', 'RB'];
     const inRange = Math.abs(to.row - from.row) <= 4 && Math.abs(to.col - from.col) <= 4;
     if (forbidden.includes(move.starshipDeployType) || !inRange) return state;
     if (!placeGeneratedPiece(newState.board, to, { type: move.starshipDeployType, owner: player })) return state;
@@ -505,7 +506,7 @@ export function executeMove(state: GameState, move: Move): GameState {
   // 如果目标格有对方棋子，检查中毒状态（继承给老鼠）
   // 面板：老鼠第 7 层「失去被吃后继承毒」，≥7 层被吃不再把毒传给吃子方。
   let inheritedPoison = 0;
-  if (captured && captured.type === 'M') {
+  if (captured && (captured.type === 'M' || captured.type === 'RB')) {
     const capturedKey = pieceKey(captured, to);
     const capturedPoison = state.poison[capturedKey] || 0;
     if (capturedPoison > 0 && capturedPoison < 7) {
@@ -597,17 +598,35 @@ export function executeMove(state: GameState, move: Move): GameState {
   // 必须等毒/英语/巨鲸等所有移除效果结算完再判定鸵鸟是否还在，
   // 否则鸵鸟因这些效果消失时猫娘会残留。
 
-  // ---- 处理踏中毒药 ----
-  const finalPiece = getPiece(newState.board, to);
+  // ---- 处理踏中毒药 / 变形奶酪 ----
   const beforeCell = board[to.row][to.col];
+  let finalPiece = getPiece(newState.board, to);
+
+  // 变形奶酪：M↔RB，奶酪被消耗；其他棋子只会把奶酪踩坏。
+  // 中毒按棋子键迁移，层数和后续阶梯完全继承，不能借变形清毒。
+  if (finalPiece && beforeCell === 'CM' && (finalPiece.type === 'M' || finalPiece.type === 'RB')) {
+    const fromType = finalPiece.type;
+    const toType: PieceType = fromType === 'M' ? 'RB' : 'M';
+    newState.board[to.row][to.col] = { type: toType, owner: player };
+    migratePoisonOnTypeChange(newState.poison, player, to, fromType, toType);
+
+    // 兔子不受缅因猫恐惧，也不再是蓝奶酪可操纵的老鼠。
+    const oldFearKey = pieceKey(finalPiece, to);
+    delete newState.fears[oldFearKey];
+    if (fromType === 'M' && newState.blueCheeseMouseKey === oldFearKey) {
+      newState.blueCheeseMouseKey = null;
+      newState.blueCheeseControl = null;
+    }
+    finalPiece = getPiece(newState.board, to);
+  }
+
   if (finalPiece && beforeCell === 'poison') {
     const fKey = pieceKey(finalPiece, to);
     newState.poison[fKey] = (newState.poison[fKey] || 0) + 1;
   }
 
-  // ---- 处理踏奶酪 ----
-  if (finalPiece && finalPiece.type === 'M') {
-    const beforeCell = board[to.row][to.col];
+  // ---- 处理普通奶酪（兔子按“其他棋子”处理，踩坏但不触发老鼠效果） ----
+  if (finalPiece && finalPiece.type === 'M' && beforeCell !== 'CM') {
     if (typeof beforeCell === 'string' && beforeCell.startsWith('C')) {
       newState = applyCheese(newState, to, beforeCell as 'CY' | 'CO' | 'CB' | 'CP' | 'CK', player, finalPiece);
     }

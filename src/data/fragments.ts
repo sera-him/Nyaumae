@@ -96,6 +96,7 @@ export const chessPieceTiers = [
   { letter: 'G', name: '猫娘', tier: '钻*', count: 0 },
   { letter: 'K', name: '王', tier: '钻', count: 1 },
   { letter: 'M', name: '老鼠', tier: '辉金*', count: 1 },
+  { letter: 'RB', name: '兔子', tier: '辉金*', count: 0 },
   { letter: 'Q', name: '后', tier: '金III', count: 1 },
   { letter: 'H', name: '巨鲸', tier: '金II*', count: 1 },
   { letter: 'O', name: '鸵鸟', tier: '金I*', count: 0 },

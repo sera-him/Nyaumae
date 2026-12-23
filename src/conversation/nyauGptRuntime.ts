@@ -7,7 +7,8 @@
  */
 
 import { arrayOf, decodeUcs4, extractEntry, parseNpy, parseZipEntries, type NpyArray } from './npzReader.ts';
-import { fetchArrayBufferWithProgress, fetchChunkedArrayBuffer, type ModelDownloadProgress, type ModelDownloadProgressHandler } from './modelDownload.ts';
+import type { ModelDownloadProgress, ModelDownloadProgressHandler } from './modelDownload.ts';
+import { readModelWeights } from './modelStore.ts';
 
 const MODEL_PATH = 'models/nyaumae-gpt';
 
@@ -484,21 +485,22 @@ async function readModel(
   const chunked = CHUNKED_MODELS[normalizeNyauGptModelName(modelName)];
   const partPaths = chunked ? nyauGptPartPaths(modelName) : null;
   const base = import.meta.env.BASE_URL || '/';
-  const buffer = partPaths && chunked
-    ? await fetchChunkedArrayBuffer(
-      partPaths.map((path) => `${base}${path}`),
-      expectedBytes ?? chunked.totalBytes,
-      (progress) => onProgress?.({ ...progress, stage: 'fetch' }),
-      '权重下载失败',
-      signal,
-    )
-    : await fetchArrayBufferWithProgress(
-      modelUrl(modelName),
-      (progress) => onProgress?.({ ...progress, stage: 'fetch' }),
-      expectedBytes,
-      '权重下载失败',
-      signal,
-    );
+  const urls = partPaths && chunked
+    ? partPaths.map((path) => `${base}${path}`)
+    : [modelUrl(modelName)];
+  // 权重先过一遍本机仓库：存过就直接读，缺的片才走网络，刷新页面不会重下 148 MB。
+  const { buffer } = await readModelWeights({
+    urls,
+    expectedBytes: expectedBytes ?? chunked?.totalBytes ?? null,
+    errorPrefix: '权重下载失败',
+    signal,
+    onProgress: (progress) => onProgress?.({
+      loadedBytes: progress.loadedBytes,
+      totalBytes: progress.totalBytes,
+      ratio: progress.ratio,
+      stage: 'fetch',
+    }),
+  });
   onStage?.('parse');
   onProgress?.({ loadedBytes: buffer.byteLength, totalBytes: buffer.byteLength, ratio: 1, stage: 'parse' });
   const model = await parseNyauGptNpz(modelName, buffer, onStage);

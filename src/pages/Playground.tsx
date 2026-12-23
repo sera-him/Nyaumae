@@ -49,6 +49,10 @@ interface GameEntry {
   cover?: string;
   coverAlt?: string;
   coverAltEn?: string;
+  /** 外部作品入口：存在时详情页展示跳转卡片，在新标签页打开。 */
+  externalUrl?: string;
+  externalNote?: string;
+  externalNoteEn?: string;
 }
 
 const CATEGORIES: { key: GameEntry['category']; label: string }[] = [
@@ -82,6 +86,13 @@ const games: GameEntry[] = [
     desc: '传统象棋与多种机制的融合变体，包含召唤单位、升变、中毒与奶酪等原创玩法。',
     category: 'games', icon: '♝', color: '#7c3aed',
     component: LazyChessRules,
+  },
+  {
+    id: 'doomsday-chess', name: '末日象棋：国王进化！',
+    desc: '《末日象棋》系列新作，国王迎来进化。外部作品，点击前往小红书原帖查看。',
+    category: 'games', icon: '♚', color: '#f97316',
+    externalUrl: 'https://xhslink.com/o/1MCIf31flSI',
+    externalNote: '外部作品 · 小红书', externalNoteEn: 'External work · Xiaohongshu',
   },
   {
     id: 'box-battle', name: '箱子对决',
@@ -200,6 +211,11 @@ const EN_GAMES: Record<string, GameEn> = {
   'compound-chess': {
     name: 'Compound Chess',
     desc: 'A fusion variant of traditional chess with summoned units, promotions, poison and cheese.',
+  },
+  'doomsday-chess': {
+    name: 'Doomsday Chess: King Evolution!',
+    desc: 'A new entry in the Doomsday Chess series — the king evolves. An external work; open the original Xiaohongshu post to take a look.',
+    sessionNote: 'External work · Xiaohongshu',
   },
   'box-battle': {
     name: 'Briefcase Showdown',
@@ -343,11 +359,13 @@ function GameIcon({ icon, color }: { icon: string; color: string }) {
 
 function GameCard({ game, onClick }: { game: GameEntry; onClick: () => void }) {
   const en = getLocale() === 'en';
-  const sessionNote = game.category === 'games'
-    ? (en ? (game.sessionNoteEn ?? game.sessionNote ?? 'This session stays on this page') : (game.sessionNote ?? '当前局仅在本页保留'))
-    : game.scratchId
-      ? (en ? 'Managed by the third-party platform' : '存档由第三方平台管理')
-      : null;
+  const sessionNote = game.externalUrl
+    ? (en ? (game.externalNoteEn ?? game.externalNote ?? 'External work') : (game.externalNote ?? '外部作品'))
+    : game.category === 'games'
+      ? (en ? (game.sessionNoteEn ?? game.sessionNote ?? 'This session stays on this page') : (game.sessionNote ?? '当前局仅在本页保留'))
+      : game.scratchId
+        ? (en ? 'Managed by the third-party platform' : '存档由第三方平台管理')
+        : null;
   return (
     <button
       type="button"
@@ -370,7 +388,7 @@ function GameCard({ game, onClick }: { game: GameEntry; onClick: () => void }) {
       <div className="min-w-0 flex-1">
         <div className="playground-game-title text-sm font-medium truncate">{displayGameName(game, en)}</div>
         <div className="playground-game-description text-xs text-nc-text-muted/60">{displayGameDescription(game, en)}</div>
-        {sessionNote && <span className="playground-session-badge"><Save aria-hidden="true" />{sessionNote}</span>}
+        {sessionNote && <span className="playground-session-badge">{game.externalUrl ? <ExternalLink aria-hidden="true" /> : <Save aria-hidden="true" />}{sessionNote}</span>}
       </div>
       <ArrowRight className="playground-game-arrow" aria-hidden="true" />
     </button>
@@ -608,6 +626,52 @@ function PlayableGame({ game, onBack }: { game: GameEntry; onBack: () => void })
       detail: { gameId: game.id },
     }));
   };
+
+  if (game.externalUrl) {
+    return (
+      <div
+        className="rounded-2xl overflow-hidden border border-white/[0.06] pg-lab-frame"
+        data-game={game.id}
+        data-motion-loop
+        style={{ '--game-accent': game.color } as React.CSSProperties}
+      >
+        <div className="pg-experiment-bar">
+          <span className="pg-status-dot" style={{ backgroundColor: game.color }} />
+          <span className="text-xs font-mono font-semibold" style={{ color: game.color }}>{name}</span>
+          <span className="text-xs text-nc-text-muted/50">{en ? 'EXTERNAL / EXTERNAL WORK' : 'EXTERNAL / 外部作品'}</span>
+        </div>
+        <div className="flex flex-col items-center gap-4 px-6 py-12 text-center sm:px-12 sm:py-16">
+          <GameIcon icon={game.icon} color={game.color} />
+          <h2 className="text-2xl font-bold text-nc-text">{name}</h2>
+          <p className="max-w-xl text-sm leading-relaxed text-nc-text-secondary">{desc}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href={game.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-black transition hover:brightness-110"
+              style={{ background: game.color }}
+            >
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              {en ? 'Open on Xiaohongshu' : '前往小红书查看'}
+            </a>
+            <button
+              type="button"
+              data-action="exit"
+              onClick={onBack}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2.5 text-sm text-nc-text-secondary transition-colors hover:border-white/30 hover:text-nc-text"
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              {L("返回")}
+            </button>
+          </div>
+          <p className="pt-1 text-[11px] text-nc-text-muted/50">
+            {en ? 'Opens in a new tab and leaves Neural Connection.' : '将在新标签页打开并离开本站。'}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (GameComponent) {
     return (

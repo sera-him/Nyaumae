@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { L } from '@/lib/translations/manual';
 import { getLocale } from '@/lib/i18n';
 
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { stories as storiesZh } from '@/data/stories';
 import { storiesEn } from '@/data/stories.en';
@@ -14,6 +14,18 @@ import '../styles/stories-index.css'
 import { getLatestReadingProgress, getReadingProgressMap } from '@/lib/readingState';
 import { getStoryCovers } from '@/data/storyCovers';
 import { StoryCardDetails } from '@/components/StoryGuide';
+
+const ExtraStories = lazy(() => import('@/sections/ExtraStories'));
+
+/** 短篇与碎片里最近收录的作品；锚点指向 ExtraStories 里的文章卡片。
+ *  《免费自助餐的秘密》与《仿生人伴侣 购前须知》是同一篇的上下两段，合并为一条；
+ *  《梦见外婆家撸猫》是梦境碎片，只留在碎片归档里，不上故事目录。
+ *  12-22 批次新增《火箭发射是假的》与《App Store 今日推荐 · Nyau mæ》（虚构戏仿）。 */
+const LATEST_EXTRA_STORIES = [
+  { id: 'extra-free-buffet-secret', title: '《免费自助餐的秘密》' },
+  { id: 'extra-rocket-launch-hallucination', title: '火箭发射是假的' },
+  { id: 'extra-app-store-nyau-mae', title: '《App Store 今日推荐 · Nyau mæ》' },
+];
 
 function getStoryThemeClass(storyId: string): string {
   const map: Record<string, string> = {
@@ -141,6 +153,29 @@ export default function StoriesPage() {
               );
             })}
           </div>
+
+          <section className="mt-16" aria-labelledby="stories-fragments-title">
+            <div className="aurora-simple-hero">
+              <p className="aurora-eyebrow">04 / SHORT STORIES &amp; FRAGMENTS</p>
+              <h2 id="stories-fragments-title" className="aurora-title">{L("短篇与碎片")}</h2>
+              <p className="aurora-lead">{L("短篇故事、童话、梦境记录与诗歌碎片，同样收录在咪呀的诗歌碎片里。")}</p>
+            </div>
+            <div className="mb-8 flex flex-wrap items-center gap-3">
+              <span className="rounded-full border border-rose-400/30 bg-rose-400/10 px-3 py-1 text-xs font-semibold tracking-wider text-rose-300">{L("最新收录")}</span>
+              {LATEST_EXTRA_STORIES.map((item) => (
+                <Link
+                  key={item.id}
+                  to={`/miia/poems#${item.id}`}
+                  className="rounded-full border border-nc-violet/20 bg-nc-bg-secondary px-3 py-1 text-sm text-nc-text-secondary transition-colors hover:border-nc-cyan/40 hover:text-nc-text"
+                >
+                  {item.title}
+                </Link>
+              ))}
+            </div>
+            <Suspense fallback={<div className="py-10 text-center text-sm text-nc-text-muted">{L("正在加载短篇与碎片…")}</div>}>
+              <ExtraStories />
+            </Suspense>
+          </section>
 
           <div className="stories-footer-band">
             <div className="stories-footer-stat">

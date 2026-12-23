@@ -29,7 +29,7 @@ const ROUTE_BY_ANCHOR: Record<string, string> = {
   '#characters': '/characters',
   '#extra-characters': '/characters?group=other',
   '#stories': '/stories',
-  '#extra-stories': '/miia/world',
+  '#extra-stories': '/miia/poems',
   '#timeline': '/world/timeline',
   '#organizations': '/world/organizations',
   '#dictionary': '/world/dictionary',

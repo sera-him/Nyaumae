@@ -98,7 +98,8 @@ export function ChessGameBoard() {
   /** 按面板 poisonData 取该毒层对应的价值等级；无条目/免疫返回 null */
   const poisonTierOf = (type: string, count: number): string | null => {
     if (count <= 0) return null;
-    const entry = poisonData.find(e => e.letter === type);
+    const poisonKey = type === 'M' || type === 'RB' ? 'M/RB' : type;
+    const entry = poisonData.find(e => e.letter === poisonKey);
     if (!entry || entry.immune) return null;
     const stage = entry.levels.find(s => count >= s.from && (s.to === undefined || count <= s.to));
     return stage?.tier ?? null;
@@ -373,6 +374,7 @@ export function ChessGameBoard() {
             { type: 'CB', label: '蓝奶酪', color: 'text-indigo-400', activeColor: 'bg-indigo-500/20 border-indigo-500/40' },
             { type: 'CP', label: '紫奶酪', color: 'text-red-400', activeColor: 'bg-red-500/20 border-red-500/40' },
             { type: 'CK', label: '黑奶酪', color: 'text-gray-400', activeColor: 'bg-gray-500/20 border-gray-500/40', needsSacrifice: true },
+            { type: 'CM', label: '变形奶酪', color: 'text-pink-400', activeColor: 'bg-pink-500/20 border-pink-500/40', needsSacrifice: true },
           ];
 
           return (
@@ -392,7 +394,7 @@ export function ChessGameBoard() {
                   }`}
                 >
                   {L("☠️ 下毒\n                ")}</button>
-                {/* 5种奶酪 */}
+                {/* 6种奶酪；变形奶酪消耗一次献祭 */}
                 {cheeseTypes.map(({ type, label, color, activeColor, needsSacrifice }) => {
                   const isActive = witchSkillMode === 'cheese' && selectedCheeseType === type;
                   const disabled = needsSacrifice && sc <= 0;
@@ -433,6 +435,11 @@ export function ChessGameBoard() {
                 >
                   {L("💥 自爆\n                ")}</button>
               </div>
+              {witchSkillMode === 'cheese' && selectedCheeseType === 'CM' && (
+                <p className="text-xs text-pink-400">
+                  点击相邻空格制作变形奶酪：消耗 1 次献祭。老鼠↔兔子并保留中毒层数，其他棋子踩坏奶酪。
+                </p>
+              )}
             </div>
           );
         }
@@ -651,7 +658,7 @@ export function ChessGameBoard() {
                     <span className="text-red-400/60 text-[60%]">D</span>
                   )}
                   {!piece && isCheese && gameStarted && (
-                    <span className="text-yellow-400/60 text-[60%]">{cell as string}</span>
+                    <span className={`${cell === 'CM' ? 'text-pink-400/80' : 'text-yellow-400/60'} text-[60%]`}>{cell as string}</span>
                   )}
 
                   {/* Bounty 格子右下角时间币 */}

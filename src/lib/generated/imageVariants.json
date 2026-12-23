@@ -358,6 +358,14 @@
       320
     ]
   },
+  "/characters/miiya/clip-02-poster.jpg": {
+    "sourceWidth": 1280,
+    "sourceHeight": 720,
+    "widths": [
+      320,
+      640
+    ]
+  },
   "/characters/miiya/portrait.jpg": {
     "sourceWidth": 1427,
     "sourceHeight": 1920,
@@ -1043,9 +1051,38 @@
       1280
     ]
   },
+  "/story-android-toilet-right.jpg": {
+    "sourceWidth": 1330,
+    "sourceHeight": 1773,
+    "widths": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "/story-android-toilet-wrong.jpg": {
+    "sourceWidth": 998,
+    "sourceHeight": 1344,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
   "/story-bad-rabbit.jpg": {
     "sourceWidth": 1344,
     "sourceHeight": 713,
+    "widths": [
+      320,
+      640,
+      960,
+      1280
+    ]
+  },
+  "/story-candy-trap-diagram.jpg": {
+    "sourceWidth": 1385,
+    "sourceHeight": 1416,
     "widths": [
       320,
       640,

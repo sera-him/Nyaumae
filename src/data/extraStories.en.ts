@@ -400,6 +400,14 @@ Meaning: as long as you have plain clothes, simple meals, and cola, you can live
     title: 'No More School',
     content: '"We never have to go to school again — are you happy? No more teachers assigning you homework, and no one making you do things you don\'t like. Isn\'t that great?"',
   },
+  {
+    // zh: 读夺一把锁，众添万颗筹。 / 四海无闲田，写者犹饿死。
+    title: 'Reading Snatches a Lock',
+    content: `Reading snatches a lock,
+the crowd adds ten thousand tallies.
+Four seas hold no idle field,
+yet writers still starve to death.`,
+  },
 ];
 
 export const chapterIndexEn = [

@@ -349,6 +349,12 @@ const charactersInSourceOrder: Character[] = [
     ],
     color: 'from-sky-400 to-indigo-500',
   },
+  {
+    id: 'xishizhi', name: '习时之', alias: 'xishizhi', birthYear: 2012, birthday: '12.19', age: 14,
+    group: 'other', groupLabel: '其他',
+    bio: '2012 年 12 月 19 日生，属龙，射手座。',
+    color: 'from-amber-400 to-orange-500',
+  },
 ];
 
 const sourceOrder = new Map(charactersInSourceOrder.map((character, index) => [character.id, index]));
