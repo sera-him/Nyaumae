@@ -31,6 +31,7 @@ export const SCAN_DIRS = [
 // fullSearchIndex imports and registers them directly (replacing the old
 // hand-written condensed shadow entries).
 export const EXTRA_SCAN_FILES = [
+  'content/games.ts',
   'data/miiaMathNotes.en.ts',
   'nctb/review/formal-a.v1.ts',
   'nctb/banks/formal-a.v2.ts',
@@ -54,6 +55,9 @@ export const EXTRA_SCAN_FILES = [
   'lib/analytics.ts',
   'lib/i18n.ts',
   'lib/browserStorage.ts',
+  'data/worldRuleCalculators.ts',
+  'data/worldRuleCalculatorPlacements.ts',
+  'lib/worldRuleCalculatorEngine.ts',
   'lib/remoteCloudAdapter.ts',
   'lib/corpusExport.ts',
   'game/ttt3/engine.ts',
@@ -78,6 +82,7 @@ export const EXTRA_SCAN_FILES = [
 // same deep-link targets the old hand-written index entries had.
 // Keys must exist in EXTRA_SCAN_FILES.
 export const EXTRA_HREF = {
+  'content/games.ts': '/playground/games',
   'game/ttt3/engine.ts': '/playground/games/skill-tic-tac-toe',
   'game/ttt3/types.ts': '/playground/games/skill-tic-tac-toe',
   'game/neuralClash/engine.ts': '/playground/games/neural-clash',

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "openWorldDataVersion": 1,
+  "locales": {
+    "zh": 109,
+    "en": 109
+  },
+  "collections": {
+    "character": 47,
+    "story": 7,
+    "timeline": 13,
+    "organization": 5,
+    "miia-text": 10,
+    "game": 27
+  },
+  "openWorld": {
+    "zones": 9,
+    "entities": 137
+  }
+}

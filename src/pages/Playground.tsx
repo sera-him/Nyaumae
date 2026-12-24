@@ -13,6 +13,7 @@ import {
   type LastOpenedPlayground,
   type PlaygroundCategory,
 } from '@/lib/playgroundDirectory';
+import { GAME_CATALOG } from '@/content/games';
 import '@/styles/playground-lab.css';
 const LazyChessRules = lazy(() => import('@/sections/ChessRules'));
 const LazySkillTicTacToe = lazy(() => import('@/sections/SkillTicTacToe'));
@@ -60,128 +61,47 @@ const CATEGORIES: { key: GameEntry['category']; label: string }[] = [
   { key: 'scratch', label: 'Scratch 小游戏' },
 ];
 
-/* ─── Game data ─── */
+/* ─── Game data（唯一数据源：src/content/games.ts） ─── */
 
-const games: GameEntry[] = [
-  {
-    id: 'cat-machine', name: '猫咪机',
-    desc: '九只猫、三层工位与两步决策。换位、连锁、天赋、突发事件和模块升级，一晚八班刚刚好。',
-    category: 'games', icon: '🐾', color: '#f8796f',
-    component: LazyCatMachine, sessionNote: '自动保存到本机', sessionNoteEn: 'Auto-saved on this device',
-  },
-  {
-    id: 'city-builder', name: '建设城市',
-    desc: '十二种属性就是十二种资源。与默认3个AI实时建设、交换、应对事件，在竞争中完成跨城项目。',
-    category: 'games', icon: '🏙️', color: '#4ea8de',
-    component: LazyCityBuilder, sessionNote: '当前局仅在本页保留', sessionNoteEn: 'This session stays on this page',
-  },
-  {
-    id: 'stellar', name: '星际战线 Stellar',
-    desc: '俯视角实时射击与十武器即时切换。识别弱点，连续正确切枪，点燃 Stellar Flow。',
-    category: 'games', icon: '✦', color: '#00e5cc',
-    component: LazySpaceGame, sessionNote: '支持本机存档', sessionNoteEn: 'Local save supported',
-  },
-  {
-    id: 'compound-chess', name: '复合象棋',
-    desc: '传统象棋与多种机制的融合变体，包含召唤单位、升变、中毒与奶酪等原创玩法。',
-    category: 'games', icon: '♝', color: '#7c3aed',
-    component: LazyChessRules,
-  },
-  {
-    id: 'doomsday-chess', name: '末日象棋：国王进化！',
-    desc: '《末日象棋》系列新作，国王迎来进化。外部作品，点击前往小红书原帖查看。',
-    category: 'games', icon: '♚', color: '#f97316',
-    externalUrl: 'https://xhslink.com/o/1MCIf31flSI',
-    externalNote: '外部作品 · 小红书', externalNoteEn: 'External work · Xiaohongshu',
-  },
-  {
-    id: 'box-battle', name: '箱子对决',
-    desc: '26个箱子、两种角色——参赛者与资本家的资本博弈。Deal or No Deal 式心理战。',
-    category: 'games', icon: '💼', color: '#e9c46a',
-    component: LazyBoxDuel,
-  },
-  {
-    id: 'super-24', name: '超级24点',
-    desc: '用给定的数字构造表达式，使结果逼近目标值。支持 √ ! ^ 等高级运算。',
-    category: 'games', icon: '🔢', color: '#00d4ff',
-    component: LazySuper24,
-  },
-  {
-    id: 'skill-tic-tac-toe', name: '技能井字棋',
-    desc: '"每个棋子都有独特技能"的井字棋变体。包含突进、击退、封印、替身等多种技能。',
-    category: 'games', icon: '✦', color: '#06b6d4',
-    component: LazySkillTicTacToe,
-  },
-  {
-    id: 'hell-maze-vi', name: '地狱迷宫·VI',
-    desc: '六边形蜂窝迷宫，全盲。只有左/前/右三键、三条布尔反馈。玩家什么也看不见。',
-    category: 'games', icon: '🔥', color: '#dc2626',
-    component: LazyHellMaze,
-  },
-  {
-    id: 'cunning-rabbit', name: '狡兔三窟',
-    desc: 'n×n 草原，n 个猞猁活动区。每行每列每区恰好 k 个兔子洞。逻辑推理找出全部。',
-    category: 'games', icon: '🐰', color: '#ec4899',
-    component: LazyThreeHoles,
-  },
-  {
-    id: 'fractal-echo', name: '递归回响',
-    desc: '3×3 同坐标广播的递归棋盘：每一步在所有已存在的子盘同一坐标落子，8/16/32/64 步可选。行动方按 Thue–Morse 序列分配，蓝橙严格对半，单人同时执两方；开局可撒入敌对双方的地形子。占住根盘 5 票即胜。',
-    category: 'games', icon: '❋', color: '#10b981',
-    component: LazyFractalEcho,
-  },
-  {
-    id: 'neural-echo', name: '神经回响',
-    desc: '分支生长与剪枝的双人策略对战。安排三叉生长、克隆对手节奏，在连续平面上争夺神经网络。',
-    category: 'games', icon: '✦', color: '#2dd4bf',
-    component: LazyNeuralEcho,
-  },
+/** 页面组件只在这里按 id 绑定；名称、简介、图标、颜色全部来自统一游戏目录。 */
+const GAME_COMPONENTS: Record<string, React.ComponentType> = {
+  'cat-machine': LazyCatMachine,
+  'city-builder': LazyCityBuilder,
+  stellar: LazySpaceGame,
+  'compound-chess': LazyChessRules,
+  'box-battle': LazyBoxDuel,
+  'super-24': LazySuper24,
+  'skill-tic-tac-toe': LazySkillTicTacToe,
+  'hell-maze-vi': LazyHellMaze,
+  'cunning-rabbit': LazyThreeHoles,
+  'fractal-echo': LazyFractalEcho,
+  'neural-echo': LazyNeuralEcho,
+  'neural-clash': LazyNeuralClash,
+  'cat-mouse': LazyCatMouseGame,
+  'giant-catch': LazyGiantCatch,
+  'reach-finish': LazyReachFinishGame,
+};
 
-  /* ─── Rule-based ─── */
+const games: GameEntry[] = GAME_CATALOG.map((entry) => ({
+  id: entry.id,
+  name: entry.name.zh,
+  desc: entry.desc.zh,
+  category: entry.category,
+  icon: entry.icon,
+  color: entry.color,
+  component: GAME_COMPONENTS[entry.id],
+  scratchId: entry.scratchId,
+  sessionNote: entry.sessionNote?.zh,
+  sessionNoteEn: entry.sessionNote?.en,
+  cover: entry.cover,
+  coverAlt: entry.coverAlt?.zh,
+  coverAltEn: entry.coverAlt?.en,
+  externalUrl: entry.externalUrl,
+  externalNote: entry.externalNote?.zh,
+  externalNoteEn: entry.externalNote?.en,
+}));
 
-  {
-    id: 'neural-clash', name: '神经交锋',
-    desc: '100节点·666突触的大图博弈。神经核控场、强化突触主攻、脉冲自动结算。',
-    category: 'games', icon: '🧠', color: '#06b6d4',
-    component: LazyNeuralClash,
-  },
-  {
-    id: 'cat-mouse', name: '猫鼠迷踪',
-    desc: '回合制的信息推理对决，猫与老鼠在连续平面上同速。猫看不见老鼠、只看得见诱饵，用有限次真实气味强行揭穿；老鼠靠偏置诱饵把猫的推断点带偏，用疾跑把距离撑开。终局按最后距离判定，复盘可回看每一回合猫的推断。',
-    category: 'games', icon: '🐱', color: '#9d7df6',
-    component: LazyCatMouseGame,
-  },
-  {
-    id: 'giant-catch', name: '大人国抓小人',
-    desc: '停车场石灰格子上的非对称追逐。喵呜用冲刺甩开小满的指尖，小满每两回合郑重地伸一次手指。双阵营可玩。',
-    category: 'games', icon: '👆', color: '#f0a4c0',
-    component: LazyGiantCatch, sessionNote: '当前局仅在本页保留', sessionNoteEn: 'This session stays on this page',
-  },
-  {
-    id: 'reach-finish', name: '到达终点',
-    desc: '赚钱升级、拉人同行，在九个区域中行动并设法到达终点。守门者非常难打。',
-    category: 'games', icon: '🏁', color: '#73e2b2',
-    component: LazyReachFinishGame, sessionNote: '自动保存到本机', sessionNoteEn: 'Auto-saved on this device',
-    cover: '/media/games/reach-finish-cover.webp',
-    coverAlt: '一名很小的旅人站在关闭的巨大关隘前，远处是终点旗帜的微光',
-    coverAltEn: 'A tiny traveler before a closed gate, with the faint light of the finish flag far away',
-  },
-
-  /* ─── Scratch games ─── */
-  { id: 'dont-touch-cat-2', name: '别碰另一只猫和边缘2', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🐈', color: '#f59e0b', scratchId: 301511 },
-  { id: 'knife-vs-archer', name: 'Knife V.S Archer', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🗡️', color: '#dc2626', scratchId: 563324 },
-  { id: 'royal-chess', name: '皇家战棋', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '👑', color: '#7c3aed', scratchId: 626638 },
-  { id: 'number-klotski', name: '数字华容道', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '#️⃣', color: '#06b6d4', scratchId: 660671 },
-  { id: 'super-brain', name: '最强大脑', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🧠', color: '#8b5cf6', scratchId: 678882 },
-  { id: 'red-vs-blue', name: '红蓝之战(毒圈模式)', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🔴', color: '#ef4444', scratchId: 743213 },
-  { id: 'kitten-world-1', name: '小猫闯天下1', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🐱', color: '#f97316', scratchId: 1430192 },
-  { id: 'welcome-to-1v1', name: 'welcome to 1v1', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '⚔️', color: '#10b981', scratchId: 1551975 },
-  { id: 'cat-mouse-38', name: '猫捉老鼠38', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🐭', color: '#ec4899', scratchId: 1696466 },
-  { id: 'honeycomb-maze', name: '蜂巢迷宫', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '🐝', color: '#f59e0b', scratchId: 1783262 },
-  { id: 'reinforcement-simulator', name: '强化模拟器', desc: '案达成苹果创作的 Scratch 小游戏', category: 'scratch', icon: '⚡', color: '#f59e0b', scratchId: 1896461 },
-];
-
-/* ─── English overrides (only consulted when getLocale() === 'en') ─── */
+/* ─── English overrides（从统一游戏目录派生） ─── */
 
 const EN_CATEGORY: Record<GameEntry['category'], string> = {
   games: 'Playable games',
@@ -190,91 +110,13 @@ const EN_CATEGORY: Record<GameEntry['category'], string> = {
 };
 
 interface GameEn { name?: string; desc?: string; sessionNote?: string; }
-const SCRATCH_DESC_EN = 'A Scratch mini-game by Case Accomplishment Apple';
 
-const EN_GAMES: Record<string, GameEn> = {
-  'cat-machine': {
-    name: 'Cat Machine',
-    desc: 'Nine cats, three stations, two moves per shift. Swap, chain, traits, surprise events and module upgrades — eight shifts a night.',
-    sessionNote: 'Auto-saved on this device',
-  },
-  'city-builder': {
-    name: 'City Builder',
-    desc: 'Twelve attributes are twelve resources. Build, trade and respond to events in real time with 3 AI cities and finish cross-city projects.',
-    sessionNote: 'This session stays on this page',
-  },
-  stellar: {
-    name: 'Stellar Frontline',
-    desc: 'Top-down real-time shooter with instant 10-weapon switching. Spot weak points, keep switching correctly and ignite Stellar Flow.',
-    sessionNote: 'Local save supported',
-  },
-  'compound-chess': {
-    name: 'Compound Chess',
-    desc: 'A fusion variant of traditional chess with summoned units, promotions, poison and cheese.',
-  },
-  'doomsday-chess': {
-    name: 'Doomsday Chess: King Evolution!',
-    desc: 'A new entry in the Doomsday Chess series — the king evolves. An external work; open the original Xiaohongshu post to take a look.',
-    sessionNote: 'External work · Xiaohongshu',
-  },
-  'box-battle': {
-    name: 'Briefcase Showdown',
-    desc: '26 briefcases, two roles — contestant vs. banker. Deal or No Deal style mind game.',
-  },
-  'super-24': {
-    name: 'Super 24',
-    desc: 'Build expressions from given numbers to hit a target. Supports advanced ops like √ ! ^.',
-  },
-  'skill-tic-tac-toe': {
-    name: 'Skill Tic-Tac-Toe',
-    desc: 'A tic-tac-toe variant where every piece has its own skill: dash, knockback, seal, decoy and more.',
-  },
-  'hell-maze-vi': {
-    name: 'Hell Maze VI',
-    desc: 'A fully blind hexagonal honeycomb maze. Only left/forward/right keys and three boolean feedbacks. You see nothing.',
-  },
-  'cunning-rabbit': {
-    name: 'Sly Rabbit',
-    desc: 'An n×n meadow with n lynx patrol zones. Exactly k burrows per row, column and zone. Deduce them all.',
-  },
-  'fractal-echo': {
-    name: 'Fractal Echo',
-    desc: 'A recursive 3×3 board tree: every action broadcasts to the same coordinate in all existing sub-boards, over 8/16/32/64 actions. Sides are assigned by the Thue–Morse schedule so blue and orange stay exactly even — one player drives both. Seed hostile opening terrain. Holding 5 of the 9 root votes wins.',
-  },
-  'neural-echo': {
-    name: 'Neural Echo',
-    desc: 'Two-player branching growth and pruning. Schedule three-way growth, clone the opponent\'s rhythm and fight over a neural network.',
-  },
-  'neural-clash': {
-    name: 'Neural Clash',
-    desc: 'A big-graph game of 100 nodes and 666 synapses. Nuclear core for control, reinforced synapses to attack, pulses auto-resolve.',
-  },
-  'cat-mouse': {
-    name: 'Cat & Mouse Chase',
-    desc: 'Turn-based deduction on a continuous plane where cat and mouse move at the same speed. The cat never sees the mouse, only the bait, and can spend limited real scents to unmask it; the mouse offsets the bait to drag the cat\'s inference away and sprints to hold the distance open. The last turn is decided by distance, and the replay shows where the cat aimed every round.',
-  },
-  'giant-catch': {
-    name: 'Giant Catch',
-    desc: 'Asymmetric chase on a parking-lot grid. Meowmeow dashes away from Xiao Man\'s fingertip; she solemnly reaches once every two turns. Both sides playable.',
-    sessionNote: 'This session stays on this page',
-  },
-  /* ─── Scratch games ─── */
-  'dont-touch-cat-2': { name: "Don't Touch the Other Cat & Edge 2", desc: SCRATCH_DESC_EN },
-  'knife-vs-archer': { desc: SCRATCH_DESC_EN },
-  'royal-chess': { name: 'Royal Chess', desc: SCRATCH_DESC_EN },
-  'number-klotski': { name: 'Number Klotski', desc: SCRATCH_DESC_EN },
-  'super-brain': { name: 'Super Brain', desc: SCRATCH_DESC_EN },
-  'red-vs-blue': { name: 'Red vs Blue (Toxic Zone)', desc: SCRATCH_DESC_EN },
-  'kitten-world-1': { name: "Kitten's Big World 1", desc: SCRATCH_DESC_EN },
-  'welcome-to-1v1': { desc: SCRATCH_DESC_EN },
-  'cat-mouse-38': { name: 'Cat & Mouse 38', desc: SCRATCH_DESC_EN },
-  'honeycomb-maze': { name: 'Honeycomb Maze', desc: SCRATCH_DESC_EN },
-  'reinforcement-simulator': { name: 'Reinforcement Simulator', desc: SCRATCH_DESC_EN },
-  'reach-finish': {
-    name: 'Reach the Finish',
-    desc: 'Earn, upgrade and recruit companions across nine areas. The gatekeeper is extremely difficult to defeat.',
-  },
-};
+const EN_GAMES: Record<string, GameEn> = Object.fromEntries(
+  GAME_CATALOG.map((entry) => [
+    entry.id,
+    { name: entry.name.en, desc: entry.desc.en, sessionNote: entry.sessionNote?.en },
+  ]),
+);
 
 const EN_LEGACY: Record<string, GameEn> = {
   quiz: {

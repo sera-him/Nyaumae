@@ -143,7 +143,7 @@ export const moralPrinciplesEn = [
   { id: '1', title: 'Primacy of Autonomy', content: 'A rational subject bears all foreseeable consequences of their voluntary choices — all costs to themselves, however noble the motive. And if you can foresee that an act may harm anyone in society, then you can also foresee harming yourself.' },
   { id: '2', title: 'Waivable Rights', content: 'The right to life, safety, etc. can, on a purely moral level, be voluntarily placed at risk, or even waived.' },
   { id: '3', title: 'Moral Universalism', content: 'Any act A can enter the discussion of "whether its punishment should be reduced"; there is no a priori "unforgivable" category.' },
-  { id: '4', title: 'Separation of Responsibility', content: 'Attribution of the foreseeable consequences of a victim\'s own autonomous act must be strictly separated from evaluation of the moral or legal responsibility of the perpetrator\'s act; no discourse about the former may weaken the independence and integrity of the latter, logically, institutionally or pragmatically.' },
+  { id: '4', title: 'Separation of Responsibility', content: 'Here, "attributing responsibility for the victim’s own conduct" refers specifically to treating autonomous life choices, such as walking alone at night or wearing revealing clothing, as reasons why the victim deserves blame or must bear the consequences of being harmed; it does not refer to independently determining legal facts such as negligence or active fault on the part of the victim. Such attribution must be strictly separated from evaluation of the moral or legal responsibility of the perpetrator\'s act; no discourse about the former may weaken the independence and integrity of the latter, logically, institutionally or pragmatically.' },
   { id: '5', title: 'Reversibility Test', content: 'If an act A causes substantial harm to another, and that harm was not necessary to avoid a greater irreversible harm, or was not carried out on an understandable, exitable consent basis, then whoever claims A is justified must be able to accept becoming the object of A under the same objective conditions; if they refuse, then A is not universalizable in practical reason.' },
   { id: '6', title: 'The nyaumæ Rule', content: 'nyaumæ is the author of this site, and this principle was proposed by the author.' },
   { id: '7', title: 'Autonomy Barrier', content: 'Moral responsibility cannot be achieved at the cost of personal autonomy.' },
@@ -219,7 +219,7 @@ Rights unlocked: higher levels unlock the corresponding rights, including voting
 
 Level-up conditions: biological age reached + voluntary application + passing the citizenry basics test for that level. Anyone already at Level 25 or above is exempt from the test.
 
-Examination: a button is embedded at birth; it can only send, not receive. Pressing the button opens the exam interface, which you may exit. You may choose any exam level from your current level +1 up to your biological age. The content is simple. Those who repeatedly fail the exam are uniformly deemed incapacitated, whether intentional or not. The incapacitated take a different exam paper that can identify the truly incapacitated, and customized laws apply to them. They no longer hold a level; their goal is to regain one.
+Examination: a button is embedded at birth; it can only send, not receive. Pressing the button opens the exam interface, which you may exit. You may choose any exam level from your current level +1 up to your biological age. The content is simple. Those who repeatedly fail the exam are uniformly deemed incapacitated, whether intentional or not. The incapacitated take a different exam paper that can identify the truly incapacitated, and customized laws apply to them. Their permanent level is retained and is not considered lowered; until recovery, treatment at the permanent level is suspended and the protective regime for incapacitated persons applies instead. The goal is to restore the exercise of rights and duties at the permanent level.
 
 Compulsory education: 12 years, covering up to Level 18. If you don't reach Level 18, you keep attending school. Lunch is on your own; there is no free board and lodging. After reaching Level 18, schooling is no longer mandatory.
 
@@ -658,7 +658,7 @@ export const livingSpaceNoteEn = `Everyone has a room of their own; besides that
  */
 export const fairnessRulesNoteEn = `• "Don't make me guess. Rules must be written down, written clearly, and changes announced in advance; penalties added on the spot are void."
 
-• "Double standards are cheating. An adult who errs is punished the same as a child; a weaker person who lies is as guilty as a powerful one."
+• "Double standards are cheating. Rulemakers are bound by their own rules: those who make school rules must follow them and may not use age, status, strength, or connections to exempt themselves."
 
 • "Whoever bullies me immediately loses their advantage; no comeback allowed through crying, age, status, or connections."
 
@@ -766,9 +766,10 @@ The larger the difference, the more he hates me — because a larger difference 
 /**
  * Minimal crowdfunding rules: only the platform itself is guaranteed (it
  * sustains itself via a service fee on successful projects); anonymous
- * voluntary pledges, silence counts as zero; launch only at 100% pledged,
- * otherwise cancel and collect nothing; launch price includes a
- * victim-compensation fund, settled at audited final cost in equal shares;
+ * voluntary pledges, silence counts as zero; choose one of two decision methods:
+ *   Method 1 (sum of shares): total pledges reach 100% → launch; otherwise cancel and collect nothing.
+ *   Method 2 (percentage-by-percentage consensus): scan downward from 100% for the largest p such that at least p% of people pledged ≥ p%.
+ * Launch price includes a victim-compensation fund, settled at audited final cost in equal shares;
  * re-raise on expiry, lapse and refund if it fails; a dependent project
  * cancels immediately when its prerequisite cancels.
  */
@@ -779,22 +780,26 @@ export const fundraisingRuleEn = [
   },
   {
     title: 'II. Cost first; anonymous voluntary pledges',
-    content: 'Any policy starts by estimating its cost. Anyone may anonymously and voluntarily pledge the share they are willing to bear; not pledging counts as zero.',
+    content: 'Any policy starts by estimating its cost. Anyone may anonymously and voluntarily pledge the share they are willing to bear (each person writes one percentage from 0 to 100%); not pledging counts as zero.',
   },
   {
-    title: 'III. Launch at 100%; otherwise cancel, collect nothing',
-    content: 'Once pledges reach 100%, the project launches and the funds are transferred. If the target is not reached, it is cancelled and nothing is collected.',
+    title: 'III. Method 1 — Sum of shares: launch at 100%',
+    content: 'Add all declared shares: once they total 100%, the project launches and the funds are transferred. Below 100%, it is cancelled and nothing is collected.',
   },
   {
-    title: 'IV. Launch price includes a victim fund; equal shares at audited cost',
+    title: 'IV. Method 2 — Percentage-by-percentage consensus: scan downward from 100%',
+    content: 'Starting at 100% and stepping down one percentage point at a time: first check whether 100% of people pledged 100%; if not, whether 99% of people pledged ≥ 99%; if not, 98%... The first level p at which the people pledging ≥ p make up at least p% of all participants is the fundraising result level. Either of the two methods may be chosen.',
+  },
+  {
+    title: 'V. Launch price includes a victim fund; equal shares at audited cost',
     content: 'The launch price must include a victim-compensation fund. Settlement follows the audited final cost, and every share is equal.',
   },
   {
-    title: 'V. Re-raise on expiry; lapse and refund if it fails',
+    title: 'VI. Re-raise on expiry; lapse and refund if it fails',
     content: 'When a project reaches the end of its validity period it is re-raised; if the new round cannot be sustained, the project disappears automatically and the balance is refunded.',
   },
   {
-    title: 'VI. A dependent project cancels when its prerequisite cancels',
+    title: 'VII. A dependent project cancels when its prerequisite cancels',
     content: 'For any project that has a prerequisite project, if that prerequisite is cancelled, the dependent project cancels immediately.',
   },
 ];
@@ -920,10 +925,10 @@ Rule 2: Members of a species with no police force are unprotected.
 
 Rule 3: A victim species may obtain protection through negotiation; until negotiation succeeds, the aggressor goes unpunished.
 
-Rule 4: If footage of any act enters human sight, the harm falls under human jurisdiction and its dissemination is permanently prohibited.`;
+Rule 4: If footage of any act enters human sight, jurisdiction over the original harm remains with the victim's species; humanity acquires only concurrent jurisdiction over dissemination of the footage and permanently prohibits such dissemination.`;
 
-/** Test of false pain */
-export const falsePainTestNoteEn = `"If someone who doesn't need to go to school or work, and who has money, says they are suffering, then it is fake suffering."`;
+/** Suffering and the right not to care */
+export const falsePainTestNoteEn = `"When someone who does not need to attend school or work and has money says they are suffering, others have the right not to care about them, but that does not mean their suffering is fake."`;
 
 /** Age-digit title tiers */
 export const ageDigitTitlesEn = [
@@ -1151,7 +1156,9 @@ export const schoolSeatTradingNoteEn = `1. Only the admission letter is traded; 
 3. The seller keeps 95%; the school takes 5% as brand compensation.
 4. A superintelligence reads everyone's willingness-to-buy and willingness-to-sell, runs a double auction inside the machine, and settles all trades at a single clearing price; no perfect price discrimination.
 5. Total invisibility: sellers believe it is "compensation for a system failure", buyers believe they "donated to a research program for admission"; afterwards both forget and find it natural; HR and uninvolved parties never know.
-6. The superintelligence writes the story.`;
+6. The superintelligence writes the story.
+
+Setting status: a controversial institution; the author takes no position.`;
 
 /** Child liability: conviction, record, sentencing */
 export const childLiabilityLayersNoteEn = `Layer one, conviction: ordinary standards, no longer special.
@@ -1160,7 +1167,7 @@ Layer three, sentencing: all the leniency for children moves here.
 
 Fault threshold: for wrongs against children, unintentional ones count; for wrongs against adults, only intentional ones count. Minor wrongs count too, but they must be wrongs aimed at the wrongdoer.
 
-If A spreads C's wrongdoing to another person B, regardless of whether the content is true, A is sentenced directly and the record cannot be sealed — the preceding clauses are ignored.`;
+If A spreads C's wrongdoing to another person B, regardless of whether the content is true, A is sentenced directly and the record cannot be sealed — the preceding clauses are ignored. Exceptions apply to lawful reports or evidence submitted to police, judicial authorities, or others acting under legal duty; necessary help sought within the required scope from confidentiality-bound professionals such as doctors, lawyers, and therapists; and necessary disclosures made with C's valid consent.`;
 
 /** Parents bear all of a child's liability */
 export const parentFullResponsibilityNoteEn = `Parents bear all of a child's liability.
@@ -1196,6 +1203,100 @@ Don't give money away; if you are cheated after giving it, that is on you. To he
 
 4. The general principle
 No law, no police, no courts. Every person is "the sovereign of their own information"; the superintelligence only carries out your decisions.`;
+
+/** Veil-of-Ignorance Superintelligence Decision Mechanism v1.0 (controversial thought experiment) */
+export const veilSuperintelligenceDecisionNoteEn = `Setting status: a controversial institution and a thought experiment in political philosophy and superintelligence governance; the author takes no position. This mechanism is not active canon and is not presented as the only possible implication of the setting's existing moral principles. It has unresolved normative tensions with the established principles of autonomy.
+
+Reading boundaries:
+1. "Consent" in this card means simulated consent predicted by the superintelligence, not an actual vote or authorization in reality.
+2. "Next birth" is a counterfactual identity lottery and does not introduce literal reincarnation into the setting. Because people retain their current memories, experiences and values, the mechanism only weakens direct self-interest arising from their next birth conditions; it cannot erase every value bias already formed by their current identities.
+3. The 10σ rule is only a conservative passing threshold under a specified predictive-error model; it does not automatically guarantee reliability. How to score U_you(x), calibrate σ, handle systematic bias and control the cumulative error created by unlimited proposals remain unresolved.
+4. The criminal-responsibility ages in the example only demonstrate the arithmetic and do not alter the Citizen Level System or any other active canon.
+
+I. Basic principle
+
+A superintelligence simulates all of humanity making decisions behind a veil of ignorance, maximizing the realization of your wishes while eliminating, as far as possible, interest biases caused by birth conditions.
+
+II. Core rules
+
+Article 1: Proposal power
+You may ask the superintelligence for anything you wish to realize, including changes to social institutions, laws, economic distribution and other rules governing the world.
+
+Article 2: Participation by all humanity
+The superintelligence independently models every living person in the world. Each person has an equal simulated-consent weight; this weight is neither an actual vote nor an actual authorization.
+
+Article 3: The veil of ignorance (Based on Birth)
+Each person retains their current knowledge and memories; personality and character; morals and values; ways of thinking; risk preferences; and life experiences.
+However, no one knows the following conditions of their next birth: country and region; family and wealth; sex and race; body and health; intelligence and innate talents; social class and other circumstances of birth.
+Each person must decide whether to support a proposal under this identity uncertainty. The exact probability distribution over births remains undetermined.
+
+Article 4: Superintelligence simulation
+The superintelligence must simulate the world after the proposal is implemented, predict its direct, indirect and long-term effects, and predict whether each person would consent to it behind the veil of ignorance.
+
+Article 5: The 10σ passage mechanism
+Definitions:
+N: the number of people participating in the decision worldwide.
+pᵢ(x): the predicted probability that person i consents to proposal x.
+P̂(x): the predicted global support rate.
+σ(x): the standard deviation of the prediction error for the global support rate.
+
+Predicted support: P̂(x) = (1/N) × Σ pᵢ(x), summing over i = 1…N.
+A proposal passes when P̂(x) > 50% + 10σ(x).
+This standard deviation must account for correlations between individual predictions.
+
+Article 6: Execution
+Passed: the superintelligence executes the proposal immediately.
+Rejected: the superintelligence does not execute it, and you may submit a revised proposal.
+
+Article 7: Unlimited revision and resubmission
+You may repeatedly revise rejected proposals, seeking a version that passes while remaining as close as possible to your original wish.
+
+Calculation example (all figures are fictional and do not constitute canon):
+Age of criminal responsibility 6: support 21%, σ = 0.3%, threshold 53% — rejected.
+Age 7: support 32%, σ = 0.3%, threshold 53% — rejected.
+Age 8: support 43%, σ = 0.3%, threshold 53% — rejected.
+Age 9: support 51%, σ = 0.3%, threshold 53% — rejected.
+Age 10: support 55%, σ = 0.3%, threshold 53% — passed.
+
+III. Mathematical objective (current version)
+
+If your goal is to maximize the realization of your wishes subject to the review condition, it can be expressed as:
+Maximize U_you(x) over x ∈ X, subject to P̂(x) − 10σ(x) > 0.5.
+Here U_you(x) represents how fully a proposal realizes your personal wishes.
+
+IV. Complete operating process
+
+You state a wish
+→ The superintelligence interprets it
+→ Simulate the world after implementation
+→ Model every individual's thoughts
+→ Place them behind the birth-based veil of ignorance
+→ Simulate each person's judgment
+→ Calculate global support and uncertainty
+→ Is support > 50% + 10σ?
+　├─ No: reject the proposal → revise the wish → review again
+　└─ Yes: execute the proposal
+
+V. Constitutional rules still undetermined
+
+01. How should each person's probability distribution over their next birth be assigned?
+02. Should future humans who have not yet been born have a vote?
+03. How should infants, people in comas and others participate?
+04. Does anyone besides you have proposal power?
+05. Must you also stand behind the veil of ignorance?
+06. May a proposal modify this mechanism itself?
+07. May a proposal abolish your supreme proposal power?
+08. Can an executed proposal be reviewed again and revoked?
+09. Are there any fundamental rights that no majority may infringe?
+10. How can the superintelligence's predictions of human thought and their errors be validated?
+11. How should the cumulative risk of error from unlimited proposals be controlled?
+12. How should conflicts between predicted consent and actual consent in reality be handled?
+
+Items 10, 11 and 12 are especially important. The 10σ rule does not automatically solve systematic bias, unlimited attempts or real authorization. This mechanism therefore remains a thought experiment in political philosophy and AI, and is not yet sufficient to justify automatic global execution in reality.
+
+In one sentence: you hold the power to propose wishes that change the world; humanity collectively holds veto power without knowing its members' future birth identities; and the superintelligence handles simulation, prediction, statistical review and execution.
+
+Theoretical lineage: this proposal combines Rawls's veil of ignorance, Harsanyi's identity uncertainty, direct democracy, computational social choice, constrained optimization and superintelligence governance.`;
 
 /** 《规定》 (articles 1–3, plus hell) */
 export const regulationNoteEn = `1. You are not allowed to dislike me.

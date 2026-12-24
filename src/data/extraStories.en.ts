@@ -857,7 +857,7 @@ Article 14 (Asset and entity tracing)
 The AGI conducts penetrating tracing of all chain elements — including business flows, technology stacks, core personnel, neural-network weight files and IP transfers:
 
 · Merely changing the registered entity ("shell swaps"), changing legal representatives, or cross-border equity transfers cannot evade historically accumulated unpaid taxes;
-· Only by completely destroying the relevant neural-network assets and permanently terminating the corresponding business line can a debt write-off be applied for (still subject to AGI verification that the business has indeed ceased).
+· Except for bankruptcy-liquidation write-offs under Article 10, only by completely destroying the relevant neural-network assets and permanently terminating the corresponding business line can any other debt write-off be applied for (still subject to AGI verification that the business has indeed ceased).
 
 Article 15 (Forecast-failure disposition)
 If, after the deferral period, AGI review finds that the business's ΔE did not decline as expected, or even worsened:

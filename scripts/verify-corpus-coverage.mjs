@@ -68,6 +68,7 @@ const IGNORE = [
   [/^lib[\\/]renderStoryContent\.tsx$/, '故事渲染器：字符串为 CSS 类名/样式值'],
   [/^App\.tsx$/, '应用外壳：事件名与 CSS 类名，无散文'],
   [/^data[\\/]generated[\\/]/, '生成产物（SKIP_PATH 已覆盖，双保险）'],
+  [/^conversation[\\/]canonReview\.ts$/, '正史人工裁决审计记录：开发向审核日志，非访客可见散文'],
   [/^conversation[\\/]oneClickInstaller\.ts$/, '一键安装包脚本：生成下载用的 .bat/.sh 文本，非站点散文'],
   [/^conversation[\\/]charlstmRuntime\.ts$/, '浏览器端模型运行时：解包/解码错误提示，非站点散文'],
   [/^conversation[\\/]npzReader\.ts$/, '模型权重解包工具：格式错误提示，非站点散文'],
@@ -76,6 +77,9 @@ const IGNORE = [
   [/^game[\\/]openWorld[\\/]/, '开放世界：实体标签与 HUD 界面词条；内容本身来自 data 模块并已由 fullSearchIndex 登记，按设计不重复进词频'],
   [/^pages[\\/]openWorld[\\/]/, '世界内面板：界面词条，正文由被挂载的 section 组件与数据模块提供'],
   [/^pages[\\/]OpenWorld\.tsx$/, '开放世界 HUD：界面词条，非散文'],
+  [/^content[\\/]openWorldSeeds\.ts$/, '开放世界实体组装（原 game/openWorld/atlas.ts 的同类数据）：实体标签与提示来自 data 模块并已由 fullSearchIndex 登记，按设计不重复进词频'],
+  [/^content[\\/]registry\.ts$/, '统一内容数据源适配器与清单元数据，非访客可见散文'],
+  [/^content[\\/]schema\.ts$/, '内容 schema 与开发向校验错误文案，非访客可见散文'],
 ];
 
 const zhCharCount = (s) => (s.match(/[㐀-䶿一-鿿豈-﫿]/g) || []).length;

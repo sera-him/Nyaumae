@@ -6,6 +6,10 @@
 
 本站自研模型（Nyaumae-Storyteller / Gibberisher）的权重会存进浏览器的 IndexedDB，并按分片增量补齐，刷新页面、关标签重开都不用重新下载；细节与失效规则见 [权重缓存](docs/权重缓存-不重复下载.md)。
 
+## 统一内容数据源
+
+角色、故事、时间线、组织、咪呀文本与游戏目录通过 `src/content/` 统一成同一种内容记录；开放世界的实体表由 `npm run content:build` 生成到 `src/content/generated/openWorldDataset.ts`，渲染层只读这份数据。改完内容后运行一次生成（`npm run dev` / `npm run build` 已自动执行），校验用 `npm run content:check`。详见 [统一内容数据源与开放世界数据接口](docs/统一内容数据源.md)。
+
 ## 三维开放世界
 
 入口为 `/open-world`，也可以从原首页的“进入开放世界”按钮进入。原网站和各内容页面继续保留。

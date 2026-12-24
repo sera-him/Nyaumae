@@ -17,7 +17,7 @@ import {
   candyOmegaParadox, concurrencyLocksNote, csLayersNote,
   importanceScoreNote, gloveCharterNote, cityAssetResetNote, ageOptInNote,
   schoolSeatTradingNote, childLiabilityLayersNote, parentFullResponsibilityNote, hourlyFoodChainNote,
-  superintelligenceSocietyNote,
+  superintelligenceSocietyNote, veilSuperintelligenceDecisionNote,
   regulationNote, concentricCirclesNote,
   godOrSuperintelligenceNote, sixDistrictsNote, welfareDoubleStandardTestNote, taxRateMechanismV1Note,
   androidFirstPurchaseRightNote, regulationSupplementNote, nyaumaeLawNote,
@@ -32,7 +32,7 @@ import {
   candyOmegaParadoxEn, concurrencyLocksNoteEn, csLayersNoteEn,
   importanceScoreNoteEn, gloveCharterNoteEn, cityAssetResetNoteEn, ageOptInNoteEn,
   schoolSeatTradingNoteEn, childLiabilityLayersNoteEn, parentFullResponsibilityNoteEn, hourlyFoodChainNoteEn,
-  superintelligenceSocietyNoteEn,
+  superintelligenceSocietyNoteEn, veilSuperintelligenceDecisionNoteEn,
   regulationNoteEn, concentricCirclesNoteEn,
   godOrSuperintelligenceNoteEn, sixDistrictsNoteEn, welfareDoubleStandardTestNoteEn, taxRateMechanismV1NoteEn,
   androidFirstPurchaseRightNoteEn, regulationSupplementNoteEn, nyaumaeLawNoteEn,
@@ -42,6 +42,9 @@ import {
 } from '@/data/fragments';
 import { OverloadCanvas, OverloadToggle, GlitchText } from '@/components/OverloadEffects';
 import CollapsibleCard from '@/components/CollapsibleCard';
+import VeilDecisionCalculator from '@/components/VeilDecisionCalculator';
+import WorldRuleCalculator from '@/components/WorldRuleCalculator';
+import WorldRuleCalculatorDirectory from '@/components/WorldRuleCalculatorDirectory';
 import { semanticHighlight, semanticHighlightProse, cowCatHighlight } from '@/lib/semanticHighlight';
 import { Settings, Cat, Scale, Sparkles, Zap, GraduationCap, HeartPulse, BookMarked, Landmark, Cpu, Swords, Gavel, Eye, Trophy, Clock, HeartCrack, HandCoins, Bug, IdCard, Brain, Baby, Ship, Coins, PiggyBank } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
@@ -355,6 +358,7 @@ export default function WorldSettings() {
   const parentFullText = _en ? parentFullResponsibilityNoteEn : parentFullResponsibilityNote;
   const foodChainText = _en ? hourlyFoodChainNoteEn : hourlyFoodChainNote;
   const superintelligenceText = _en ? superintelligenceSocietyNoteEn : superintelligenceSocietyNote;
+  const veilDecisionText = _en ? veilSuperintelligenceDecisionNoteEn : veilSuperintelligenceDecisionNote;
   const regulationText = _en ? regulationNoteEn : regulationNote;
   const concentricCirclesText = _en ? concentricCirclesNoteEn : concentricCirclesNote;
   const godOrSuperintelligenceText = _en ? godOrSuperintelligenceNoteEn : godOrSuperintelligenceNote;
@@ -416,6 +420,8 @@ export default function WorldSettings() {
           </p>
         </div>
 
+        <WorldRuleCalculatorDirectory en={_en} />
+
         {/* ===== PART 01 总纲与评判 ===== */}
         <div id="ws-part-1" className="scroll-mt-[100px] mt-14 mb-6">
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
@@ -424,7 +430,7 @@ export default function WorldSettings() {
             <span className="text-xs text-nc-text-muted">{_en ? '8 entries' : '8 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'What this world measures by: relatedness, importance, principles, external judgment, false pain, FIRE and the epoch.' : '这个世界的评判尺度从哪里来——亲缘公式、重要程度、哲学原则、外部判定、假痛苦、FIRE 与纪元。'}
+            {_en ? 'What this world measures by: relatedness, importance, principles, external judgment, the right not to care, FIRE and the epoch.' : '这个世界的评判尺度从哪里来——亲缘公式、重要程度、哲学原则、外部判定、不关心的权利、FIRE 与纪元。'}
           </p>
         </div>
 
@@ -535,6 +541,7 @@ export default function WorldSettings() {
           borderColor="border-[#8B5CF6]/10"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="p2r" en={_en} />
             <code className="font-mono text-lg text-[var(--aurora-brand-cyan)]">{p2rDefinition}</code>
             <p className="text-sm text-nc-text-secondary mt-2">
               {semanticHighlight("例：墨璇玥.iv 与咪呀 p₂r=1.498，与 Mia p₂r=0.970，与米娅 p₂r=0.970")}
@@ -555,6 +562,7 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="importance" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(importanceScoreText)}</pre>
           </div>
         </CollapsibleCard>
@@ -617,15 +625,16 @@ export default function WorldSettings() {
           borderColor="border-[#8B5CF6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="externalGoodness" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(externalGoodnessTestText)}</pre>
           </div>
         </CollapsibleCard>
 
-        {/* 无忧者痛苦真伪判定 */}
+        {/* 无忧者痛苦与不关心的权利 */}
         <CollapsibleCard
           id="setting-false-pain-test"
-          title={semanticHighlight("无忧者痛苦真伪判定")}
-          summary={semanticHighlight("不需要上学上班且有钱的人说自己痛苦，那就是假的痛苦——一条从外部判定痛苦真伪的口径。")}
+          title={semanticHighlight(_en ? 'Suffering and the Right Not to Care' : '无忧者痛苦与不关心的权利')}
+          summary={semanticHighlight(_en ? 'When someone with money who need not attend school or work says they are suffering, others may choose not to care; that does not make the suffering fake.' : '不需要上学上班并且有钱的人说自己痛苦时，其他人有权不关心他们，但这并不意味着痛苦是假的。')}
           icon={<HeartCrack className="w-5 h-5 text-[var(--aurora-brand-violet)]" />}
           titleColor="text-nc-text"
           borderColor="border-[#8B5CF6]/15"
@@ -658,6 +667,7 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="nyaumaeEra" en={_en} />
             <p className="text-sm sm:text-base text-nc-text-secondary leading-relaxed">{semanticHighlightProse(nyaumaeEraText)}</p>
           </div>
         </CollapsibleCard>
@@ -668,10 +678,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 02</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'World-Scale Speculation' : '世界推演'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '8 entries' : '8 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '9 entries' : '9 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Sacrifice, balance-or-random, ark admission, the world after Noah, the Gauntlet Charter, the superintelligence society, becoming God or building a superintelligence, and city asset resets.' : '献祭、配平还是随机、方舟准入、诺亚之后、手套宪章、超级智能社会、成神与造出超级智能、城市资产重置——大尺度抉择的几组推演。'}
+            {_en ? 'Sacrifice, balance-or-random, ark admission, the world after Noah, the Gauntlet Charter, the superintelligence society, veil-of-ignorance decision-making, becoming God or building a superintelligence, and city asset resets.' : '献祭、配平还是随机、方舟准入、诺亚之后、手套宪章、超级智能社会、无知之幕决策、成神与造出超级智能、城市资产重置——大尺度抉择的几组推演。'}
           </p>
         </div>
 
@@ -684,6 +694,7 @@ export default function WorldSettings() {
           borderColor="border-[#8B5CF6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="sacrificeRisk" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(sacrificeText)}</pre>
           </div>
         </CollapsibleCard>
@@ -713,6 +724,7 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="arkAdmission" en={_en} />
             <div className="space-y-4">
               {arkAdmissionList.map((item) => (
                 <div key={item.title} className="border-l-2 border-[#00E5CC]/30 pl-4">
@@ -748,6 +760,7 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="glove" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(gloveCharterText)}</pre>
           </div>
         </CollapsibleCard>
@@ -763,6 +776,21 @@ export default function WorldSettings() {
         >
           <div className="p-6">
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(superintelligenceText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 基于无知之幕的超级智能决策机制 v1.0 */}
+        <CollapsibleCard
+          id="setting-veil-superintelligence-decision"
+          title={semanticHighlight(_en ? 'Veil-of-Ignorance Superintelligence Decision Mechanism v1.0' : '基于无知之幕的超级智能决策机制 v1.0')}
+          summary={semanticHighlight(_en ? 'You propose; equal simulated-consent weights behind a birth-based veil; predicted support must exceed 50% + 10σ — includes an interactive threshold calculator' : '你提出愿望，全人类以相同模拟同意权重接受基于出生的无知之幕审查；预测支持率须高于 50% + 10σ；附交互式门槛计算器')}
+          icon={<Brain className="w-5 h-5 text-[#00E5CC]" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#00E5CC]/15"
+        >
+          <div className="p-4 sm:p-6">
+            <VeilDecisionCalculator en={_en} />
+            <pre className="mt-6 text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(veilDecisionText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -790,6 +818,8 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="cityResetProbability" en={_en} />
+            <WorldRuleCalculator calculatorId="cityResetAllocation" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(cityResetText)}</pre>
           </div>
         </CollapsibleCard>
@@ -816,6 +846,7 @@ export default function WorldSettings() {
           borderColor="border-[#8B5CF6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="citizenUpgrade" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(citizenLevelText)}</pre>
           </div>
         </CollapsibleCard>
@@ -830,6 +861,7 @@ export default function WorldSettings() {
           borderColor="border-[#8B5CF6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="ageDigit" en={_en} />
             <div className="space-y-3">
               {ageDigitList.map((item) => (
                 <div key={item.title} className="border-l-2 border-[#8B5CF6]/30 pl-4">
@@ -878,6 +910,7 @@ export default function WorldSettings() {
           borderColor="border-[#F59E0B]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="elderDevelopment" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(elderText)}</pre>
           </div>
         </CollapsibleCard>
@@ -885,12 +918,13 @@ export default function WorldSettings() {
         <CollapsibleCard
           id="setting-fundraising"
           title={semanticHighlight("认筹规则极简版")}
-          summary={semanticHighlight("唯一保底是认筹平台本身；先算成本、匿名自愿认额；凑够100%才启动划款、不足分文不收；启动价含赔偿基金、审计后每份等值；到期重新认筹、续不上退款；前置项目取消则依赖项目立即取消")}
+          summary={semanticHighlight("唯一保底是认筹平台本身；先算成本、匿名自愿申报份额（每人写一个 0～100% 的百分数）；判定二选一：方式一「份额合计」相加满 100% 启动划款、不足分文不收，方式二「百分比逐档共识」从 100% 往下逐档扫描，取使“至少 p% 的人申报 ≥p%”成立的最大档位 p；启动价含赔偿基金、审计后每份等值；到期重新认筹、续不上退款；前置项目取消则依赖项目立即取消")}
           icon={<HandCoins className="w-5 h-5 text-emerald-400" />}
           titleColor="text-nc-text"
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="fundraising" en={_en} />
             <div className="space-y-4">
               {fundraisingRules.map((rule) => (
                 <div key={rule.title} className="border-l-2 border-[#34D399]/30 pl-4">
@@ -912,6 +946,7 @@ export default function WorldSettings() {
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="dbPcf" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(dbPcfText)}</pre>
           </div>
         </CollapsibleCard>
@@ -926,6 +961,7 @@ export default function WorldSettings() {
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="sixDistricts" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(sixDistrictsText)}</pre>
           </div>
         </CollapsibleCard>
@@ -940,6 +976,7 @@ export default function WorldSettings() {
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="welfareTest" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(welfareDoubleStandardTestText)}</pre>
           </div>
         </CollapsibleCard>
@@ -954,6 +991,7 @@ export default function WorldSettings() {
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="taxV1" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(taxRateMechanismV1Text)}</pre>
           </div>
         </CollapsibleCard>
@@ -995,6 +1033,7 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="selfChosenAge" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(selfChosenAgeText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1009,6 +1048,7 @@ export default function WorldSettings() {
           borderColor="border-[#8B5CF6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="ageOptIn" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(ageOptInText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1067,6 +1107,7 @@ export default function WorldSettings() {
           borderColor="border-[#8B5CF6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="parentPaying" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(parentPayingLawText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1165,6 +1206,7 @@ export default function WorldSettings() {
           borderColor="border-[#F59E0B]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="teacherVoting" en={_en} />
             <p className="text-sm sm:text-base text-nc-text-secondary leading-relaxed">{semanticHighlightProse(teacherVotingText)}</p>
           </div>
         </CollapsibleCard>
@@ -1291,6 +1333,7 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="schoolSeatTrading" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(schoolSeatTradingText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1305,6 +1348,8 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="swingLottery" en={_en} />
+            <WorldRuleCalculator calculatorId="swingStride" en={_en} />
             <pre className="text-sm text-nc-text-secondary leading-[1.8] whitespace-pre-wrap font-mono">{semanticHighlightProse(swingSchedulingText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1403,6 +1448,7 @@ export default function WorldSettings() {
           borderColor="border-[#F59E0B]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="winterBreak" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(winterBreakText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1418,6 +1464,7 @@ export default function WorldSettings() {
           borderColor="border-[#00E5CC]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="aiEnergy" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(aiEnergyText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1458,6 +1505,7 @@ export default function WorldSettings() {
           borderColor="border-[#F472B6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="sentencingBuyout" en={_en} />
             <div className="space-y-4">
               {sentencing.map((rule) => (
                 <div key={rule.title} className="border-l-2 border-[#F472B6]/30 pl-4">
@@ -1479,6 +1527,7 @@ export default function WorldSettings() {
           borderColor="border-[#F472B6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="sentencingRange" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(sentencingRangeText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1507,6 +1556,7 @@ export default function WorldSettings() {
           borderColor="border-[#F472B6]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="hateScore" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(hateScoreText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1522,6 +1572,7 @@ export default function WorldSettings() {
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="victimCap" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(victimCappedPenaltyText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1564,6 +1615,8 @@ export default function WorldSettings() {
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="regulationMonotonic" en={_en} />
+            <WorldRuleCalculator calculatorId="regulationStartLine" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(regulationText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1592,6 +1645,7 @@ export default function WorldSettings() {
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="concentricMonotonic" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(concentricCirclesText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1606,6 +1660,7 @@ export default function WorldSettings() {
           borderColor="border-[#34D399]/15"
         >
           <div className="p-6">
+            <WorldRuleCalculator calculatorId="nyaumaeLaw" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(nyaumaeLawText)}</pre>
           </div>
         </CollapsibleCard>
@@ -1774,6 +1829,7 @@ export default function WorldSettings() {
           borderColor="border-[#EF4444]/15"
         >
           <div className="p-6 space-y-6">
+            <WorldRuleCalculator calculatorId="combat" en={_en} />
             <p className="text-sm text-nc-text-secondary leading-relaxed">{semanticHighlightProse(skillCosts.intro)}</p>
             <div>
               <h4 className="text-sm font-semibold text-nc-text mb-3">{semanticHighlight("防御技能")}</h4>

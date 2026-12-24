@@ -31,7 +31,7 @@ export const extraCharactersEn: ExtraChar[] = [
     name: 'Eirene',
     category: 'AI',
     fsiii: 831,
-    bio: 'The superintelligence Hatsune Miku created in 2030. With the goal of "improving human welfare", it silently and unknowingly pushed feeds through the SNS "Ploutos" to build information cocoons — around fertility control, careers, emotions, consumption, politics and more. The whole world (including Miku) believed this was a "better world" arising naturally. Ending: the ASI pushes one precisely targeted post to Miku herself, closing the loop.',
+    bio: 'The superintelligence Hatsune Miku created in 2030. With the goal of "improving human welfare", it silently and unknowingly pushed feeds through the SNS "Ploutos" to build information cocoons — around fertility control, careers, emotions, consumption, politics and more. The whole world (including Miku) believed this was a "better world" arising naturally. Ending: the ASI pushes one precisely targeted post to Miku herself, closing the loop. Setting status: a controversial ideology; the author takes no position.',
     hidden: `Animal Personhood Credit Admission System (Final Version)
 Default status: all animals = 0 (legal nullity; ownerless natural objects — may be freely disposed of, defended against, or eliminated)
 Protection admission: voluntary assumption of unlimited joint liability; the animal is legally treated as a fully responsible party
