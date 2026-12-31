@@ -1,0 +1,66 @@
+.ow-club, .ow-club-match {
+  --club-ink:#e8f5ff;
+  --club-dim:#aabbd3;
+  --club-aqua:#77e6cf;
+  margin:0 0 24px;
+  padding:clamp(12px,2vw,22px);
+  border-radius:17px;
+  border:1px solid #325061;
+  background:radial-gradient(ellipse at 10% 0%,#193843,transparent 70%), #101b30;
+  color:var(--club-ink);
+  text-align:left;
+}
+.ow-club header,.ow-club-match-head,.ow-club-guide {display:flex;align-items:center;justify-content:space-between;gap:9px}
+.ow-club header,.ow-club-match-head {flex-wrap:wrap}
+.ow-club header strong {font-size:18px;letter-spacing:.06em}
+.ow-club header span {font:12px/1.6 ui-monospace,monospace;color:var(--club-aqua)}
+.ow-club p,.ow-club-match>p,.ow-club-brief p {font-size:14px;line-height:1.75;color:var(--club-dim);margin:9px 0}
+.ow-club h4,.ow-club-brief h4 {font-weight:700;font-size:19px;color:var(--club-ink);margin:14px 0 4px}
+.ow-club-options { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px }
+.ow-club button,.ow-club-match-head button,.ow-club-brief button,.ow-club-match button.ow-club-button,.ow-club-guide button {
+  border:1px solid #386271;color:#d4e6f2;background:#132739;cursor:pointer;
+  border-radius:10px;padding:9px 13px;font-size:13px;line-height:1.6;
+}
+.ow-club button+button:not(.ow-club-options button) { margin:5px 0 0 7px }
+.ow-club button.ow-club-button,.ow-club-match button.ow-club-button { background:var(--club-aqua);color:#0c2433;font-weight:700 }
+.ow-club-options button { text-align:left;background:linear-gradient(115deg,#274153,#122538);padding:13px 16px }
+.ow-club-options button+button { background:linear-gradient(110deg,#342e50,#1b2341);border-color:#545279 }
+.ow-club-options b,.ow-club-options small { display:block }
+.ow-club-options b { color:#f0f8ff;font-size:15px;margin-bottom:4px }
+.ow-club-options small {color:#b6cae2;font-size:12px;line-height:1.65}
+.ow-club button:hover,.ow-club-match-head button:hover,.ow-club-guide button:hover {border-color:#8cead4;filter:brightness(1.18)}
+.ow-club button:focus-visible,.ow-club-match button:focus-visible {outline:2px solid var(--club-aqua);outline-offset:1px}
+.ow-club-match-head {padding-bottom:14px;border-bottom:1px solid #344a64;margin-bottom:15px}
+.ow-club-match-head b {font-size:16px}
+.ow-club-chess {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;max-width:960px;margin:auto}
+.ow-club-board {position:relative;width:100%;max-width:570px;margin:auto;isolation:isolate}
+.ow-club-board .chess-diagram {display:block;width:100%;height:auto;max-width:none;margin:0;padding:0}
+.ow-club-cells {
+  display:grid;position:absolute;left:5.384615%;top:5.202312%;width:92.307692%;height:92.485549%;
+  grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(12,1fr)
+}
+.ow-club-cells button {
+  display:grid;place-items:center;position:relative;background:transparent;
+  padding:0;border:1px solid transparent;border-radius:6px;min-width:0;cursor:pointer
+}
+.ow-club-cells button[aria-pressed=true] {border-color:#ffcd7b;background:#ffcd7b24}
+.ow-club-cells button[data-legal=true] {background:#69dfd31c}
+.ow-club-cells button[data-legal=true]::after {content:'';width:30%;aspect-ratio:1;border-radius:100%;background:#87f2da;box-shadow:0 0 10px #77efce80}
+.ow-club-cells button:enabled:hover {border-color:#acfff3}
+.ow-club-cells button:disabled {cursor:default}
+.ow-club-brief p.ow-club-status {color:#ffda98;font-weight:600}
+.ow-club-brief ol {max-height:130px;overflow:auto;font:13px/1.8 ui-monospace,monospace;margin:10px 0;color:var(--club-aqua)}
+.ow-club-brief li:nth-child(even) {color:#ffbba5}
+.ow-club-guide {padding:7px 0 0;margin-top:8px;border-top:1px solid #72ffda38;color:#baf3e7;line-height:1.55}
+.ow-club-guide b {flex:1;font-size:12px;overflow-wrap:anywhere}
+.ow-club-guide span {font-size:23px;line-height:1}
+.ow-club-guide button {flex-shrink:0;font-size:11px;padding:5px 9px}
+@media(max-width:720px) {
+ .ow-club-options,.ow-club-chess {grid-template-columns:minmax(0,1fr);gap:8px}
+ .ow-club-match {padding:9px}
+ .ow-club-brief h4 {margin:2px 0}
+ .ow-club-brief p {margin:4px 0;font-size:13px}
+ .ow-club-brief ol {max-height:76px}
+ .ow-club-match-head {margin-bottom:7px;padding-bottom:9px}
+ .ow-club-guide b {font-size:11px}
+}

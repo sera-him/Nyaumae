@@ -1,7 +1,9 @@
 // ============================================================
 // 复合象棋 — 棋盘编辑面板 + 棋谱面板
 // ============================================================
-import { useState } from 'react';
+import { ChessPieceIcon } from './ChessPieceIcon';
+import { ChessDisplay } from './chessDisplay';
+import { useContext, useState } from 'react';
 import { L } from '@/lib/translations/manual';
 import { pieceTierColorMap } from '@/lib/highlightUtils';
 import { confirmAction } from '@/lib/confirmAction';
@@ -26,6 +28,7 @@ export function ChessEditPanel() {
   const [side, setSide] = useState<Player>('white');
   const [command, setCommand] = useState('');
 
+  const icons = useContext(ChessDisplay) === 'icons';
   const sideLabel = (code: string) => (side === 'white' ? code : code.toLowerCase());
   const sideColor = (code: string) => pieceTierColorMap[sideLabel(code)] || 'text-nc-text';
 
@@ -88,6 +91,7 @@ export function ChessEditPanel() {
             onClick={() => setEditCell({ type: code as PieceType, owner: side })}
             className={`${btnBase} ${sideColor(code)} ${editCell && typeof editCell !== 'string' && editCell.type === code && editCell.owner === side ? btnOn : btnIdle}`}
           >
+            {icons && <ChessPieceIcon type={code} side={side} size={23} />}
             {sideLabel(code)}
           </button>
         ))}

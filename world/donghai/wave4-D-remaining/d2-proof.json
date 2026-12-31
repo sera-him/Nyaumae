@@ -1,0 +1,2971 @@
+{
+ "sourceFile": "residence-storage-d2.glb",
+ "sourceSHA": "384a34f038e91d7c9f509aef43f52bef7b053d65ef5f73a7e072c7b5795f7a4d",
+ "sourceBINPrefixSHA": "cd77130a6c4baef435a35b8823123af15aca1fcb5f4caad97e070430fb9ffc65",
+ "sourceBINBytes": 987136,
+ "outputFile": "residence-storage-d2-index-only.glb",
+ "outputSHA": "24370c1cb610edc969817ed1a9faefbf0cfc7d3f045b704b4d51589ad44a1aa7",
+ "outputBytes": 1075052,
+ "sourceTriangles": 30170,
+ "removedTriangles": 294,
+ "remainingTriangles": 29876,
+ "indexOnly": true,
+ "originalBINPrefixPreserved": true,
+ "originalNodeMaterialImageAnimationAccessorAndViewTablesUnchanged": true,
+ "modified": [
+  {
+   "mesh": "D2_BicycleShelter",
+   "meshIndex": 11,
+   "primitive": 4,
+   "material": "fabric",
+   "oldAccessor": 248,
+   "newAccessor": 274,
+   "oldTriangles": 480,
+   "newTriangles": 186,
+   "zeroArea": 0,
+   "repeatedExactOpaque": 294,
+   "removed": [
+    {
+     "face": 98,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      80,
+      81,
+      91
+     ],
+     "equivalentFace": 0
+    },
+    {
+     "face": 99,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      80,
+      91,
+      90
+     ],
+     "equivalentFace": 1
+    },
+    {
+     "face": 100,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      81,
+      82,
+      92
+     ],
+     "equivalentFace": 2
+    },
+    {
+     "face": 101,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      81,
+      92,
+      91
+     ],
+     "equivalentFace": 3
+    },
+    {
+     "face": 102,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      82,
+      84,
+      94
+     ],
+     "equivalentFace": 4
+    },
+    {
+     "face": 103,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      82,
+      94,
+      92
+     ],
+     "equivalentFace": 5
+    },
+    {
+     "face": 104,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      83,
+      85,
+      95
+     ],
+     "equivalentFace": 6
+    },
+    {
+     "face": 105,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      83,
+      95,
+      93
+     ],
+     "equivalentFace": 7
+    },
+    {
+     "face": 106,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      86,
+      87,
+      97
+     ],
+     "equivalentFace": 8
+    },
+    {
+     "face": 107,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      86,
+      97,
+      96
+     ],
+     "equivalentFace": 9
+    },
+    {
+     "face": 108,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      87,
+      88,
+      98
+     ],
+     "equivalentFace": 10
+    },
+    {
+     "face": 109,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      87,
+      98,
+      97
+     ],
+     "equivalentFace": 11
+    },
+    {
+     "face": 110,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      88,
+      89,
+      99
+     ],
+     "equivalentFace": 12
+    },
+    {
+     "face": 111,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      88,
+      99,
+      98
+     ],
+     "equivalentFace": 13
+    },
+    {
+     "face": 112,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      90,
+      91,
+      101
+     ],
+     "equivalentFace": 14
+    },
+    {
+     "face": 113,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      90,
+      101,
+      100
+     ],
+     "equivalentFace": 15
+    },
+    {
+     "face": 114,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      91,
+      92,
+      102
+     ],
+     "equivalentFace": 16
+    },
+    {
+     "face": 115,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      91,
+      102,
+      101
+     ],
+     "equivalentFace": 17
+    },
+    {
+     "face": 116,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      92,
+      94,
+      104
+     ],
+     "equivalentFace": 18
+    },
+    {
+     "face": 117,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      92,
+      104,
+      102
+     ],
+     "equivalentFace": 19
+    },
+    {
+     "face": 118,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      93,
+      95,
+      105
+     ],
+     "equivalentFace": 20
+    },
+    {
+     "face": 119,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      93,
+      105,
+      103
+     ],
+     "equivalentFace": 21
+    },
+    {
+     "face": 120,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      96,
+      97,
+      107
+     ],
+     "equivalentFace": 22
+    },
+    {
+     "face": 121,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      96,
+      107,
+      106
+     ],
+     "equivalentFace": 23
+    },
+    {
+     "face": 122,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      97,
+      98,
+      108
+     ],
+     "equivalentFace": 24
+    },
+    {
+     "face": 123,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      97,
+      108,
+      107
+     ],
+     "equivalentFace": 25
+    },
+    {
+     "face": 124,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      98,
+      99,
+      109
+     ],
+     "equivalentFace": 26
+    },
+    {
+     "face": 125,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      98,
+      109,
+      108
+     ],
+     "equivalentFace": 27
+    },
+    {
+     "face": 126,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      100,
+      101,
+      111
+     ],
+     "equivalentFace": 28
+    },
+    {
+     "face": 127,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      100,
+      111,
+      110
+     ],
+     "equivalentFace": 29
+    },
+    {
+     "face": 128,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      101,
+      102,
+      112
+     ],
+     "equivalentFace": 30
+    },
+    {
+     "face": 129,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      101,
+      112,
+      111
+     ],
+     "equivalentFace": 31
+    },
+    {
+     "face": 130,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      102,
+      104,
+      114
+     ],
+     "equivalentFace": 32
+    },
+    {
+     "face": 131,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      102,
+      114,
+      112
+     ],
+     "equivalentFace": 33
+    },
+    {
+     "face": 132,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      103,
+      105,
+      115
+     ],
+     "equivalentFace": 34
+    },
+    {
+     "face": 133,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      103,
+      115,
+      113
+     ],
+     "equivalentFace": 35
+    },
+    {
+     "face": 134,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      106,
+      107,
+      117
+     ],
+     "equivalentFace": 36
+    },
+    {
+     "face": 135,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      106,
+      117,
+      116
+     ],
+     "equivalentFace": 37
+    },
+    {
+     "face": 136,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      107,
+      108,
+      118
+     ],
+     "equivalentFace": 38
+    },
+    {
+     "face": 137,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      107,
+      118,
+      117
+     ],
+     "equivalentFace": 39
+    },
+    {
+     "face": 138,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      108,
+      109,
+      119
+     ],
+     "equivalentFace": 40
+    },
+    {
+     "face": 139,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      108,
+      119,
+      118
+     ],
+     "equivalentFace": 41
+    },
+    {
+     "face": 140,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      110,
+      111,
+      121
+     ],
+     "equivalentFace": 42
+    },
+    {
+     "face": 141,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      110,
+      121,
+      120
+     ],
+     "equivalentFace": 43
+    },
+    {
+     "face": 142,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      111,
+      112,
+      122
+     ],
+     "equivalentFace": 44
+    },
+    {
+     "face": 143,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      111,
+      122,
+      121
+     ],
+     "equivalentFace": 45
+    },
+    {
+     "face": 144,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      112,
+      114,
+      124
+     ],
+     "equivalentFace": 46
+    },
+    {
+     "face": 145,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      112,
+      124,
+      122
+     ],
+     "equivalentFace": 47
+    },
+    {
+     "face": 146,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      113,
+      115,
+      125
+     ],
+     "equivalentFace": 48
+    },
+    {
+     "face": 147,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      113,
+      125,
+      123
+     ],
+     "equivalentFace": 49
+    },
+    {
+     "face": 148,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      116,
+      117,
+      127
+     ],
+     "equivalentFace": 50
+    },
+    {
+     "face": 149,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      116,
+      127,
+      126
+     ],
+     "equivalentFace": 51
+    },
+    {
+     "face": 150,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      117,
+      118,
+      128
+     ],
+     "equivalentFace": 52
+    },
+    {
+     "face": 151,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      117,
+      128,
+      127
+     ],
+     "equivalentFace": 53
+    },
+    {
+     "face": 152,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      118,
+      119,
+      129
+     ],
+     "equivalentFace": 54
+    },
+    {
+     "face": 153,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      118,
+      129,
+      128
+     ],
+     "equivalentFace": 55
+    },
+    {
+     "face": 154,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      120,
+      121,
+      131
+     ],
+     "equivalentFace": 56
+    },
+    {
+     "face": 155,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      120,
+      131,
+      130
+     ],
+     "equivalentFace": 57
+    },
+    {
+     "face": 156,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      121,
+      122,
+      132
+     ],
+     "equivalentFace": 58
+    },
+    {
+     "face": 157,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      121,
+      132,
+      131
+     ],
+     "equivalentFace": 59
+    },
+    {
+     "face": 158,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      122,
+      124,
+      134
+     ],
+     "equivalentFace": 60
+    },
+    {
+     "face": 159,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      122,
+      134,
+      132
+     ],
+     "equivalentFace": 61
+    },
+    {
+     "face": 160,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      123,
+      125,
+      135
+     ],
+     "equivalentFace": 62
+    },
+    {
+     "face": 161,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      123,
+      135,
+      133
+     ],
+     "equivalentFace": 63
+    },
+    {
+     "face": 162,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      126,
+      127,
+      137
+     ],
+     "equivalentFace": 64
+    },
+    {
+     "face": 163,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      126,
+      137,
+      136
+     ],
+     "equivalentFace": 65
+    },
+    {
+     "face": 164,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      127,
+      128,
+      138
+     ],
+     "equivalentFace": 66
+    },
+    {
+     "face": 165,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      127,
+      138,
+      137
+     ],
+     "equivalentFace": 67
+    },
+    {
+     "face": 166,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      128,
+      129,
+      139
+     ],
+     "equivalentFace": 68
+    },
+    {
+     "face": 167,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      128,
+      139,
+      138
+     ],
+     "equivalentFace": 69
+    },
+    {
+     "face": 168,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      130,
+      131,
+      141
+     ],
+     "equivalentFace": 70
+    },
+    {
+     "face": 169,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      130,
+      141,
+      140
+     ],
+     "equivalentFace": 71
+    },
+    {
+     "face": 170,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      131,
+      132,
+      142
+     ],
+     "equivalentFace": 72
+    },
+    {
+     "face": 171,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      131,
+      142,
+      141
+     ],
+     "equivalentFace": 73
+    },
+    {
+     "face": 172,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      132,
+      134,
+      144
+     ],
+     "equivalentFace": 74
+    },
+    {
+     "face": 173,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      132,
+      144,
+      142
+     ],
+     "equivalentFace": 75
+    },
+    {
+     "face": 174,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      133,
+      135,
+      145
+     ],
+     "equivalentFace": 76
+    },
+    {
+     "face": 175,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      133,
+      145,
+      143
+     ],
+     "equivalentFace": 77
+    },
+    {
+     "face": 176,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      136,
+      137,
+      147
+     ],
+     "equivalentFace": 78
+    },
+    {
+     "face": 177,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      136,
+      147,
+      146
+     ],
+     "equivalentFace": 79
+    },
+    {
+     "face": 178,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      137,
+      138,
+      148
+     ],
+     "equivalentFace": 80
+    },
+    {
+     "face": 179,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      137,
+      148,
+      147
+     ],
+     "equivalentFace": 81
+    },
+    {
+     "face": 180,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      138,
+      139,
+      149
+     ],
+     "equivalentFace": 82
+    },
+    {
+     "face": 181,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      138,
+      149,
+      148
+     ],
+     "equivalentFace": 83
+    },
+    {
+     "face": 182,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      140,
+      141,
+      151
+     ],
+     "equivalentFace": 84
+    },
+    {
+     "face": 183,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      140,
+      151,
+      150
+     ],
+     "equivalentFace": 85
+    },
+    {
+     "face": 184,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      141,
+      142,
+      152
+     ],
+     "equivalentFace": 86
+    },
+    {
+     "face": 185,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      141,
+      152,
+      151
+     ],
+     "equivalentFace": 87
+    },
+    {
+     "face": 186,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      142,
+      144,
+      154
+     ],
+     "equivalentFace": 88
+    },
+    {
+     "face": 187,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      142,
+      154,
+      152
+     ],
+     "equivalentFace": 89
+    },
+    {
+     "face": 188,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      143,
+      145,
+      155
+     ],
+     "equivalentFace": 90
+    },
+    {
+     "face": 189,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      143,
+      155,
+      153
+     ],
+     "equivalentFace": 91
+    },
+    {
+     "face": 190,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      146,
+      147,
+      157
+     ],
+     "equivalentFace": 92
+    },
+    {
+     "face": 191,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      146,
+      157,
+      156
+     ],
+     "equivalentFace": 93
+    },
+    {
+     "face": 192,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      147,
+      148,
+      158
+     ],
+     "equivalentFace": 94
+    },
+    {
+     "face": 193,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      147,
+      158,
+      157
+     ],
+     "equivalentFace": 95
+    },
+    {
+     "face": 194,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      148,
+      149,
+      159
+     ],
+     "equivalentFace": 96
+    },
+    {
+     "face": 195,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      148,
+      159,
+      158
+     ],
+     "equivalentFace": 97
+    },
+    {
+     "face": 196,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      160,
+      161,
+      171
+     ],
+     "equivalentFace": 0
+    },
+    {
+     "face": 197,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      160,
+      171,
+      170
+     ],
+     "equivalentFace": 1
+    },
+    {
+     "face": 198,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      161,
+      162,
+      172
+     ],
+     "equivalentFace": 2
+    },
+    {
+     "face": 199,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      161,
+      172,
+      171
+     ],
+     "equivalentFace": 3
+    },
+    {
+     "face": 200,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      162,
+      164,
+      174
+     ],
+     "equivalentFace": 4
+    },
+    {
+     "face": 201,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      162,
+      174,
+      172
+     ],
+     "equivalentFace": 5
+    },
+    {
+     "face": 202,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      163,
+      165,
+      175
+     ],
+     "equivalentFace": 6
+    },
+    {
+     "face": 203,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      163,
+      175,
+      173
+     ],
+     "equivalentFace": 7
+    },
+    {
+     "face": 204,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      166,
+      167,
+      177
+     ],
+     "equivalentFace": 8
+    },
+    {
+     "face": 205,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      166,
+      177,
+      176
+     ],
+     "equivalentFace": 9
+    },
+    {
+     "face": 206,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      167,
+      168,
+      178
+     ],
+     "equivalentFace": 10
+    },
+    {
+     "face": 207,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      167,
+      178,
+      177
+     ],
+     "equivalentFace": 11
+    },
+    {
+     "face": 208,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      168,
+      169,
+      179
+     ],
+     "equivalentFace": 12
+    },
+    {
+     "face": 209,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      168,
+      179,
+      178
+     ],
+     "equivalentFace": 13
+    },
+    {
+     "face": 210,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      170,
+      171,
+      181
+     ],
+     "equivalentFace": 14
+    },
+    {
+     "face": 211,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      170,
+      181,
+      180
+     ],
+     "equivalentFace": 15
+    },
+    {
+     "face": 212,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      171,
+      172,
+      182
+     ],
+     "equivalentFace": 16
+    },
+    {
+     "face": 213,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      171,
+      182,
+      181
+     ],
+     "equivalentFace": 17
+    },
+    {
+     "face": 214,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      172,
+      174,
+      184
+     ],
+     "equivalentFace": 18
+    },
+    {
+     "face": 215,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      172,
+      184,
+      182
+     ],
+     "equivalentFace": 19
+    },
+    {
+     "face": 216,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      173,
+      175,
+      185
+     ],
+     "equivalentFace": 20
+    },
+    {
+     "face": 217,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      173,
+      185,
+      183
+     ],
+     "equivalentFace": 21
+    },
+    {
+     "face": 218,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      176,
+      177,
+      187
+     ],
+     "equivalentFace": 22
+    },
+    {
+     "face": 219,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      176,
+      187,
+      186
+     ],
+     "equivalentFace": 23
+    },
+    {
+     "face": 220,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      177,
+      178,
+      188
+     ],
+     "equivalentFace": 24
+    },
+    {
+     "face": 221,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      177,
+      188,
+      187
+     ],
+     "equivalentFace": 25
+    },
+    {
+     "face": 222,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      178,
+      179,
+      189
+     ],
+     "equivalentFace": 26
+    },
+    {
+     "face": 223,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      178,
+      189,
+      188
+     ],
+     "equivalentFace": 27
+    },
+    {
+     "face": 224,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      180,
+      181,
+      191
+     ],
+     "equivalentFace": 28
+    },
+    {
+     "face": 225,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      180,
+      191,
+      190
+     ],
+     "equivalentFace": 29
+    },
+    {
+     "face": 226,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      181,
+      182,
+      192
+     ],
+     "equivalentFace": 30
+    },
+    {
+     "face": 227,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      181,
+      192,
+      191
+     ],
+     "equivalentFace": 31
+    },
+    {
+     "face": 228,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      182,
+      184,
+      194
+     ],
+     "equivalentFace": 32
+    },
+    {
+     "face": 229,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      182,
+      194,
+      192
+     ],
+     "equivalentFace": 33
+    },
+    {
+     "face": 230,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      183,
+      185,
+      195
+     ],
+     "equivalentFace": 34
+    },
+    {
+     "face": 231,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      183,
+      195,
+      193
+     ],
+     "equivalentFace": 35
+    },
+    {
+     "face": 232,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      186,
+      187,
+      197
+     ],
+     "equivalentFace": 36
+    },
+    {
+     "face": 233,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      186,
+      197,
+      196
+     ],
+     "equivalentFace": 37
+    },
+    {
+     "face": 234,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      187,
+      188,
+      198
+     ],
+     "equivalentFace": 38
+    },
+    {
+     "face": 235,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      187,
+      198,
+      197
+     ],
+     "equivalentFace": 39
+    },
+    {
+     "face": 236,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      188,
+      189,
+      199
+     ],
+     "equivalentFace": 40
+    },
+    {
+     "face": 237,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      188,
+      199,
+      198
+     ],
+     "equivalentFace": 41
+    },
+    {
+     "face": 238,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      190,
+      191,
+      201
+     ],
+     "equivalentFace": 42
+    },
+    {
+     "face": 239,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      190,
+      201,
+      200
+     ],
+     "equivalentFace": 43
+    },
+    {
+     "face": 240,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      191,
+      192,
+      202
+     ],
+     "equivalentFace": 44
+    },
+    {
+     "face": 241,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      191,
+      202,
+      201
+     ],
+     "equivalentFace": 45
+    },
+    {
+     "face": 242,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      192,
+      194,
+      204
+     ],
+     "equivalentFace": 46
+    },
+    {
+     "face": 243,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      192,
+      204,
+      202
+     ],
+     "equivalentFace": 47
+    },
+    {
+     "face": 244,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      193,
+      195,
+      205
+     ],
+     "equivalentFace": 48
+    },
+    {
+     "face": 245,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      193,
+      205,
+      203
+     ],
+     "equivalentFace": 49
+    },
+    {
+     "face": 246,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      196,
+      197,
+      207
+     ],
+     "equivalentFace": 50
+    },
+    {
+     "face": 247,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      196,
+      207,
+      206
+     ],
+     "equivalentFace": 51
+    },
+    {
+     "face": 248,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      197,
+      198,
+      208
+     ],
+     "equivalentFace": 52
+    },
+    {
+     "face": 249,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      197,
+      208,
+      207
+     ],
+     "equivalentFace": 53
+    },
+    {
+     "face": 250,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      198,
+      199,
+      209
+     ],
+     "equivalentFace": 54
+    },
+    {
+     "face": 251,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      198,
+      209,
+      208
+     ],
+     "equivalentFace": 55
+    },
+    {
+     "face": 252,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      200,
+      201,
+      211
+     ],
+     "equivalentFace": 56
+    },
+    {
+     "face": 253,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      200,
+      211,
+      210
+     ],
+     "equivalentFace": 57
+    },
+    {
+     "face": 254,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      201,
+      202,
+      212
+     ],
+     "equivalentFace": 58
+    },
+    {
+     "face": 255,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      201,
+      212,
+      211
+     ],
+     "equivalentFace": 59
+    },
+    {
+     "face": 256,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      202,
+      204,
+      214
+     ],
+     "equivalentFace": 60
+    },
+    {
+     "face": 257,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      202,
+      214,
+      212
+     ],
+     "equivalentFace": 61
+    },
+    {
+     "face": 258,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      203,
+      205,
+      215
+     ],
+     "equivalentFace": 62
+    },
+    {
+     "face": 259,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      203,
+      215,
+      213
+     ],
+     "equivalentFace": 63
+    },
+    {
+     "face": 260,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      206,
+      207,
+      217
+     ],
+     "equivalentFace": 64
+    },
+    {
+     "face": 261,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      206,
+      217,
+      216
+     ],
+     "equivalentFace": 65
+    },
+    {
+     "face": 262,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      207,
+      208,
+      218
+     ],
+     "equivalentFace": 66
+    },
+    {
+     "face": 263,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      207,
+      218,
+      217
+     ],
+     "equivalentFace": 67
+    },
+    {
+     "face": 264,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      208,
+      209,
+      219
+     ],
+     "equivalentFace": 68
+    },
+    {
+     "face": 265,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      208,
+      219,
+      218
+     ],
+     "equivalentFace": 69
+    },
+    {
+     "face": 266,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      210,
+      211,
+      221
+     ],
+     "equivalentFace": 70
+    },
+    {
+     "face": 267,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      210,
+      221,
+      220
+     ],
+     "equivalentFace": 71
+    },
+    {
+     "face": 268,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      211,
+      212,
+      222
+     ],
+     "equivalentFace": 72
+    },
+    {
+     "face": 269,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      211,
+      222,
+      221
+     ],
+     "equivalentFace": 73
+    },
+    {
+     "face": 270,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      212,
+      214,
+      224
+     ],
+     "equivalentFace": 74
+    },
+    {
+     "face": 271,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      212,
+      224,
+      222
+     ],
+     "equivalentFace": 75
+    },
+    {
+     "face": 272,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      213,
+      215,
+      225
+     ],
+     "equivalentFace": 76
+    },
+    {
+     "face": 273,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      213,
+      225,
+      223
+     ],
+     "equivalentFace": 77
+    },
+    {
+     "face": 274,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      216,
+      217,
+      227
+     ],
+     "equivalentFace": 78
+    },
+    {
+     "face": 275,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      216,
+      227,
+      226
+     ],
+     "equivalentFace": 79
+    },
+    {
+     "face": 276,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      217,
+      218,
+      228
+     ],
+     "equivalentFace": 80
+    },
+    {
+     "face": 277,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      217,
+      228,
+      227
+     ],
+     "equivalentFace": 81
+    },
+    {
+     "face": 278,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      218,
+      219,
+      229
+     ],
+     "equivalentFace": 82
+    },
+    {
+     "face": 279,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      218,
+      229,
+      228
+     ],
+     "equivalentFace": 83
+    },
+    {
+     "face": 280,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      220,
+      221,
+      231
+     ],
+     "equivalentFace": 84
+    },
+    {
+     "face": 281,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      220,
+      231,
+      230
+     ],
+     "equivalentFace": 85
+    },
+    {
+     "face": 282,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      221,
+      222,
+      232
+     ],
+     "equivalentFace": 86
+    },
+    {
+     "face": 283,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      221,
+      232,
+      231
+     ],
+     "equivalentFace": 87
+    },
+    {
+     "face": 284,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      222,
+      224,
+      234
+     ],
+     "equivalentFace": 88
+    },
+    {
+     "face": 285,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      222,
+      234,
+      232
+     ],
+     "equivalentFace": 89
+    },
+    {
+     "face": 286,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      223,
+      225,
+      235
+     ],
+     "equivalentFace": 90
+    },
+    {
+     "face": 287,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      223,
+      235,
+      233
+     ],
+     "equivalentFace": 91
+    },
+    {
+     "face": 288,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      226,
+      227,
+      237
+     ],
+     "equivalentFace": 92
+    },
+    {
+     "face": 289,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      226,
+      237,
+      236
+     ],
+     "equivalentFace": 93
+    },
+    {
+     "face": 290,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      227,
+      228,
+      238
+     ],
+     "equivalentFace": 94
+    },
+    {
+     "face": 291,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      227,
+      238,
+      237
+     ],
+     "equivalentFace": 95
+    },
+    {
+     "face": 292,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      228,
+      229,
+      239
+     ],
+     "equivalentFace": 96
+    },
+    {
+     "face": 293,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      228,
+      239,
+      238
+     ],
+     "equivalentFace": 97
+    },
+    {
+     "face": 294,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      240,
+      241,
+      251
+     ],
+     "equivalentFace": 0
+    },
+    {
+     "face": 295,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      240,
+      251,
+      250
+     ],
+     "equivalentFace": 1
+    },
+    {
+     "face": 296,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      241,
+      242,
+      252
+     ],
+     "equivalentFace": 2
+    },
+    {
+     "face": 297,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      241,
+      252,
+      251
+     ],
+     "equivalentFace": 3
+    },
+    {
+     "face": 298,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      242,
+      244,
+      254
+     ],
+     "equivalentFace": 4
+    },
+    {
+     "face": 299,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      242,
+      254,
+      252
+     ],
+     "equivalentFace": 5
+    },
+    {
+     "face": 300,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      243,
+      245,
+      255
+     ],
+     "equivalentFace": 6
+    },
+    {
+     "face": 301,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      243,
+      255,
+      253
+     ],
+     "equivalentFace": 7
+    },
+    {
+     "face": 302,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      246,
+      247,
+      257
+     ],
+     "equivalentFace": 8
+    },
+    {
+     "face": 303,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      246,
+      257,
+      256
+     ],
+     "equivalentFace": 9
+    },
+    {
+     "face": 304,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      247,
+      248,
+      258
+     ],
+     "equivalentFace": 10
+    },
+    {
+     "face": 305,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      247,
+      258,
+      257
+     ],
+     "equivalentFace": 11
+    },
+    {
+     "face": 306,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      248,
+      249,
+      259
+     ],
+     "equivalentFace": 12
+    },
+    {
+     "face": 307,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      248,
+      259,
+      258
+     ],
+     "equivalentFace": 13
+    },
+    {
+     "face": 308,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      250,
+      251,
+      261
+     ],
+     "equivalentFace": 14
+    },
+    {
+     "face": 309,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      250,
+      261,
+      260
+     ],
+     "equivalentFace": 15
+    },
+    {
+     "face": 310,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      251,
+      252,
+      262
+     ],
+     "equivalentFace": 16
+    },
+    {
+     "face": 311,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      251,
+      262,
+      261
+     ],
+     "equivalentFace": 17
+    },
+    {
+     "face": 312,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      252,
+      254,
+      264
+     ],
+     "equivalentFace": 18
+    },
+    {
+     "face": 313,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      252,
+      264,
+      262
+     ],
+     "equivalentFace": 19
+    },
+    {
+     "face": 314,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      253,
+      255,
+      265
+     ],
+     "equivalentFace": 20
+    },
+    {
+     "face": 315,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      253,
+      265,
+      263
+     ],
+     "equivalentFace": 21
+    },
+    {
+     "face": 316,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      256,
+      257,
+      267
+     ],
+     "equivalentFace": 22
+    },
+    {
+     "face": 317,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      256,
+      267,
+      266
+     ],
+     "equivalentFace": 23
+    },
+    {
+     "face": 318,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      257,
+      258,
+      268
+     ],
+     "equivalentFace": 24
+    },
+    {
+     "face": 319,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      257,
+      268,
+      267
+     ],
+     "equivalentFace": 25
+    },
+    {
+     "face": 320,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      258,
+      259,
+      269
+     ],
+     "equivalentFace": 26
+    },
+    {
+     "face": 321,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      258,
+      269,
+      268
+     ],
+     "equivalentFace": 27
+    },
+    {
+     "face": 322,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      260,
+      261,
+      271
+     ],
+     "equivalentFace": 28
+    },
+    {
+     "face": 323,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      260,
+      271,
+      270
+     ],
+     "equivalentFace": 29
+    },
+    {
+     "face": 324,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      261,
+      262,
+      272
+     ],
+     "equivalentFace": 30
+    },
+    {
+     "face": 325,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      261,
+      272,
+      271
+     ],
+     "equivalentFace": 31
+    },
+    {
+     "face": 326,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      262,
+      264,
+      274
+     ],
+     "equivalentFace": 32
+    },
+    {
+     "face": 327,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      262,
+      274,
+      272
+     ],
+     "equivalentFace": 33
+    },
+    {
+     "face": 328,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      263,
+      265,
+      275
+     ],
+     "equivalentFace": 34
+    },
+    {
+     "face": 329,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      263,
+      275,
+      273
+     ],
+     "equivalentFace": 35
+    },
+    {
+     "face": 330,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      266,
+      267,
+      277
+     ],
+     "equivalentFace": 36
+    },
+    {
+     "face": 331,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      266,
+      277,
+      276
+     ],
+     "equivalentFace": 37
+    },
+    {
+     "face": 332,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      267,
+      268,
+      278
+     ],
+     "equivalentFace": 38
+    },
+    {
+     "face": 333,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      267,
+      278,
+      277
+     ],
+     "equivalentFace": 39
+    },
+    {
+     "face": 334,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      268,
+      269,
+      279
+     ],
+     "equivalentFace": 40
+    },
+    {
+     "face": 335,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      268,
+      279,
+      278
+     ],
+     "equivalentFace": 41
+    },
+    {
+     "face": 336,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      270,
+      271,
+      281
+     ],
+     "equivalentFace": 42
+    },
+    {
+     "face": 337,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      270,
+      281,
+      280
+     ],
+     "equivalentFace": 43
+    },
+    {
+     "face": 338,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      271,
+      272,
+      282
+     ],
+     "equivalentFace": 44
+    },
+    {
+     "face": 339,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      271,
+      282,
+      281
+     ],
+     "equivalentFace": 45
+    },
+    {
+     "face": 340,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      272,
+      274,
+      284
+     ],
+     "equivalentFace": 46
+    },
+    {
+     "face": 341,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      272,
+      284,
+      282
+     ],
+     "equivalentFace": 47
+    },
+    {
+     "face": 342,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      273,
+      275,
+      285
+     ],
+     "equivalentFace": 48
+    },
+    {
+     "face": 343,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      273,
+      285,
+      283
+     ],
+     "equivalentFace": 49
+    },
+    {
+     "face": 344,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      276,
+      277,
+      287
+     ],
+     "equivalentFace": 50
+    },
+    {
+     "face": 345,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      276,
+      287,
+      286
+     ],
+     "equivalentFace": 51
+    },
+    {
+     "face": 346,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      277,
+      278,
+      288
+     ],
+     "equivalentFace": 52
+    },
+    {
+     "face": 347,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      277,
+      288,
+      287
+     ],
+     "equivalentFace": 53
+    },
+    {
+     "face": 348,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      278,
+      279,
+      289
+     ],
+     "equivalentFace": 54
+    },
+    {
+     "face": 349,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      278,
+      289,
+      288
+     ],
+     "equivalentFace": 55
+    },
+    {
+     "face": 350,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      280,
+      281,
+      291
+     ],
+     "equivalentFace": 56
+    },
+    {
+     "face": 351,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      280,
+      291,
+      290
+     ],
+     "equivalentFace": 57
+    },
+    {
+     "face": 352,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      281,
+      282,
+      292
+     ],
+     "equivalentFace": 58
+    },
+    {
+     "face": 353,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      281,
+      292,
+      291
+     ],
+     "equivalentFace": 59
+    },
+    {
+     "face": 354,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      282,
+      284,
+      294
+     ],
+     "equivalentFace": 60
+    },
+    {
+     "face": 355,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      282,
+      294,
+      292
+     ],
+     "equivalentFace": 61
+    },
+    {
+     "face": 356,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      283,
+      285,
+      295
+     ],
+     "equivalentFace": 62
+    },
+    {
+     "face": 357,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      283,
+      295,
+      293
+     ],
+     "equivalentFace": 63
+    },
+    {
+     "face": 358,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      286,
+      287,
+      297
+     ],
+     "equivalentFace": 64
+    },
+    {
+     "face": 359,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      286,
+      297,
+      296
+     ],
+     "equivalentFace": 65
+    },
+    {
+     "face": 360,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      287,
+      288,
+      298
+     ],
+     "equivalentFace": 66
+    },
+    {
+     "face": 361,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      287,
+      298,
+      297
+     ],
+     "equivalentFace": 67
+    },
+    {
+     "face": 362,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      288,
+      289,
+      299
+     ],
+     "equivalentFace": 68
+    },
+    {
+     "face": 363,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      288,
+      299,
+      298
+     ],
+     "equivalentFace": 69
+    },
+    {
+     "face": 364,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      290,
+      291,
+      301
+     ],
+     "equivalentFace": 70
+    },
+    {
+     "face": 365,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      290,
+      301,
+      300
+     ],
+     "equivalentFace": 71
+    },
+    {
+     "face": 366,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      291,
+      292,
+      302
+     ],
+     "equivalentFace": 72
+    },
+    {
+     "face": 367,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      291,
+      302,
+      301
+     ],
+     "equivalentFace": 73
+    },
+    {
+     "face": 368,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      292,
+      294,
+      304
+     ],
+     "equivalentFace": 74
+    },
+    {
+     "face": 369,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      292,
+      304,
+      302
+     ],
+     "equivalentFace": 75
+    },
+    {
+     "face": 370,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      293,
+      295,
+      305
+     ],
+     "equivalentFace": 76
+    },
+    {
+     "face": 371,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      293,
+      305,
+      303
+     ],
+     "equivalentFace": 77
+    },
+    {
+     "face": 372,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      296,
+      297,
+      307
+     ],
+     "equivalentFace": 78
+    },
+    {
+     "face": 373,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      296,
+      307,
+      306
+     ],
+     "equivalentFace": 79
+    },
+    {
+     "face": 374,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      297,
+      298,
+      308
+     ],
+     "equivalentFace": 80
+    },
+    {
+     "face": 375,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      297,
+      308,
+      307
+     ],
+     "equivalentFace": 81
+    },
+    {
+     "face": 376,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      298,
+      299,
+      309
+     ],
+     "equivalentFace": 82
+    },
+    {
+     "face": 377,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      298,
+      309,
+      308
+     ],
+     "equivalentFace": 83
+    },
+    {
+     "face": 378,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      300,
+      301,
+      311
+     ],
+     "equivalentFace": 84
+    },
+    {
+     "face": 379,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      300,
+      311,
+      310
+     ],
+     "equivalentFace": 85
+    },
+    {
+     "face": 380,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      301,
+      302,
+      312
+     ],
+     "equivalentFace": 86
+    },
+    {
+     "face": 381,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      301,
+      312,
+      311
+     ],
+     "equivalentFace": 87
+    },
+    {
+     "face": 382,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      302,
+      304,
+      314
+     ],
+     "equivalentFace": 88
+    },
+    {
+     "face": 383,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      302,
+      314,
+      312
+     ],
+     "equivalentFace": 89
+    },
+    {
+     "face": 384,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      303,
+      305,
+      315
+     ],
+     "equivalentFace": 90
+    },
+    {
+     "face": 385,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      303,
+      315,
+      313
+     ],
+     "equivalentFace": 91
+    },
+    {
+     "face": 386,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      306,
+      307,
+      317
+     ],
+     "equivalentFace": 92
+    },
+    {
+     "face": 387,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      306,
+      317,
+      316
+     ],
+     "equivalentFace": 93
+    },
+    {
+     "face": 388,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      307,
+      308,
+      318
+     ],
+     "equivalentFace": 94
+    },
+    {
+     "face": 389,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      307,
+      318,
+      317
+     ],
+     "equivalentFace": 95
+    },
+    {
+     "face": 390,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      308,
+      309,
+      319
+     ],
+     "equivalentFace": 96
+    },
+    {
+     "face": 391,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      308,
+      319,
+      318
+     ],
+     "equivalentFace": 97
+    }
+   ]
+  }
+ ]
+}

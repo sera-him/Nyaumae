@@ -233,7 +233,7 @@ export default function AppRoutes() {
         <Route path="/" element={<SuspenseWrapper area="home"><Portal /></SuspenseWrapper>} />
         <Route path="/open-world" element={<SuspenseWrapper area="games"><OpenWorld /></SuspenseWrapper>} />
 
-        <Route path="/world" element={<Navigate to="/world/settings" replace />} />
+        <Route path="/world" element={<Navigate to="/world/overview" replace />} />
         <Route path="/world/:section" element={<WorldGuard />} />
 
         <Route path="/characters" element={<SuspenseWrapper area="characters"><CharactersPage /></SuspenseWrapper>} />
@@ -270,7 +270,8 @@ export default function AppRoutes() {
         <Route path="/ocr" element={<SuspenseWrapper area="other"><HandwritingOcrPage /></SuspenseWrapper>} />
         <Route path="/analytics" element={<SuspenseWrapper area="settings"><DataStatsPage /></SuspenseWrapper>} />
         <Route path="/chat" element={<SuspenseWrapper area="chat"><ChatSelect /></SuspenseWrapper>} />
-        <Route path="/other" element={<SuspenseWrapper area="other"><OtherSelect /></SuspenseWrapper>} />
+        <Route path="/lab" element={<SuspenseWrapper area="other"><OtherSelect /></SuspenseWrapper>} />
+        <Route path="/other" element={<Navigate to="/lab" replace />} />
         <Route path="/about" element={<SuspenseWrapper area="other"><AboutPage /></SuspenseWrapper>} />
         <Route path="/chat/ocean" element={<SuspenseWrapper area="chat"><ChatSkin /></SuspenseWrapper>} />
         <Route path="/chat/sweetdream" element={<SuspenseWrapper area="chat"><SweetDreamChat /></SuspenseWrapper>} />

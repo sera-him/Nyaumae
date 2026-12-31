@@ -21,6 +21,12 @@ export const UI_ENTRIES: Record<string, string> = {
   '也有人需要慢一点。': 'others need to go slower.',
   '能按照自己的节奏走下去，': 'To keep walking at your own pace',
   '本身也是一种抵达。」': 'is itself a way of arriving.”',
+  '「星界馆的窗边，': '“By the Star Library window,',
+  '咪呀和 Mia 头挨着头，': 'Miia and Mia, heads together,',
+  '看画册里那条喷火的龙。': 'watch a dragon breathe fire.',
+  '我用一行代码按住页角，': 'I hold the page with a line of code,',
+  '等第三颗脑袋': 'waiting for a third head to lean in',
+  '从屏幕这边凑过来。」': 'from this side of the screen.”',
   // ── Site-wide search hub (/codex) ──
   '按内容探索': 'Browse by content',
   '条索引': 'entries indexed',

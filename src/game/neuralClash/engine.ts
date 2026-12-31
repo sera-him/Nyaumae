@@ -208,6 +208,7 @@ export function legalTargets(state: GameState, source: number, mode = state.mode
   if (state.map.nodes[source].owner !== side) return [];
   if (mode !== 'inspect' && state.roundStartOwners[source] !== side) return [];
   if (mode === 'reverse') return state.reverseAvailable[side] && !state.actionTaken[side] ? [source] : [];
+  if (mode !== 'inspect' && state.ap[side] < 1) return [];
   if (mode === 'expand') return state.map.adjacency[source].filter((target) => isEnhanced(state.map, source, target) && state.map.nodes[target].owner === 'neutral');
   if (mode === 'shock') {
     if (state.ap[side] < 2 || state.shockUsed[side]) return [];
@@ -299,10 +300,21 @@ function normalVotes(state: GameState, target: number, side: Side) {
   return votes;
 }
 
-export function previewNode(state: GameState, target: number, includeTemporary = true): PulsePreview {
+// 全盘预览和单节点检查共用相同的票数、稳定票和冲击门槛。
+export function voteOutcome(owner: Owner, core: boolean, blue: number, red: number, attacker?: Side): Owner {
+  if (owner === 'neutral') {
+    if (blue < 3 && red < 3) return owner;
+    return blue === red ? 'dead' : blue > red ? 'blue' : 'red';
+  }
+  if (attacker) {
+    const lead = attacker === 'blue' ? blue - red : red - blue;
+    if (lead >= (core ? 2 : 1)) return attacker;
+  }
+  return owner;
+}
+
+function finishVotes(state: GameState, target: number, blue: number, red: number, includeTemporary: boolean): PulsePreview {
   const node = state.map.nodes[target];
-  let blue = normalVotes(state, target, 'blue');
-  let red = normalVotes(state, target, 'red');
   const shock = includeTemporary ? state.shocks.find((item) => item.target === target) : undefined;
   if (includeTemporary) {
     state.discharges.forEach((item) => {
@@ -321,27 +333,34 @@ export function previewNode(state: GameState, target: number, includeTemporary =
       else red += stability;
     }
   }
-  let outcome = node.owner;
-  let willDie = false;
-  if (node.owner === 'neutral') {
-    if (blue >= 3 || red >= 3) {
-      if (blue === red) { outcome = 'dead'; willDie = true; }
-      else outcome = blue > red ? 'blue' : 'red';
-    }
-  } else if (shock) {
-    const attackVotes = shock.attacker === 'blue' ? blue : red;
-    const defenseVotes = shock.attacker === 'blue' ? red : blue;
-    if (node.core ? attackVotes >= defenseVotes + 2 : attackVotes > defenseVotes) outcome = shock.attacker;
-  }
+  const outcome = voteOutcome(node.owner, node.core, blue, red, shock?.attacker);
+  const willDie = node.owner === 'neutral' && outcome === 'dead';
   return { blue, red, contested: (blue >= 3 && red >= 3) || Boolean(shock), willDie, outcome, shockedBy: shock?.attacker };
+}
+
+export function previewNode(state: GameState, target: number, includeTemporary = true): PulsePreview {
+  return finishVotes(state, target, normalVotes(state, target, 'blue'), normalVotes(state, target, 'red'), includeTemporary);
+}
+
+/** 每条突触只读一次，先同时累计两端的票，再从同一份快照结算。 */
+export function previewPulse(state: GameState, includeTemporary = true): PulsePreview[] {
+  const { nodes, edges } = state.map;
+  const votes = { blue: new Uint16Array(nodes.length), red: new Uint16Array(nodes.length) };
+  for (const edge of edges) {
+    const left = nodes[edge.a], right = nodes[edge.b];
+    const weight = edge.enhanced ? 2 : 1;
+    if (left.owner === 'blue' || left.owner === 'red') votes[left.owner][edge.b] += weight + Number(left.core);
+    if (right.owner === 'blue' || right.owner === 'red') votes[right.owner][edge.a] += weight + Number(right.core);
+  }
+  return nodes.map(({ id }) => finishVotes(state, id, votes.blue[id], votes.red[id], includeTemporary));
 }
 
 const countCores = (state: GameState, side: Side) => state.map.nodes.filter((node) => node.core && node.owner === side).length;
 
 export function resolvePulse(state: GameState): GameState {
   if (state.phase !== 'pulse-ready') return state;
-  const outcomes = state.map.nodes.map((node) => previewNode(state, node.id).outcome);
-  const nodes = state.map.nodes.map((node) => ({ ...node, owner: outcomes[node.id] }));
+  const outcomes = previewPulse(state);
+  const nodes = state.map.nodes.map((node) => ({ ...node, owner: outcomes[node.id].outcome }));
   const afterPulse = { ...state, map: { ...state.map, nodes } };
   const blueCores = countCores(afterPulse, 'blue'), redCores = countCores(afterPulse, 'red');
   if (blueCores === 10 || redCores === 10) {
@@ -367,8 +386,8 @@ export function resolvePulse(state: GameState): GameState {
 export function resolveFinalPulse(state: GameState): GameState {
   if (state.phase !== 'final-ready') return state;
   const cleanState = { ...state, shocks: [], discharges: [], reverseCenters: {} };
-  const outcomes = state.map.nodes.map((node) => previewNode(cleanState, node.id, false).outcome);
-  const nodes = state.map.nodes.map((node) => ({ ...node, owner: outcomes[node.id] }));
+  const outcomes = previewPulse(cleanState, false);
+  const nodes = state.map.nodes.map((node) => ({ ...node, owner: outcomes[node.id].outcome }));
   const finished = { ...state, map: { ...state.map, nodes } };
   const blue = scoreGame(finished, 'blue'), red = scoreGame(finished, 'red');
   let winner: Side | 'draw' = 'draw';
@@ -379,6 +398,45 @@ export function resolveFinalPulse(state: GameState): GameState {
     ...finished, phase: 'finished', winner, active: null,
     log: appendLog(state, winner === 'draw' ? '终局：双方完全平分秋色。' : `终局：${winner === 'blue' ? '蓝方' : '红方'}获胜。`),
   };
+}
+
+/**
+ * 证明后续所有合法行动都无法改变节点归属。没有中立点时只能通过冲击夺点。
+ * 对每条跨阵营强化边，即使给进攻方整轮 3 AP（冲击 + 放电）及剩余反向脉冲，
+ * 防守方只拿规则规定的稳定票，仍然打不下任何点，下一轮的基础票就不会变化。
+ * 死点不会复活，反向脉冲也不会补充，所以这个上界对所有后续轮次都成立。
+ */
+export function isClashLocked(state: GameState): boolean {
+  if (state.phase !== 'actions' || !state.active || !Number.isInteger(state.round) || state.round < 1 || state.round > 24 ||
+    state.shocks.length || state.discharges.length ||
+    state.reverseCenters.blue !== undefined || state.reverseCenters.red !== undefined ||
+    state.map.nodes.some(n => n.owner === 'neutral')) return false;
+  const votes = previewPulse(state, false);
+  for (const node of state.map.nodes) {
+    if (node.owner !== 'blue' && node.owner !== 'red') continue;
+    const enemy = opposite(node.owner);
+    const exposed = state.map.adjacency[node.id].some(source =>
+      state.map.nodes[source].owner === enemy && isEnhanced(state.map, node.id, source));
+    if (!exposed) continue;
+    const attack = 2 + 1 + (state.reverseAvailable[enemy] ? 2 : 0);
+    const stability = node.core ? 2 : 1;
+    const blue = votes[node.id].blue + (enemy === 'blue' ? attack : stability);
+    const red = votes[node.id].red + (enemy === 'red' ? attack : stability);
+    if (voteOutcome(node.owner, node.core, blue, red, enemy) === enemy) return false;
+  }
+  return true;
+}
+
+/** 仅供玩家主动快进和观战回放使用。仍走原来的轮换、脉冲、终局计分与平分判据。 */
+export function finishLockedClash(state: GameState): GameState {
+  if (!isClashLocked(state)) return state;
+  let next = state;
+  while (next.phase !== 'finished') {
+    if (next.phase === 'actions') next = endAction(next);
+    else if (next.phase === 'pulse-ready') next = resolvePulse(next);
+    else next = resolveFinalPulse(next);
+  }
+  return next;
 }
 
 export function scoreGame(state: GameState, side: Side) {

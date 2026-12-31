@@ -81,7 +81,7 @@ const ZONE_SEEDS: OpenWorldZoneSeed[] = [
   },
   {
     id: 'other', label: { zh: '观测档案站', en: 'Observatory' }, caption: 'OTHER / OBSERVATORY',
-    description: { zh: '全站搜索、数据统计、自我观察档案与关于本站。', en: 'Site search, statistics, the self-observation archive and the about page.' },
+    description: { zh: '在这里搜索全站、查看统计和网站档案，也可以识别手写采集纸、查阅 API 服务商目录。', en: 'Search the site, explore statistics and archives, read a handwriting sheet, or browse API providers.' },
     route: '/other', color: 0xffcf7d, cssColor: '#ffcf7d', radius: 20,
   },
 ];
@@ -270,7 +270,9 @@ function characterSeeds(): EntitySeed[] {
       caption: character.alias ? character.alias.toUpperCase() : character.category,
       hint: { zh: character.category, en: en.category },
       route: '/characters',
-      panel: { type: 'character', id: character.id },
+      // panel.id 必须与内容记录的 id 段一致：主角组与额外角色撞 id 时（extraCharacters 的「零」），
+      // 注册表那条记录用的是 `extra:<id>`，这里若仍传裸 id，面板会打开主角组的同名角色。
+      panel: { type: 'character', id: entityKey },
     });
   });
 
@@ -370,16 +372,38 @@ function otherSeeds(): EntitySeed[] {
       hint: { zh: '关于本站自身的观察记录。', en: 'Observation records about this site itself.' }, route: '/okcomputer', panel: { type: 'page', page: 'other-okcomputer' } },
     { id: 'other:about', kind: 'stele', label: { zh: '关于本站', en: 'About' }, caption: 'OTHER / ABOUT',
       hint: { zh: '这个网站是什么、为什么存在。', en: 'What this site is and why it exists.' }, route: '/about', panel: { type: 'page', page: 'other-about' } },
+    { id: 'other:ocr', kind: 'terminal', label: { zh: '手写识别', en: 'Handwriting OCR' }, caption: 'OTHER / OCR',
+      hint: { zh: '在浏览器中识别 20 × 15 格的手写采集纸。', en: 'Read a 20 × 15 handwriting sheet in your browser.' }, route: '/ocr', panel: { type: 'page', page: 'other-ocr' } },
+    { id: 'other:api-docs', kind: 'terminal', label: { zh: 'API 服务商目录', en: 'API Provider Directory' }, caption: 'OTHER / API',
+      hint: { zh: '按服务商或模型名称查找接口示例。', en: 'Find example endpoints by provider or model name.' }, route: '/api', panel: { type: 'page', page: 'other-api-docs' } },
   ];
 }
 
 const SEEDS_BY_ZONE: Record<ZoneId, EntitySeed[]> = {
   hub: hubSeeds(),
   miia: miiaSeeds(),
-  world: worldSeeds(),
-  stories: storySeeds(),
+  world: [
+    ...worldSeeds(),
+    { id: 'world:classes', kind: 'stele', label: { zh: '哲华班级展牌', en: 'Zhihua Classes' }, caption: 'WORLD / CLASSES',
+      hint: { zh: '查看各班研究方向与招生规模。', en: 'Compare specializations and enrollment.' }, route: '/world/organizations', panel: { type: 'page', page: 'world-classes' } },
+    { id: 'world:calculators', kind: 'stele', label: { zh: '规则演算台', en: 'Rule Lab' }, caption: 'WORLD / CALCULATORS',
+      hint: { zh: '选择一条规则，代入数值试算。', en: 'Choose a rule and try different values.' }, route: '/world/settings', panel: { type: 'page', page: 'world-calculators' } },
+    { id: 'world:hyper-communication', kind: 'stele', label: { zh: '超沟通', en: 'Hypercommunication' }, caption: 'WORLD / HYPER-COMMUNICATION',
+      hint: { zh: '阅读超沟通的分组条目。', en: 'Explore the groups of hypercommunication.' }, route: '/world/organizations', panel: { type: 'page', page: 'world-hyper' } },
+    { id: 'world:land-allocation', kind: 'stele', label: { zh: '公平随机土地分配制度', en: 'Land Allocation' }, caption: 'WORLD / LAND-ALLOCATION',
+      hint: { zh: '分章节阅读土地分配政策。', en: 'Read the policy section by section.' }, route: '/world/settings', panel: { type: 'page', page: 'world-land' } },
+  ],
+  stories: [
+    ...storySeeds(),
+    { id: 'stories:fragments', kind: 'stele', label: { zh: '短篇与故事残片', en: 'Short Reads' }, caption: 'STORIES / FRAGMENTS',
+      hint: { zh: '翻阅短篇、愿望和梦境片段。', en: 'Browse stories, wishes and dreams.' }, route: '/miia/poems', panel: { type: 'page', page: 'miia-poems' } },
+  ],
   characters: characterSeeds(),
-  math: mathSeeds(),
+  math: [
+    ...mathSeeds(),
+    { id: 'math:nyaumae8', kind: 'stele', label: { zh: 'Nyaumae-8 编码表', en: 'Nyaumae-8' }, caption: 'MATH / NYAUMAE8',
+      hint: { zh: '对照位模式、容量与表情符号编码。', en: 'Compare bit patterns, capacities and emoji.' }, route: '/miia/math', panel: { type: 'page', page: 'math-nyaumae8' } },
+  ],
   playground: playgroundSeeds(),
   ai: aiSeeds(),
   other: otherSeeds(),

@@ -23,7 +23,7 @@
 | `src/game/engine.ts` `lowestHpWeaponLevel` | 初始化为 `Infinity` 后从不写入 → 第三星永不可达 → 符文系统从不发放 | 接通：开火时记录本局用过的最低武器等级 |
 | `src/game/ttt3/engine.ts` `fear` | 只有 `= false`，`canUseSkill` 的恐惧分支与 UI 标记全不可达 | 接通：`暴君之握` 施加；清除点从 `startOfTurn` 移到 `endTurn`（原本会被立刻抹掉） |
 | `src/game/chess/engine.ts` 破译 | `getPiece({row:-1,col:-1})` 先于解密分支执行 → `return state`，整个 1→2→3 状态机不可达；同时构成计时器漏洞 | 接通：解密分支移到取子之前 |
-| `src/game/chess/moves.ts` `getMoves` / `getCaptures` | 与 `getRawMoves` 平行的第二份 switch，绕过 `filterMovesByPoison` | 改为按 `getRawMoves` 过滤（保留导出） |
+| `src/game/chess/moves.ts` `getMoves` / `getCaptures` | 与 `getRawMoves` 平行的第二份 switch，绕过 `filterMovesByPoison` | 改为按 `getRawMoves` 过滤（保留导出）；`getCaptures` 已接通，供 `activity.ts` 即时吃子与 `evaluation.ts` 炮活动估值使用；`getMoves` 仍仅定义 |
 | `src/game/chess/types.ts` `CRITICAL_PIECES` / `UNBLOCKABLE` / `IMMOBILE_PIECES` | 三张规则表只有定义、无人引用，实际规则散落成硬编码字面量 | 纳入规则表：`findCriticalPieces`、`getAttackRange`、`getRawMoves` 改为查表 |
 | `src/game/chess/engine.ts` 被吃子毒层泄漏 | 只删移动方 key，被吃方毒层留在表里 | 接通：capture 时删除 `capturedKey` |
 | `src/game/chess/engine.ts` 巨鲸清场未纳入安全判定 | `whaleCleanse` 走完才结算，合法性模拟不含它 → 国王可停在必被吃掉的格子 | 接通：`isKingSafeAfterMove` 一并模拟 |
@@ -104,6 +104,23 @@ zustand action 已实现，但 UI 没有入口。棋盘填满且无三连时游�
 
 2026-11-27 按规则文字修正：老鼠 −1 层改为 8 个日字方向任选其一、只走 1 步；G 按“王 + 猫”实现，
 未中毒时 8 方向 1 格 + 猫的 5×5，中毒 1 层起失去猫能力；`G` 不加入 `POISON_IMMUNE`。
+
+### 8. `src/lib/hybridSearch.ts` `hybridSearch`（WG5-011，2026-12-27 复核登记）
+生产代码无消费方：`src/` 内只有定义一处，站内搜索（`src/components/SearchModal.tsx`）直接调
+`fullTextSearch`，没有走这个「关键词 + 模糊 + 二元向量」的混合检索。
+**但它不是纯孤儿**，消费方在 `src/` 之外：
+`tests/core.test.mjs`（真实索引上的中文命中 / 空查询 / 未命中三条断言）、
+`tests/unit.test.mjs`（导出形状）、`scripts/search-smoke.mjs`（中英 locale 冒烟）。
+WG5-011 原文「Grep 全 src 无消费方」只扫了 `src`，因此结论需要按此修正。
+
+另有一处实现层面的事实，决定了它**不能直接当成 fullTextSearch 的替代品接线**：
+`consider()` 只对 `keywordHits` 里的条目调用（第 80 行），也就是说模糊与向量两项
+只参与**重排**，不参与**召回**。`why` 里的 `fuzzy` / `vector` 标记因此几乎只在关键词
+已命中的条目上出现，「容错召回」这个卖点目前并未生效。接线前要先决定是否补上
+全量候选的模糊/向量召回（`fullSearchIndex` 体量下需要先评估耗时）。
+
+**修法**：要么在 SearchModal 里按 locale 接入并补齐召回，要么明确写清它只是
+「关键词命中的重排器」，并在文案里不再宣称容错检索。
 
 ---
 

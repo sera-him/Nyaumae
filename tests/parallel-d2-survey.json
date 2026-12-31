@@ -1,0 +1,126 @@
+[
+  {
+    "id": "wg2a-0100",
+    "node": "D2_SeasonalBoxes"
+  },
+  {
+    "id": "wg2a-0246",
+    "node": "D2_StorageWardrobe"
+  },
+  {
+    "id": "wg2a-0396",
+    "node": "D2_StorageWardrobe"
+  },
+  {
+    "id": "wg2a-0443",
+    "node": "D2_StorageWardrobe"
+  },
+  {
+    "id": "wg2a-0446",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-0700",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1000",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1100",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1200",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1250",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1300",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1350",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1400",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1450",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1500",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1550",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1600",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-1850",
+    "node": "D2_WrappedPairs"
+  },
+  {
+    "id": "wg2a-2150",
+    "node": "D2_DampCrateStack"
+  },
+  {
+    "id": "wg2a-2250",
+    "node": "D2_DampCrateStack"
+  },
+  {
+    "id": "wg2a-2350",
+    "node": "D2_WorkshopChests"
+  },
+  {
+    "id": "wg2a-2500",
+    "node": "D2_WorkshopChests"
+  },
+  {
+    "id": "wg2a-2592",
+    "node": "D2_OpenAndClothBoxes"
+  },
+  {
+    "id": "wg2a-2600",
+    "node": "D2_OpenAndClothBoxes"
+  },
+  {
+    "id": "wg2a-0551",
+    "node": "D2_EntryRainhood"
+  },
+  {
+    "id": "wg2a-2355",
+    "node": "D2_OuterNoticeGlass"
+  },
+  {
+    "id": "wg2a-2455",
+    "node": "D2_OuterNoticeGlass"
+  },
+  {
+    "id": "wg2a-2505",
+    "node": "D2_ParcelCabinet"
+  },
+  {
+    "id": "wg2a-2555",
+    "node": "D2_ChargingOutlet"
+  },
+  {
+    "id": "wg2a-2705",
+    "node": "D2_OriginalNoticePinTraces"
+  },
+  {
+    "id": "wg2a-2756",
+    "node": "D2_BicycleShelter"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "oldExactTargetSHA": "f5c70bf8dbae0923676d5e818f3cbc36c7b2d31e0608aa262470a5513c7e3cf0",
+  "oldExactTargetBytes": 2715,
+  "oldRawPrefixBytesUnchanged": 2712,
+  "oldTargetObjectsUnchanged": 28,
+  "newTargetObjects": 20,
+  "combinedTargetSHA": "864916642a5e25e0d46055205d4fdf1571c716e4a533e7af0ff65427c86dcffc",
+  "combinedTargetBytes": 4600,
+  "combinedTargetCount": 48
+}

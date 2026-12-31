@@ -1,0 +1,320 @@
+{
+  "output": "campus-combined-v19.glb",
+  "sha256": "81e51bf4864feb6ae9adc1a413bcc33c06f421dd4256ff1fd03d851c2813dc1c",
+  "bytes": 15086836,
+  "triangles": 283607,
+  "originals": [
+    {
+      "file": "campus.glb",
+      "sha256": "6e39991dadd89fd997189856d524659a57de1f16224ebec0bf290ae9f8d43456",
+      "binSHA256": "0d45edddb1fac8ee9f497599f78ed781bb177fadd37fa0b1e75fbf998ef2c2ee",
+      "binOffset": 0,
+      "binBytes": 11094472,
+      "nodes": 288,
+      "materials": 170,
+      "animations": 20
+    },
+    {
+      "file": "extras/campus-e/E-0062.glb",
+      "sha256": "b651ee4ed50c7932f77073c0f657cec94a9e477c4fd551bab25ba369158ba72a",
+      "binSHA256": "777deca081f9af1e3ad9d2c86dac2ccadfc37173d86a2adc00ce4b79464403c8",
+      "binOffset": 11094472,
+      "binBytes": 366908,
+      "nodes": 6,
+      "materials": 19,
+      "animations": 1
+    },
+    {
+      "file": "extras/campus-e/E-0109.glb",
+      "sha256": "d64a406a78e4b7ade2f9f8c597a5cc7c8a0fc4456d6cceebca218a9f1877aa5e",
+      "binSHA256": "b6c0c97681886318f936a3980aecf4647bf4ec401a687a927672a941775fb983",
+      "binOffset": 11461380,
+      "binBytes": 205868,
+      "nodes": 8,
+      "materials": 15,
+      "animations": 1
+    },
+    {
+      "file": "extras/campus-e2/E2-0459.glb",
+      "sha256": "f5b17fe9a28f738d74780740d1d0c20115312e595f7d1d91e836863499bbfcb1",
+      "binSHA256": "ecb97f82dd556e01524bfd9239ce44d63ea755698fdad982085bfef369401fd8",
+      "binOffset": 11667248,
+      "binBytes": 86512,
+      "nodes": 4,
+      "materials": 4,
+      "animations": 0
+    },
+    {
+      "file": "extras/campus-e2/E2-1206.glb",
+      "sha256": "8e66f1b1d8fb0d112d8e19a571c32c5f1dcaaa749d30fc0a646ab36ca92ea0b8",
+      "binSHA256": "4be23d2ddfddba080f52ce9333a475364a12212e35d84f00dd3e70aa46a95972",
+      "binOffset": 11753760,
+      "binBytes": 11880,
+      "nodes": 3,
+      "materials": 4,
+      "animations": 0
+    },
+    {
+      "file": "extras/campus-e2/E2-0911.glb",
+      "sha256": "5a8bf0496e1b0c20d0e5930db6bf917c60ae4110d75d04169f354efd00ed88d8",
+      "binSHA256": "cc65b58bd77d69d9832e9efd3446354aa1458ebef1ca2efb8d399de87bba2c9e",
+      "binOffset": 11765640,
+      "binBytes": 111984,
+      "nodes": 2,
+      "materials": 8,
+      "animations": 0
+    },
+    {
+      "file": "extras/campus-e2/E2-0913.glb",
+      "sha256": "8b93b27624c8d9d2441cf25a18bda2c7212d02b6d5d7cae5acd3e7548e1560e7",
+      "binSHA256": "c4cec10c7c2f65722522b564c9e12d88f8e1691b03f7b8638ed6ca4b2638a70d",
+      "binOffset": 11877624,
+      "binBytes": 612816,
+      "nodes": 3,
+      "materials": 5,
+      "animations": 0
+    },
+    {
+      "file": "extras/campus-e2/E2-0065.glb",
+      "sha256": "f4fb563fce9fb3b301b5565e26cce423fecf2cd8c4ae15d47fe5572bcf0956f3",
+      "binSHA256": "15902708f8cc387cf6cff5b14d342feaec3206502834a871a0b935de0a7f0bc2",
+      "binOffset": 12490440,
+      "binBytes": 221304,
+      "nodes": 4,
+      "materials": 10,
+      "animations": 0
+    },
+    {
+      "file": "extras/campus-e2/E2-1672.glb",
+      "sha256": "0ae83cd4012cf08527ef68da793b8ac0d80697931e8dce3fc15645f4d9c2d4aa",
+      "binSHA256": "8a0243a77fb02c8bc1293829de38158d25a9b562d2206b5c5a293af6364bf50a",
+      "binOffset": 12711744,
+      "binBytes": 292872,
+      "nodes": 7,
+      "materials": 10,
+      "animations": 0
+    },
+    {
+      "file": "extras/campus-reading/E3-0059-assembled.glb",
+      "sha256": "be37bdf04a03b882d8f192d3dbe18a2f5213b7955dc1c9172469888d0f86b83e",
+      "binSHA256": "b74d6bf53b386683157b01ae8bee3cc73a423e29f712435bed390cfcafef9c86",
+      "binOffset": 13004616,
+      "binBytes": 1507260,
+      "nodes": 56,
+      "materials": 53,
+      "animations": 1
+    }
+  ],
+  "wrappers": [
+    {
+      "file": "extras/campus-e/E-0062.glb",
+      "wrapper": "CampusPackedExtra_0",
+      "clip": "CampusPackedClip_0",
+      "sourceClip": "Animation",
+      "at": [
+        -7.12,
+        0,
+        -5.14
+      ],
+      "yaw": 0,
+      "materialsIndependentSameNames": [
+        "blue",
+        "brass",
+        "cream",
+        "deep",
+        "edge_wear",
+        "iron",
+        "jade",
+        "linen",
+        "nickel",
+        "oak_edge",
+        "paper",
+        "paper_edge",
+        "red",
+        "teal"
+      ]
+    },
+    {
+      "file": "extras/campus-e/E-0109.glb",
+      "wrapper": "CampusPackedExtra_1",
+      "clip": "CampusPackedClip_1",
+      "sourceClip": "Animation",
+      "at": [
+        -10.16,
+        0,
+        -1.08
+      ],
+      "yaw": 1.5707963267948966,
+      "materialsIndependentSameNames": [
+        "blue",
+        "brass",
+        "cream",
+        "deep",
+        "ink",
+        "jade",
+        "linen",
+        "nickel",
+        "oak",
+        "oak_edge",
+        "paper",
+        "red",
+        "straw",
+        "teal"
+      ]
+    },
+    {
+      "file": "extras/campus-e2/E2-0459.glb",
+      "wrapper": "CampusPackedExtra_2",
+      "clip": null,
+      "sourceClip": null,
+      "at": [
+        -9.96,
+        0,
+        0.13
+      ],
+      "yaw": 0,
+      "materialsIndependentSameNames": [
+        "jade",
+        "nickel"
+      ]
+    },
+    {
+      "file": "extras/campus-e2/E2-1206.glb",
+      "wrapper": "CampusPackedExtra_3",
+      "clip": null,
+      "sourceClip": null,
+      "at": [
+        -2.049,
+        2.6,
+        0.16
+      ],
+      "yaw": 0,
+      "materialsIndependentSameNames": [
+        "iron",
+        "nickel",
+        "teal"
+      ]
+    },
+    {
+      "file": "extras/campus-e2/E2-0911.glb",
+      "wrapper": "CampusPackedExtra_4",
+      "clip": null,
+      "sourceClip": null,
+      "at": [
+        11.43,
+        0,
+        -3.14
+      ],
+      "yaw": -1.5707963267948966,
+      "materialsIndependentSameNames": [
+        "blue",
+        "cream",
+        "deep",
+        "linen",
+        "oak_edge",
+        "red",
+        "teal",
+        "tread"
+      ]
+    },
+    {
+      "file": "extras/campus-e2/E2-0913.glb",
+      "wrapper": "CampusPackedExtra_5",
+      "clip": null,
+      "sourceClip": null,
+      "at": [
+        -11.35,
+        0,
+        9.3
+      ],
+      "yaw": 1.5707963267948966,
+      "materialsIndependentSameNames": [
+        "deep",
+        "iron",
+        "silver"
+      ]
+    },
+    {
+      "file": "extras/campus-e2/E2-0065.glb",
+      "wrapper": "CampusPackedExtra_6",
+      "clip": null,
+      "sourceClip": null,
+      "at": [
+        4.9,
+        0,
+        12.2
+      ],
+      "yaw": 3.141592653589793,
+      "materialsIndependentSameNames": [
+        "brass",
+        "cream",
+        "deep",
+        "jade",
+        "nickel",
+        "oak",
+        "oak_edge",
+        "silver",
+        "teal"
+      ]
+    },
+    {
+      "file": "extras/campus-e2/E2-1672.glb",
+      "wrapper": "CampusPackedExtra_7",
+      "clip": null,
+      "sourceClip": null,
+      "at": [
+        -4.62,
+        0,
+        -5.27
+      ],
+      "yaw": 3.141592653589793,
+      "materialsIndependentSameNames": [
+        "blue",
+        "deep",
+        "linen",
+        "oak_edge",
+        "tread",
+        "white"
+      ]
+    },
+    {
+      "file": "extras/campus-reading/E3-0059-assembled.glb",
+      "wrapper": "CampusPackedExtra_8",
+      "clip": "CampusPackedClip_8",
+      "sourceClip": "Animation",
+      "at": [
+        -5.7,
+        0,
+        -10.15
+      ],
+      "yaw": 0,
+      "materialsIndependentSameNames": [
+        "blue",
+        "brass",
+        "cream",
+        "deep",
+        "edge_wear",
+        "glass",
+        "ink",
+        "iron",
+        "jade",
+        "nickel",
+        "oak",
+        "oak_edge",
+        "paper",
+        "paper_edge",
+        "red",
+        "teal",
+        "wall",
+        "warm"
+      ]
+    }
+  ],
+  "originalTotalBytes": 15084272,
+  "preservedSourceFiles": true,
+  "appendHelperSHA256": "a4aa88ac3c1c196177ce7ff99d2e75ab56626081bfde75f450bc2ee4a9d4eff3",
+  "validation": {
+    "three": "200 actual paired rays, 12705 collision samples, 39 action/controller equality, 701 original mesh arrays and materials, 713 mounted",
+    "chromium": "18 low/high/night identical pixel pairs, same geometry/draw/texture, old 10 vs new 1; isolated real browser proof"
+  }
+}

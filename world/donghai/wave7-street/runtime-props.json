@@ -1,0 +1,181 @@
+{
+  "file": "street.glb",
+  "targetFile": "street-897e54094341c3da1dba.json",
+  "spawn": [
+    0,
+    -12.45,
+    3.141592653589793
+  ],
+  "targets": [],
+  "controls": [
+    {
+      "id": "local-street-community",
+      "name": "沿幸福巷步道返回旧住宅区",
+      "at": [
+        0,
+        0.008,
+        -13.3
+      ],
+      "stand": [
+        0,
+        -12.45
+      ],
+      "reach": 1.45
+    }
+  ],
+  "blocks": [
+    [
+      -10.15,
+      -6.32,
+      8.96,
+      14.36
+    ],
+    [
+      -10.15,
+      8.48,
+      8.96,
+      10.28
+    ],
+    [
+      -12.63,
+      2.1,
+      4.03,
+      3.05
+    ],
+    [
+      10.15,
+      0,
+      8.96,
+      27.2
+    ],
+    [
+      0,
+      12.41,
+      29.2,
+      0.4
+    ],
+    [
+      -4.18,
+      -5.65,
+      1.18,
+      1.18
+    ],
+    [
+      4.22,
+      7,
+      1.18,
+      1.18
+    ],
+    [
+      4.25,
+      -3.3,
+      1.18,
+      1.18
+    ],
+    [
+      -5.42,
+      -7.75,
+      0.56,
+      1.25
+    ],
+    [
+      -3.94,
+      6.8,
+      0.26,
+      0.26
+    ],
+    [
+      -3.94,
+      -11.7,
+      0.26,
+      0.26
+    ],
+    [
+      -4.05,
+      -10.64,
+      0.31,
+      0.31
+    ],
+    [
+      5.37,
+      -7.08,
+      0.17,
+      0.2
+    ],
+    [
+      -5.41,
+      8.94,
+      0.69,
+      3.72
+    ],
+    [
+      -5.07,
+      7.16,
+      0.34,
+      0.34
+    ],
+    [
+      -5.37,
+      4.51,
+      0.77,
+      1.83,
+      -0.15
+    ],
+    [
+      5.48,
+      5.11,
+      0.2,
+      0.2
+    ],
+    [
+      5.61,
+      10.76,
+      0.35,
+      1.34
+    ],
+    [
+      5.3,
+      -1.66,
+      0.67,
+      1.81
+    ],
+    [
+      5.3,
+      0.19,
+      0.67,
+      1.81
+    ],
+    [
+      5.3,
+      2.03,
+      0.67,
+      1.81
+    ],
+    [
+      5.3,
+      3.87,
+      0.67,
+      1.81
+    ]
+  ],
+  "mount": "mountStreet",
+  "seatYaw": {
+    "wg2a-0002": -1.5707963267948966
+  },
+  "floor": "streetFloor(x,z)",
+  "returnLink": {
+    "id": "local-street-community",
+    "to": "community",
+    "arrival": "pending sole integrator verified original community physical arrival"
+  },
+  "northIngress": {
+    "to": "street",
+    "arrival": [
+      0,
+      -12.45,
+      3.141592653589793
+    ],
+    "oldControl": "pending sole integrator original community exact physical proof"
+  },
+  "scope": "No shared state or runtime changes in candidate. Old Qichao and ferry remain unchanged."
+}

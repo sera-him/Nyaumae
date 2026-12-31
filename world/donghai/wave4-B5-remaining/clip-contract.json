@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "scope": "B5 only; true NLA, all defaults explicit first keyframe",
+  "entries": [
+    {
+      "id": "wg2b-1104",
+      "behavior": {
+        "kind": "clip-toggle",
+        "node": "W5B_PocketTicket",
+        "clip": "W5B_TicketSlide",
+        "closeAction": "将票袋插回",
+        "openedNote": "票袋已沿网兜开口真实抽出。",
+        "closedNote": "票袋已插回网兜。",
+        "mode": "toggle"
+      },
+      "linkedMeshes": [
+        "W5B_PocketTicket"
+      ],
+      "originalAction": "取出网袋票袋"
+    },
+    {
+      "id": "wg2b-1404",
+      "behavior": {
+        "kind": "clip-toggle",
+        "node": "W5B_FoldingArm",
+        "clip": "W5B_FoldArm",
+        "closeAction": "放下侧扶手",
+        "openedNote": "扶手沿实际侧边铰链上翻。",
+        "closedNote": "扶手已放回原位。",
+        "mode": "toggle"
+      },
+      "linkedMeshes": [
+        "W5B_FoldingArm"
+      ],
+      "originalAction": "翻折座椅侧扶手"
+    },
+    {
+      "id": "wg2b-1555",
+      "behavior": {
+        "kind": "clip-toggle",
+        "node": "W5B_RearPullBelt",
+        "clip": "W5B_RearBeltGripPulse",
+        "closeAction": "握住后门拉手带",
+        "openedNote": "布带拉手短幅摆动后复位。",
+        "closedNote": "拉手带已复位。",
+        "mode": "pulse"
+      },
+      "linkedMeshes": [
+        "W5B_RearPullBelt"
+      ],
+      "originalAction": "握住后门拉手带"
+    },
+    {
+      "id": "wg2b-0752",
+      "behavior": {
+        "kind": "clip-toggle",
+        "node": "W5B_VentSlat0",
+        "clip": "W5B_VentAngle",
+        "closeAction": "合上出风口格栅",
+        "openedNote": "四叶格栅同步真实拨开。",
+        "closedNote": "四叶格栅已复位。",
+        "mode": "toggle"
+      },
+      "linkedMeshes": [
+        "W5B_VentSlat0",
+        "W5B_VentSlat1",
+        "W5B_VentSlat2",
+        "W5B_VentSlat3"
+      ],
+      "originalAction": "拨动另一组出风口叶片"
+    },
+    {
+      "id": "wg2b-1703",
+      "behavior": {
+        "kind": "clip-toggle",
+        "node": "W5B_Raincoat",
+        "clip": "W5B_RaincoatMove",
+        "closeAction": "将雨披挂回",
+        "openedNote": "折叠雨披沿挂钩移开。",
+        "closedNote": "雨披已挂回。",
+        "mode": "toggle"
+      },
+      "linkedMeshes": [
+        "W5B_Raincoat"
+      ],
+      "originalAction": "取下折叠雨披"
+    },
+    {
+      "id": "wg2b-1255",
+      "behavior": {
+        "kind": "clip-toggle",
+        "node": "W5B_NoticeGlassDoor",
+        "clip": "W5B_NoticeDoor",
+        "closeAction": "合上玻璃门",
+        "openedNote": "玻璃门绕真实合页转轴打开。",
+        "closedNote": "玻璃门关闭。",
+        "mode": "toggle"
+      },
+      "linkedMeshes": [
+        "W5B_NoticeGlassDoor"
+      ],
+      "originalAction": "打开告示栏玻璃门"
+    },
+    {
+      "id": "wg2b-1553",
+      "behavior": {
+        "kind": "clip-toggle",
+        "node": "W5B_ScheduleCard",
+        "clip": "W5B_ScheduleSlide",
+        "closeAction": "换回原时刻页",
+        "openedNote": "原页真实抽出并收入侧夹，备用同线路时刻页同步插入。",
+        "closedNote": "两张实体时刻页已恢复原位。",
+        "mode": "toggle"
+      },
+      "linkedMeshes": [
+        "W5B_ScheduleCard",
+        "W5B_AlternateCard"
+      ],
+      "originalAction": "换入备用时刻表页"
+    },
+    {
+      "id": "wg2b-0657",
+      "behavior": {
+        "kind": "clip-toggle",
+        "node": "W5B_UmbrellaPanel0",
+        "clip": "W5B_OpenUmbrella",
+        "closeAction": "收拢遮阳伞",
+        "openedNote": "八瓣伞面和骨架同步从伞杆展开。",
+        "closedNote": "遮阳伞回到收拢停放位。",
+        "mode": "toggle"
+      },
+      "linkedMeshes": [
+        "W5B_UmbrellaPanel0",
+        "W5B_UmbrellaPanel1",
+        "W5B_UmbrellaPanel2",
+        "W5B_UmbrellaPanel3",
+        "W5B_UmbrellaPanel4",
+        "W5B_UmbrellaPanel5",
+        "W5B_UmbrellaPanel6",
+        "W5B_UmbrellaPanel7"
+      ],
+      "originalAction": "展开遮阳伞"
+    }
+  ],
+  "continuousOnly": "mountTransitB5Night(root).update(night),sheltered(x,z),dispose()"
+}

@@ -174,6 +174,7 @@ Just then a plump White Penguin in a black suit darted over. "Don't be afraid! G
       {
         title: 'Chapter 3: Warm Comfort',
         image: '/fox-penguin-ch03.png',
+        images: ['/fox-penguin.jpg'],
         content: `The wet Red Fox was cold and sad. She hung her head: "Sob… I'm usually the smartest, why was I tricked today? How embarrassing…"
 
 The kind Penguin patted Fox's back gently, like a big hug, and said: "It's all right, my friend Fox. Everyone has accidents sometimes. The important thing is that you're safe!" Fox felt warm inside.

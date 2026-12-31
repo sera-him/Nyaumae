@@ -109,7 +109,11 @@ const loadSiteModel = () => page.evaluate(async (model) => {
   const stages = [];
   const started = performance.now();
   const loaded = await site.loadSiteModel(model, (stage) => stages.push(stage));
-  const text = await loaded.generate('夏', { maxChars: 12, temperature: 0.7 });
+  // WG6-S01：这里必须用贪心解码（temperature ≤ 0.01 → argmax）。
+  // 之前写的是 0.7，`nyauGptRuntime.sample` 在该温度下走 Math.random 采样，
+  // 于是下面「刷新后结果一致」这条断言是在比较两次随机抽样 —— 只要两次抽样
+  // 不巧不同，冒烟就会误报失败，而缓存本身并没有问题。
+  const text = await loaded.generate('夏', { maxChars: 12, temperature: 0 });
   return { stages, ms: Math.round(performance.now() - started), sample: text, cache: await site.siteModelCacheInfo(model) };
 }, SINGLE_MODEL);
 
@@ -122,7 +126,7 @@ const secondLoad = await loadSiteModel();
 check('首次加载走网络取权重', firstRequests === 1, `请求 ${firstRequests} 次`);
 check('首次解析成功并出字', firstLoad.stages.includes('ready') && firstLoad.sample.length > 0, `${firstLoad.ms} ms`);
 check('刷新后不再请求权重文件', weightRequests.length === 0, `请求 ${weightRequests.length} 次`);
-check('刷新后照样出字且结果一致', secondLoad.sample === firstLoad.sample, `${secondLoad.ms} ms`);
+check('刷新后照样出字且结果一致（贪心解码，确定性）', secondLoad.sample === firstLoad.sample, `${secondLoad.ms} ms`);
 check('刷新后本机存储标记完整', secondLoad.cache?.complete === true && secondLoad.cache.cachedBytes === singleWeights.length);
 
 const splitUrls = [0, 1, 2].map((index) => `${ORIGIN}/split/part${index}`);

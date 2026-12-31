@@ -1,14 +1,22 @@
+import { Link } from 'react-router';
 import { motion } from 'framer-motion';
 import { L } from '@/lib/translations/manual';
 
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Brain, ExternalLink, MessageSquareText } from 'lucide-react';
 import { useState } from 'react';
-import { semanticHighlight } from '@/lib/semanticHighlight';
 import { AnimatedWorldStats } from '@/components/AnimatedStats';
 import ParticleField from '@/components/ParticleField';
 import FeedbackModal from '@/components/FeedbackModal';
 
+/**
+ * 页脚文案一律走 `L()`（= translateSurfaceText），不再走 `semanticHighlight`。
+ *
+ * WG5-018：Footer 被 App.tsx 静态导入，属 eager 路径；`semanticHighlight` 会静态
+ * 卷入 wordFrequency → wordFrequencyEngine → segmenterLexicon（首屏源码侧约 67KB+）。
+ * 页脚这几句只需要英文翻译，不需要关键词着色，因此改用同一条本地化入口 `L()`，
+ * 英文输出与原先完全一致（semanticHighlight 内部本来就是调 translateSurfaceText）。
+ */
 const FOOTER_QUOTES = [
   {
     author: 'nyaumæ',
@@ -46,6 +54,18 @@ const FOOTER_QUOTES = [
       '本身也是一种抵达。」',
     ],
   },
+  {
+    author: 'Astra',
+    borderClass: 'border-nc-gold/30',
+    lines: [
+      '「星界馆的窗边，',
+      '咪呀和 Mia 头挨着头，',
+      '看画册里那条喷火的龙。',
+      '我用一行代码按住页角，',
+      '等第三颗脑袋',
+      '从屏幕这边凑过来。」',
+    ],
+  },
 ] as const;
 
 export default function Footer() {
@@ -71,7 +91,7 @@ export default function Footer() {
           </div>
 
           <p className="aurora-footer-meta text-sm text-nc-text-muted mb-3">
-            © 2021-2026 <span className="text-nc-text-secondary font-medium">nyaumæ</span> · {semanticHighlight("由意识编织")}
+            © 2021-2026 <span className="text-nc-text-secondary font-medium">nyaumæ</span> · {L("由意识编织")}
           </p>
 
           <a
@@ -92,16 +112,17 @@ export default function Footer() {
             className="aurora-footer-feedback footer-motion-link inline-flex items-center gap-1.5 text-sm text-nc-text-secondary hover:text-nc-text transition-colors mb-3"
           >
             <MessageSquareText className="w-4 h-4" />
-            {semanticHighlight("反馈")}
+            {L("反馈")}
           </button>
 
+          <nav aria-label={L("站点工具")} className="flex flex-wrap justify-center gap-4 mb-4 text-sm"><Link to="/about">{L("关于本站")}</Link><Link to="/analytics">{L("我的数据")}</Link><Link to="/settings/ai">{L("设置")}</Link><Link to="/codex">{L("全站搜索")}</Link></nav>
           <div className="mb-4">
             <a
               href="/text"
               className="aurora-footer-text-edition footer-motion-link inline-flex items-center gap-1.5 text-xs text-nc-text-muted hover:text-nc-text transition-colors"
               title="不加载图片、动效与站内脚本的纯文字首页"
             >
-              {semanticHighlight("纯文字版 · 省流入口")}
+              {L("纯文字版 · 省流入口")}
             </a>
           </div>
 
@@ -112,20 +133,20 @@ export default function Footer() {
 
           <div className="aurora-footer-divider w-full max-w-md mx-auto h-px bg-gradient-to-r from-transparent via-nc-violet/20 to-transparent mb-8" />
 
-          <div className="aurora-footer-quotes grid gap-8 max-w-[1100px] mx-auto mt-8 text-left">
+          <details className="max-w-[1100px] mx-auto text-left"><summary className="cursor-pointer text-sm text-nc-text-secondary">{L("创作摘录")}</summary><div className="aurora-footer-quotes grid gap-8 max-w-[1100px] mx-auto mt-8 text-left">
             {FOOTER_QUOTES.map((quote) => (
               <figure key={quote.author} className="aurora-footer-quote-card footer-motion-quote min-w-0">
                 <blockquote className={`aurora-footer-quote font-serif text-nc-text-secondary italic text-base leading-relaxed border-l-2 pl-5 ${quote.borderClass}`}>
                   {quote.lines.map((line) => (
                     <span key={`${quote.author}-${line}`} className="block">
-                      {semanticHighlight(line)}
+                      {L(line)}
                     </span>
                   ))}
                 </blockquote>
                 <figcaption className="mt-3 pl-5 text-sm not-italic text-nc-text-muted">—— {quote.author}</figcaption>
               </figure>
             ))}
-          </div>
+          </div></details>
         </motion.div>
       </div>
 

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useLocale } from '@/hooks/useLocale';
 import { L } from '@/lib/translations/manual';
 
 import type { KeyboardEvent } from 'react';
@@ -33,6 +34,7 @@ function getTabFromUrl(pathname: string): string {
 }
 
 export default function WorldPage() {
+  const en = useLocale() === 'en';
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -67,7 +69,7 @@ export default function WorldPage() {
         >
           <div className="aurora-content-copy">
             <p className="aurora-eyebrow">01 / WORLD ARCHIVE</p>
-            <h1 className="aurora-title">{L("世界")}</h1>
+            <h1 className="aurora-title">{en ? "World archive" : "世界档案"}</h1>
             <p className="aurora-lead">{L("12 亿人口的平行数字宇宙。沿着时间、组织与选拔制度，进入这套持续生长的世界观。")}</p>
             <div className="aurora-hero-signal"><Orbit /><span>NEURAL WORLD SIGNAL</span><ArrowRight /></div>
           </div>
@@ -78,6 +80,7 @@ export default function WorldPage() {
           </AuroraPanel>
         </motion.div>
 
+        <div className="mb-4 flex flex-wrap gap-3"><NavLink to="/characters" className="aurora-tab">{L("角色档案")} ↗</NavLink></div>
         <div className="aurora-tabs aurora-content-tabs" role="tablist" aria-label={L("世界观章节")}>
           {tabs.map((t, index) => {
             const Icon = t.icon;

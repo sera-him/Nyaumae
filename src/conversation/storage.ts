@@ -12,6 +12,7 @@ import type {
   PromptDefinition,
 } from './types.ts';
 import { createId, nowIso } from './utils.ts';
+import { mergeConversationStates } from './mergeState.ts';
 import {
   readJsonStorage,
   removeStorageValue,
@@ -31,9 +32,14 @@ export interface ConversationState {
   levelEvents: LevelEvent[];
   levelProfiles: LevelProfile[];
   prompts: PromptDefinition[];
-  /** Last local mutation time; drives last-write-wins cloud sync. */
+  // Optional v1 metadata contains IDs only, never deleted message bodies.
+  purgedConversationIds?: string[];
+  removedMessageIds?: string[];
+  clearedAt?: string;
   updatedAt: string;
 }
+
+export const UNCHANGED_AT = new Date(0).toISOString();
 
 const EMPTY_STATE: ConversationState = {
   schemaVersion: SCHEMA_VERSION,
@@ -43,7 +49,7 @@ const EMPTY_STATE: ConversationState = {
   levelEvents: [],
   levelProfiles: [],
   prompts: [],
-  updatedAt: nowIso(),
+  updatedAt: UNCHANGED_AT,
 };
 
 const DEFAULT_AI_CONFIG: AiConfig = {
@@ -62,7 +68,7 @@ const DEFAULT_AI_CONFIG: AiConfig = {
   semanticSearch: false,
   embeddingModel: '',
   embeddingBaseUrl: '',
-  updatedAt: nowIso(),
+  updatedAt: UNCHANGED_AT,
 };
 
 function clone<T>(value: T): T {
@@ -81,7 +87,10 @@ function isConversationStateShape(value: unknown): value is ConversationState {
     && Array.isArray(value.memories)
     && Array.isArray(value.levelEvents)
     && Array.isArray(value.levelProfiles)
-    && Array.isArray(value.prompts);
+    && Array.isArray(value.prompts)
+    && [value.purgedConversationIds, value.removedMessageIds].every(ids =>
+      ids === undefined || (Array.isArray(ids) && ids.every(id => typeof id === 'string' && id)))
+    && (value.clearedAt === undefined || (typeof value.clearedAt === 'string' && Number.isFinite(Date.parse(value.clearedAt))));
 }
 
 function readState(): ConversationState {
@@ -196,40 +205,25 @@ function normalizeMemory(memory: MemoryRecord): MemoryRecord {
   };
 }
 
-/** Union by id; on conflict keep the record with the newer timestamp. Local-only entries survive. */
-function mergeById<T extends { id: string }>(
-  local: T[],
-  remote: T[],
-  timestamp: (item: T) => string,
-): T[] {
-  const map = new Map<string, T>();
-  for (const item of local) map.set(item.id, item);
-  for (const item of remote) {
-    const existing = map.get(item.id);
-    if (!existing || compareIso(timestamp(item), timestamp(existing)) >= 0) {
-      map.set(item.id, item);
-    }
-  }
-  return Array.from(map.values());
-}
-
-function mergeLevelProfiles(local: LevelProfile[], remote: LevelProfile[]): LevelProfile[] {
-  const map = new Map<string, LevelProfile>();
-  for (const item of local) map.set(item.userId, item);
-  for (const item of remote) {
-    const existing = map.get(item.userId);
-    if (!existing || compareIso(item.updatedAt, existing.updatedAt) >= 0) {
-      map.set(item.userId, item);
-    }
-  }
-  return Array.from(map.values());
+// A corrupt or future remote value must never be silently replaced with an
+// empty local fallback. Validate identities before hydration can invent IDs.
+function validSyncState(value: unknown): value is ConversationState {
+  if (!isConversationStateShape(value) || !Number.isFinite(Date.parse(value.updatedAt))) return false;
+  const hasId = (item: unknown) => isRecord(item) && Boolean(isoString(item.id));
+  return value.conversations.every(hasId)
+    && value.messages.every(m => hasId(m) && Boolean(isoString(m.conversationId)))
+    && value.memories.every(hasId)
+    && value.levelEvents.every(e => hasId(e) && isRecord(e.metadata) && Number.isFinite(e.points))
+    && value.levelProfiles.every(p => isRecord(p) && Boolean(isoString(p.userId)) && Number.isFinite(p.interactionPoints)
+      && Array.isArray(p.unlockedFeatures) && Array.isArray(p.unlockedStoryNodes))
+    && value.prompts.every(p => hasId(p) && Number.isInteger(p.version));
 }
 
 export class ConversationRepository {
   private state: ConversationState;
-  private readonly listeners = new Set<(state: ConversationState) => void>();
+  private readonly listeners = new Set<(state: ConversationState, fromSync: boolean) => void>();
   private persisted = true;
-  private aiConfigPersisted = true;
+  private pendingAiConfig?: AiConfig;
 
   constructor() {
     this.state = this.hydrate(readState());
@@ -250,8 +244,14 @@ export class ConversationRepository {
 
   /** STORE-003: react to an external tab rewriting the conversation state key. */
   private readonly handleExternalStorage = (event: StorageEvent): void => {
-    if (event.key !== STORAGE_KEY) return;
     if (event.storageArea !== window.localStorage) return;
+    if (event.key === AI_CONFIG_KEY || event.key === null) {
+      // A different tab can remove the key even after a failed local write.
+      if (event.newValue === null) this.pendingAiConfig = undefined;
+      this.notifyAiConfig(this.getAiConfig(), true);
+      return;
+    }
+    if (event.key !== STORAGE_KEY) return;
     const remote = this.hydrate(readState());
     this.mergeExternalState(remote);
   };
@@ -262,35 +262,22 @@ export class ConversationRepository {
    * remote snapshot never replaces the in-memory state wholesale.
    */
   private mergeExternalState(remote: ConversationState): void {
-    const timestamp = (item: { updatedAt?: string; createdAt?: string }): string =>
-      isoString(item.updatedAt) || isoString(item.createdAt);
-    this.state = {
-      schemaVersion: SCHEMA_VERSION,
-      conversations: mergeById(this.state.conversations, remote.conversations, timestamp),
-      messages: mergeById(this.state.messages, remote.messages, timestamp),
-      memories: mergeById(this.state.memories, remote.memories, timestamp),
-      levelEvents: mergeById(this.state.levelEvents, remote.levelEvents, timestamp),
-      levelProfiles: mergeLevelProfiles(this.state.levelProfiles, remote.levelProfiles),
-      prompts: mergeById(this.state.prompts, remote.prompts, timestamp),
-      updatedAt: compareIso(this.state.updatedAt, remote.updatedAt) >= 0
-        ? this.state.updatedAt
-        : remote.updatedAt,
-    };
+    this.state = mergeConversationStates(this.state, remote);
     // Notify subscribers, but do NOT commit back: the external change already
     // reached disk, and writing back would trigger a cross-tab write loop.
     this.notifyListeners();
   }
 
   /** Change feed for the cloud-sync bridge; listeners must not mutate state. */
-  subscribe(listener: (state: ConversationState) => void): () => void {
+  subscribe(listener: (state: ConversationState, fromSync: boolean) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
   }
 
-  private notifyListeners(): void {
+  private notifyListeners(fromSync = false): void {
     for (const listener of this.listeners) {
       try {
-        listener(clone(this.state));
+        listener(clone(this.state), fromSync);
       } catch {
         /* a broken listener must not break persistence */
       }
@@ -314,7 +301,17 @@ export class ConversationRepository {
 
   /** Whether the last AI-config save reached persistent storage (STORE-004). */
   isAiConfigPersisted(): boolean {
-    return this.aiConfigPersisted;
+    return !this.pendingAiConfig;
+  }
+
+  // Retry failed browser writes without changing timestamps or scheduling a
+  // second upload. A successful network request does not imply local durability.
+  retryLocalWrites(): boolean {
+    if (!this.persisted) this.persisted = writeState(this.state).persisted;
+    if (this.pendingAiConfig && writeJsonStorage(AI_CONFIG_KEY, this.pendingAiConfig).persisted) {
+      this.pendingAiConfig = undefined;
+    }
+    return this.persisted && !this.pendingAiConfig;
   }
 
   /** Cloud-sync entry points. */
@@ -326,7 +323,19 @@ export class ConversationRepository {
     return this.state.updatedAt;
   }
 
-  /** Replace local state with a pulled remote snapshot (last-write-wins). */
+  /** Reconcile with the current live state, including edits made while GET was pending. */
+  mergeStateFromSync(remote: ConversationState): ConversationState {
+    if (!validSyncState(remote)) throw new Error('云端对话格式不兼容，已停止写入。');
+    const next = mergeConversationStates(this.state, this.hydrate(remote));
+    if (JSON.stringify(next) !== JSON.stringify(this.state)) {
+      this.state = next;
+      this.persisted = writeState(this.state).persisted;
+      this.notifyListeners(true);
+    }
+    return this.getStateSnapshot();
+  }
+
+  /** Explicit replacement for restores. Automatic sync always merges. */
   replaceStateFromSync(remote: ConversationState): boolean {
     if (!isConversationStateShape(remote)) return false;
     this.state = this.hydrate(remote);
@@ -385,6 +394,18 @@ export class ConversationRepository {
     return clone(next);
   }
 
+  private discardMessages(matches: (message: Message, index: number) => boolean): boolean {
+    const removed: string[] = [];
+    this.state.messages = this.state.messages.filter((message, index) => {
+      if (!matches(message, index)) return true;
+      removed.push(message.id);
+      return false;
+    });
+    if (!removed.length) return false;
+    this.state.removedMessageIds = [...new Set([...(this.state.removedMessageIds ?? []), ...removed])];
+    return true;
+  }
+
   softDeleteConversation(id: string): boolean {
     const conversation = this.state.conversations.find((item) => item.id === id && !item.isDeleted);
     if (!conversation) return false;
@@ -392,7 +413,7 @@ export class ConversationRepository {
     conversation.updatedAt = nowIso();
     // STORE-005: cascade cleanup so the deleted conversation's messages and
     // conversation-scoped memories do not linger in the main arrays.
-    this.state.messages = this.state.messages.filter((message) => message.conversationId !== id);
+    this.discardMessages(message => message.conversationId === id);
     this.state.memories = this.state.memories.map((memory) => (
       memory.scope === 'conversation' && memory.sourceId === id
         ? { ...memory, isDeleted: true, updatedAt: nowIso() }
@@ -419,6 +440,7 @@ export class ConversationRepository {
     const index = this.state.conversations.findIndex((item) => item.id === id);
     if (index < 0) return false;
     this.state.conversations.splice(index, 1);
+    this.state.purgedConversationIds = [...(this.state.purgedConversationIds ?? []), id];
     this.state.messages = this.state.messages.filter((message) => message.conversationId !== id);
     this.state.memories = this.state.memories.filter(
       (memory) => !(memory.scope === 'conversation' && memory.sourceId === id),
@@ -465,9 +487,7 @@ export class ConversationRepository {
   }
 
   removeMessage(id: string): boolean {
-    const before = this.state.messages.length;
-    this.state.messages = this.state.messages.filter((message) => message.id !== id);
-    if (this.state.messages.length === before) return false;
+    if (!this.discardMessages(message => message.id === id)) return false;
     this.commit();
     return true;
   }
@@ -475,12 +495,12 @@ export class ConversationRepository {
   removeMessagesAfter(conversationId: string, messageId: string): void {
     const index = this.state.messages.findIndex((message) => message.id === messageId && message.conversationId === conversationId);
     if (index < 0) return;
-    this.state.messages = this.state.messages.filter((message, messageIndex) => message.conversationId !== conversationId || messageIndex <= index);
+    this.discardMessages((message, messageIndex) => message.conversationId === conversationId && messageIndex > index);
     this.commit();
   }
 
   clearConversationMessages(conversationId: string): void {
-    this.state.messages = this.state.messages.filter((message) => message.conversationId !== conversationId);
+    this.discardMessages(message => message.conversationId === conversationId);
     const conversation = this.state.conversations.find((item) => item.id === conversationId);
     if (conversation) {
       conversation.summary = undefined;
@@ -548,7 +568,9 @@ export class ConversationRepository {
   }
 
   saveLevelEvent(event: LevelEvent): LevelEvent {
-    this.state.levelEvents.push(clone(event));
+    const index = this.state.levelEvents.findIndex(item => item.id === event.id);
+    if (index < 0) this.state.levelEvents.push(clone(event));
+    else this.state.levelEvents[index] = clone(event);
     this.commit();
     return clone(event);
   }
@@ -566,13 +588,17 @@ export class ConversationRepository {
   }
 
   getAiConfig(): AiConfig {
+    if (this.pendingAiConfig) return clone(this.pendingAiConfig);
     const stored = readJsonStorage<Partial<AiConfig>>(AI_CONFIG_KEY, {});
+    // When localStorage is accessible but the key has disappeared, the
+    // generic memory cache may still contain a key cleared by another tab.
+    if (stored.status === 'memory-fallback' && !stored.issue) return clone(DEFAULT_AI_CONFIG);
     return { ...clone(DEFAULT_AI_CONFIG), ...stored.value };
   }
 
-  private readonly aiConfigListeners = new Set<(config: AiConfig) => void>();
+  private readonly aiConfigListeners = new Set<(config: AiConfig, fromSync: boolean) => void>();
 
-  subscribeAiConfig(listener: (config: AiConfig) => void): () => void {
+  subscribeAiConfig(listener: (config: AiConfig, fromSync: boolean) => void): () => void {
     this.aiConfigListeners.add(listener);
     return () => this.aiConfigListeners.delete(listener);
   }
@@ -583,26 +609,40 @@ export class ConversationRepository {
   // single dedicated key, `clearAiConfig()` is the one-click wipe, and the
   // settings UI must disclose that the key is kept in plaintext on this browser.
   saveAiConfig(config: AiConfig): AiConfig {
-    const next = { ...clone(config), updatedAt: nowIso() };
+    return this.persistAiConfig({ ...clone(config), updatedAt: nowIso() });
+  }
+
+  saveAiConfigFromSync(config: AiConfig): AiConfig {
+    return this.persistAiConfig(clone(config), true);
+  }
+
+  private persistAiConfig(next: AiConfig, fromSync = false): AiConfig {
     const result = writeJsonStorage(AI_CONFIG_KEY, next);
-    this.aiConfigPersisted = result.persisted;
+    // Only keep an unsaved browser edit when storage actually failed. A
+    // server-side render has no per-user browser storage, so the shared
+    // repository must never start caching that request's credentials.
+    this.pendingAiConfig = !result.persisted && result.issue ? next : undefined;
+    this.notifyAiConfig(next, fromSync);
+    return clone(next);
+  }
+
+  private notifyAiConfig(next: AiConfig, fromSync: boolean): void {
     for (const listener of this.aiConfigListeners) {
       try {
-        listener(clone(next));
+        listener(clone(next), fromSync);
       } catch {
         /* listener failures must not break persistence */
       }
     }
-    return clone(next);
   }
 
   clearAiConfig(): void {
     removeStorageValue(AI_CONFIG_KEY);
-    this.aiConfigPersisted = true;
+    this.pendingAiConfig = undefined;
   }
 
   clearAllConversationData(): void {
-    this.state = clone(EMPTY_STATE);
+    this.state = { ...clone(EMPTY_STATE), clearedAt: nowIso() };
     this.commit();
   }
 }

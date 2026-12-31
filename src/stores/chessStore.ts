@@ -5,9 +5,9 @@
 import { create } from 'zustand';
 import type { Position, Piece, PieceType, CheeseType, GameState, Player, Move, CellContent, EditOp } from '../game/chess/types';
 import { createInitialState } from '../game/chess/board';
-import { getLegalMoves, executeMove, undoMove, executeAntennaPush } from '../game/chess/engine';
+import { getLegalMoves, executeMove, undoMove, executeAntennaPush, isCheck } from '../game/chess/engine';
 import { getPiece, inBounds, isEmpty, pieceKey } from '../game/chess/board';
-import { pawnMustPromote, elephantMustPromote, skeletonMustPromote, antiSkeletonMustPromote, canDecrypt, getAntennaPushTargets, getWhaleZones, canSynthesizeStarship } from '../game/chess/rules';
+import { pawnMustPromote, elephantMustPromote, skeletonMustPromote, antiSkeletonMustPromote, canDecrypt, isAntennaJump, getAntennaPushTargets, getWhaleZones, canSynthesizeStarship } from '../game/chess/rules';
 import { PAWN_PROMOTIONS, ELEPHANT_PROMOTIONS } from '../game/chess/rules';
 import { getPreset } from '../game/chess/clockPresets';
 import { applyEditOps } from '../game/chess/editor';
@@ -120,6 +120,7 @@ const BOUNTY_NEXT_REWARD: Record<number, number> = {
 };
 
 function applyClockAfterMove(newState: GameState, oldState: GameState): GameState {
+  if (newState === oldState || newState.moveCount !== oldState.moveCount + 1) return newState;
   const preset = getPreset(oldState.clockConfigId ?? -1);
   if (!preset) return newState;
   if (oldState.phase !== 'playing') return newState; // 游戏已结束则不处理
@@ -588,20 +589,17 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
       return;
     }
 
-    const dr = to.row - selectedPos.row;
-    const dc = to.col - selectedPos.col;
-    const isJumpMove = (Math.abs(dr) === 2 && Math.abs(dc) === 1) || (dr === 0 && Math.abs(dc) === 2);
-
     const move: Move = { from: selectedPos, to };
-    const wasJump = isJumpMove;
+    const wasJump = isAntennaJump(selectedPos, to);
     const movedType = piece.type;
     const mover = piece.owner;
     const newState = executeMoveWithClock(gameState, move);
 
     // 只有「本次跳跃移动的那枚天线」触发丢子；其他棋子走子、天线平移均不触发。
     // 丢子是免费附加行动，不二次消耗回合。
-    if (movedType === 'A' && wasJump && getPiece(newState.board, to)?.type === 'A') {
-      const pushTargets = getAntennaPushTargets(newState.board, to, newState.poison);
+    if (newState.phase === 'playing' && movedType === 'A' && wasJump && getPiece(newState.board, to)?.type === 'A') {
+      const pushTargets = getAntennaPushTargets(newState.board, to, newState.poison)
+        .filter(target => executeAntennaPush(newState, to, target.from, target.to, 'search'));
       if (pushTargets.length > 0) {
         set({
           gameState: newState,
@@ -622,16 +620,24 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
 
   // AI 走子：AI 已经完成升变选择，这里不再弹窗。
   applyAiMove: (move: Move) => {
-    const { gameState } = get();
-    if (gameState.phase !== 'playing') return;
+    const { gameState, sessionPaused, antennaPushMode, editMode, recordOpen } = get();
+    if (gameState.phase !== 'playing' || sessionPaused || antennaPushMode || editMode || recordOpen) return;
     const piece = getPiece(gameState.board, move.from);
-    if (!piece || piece.owner !== gameState.currentPlayer) return;
+    if (!piece) return;
 
     const needsPromotion = pawnMustPromote(piece, move.to) || elephantMustPromote(piece, move.to);
     const nextMove: Move = needsPromotion && !move.promoteTo
       ? { ...move, promoteTo: 'Q' }
       : move;
-    const newState = executeMoveWithClock(gameState, nextMove);
+    const { throwAfterJump, ...primary } = nextMove;
+    const checked = applyCommand(gameState, { kind: 'move', move: primary });
+    if (!checked.ok) return;
+    // 先按跳跃落点结算加时和时间币，再执行免费丢子。两个动作各有一条可撤销的棋谱。
+    const timed = applyClockAfterMove(checked.state, gameState);
+    const newState = throwAfterJump
+      ? executeAntennaPush(timed, primary.to, throwAfterJump.from, throwAfterJump.to)
+      : timed;
+    if (!newState || (throwAfterJump && isCheck(newState.board, gameState.currentPlayer, newState.poison))) return;
     set({
       gameState: newState,
       selectedPos: null,
@@ -807,7 +813,7 @@ export const useChessStore = create<ChessStoreState>((set, get) => ({
     if (!next) return;
 
     set({
-      gameState: applyClockAfterMove(next, gameState),
+      gameState: next,
       antennaPushMode: false,
       antennaPushTargets: [],
       antennaPushPlayer: null,

@@ -1,0 +1,11 @@
+{
+  "package": "onnxruntime-web",
+  "version": "1.20.1",
+  "source": "npm registry tarball onnxruntime-web-1.20.1.tgz (shasum 71dc4495bb75cdd56a9dc981cf27723a599189f7)",
+  "files": {
+    "ort.min.js": "be6e560b64c03c99252eedc0e1989e9e51e44d9f191e7655c9bf011bf9f576c8",
+    "ort-wasm-simd-threaded.mjs": "745eb7c0ce6f18a6aa521971b2877babc7ffb27eecb58ab3bc6e5ef4692672e8",
+    "ort-wasm-simd-threaded.wasm": "207d02be4591c156b0a98f024f3d58005b5b04c92274d759fb390338c63559ea",
+    "ort-wasm-simd-threaded.jsep.wasm": "185b0861a6cd6cbdfb057289338090436483cc59e10a7bc83bd167b15531a51b"
+  }
+}

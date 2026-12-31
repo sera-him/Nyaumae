@@ -1,12 +1,14 @@
+import NewReaderGuide from '@/components/NewReaderGuide';
 import { motion } from 'framer-motion';
 import { L } from '@/lib/translations/manual';
 import { getLocale } from '@/lib/i18n';
 
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { stories as storiesZh } from '@/data/stories';
 import { storiesEn } from '@/data/stories.en';
-import { Link } from 'react-router';
+import { Link, Navigate, useLocation } from 'react-router';
+import { getStoryArchiveAnchor } from '@/lib/routeManifest';
 import { ArrowRight, BookOpen, Shuffle } from 'lucide-react';
 import SmartImage from '@/components/SmartImage';
 import RotatingImage from '@/components/RotatingImage';
@@ -14,8 +16,6 @@ import '../styles/stories-index.css'
 import { getLatestReadingProgress, getReadingProgressMap } from '@/lib/readingState';
 import { getStoryCovers } from '@/data/storyCovers';
 import { StoryCardDetails } from '@/components/StoryGuide';
-
-const ExtraStories = lazy(() => import('@/sections/ExtraStories'));
 
 /** 短篇与碎片里最近收录的作品；锚点指向 ExtraStories 里的文章卡片。
  *  《免费自助餐的秘密》与《仿生人伴侣 购前须知》是同一篇的上下两段，合并为一条；
@@ -27,29 +27,8 @@ const LATEST_EXTRA_STORIES = [
   { id: 'extra-app-store-nyau-mae', title: '《App Store 今日推荐 · Nyau mæ》' },
 ];
 
-function getStoryThemeClass(storyId: string): string {
-  const map: Record<string, string> = {
-    'mia-world': 'story-card-mia',
-    'fox-penguin': 'story-card-ocean',
-    'zhenhai-refining': 'story-card-zhenhai',
-    'agi-land': 'story-card-agi',
-    'little-girl-in-giant-country': 'story-card-giant',
-  };
-  return map[storyId] || '';
-}
-
-function getStoryDotColor(storyId: string): string {
-  const map: Record<string, string> = {
-    'mia-world': '#b9a0ff',
-    'fox-penguin': '#56e8dc',
-    'zhenhai-refining': '#d59a55',
-    'agi-land': '#e9bf72',
-    'little-girl-in-giant-country': '#93c9ff',
-  };
-  return map[storyId] || '#ff8fc7';
-}
-
 export default function StoriesPage() {
+  const location = useLocation();
   const { ref, isVisible } = useScrollReveal();
   const _en = getLocale() === 'en';
   const stories = _en ? storiesEn : storiesZh;
@@ -64,6 +43,9 @@ export default function StoriesPage() {
     return { story, chapter, href: `/stories/${story.id}/chapters/${chapter}` };
   });
 
+  const archiveAnchor = getStoryArchiveAnchor(location.hash);
+  if (archiveAnchor) return <Navigate replace to={{ pathname: '/miia/poems', search: location.search, hash: '#'+archiveAnchor }} />;
+
   return (
     <div className="aurora-ui aurora-generic-page stories-aurora-page" data-aurora-accent="stories">
       <section className="aurora-generic-inner">
@@ -75,7 +57,7 @@ export default function StoriesPage() {
             className="aurora-simple-hero"
           >
             <p className="aurora-eyebrow">03 / STORY DIRECTORY</p>
-            <h1 className="aurora-title">{L("故事章节")}</h1>
+            <h1 className="aurora-title">{_en ? "Reading" : "阅读中心"}</h1>
             <p className="aurora-lead">
               {stories.length} {L("部作品，等待神经连接\n            ")}</p>
           </motion.div>
@@ -88,6 +70,8 @@ export default function StoriesPage() {
             </Link>
           )}
 
+          <nav className="flex flex-wrap gap-3 mb-5" aria-label={_en ? "Miia’s independent space" : "咪呀独立空间"}><Link className="aurora-tab" to="/miia/world">{_en ? "Miia’s complete space" : "咪呀的完整空间"} ↗</Link></nav>
+          {!_en && <NewReaderGuide />}
           <h2 className="sr-only">{L("故事目录")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {stories.map((story, i) => {
@@ -102,11 +86,11 @@ export default function StoriesPage() {
               >
                 <Link
                   to={`/stories/${story.id}`}
-                  className={`story-aurora-card motion-signal-card group ${getStoryThemeClass(story.id)}`}
+                  className={`story-aurora-card motion-signal-card group ${story.themeClass ?? ''}`}
                   data-motion-interactive="true"
                 >
-                  <div className={`story-motion-cover relative overflow-hidden bg-nc-bg ${story.id === 'fox-penguin' ? 'aspect-[4/5]' : 'aspect-video'}`}>
-                    {story.id === 'fox-penguin' && (
+                  <div className={`story-motion-cover relative overflow-hidden bg-nc-bg ${story.portrait ? 'aspect-[4/5]' : 'aspect-video'}`}>
+                    {story.portrait && (
                       <span className="sr-only">{L("红狐狸与白企鹅并肩坐在海边，望着肥皂泡映出的彩虹")}</span>
                     )}
                     {covers.length > 1 ? (
@@ -139,7 +123,7 @@ export default function StoriesPage() {
                   {!_en && <StoryCardDetails storyId={story.id} />}
                   <div className="story-card-footer p-4 flex items-center justify-between gap-3">
                     <span className="flex items-center text-xs text-nc-text-muted shrink-0">
-                      <span className="story-theme-dot" style={{ backgroundColor: getStoryDotColor(story.id) }} />
+                      <span className="story-theme-dot" style={{ backgroundColor: story.dotColor ?? '#ff8fc7' }} />
                       {story.chapterCount ?? story.chapters.length} {L("章节\n                    ")}</span>
                     {progressMap[story.id] && (
                       <span className="story-card-progress" title={L(`读到：${progressMap[story.id].chapterTitle}`)}>
@@ -158,7 +142,7 @@ export default function StoriesPage() {
             <div className="aurora-simple-hero">
               <p className="aurora-eyebrow">04 / SHORT STORIES &amp; FRAGMENTS</p>
               <h2 id="stories-fragments-title" className="aurora-title">{L("短篇与碎片")}</h2>
-              <p className="aurora-lead">{L("短篇故事、童话、梦境记录与诗歌碎片，同样收录在咪呀的诗歌碎片里。")}</p>
+              <p className="aurora-lead">{_en ? "Browse selected short works below. Their complete texts live once in Miia’s own literary archive." : "这里是短篇精选入口；短篇、童话、梦境与诗文完整原文统一收录在咪呀的专属档案。"}</p>
             </div>
             <div className="mb-8 flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-rose-400/30 bg-rose-400/10 px-3 py-1 text-xs font-semibold tracking-wider text-rose-300">{L("最新收录")}</span>
@@ -172,9 +156,7 @@ export default function StoriesPage() {
                 </Link>
               ))}
             </div>
-            <Suspense fallback={<div className="py-10 text-center text-sm text-nc-text-muted">{L("正在加载短篇与碎片…")}</div>}>
-              <ExtraStories />
-            </Suspense>
+            <Link to="/miia/poems" className="aurora-tab inline-flex items-center gap-2">{_en ? "Open the complete short works & literary archive" : "进入咪呀完整短篇与诗文档案"} <ArrowRight size={16}/></Link>
           </section>
 
           <div className="stories-footer-band">

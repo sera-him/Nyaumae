@@ -1274,8 +1274,8 @@ You state a wish
 → Simulate each person's judgment
 → Calculate global support and uncertainty
 → Is support > 50% + 10σ?
-　├─ No: reject the proposal → revise the wish → review again
-　└─ Yes: execute the proposal
+\u3000├─ No: reject the proposal → revise the wish → review again
+\u3000└─ Yes: execute the proposal
 
 V. Constitutional rules still undetermined
 
@@ -1411,3 +1411,14 @@ export const nyaumaeLawNoteEn = `Age of majority: 14, aligned with the end of ni
 Civil capacity: under 6 = a person with no civil capacity; from 6 = a person with limited civil capacity; from 14 = a person with full civil capacity
 Age of criminal responsibility: three tiers: victim completely without fault → liable from 6; victim negligent (e.g. walking into someone) → liable from 10; victim with active fault (e.g. insulting someone) → liable from 14
 Child labour rule: cannot work while in junior or senior high school; from 14 may apply for a student loan`;
+
+/** Rule on Generosity at Others' Expense: exemption line = locality's total annual labour income × 200 ÷ its total population; below it the act is illegal and the actor may be taken away, otherwise not illegal but the target may still refuse. */
+export const spendOthersMoneyNoteEn = `《Rule on Generosity at Others' Expense》
+
+Article 1. Whenever anyone tries to be generous at another's expense, one must first examine how much money the target (the party at whose expense it is) has.
+
+Article 2. Let L be the locality of the target's household registration. Exemption line = L's total labour income for one year × 200 ÷ L's total population.
+
+Article 3. If the target's money is below the exemption line, the act of generosity at others' expense is directly deemed illegal, and the actor may be arrested and taken away.
+
+Article 4. If the target's money is not below the exemption line, the act is not illegal; but the target may still refuse.`;

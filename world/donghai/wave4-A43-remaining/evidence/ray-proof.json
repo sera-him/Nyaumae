@@ -1,0 +1,968 @@
+{
+  "oldExact": 650,
+  "across": 35,
+  "baseAssetUnchanged": true,
+  "newCount": 7,
+  "baseTargetCount": 130,
+  "combinedCandidateTargetCount": 164,
+  "transferReachable": true,
+  "fail": [],
+  "results": [
+    {
+      "id": "wg2a-0337",
+      "expected": "FreightApron_0187_0287_0487",
+      "aim": "wg2a-0337",
+      "comboAim": "wg2a-0337",
+      "walk": true,
+      "pitch": -1.0562545986154173,
+      "hits": [
+        {
+          "time": 0,
+          "base": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 0.6,
+          "base": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 1.8,
+          "base": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 3.2,
+          "base": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 8.7,
+          "base": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+            "at": [
+              -1.23548,
+              0.44018,
+              -2.10674
+            ],
+            "dist": 0,
+            "face": 1201,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wg2a-2540",
+      "expected": "Beacon2340",
+      "aim": "wg2a-2540",
+      "comboAim": "wg2a-2540",
+      "walk": true,
+      "pitch": 1.0551551005361952,
+      "hits": [
+        {
+          "time": 0,
+          "base": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 0.6,
+          "base": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 1.8,
+          "base": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 3.2,
+          "base": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 8.7,
+          "base": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2340_1/Beacon2340",
+            "at": [
+              1.70371,
+              3.17601,
+              -5.74988
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wg2a-2740",
+      "expected": "Beacon2490",
+      "aim": "wg2a-2740",
+      "comboAim": "wg2a-2740",
+      "walk": true,
+      "pitch": 0.8552467667647944,
+      "hits": [
+        {
+          "time": 0,
+          "base": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 0.6,
+          "base": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 1.8,
+          "base": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 3.2,
+          "base": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 8.7,
+          "base": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "Beacon2490_1/Beacon2490",
+            "at": [
+              1.98259,
+              2.49744,
+              8.36505
+            ],
+            "dist": 0,
+            "face": 766,
+            "mat": "Quay • Chipped enamel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wg2a-0883",
+      "expected": "PortA2_EmptyStack_0733",
+      "aim": "wg2a-0883",
+      "comboAim": "wg2a-0883",
+      "walk": true,
+      "pitch": -0.17576310331844686,
+      "hits": [
+        {
+          "time": 0,
+          "base": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 0.6,
+          "base": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 1.8,
+          "base": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 3.2,
+          "base": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          }
+        },
+        {
+          "time": 8.7,
+          "base": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          },
+          "combined": {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -11.57061,
+              1.29917,
+              5.97893
+            ],
+            "dist": 0.00001,
+            "face": 2890,
+            "mat": "Quay • Chipped enamel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wg2a-0938",
+      "expected": "PortA2_WaitingCanopy_0633",
+      "aim": "wg2a-0938",
+      "comboAim": "wg2a-0938",
+      "walk": true,
+      "pitch": -0.9676034341990822,
+      "hits": [
+        {
+          "time": 0,
+          "base": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          },
+          "combined": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          }
+        },
+        {
+          "time": 0.6,
+          "base": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          },
+          "combined": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          }
+        },
+        {
+          "time": 1.8,
+          "base": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          },
+          "combined": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          }
+        },
+        {
+          "time": 3.2,
+          "base": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          },
+          "combined": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          }
+        },
+        {
+          "time": 8.7,
+          "base": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          },
+          "combined": {
+            "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+            "at": [
+              -6.34077,
+              0.102,
+              11.21777
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Salt worn cement"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wg2a-0681",
+      "expected": "RailGantry_0037_0238",
+      "aim": "wg2a-0681",
+      "comboAim": "wg2a-0681",
+      "walk": true,
+      "pitch": 1.1858297437061769,
+      "hits": [
+        {
+          "time": 0,
+          "base": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 0.6,
+          "base": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 1.8,
+          "base": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 3.2,
+          "base": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 8.7,
+          "base": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+            "at": [
+              -9.65643,
+              10.91013,
+              -8.84999
+            ],
+            "dist": 0,
+            "face": 3545,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wg2a-0288",
+      "expected": "QuayTackleShop_2781",
+      "aim": "wg2a-0288",
+      "comboAim": "wg2a-0288",
+      "walk": true,
+      "pitch": -0.9175954771214911,
+      "hits": [
+        {
+          "time": 0,
+          "base": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 0.6,
+          "base": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 1.8,
+          "base": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 3.2,
+          "base": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        },
+        {
+          "time": 8.7,
+          "base": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          "combined": {
+            "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+            "at": [
+              -3.60199,
+              0.0725,
+              7.56169
+            ],
+            "dist": 0.00001,
+            "face": 2466,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        }
+      ]
+    }
+  ],
+  "hingeRepresentative": {
+    "obj": "PortA2_SalvagePlate_1983_2/PortA2_SalvagePlate_1983",
+    "at": [
+      -10.62516,
+      0.07771,
+      6.53139
+    ],
+    "dist": 0,
+    "face": 123,
+    "mat": "Quay • Patinated steel"
+  }
+}

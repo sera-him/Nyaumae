@@ -1,0 +1,259 @@
+{
+  "physical": {
+    "wg2a-0159": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际高约1.8m铁栅栏、尖顶、局部锈色、独立爬藤叶片，连续碰撞避免翻越。；未覆盖：铁漆剥落及局部扭曲是简化几何，非完全写实贴图。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0159_"
+    },
+    "wg2a-0212": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "墙根独立深色苔带、多层绿块与小草，非外侧杂草带重复。；未覆盖：未做烟蒂、返潮白墙完整纹理。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0212_"
+    },
+    "wg2a-0263": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "11块旧砖实体、混凝土与碎块，实际阻挡。；未覆盖：旧砖风化颜色简化，没有砖压痕微纹理。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0263_"
+    },
+    "wg2a-0313": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际外侧独立不齐草丛、裸斑、穗与落叶，合法从围墙端绕行。；未覆盖：未做灰尘贴图及复杂风动画。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0313_"
+    },
+    "wg2a-0106": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "4个真实U形架、两个私人自行车、独立轮胎/车锁环/车筐、底座；不可骑行。；未覆盖：磨亮与锈点用几何/颜色近似，未做真实泥尘与精确年代磨损。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0106_"
+    },
+    "wg2a-0362": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "与架上通勤车独立的旧车、锈色车架、车篮布袋、地面锈色片，静态不可骑。；未覆盖：未完全实现歪靠接触、干瘪轮胎/座裂微细节。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0362_"
+    },
+    "wg2a-0412": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "确实不同的三轮童车，三个轮、旧褪色座和布袋；不可骑。；未覆盖：未完全实现干瘪胎和长期歪倒状态。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0412_"
+    },
+    "wg2a-0462": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实破藤椅，多处缺藤条、旧腿/灰面，碰撞且不提供坐下动作。；未覆盖：不模拟松动腿力学，局部落叶与污痕简化。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0462_"
+    },
+    "wg2a-0507": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际磨损石坛沿连续座面；原生Focus.seat几何提案与朝南座向独立，物理座面射线通过。；未覆盖：正式生产E键坐下/起身尚待主机验；微细擦痕/土渍简化。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0507_"
+    },
+    "wg2a-0904": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "0507同一花坛内部但独立实物材质土面，实际板结土面片、湿色、碎叶石粒与灌木；分别有真实射线。；未覆盖：无完整烟蒂与动态水痕。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0904_"
+    },
+    "wg2a-0654": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "36块真实独立方砖步道；磨白色差、两拱砖、缝草和落叶，真实可步行。；未覆盖：未模拟砖松动或完整雨水微面材质。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0654_"
+    },
+    "wg2a-0854": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "路径两侧另有24个真实低边石，磨损颜色、部分真实圆边，独立表面。；未覆盖：个别缝沙与花坛连接细节简化。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0854_"
+    },
+    "wg2a-0954": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "与土面及石坛不同的黄褐枯草地，实际草叶、泥土地面与边缘石。；未覆盖：动态风、潮湿和杂物细节简化。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0954_"
+    },
+    "wg2a-1104": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立树池实际树干、树冠、翻土、落叶石粒、草与围石。；未覆盖：树种候选，非文本明确树种；烟蒂与湿痕微纹理简化。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_1104_"
+    },
+    "wg2a-1604": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实短柱围石组成小花台，独立盆栽土、草及侧面旧砖。；未覆盖：盆植品种/风化微纹理候选。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_1604_"
+    },
+    "wg2a-1654": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "区分花台的独立小石墩座，真圆柱磨边、旧叶与旁边旧砖；原文只有查看故不擅加座动作。；未覆盖：风化颗粒和座内残草细节简化。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_1654_"
+    },
+    "wg2b-0067": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实独立租房A2近似纸面，读取合租/单间/候选铺面、草图、电话待填；叠层新广告真实压角。；未覆盖：干湿纸变化简化；无真实电话号码、价格、联系功能。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-signage.json",
+      "sourceSHA256": "fcaa38c1bea6fb0d2c775e527fcc65c5885baec77e2af5301e2fe1327ef5871b",
+      "node": "W23C_wg2b_0067_"
+    },
+    "wg2b-0269": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实浅色安全海报、有简笔三角提示、安全卫生文字、固定图钉，可观察与阅读；不虚构地址。；未覆盖：候选排版，固定不揭；与商业海报分离。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-signage.json",
+      "sourceSHA256": "fcaa38c1bea6fb0d2c775e527fcc65c5885baec77e2af5301e2fe1327ef5871b",
+      "node": "W23C_wg2b_0269_"
+    },
+    "wg2b-0468": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实独立便民公告栏，实际双柱碰撞、分栏可读服务类别、电话待填及固定钉。；未覆盖：纸层主要通过板背与打印面实现；未制作真实联系方式或消息动态更新。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-signage.json",
+      "sourceSHA256": "fcaa38c1bea6fb0d2c775e527fcc65c5885baec77e2af5301e2fe1327ef5871b",
+      "node": "W23C_wg2b_0468_"
+    },
+    "wg2a-0108": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实外侧墙面独立旧广告胶纸撕痕，分散斑驳残纸块与卷边。；未覆盖：未制作可读办证/维修/疏通印章，不等于未做的楼道旧通知残层。",
+      "model": "community-wave5-v23.glb",
+      "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W23C_wg2a_0108_"
+    },
+    "wg2b-0006": {
+      "geometry": "new",
+      "partial": false,
+      "reason": "verified candidate, physical key attributes and view only; no driving/collection by design",
+      "model": "parking-repair-v23.glb",
+      "sha256": "4847f65c40d40a5b0eaafa704112e6622b740167f904e97938403492abb7d729",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2"
+    },
+    "wg2b-0029": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "verified candidate with real repair/tool cycle; partial source detail",
+      "model": "parking-repair-v23.glb",
+      "sha256": "4847f65c40d40a5b0eaafa704112e6622b740167f904e97938403492abb7d729",
+      "sourceFile": "public/local-scene/details/characters__characters-daily-behavior.json",
+      "sourceSHA256": "a2167cef06e1e7f0af616c35695767ba696b9d184c3f1683180cb308b34561e6"
+    }
+  },
+  "aliases": [
+    {
+      "sourceId": "wg2a-0754",
+      "primaryId": "wg2a-0654",
+      "reason": "同一实际步道砖缝、沙草与旧砖，不添加第二块同类地面；显式部分细节",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba"
+    },
+    {
+      "sourceId": "wg2a-1004",
+      "primaryId": "wg2a-0507",
+      "reason": "同一实际花坛磨损石沿，独立土面另有0904；不另外计同沿",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba"
+    },
+    {
+      "sourceId": "wg2a-1254",
+      "primaryId": "wg2a-0507",
+      "reason": "同一真实围石的片体磨圆/掉碴来源，避免重复锚点，部分细节",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba"
+    }
+  ],
+  "held": [
+    {
+      "id": "wg2a-0704",
+      "reason": "原要求返潮老砖墙及压顶等；本次确切对象为铁栅栏及局部混凝土基脚，不冒充独立老砖墙。"
+    },
+    {
+      "id": "wg2b-0120",
+      "reason": "原要求楼道内过期通知的新通知覆盖、钉孔与胶痕；本次0108是独立外墙撕广告，不把它错归为楼道旧通知。"
+    }
+  ],
+  "sourceNotes": "V23 original-source community 20 and parking 2 independently modeled candidates, 3 same-source relationships separate. Existing 7 original models/anchors in these two districts preserved; no invented canon address, no named character or extra full source detail."
+}

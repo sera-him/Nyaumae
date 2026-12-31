@@ -1,7 +1,7 @@
 import { ENTITIES, ZONES } from './atlas';
 import { WORLD_CONFIG } from './config';
 import { PHYSICS_CONFIG, PLAY_CONFIG } from './config';
-import type { Platform, Shard, ZoneId } from './types';
+import type { Platform, Shard, ZoneDefinition, ZoneId } from './types';
 
 /* ─── deterministic helpers ──────────────────────────────────────────────── */
 
@@ -41,6 +41,27 @@ function isClear(x: number, z: number, margin: number, platforms: Platform[]): b
   return true;
 }
 
+/**
+ * 道路平台落位：沿 spoke 先试原点位；不清则径向微调、再角度微摆，
+ * 选第一个避让实体 / 地标 / 既有平台的探点。全部不清时保留原点位作为
+ * 确定性兜底（不静默改坐标）。与离线验证脚本 probe 顺序一致。
+ */
+function placeRoadPlatform(zone: ZoneDefinition, distance: number, margin: number, platforms: Platform[]) {
+  const radial = [0, -6, 6, -10, 10];
+  const angular = [0, 0.09, -0.09, 0.18, -0.18];
+  for (const dDelta of radial) {
+    for (const aDelta of angular) {
+      const nextDistance = distance + dDelta;
+      if (nextDistance < 30) continue;
+      const angle = zone.angle + aDelta;
+      const x = Math.sin(angle) * nextDistance;
+      const z = -Math.cos(angle) * nextDistance;
+      if (isClear(x, z, margin, platforms)) return { x, z };
+    }
+  }
+  return { x: Math.sin(zone.angle) * distance, z: -Math.cos(zone.angle) * distance };
+}
+
 /* ─── platforms ──────────────────────────────────────────────────────────── */
 
 function buildPlatforms(): Platform[] {
@@ -51,11 +72,13 @@ function buildPlatforms(): Platform[] {
   for (const zone of ringed) {
     for (const [index, distance] of [46, 68].entries()) {
       const height = index === 0 ? 2.2 : 3.4;
+      const radius = 2.6;
+      const candidate = placeRoadPlatform(zone, distance, radius, platforms);
       platforms.push({
         id: `road-${zone.id}-${index}`,
-        x: Math.sin(zone.angle) * distance,
-        z: -Math.cos(zone.angle) * distance,
-        radius: 2.6,
+        x: candidate.x,
+        z: candidate.z,
+        radius,
         height,
         zone: zone.id,
       });

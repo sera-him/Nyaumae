@@ -1,0 +1,26 @@
+{
+  "sourceCombinedSHA256": "2ec929b67f839cfe7f2fc8c923746f67b6aca16dde173a11183b5ff713aba570",
+  "resultSHA256": "6e39991dadd89fd997189856d524659a57de1f16224ebec0bf290ae9f8d43456",
+  "nodeIndex": 131,
+  "node": "W4E2_GalleryFrame0",
+  "previousTranslation": [
+    -10.043999671936035,
+    1.7899999618530273,
+    0.13899999856948853
+  ],
+  "newTranslation": [
+    -7.263999671936036,
+    1.7899999618530273,
+    0.13899999856948853
+  ],
+  "delta": [
+    2.78,
+    0,
+    0
+  ],
+  "allOtherJSONUnchanged": true,
+  "originalBINExactSHA256": "0d45edddb1fac8ee9f497599f78ed781bb177fadd37fa0b1e75fbf998ef2c2ee",
+  "previousOriginalID": "wg2b-0459",
+  "newSourceID": "wg2b-0108",
+  "reason": "preserve exact prior real wayfinding sign; move one newly added art frame along same actual corridor wall, no old target or mesh changed"
+}

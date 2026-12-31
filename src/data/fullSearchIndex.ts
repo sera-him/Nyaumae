@@ -65,6 +65,7 @@ import {
   regulationNote, concentricCirclesNote,
   godOrSuperintelligenceNote, sixDistrictsNote, welfareDoubleStandardTestNote, taxRateMechanismV1Note,
   androidFirstPurchaseRightNote, regulationSupplementNote, nyaumaeLawNote,
+  spendOthersMoneyNote,
 } from './worldSettings';
 import {
   mysticSayingNote, mathCoupletNote, lightPunNote, rulesAndCatPoem, catgirlLexicon,
@@ -122,6 +123,7 @@ import {
   regulationNoteEn, concentricCirclesNoteEn,
   godOrSuperintelligenceNoteEn, sixDistrictsNoteEn, welfareDoubleStandardTestNoteEn, taxRateMechanismV1NoteEn,
   androidFirstPurchaseRightNoteEn, regulationSupplementNoteEn, nyaumaeLawNoteEn,
+  spendOthersMoneyNoteEn,
 } from './worldSettings.en';
 import {
   mysticSayingNoteEn, mathCoupletNoteEn, lightPunNoteEn, rulesAndCatPoemEn, catgirlLexiconEn,
@@ -334,10 +336,10 @@ add('extra-emoji-sequence-01', 'Emoji 序列（待释义）', emojiSequence01, '
 add('extra-high-rise-buffet', '高楼里的限时自助餐厅', highRiseBuffet, '故事', '#extra-stories');
 add('extra-dri-drum-narrative', '《千年之鼓》：DRI 教完整叙事与信仰演变', driDrumNarrative, '故事', '#extra-stories');
 add('extra-liki-handwriting', 'Liki 手绘符号与拟音草稿', likiHandwriting, '故事', '#extra-stories');
-add('extra-free-buffet-secret', '《免费自助餐的秘密》', freeBuffetSecret, '故事', '#extra-stories');
-add('extra-grandma-cat-dream', '梦见外婆家撸猫', grandmaCatDream, '故事', '#extra-stories');
-add('extra-rocket-launch-hallucination', '火箭发射是假的（幻觉）', rocketLaunchHallucination, '故事', '#extra-stories');
-add('extra-app-store-nyau-mae', '《App Store 今日推荐 · Nyau mæ》（虚构戏仿）', appStoreToday, '故事', '#extra-stories');
+add('extra-free-buffet-secret', '《免费自助餐的秘密》', freeBuffetSecret, '故事', '/miia/poems#extra-free-buffet-secret');
+add('extra-grandma-cat-dream', '梦见外婆家撸猫', grandmaCatDream, '故事', '/miia/poems#extra-grandma-cat-dream');
+add('extra-rocket-launch-hallucination', '火箭发射是假的（幻觉）', rocketLaunchHallucination, '故事', '/miia/poems#extra-rocket-launch-hallucination');
+add('extra-app-store-nyau-mae', '《App Store 今日推荐 · Nyau mæ》（虚构戏仿）', appStoreToday, '故事', '/miia/poems#extra-app-store-nyau-mae');
 
 for (const [index, entry] of organizations.entries()) add(`org_${index}`, entry.name, entry, '设定', '#organizations');
 for (const [index, entry] of zhihuaClasses.entries()) add(`class_${index}`, entry.name, entry, '设定', '#organizations');
@@ -385,6 +387,7 @@ const settingSources: Array<[string, string, unknown]> = [
   ['self-chosen-age', '法律年龄自选（每年+0或+1）', selfChosenAgeNote],
   ['child-privilege-membership', '儿童优待临时会员制', childPrivilegeMembershipNote],
   ['victim-capped-penalty', '受害者预期封顶惩罚', victimCappedPenaltyNote],
+  ['spend-others-money', '慷他人之慨判定规则', spendOthersMoneyNote],
   ['external-goodness-test', '行为好坏外部判定准则', externalGoodnessTestNote],
   ['right-refuse-grow-up', '拒绝长大、永久被视作儿童的权利', rightToRefuseGrowthNote],
   ['ark-admission', '方舟两套拯救准入标准', arkAdmissionRules],
@@ -469,7 +472,7 @@ add('chess-poison', '中毒查询', '兵 象 骷髅兵 不可吃子 被移除 �
 add('fractal-rules', '递归回响规则', '3×3同坐标广播 每步在所有已存在的子盘同一坐标落子 8 16 32 64步 行动方按Thue-Morse序列分配 蓝橙严格对半 单人同时执两方 开局AI地形 敌对双方且不计分 根盘9票占住5票即控制 三级判定 根盘票数 受控子盘总数', '游戏', '/playground/games/fractal-echo');
 add('neural-rules', '神经回响规则', '每次点击己方生长点生成三根计分子枝 6px时剪去 16个有效生长点 回声9 17 25轮最多2次复刻 分形阶段', '游戏', '/playground/games/neural-echo');
 add('cat-machine-guide', '猫咪机指引', '九只猫 三层工位 换位 连锁 天赋 突发事件 模块升级 后备箱同时支援 9只猫同时其余4辆车 故事阶段', '游戏', '/playground/games/cat-machine');
-add('nav-groups', '导航分组', 'MIIA 世界 世界观 编年史 组织 词典 未来线 西太平洋诸岛国 角色 故事目录 游戏宇宙 Scratch NCTB 认知实验室 数学实验室 创作对话 AI助手', '页面', '#hero');
+add('nav-groups', '六个主要栏目', '咪呀 世界 阅读 游戏 AI 实验室；开放世界是独立入口，搜索、设置与我的数据为全站工具。', '页面', '/');
 add('game-session-rules', '游戏通用规则', '玩法说明 游戏内专用按键 暂停后页面拦截不可操作 继续游戏 规则说明 100节点666突触神经核强化突触脉冲 非对称追逐诱饵真实气味疾跑复盘', '游戏', '/playground/games');
 
 for (const text of miiaTexts) add(`miia_${text.id}`, text.title, text, '故事', '#miia-world');
@@ -490,12 +493,12 @@ const pageRecords: Array<[string, string, string, string]> = [
   ['page-home', '首页', 'Neural Connection Aurora Atlas 神经连接', '#hero'],
   ['page-world', '世界观', '世界档案 QET 时间线 组织机构 世界设定', '#worldview'],
   ['page-characters', '角色档案', '角色 补充角色 关系网络', '#characters'],
-  ['page-stories', '故事章节', '故事 阅读器', '#stories'],
+  ['page-stories', '阅读中心', '故事 小说 阅读器 完整短篇索引', '/stories'],
   ['page-miia', '咪呀空间', '咪呀的世界 数学笔记 诗歌碎片', '#miia-world'],
   ['page-math', '数学模型', 'FSIII 数学模型 排名系统', '#math'],
   ['page-playground', '游乐场', '游戏 规则 Scratch', '#problems'],
   ['page-settings', '设置与工具', '词典 Prime Focus', '#dictionary'],
-  ['page-other', '其他入口', '其他工具 全站搜索 认知实验室 数据统计 本机观察报告 搜索记录 浏览路径 存档读档 可中断可恢复 本地优先', '/other'],
+  ['page-other', '实验室', '数学模型 认知实验 识别 词频 本机观察报告', '/lab'],
 ];
 for (const [id, title, content, href] of pageRecords) add(id, title, content, '页面', href);
 add('about-page', '关于本站', [aboutSummary, ...aboutFacts.map((fact) => `${fact.label} ${fact.value}`), ...aboutBoundaries].join(' '), '页面', '/about');
@@ -516,7 +519,10 @@ const gameRecords: Array<[string, string, string, string]> = [
   ['game-cat-mouse', '猫鼠迷踪', '回合制 连续平面 猫与老鼠同速 猫看不见老鼠 只看得见诱饵 半径4 真实气味 有限次 揭穿 疾跑 移动上限2 不可连续 复盘 推断点 推断误差 诱饵偏移 终局判定 距离阈值3 世界不收缩 人机对战 另一方由电脑控制', '/playground/games/cat-mouse'],
   ['game-giant-catch', '大人国抓小人', '停车场 石灰格子 非对称追逐 喵呜 小满的指尖 冲刺 温柔抓捕 双阵营', '/playground/games/giant-catch'],
   ['game-reach-finish', '到达终点', REACH_FINISH_PUBLIC_SEARCH_TEXT, '/playground/games/reach-finish'],
+  ['game-femme-library', '卷王女神的图书馆', 'FEMME 十八层 数学 答题 盲选 试卷 预习 内卷 精益求精 七宗罪 技能卡', '/playground/games/femme-library'],
   ['game-quiz', '题目', '烧脑挑战 填空 选择题 二维码 提交答案', '/playground/games/quiz'],
+  // WG5-019：外链作品此前漏登搜索索引（开放世界按 externalUrl 有意排除，搜索侧无此约定）。
+  ['game-doomsday-chess', '末日象棋：国王进化！', '《末日象棋》系列新作 国王迎来进化 外部作品 小红书 原帖', '/playground/games/doomsday-chess'],
   ['okcomputer', '自我观察档案 OKComputer', '自我观察 档案 感觉处理 功能域 时间线 模式洞察 就诊摘要 门诊 发育', '/okcomputer'],
   ['scratch-dont-touch-cat-2', '别碰另一只猫和边缘2', 'Scratch 小游戏', '/playground/scratch/dont-touch-cat-2'],
   ['scratch-knife-vs-archer', 'Knife V.S Archer', 'Scratch 小游戏', '/playground/scratch/knife-vs-archer'],
@@ -537,7 +543,7 @@ for (const dimension of NCTB_DIMENSIONS) {
 }
 add('nctb-modes', 'NCTB考试模式', '标准考试 正式考试 全部题目统一作为考试题 整套完成后统一反馈 不显示提示 解释或单题对错', '测评', '/nctb');
 add('nctb-strategies', 'NCTB选题策略', '固定难度 自适应难度 题库按目标难度优先排序 并完整记录实际难度', '测评', '/nctb');
-add('nctb-hero', '认知实验室介绍', '十个维度 八十道题 一套可中断 可恢复 可解释的本地能力探索闭环', '测评', '/nctb');
+add('nctb-hero', 'NCTB', 'NCTB 认知实验室 十个维度 八十道题 一套可中断 可恢复 可解释的本地能力探索闭环', '测评', '/nctb');
 add('nctb-safety', 'NCTB数据说明', '标准考试只是本地一致化操作 不是受监管或保密的心理测验 综合探索分是十维描述性分数的平均', '测评', '/nctb');
 
 for (const spec of DIMENSION_SPECS) {
@@ -647,6 +653,7 @@ const settingSourcesEn: Array<[string, string, unknown]> = [
   ['self-chosen-age', 'Self-chosen legal age (+0 or +1 per year)', selfChosenAgeNoteEn],
   ['child-privilege-membership', 'Temporary membership for child privilege', childPrivilegeMembershipNoteEn],
   ['victim-capped-penalty', 'Victim-expected penalty cap', victimCappedPenaltyNoteEn],
+  ['spend-others-money', "Rule on Generosity at Others' Expense", spendOthersMoneyNoteEn],
   ['external-goodness-test', 'External goodness criterion', externalGoodnessTestNoteEn],
   ['right-refuse-grow-up', 'Right to refuse growing up and be treated as a child', rightToRefuseGrowthNoteEn],
   ['ark-admission', 'Two ark admission criteria', arkAdmissionRulesEn],
@@ -743,7 +750,7 @@ addEn('fractal-rules', 'Recursive Echo rules', '3x3 same-coordinate broadcast ev
 addEn('neural-rules', 'Neural Echo rules', 'Each click on your own growth point grows three scoring branches prune at 6px 16 effective growth points echoes on turns 9 17 25 max 2 replicas fractal phase', '游戏', '/playground/games/neural-echo');
 addEn('cat-machine-guide', 'Cat Machine guide', 'Nine cats three-layer workstations swap chains talents random events module upgrades trunk support 9 cats simultaneously the other 4 cars story phases', '游戏', '/playground/games/cat-machine');
 addEn('game-session-rules', 'Common game rules', 'How to play in-game hotkeys paused page blocks interaction resume rules 100 nodes 666 synapses neural cores reinforced synapses pulses asymmetric chase decoys real scent dash replays', '游戏', '/playground/games');
-addEn('nav-groups', 'Navigation groups', 'MIIA world worldview chronicle organizations dictionary future timeline West Pacific island nations characters story catalog game universe Scratch NCTB cognitive lab math lab creation dialogues AI assistant', '页面', '#hero');
+addEn('nav-groups', 'Six editorial hubs', 'Miia, World, Read, Games, AI, Lab. Open world has its own entrance; search, settings and my data are site tools.', '页面', '/');
 // 超沟通 EN：改为从 hyperCommunication.en.tsx 模块登记（2026-10-12），
 // 手写浓缩条目已删。icon 是 JSX 元素，登记前剥掉。
 addEn('hyper-communication', 'HyperCommunication', [modesEn.map((m) => ({ name: m.name, desc: m.desc })), rulesEn, largeHcEn, calendarEn], '设定', '#organizations');
@@ -752,12 +759,12 @@ const pageRecordsEn: Array<[string, string, string, string]> = [
   ['page-home', 'Home', 'Neural Connection Aurora Atlas neural connections', '#hero'],
   ['page-world', 'World Lore', 'World archive QET timeline organizations world settings', '#worldview'],
   ['page-characters', 'Characters', 'Characters extra characters character network', '#characters'],
-  ['page-stories', 'Stories', 'Story chapters reader', '#stories'],
+  ['page-stories', 'Reading center', 'Stories chapter reader short works index', '/stories'],
   ['page-miia', "Miia's Space", "Miia's world math notes poetry fragments", '#miia-world'],
   ['page-math', 'Math Models', 'FSIII math models ranking system', '#math'],
   ['page-playground', 'Playground', 'Games rules Scratch', '#problems'],
   ['page-settings', 'Settings & Tools', 'Dictionary Prime Focus', '#dictionary'],
-  ['page-other', 'Other Hub', 'Other tools site search cognition lab data statistics local observatory search history browsing paths archive restore interruptible resumable local-first', '/other'],
+  ['page-other', 'Lab', 'Mathematics cognition recognition word frequency self-observation', '/lab'],
 ];
 for (const [id, title, content, href] of pageRecordsEn) addEn(id, title, content, '页面', href);
 
@@ -777,7 +784,9 @@ const gameRecordsEn: Array<[string, string, string, string]> = [
   ['game-cat-mouse', 'Cat and Mouse', 'turn-based deduction continuous plane cat and mouse move at the same speed the cat never sees the mouse only the bait bait radius 4 real scent limited unmasking sprint move limit 2 not on consecutive turns replay inference point inference error bait offset final verdict distance threshold 3 the world never shrinks single human versus computer', '/playground/games/cat-mouse'],
   ['game-giant-catch', 'Giant Country Catch the Little One', 'Parking lot chalk grid asymmetric chase Miaowu Xiaoman\'s fingertip dashes gentle capture two factions', '/playground/games/giant-catch'],
   ['game-reach-finish', 'Reach the Finish', REACH_FINISH_PUBLIC_SEARCH_TEXT_EN, '/playground/games/reach-finish'],
+  ['game-femme-library', 'The Library of the Study Goddess', 'FEMME mathematics card game blind draw exam seven sins', '/playground/games/femme-library'],
   ['game-quiz', 'Quiz', 'Brain-teaser challenges fill-in blanks multiple choice QR codes submit answers', '/playground/games/quiz'],
+  ['game-doomsday-chess', 'Doomsday Chess: King Evolution!', 'A new entry in the Doomsday Chess series the king evolves external work Xiaohongshu original post', '/playground/games/doomsday-chess'],
   ['okcomputer', 'Self-Observation Archive OKComputer', 'self-observation archive sensory processing domains timeline insights clinic summary diagnosis development', '/okcomputer'],
   ['scratch-dont-touch-cat-2', "Don't Touch the Other Cat and the Edge 2", 'Scratch mini game', '/playground/scratch/dont-touch-cat-2'],
   ['scratch-knife-vs-archer', 'Knife V.S Archer', 'Scratch mini game', '/playground/scratch/knife-vs-archer'],
@@ -863,7 +872,7 @@ for (const dimension of NCTB_DIMENSIONS_EN) {
 }
 addEn('nctb-modes', 'NCTB exam modes', 'Standard exam formal exam all items treated uniformly as exam questions feedback given once after the whole set no hints no explanations no per-item right/wrong', '测评', '/nctb');
 addEn('nctb-strategies', 'NCTB question-selection strategies', 'Fixed difficulty adaptive difficulty question bank sorted by target difficulty first, with actual difficulty fully recorded', '测评', '/nctb');
-addEn('nctb-hero', 'Cognition Lab introduction', 'Ten dimensions eighty questions a local ability-exploration loop that is interruptible resumable and explainable', '测评', '/nctb');
+addEn('nctb-hero', 'NCTB', 'NCTB Cognition Lab Ten dimensions eighty questions a local ability-exploration loop that is interruptible resumable and explainable', '测评', '/nctb');
 addEn('nctb-safety', 'NCTB data notes', 'The standard exam is only a local calibration exercise, not a regulated or confidential psychological test; the composite exploration score is the average of ten descriptive dimension scores', '测评', '/nctb');
 
 for (const spec of DIMENSION_SPECS_EN) {
@@ -885,12 +894,69 @@ addEn('fla-formula', 'PEMS-L formula notes', 'Geometric mean soft bottleneck eff
 // Catch-all corpus: every prose-bearing string from component / page /
 // interactive sources that the structured add() list below does not cover.
 // The engine de-duplicates segments that overlap the already-indexed data.
-for (const doc of frequencyCorpusZh) {
-  items.push({ id: doc.id, title: doc.title, content: doc.content, category: doc.category, href: doc.href, frequencySegments: doc.segments });
+// The generated corpus is also exported and used by word frequency. Preserve
+// every source ID and segment. Only the search presentation assigns a real
+// destination to a component where its content is actually reachable. Bare '#'
+// entries remain reference records, not links to an unrelated homepage.
+const corpusPlacements = new Map<string, readonly [string, string, string]>();
+const placedGroups = [
+  ["/", "首页", "Home", "pages/Portal.tsx", "sections/Navigation.tsx", "sections/Footer.tsx"],
+  ["/miia/world", "咪呀的空间", "Miia’s space", "pages/MiiaSpace.tsx", "sections/MiiaWorld.tsx"],
+  ["/miia/math", "咪呀 · 数学笔记", "Miia · mathematics", "sections/MiiaMathNotes.tsx", "data/miiaMathNotes.en.ts"],
+  ["/miia/poems", "咪呀 · 短篇与诗文", "Miia · short works and poetry", "sections/ExtraStories.tsx"],
+  ["/world/overview", "世界档案 · 概览", "World archive · overview", "pages/WorldPage.tsx", "sections/WorldOverview.tsx"],
+  ["/world/settings", "世界设定 · 规则与概念", "World lore · rules and concepts", "sections/WorldSettings.tsx", "sections/WorldConceptIndex.tsx", "sections/LandAllocationPolicy.tsx", "components/WorldRuleCalculator.tsx", "components/WorldRuleCalculatorDirectory.tsx", "data/worldRuleCalculatorPlacements.ts", "data/worldRuleCalculators.ts", "lib/worldRuleCalculatorEngine.ts"],
+  ["/world/organizations", "组织机构", "Organizations", "sections/Organizations.tsx", "sections/HyperCommunication.tsx"],
+  ["/world/timeline", "编年史", "Chronicle", "sections/Timeline.tsx"],
+  ["/world/qet", "QET选拔", "QET selection", "sections/QETSection.tsx"],
+  ["/world/dictionary", "词典与诗歌", "Dictionary and poetry", "sections/Dictionary.tsx"],
+  ["/world/prime-focus", "未来线", "Prime Focus", "sections/PrimeFocus.tsx"],
+  ["/world/pacific-islands", "西太平洋诸岛国", "Western Pacific island nations", "sections/PacificIslands.tsx"],
+  ["/characters", "人物档案入口", "Character archive entry", "pages/CharactersPage.tsx", "pages/CharacterDetail.tsx", "sections/CharacterNetwork.tsx"],
+  ["/stories", "阅读中心", "Reading center", "pages/StoriesPage.tsx", "components/NewReaderGuide.tsx", "components/StoryGuide.tsx"],
+  ["/chat", "AI 对话入口", "AI conversation entry", "pages/ChatSelect.tsx", "pages/ThemedChat.tsx"],
+  ["/settings/ai", "AI 设置与本机模型", "AI settings and local models", "pages/AISettingsPage.tsx", "components/OneClickAiSetup.tsx", "conversation/localModelCatalog.ts", "conversation/modelDownload.ts"],
+  ["/lab", "实验室", "Lab", "pages/OtherSelect.tsx"],
+  ["/nctb", "认知实验室 · 页面说明", "Cognition Lab · interface", "pages/NctbPage.tsx"],
+  ["/nctb", "认知实验室 · 能力成绩单", "Cognition Lab · report card", "nctb/indices.ts", "nctb/ReportCard.tsx"],
+  ["/nctb", "认知实验室 · 互动试炼", "Cognition Lab · interactive trials", "nctb/interactive/InteractiveTrials.tsx", "nctb/interactive/tasks.tsx", "nctb/interactive/trials.ts"],
+  ["/nctb", "认知实验室 · 正式题库", "Cognition Lab · formal item bank", "nctb/banks/formal-a.v2.ts", "nctb/banks/formal-a.v2.en.ts"],
+  ["/ocr", "手写识别", "Handwriting recognition", "pages/HandwritingOcrPage.tsx"],
+  ["/analytics", "我的数据", "My data", "pages/DataStatsPage.tsx", "lib/analytics.ts"],
+  ["/about", "关于本站", "About the site", "pages/AboutPage.tsx"],
+  ["/codex", "全站搜索与词频", "Search and word frequency", "pages/CodexPage.tsx", "components/WordFrequencyCloud.tsx", "components/WordFrequencyDetailedList.tsx", "components/WordFrequencyTable.tsx", "lib/corpusExport.ts"],
+  ["/open-world", "开放世界入口", "Open world entrance", "pages/OpenWorld.tsx"],
+  ["/api", "API参考", "API reference", "pages/ApiDocs.tsx"],
+  ["/math/fsiii", "数学模型 · FSIII", "Mathematics · FSIII", "pages/MathModelsPage.tsx"],
+  ["/math/fla", "数学模型 · PEMS-L FLA", "Mathematics · PEMS-L FLA", "sections/FLAModel.tsx"],
+  ["/math/height-weight", "身高体重模型", "Height and weight model", "sections/HeightWeightChart.tsx"],
+  ["/playground/games", "游戏中心", "Game center", "pages/Playground.tsx"],
+  ["/playground/games/quiz", "烧脑题目", "Challenges", "sections/Problems.tsx"],
+  ["/playground/games/box-battle", "箱子对决", "Box battle", "sections/BoxDuel.tsx", "sections/BoxTable.tsx"],
+  ["/playground/games/cat-machine", "猫咪机", "Cat machine", "sections/CatMachine.tsx", "sections/catMachineModel.ts"],
+  ["/playground/games/compound-chess", "复合象棋", "Compound chess", "sections/ChessDefense.tsx", "sections/ChessExchange.tsx", "sections/ChessProblems.tsx", "sections/ChessRecordPanels.tsx", "sections/ChessRules.tsx", "sections/chessDisplay.ts", "sections/chessRecordText.ts"],
+  ["/playground/games/cat-mouse", "猫鼠迷踪", "Cat and mouse", "pages/CatMouseGame.tsx"],
+  ["/playground/games/city-builder", "建设城市", "City builder", "pages/CityBuilderGame.tsx"],
+  ["/playground/games/giant-catch", "大人国抓小人", "Giant catch", "sections/GiantCatch.tsx"],
+  ["/playground/games/fractal-echo", "递归回响", "Fractal echo", "sections/FractalEcho.tsx"],
+  ["/playground/games/hell-maze-vi", "地狱迷宫 VI", "Hell maze VI", "sections/HellMaze.tsx"],
+  ["/playground/games/neural-echo", "神经回响", "Neural echo", "sections/NeuralEcho.tsx", "game/neuralEcho/engine.ts"],
+  ["/playground/games/reach-finish", "到达终点", "Reach finish", "sections/ReachFinishGame.tsx"],
+  ["/playground/games/skill-tic-tac-toe", "技能井字棋", "Skill tic-tac-toe", "sections/SkillTicTacToe.tsx", "sections/ProbabilityTheater.tsx", "sections/skillTicTacToePanels.tsx"],
+  ["/playground/games/stellar", "星际战线", "Stellar", "sections/SpaceGame.tsx"],
+  ["/playground/games/super-24", "超级24点", "Super 24", "sections/Super24.tsx"],
+  ["/playground/games/cunning-rabbit", "狡兔三窟", "Cunning rabbit", "sections/ThreeHoles.tsx"],
+  ["/okcomputer", "自我观察档案", "Self-observation archive", "sections/okcomputer/Archive.tsx", "sections/okcomputer/Clinic.tsx", "sections/okcomputer/Domains.tsx", "sections/okcomputer/Footer.tsx", "sections/okcomputer/Header.tsx", "sections/okcomputer/Hero.tsx", "sections/okcomputer/Insights.tsx", "sections/okcomputer/ObservationLink.tsx", "sections/okcomputer/Overview.tsx", "sections/okcomputer/Timeline.tsx", "sections/okcomputer/archiveNavigation.ts", "sections/okcomputer/dimStyle.ts", "sections/okcomputer/exportArchive.ts"],
+] as const;
+for (const [href, zh, en, ...paths] of placedGroups) {
+  for (const path of paths) corpusPlacements.set(`corpus_${path}`, [href, zh, en]);
 }
-for (const doc of frequencyCorpusEn) {
-  enItems.push({ id: doc.id, title: doc.title, content: doc.content, category: doc.category, href: doc.href, frequencySegments: doc.segments });
+function placedDocument(doc: typeof frequencyCorpusZh[number], locale: Locale): FullSearchItem {
+  const p = corpusPlacements.get(doc.id);
+  return { id: doc.id, title: p ? p[locale === 'en' ? 2 : 1] : doc.title, content: doc.content, category: doc.category, href: p?.[0] ?? doc.href, frequencySegments: doc.segments };
 }
+for (const doc of frequencyCorpusZh) items.push(placedDocument(doc, 'zh-CN'));
+for (const doc of frequencyCorpusEn) enItems.push(placedDocument(doc, 'en'));
 
 export const fullSearchIndexEn: FullSearchItem[] = enItems;
 
@@ -1006,6 +1072,6 @@ export function fullTextSearch(query: string, locale: Locale = 'zh-CN'): { item:
   return corpus
     .map(item => ({ item, score: scoreItem(item, queryWords, normalizedQuery) }))
     .filter(result => result.score > 0)
-    .sort((a, b) => b.score - a.score || a.item.title.length - b.item.title.length)
+    .sort((a, b) => Number(a.item.href === '#') - Number(b.item.href === '#') || b.score - a.score || a.item.title.length - b.item.title.length)
     .slice(0, 80);
 }

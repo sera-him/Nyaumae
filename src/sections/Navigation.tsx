@@ -5,11 +5,11 @@ import { useLocale } from '@/hooks/useLocale';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   BookOpen, ExternalLink, Gamepad2, Globe2, Menu, Music2,
-  MessageCircleMore, Search, Sigma, Sparkles, Users, UserRound, VolumeX, X,
+  MessageCircleMore, Search, Sigma, Sparkles, Compass, UserRound, VolumeX, X,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { useMusic } from '@/contexts/MusicContext';
-import { isNavigationExcluded, NAVIGATION_GROUPS } from '@/lib/routeManifest';
+import { isNavigationExcluded, NAVIGATION_GROUPS, navigationGroupFor } from '@/lib/routeManifest';
 
 interface NavigationProps {
   onSearchClick: () => void;
@@ -26,14 +26,7 @@ interface PrimaryItem {
 }
 
 const groupIconMap: Record<(typeof NAVIGATION_GROUPS)[number]['id'], React.ElementType> = {
-  stories: BookOpen,
-  characters: Users,
-  world: Globe2,
-  miia: Sparkles,
-  math: Sigma,
-  playground: Gamepad2,
-  ai: MessageCircleMore,
-  other: Search,
+  miia: Sparkles, world: Globe2, stories: BookOpen, playground: Gamepad2, ai: MessageCircleMore, lab: Sigma,
 };
 
 const navigationGroups = NAVIGATION_GROUPS
@@ -46,7 +39,6 @@ const navigationGroups = NAVIGATION_GROUPS
 const navigationGroupCount = navigationGroups.length;
 // Derived from the live directory so adding/removing a route never leaves the
 // advertised entry count stale.
-const directoryEntryCount = navigationGroups.reduce((total, group) => total + group.items.length, 0);
 
 function routeIsActive(pathname: string, to: string, paths?: string[]) {
   const candidates = paths ?? [to.split('?')[0].split('#')[0]];
@@ -67,13 +59,14 @@ export default function Navigation({ onSearchClick, onSearchIntent }: Navigation
   // Rebuild the top-bar entries on every locale change so the eight primary
   // shortcuts re-translate immediately instead of waiting for a page reload.
   const primaryItems = useMemo<PrimaryItem[]>(() => navigationGroups.map((group) => ({
-    label: locale === 'en' ? L(group.label) : group.label,
+    label: locale === 'en' ? group.labelEn : group.label,
     to: group.landing ?? group.root,
     icon: groupIconMap[group.id],
     paths: [group.root, ...group.items.map((item) => item.to)],
-    description: locale === 'en' ? L(group.description) : group.description,
+    description: locale === 'en' ? group.descriptionEn : group.description,
   })), [locale]);
-  const activeArea = useMemo(() => primaryItems.find((item) => routeIsActive(location.pathname, item.to, item.paths))?.label ?? L('主页'), [location.pathname, primaryItems]);
+  const activeGroup = navigationGroupFor(location.pathname);
+  const activeArea = activeGroup ? (locale === 'en' ? activeGroup.labelEn : activeGroup.label) : L('主页');
 
   useEffect(() => {
     let frame = 0;
@@ -145,9 +138,10 @@ export default function Navigation({ onSearchClick, onSearchIntent }: Navigation
         <div className="aurora-nav-inner">
           <Link to="/" className="aurora-brand" aria-label={L("Neural Connection 主页")}><span className="aurora-brand-mark"><BookOpen /></span><span className="aurora-brand-copy"><strong>NEURAL CONNECTION</strong><small>ACTIVE SPACE / {activeArea}</small></span></Link>
           <div className="aurora-primary-links" aria-label={L(`${navigationGroupCount}个空间导航`)}>
-            {primaryItems.map(({ label, to, icon: Icon, paths, description }) => { const isActive = routeIsActive(location.pathname, to, paths); return <Link key={to} to={to} className={isActive ? 'is-active' : ''} aria-current={isActive ? 'page' : undefined} title={description ? `${label} · ${description}` : undefined} aria-label={description ? `${label}：${description}` : undefined}><Icon /><span>{label}</span>{isActive && <motion.span className="aurora-nav-active-indicator" layoutId="aurora-nav-active-indicator" transition={{ type: 'spring', stiffness: 420, damping: 34 }} aria-hidden="true" />}</Link>; })}
+            {primaryItems.map(({ label, to, icon: Icon, description }) => { const isActive = activeGroup?.root === navigationGroupFor(to)?.root && !!activeGroup; return <Link key={to} to={to} className={isActive ? 'is-active' : ''} aria-current={isActive ? 'page' : undefined} title={description ? `${label} · ${description}` : undefined} aria-label={description ? `${label}：${description}` : undefined}><Icon /><span>{label}</span>{isActive && <motion.span className="aurora-nav-active-indicator" layoutId="aurora-nav-active-indicator" transition={{ type: 'spring', stiffness: 420, damping: 34 }} aria-hidden="true" />}</Link>; })}
           </div>
           <div className="aurora-nav-actions">
+            <Link to="/open-world" className="aurora-world-enter" aria-label={locale === 'en' ? 'Enter open world' : '进入开放世界'}><Compass /><span>{locale === 'en' ? 'Open world' : '开放世界'}</span></Link>
             <button type="button" onClick={onSearchClick} onPointerEnter={onSearchIntent} onFocus={onSearchIntent} className="aurora-nav-search" data-motion-ripple="true" aria-label={L("搜索全站")}><Search /><span>{L("搜索")}</span><kbd>/</kbd></button>
             <Link to="/settings/ai" className="aurora-icon-button" aria-label={L("设置")} title={L("设置")}><UserRound /></Link>
             <button ref={menuButtonRef} type="button" onClick={() => setMenuOpen((open) => !open)} className={`aurora-menu-button ${menuOpen ? 'is-active' : ''}`} data-motion-ripple="true" aria-label={menuOpen ? L('关闭全站导航') : L('打开全站导航')} aria-expanded={menuOpen} aria-controls="aurora-navigation-panel" aria-haspopup="dialog"><span>{menuOpen ? L('关闭') : L('导航')}</span>{menuOpen ? <X /> : <Menu />}</button>
@@ -158,11 +152,11 @@ export default function Navigation({ onSearchClick, onSearchIntent }: Navigation
       <AnimatePresence>
         {menuOpen && <motion.div className="aurora-menu-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={prefersReducedMotion ? { duration: 0 } : { duration: .18 }} onClick={(event) => { if (event.target === event.currentTarget) closeMenu(); }}>
           <motion.div id="aurora-navigation-panel" ref={menuPanelRef} role="dialog" aria-modal="true" aria-label={L("全站内容目录")} className="aurora-menu-shell" data-motion-loop data-motion-kind="ambient" initial={{ opacity: 0, y: -18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={prefersReducedMotion ? { duration: 0 } : { duration: .24, ease: [0.22, 1, 0.36, 1] }}>
-            <div className="aurora-menu-heading"><div><span>NEURAL DIRECTORY / {directoryEntryCount} ENTRIES</span><h2>{L("选择一条")}<span>{L("神经路径")}</span></h2></div><p>{L("从故事与角色出发，也可以直接前往世界观、游戏和更多内容。")}</p></div>
+            <div className="aurora-menu-heading"><div><span>NEURAL CONNECTION / {navigationGroupCount} AREAS</span><h2>{locale === 'en' ? 'Explore Nyaumæ' : '探索站点'}</h2></div><p>{locale === 'en' ? 'Miia, world, reading, games, AI and experiments.' : '咪呀、世界、阅读、游戏、AI 与实验室。' }</p></div>
             <div className="aurora-menu-grid">
-              {navigationGroups.map(({ id, label, caption, description, items }, groupIndex) => { const Icon = groupIconMap[id]; const expanded = expandedGroups.has(id); return <section key={id} className={`aurora-menu-group ${expanded ? 'is-expanded' : ''}`}><button type="button" className="aurora-menu-group-header" onClick={() => toggleGroup(id)} aria-expanded={expanded}><span className="aurora-menu-index">{String(groupIndex + 1).padStart(2, '0')}</span><Icon /><span className="aurora-menu-group-copy"><strong>{L(label)}</strong><small>{L(caption)}</small><em>{L(description)}</em></span><span className="aurora-menu-group-chevron" aria-hidden="true">{expanded ? '−' : '+'}</span></button><div className="aurora-menu-links">{items.map((item) => { const isActive = routeIsActive(location.pathname, item.to); return <Link key={item.to} to={item.to} className={isActive ? 'is-active' : ''} aria-current={isActive ? 'page' : undefined}><span>{L(item.label)}</span><span aria-hidden="true">↗</span></Link>; })}</div></section>; })}
+              {navigationGroups.map(({ id, label, labelEn, caption, description, descriptionEn, items }, groupIndex) => { const Icon = groupIconMap[id]; const expanded = expandedGroups.has(id); return <section key={id} className={`aurora-menu-group ${expanded ? 'is-expanded' : ''}`}><button type="button" className="aurora-menu-group-header" onClick={() => toggleGroup(id)} aria-expanded={expanded}><span className="aurora-menu-index">{String(groupIndex + 1).padStart(2, '0')}</span><Icon /><span className="aurora-menu-group-copy"><strong>{locale === 'en' ? labelEn : label}</strong><small>{caption}</small><em>{locale === 'en' ? descriptionEn : description}</em></span><span className="aurora-menu-group-chevron" aria-hidden="true">{expanded ? '−' : '+'}</span></button><div className="aurora-menu-links">{items.map((item) => { const isActive = routeIsActive(location.pathname, item.to); return <Link key={item.to} to={item.to} className={isActive ? 'is-active' : ''} aria-current={isActive ? 'page' : undefined}><span>{L(item.label)}</span><span aria-hidden="true">↗</span></Link>; })}</div></section>; })}
             </div>
-            <div className="aurora-menu-system"><div><span>SITE CONTROL</span><strong>{L("站点偏好")}</strong></div><div className="aurora-menu-system-links"><button type="button" onClick={toggleMusic}>{musicOn ? <Music2 /> : <VolumeX />}<span>{musicOn ? L('关闭声音') : L('打开声音')}</span></button></div></div>
+            <div className="aurora-menu-system"><div><span>SITE CONTROL</span><strong>{L("站点偏好")}</strong></div><div className="aurora-menu-system-links"><Link to="/open-world"><Compass /><span>{locale === 'en' ? 'Enter open world' : '进入开放世界'}</span></Link><Link to="/analytics"><UserRound /><span>{locale === 'en' ? 'My data' : '我的数据'}</span></Link><Link to="/settings/ai"><UserRound /><span>{L('设置')}</span></Link><button type="button" onClick={toggleMusic}>{musicOn ? <Music2 /> : <VolumeX />}<span>{musicOn ? L('关闭声音') : L('打开声音')}</span></button></div></div>
             <div className="aurora-menu-footer"><a href="https://space.bilibili.com/396073700" target="_blank" rel="noopener noreferrer">nyaumæ <ExternalLink /></a></div>
           </motion.div>
         </motion.div>}

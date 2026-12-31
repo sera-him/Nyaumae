@@ -1,0 +1,2210 @@
+[
+  {
+    "id": "extra-story:poems:1",
+    "target": "stories:fragments",
+    "label": "两只老鼠",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:poems:2",
+    "target": "stories:fragments",
+    "label": "咏鸡",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:poems:3",
+    "target": "stories:fragments",
+    "label": "白月光",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:poems:4",
+    "target": "stories:fragments",
+    "label": "化学真双标",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:poems:5",
+    "target": "stories:fragments",
+    "label": "一梦中",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:poems:6",
+    "target": "stories:fragments",
+    "label": "种月亮",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:poems:7",
+    "target": "stories:fragments",
+    "label": "The World of We Three",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:poems:8",
+    "target": "stories:fragments",
+    "label": "Mapping BLOCK -overload-",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:1",
+    "target": "stories:fragments",
+    "label": "UN=PIG",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:2",
+    "target": "stories:fragments",
+    "label": "四只小猫的故事",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:3",
+    "target": "stories:fragments",
+    "label": "立夏",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:4",
+    "target": "stories:fragments",
+    "label": "河边喝水",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:5",
+    "target": "stories:fragments",
+    "label": "我养了一只小猫",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:6",
+    "target": "stories:fragments",
+    "label": "地下24楼",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:7",
+    "target": "stories:fragments",
+    "label": "三年级（3）班",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:8",
+    "target": "stories:fragments",
+    "label": "兔窝里的下午",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:9",
+    "target": "stories:fragments",
+    "label": "沐诚艺柏",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:miiaStoryFragments:10",
+    "target": "stories:fragments",
+    "label": "洗手、洗麦丽素、洗钱",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:absurdNarrative:1",
+    "target": "stories:fragments",
+    "label": "太阳保卫战",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:tinyWish:1",
+    "target": "stories:fragments",
+    "label": "一个并不过分的愿望",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:1",
+    "target": "stories:fragments",
+    "label": "【Period 1】",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:2",
+    "target": "stories:fragments",
+    "label": "碎片：永远的3人世界",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:3",
+    "target": "stories:fragments",
+    "label": "碎片：我",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:4",
+    "target": "stories:fragments",
+    "label": "咪咪和咪呀",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:5",
+    "target": "stories:fragments",
+    "label": "【Period 2】",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:7",
+    "target": "stories:fragments",
+    "label": "言外之意",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:8",
+    "target": "stories:fragments",
+    "label": "list",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:9",
+    "target": "stories:fragments",
+    "label": "恰如冬日里落",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:10",
+    "target": "stories:fragments",
+    "label": "我和小猫一起去用钥匙戳云，让它不要下雨",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:11",
+    "target": "stories:fragments",
+    "label": "浮萧溪畔",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:12",
+    "target": "stories:fragments",
+    "label": "马语",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:13",
+    "target": "stories:fragments",
+    "label": "布衣菜饭，可乐终身",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:14",
+    "target": "stories:fragments",
+    "label": "猫毛卯帽",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:15",
+    "target": "stories:fragments",
+    "label": "不用上学了",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:extraPoems:16",
+    "target": "stories:fragments",
+    "label": "读夺一把锁",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:primeFocus:1",
+    "target": "world:prime-focus",
+    "label": "Prime Focus",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:primeFocus:2",
+    "target": "world:prime-focus",
+    "label": "一、Prime Focus",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:primeFocus:3",
+    "target": "world:prime-focus",
+    "label": "二、A Better World",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:primeFocus:4",
+    "target": "world:prime-focus",
+    "label": "三、Σ = 1314",
+    "synonym": ""
+  },
+  {
+    "id": "extra-story:carefreeFairyTales:1",
+    "target": "stories:fragments",
+    "label": "七篇无忧童话",
+    "synonym": ""
+  },
+  {
+    "id": "world-setting:worldviewNotes",
+    "target": "world:settings",
+    "label": "worldviewNotes",
+    "synonym": "worldviewNotes"
+  },
+  {
+    "id": "world-setting:hypothesis",
+    "target": "world:settings",
+    "label": "假说：其他条件不变，神经密度越高，意识值越大，且为S型曲线",
+    "synonym": "hypothesis"
+  },
+  {
+    "id": "world-setting:miyaCircle",
+    "target": "world:settings",
+    "label": "米雅朋友圈：米迷、棋程、咪呀、Mia、爱丽丝、可乐、米娅、mia³",
+    "synonym": "miyaCircle"
+  },
+  {
+    "id": "world-setting:muGuangPlan",
+    "target": "world:settings",
+    "label": "あいえふちゃん发起\"沐光计划\"。2026年2月20日，《心界》迎来第一个活动\"沐",
+    "synonym": "muGuangPlan"
+  },
+  {
+    "id": "world-setting:xinyuanLog",
+    "target": "world:settings",
+    "label": "\"心渊日志\"——林浅私下运营的频道，记录《心界》VRlog（本质上是日记）。",
+    "synonym": "xinyuanLog"
+  },
+  {
+    "id": "world-setting:autismFeatures",
+    "target": "world:settings",
+    "label": "autismFeatures",
+    "synonym": "autismFeatures"
+  },
+  {
+    "id": "world-setting:fourDimensionTest",
+    "target": "world:settings",
+    "label": "四维测试：牛马人格 vs 猫咪喵格",
+    "synonym": "fourDimensionTest"
+  },
+  {
+    "id": "world-setting:moralPrinciplesNote",
+    "target": "world:settings",
+    "label": "“家长主义批判框架”：5号原则检验程序对称，但不保证风险共担；1号原则隐含风险共",
+    "synonym": "moralPrinciplesNote"
+  },
+  {
+    "id": "world-setting:lawValuesNote",
+    "target": "world:settings",
+    "label": "主流价值观认为法律是为了减少社会危害，但哲华学校观学院的法学观认为：法律应当是为",
+    "synonym": "lawValuesNote"
+  },
+  {
+    "id": "world-setting:moralPrinciples",
+    "target": "world:settings",
+    "label": "自主性至上原则",
+    "synonym": "moralPrinciples"
+  },
+  {
+    "id": "world-setting:catTrueNameTable",
+    "target": "world:dictionary",
+    "label": "catTrueNameTable",
+    "synonym": "catTrueNameTable"
+  },
+  {
+    "id": "world-setting:citizenLevelSystem",
+    "target": "world:settings",
+    "label": "起点：年满6周岁自动获得6级。6级对应现实中6岁：父母监护、无刑责、无财产权、无",
+    "synonym": "citizenLevelSystem"
+  },
+  {
+    "id": "world-setting:teacherVotingRule",
+    "target": "world:settings",
+    "label": "所有毕业生每年都可以给所有教过自己的老师投票，每个老师打-10～+10之间的分数",
+    "synonym": "teacherVotingRule"
+  },
+  {
+    "id": "world-setting:workplaceBlindnessRule",
+    "target": "world:settings",
+    "label": "即：所有人在上班时都无法获取和记得任何和他人的和年龄有关特征信息",
+    "synonym": "workplaceBlindnessRule"
+  },
+  {
+    "id": "world-setting:specialChildrenNotes",
+    "target": "world:settings",
+    "label": "刻板与仪式化",
+    "synonym": "specialChildrenNotes"
+  },
+  {
+    "id": "world-setting:miiaSchoolRules",
+    "target": "world:settings",
+    "label": "老师",
+    "synonym": "miiaSchoolRules"
+  },
+  {
+    "id": "world-setting:nyaumaeismPrinciples",
+    "target": "world:settings",
+    "label": "人即目的",
+    "synonym": "nyaumaeismPrinciples"
+  },
+  {
+    "id": "world-setting:elderSystemNote",
+    "target": "world:settings",
+    "label": "起因：18 世纪的一次火山爆发把深埋地下的微生物翻上地表。这些微生物会在代谢中生",
+    "synonym": "elderSystemNote"
+  },
+  {
+    "id": "world-setting:aiEnergyNote",
+    "target": "world:settings",
+    "label": "人工智能：100T 参数的大模型，一晚仅需一度电。",
+    "synonym": "aiEnergyNote"
+  },
+  {
+    "id": "world-setting:combatSkillCosts",
+    "target": "world:settings",
+    "label": "combatSkillCosts",
+    "synonym": "combatSkillCosts"
+  },
+  {
+    "id": "world-setting:sentencingRule",
+    "target": "world:settings",
+    "label": "一、核心公理",
+    "synonym": "sentencingRule"
+  },
+  {
+    "id": "world-setting:zamZamNote",
+    "target": "world:settings",
+    "label": "zam-zam（架空病）：在 5 摄氏度的环境下闭上眼睛，如果你得了这种病，就能",
+    "synonym": "zamZamNote"
+  },
+  {
+    "id": "world-setting:mindBallRaceNote",
+    "target": "world:settings",
+    "label": "念力球赛关卡：",
+    "synonym": "mindBallRaceNote"
+  },
+  {
+    "id": "world-setting:winterBreakNote",
+    "target": "world:settings",
+    "label": "一年级寒假实践作业：把学校发的资料发给高三的大朋友，然后写一篇 200 字以上的",
+    "synonym": "winterBreakNote"
+  },
+  {
+    "id": "world-setting:reverseTeacherDreamNote",
+    "target": "world:settings",
+    "label": "她向我介绍她的老师，介绍得很差，然后带我去看她的老师——我才知道，她说的全是反话",
+    "synonym": "reverseTeacherDreamNote"
+  },
+  {
+    "id": "world-setting:swingSchedulingNote",
+    "target": "world:settings",
+    "label": "1️⃣ FIFO 先来先玩（First In First Out）",
+    "synonym": "swingSchedulingNote"
+  },
+  {
+    "id": "world-setting:sacrificeNote",
+    "target": "world:settings",
+    "label": "假如必须献祭一大群人，你会怎么选？",
+    "synonym": "sacrificeNote"
+  },
+  {
+    "id": "world-setting:reverseToChildNote",
+    "target": "world:settings",
+    "label": "背景：未来科技可把人（含心智）变回儿童。",
+    "synonym": "reverseToChildNote"
+  },
+  {
+    "id": "world-setting:medicationAccessNote",
+    "target": "world:settings",
+    "label": "不要让想用药的人去证明自己有问题，而要让系统去弄清楚他有没有问题：",
+    "synonym": "medicationAccessNote"
+  },
+  {
+    "id": "world-setting:meltdownFieldNote",
+    "target": "world:settings",
+    "label": "在野外遇到可爱的小猫咪，和在野外遇到 Meltdown 的人，我们应该做的事情一",
+    "synonym": "meltdownFieldNote"
+  },
+  {
+    "id": "world-setting:beanChainNote",
+    "target": "world:settings",
+    "label": "⚖️ 一粒豆（在津巴布韦）",
+    "synonym": "beanChainNote"
+  },
+  {
+    "id": "world-setting:painConstitutionNote",
+    "target": "world:settings",
+    "label": "\"这份痛苦的成分表是什么？\"",
+    "synonym": "painConstitutionNote"
+  },
+  {
+    "id": "world-setting:weekdayPunNote",
+    "target": "world:settings",
+    "label": "• 周一：Monday。猴子 Monkey = Mon + key = 周一钥匙",
+    "synonym": "weekdayPunNote"
+  },
+  {
+    "id": "world-setting:nyaumaeEraNote",
+    "target": "world:settings",
+    "label": "超新星纪元？不，我要 nyaumæ 纪元：所有人的年龄对 12 取模。",
+    "synonym": "nyaumaeEraNote"
+  },
+  {
+    "id": "world-setting:livingSpaceNote",
+    "target": "world:settings",
+    "label": "每个人有一个房间；另外还有很多个娱乐室，可以玩各种东西。",
+    "synonym": "livingSpaceNote"
+  },
+  {
+    "id": "world-setting:fairnessRulesNote",
+    "target": "world:settings",
+    "label": "• \"别让我猜。规则写出来，写清楚，改了要提前说；临时加罚无效。\"",
+    "synonym": "fairnessRulesNote"
+  },
+  {
+    "id": "world-setting:sentencingRangeNote",
+    "target": "world:settings",
+    "label": "下述\"立法者\"是这些新规则的立法者，而不是现行立法者。",
+    "synonym": "sentencingRangeNote"
+  },
+  {
+    "id": "world-setting:destigmatizationNote",
+    "target": "world:settings",
+    "label": "怎么样才能把人与人之间的不同（不可选择的不同）全部都去污名化呢？",
+    "synonym": "destigmatizationNote"
+  },
+  {
+    "id": "world-setting:parentPayingLawNote",
+    "target": "world:settings",
+    "label": "《父母买单法》",
+    "synonym": "parentPayingLawNote"
+  },
+  {
+    "id": "world-setting:ll1ParsingNote",
+    "target": "world:settings",
+    "label": "从上往下分析：① nullable → ② FIRST → ③ FOLLOW →",
+    "synonym": "ll1ParsingNote"
+  },
+  {
+    "id": "world-setting:balanceOrRandomNote",
+    "target": "world:settings",
+    "label": "假如为了避免马太效应，规定只能选择配平或随机。",
+    "synonym": "balanceOrRandomNote"
+  },
+  {
+    "id": "world-setting:childAutonomyNote",
+    "target": "world:settings",
+    "label": "如果有一件事情（比如干预性取向），初始没有人有权利做，并且如果不做也对儿童有代价",
+    "synonym": "childAutonomyNote"
+  },
+  {
+    "id": "world-setting:hateScoreFormulaNote",
+    "target": "world:settings",
+    "label": "你的行为分+对我的爱-对我的恨=你的总分。",
+    "synonym": "hateScoreFormulaNote"
+  },
+  {
+    "id": "world-setting:fundraisingRule",
+    "target": "world:settings",
+    "label": "一、唯一保底：认筹平台本身",
+    "synonym": "fundraisingRule"
+  },
+  {
+    "id": "world-setting:perpetualFiveVirusNote",
+    "target": "world:settings",
+    "label": "如果有一种病毒，可以让人永远变成5岁的样子，和5岁的心智全都变成5岁。",
+    "synonym": "perpetualFiveVirusNote"
+  },
+  {
+    "id": "world-setting:selfChosenAgeNote",
+    "target": "world:settings",
+    "label": "法律年龄可以由每个人自己选择；限制是：每年只能选择 +0 或 +1，不能跨岁跳升",
+    "synonym": "selfChosenAgeNote"
+  },
+  {
+    "id": "world-setting:childPrivilegeMembershipNote",
+    "target": "world:settings",
+    "label": "法律对儿童的优待，相当于出生时赠送的一张临时会员：这张会员永久不能自行购买；它与",
+    "synonym": "childPrivilegeMembershipNote"
+  },
+  {
+    "id": "world-setting:victimCappedPenaltyNote",
+    "target": "world:settings",
+    "label": "（不考虑可实行性，仅作规则设想）若 A 侵犯了 B 的权利，则 A 受到的惩罚最",
+    "synonym": "victimCappedPenaltyNote"
+  },
+  {
+    "id": "world-setting:spendOthersMoneyNote",
+    "target": "world:settings",
+    "label": "《慷他人之慨判定规则》",
+    "synonym": "spendOthersMoneyNote"
+  },
+  {
+    "id": "world-setting:externalGoodnessTestNote",
+    "target": "world:settings",
+    "label": "外部判定准则（只用于从外部判断一个世界好不好，不作为个人践行准则，以免操作空间过",
+    "synonym": "externalGoodnessTestNote"
+  },
+  {
+    "id": "world-setting:rightToRefuseGrowthNote",
+    "target": "world:settings",
+    "label": "一项权利主张：应当赋予每个人拒绝长大、并被永久视作儿童的权利。（配套的前缀依赖缓",
+    "synonym": "rightToRefuseGrowthNote"
+  },
+  {
+    "id": "world-setting:arkAdmissionRules",
+    "target": "world:settings",
+    "label": "标准一：双向正向好感圈（约几千人）",
+    "synonym": "arkAdmissionRules"
+  },
+  {
+    "id": "world-setting:optionPowerRules",
+    "target": "world:settings",
+    "label": "call option",
+    "synonym": "optionPowerRules"
+  },
+  {
+    "id": "world-setting:fireDefinitionNote",
+    "target": "world:settings",
+    "label": "FIRE = Financial Independence, Render Ev",
+    "synonym": "fireDefinitionNote"
+  },
+  {
+    "id": "world-setting:dbPcfNote",
+    "target": "world:settings",
+    "label": "动态平衡育儿互助基金（DB-PCF）：零财政依赖、全家庭公平的育儿互助制度。",
+    "synonym": "dbPcfNote"
+  },
+  {
+    "id": "world-setting:cacheHitPuzzleNote",
+    "target": "world:settings",
+    "label": "待解算法题：最高 cache hit 预测上限",
+    "synonym": "cacheHitPuzzleNote"
+  },
+  {
+    "id": "world-setting:noahWorldScenarioNote",
+    "target": "world:settings",
+    "label": "开放推演问题：诺亚方舟拯救之后，新世界会怎样？",
+    "synonym": "noahWorldScenarioNote"
+  },
+  {
+    "id": "world-setting:willSpecialChildNote",
+    "target": "world:settings",
+    "label": "待定位出处：《遗嘱》中的\"请喝可口可乐\"儿童",
+    "synonym": "willSpecialChildNote"
+  },
+  {
+    "id": "world-setting:jurisdictionFourRules",
+    "target": "world:settings",
+    "label": "第一条：管辖权归受害者族类所有。",
+    "synonym": "jurisdictionFourRules"
+  },
+  {
+    "id": "world-setting:falsePainTestNote",
+    "target": "world:settings",
+    "label": "\"不需要上学上班并且有钱的人说自己痛苦时，其他人有权不关心他们，但这并不意味着他",
+    "synonym": "falsePainTestNote"
+  },
+  {
+    "id": "world-setting:ageDigitTitles",
+    "target": "world:settings",
+    "label": "1 位数",
+    "synonym": "ageDigitTitles"
+  },
+  {
+    "id": "world-setting:cayleyDicksonLedger",
+    "target": "world:settings",
+    "label": "把整条 Cayley–Dickson 祖传的\"得失总账\"一次结清。从上往下读，左",
+    "synonym": "cayleyDicksonLedger"
+  },
+  {
+    "id": "world-setting:candyOmegaParadox",
+    "target": "world:settings",
+    "label": "有两个小朋友。一年级小朋友每天可以得到一个袋子，袋子里有两颗糖，二年级小朋友有两",
+    "synonym": "candyOmegaParadox"
+  },
+  {
+    "id": "world-setting:concurrencyLocksNote",
+    "target": "world:settings",
+    "label": "一、五种锁算法",
+    "synonym": "concurrencyLocksNote"
+  },
+  {
+    "id": "world-setting:csLayersNote",
+    "target": "world:settings",
+    "label": "一、SDD 与 SDT",
+    "synonym": "csLayersNote"
+  },
+  {
+    "id": "world-setting:modelNameEmojiTable",
+    "target": "world:dictionary",
+    "label": "Smile → DeepSeek 😊",
+    "synonym": "modelNameEmojiTable"
+  },
+  {
+    "id": "world-setting:yinYangFengShuiNote",
+    "target": "world:dictionary",
+    "label": "阴阳 · 失眠",
+    "synonym": "yinYangFengShuiNote"
+  },
+  {
+    "id": "world-setting:importanceScoreNote",
+    "target": "world:settings",
+    "label": "一个人的重要程度取「所有人（包括他自己）认为他的重要程度」中的最大值；没有认知能",
+    "synonym": "importanceScoreNote"
+  },
+  {
+    "id": "world-setting:gloveCharterNote",
+    "target": "world:settings",
+    "label": "第〇条（执行者）",
+    "synonym": "gloveCharterNote"
+  },
+  {
+    "id": "world-setting:cityAssetResetNote",
+    "target": "world:settings",
+    "label": "执行者",
+    "synonym": "cityAssetResetNote"
+  },
+  {
+    "id": "world-setting:ageOptInNote",
+    "target": "world:settings",
+    "label": "核心原则",
+    "synonym": "ageOptInNote"
+  },
+  {
+    "id": "world-setting:schoolSeatTradingNote",
+    "target": "world:settings",
+    "label": "1. 只交易录取通知书；买方孩子必须自己全部考及格才能毕业。",
+    "synonym": "schoolSeatTradingNote"
+  },
+  {
+    "id": "world-setting:childLiabilityLayersNote",
+    "target": "world:settings",
+    "label": "第一层 定罪：普通标准，不再特殊。",
+    "synonym": "childLiabilityLayersNote"
+  },
+  {
+    "id": "world-setting:parentFullResponsibilityNote",
+    "target": "world:settings",
+    "label": "家长承担孩子的一切责任。",
+    "synonym": "parentFullResponsibilityNote"
+  },
+  {
+    "id": "world-setting:hourlyFoodChainNote",
+    "target": "world:settings",
+    "label": "12:00 · 🐦 青春小鸟在唱歌，毫不知情",
+    "synonym": "hourlyFoodChainNote"
+  },
+  {
+    "id": "world-setting:superintelligenceSocietyNote",
+    "target": "world:settings",
+    "label": "1. 身体伤害",
+    "synonym": "superintelligenceSocietyNote"
+  },
+  {
+    "id": "world-setting:veilSuperintelligenceDecisionNote",
+    "target": "world:settings",
+    "label": "设定定位：争议制度／政治哲学与超级智能治理思想实验，作者不作评价。本机制不是已生",
+    "synonym": "veilSuperintelligenceDecisionNote"
+  },
+  {
+    "id": "world-setting:regulationNote",
+    "target": "world:settings",
+    "label": "一、 不许讨厌我。",
+    "synonym": "regulationNote"
+  },
+  {
+    "id": "world-setting:concentricCirclesNote",
+    "target": "world:settings",
+    "label": "名称：封顶的同心圆（层级单调制）",
+    "synonym": "concentricCirclesNote"
+  },
+  {
+    "id": "world-setting:godOrSuperintelligenceNote",
+    "target": "world:settings",
+    "label": "如果我成为了神，那么我可以把那些我讨厌的人通通都杀掉。但是这是不行的，因为这是凭",
+    "synonym": "godOrSuperintelligenceNote"
+  },
+  {
+    "id": "world-setting:sixDistrictsNote",
+    "target": "world:settings",
+    "label": "这是一个未来的世界制度：等超级智能出现后，把世界分成六个区，每个区允许用的东西不",
+    "synonym": "sixDistrictsNote"
+  },
+  {
+    "id": "world-setting:welfareDoubleStandardTestNote",
+    "target": "world:settings",
+    "label": "领取福利的人，思想必须同时通过两道检查（由超级智能读心判定，准确率 100%）：",
+    "synonym": "welfareDoubleStandardTestNote"
+  },
+  {
+    "id": "world-setting:taxRateMechanismV1Note",
+    "target": "world:settings",
+    "label": "一、机制规则",
+    "synonym": "taxRateMechanismV1Note"
+  },
+  {
+    "id": "world-setting:androidFirstPurchaseRightNote",
+    "target": "world:settings",
+    "label": "仿生人拥有自己的优先购买权，价格等同于其售价，由国家借给仿生人并向用户支付。购买",
+    "synonym": "androidFirstPurchaseRightNote"
+  },
+  {
+    "id": "world-setting:regulationSupplementNote",
+    "target": "world:settings",
+    "label": "①人人至少是 moral patient；",
+    "synonym": "regulationSupplementNote"
+  },
+  {
+    "id": "world-setting:nyaumaeLawNote",
+    "target": "world:settings",
+    "label": "成年年龄：14岁成年，与九年义务教育结束、性同意年龄对齐",
+    "synonym": "nyaumaeLawNote"
+  },
+  {
+    "id": "dictionary:AAA",
+    "target": "world:dictionary",
+    "label": "AAA",
+    "synonym": "痛"
+  },
+  {
+    "id": "dictionary:aa",
+    "target": "world:dictionary",
+    "label": "aa",
+    "synonym": "啊"
+  },
+  {
+    "id": "dictionary:ai",
+    "target": "world:dictionary",
+    "label": "ai",
+    "synonym": "爱"
+  },
+  {
+    "id": "dictionary:al",
+    "target": "world:dictionary",
+    "label": "al",
+    "synonym": "都"
+  },
+  {
+    "id": "dictionary:aleid",
+    "target": "world:dictionary",
+    "label": "aleid",
+    "synonym": "万花筒"
+  },
+  {
+    "id": "dictionary:api",
+    "target": "world:dictionary",
+    "label": "api",
+    "synonym": "开心"
+  },
+  {
+    "id": "dictionary:ark",
+    "target": "world:dictionary",
+    "label": "ark",
+    "synonym": "好黑"
+  },
+  {
+    "id": "dictionary:asai",
+    "target": "world:dictionary",
+    "label": "asai",
+    "synonym": "温柔"
+  },
+  {
+    "id": "dictionary:at",
+    "target": "world:dictionary",
+    "label": "at",
+    "synonym": "在"
+  },
+  {
+    "id": "dictionary:aua",
+    "target": "world:dictionary",
+    "label": "aua",
+    "synonym": "阿姨"
+  },
+  {
+    "id": "dictionary:ba",
+    "target": "world:dictionary",
+    "label": "ba",
+    "synonym": "8"
+  },
+  {
+    "id": "dictionary:baba",
+    "target": "world:dictionary",
+    "label": "baba",
+    "synonym": "爸爸"
+  },
+  {
+    "id": "dictionary:bee",
+    "target": "world:dictionary",
+    "label": "bee",
+    "synonym": "被"
+  },
+  {
+    "id": "dictionary:bi",
+    "target": "world:dictionary",
+    "label": "bi",
+    "synonym": "不"
+  },
+  {
+    "id": "dictionary:bii",
+    "target": "world:dictionary",
+    "label": "bii",
+    "synonym": "分别"
+  },
+  {
+    "id": "dictionary:bice-om",
+    "target": "world:dictionary",
+    "label": "bice-om",
+    "synonym": "变成"
+  },
+  {
+    "id": "dictionary:bu",
+    "target": "world:dictionary",
+    "label": "bu",
+    "synonym": "却"
+  },
+  {
+    "id": "dictionary:can",
+    "target": "world:dictionary",
+    "label": "can",
+    "synonym": "看"
+  },
+  {
+    "id": "dictionary:cane",
+    "target": "world:dictionary",
+    "label": "cane",
+    "synonym": "眼睛"
+  },
+  {
+    "id": "dictionary:canen",
+    "target": "world:dictionary",
+    "label": "canen",
+    "synonym": "才能"
+  },
+  {
+    "id": "dictionary:chad",
+    "target": "world:dictionary",
+    "label": "chad",
+    "synonym": "差"
+  },
+  {
+    "id": "dictionary:chii",
+    "target": "world:dictionary",
+    "label": "chii",
+    "synonym": "嘴巴"
+  },
+  {
+    "id": "dictionary:chi",
+    "target": "world:dictionary",
+    "label": "chi",
+    "synonym": "语言"
+  },
+  {
+    "id": "dictionary:chowa",
+    "target": "world:dictionary",
+    "label": "chowa",
+    "synonym": "选我"
+  },
+  {
+    "id": "dictionary:chre",
+    "target": "world:dictionary",
+    "label": "chre",
+    "synonym": "树"
+  },
+  {
+    "id": "dictionary:cip-su",
+    "target": "world:dictionary",
+    "label": "cip-su",
+    "synonym": "夏令营"
+  },
+  {
+    "id": "dictionary:com",
+    "target": "world:dictionary",
+    "label": "com",
+    "synonym": "来、到来"
+  },
+  {
+    "id": "dictionary:da",
+    "target": "world:dictionary",
+    "label": "da",
+    "synonym": "零和"
+  },
+  {
+    "id": "dictionary:dadi",
+    "target": "world:dictionary",
+    "label": "dadi",
+    "synonym": "同时有合作和竞争；舞蹈"
+  },
+  {
+    "id": "dictionary:dait",
+    "target": "world:dictionary",
+    "label": "dait",
+    "synonym": "等待"
+  },
+  {
+    "id": "dictionary:dart-thi",
+    "target": "world:dictionary",
+    "label": "dart-thi",
+    "synonym": "脏东西"
+  },
+  {
+    "id": "dictionary:defi",
+    "target": "world:dictionary",
+    "label": "defi",
+    "synonym": "一定"
+  },
+  {
+    "id": "dictionary:deg",
+    "target": "world:dictionary",
+    "label": "deg",
+    "synonym": "退化"
+  },
+  {
+    "id": "dictionary:dele",
+    "target": "world:dictionary",
+    "label": "dele",
+    "synonym": "删掉"
+  },
+  {
+    "id": "dictionary:desi",
+    "target": "world:dictionary",
+    "label": "desi",
+    "synonym": "愿望、心愿"
+  },
+  {
+    "id": "dictionary:di",
+    "target": "world:dictionary",
+    "label": "di",
+    "synonym": "竞争"
+  },
+  {
+    "id": "dictionary:dla",
+    "target": "world:dictionary",
+    "label": "dla",
+    "synonym": "地方"
+  },
+  {
+    "id": "dictionary:do",
+    "target": "world:dictionary",
+    "label": "do",
+    "synonym": "给"
+  },
+  {
+    "id": "dictionary:dot",
+    "target": "world:dictionary",
+    "label": "dot",
+    "synonym": "顶点"
+  },
+  {
+    "id": "dictionary:duo",
+    "target": "world:dictionary",
+    "label": "duo",
+    "synonym": "脚"
+  },
+  {
+    "id": "dictionary:eaw",
+    "target": "world:dictionary",
+    "label": "eaw",
+    "synonym": "东西"
+  },
+  {
+    "id": "dictionary:ed",
+    "target": "world:dictionary",
+    "label": "ed",
+    "synonym": "了"
+  },
+  {
+    "id": "dictionary:eds",
+    "target": "world:dictionary",
+    "label": "eds",
+    "synonym": "边"
+  },
+  {
+    "id": "dictionary:end",
+    "target": "world:dictionary",
+    "label": "end",
+    "synonym": "和"
+  },
+  {
+    "id": "dictionary:eri",
+    "target": "world:dictionary",
+    "label": "eri",
+    "synonym": "2"
+  },
+  {
+    "id": "dictionary:esi",
+    "target": "world:dictionary",
+    "label": "esi",
+    "synonym": "兄弟姐妹"
+  },
+  {
+    "id": "dictionary:fa",
+    "target": "world:dictionary",
+    "label": "fa",
+    "synonym": "花"
+  },
+  {
+    "id": "dictionary:fine",
+    "target": "world:dictionary",
+    "label": "fine",
+    "synonym": "结束"
+  },
+  {
+    "id": "dictionary:fire",
+    "target": "world:dictionary",
+    "label": "fire",
+    "synonym": "生气"
+  },
+  {
+    "id": "dictionary:foley",
+    "target": "world:dictionary",
+    "label": "foley",
+    "synonym": "沿着"
+  },
+  {
+    "id": "dictionary:gab",
+    "target": "world:dictionary",
+    "label": "gab",
+    "synonym": "上班"
+  },
+  {
+    "id": "dictionary:gab-sapi",
+    "target": "world:dictionary",
+    "label": "gab-sapi",
+    "synonym": "工人"
+  },
+  {
+    "id": "dictionary:gali",
+    "target": "world:dictionary",
+    "label": "gali",
+    "synonym": "发条"
+  },
+  {
+    "id": "dictionary:good",
+    "target": "world:dictionary",
+    "label": "good",
+    "synonym": "关"
+  },
+  {
+    "id": "dictionary:grade",
+    "target": "world:dictionary",
+    "label": "grade",
+    "synonym": "年级"
+  },
+  {
+    "id": "dictionary:gudu",
+    "target": "world:dictionary",
+    "label": "gudu",
+    "synonym": "渴"
+  },
+  {
+    "id": "dictionary:gulu",
+    "target": "world:dictionary",
+    "label": "gulu",
+    "synonym": "饿"
+  },
+  {
+    "id": "dictionary:hao",
+    "target": "world:dictionary",
+    "label": "hao",
+    "synonym": "好"
+  },
+  {
+    "id": "dictionary:has",
+    "target": "world:dictionary",
+    "label": "has",
+    "synonym": "有"
+  },
+  {
+    "id": "dictionary:hawai",
+    "target": "world:dictionary",
+    "label": "hawai",
+    "synonym": "害怕"
+  },
+  {
+    "id": "dictionary:hednod",
+    "target": "world:dictionary",
+    "label": "hednod",
+    "synonym": "点头"
+  },
+  {
+    "id": "dictionary:hit",
+    "target": "world:dictionary",
+    "label": "hit",
+    "synonym": "恨"
+  },
+  {
+    "id": "dictionary:homoc",
+    "target": "world:dictionary",
+    "label": "homoc",
+    "synonym": "回家"
+  },
+  {
+    "id": "dictionary:iao",
+    "target": "world:dictionary",
+    "label": "iao",
+    "synonym": "要"
+  },
+  {
+    "id": "dictionary:ike",
+    "target": "world:dictionary",
+    "label": "ike",
+    "synonym": "如……般"
+  },
+  {
+    "id": "dictionary:ikes",
+    "target": "world:dictionary",
+    "label": "ikes",
+    "synonym": "一样"
+  },
+  {
+    "id": "dictionary:iiai",
+    "target": "world:dictionary",
+    "label": "iiai",
+    "synonym": "土、土里"
+  },
+  {
+    "id": "dictionary:iiai-play-eaw",
+    "target": "world:dictionary",
+    "label": "iiai-play-eaw",
+    "synonym": "两栖动物"
+  },
+  {
+    "id": "dictionary:i",
+    "target": "world:dictionary",
+    "label": "i",
+    "synonym": "1"
+  },
+  {
+    "id": "dictionary:in",
+    "target": "world:dictionary",
+    "label": "in",
+    "synonym": "着"
+  },
+  {
+    "id": "dictionary:inase",
+    "target": "world:dictionary",
+    "label": "inase",
+    "synonym": "因为"
+  },
+  {
+    "id": "dictionary:ish",
+    "target": "world:dictionary",
+    "label": "ish",
+    "synonym": "是"
+  },
+  {
+    "id": "dictionary:isia",
+    "target": "world:dictionary",
+    "label": "isia",
+    "synonym": "吗"
+  },
+  {
+    "id": "dictionary:iter",
+    "target": "world:dictionary",
+    "label": "iter",
+    "synonym": "眼泪"
+  },
+  {
+    "id": "dictionary:itio",
+    "target": "world:dictionary",
+    "label": "itio",
+    "synonym": "明明"
+  },
+  {
+    "id": "dictionary:iu:",
+    "target": "world:dictionary",
+    "label": "iu:",
+    "synonym": "9"
+  },
+  {
+    "id": "dictionary:ium",
+    "target": "world:dictionary",
+    "label": "ium",
+    "synonym": "游戏、博弈"
+  },
+  {
+    "id": "dictionary:ioina",
+    "target": "world:dictionary",
+    "label": "ioina",
+    "synonym": "永远"
+  },
+  {
+    "id": "dictionary:izh",
+    "target": "world:dictionary",
+    "label": "izh",
+    "synonym": "一直"
+  },
+  {
+    "id": "dictionary:kili",
+    "target": "world:dictionary",
+    "label": "kili",
+    "synonym": "笑"
+  },
+  {
+    "id": "dictionary:kochi",
+    "target": "world:dictionary",
+    "label": "kochi",
+    "synonym": "孩子"
+  },
+  {
+    "id": "dictionary:kodachi",
+    "target": "world:dictionary",
+    "label": "kodachi",
+    "synonym": "好孩子"
+  },
+  {
+    "id": "dictionary:kosapi",
+    "target": "world:dictionary",
+    "label": "kosapi",
+    "synonym": "亲生孩子"
+  },
+  {
+    "id": "dictionary:kui",
+    "target": "world:dictionary",
+    "label": "kui",
+    "synonym": "7"
+  },
+  {
+    "id": "dictionary:les",
+    "target": "world:dictionary",
+    "label": "les",
+    "synonym": "数字"
+  },
+  {
+    "id": "dictionary:liki",
+    "target": "world:dictionary",
+    "label": "liki",
+    "synonym": "年"
+  },
+  {
+    "id": "dictionary:lili",
+    "target": "world:dictionary",
+    "label": "lili",
+    "synonym": "香草"
+  },
+  {
+    "id": "dictionary:lina",
+    "target": "world:dictionary",
+    "label": "lina",
+    "synonym": "线"
+  },
+  {
+    "id": "dictionary:lini",
+    "target": "world:dictionary",
+    "label": "lini",
+    "synonym": "直"
+  },
+  {
+    "id": "dictionary:live",
+    "target": "world:dictionary",
+    "label": "live",
+    "synonym": "肺"
+  },
+  {
+    "id": "dictionary:loh",
+    "target": "world:dictionary",
+    "label": "loh",
+    "synonym": "环"
+  },
+  {
+    "id": "dictionary:love",
+    "target": "world:dictionary",
+    "label": "love",
+    "synonym": "心"
+  },
+  {
+    "id": "dictionary:lumin",
+    "target": "world:dictionary",
+    "label": "lumin",
+    "synonym": "魔法棒"
+  },
+  {
+    "id": "dictionary:luma",
+    "target": "world:dictionary",
+    "label": "luma",
+    "synonym": "月光、融合"
+  },
+  {
+    "id": "dictionary:ma-dart",
+    "target": "world:dictionary",
+    "label": "ma-dart",
+    "synonym": "弄脏"
+  },
+  {
+    "id": "dictionary:mama",
+    "target": "world:dictionary",
+    "label": "mama",
+    "synonym": "妈妈"
+  },
+  {
+    "id": "dictionary:mak",
+    "target": "world:dictionary",
+    "label": "mak",
+    "synonym": "把"
+  },
+  {
+    "id": "dictionary:mae",
+    "target": "world:dictionary",
+    "label": "mae",
+    "synonym": "猫"
+  },
+  {
+    "id": "dictionary:mau",
+    "target": "world:dictionary",
+    "label": "mau",
+    "synonym": "猫科动物；猫科"
+  },
+  {
+    "id": "dictionary:may",
+    "target": "world:dictionary",
+    "label": "may",
+    "synonym": "怎么"
+  },
+  {
+    "id": "dictionary:me",
+    "target": "world:dictionary",
+    "label": "me",
+    "synonym": "见"
+  },
+  {
+    "id": "dictionary:mecia",
+    "target": "world:dictionary",
+    "label": "mecia",
+    "synonym": "门票"
+  },
+  {
+    "id": "dictionary:mi+",
+    "target": "world:dictionary",
+    "label": "mi+",
+    "synonym": "中间（前缀）"
+  },
+  {
+    "id": "dictionary:miia",
+    "target": "world:dictionary",
+    "label": "miia",
+    "synonym": "中午"
+  },
+  {
+    "id": "dictionary:misir",
+    "target": "world:dictionary",
+    "label": "misir",
+    "synonym": "认识"
+  },
+  {
+    "id": "dictionary:moeia",
+    "target": "world:dictionary",
+    "label": "moeia",
+    "synonym": "萌芽"
+  },
+  {
+    "id": "dictionary:n+",
+    "target": "world:dictionary",
+    "label": "n+",
+    "synonym": "后一个（前缀）"
+  },
+  {
+    "id": "dictionary:nami",
+    "target": "world:dictionary",
+    "label": "nami",
+    "synonym": "大家"
+  },
+  {
+    "id": "dictionary:ne",
+    "target": "world:dictionary",
+    "label": "ne",
+    "synonym": "呢"
+  },
+  {
+    "id": "dictionary:need",
+    "target": "world:dictionary",
+    "label": "need",
+    "synonym": "需要"
+  },
+  {
+    "id": "dictionary:netia",
+    "target": "world:dictionary",
+    "label": "netia",
+    "synonym": "明天"
+  },
+  {
+    "id": "dictionary:nere",
+    "target": "world:dictionary",
+    "label": "nere",
+    "synonym": "哪里"
+  },
+  {
+    "id": "dictionary:nesi",
+    "target": "world:dictionary",
+    "label": "nesi",
+    "synonym": "弟弟妹妹"
+  },
+  {
+    "id": "dictionary:nia",
+    "target": "world:dictionary",
+    "label": "nia",
+    "synonym": "晚上"
+  },
+  {
+    "id": "dictionary:nomat",
+    "target": "world:dictionary",
+    "label": "nomat",
+    "synonym": "没关系"
+  },
+  {
+    "id": "dictionary:oiiai",
+    "target": "world:dictionary",
+    "label": "oiiai",
+    "synonym": "埋"
+  },
+  {
+    "id": "dictionary:oni",
+    "target": "world:dictionary",
+    "label": "oni",
+    "synonym": "只要"
+  },
+  {
+    "id": "dictionary:onion",
+    "target": "world:dictionary",
+    "label": "onion",
+    "synonym": "只能"
+  },
+  {
+    "id": "dictionary:ori",
+    "target": "world:dictionary",
+    "label": "ori",
+    "synonym": "或；至少一个成立"
+  },
+  {
+    "id": "dictionary:p+",
+    "target": "world:dictionary",
+    "label": "p+",
+    "synonym": "前一个（前缀）"
+  },
+  {
+    "id": "dictionary:pai",
+    "target": "world:dictionary",
+    "label": "pai",
+    "synonym": "手"
+  },
+  {
+    "id": "dictionary:pat",
+    "target": "world:dictionary",
+    "label": "pat",
+    "synonym": "摸"
+  },
+  {
+    "id": "dictionary:pei",
+    "target": "world:dictionary",
+    "label": "pei",
+    "synonym": "开、打开水龙头"
+  },
+  {
+    "id": "dictionary:pes",
+    "target": "world:dictionary",
+    "label": "pes",
+    "synonym": "现在"
+  },
+  {
+    "id": "dictionary:pesi",
+    "target": "world:dictionary",
+    "label": "pesi",
+    "synonym": "哥哥姐姐"
+  },
+  {
+    "id": "dictionary:pilt",
+    "target": "world:dictionary",
+    "label": "pilt",
+    "synonym": "可怜"
+  },
+  {
+    "id": "dictionary:pipir",
+    "target": "world:dictionary",
+    "label": "pipir",
+    "synonym": "纸"
+  },
+  {
+    "id": "dictionary:pia",
+    "target": "world:dictionary",
+    "label": "pia",
+    "synonym": "早上"
+  },
+  {
+    "id": "dictionary:pitia",
+    "target": "world:dictionary",
+    "label": "pitia",
+    "synonym": "昨天"
+  },
+  {
+    "id": "dictionary:plii",
+    "target": "world:dictionary",
+    "label": "plii",
+    "synonym": "求"
+  },
+  {
+    "id": "dictionary:play",
+    "target": "world:dictionary",
+    "label": "play",
+    "synonym": "水"
+  },
+  {
+    "id": "dictionary:play-bi-eaw",
+    "target": "world:dictionary",
+    "label": "play-bi-eaw",
+    "synonym": "水生哺乳动物"
+  },
+  {
+    "id": "dictionary:play-eaw",
+    "target": "world:dictionary",
+    "label": "play-eaw",
+    "synonym": "鱼"
+  },
+  {
+    "id": "dictionary:pr-apium",
+    "target": "world:dictionary",
+    "label": "pr-apium",
+    "synonym": "游乐园"
+  },
+  {
+    "id": "dictionary:rad",
+    "target": "world:dictionary",
+    "label": "rad",
+    "synonym": "读"
+  },
+  {
+    "id": "dictionary:rad-kochi",
+    "target": "world:dictionary",
+    "label": "rad-kochi",
+    "synonym": "童话"
+  },
+  {
+    "id": "dictionary:rapid",
+    "target": "world:dictionary",
+    "label": "rapid",
+    "synonym": "很快"
+  },
+  {
+    "id": "dictionary:ray",
+    "target": "world:dictionary",
+    "label": "ray",
+    "synonym": "雨"
+  },
+  {
+    "id": "dictionary:redo",
+    "target": "world:dictionary",
+    "label": "redo",
+    "synonym": "还给"
+  },
+  {
+    "id": "dictionary:ru",
+    "target": "world:dictionary",
+    "label": "ru",
+    "synonym": "全部"
+  },
+  {
+    "id": "dictionary:roo",
+    "target": "world:dictionary",
+    "label": "roo",
+    "synonym": "红色"
+  },
+  {
+    "id": "dictionary:rosmie",
+    "target": "world:dictionary",
+    "label": "rosmie",
+    "synonym": "绚烂"
+  },
+  {
+    "id": "dictionary:sab",
+    "target": "world:dictionary",
+    "label": "sab",
+    "synonym": "上学"
+  },
+  {
+    "id": "dictionary:sadi",
+    "target": "world:dictionary",
+    "label": "sadi",
+    "synonym": "伤心"
+  },
+  {
+    "id": "dictionary:sadii",
+    "target": "world:dictionary",
+    "label": "sadii",
+    "synonym": "难过"
+  },
+  {
+    "id": "dictionary:saki",
+    "target": "world:dictionary",
+    "label": "saki",
+    "synonym": "世界"
+  },
+  {
+    "id": "dictionary:salu",
+    "target": "world:dictionary",
+    "label": "salu",
+    "synonym": "月（时间）"
+  },
+  {
+    "id": "dictionary:san",
+    "target": "world:dictionary",
+    "label": "san",
+    "synonym": "3"
+  },
+  {
+    "id": "dictionary:sapi",
+    "target": "world:dictionary",
+    "label": "sapi",
+    "synonym": "人"
+  },
+  {
+    "id": "dictionary:sepia",
+    "target": "world:dictionary",
+    "label": "sepia",
+    "synonym": "小时"
+  },
+  {
+    "id": "dictionary:secio",
+    "target": "world:dictionary",
+    "label": "secio",
+    "synonym": "秒"
+  },
+  {
+    "id": "dictionary:sesia",
+    "target": "world:dictionary",
+    "label": "sesia",
+    "synonym": "分钟"
+  },
+  {
+    "id": "dictionary:she",
+    "target": "world:dictionary",
+    "label": "she",
+    "synonym": "说"
+  },
+  {
+    "id": "dictionary:shi",
+    "target": "world:dictionary",
+    "label": "shi",
+    "synonym": "亲爱的"
+  },
+  {
+    "id": "dictionary:si",
+    "target": "world:dictionary",
+    "label": "si",
+    "synonym": "消失；4"
+  },
+  {
+    "id": "dictionary:sio",
+    "target": "world:dictionary",
+    "label": "sio",
+    "synonym": "合作"
+  },
+  {
+    "id": "dictionary:siti",
+    "target": "world:dictionary",
+    "label": "siti",
+    "synonym": "星星"
+  },
+  {
+    "id": "dictionary:slix",
+    "target": "world:dictionary",
+    "label": "slix",
+    "synonym": "休息"
+  },
+  {
+    "id": "dictionary:sp-chm-bom",
+    "target": "world:dictionary",
+    "label": "sp-chm-bom",
+    "synonym": "鞭炮"
+  },
+  {
+    "id": "dictionary:steptra",
+    "target": "world:dictionary",
+    "label": "steptra",
+    "synonym": "踩到陷阱"
+  },
+  {
+    "id": "dictionary:stli",
+    "target": "world:dictionary",
+    "label": "stli",
+    "synonym": "太阳"
+  },
+  {
+    "id": "dictionary:st-vcc-gnd",
+    "target": "world:dictionary",
+    "label": "st-vcc-gnd",
+    "synonym": "开天辟地"
+  },
+  {
+    "id": "dictionary:such",
+    "target": "world:dictionary",
+    "label": "such",
+    "synonym": "这样"
+  },
+  {
+    "id": "dictionary:sum",
+    "target": "world:dictionary",
+    "label": "sum",
+    "synonym": "这么"
+  },
+  {
+    "id": "dictionary:te",
+    "target": "world:dictionary",
+    "label": "te",
+    "synonym": "这"
+  },
+  {
+    "id": "dictionary:teši",
+    "target": "world:dictionary",
+    "label": "teši",
+    "synonym": "这个个体；当前所指的对象"
+  },
+  {
+    "id": "dictionary:Tešitšemau",
+    "target": "world:dictionary",
+    "label": "Tešitšemau",
+    "synonym": "这个个体属于猫科动物；这是一只猫"
+  },
+  {
+    "id": "dictionary:tia",
+    "target": "world:dictionary",
+    "label": "tia",
+    "synonym": "天"
+  },
+  {
+    "id": "dictionary:tia-eaw",
+    "target": "world:dictionary",
+    "label": "tia-eaw",
+    "synonym": "鸟"
+  },
+  {
+    "id": "dictionary:ticha",
+    "target": "world:dictionary",
+    "label": "ticha",
+    "synonym": "老师"
+  },
+  {
+    "id": "dictionary:tine",
+    "target": "world:dictionary",
+    "label": "tine",
+    "synonym": "耳朵"
+  },
+  {
+    "id": "dictionary:titi",
+    "target": "world:dictionary",
+    "label": "titi",
+    "synonym": "亮晶晶"
+  },
+  {
+    "id": "dictionary:to",
+    "target": "world:dictionary",
+    "label": "to",
+    "synonym": "那"
+  },
+  {
+    "id": "dictionary:toa",
+    "target": "world:dictionary",
+    "label": "toa",
+    "synonym": "对"
+  },
+  {
+    "id": "dictionary:toere",
+    "target": "world:dictionary",
+    "label": "toere",
+    "synonym": "这里"
+  },
+  {
+    "id": "dictionary:togi",
+    "target": "world:dictionary",
+    "label": "togi",
+    "synonym": "一起"
+  },
+  {
+    "id": "dictionary:tok",
+    "target": "world:dictionary",
+    "label": "tok",
+    "synonym": "丢"
+  },
+  {
+    "id": "dictionary:tše",
+    "target": "world:dictionary",
+    "label": "tše",
+    "synonym": "属于某个集合或类别"
+  },
+  {
+    "id": "dictionary:tšen",
+    "target": "world:dictionary",
+    "label": "tšen",
+    "synonym": "包含于；子集（含等于）"
+  },
+  {
+    "id": "dictionary:uns",
+    "target": "world:dictionary",
+    "label": "uns",
+    "synonym": "叔叔"
+  },
+  {
+    "id": "dictionary:u",
+    "target": "world:dictionary",
+    "label": "u",
+    "synonym": "5"
+  },
+  {
+    "id": "dictionary:up",
+    "target": "world:dictionary",
+    "label": "up",
+    "synonym": "上"
+  },
+  {
+    "id": "dictionary:us",
+    "target": "world:dictionary",
+    "label": "us",
+    "synonym": "用；只是"
+  },
+  {
+    "id": "dictionary:ü",
+    "target": "world:dictionary",
+    "label": "ü",
+    "synonym": "你"
+  },
+  {
+    "id": "dictionary:üdoua",
+    "target": "world:dictionary",
+    "label": "üdoua",
+    "synonym": "没收"
+  },
+  {
+    "id": "dictionary:vani",
+    "target": "world:dictionary",
+    "label": "vani",
+    "synonym": "任意；对所有"
+  },
+  {
+    "id": "dictionary:vew",
+    "target": "world:dictionary",
+    "label": "vew",
+    "synonym": "新"
+  },
+  {
+    "id": "dictionary:wa",
+    "target": "world:dictionary",
+    "label": "wa",
+    "synonym": "我"
+  },
+  {
+    "id": "dictionary:wabest",
+    "target": "world:dictionary",
+    "label": "wabest",
+    "synonym": "我最棒"
+  },
+  {
+    "id": "dictionary:wafin",
+    "target": "world:dictionary",
+    "label": "wafin",
+    "synonym": "我最好"
+  },
+  {
+    "id": "dictionary:wah",
+    "target": "world:dictionary",
+    "label": "wah",
+    "synonym": "什么"
+  },
+  {
+    "id": "dictionary:waho",
+    "target": "world:dictionary",
+    "label": "waho",
+    "synonym": "多少"
+  },
+  {
+    "id": "dictionary:wam",
+    "target": "world:dictionary",
+    "label": "wam",
+    "synonym": "为什么"
+  },
+  {
+    "id": "dictionary:wania",
+    "target": "world:dictionary",
+    "label": "wania",
+    "synonym": "想、想要"
+  },
+  {
+    "id": "dictionary:wed",
+    "target": "world:dictionary",
+    "label": "wed",
+    "synonym": "风"
+  },
+  {
+    "id": "dictionary:wene",
+    "target": "world:dictionary",
+    "label": "wene",
+    "synonym": "鼻子"
+  },
+  {
+    "id": "dictionary:wata",
+    "target": "world:dictionary",
+    "label": "wata",
+    "synonym": "光"
+  },
+  {
+    "id": "dictionary:wi",
+    "target": "world:dictionary",
+    "label": "wi",
+    "synonym": "会"
+  },
+  {
+    "id": "dictionary:wol",
+    "target": "world:dictionary",
+    "label": "wol",
+    "synonym": "狗"
+  },
+  {
+    "id": "dictionary:xap-ang-3",
+    "target": "world:dictionary",
+    "label": "xap-ang-3",
+    "synonym": "三角形"
+  },
+  {
+    "id": "dictionary:xapi",
+    "target": "world:dictionary",
+    "label": "xapi",
+    "synonym": "谁"
+  },
+  {
+    "id": "dictionary:yin",
+    "target": "world:dictionary",
+    "label": "yin",
+    "synonym": "0"
+  },
+  {
+    "id": "dictionary:yo",
+    "target": "world:dictionary",
+    "label": "yo",
+    "synonym": "的"
+  },
+  {
+    "id": "dictionary:yoo",
+    "target": "world:dictionary",
+    "label": "yoo",
+    "synonym": "地（副词标记）"
+  },
+  {
+    "id": "dictionary:yu:",
+    "target": "world:dictionary",
+    "label": "yu:",
+    "synonym": "6"
+  },
+  {
+    "id": "dictionary:zai",
+    "target": "world:dictionary",
+    "label": "zai",
+    "synonym": "存在至少一个"
+  },
+  {
+    "id": "dictionary:zak",
+    "target": "world:dictionary",
+    "label": "zak",
+    "synonym": "走"
+  },
+  {
+    "id": "calculator:p2r",
+    "target": "world:calculators",
+    "label": "亲缘距离公式计算器",
+    "synonym": "Kinship Distance p₂r Calculator"
+  },
+  {
+    "id": "calculator:importance",
+    "target": "world:calculators",
+    "label": "重要程度最大值试算",
+    "synonym": "Importance Maximum Sampler"
+  },
+  {
+    "id": "calculator:externalGoodness",
+    "target": "world:calculators",
+    "label": "外部好坏判定器",
+    "synonym": "External Goodness Rule Checker"
+  },
+  {
+    "id": "calculator:nyaumaeEra",
+    "target": "world:calculators",
+    "label": "nyaumæ 纪元换算",
+    "synonym": "nyaumæ Era Converter"
+  },
+  {
+    "id": "calculator:sacrificeRisk",
+    "target": "world:calculators",
+    "label": "献祭抽签概率池",
+    "synonym": "Sacrifice Lottery Risk Pool"
+  },
+  {
+    "id": "calculator:arkAdmission",
+    "target": "world:calculators",
+    "label": "方舟两套准入标准检查器",
+    "synonym": "Ark Admission Criteria Checker"
+  },
+  {
+    "id": "calculator:glove",
+    "target": "world:calculators",
+    "label": "《手套宪章》概率代入器",
+    "synonym": "Glove Charter Probability Evaluator"
+  },
+  {
+    "id": "calculator:cityResetProbability",
+    "target": "world:calculators",
+    "label": "城市重置概率与等待时间",
+    "synonym": "City Reset Probability & Waiting Time"
+  },
+  {
+    "id": "calculator:cityResetAllocation",
+    "target": "world:calculators",
+    "label": "城市资产与人口权重核算",
+    "synonym": "City Asset & Population Weight Check"
+  },
+  {
+    "id": "calculator:citizenUpgrade",
+    "target": "world:calculators",
+    "label": "等级公民升级申请检查",
+    "synonym": "Citizen Level Upgrade Checker"
+  },
+  {
+    "id": "calculator:ageDigit",
+    "target": "world:calculators",
+    "label": "年龄位数称谓查询",
+    "synonym": "Age Bracket & Title Lookup"
+  },
+  {
+    "id": "calculator:elderDevelopment",
+    "target": "world:calculators",
+    "label": "长老发育／衰老进程换算",
+    "synonym": "Elder Development & Ageing Rate"
+  },
+  {
+    "id": "calculator:fundraising",
+    "target": "world:calculators",
+    "label": "认筹判定（两种方式）",
+    "synonym": "Fundraising Checker (Two Methods)"
+  },
+  {
+    "id": "calculator:dbPcf",
+    "target": "world:calculators",
+    "label": "DB-PCF 补贴与抵扣核算",
+    "synonym": "DB-PCF Subsidy & Deduction Calculator"
+  },
+  {
+    "id": "calculator:welfareTest",
+    "target": "world:calculators",
+    "label": "福利领取不双标两关测试",
+    "synonym": "Welfare Double-Standard Test"
+  },
+  {
+    "id": "calculator:taxV1",
+    "target": "world:calculators",
+    "label": "自报税率 V1 均衡试算",
+    "synonym": "Self-Reported Tax Rate V1 Simulator"
+  },
+  {
+    "id": "calculator:selfChosenAge",
+    "target": "world:calculators",
+    "label": "法律年龄自选可达性",
+    "synonym": "Self-Chosen Legal Age Reachability"
+  },
+  {
+    "id": "calculator:ageOptIn",
+    "target": "world:calculators",
+    "label": "年龄 Opt-in 分数计算",
+    "synonym": "Age Opt-in Score Calculator"
+  },
+  {
+    "id": "calculator:parentPaying",
+    "target": "world:calculators",
+    "label": "父母买单法代价分配",
+    "synonym": "Parent-Pays Law Cost Allocation"
+  },
+  {
+    "id": "calculator:teacherVoting",
+    "target": "world:calculators",
+    "label": "教师年度投票均分",
+    "synonym": "Teacher Annual Vote Average"
+  },
+  {
+    "id": "calculator:schoolSeatTrading",
+    "target": "world:calculators",
+    "label": "学籍交易 95／5 分账",
+    "synonym": "School Seat 95/5 Split"
+  },
+  {
+    "id": "calculator:swingLottery",
+    "target": "world:calculators",
+    "label": "彩票计划份额分配",
+    "synonym": "Lottery Ticket Allocation"
+  },
+  {
+    "id": "calculator:swingStride",
+    "target": "world:calculators",
+    "label": "步长计划比例核算",
+    "synonym": "Stride Proportional Allocation"
+  },
+  {
+    "id": "calculator:winterBreak",
+    "target": "world:calculators",
+    "label": "寒假报告线性比例外推",
+    "synonym": "Winter Report Linear Extrapolation"
+  },
+  {
+    "id": "calculator:aiEnergy",
+    "target": "world:calculators",
+    "label": "AI 能耗量级换算",
+    "synonym": "AI Energy Scale Converter"
+  },
+  {
+    "id": "calculator:combat",
+    "target": "world:calculators",
+    "label": "技能对战同步出手判定",
+    "synonym": "Combat Skill Simultaneous-Action Resolver"
+  },
+  {
+    "id": "calculator:sentencingBuyout",
+    "target": "world:calculators",
+    "label": "轻判赎买与清偿试算",
+    "synonym": "Leniency Buyout & Repayment"
+  },
+  {
+    "id": "calculator:sentencingRange",
+    "target": "world:calculators",
+    "label": "量刑区间 A–B 检查器",
+    "synonym": "Sentencing Interval A–B Checker"
+  },
+  {
+    "id": "calculator:hateScore",
+    "target": "world:calculators",
+    "label": "行为分与恨的加权度量",
+    "synonym": "Behaviour Score & Hate Metric"
+  },
+  {
+    "id": "calculator:victimCap",
+    "target": "world:calculators",
+    "label": "受害者预期封顶惩罚",
+    "synonym": "Victim-Capped Punishment"
+  },
+  {
+    "id": "calculator:regulationMonotonic",
+    "target": "world:calculators",
+    "label": "惩罚单调性对照检查",
+    "synonym": "Punishment Monotonicity Check"
+  },
+  {
+    "id": "calculator:regulationStartLine",
+    "target": "world:calculators",
+    "label": "《规定》启动线区间判定",
+    "synonym": "Regulation Starting-Line Check"
+  },
+  {
+    "id": "calculator:concentricMonotonic",
+    "target": "world:calculators",
+    "label": "同心圆层级单调检查",
+    "synonym": "Concentric Circles Monotonicity Check"
+  },
+  {
+    "id": "calculator:nyaumaeLaw",
+    "target": "world:calculators",
+    "label": "Nyaumae’s Law 年龄规则查询",
+    "synonym": "Nyaumae’s Law Age Rules Lookup"
+  },
+  {
+    "id": "calculator:sixDistricts",
+    "target": "world:calculators",
+    "label": "六区一般准入与持有风险查询",
+    "synonym": "Six Districts Substance Permission Lookup"
+  }
+]

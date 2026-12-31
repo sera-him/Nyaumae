@@ -1,0 +1,1 @@
+import type{Group}from 'three';import type{StreetController,Block}from './types';export const blocks:Block[];export function hitsBlock(x:number,z:number,r?:number):boolean;export function mountAnnex(root:Group):StreetController;

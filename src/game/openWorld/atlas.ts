@@ -37,6 +37,7 @@ export const ZONE_BY_ID = Object.fromEntries(ZONES.map((zone) => [zone.id, zone]
 
 export interface GameSeed {
   id: string;
+  cover?: string;
   name: Localized;
   desc: Localized;
   icon: string;
@@ -47,6 +48,7 @@ export const GAMES: GameSeed[] = PLAYABLE_GAMES.filter((game) => !game.externalU
   id: game.id,
   name: game.name,
   desc: game.desc,
+  cover: game.cover,
   icon: game.icon,
   color: game.color,
 }));

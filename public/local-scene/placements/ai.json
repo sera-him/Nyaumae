@@ -1,0 +1,1 @@
+{"zone":"ai","entryCount":1,"entries":[{"content_id":"entry:ai-pods","name":"三座对话舱（海洋/甜梦/极光）","category":"ai-pod","priority":"P0","zone":"ai","bucket":"已承接","targets":["ai:ocean","ai:sweet","ai:aurora"],"targetRaw":"ai:ocean / ai:sweet / ai:aurora（现有三座对话舱）","interaction":"进入舱体对话；主题皮肤独立","notes":""}]}

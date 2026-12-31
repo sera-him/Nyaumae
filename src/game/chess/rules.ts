@@ -84,7 +84,7 @@ export function applyPoisonFilter(
 }
 
 /** 中毒是否导致棋子移除 */
-export function isPoisonedRemoved(piece: Piece, poisonCount: number): boolean {
+export function isPoisonedRemoved(piece: Pick<Piece, 'type'>, poisonCount: number): boolean {
   if (POISON_IMMUNE.includes(piece.type)) return false;
   if (poisonCount <= 0) return false;
 
@@ -156,8 +156,8 @@ export function antiSkeletonMustPromote(piece: Piece, pos: Position): boolean {
 
 /** 检查己方是否有鸵鸟 */
 export function hasOwnOstrich(board: Board, player: Player): boolean {
-  const pieces = findAllPieces(board, player);
-  return pieces.some(p => p.piece.type === 'O');
+  return board.some(row => row.some(cell => cell && typeof cell !== 'string' &&
+    cell.owner === player && cell.type === 'O'));
 }
 
 /** 王自动变为猫娘的条件：己方有鸵鸟 */
@@ -244,8 +244,8 @@ export function getWhaleZones(board: Board, owner?: Player): Set<string> {
   const zones = new Set<string>();
   for (let row = 0; row < BOARD_SIZE; row++) {
     for (let col = 0; col < BOARD_SIZE; col++) {
-      const p = getPiece(board, { row, col });
-      if (p && p.type === 'H' && (!owner || p.owner === owner)) {
+      const p = board[row][col];
+      if (p && typeof p !== 'string' && p.type === 'H' && (!owner || p.owner === owner)) {
         for (const adj of getSurrounding8({ row, col })) {
           zones.add(`${adj.row},${adj.col}`);
         }
@@ -282,12 +282,14 @@ export function filterWhaleZones(
   _player: Player,
   moves: { to: Position; isCapture: boolean }[],
   pieceType?: PieceType,
+  zones?: Set<string>,
 ): { to: Position; isCapture: boolean }[] {
   // 巨鲸自身不受排斥区影响
   if (pieceType === 'H') return moves;
 
   // 获取所有巨鲸的排斥区（含己方和敌方）
-  const allZones = getWhaleZones(board);
+  const allZones = zones ?? getWhaleZones(board);
+  if (!allZones.size) return moves;
   return moves.filter(m => {
     // 其他棋子一律不能进入巨鲸周围 8 格，吃子也不例外
     if (allZones.has(`${m.to.row},${m.to.col}`)) {
@@ -494,6 +496,11 @@ export function maineCoonFear(
 // 天线推子
 // ============================================================
 
+export function isAntennaJump(from: Position, to: Position): boolean {
+  const dr = Math.abs(to.row - from.row), dc = Math.abs(to.col - from.col);
+  return (dr === 2 && dc === 1) || (dr === 0 && dc === 2);
+}
+
 /** 获取天线可推的相邻棋子（方向：把左边甩到右边）
  *  面板：天线中毒 4–6 层「失去推子/破译」，≥4 层毒的天线不能推子。 */
 export function getAntennaPushTargets(
@@ -505,10 +512,9 @@ export function getAntennaPushTargets(
   const adjDirs: [number, number][] = [[-1,0],[1,0],[0,-1],[0,1]];
 
   const antenna = getPiece(board, antennaPos);
-  if (antenna && antenna.type === 'A') {
-    const aKey = pieceKey(antenna, antennaPos);
-    if ((poisonMap?.[aKey] || 0) >= 4) return targets;
-  }
+  if (antenna?.type !== 'A') return targets;
+  const aKey = pieceKey(antenna, antennaPos);
+  if ((poisonMap?.[aKey] || 0) >= 4) return targets;
 
   // 获取所有巨鲸排斥区，推子目标不能进入巨鲸区
   const whaleZones = getWhaleZones(board);

@@ -1,0 +1,946 @@
+{
+  "reasons": {
+    "crate": "外观明确描述可容纳物品的整箱或整筐，或有多只堆放。",
+    "bench": "原文同时给出长凳坐面和支撑结构或摆放方式。",
+    "canopy": "顶棚与立柱或支架构成可辨认的遮蔽空间。",
+    "sign": "主体为标识板、招牌、公告栏或独立陈列的海报，有明确板面或支架。",
+    "net": "立柱或架子之间张设网面，可用带网格的立式模型。",
+    "detail": "依附其他物体的小件、材质或局部细节。",
+    "behavior": "重点是动作或环境效果，单一静态模型表达不完整。",
+    "composite": "组合场景、泊位或空间布置，单个物体无法承接。",
+    "special": "悬挂牌、网兜、信报格、灯串、电子屏或小配件等，现有模型形态或尺寸不符。"
+  },
+  "records": {
+    "B006-25": {
+      "id": "wg2b-0047",
+      "name": "巷内市集与摊位排布",
+      "choice": "canopy",
+      "evidence": "临时摊位沿巷两侧排列，每个摊位约 1.5m 宽，折叠桌 + 遮阳布棚",
+      "resolution": "composite"
+    },
+    "B037-21": {
+      "id": "wg2a-2533",
+      "name": "港务旧岗亭记事黑板片",
+      "choice": "sign",
+      "evidence": "板面写旧船期（虚构），黑板框磨花，粉笔槽搁旧粉笔",
+      "resolution": "sign"
+    },
+    "B038-21": {
+      "id": "wg2a-0028",
+      "name": "门口堆头与易拉宝",
+      "choice": "sign",
+      "evidence": "纸箱/折叠堆头码放促销货品，高约 0.8 m",
+      "resolution": "composite"
+    },
+    "B044-23": {
+      "id": "wg2a-0667",
+      "name": "居民楼底商布幌子",
+      "choice": "sign",
+      "evidence": "候选色布幌挂门侧，布面旧色、边角磨毛",
+      "resolution": "special"
+    },
+    "B060-07": {
+      "id": "wg2a-2119",
+      "name": "蔬菜摊旧菜筐片",
+      "choice": "crate",
+      "evidence": "摊脚旧塑料菜筐，筐壁磕碰发白，筐孔沾菜叶",
+      "resolution": "crate"
+    },
+    "B087-18": {
+      "id": "wg2a-2153",
+      "name": "底商旧雨搭铁片片",
+      "choice": "canopy",
+      "evidence": "门檐下旧铁皮雨搭，板边卷边锈褐，搭接缝漏雨",
+      "resolution": "detail"
+    },
+    "B093-07": {
+      "id": "wg2b-0052",
+      "name": "候车亭座椅磨损与接缝积灰",
+      "choice": "bench",
+      "evidence": "木坐板中段磨出光滑亮面，两端保留原色木纹",
+      "resolution": "detail"
+    },
+    "B102-05": {
+      "id": "wg2b-1079",
+      "name": "深夜候车亭空座穿风",
+      "choice": "bench",
+      "evidence": "深夜亭内空凳成排，穿堂风掀动纸页",
+      "resolution": "behavior"
+    },
+    "B106-22": {
+      "id": "wg2b-0112",
+      "name": "体育馆看台与记录板",
+      "choice": "bench",
+      "evidence": "阶梯看台长凳，旁立一块记录板（比分 / 项目 / 出场名单）",
+      "resolution": "composite"
+    },
+    "B120-09": {
+      "id": "wg2a-1400",
+      "name": "储物旧纸箱布捆包片",
+      "choice": "crate",
+      "evidence": "旧纸箱摞起，箱外裹旧布包袱片",
+      "resolution": "crate"
+    },
+    "B120-14": {
+      "id": "wg2a-1450",
+      "name": "储物旧纸箱绳捆包片",
+      "choice": "crate",
+      "evidence": "旧纸箱摞起，箱外捆旧绳包袱片",
+      "resolution": "crate"
+    },
+    "B121-02": {
+      "id": "wg2a-1600",
+      "name": "储物旧纸箱布捆包片条",
+      "choice": "crate",
+      "evidence": "旧纸箱摞起，箱外裹旧布包袱片条",
+      "resolution": "crate"
+    },
+    "B121-07": {
+      "id": "wg2a-1850",
+      "name": "储物旧纸箱捆包片",
+      "choice": "crate",
+      "evidence": "旧纸箱裹旧物捆扎，包片磨毛",
+      "resolution": "crate"
+    },
+    "B121-18": {
+      "id": "wg2a-2150",
+      "name": "储物旧木箱片",
+      "choice": "crate",
+      "evidence": "墙角旧木箱片，箱板开裂，边角磨白",
+      "resolution": "crate"
+    },
+    "B121-22": {
+      "id": "wg2a-2250",
+      "name": "储物旧纸箱绳捆片",
+      "choice": "crate",
+      "evidence": "墙角旧纸箱绳捆片，纸箱受潮发软，捆绳磨损",
+      "resolution": "crate"
+    },
+    "B122-01": {
+      "id": "wg2a-2342",
+      "name": "客厅旧杂物纸箱封条片",
+      "choice": "crate",
+      "evidence": "客厅角旧杂物纸箱，箱盖用旧胶带封条封合，胶带脱胶卷边",
+      "resolution": "crate"
+    },
+    "B122-02": {
+      "id": "wg2a-2350",
+      "name": "储物旧木箱锁扣片",
+      "choice": "crate",
+      "evidence": "储物旧木包装箱，箱面铁钉加固，正面装旧铁锁扣，扣环锈褐",
+      "resolution": "crate"
+    },
+    "B122-03": {
+      "id": "wg2a-2392",
+      "name": "客厅旧纸箱摞封绳片",
+      "choice": "crate",
+      "evidence": "客厅旧纸箱一摞，箱盖用旧麻绳封捆，绳头散毛",
+      "resolution": "crate"
+    },
+    "B122-04": {
+      "id": "wg2a-2442",
+      "name": "客厅旧藤箱储物片",
+      "choice": "crate",
+      "evidence": "客厅旧藤编箱，箱盖半掩，藤条磨松",
+      "resolution": "crate"
+    },
+    "B122-05": {
+      "id": "wg2a-2449",
+      "name": "床头旧台灯座垫片",
+      "choice": "lamp",
+      "evidence": "床头柜旧台灯，灯座搁小垫布上，灯罩积灰",
+      "resolution": "detail"
+    },
+    "B122-06": {
+      "id": "wg2a-2492",
+      "name": "客厅旧木箱储物架片",
+      "choice": "crate",
+      "evidence": "客厅旧木箱，箱面铁钉加固，箱内叠旧衣物",
+      "resolution": "crate"
+    },
+    "B122-08": {
+      "id": "wg2a-2500",
+      "name": "储物旧板条箱盖片",
+      "choice": "crate",
+      "evidence": "储物旧板条箱，箱盖拆搁箱顶，板条缝隙塞旧纸",
+      "resolution": "crate"
+    },
+    "B122-09": {
+      "id": "wg2a-2542",
+      "name": "客厅旧纸箱捆绳片",
+      "choice": "crate",
+      "evidence": "纸箱摞叠，绳头打结，箱面写旧搬家用字（虚构）",
+      "resolution": "crate"
+    },
+    "B122-12": {
+      "id": "wg2a-2592",
+      "name": "客厅旧布箱叠片",
+      "choice": "crate",
+      "evidence": "布面收纳箱叠墙角，箱面磨白，箱角磕硬",
+      "resolution": "crate"
+    },
+    "B122-13": {
+      "id": "wg2a-2600",
+      "name": "储物旧旧纸箱片",
+      "choice": "crate",
+      "evidence": "旧纸箱搁储物角落，箱面写旧杂物品字（虚构），箱盖半开",
+      "resolution": "crate"
+    },
+    "B122-14": {
+      "id": "wg2a-2642",
+      "name": "客厅旧旧木箱片",
+      "choice": "crate",
+      "evidence": "旧木箱搁客厅角落，箱面磨白，箱盖半开",
+      "resolution": "crate"
+    },
+    "B122-16": {
+      "id": "wg2a-2692",
+      "name": "客厅旧藤编箱片",
+      "choice": "crate",
+      "evidence": "旧藤编箱搁角落，藤面磨白发亮，箱角磕硬",
+      "resolution": "crate"
+    },
+    "B122-18": {
+      "id": "wg2a-2746",
+      "name": "玄关旧鞋箱片",
+      "choice": "crate",
+      "evidence": "旧木鞋箱搁入户侧边，箱面磨白失光，箱沿磨毛",
+      "resolution": "crate"
+    },
+    "B122-23": {
+      "id": "wg2b-0139",
+      "name": "石墩 / 长凳可坐与轻晃",
+      "choice": "bench",
+      "evidence": "石墩 / 长条石凳若干，表面磨平",
+      "resolution": "behavior"
+    },
+    "B123-11": {
+      "id": "wg2b-0847",
+      "name": "石凳落座轻晃",
+      "choice": "bench",
+      "evidence": "石凳 / 长凳落座时轻微轻晃",
+      "resolution": "behavior"
+    },
+    "B123-20": {
+      "id": "wg2b-1095",
+      "name": "站牌塑封时刻表按压",
+      "choice": "sign",
+      "evidence": "塑封时刻表平整可按压，膜面反光",
+      "resolution": "behavior"
+    },
+    "B123-22": {
+      "id": "wg2b-1145",
+      "name": "站牌线路图覆膜轻按",
+      "choice": "sign",
+      "evidence": "走向图覆膜可轻按，膜面反光",
+      "resolution": "behavior"
+    },
+    "B123-24": {
+      "id": "wg2b-1195",
+      "name": "站牌时刻表翻牌拨动",
+      "choice": "sign",
+      "evidence": "翻牌时刻表片可拨翻转向，牌面旧化",
+      "resolution": "behavior"
+    },
+    "B124-03": {
+      "id": "wg2b-1295",
+      "name": "站牌塑封图面按压",
+      "choice": "sign",
+      "evidence": "塑封图面平整可轻按，膜面反光",
+      "resolution": "behavior"
+    },
+    "B124-05": {
+      "id": "wg2b-1345",
+      "name": "站牌线路指向拨片",
+      "choice": "sign",
+      "evidence": "线路栏装小拨片指向线路，拨片旧化",
+      "resolution": "detail"
+    },
+    "B124-09": {
+      "id": "wg2b-1445",
+      "name": "站牌时刻表塑封按压",
+      "choice": "sign",
+      "evidence": "塑封时刻表平整可轻按，膜面反光",
+      "resolution": "behavior"
+    },
+    "B126-06": {
+      "id": "wg2a-0185",
+      "name": "木船靠泊位",
+      "choice": "vessel",
+      "evidence": "2~3 只木船并排靠泊，船舷间距 0.5 m",
+      "resolution": "composite"
+    },
+    "B126-09": {
+      "id": "wg2a-0188",
+      "name": "港口铁丝网围墙",
+      "choice": "net",
+      "evidence": "铁丝网 + 钢管立柱高约 2 m，网面锈褐、局部弯折",
+      "resolution": "net"
+    },
+    "B128-10": {
+      "id": "wg2a-0490",
+      "name": "堤顶标杆",
+      "choice": "sign",
+      "evidence": "细钢杆立堤顶，杆身刷候选红白相间",
+      "resolution": "sign"
+    },
+    "B129-09": {
+      "id": "wg2a-0682",
+      "name": "渔船舷侧杂物网",
+      "choice": "net",
+      "evidence": "旧网兜挂舷侧，内塞候选旧布与零碎",
+      "resolution": "detail"
+    },
+    "B132-17": {
+      "id": "wg2a-1283",
+      "name": "堆场空箱旧铁皮签",
+      "choice": "sign",
+      "evidence": "空箱门边挂旧铁皮签，签面锈褐",
+      "resolution": "detail"
+    },
+    "B136-22": {
+      "id": "wg2a-2083",
+      "name": "堆场空箱旧封签铁片",
+      "choice": "sign",
+      "evidence": "空箱门边旧封签铁片，签面锈褐，印残缺箱号",
+      "resolution": "detail"
+    },
+    "B137-06": {
+      "id": "wg2a-2136",
+      "name": "岸边旧渔网碎片片",
+      "choice": "net",
+      "evidence": "岸边散落旧渔网碎片，网线打结挂贝壳，浮子褪色",
+      "resolution": "detail"
+    },
+    "B137-16": {
+      "id": "wg2a-2233",
+      "name": "堆场空箱编号木签",
+      "choice": "sign",
+      "evidence": "空箱门边旧木签，签面褪色，写残缺箱号",
+      "resolution": "detail"
+    },
+    "B137-25": {
+      "id": "wg2a-2288",
+      "name": "岸线旧渔网晾架片",
+      "choice": "net",
+      "evidence": "滩地旧木架撑起晾干渔网，网眼挂旧浮子，网线沾海盐白霜",
+      "resolution": "net"
+    },
+    "B138-05": {
+      "id": "wg2a-2340",
+      "name": "航标灯旧锈蚀灯罩片",
+      "choice": "lamp",
+      "evidence": "堤岸旧航标灯，灯罩玻璃蒙海盐雾，灯架锈褐",
+      "resolution": "detail"
+    },
+    "B138-07": {
+      "id": "wg2a-2386",
+      "name": "码头旧晾鱼干网架片",
+      "choice": "net",
+      "evidence": "滩地旧网架晾晒鱼干，网面挂咸鱼干串，网绳沾海盐",
+      "resolution": "net"
+    },
+    "B138-11": {
+      "id": "wg2a-2434",
+      "name": "渔需店旧网线浮漂盒片",
+      "choice": "crate",
+      "evidence": "店内旧木盒盛浮漂与钓线，盒盖半掩，浮漂插线板",
+      "resolution": "special"
+    },
+    "B138-12": {
+      "id": "wg2a-2436",
+      "name": "码头旧网片晾晒绳架片",
+      "choice": "net",
+      "evidence": "滩地旧绳架挂晾干渔网片，网眼挂旧浮子，网线沾海盐",
+      "resolution": "net"
+    },
+    "B138-17": {
+      "id": "wg2a-2484",
+      "name": "渔具铺旧网线坠子盒片",
+      "choice": "crate",
+      "evidence": "店内旧木盒盛铅坠与小铁件，盒盖半掩，坠子混网针",
+      "resolution": "special"
+    },
+    "B138-21": {
+      "id": "wg2a-2490",
+      "name": "灯桩旧灯座玻璃罩片",
+      "choice": "lamp",
+      "evidence": "灯桩旧灯座，玻璃罩蒙盐雾，罩座锈褐",
+      "resolution": "detail"
+    },
+    "B138-23": {
+      "id": "wg2a-2534",
+      "name": "渔需店旧鱼钩铁盒片",
+      "choice": "crate",
+      "evidence": "盒内排旧鱼钩，铁盒锈褐，盒盖半开",
+      "resolution": "special"
+    },
+    "B139-22": {
+      "id": "wg2a-2733",
+      "name": "港务旧值班长条椅片",
+      "choice": "bench",
+      "evidence": "旧木长条椅靠值班室墙边，椅面磨白发亮，椅腿磨毛",
+      "resolution": "bench"
+    },
+    "B139-23": {
+      "id": "wg2a-2734",
+      "name": "渔需店旧渔钩盒片",
+      "choice": "crate",
+      "evidence": "旧铁盒搁渔具铺柜台，盒内分格摆旧渔钩，盒盖半开",
+      "resolution": "special"
+    },
+    "B139-24": {
+      "id": "wg2a-2735",
+      "name": "冰库旧储冰木箱片",
+      "choice": "crate",
+      "evidence": "旧木箱搁冰库角落，箱面受潮发黑，箱缝结薄霜",
+      "resolution": "crate"
+    },
+    "B140-05": {
+      "id": "wg2a-2783",
+      "name": "渔港旧渔网片",
+      "choice": "net",
+      "evidence": "旧渔网片摊在渔具摊地面，网眼磨白发毛，网沿脱线开裂",
+      "resolution": "detail"
+    },
+    "B140-12": {
+      "id": "wg2a-0021",
+      "name": "阿芳包子铺红色灯箱",
+      "choice": "sign",
+      "evidence": "红色长条灯箱约 1.5×0.5 m，灯箱面绘一只胖胖的包子图案",
+      "resolution": "sign"
+    },
+    "B140-25": {
+      "id": "wg2a-0128",
+      "name": "店招霓虹灯字（克制）",
+      "choice": "sign",
+      "evidence": "候选店名以霓虹灯管字呈现，灯管暖红/暖白，个别灯管老化微闪",
+      "resolution": "special"
+    },
+    "B143-03": {
+      "id": "wg2a-1517",
+      "name": "夜宵摊旧长条凳片",
+      "choice": "bench",
+      "evidence": "旧长条凳片排开，凳面磨亮",
+      "resolution": "bench"
+    },
+    "B143-17": {
+      "id": "wg2a-1867",
+      "name": "夜宵摊旧长凳片",
+      "choice": "bench",
+      "evidence": "旧木长凳片排开，凳面磨亮",
+      "resolution": "bench"
+    },
+    "B144-01": {
+      "id": "wg2a-2078",
+      "name": "夜市棚架灯泡串片",
+      "choice": "lamp",
+      "evidence": "摊棚支架拉一串小灯泡，灯罩发黄，个别灯珠不亮",
+      "resolution": "special"
+    },
+    "B144-02": {
+      "id": "wg2a-2117",
+      "name": "鱼摊旧捞网兜片",
+      "choice": "net",
+      "evidence": "档口边旧捞网，网兜尼龙线挂鱼鳞，网圈锈褐",
+      "resolution": "special"
+    },
+    "B144-05": {
+      "id": "wg2a-2127",
+      "name": "夜市旧折叠长凳片",
+      "choice": "bench",
+      "evidence": "摊棚前旧折叠长凳，凳面木条磨亮，铁架锈褐",
+      "resolution": "bench"
+    },
+    "B144-06": {
+      "id": "wg2a-2128",
+      "name": "夜市旧摊棚布片",
+      "choice": "canopy",
+      "evidence": "摊棚支架旧帆布片，布面沾油渍，布边磨毛脱线",
+      "resolution": "detail"
+    },
+    "B144-09": {
+      "id": "wg2a-2217",
+      "name": "夜宵摊旧长木板凳片",
+      "choice": "bench",
+      "evidence": "摊棚前旧长木板凳，凳面木条磨亮，铁架锈褐",
+      "resolution": "bench"
+    },
+    "B144-14": {
+      "id": "wg2a-2324",
+      "name": "冷冻批发行旧泡沫箱盖片",
+      "choice": "crate",
+      "evidence": "店内旧泡沫箱摞放，箱盖扣在箱口，盖面沾冰霜与冻品屑",
+      "resolution": "crate"
+    },
+    "B144-16": {
+      "id": "wg2a-2418",
+      "name": "果摊旧木箱苹果筐片",
+      "choice": "crate",
+      "evidence": "摊面旧木箱装苹果，箱板缝塞碎纸，筐边磨毛",
+      "resolution": "crate"
+    },
+    "B144-20": {
+      "id": "wg2a-2474",
+      "name": "冻品行旧冻货纸箱捆片",
+      "choice": "crate",
+      "evidence": "店内旧冻货纸箱一摞，箱盖封旧胶带，箱内装冻品",
+      "resolution": "crate"
+    },
+    "B144-21": {
+      "id": "wg2a-2528",
+      "name": "冰鲜批发旧泡沫箱侧边片",
+      "choice": "crate",
+      "evidence": "箱壁压旧冰痕，箱盖搁旁，壁面贴旧货运单",
+      "resolution": "detail"
+    },
+    "B144-23": {
+      "id": "wg2a-2578",
+      "name": "冻品行旧纸箱捆扎片",
+      "choice": "crate",
+      "evidence": "纸箱打包摞柜台角，箱腰捆旧胶带，箱面贴旧货运单",
+      "resolution": "crate"
+    },
+    "B144-25": {
+      "id": "wg2a-2622",
+      "name": "果摊旧纸箱格片",
+      "choice": "crate",
+      "evidence": "旧纸箱分格摆水果，箱面写旧果名（虚构），箱腰捆胶带",
+      "resolution": "crate"
+    },
+    "B145-02": {
+      "id": "wg2a-2628",
+      "name": "冻品行旧保温箱摞片",
+      "choice": "crate",
+      "evidence": "旧保温箱摞柜台角，箱壁结薄霜，箱盖搁旁",
+      "resolution": "crate"
+    },
+    "B145-05": {
+      "id": "wg2a-2722",
+      "name": "果摊旧旧纸箱片",
+      "choice": "crate",
+      "evidence": "旧纸箱叠在果摊脚边，箱面压瘪起皱，箱沿磨毛脱胶",
+      "resolution": "crate"
+    },
+    "B145-06": {
+      "id": "wg2a-2728",
+      "name": "冻品行旧周转木箱片",
+      "choice": "crate",
+      "evidence": "旧周转木箱搁铺内角落，箱面磨出白印，箱缝受潮起毛",
+      "resolution": "crate"
+    },
+    "B145-09": {
+      "id": "wg2a-2776",
+      "name": "水果店旧果箱片",
+      "choice": "crate",
+      "evidence": "旧纸箱叠在果摊脚边，箱面压瘪起皱，箱沿磨毛脱胶",
+      "resolution": "crate"
+    },
+    "B145-10": {
+      "id": "wg2a-2778",
+      "name": "干洗店旧号牌片",
+      "choice": "sign",
+      "evidence": "旧塑料号牌挂在干洗店横杆钩上，牌面褪色发白，牌边磨毛",
+      "resolution": "detail"
+    },
+    "B146-02": {
+      "id": "wg2b-0073",
+      "name": "楼道公告留言墙",
+      "choice": "sign",
+      "evidence": "软木板 / 铁皮墙钉各类通知（物业费、停水电、活动、互助），夹便签与通知",
+      "resolution": "sign"
+    },
+    "B146-04": {
+      "id": "wg2b-0075",
+      "name": "失物招领与招领归还栏",
+      "choice": "sign",
+      "evidence": "专门招领栏贴失物与归还启事：捡到的物品（钥匙、水杯、伞、书本）、捡到地点与",
+      "resolution": "sign"
+    },
+    "B147-12": {
+      "id": "wg2b-0267",
+      "name": "鲜花店节日花束海报",
+      "choice": "sign",
+      "evidence": "彩印立牌花束图案与节日祝语",
+      "resolution": "sign"
+    },
+    "B147-25": {
+      "id": "wg2b-0320",
+      "name": "单元门口信件格",
+      "choice": "crate",
+      "evidence": "一格格信件格，夹报纸 / 信件",
+      "resolution": "special"
+    },
+    "B148-04": {
+      "id": "wg2b-0324",
+      "name": "店铺墙面便签钉",
+      "choice": "sign",
+      "evidence": "图钉按各色便签，写顾客留言",
+      "resolution": "detail"
+    },
+    "B148-05": {
+      "id": "wg2b-0365",
+      "name": "小吃铺开业灯箱",
+      "choice": "sign",
+      "evidence": "暖光灯箱写店名与小吃品类",
+      "resolution": "sign"
+    },
+    "B148-10": {
+      "id": "wg2b-0370",
+      "name": "信报箱钥匙牌",
+      "choice": "sign",
+      "evidence": "信箱钥匙拴小牌，牌面编号",
+      "resolution": "detail"
+    },
+    "B148-20": {
+      "id": "wg2b-0420",
+      "name": "单元门信报格编号",
+      "choice": "sign",
+      "evidence": "信报格口金属编号牌",
+      "resolution": "detail"
+    },
+    "B149-03": {
+      "id": "wg2b-0468",
+      "name": "社区便民服务栏",
+      "choice": "sign",
+      "evidence": "公告栏分栏贴便民服务与电话占位",
+      "resolution": "sign"
+    },
+    "B149-08": {
+      "id": "wg2b-0473",
+      "name": "岗亭代管挂牌绳",
+      "choice": "sign",
+      "evidence": "代管物品绳挂牌，姓名日期占位",
+      "resolution": "detail"
+    },
+    "B150-10": {
+      "id": "wg2b-0622",
+      "name": "食堂意见便签板",
+      "choice": "sign",
+      "evidence": "小黑板 / 软木板贴师生餐食意见便签",
+      "resolution": "sign"
+    },
+    "B150-12": {
+      "id": "wg2b-0624",
+      "name": "车站求助留言板",
+      "choice": "sign",
+      "evidence": "留言板贴求助 / 同行搭伴短句",
+      "resolution": "sign"
+    },
+    "B150-17": {
+      "id": "wg2b-0669",
+      "name": "五金杂货摊招贴",
+      "choice": "sign",
+      "evidence": "立牌写五金 / 日用杂货方向与进店选购",
+      "resolution": "sign"
+    },
+    "B151-02": {
+      "id": "wg2b-0719",
+      "name": "水果摊应季海报",
+      "choice": "sign",
+      "evidence": "立牌印应季水果图样与上市方向",
+      "resolution": "sign"
+    },
+    "B151-17": {
+      "id": "wg2b-0774",
+      "name": "候车亭粉笔留言板",
+      "choice": "sign",
+      "evidence": "小黑板写粉笔留言短句，板面留擦痕",
+      "resolution": "sign"
+    },
+    "B151-24": {
+      "id": "wg2b-0821",
+      "name": "照相馆全家福套餐",
+      "choice": "sign",
+      "evidence": "立牌印全家福 / 合影套餐方向与价位占位",
+      "resolution": "sign"
+    },
+    "B153-20": {
+      "id": "wg2b-1061",
+      "name": "摊前纸牌红纸背衬",
+      "choice": "sign",
+      "evidence": "手写纸牌背后衬红卡纸，纸面折痕",
+      "resolution": "detail"
+    },
+    "B155-10": {
+      "id": "wg2b-1261",
+      "name": "摊前硬纸板手写价目",
+      "choice": "sign",
+      "evidence": "硬纸板手写品类与价目，纸面卷边",
+      "resolution": "sign"
+    },
+    "B157-17": {
+      "id": "wg2b-1518",
+      "name": "公告板粉笔手写留言",
+      "choice": "sign",
+      "evidence": "黑板留粉笔手写短句，粉笔字淡",
+      "resolution": "sign"
+    },
+    "B159-24": {
+      "id": "wg2a-0007",
+      "name": "公交候车亭",
+      "choice": "canopy",
+      "evidence": "长约 3.5 m 金属框架候车亭，银灰立柱 + 深灰顶棚",
+      "resolution": "canopy"
+    },
+    "B159-25": {
+      "id": "wg2a-0008",
+      "name": "公交站灯箱广告",
+      "choice": "sign",
+      "evidence": "竖向/横向灯箱约 1.2×0.8 m，画面候选：本地海鲜节海报、课外辅导招",
+      "resolution": "sign"
+    },
+    "B160-10": {
+      "id": "wg2a-0103",
+      "name": "公交站遮阳篷",
+      "choice": "canopy",
+      "evidence": "金属骨架 + 帆布/塑板篷面，长 3.5 m，篷面褪色、局部补钉",
+      "resolution": "canopy"
+    },
+    "B160-22": {
+      "id": "wg2a-0302",
+      "name": "临街围墙铁丝网",
+      "choice": "net",
+      "evidence": "砖墙顶加装刺网/勾花网，铁网锈褐",
+      "resolution": "net"
+    },
+    "B161-04": {
+      "id": "wg2a-0363",
+      "name": "路灯灯头积灰",
+      "choice": "lamp",
+      "evidence": "灯罩玻璃/塑面积灰蒙尘，透光发暗",
+      "resolution": "detail"
+    },
+    "B164-17": {
+      "id": "wg2a-1955",
+      "name": "巷弄旧纸箱堆片",
+      "choice": "crate",
+      "evidence": "墙角摞旧纸箱堆片，片角受潮起毛",
+      "resolution": "crate"
+    },
+    "B164-18": {
+      "id": "wg2a-1956",
+      "name": "路口旧警示灯片",
+      "choice": "lamp",
+      "evidence": "灯片灯壳褪色发白，灯罩磨钝",
+      "resolution": "special"
+    },
+    "B165-11": {
+      "id": "wg2a-2303",
+      "name": "公交站旧灯箱广告背板片",
+      "choice": "sign",
+      "evidence": "候车亭灯箱旧背板，广告纸褪色卷边，背板铝框锈斑",
+      "resolution": "detail"
+    },
+    "B165-13": {
+      "id": "wg2a-2306",
+      "name": "围墙旧告示张贴纸残片",
+      "choice": "sign",
+      "evidence": "围墙公告栏层层旧纸残片，纸角卷起、浆粉糊边，字纸被雨水洇花",
+      "resolution": "detail"
+    },
+    "B165-19": {
+      "id": "wg2a-2352",
+      "name": "老街理发铺旧木招牌挂片",
+      "choice": "sign",
+      "evidence": "门楣旧木招牌，板面漆字褪色，边框磨圆",
+      "resolution": "sign"
+    },
+    "B165-20": {
+      "id": "wg2a-2353",
+      "name": "公交站旧候车亭条凳面片",
+      "choice": "bench",
+      "evidence": "候车亭旧木条长凳，凳面磨出包浆，板缝塞烟蒂与落叶",
+      "resolution": "bench"
+    },
+    "B166-06": {
+      "id": "wg2a-2460",
+      "name": "路口旧自行车棚顶铁架片",
+      "choice": "canopy",
+      "evidence": "路口旧自行车棚顶钢架，铁架锈褐，顶盖旧石棉板",
+      "resolution": "canopy"
+    },
+    "B166-07": {
+      "id": "wg2a-2462",
+      "name": "底商旧店招旧灯泡串片",
+      "choice": "lamp",
+      "evidence": "店招下旧电线串起小灯泡，灯泡塑料壳发黄，灯串垂檐口",
+      "resolution": "special"
+    },
+    "B166-08": {
+      "id": "wg2a-2464",
+      "name": "老门旧门楣木牌匾片",
+      "choice": "sign",
+      "evidence": "老门门楣旧木牌匾，板面漆字褪色，框边磨圆",
+      "resolution": "sign"
+    },
+    "B166-09": {
+      "id": "wg2a-2501",
+      "name": "菜场水产摊旧捞网兜片",
+      "choice": "net",
+      "evidence": "竹圈铁丝渔网兜，网眼结白渍，竹柄磨亮，挂摊边钩子",
+      "resolution": "special"
+    },
+    "B166-10": {
+      "id": "wg2a-2502",
+      "name": "老街理发店旧转灯片",
+      "choice": "lamp",
+      "evidence": "红蓝白条纹玻璃灯柱，灯座锈褐，转动缓慢，条纹蒙灰",
+      "resolution": "special"
+    },
+    "B166-14": {
+      "id": "wg2a-2512",
+      "name": "底商旧遮阳布篷片",
+      "choice": "canopy",
+      "evidence": "帆布褪色发灰，篷边磨毛，篷杆锈褐",
+      "resolution": "canopy"
+    },
+    "B166-16": {
+      "id": "wg2a-2556",
+      "name": "弄堂口旧条凳腿片",
+      "choice": "bench",
+      "evidence": "长条木凳凳腿磨圆，凳面压旧布垫，腿脚搁石墩",
+      "resolution": "bench"
+    },
+    "B166-18": {
+      "id": "wg2a-2559",
+      "name": "巷内旧废纸箱堆片",
+      "choice": "crate",
+      "evidence": "纸箱压扁叠堆，箱面写旧收件字（虚构），箱缝夹旧纸片",
+      "resolution": "special"
+    },
+    "B166-22": {
+      "id": "wg2a-2610",
+      "name": "路口旧停车指示牌片",
+      "choice": "sign",
+      "evidence": "旧铁皮指示牌焊立柱，板面旧箭头与字（虚构），牌边锈褐",
+      "resolution": "sign"
+    },
+    "B166-24": {
+      "id": "wg2a-2653",
+      "name": "公交站旧候车亭雨棚片",
+      "choice": "canopy",
+      "evidence": "亭顶旧铁皮雨棚伸出门前，棚面锈褐，棚沿积落叶",
+      "resolution": "canopy"
+    },
+    "B166-25": {
+      "id": "wg2a-2655",
+      "name": "小区旧旧信报箱片",
+      "choice": "crate",
+      "evidence": "旧铁皮信报箱靠墙立，格口标签褪色，箱面掉漆",
+      "resolution": "special"
+    },
+    "B167-07": {
+      "id": "wg2a-2756",
+      "name": "小区旧自行车棚片",
+      "choice": "canopy",
+      "evidence": "旧自行车棚钢架立在小区路边，棚顶石棉瓦局部残缺，钢架锈褐",
+      "resolution": "canopy"
+    },
+    "B167-11": {
+      "id": "wg2b-0002",
+      "name": "公交候车亭与时刻表灯箱",
+      "choice": "canopy",
+      "evidence": "顶棚为深灰蓝金属板 + 透明/磨砂 PC 板，由两根方柱支撑",
+      "resolution": "canopy"
+    },
+    "B167-23": {
+      "id": "wg2b-0103",
+      "name": "候车雨棚立柱广告位",
+      "choice": "sign",
+      "evidence": "立柱嵌入小幅广告框（0.4m×0.6m），贴本地便民信息或活动海报",
+      "resolution": "detail"
+    },
+    "B168-05": {
+      "id": "wg2b-0201",
+      "name": "公交站立柱侧灯箱",
+      "choice": "sign",
+      "evidence": "立柱内嵌小灯箱 0.4×0.6m，夜间背光",
+      "resolution": "detail"
+    },
+    "B168-06": {
+      "id": "wg2b-0203",
+      "name": "渡口候船长椅磨损",
+      "choice": "bench",
+      "evidence": "木质长凳坐面磨白发亮，凳腿水泥墩固定",
+      "resolution": "bench"
+    },
+    "B168-10": {
+      "id": "wg2b-0251",
+      "name": "公交站灯箱内页更换",
+      "choice": "sign",
+      "evidence": "灯箱内广告页可更换，旧页卷边留残胶",
+      "resolution": "behavior"
+    },
+    "B169-03": {
+      "id": "wg2b-0501",
+      "name": "车内报站扬声器与线路轮播屏",
+      "choice": "sign",
+      "evidence": "顶棚小扬声器嵌装，窄条屏轮播线路与下一站",
+      "resolution": "composite"
+    },
+    "B169-14": {
+      "id": "wg2b-0601",
+      "name": "公交站电子车次预告屏",
+      "choice": "sign",
+      "evidence": "窄条电子屏轮播后续车次到站时间",
+      "resolution": "special"
+    },
+    "B170-07": {
+      "id": "wg2b-0756",
+      "name": "非机动车停放区遮阳布",
+      "choice": "canopy",
+      "evidence": "停放区上方拉遮阳布棚，布面褪色",
+      "resolution": "canopy"
+    },
+    "B171-01": {
+      "id": "wg2b-0951",
+      "name": "末班车电子提示屏",
+      "choice": "sign",
+      "evidence": "窄电子屏滚动末班车时间与方向，黑底绿字",
+      "resolution": "special"
+    },
+    "B171-02": {
+      "id": "wg2b-0952",
+      "name": "车内顶棚照明灯罩",
+      "choice": "lamp",
+      "evidence": "顶棚长条灯罩，罩面旧化",
+      "resolution": "detail"
+    },
+    "B171-22": {
+      "id": "wg2b-1154",
+      "name": "车厢顶棚行李网架",
+      "choice": "net",
+      "evidence": "顶棚布网兜可置随身行李，网面旧化",
+      "resolution": "special"
+    },
+    "B172-22": {
+      "id": "wg2b-1551",
+      "name": "车厢侧壁悬挂网袋",
+      "choice": "net",
+      "evidence": "壁下挂网袋装杂物，网眼旧化",
+      "resolution": "special"
+    },
+    "B177-23": {
+      "id": "wg2b-0009",
+      "name": "小学教室前门与课表栏",
+      "choice": "sign",
+      "evidence": "教室门约 0.95m×2.05m，旧木贴皮门，上部一块小玻璃窗",
+      "resolution": "composite"
+    },
+    "B177-25": {
+      "id": "wg2b-0013",
+      "name": "社团招新布告栏",
+      "choice": "sign",
+      "evidence": "软木板 / 铁皮公告栏约 2.0m×1.2m，图钉与胶带固定各类社团招新纸",
+      "resolution": "sign"
+    },
+    "B180-03": {
+      "id": "wg2b-1710",
+      "name": "操场围栏铁网片",
+      "choice": "net",
+      "evidence": "围栏装铁网片，网面生锈",
+      "resolution": "net"
+    }
+  }
+}

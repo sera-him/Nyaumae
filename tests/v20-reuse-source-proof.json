@@ -1,0 +1,182 @@
+{
+  "rows": [
+    {
+      "place": "transit",
+      "id": "wg2b-1245",
+      "candidate": {
+        "id": "wg2b-1245",
+        "at": [
+          2.62,
+          1.78,
+          -2.108
+        ],
+        "stand": [
+          2.362,
+          -1.193
+        ],
+        "eye": [
+          2.62,
+          1.78,
+          -1.58
+        ],
+        "reach": 1.5
+      },
+      "partial": "Colour bands actually show 06 two directions, not separate routes. Fixed real observation; existing 1345 press and alias1395 not duplicated.",
+      "host": "TransferLegend",
+      "close": {
+        "node": "TransferLegend",
+        "face": 246,
+        "point": [
+          2.62,
+          1.78,
+          -2.1108687033996
+        ],
+        "dist": 0.00286870339959977,
+        "host": true
+      },
+      "standing": {
+        "node": "TransferLegend",
+        "face": 246,
+        "point": [
+          2.6208041952544927,
+          1.780420799842467,
+          -2.110852087821166
+        ],
+        "dist": 0.0029930264707166685,
+        "host": true
+      },
+      "floor": 0.065,
+      "standBlocked": false,
+      "reachable": true,
+      "oldTargets": 203,
+      "oldPairedRays": 406,
+      "oldRayChanges": [],
+      "oldAimChanges": [],
+      "newAim": "wg2b-1245",
+      "pass": true
+    },
+    {
+      "place": "market",
+      "id": "wg2a-0172",
+      "candidate": {
+        "id": "wg2a-0172",
+        "at": [
+          -6.23573,
+          1.51645,
+          7.55683
+        ],
+        "stand": [
+          -3.937,
+          7.6
+        ],
+        "eye": [
+          -3.935,
+          1.827,
+          7.6
+        ],
+        "reach": 2.35
+      },
+      "partial": "Real independent visible mirror-station chair from reachable public doorway, not inaccessible interior walking; old rotating pole already 2502.",
+      "host": "BarberCounter",
+      "close": {
+        "node": "BarberCounter_1",
+        "face": 4371,
+        "point": [
+          -6.2357258467106185,
+          1.5164505606064238,
+          7.556830077930701
+        ],
+        "dist": 4.1916781180119276e-06,
+        "host": true
+      },
+      "standing": {
+        "node": "BarberCounter_1",
+        "face": 4371,
+        "point": [
+          -6.23572584665898,
+          1.5164505611011534,
+          7.556830077999474
+        ],
+        "dist": 4.191796757280046e-06,
+        "host": true
+      },
+      "floor": 0.247,
+      "standBlocked": false,
+      "reachable": true,
+      "oldTargets": 71,
+      "oldPairedRays": 144,
+      "oldRayChanges": [],
+      "oldAimChanges": [],
+      "newAim": "wg2a-0172",
+      "pass": true
+    },
+    {
+      "place": "campus",
+      "id": "wg2b-0309",
+      "candidate": {
+        "id": "wg2b-0309",
+        "at": [
+          -6.9,
+          2.46,
+          0.17
+        ],
+        "stand": [
+          -6.9,
+          1.05
+        ],
+        "eye": [
+          -6.9,
+          2.31,
+          0.95
+        ],
+        "reach": 1.6
+      },
+      "partial": "Actual previously unplaced QuietCorridor source, fixed readable sign at real existing corridor wall; verify source placement.",
+      "host": "QuietCorridor",
+      "close": {
+        "node": "QuietPrint",
+        "face": 0,
+        "point": [
+          -6.9,
+          2.4599999999283595,
+          0.17000000037252913
+        ],
+        "dist": 3.793551125072886e-10,
+        "host": true
+      },
+      "standing": {
+        "node": "QuietPrint",
+        "face": 0,
+        "point": [
+          -6.9,
+          2.459999999627471,
+          0.17000000037252902
+        ],
+        "dist": 5.26835653488955e-10,
+        "host": true
+      },
+      "floor": 0,
+      "standBlocked": false,
+      "reachable": true,
+      "oldTargets": 85,
+      "oldPairedRays": 200,
+      "oldRayChanges": [],
+      "oldAimChanges": [],
+      "newAim": "wg2b-0309",
+      "pass": true,
+      "placement": {
+        "at": [
+          -6.9,
+          0.6,
+          0.145
+        ],
+        "yaw": 0
+      }
+    }
+  ],
+  "passed": [
+    "wg2b-1245",
+    "wg2a-0172",
+    "wg2b-0309"
+  ]
+}

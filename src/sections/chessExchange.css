@@ -1,0 +1,62 @@
+.chess-exchange {
+  display: grid;
+  grid-template-columns: minmax(240px, .9fr) minmax(300px, 1.1fr);
+  gap: 14px 7%;
+  align-items: center;
+  color: #f3f7ff;
+  padding: clamp(16px, 3.2vw, 34px);
+  background: linear-gradient(112deg,#122536,#111c30 56%,#172237);
+  border-bottom: 1px solid #7992ad44;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.chess-exchange h3 { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+.chess-exchange-intro p { max-width: 36em; color: #c9d5e3; }
+.chess-exchange label { display: flex; align-items: center; gap: 14px; margin: 14px 0 8px; }
+.chess-exchange label b { color: #8df3dd; font-variant-numeric: tabular-nums; }
+.chess-exchange label span { flex: none; }
+.chess-exchange input { accent-color: #7aead4; width: 100%; min-width: 0; cursor: pointer; }
+.chess-phase-choices { display: flex; gap: 6px; flex-wrap: wrap; }
+.chess-phase-choices button {
+  flex: 1 0 auto;
+  background: #253a50;
+  color: #d2e3f5;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.chess-phase-choices [aria-pressed=true] { color: #82efd7; background: #164241; box-shadow: 0 0 0 1px #52cdb655 inset; }
+.chess-compare-line {
+  --ink: #95f1e0;
+  display: grid;
+  grid-template-columns: 40px minmax(0,1.15fr) minmax(0,1fr) 4ch;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 16px;
+}
+.chess-compare-line[data-side=black] { --ink: #ffb49b; }
+.chess-compare-line b { text-align: right; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.chess-comparison select {
+  min-width: 0;
+  color-scheme: dark;
+  background: #1d3045;
+  border: 1px solid #aacbe333;
+  border-radius: 7px;
+  min-height: 35px;
+  padding-inline: 7px;
+  color: #f3f7ff;
+  font: inherit;
+}
+.chess-comparison select:disabled { color: #afc2d5; }
+.chess-exchange-track { height: 5px; grid-column: 2 / -1; background: #2e4156; border-radius: 4px; }
+.chess-exchange-track div { background: var(--ink); height: 100%; border-radius: inherit; }
+.chess-exchange-result { text-align: right; font-weight: 600; }
+.chess-exchange-note { grid-column: 1 / -1; color: #adbbcd; font-size: 12px; }
+@media (max-width: 740px) {
+  .chess-exchange { grid-template-columns: minmax(0, 1fr); }
+  .chess-compare-line { grid-template-columns: 32px minmax(0,1.15fr) minmax(0,1fr) 4ch; gap: 5px; }
+  .chess-compare-line svg { width: 32px; }
+  .chess-compare-line b { font-size: 13px; }
+  .chess-comparison select { padding-inline: 2px; font-size: 12px; }
+}
+

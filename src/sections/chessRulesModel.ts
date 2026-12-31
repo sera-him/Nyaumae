@@ -1,7 +1,7 @@
 // Auto-extracted model block: types, static content tables and pure helpers.
 // Kept in a separate module so the UI file only holds rendering concerns.
 import type { ElementType } from 'react';
-import { Gem, Grid3X3, ScrollText, Skull, Swords } from 'lucide-react';
+import { Gem, Grid3X3, ScrollText, Skull, Swords, Clapperboard, Bot } from 'lucide-react';
 
 export function formatClock(ms: number): string {
   if (ms <= 0) return '0:00';
@@ -207,12 +207,14 @@ export const cheeseData = [
   { name: '变形奶酪 CM', color: 'text-pink-400', bg: 'bg-pink-500/10', border: 'border-pink-500/20', effect: '老鼠↔兔子，保留中毒层数；其他棋子踩坏奶酪，无其他效果' },
 ];
 
-export type TabKey = 'pieces' | 'tiers' | 'board' | 'rules' | 'poison';
+export type TabKey = 'pieces' | 'tiers' | 'board' | 'rules' | 'poison' | 'lessons' | 'examples';
 
 export const tabs: { key: TabKey; label: string; icon: ElementType }[] = [
+  { key: 'board', label: '对  弈', icon: Grid3X3 },
+  { key: 'lessons', label: '规则动画', icon: Clapperboard },
+  { key: 'examples', label: 'AI 对战示例', icon: Bot },
   { key: 'pieces', label: '棋子规则', icon: Swords },
   { key: 'tiers', label: '棋子等级', icon: Gem },
-  { key: 'board', label: '对  弈', icon: Grid3X3 },
   { key: 'rules', label: '特殊机制', icon: ScrollText },
   { key: 'poison', label: '中毒查询', icon: Skull },
 ];

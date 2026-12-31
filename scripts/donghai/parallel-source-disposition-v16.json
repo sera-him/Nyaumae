@@ -1,0 +1,812 @@
+{
+  "physical": {
+    "wg2b-0005": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0054": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0206": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0905": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0306": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0955": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0607": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0157": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0756": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0801": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0356": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0406": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0656": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0053": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0455": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0506": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0255": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-1752": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0057": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0305": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0606": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0755": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0651": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-1453": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0106": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0706": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0156": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0404": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0504": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0302": {
+      "group": "B4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new distinct physical geometry"
+    },
+    "wg2b-0858": {
+      "group": "B4",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-B/ledger-B4-31.json",
+      "detail": "new real floor stand with existing card-state action, no double counted card behavior"
+    },
+    "wg2a-0016": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "真实2.1m铝框玻璃双扇、独立可滑支点和传感器；靠近渐开、离开渐闭、实体门碰撞与短提示声（遵从静音），门头/蓝白棚保留。"
+    },
+    "wg2a-0017": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "4层带价签钢货架，不同泡面、饭团、瓶水包装，实际独立样品包装可提到眼前并放回，无库存。"
+    },
+    "wg2a-0018": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "不锈钢格锅实际汤面、格挡、萝卜鱼丸蛋串、插签筒；独立半透明蒸汽在营业时间流动，非食物取用。"
+    },
+    "wg2a-0019": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "实际台面设备收银屏、扫描枪、按键、零钱盘、打印机；演示扫码灯和小票纸真实伸出，不消费不支付。"
+    },
+    "wg2a-0020": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "实体竖双玻璃门冰柜、独立铰链，陈列多类瓶水茶汽水、背光层板、凝水珠；开门短雾，关门恢复，物理门碰撞。"
+    },
+    "wg2a-0026": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "约A5+/候选优惠立牌与灰白钢货架价签条；真实贴图字可读，不生成商店正式售价。"
+    },
+    "wg2a-0027": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "另处真实密封甜面包袋、海苔/小鱼干味零食和瓶水；此样品独立提回，不将食品钢架重复计为同一物件。"
+    },
+    "wg2a-0029": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "玻璃面磨砂营业段与A4候选招夜班告示，纸件和四角胶带有厚度；候选营业时间可读。"
+    },
+    "wg2a-0030": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "西侧独立窗口悬纸餐袋、订单单条和取餐号、路边明确停靠位；不可取餐袋，骑手NPC仅预留不认领。"
+    },
+    "wg2a-0077": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "独立卧式冷饮柜，玻璃盖实际滑开／合上，内冰棍实物、价目和短期凉雾；不占有货物。"
+    },
+    "wg2a-0078": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "杂粮/袋米、食用油、瓶酱油及调料分层，旧金属货架和候选价签，区别主食品架。"
+    },
+    "wg2a-0116": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "三只实心开口散粮米桶，颗粒纹理、散米、袋米、各桶标签及有深度的金属小瓢。"
+    },
+    "wg2a-0117": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "六透明罐内真实稀疏硬糖、软糖、瓜子，盖与品名贴签，独立可辨货位。"
+    },
+    "wg2a-0073": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "真实电子秤秤盘/候选数值、计算器键盘、三种散装干货和叠纸袋，台面真实尺寸。"
+    },
+    "wg2a-0075": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "独立打包桌、绳卷、纸袋、实物十字捆包与纸箱，非称重台复算。"
+    },
+    "wg2a-0079": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "带真玻璃柜面和五个分格，纽扣/发圈/针线/小玩具/糖果均有原生几何，柜后小镜。"
+    },
+    "wg2a-0126": {
+      "group": "C4A",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-C/ledger-a.json",
+      "detail": "四个真有孔套叠篮及独立顶部篮、提手/小票/标签，真实提篮与放回、不入库存。"
+    },
+    "wg2a-0044": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0141": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "实物/行为已证实，部分源细节保留待完善"
+    },
+    "wg2a-0247": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0050": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "实物/行为已证实，部分源细节保留待完善"
+    },
+    "wg2a-0094": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0392": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "实物/行为已证实，部分源细节保留待完善"
+    },
+    "wg2a-0144": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0242": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0047": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "实物/行为已证实，部分源细节保留待完善"
+    },
+    "wg2a-0048": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0049": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "实物/行为已证实，部分源细节保留待完善"
+    },
+    "wg2a-0146": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "实物/行为已证实，部分源细节保留待完善"
+    },
+    "wg2a-0196": {
+      "group": "D4",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0694": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0250": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0699": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0346": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0850": {
+      "group": "D4",
+      "geometry": "new",
+      "partial": true,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "实物/行为已证实，部分源细节保留待完善"
+    },
+    "wg2a-0450": {
+      "group": "D4",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0400": {
+      "group": "D4",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0794": {
+      "group": "D4",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0795": {
+      "group": "D4",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0894": {
+      "group": "D4",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0695": {
+      "group": "D4",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-D/D4-24-ledger.json",
+      "detail": "核心特征及区别锚点已证实"
+    },
+    "wg2a-0340": {
+      "group": "A41",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "两件独立红白区域锚地浮标，编号31/32；见原网格，波浪升降/摆动；不是旧系泊球。",
+      "kind": "physical"
+    },
+    "wg2a-0489": {
+      "group": "A41",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "真实叶片/泡沫/塑料漂移和残留线；06–07四组逐步清理，下午复现。",
+      "kind": "physical"
+    },
+    "wg2a-0490": {
+      "group": "A41",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "三根真实间隔钢杆，红白纹、小编号板、锈根，三个碰撞块。",
+      "kind": "physical"
+    },
+    "wg2a-2288": {
+      "group": "A41",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "插泥木架、连续网眼、浮子、绳头；风中微摆。",
+      "kind": "physical"
+    },
+    "wg2a-2386": {
+      "group": "A41",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "不同干鱼网架、实体双面鱼干(眼/脊纹/尾鳍)、竹筐；风中微摆。",
+      "kind": "physical"
+    },
+    "wg2a-2436": {
+      "group": "A41",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "独立木/绳架，三种实际网片、旧浮子、筐；网片风中微摆。",
+      "kind": "physical"
+    },
+    "wg2a-0438": {
+      "group": "A41",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "独立帆布上13个实体有孔备用浮子，旧绳与磨损；不重复系泊球。",
+      "kind": "physical"
+    },
+    "wg2a-0081": {
+      "group": "A41",
+      "geometry": "refined",
+      "partial": true,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "精确复用旧Trawler船舷及同号3207；新增牌/字面，随原船移动；近看旧白舷条遮住数字顶边，尚可辨识，完整船名不锁定。",
+      "kind": "physical"
+    },
+    "wg2a-0082": {
+      "group": "A41",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "精确旧Trawler真实驾驶舱窗、窗内座椅可见；不入舱；未宣称完整仪表功能。",
+      "kind": "physical"
+    },
+    "wg2a-0135": {
+      "group": "A41",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "精确旧 TideNet 潮间带礁石/贝壳/海藻独立观察；不攀爬，不宣称物理潮汐系统。",
+      "kind": "physical"
+    },
+    "wg2a-0334": {
+      "group": "A41",
+      "geometry": "refined",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "精确旧A1分拣台、鱼鳞篮及真实新增台边挂布；不重复建台。",
+      "kind": "physical"
+    },
+    "wg2a-0286": {
+      "group": "A41",
+      "geometry": "reuse",
+      "partial": false,
+      "source": "world/donghai/wave4-A/manifest.json",
+      "detail": "精确旧A2集装箱透缝内衬板、灰底板，门不入；不另建箱。",
+      "kind": "physical"
+    },
+    "wg2b-0012": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0107": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0160": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0210": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0260": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0310": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0360": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0410": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0460": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0510": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0811": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1057": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1107": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1157": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1207": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1257": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1357": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1407": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1508": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1558": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1608": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1658": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1708": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-1758": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "physical"
+    },
+    "wg2b-0378": {
+      "group": "E4",
+      "geometry": "new",
+      "partial": false,
+      "source": "world/donghai/wave4-E/source-ledger-25.json",
+      "detail": "actual independent canteen physical source, source proposal evidence",
+      "kind": "anonymous-behavior"
+    }
+  },
+  "aliases": [],
+  "unplaced": {},
+  "sourceNotes": {
+    "sourceScope": "three independent Wave4 first batches, actual verification required before formal",
+    "doNotCountSourceTransferAsBuilt": true,
+    "physicalLink": "C shops is a separate physically connected candidate zone, new original IDs not from other districts.",
+    "transferNotBuilt": "42 ferry-related source ownership referrals do not count as built."
+  }
+}

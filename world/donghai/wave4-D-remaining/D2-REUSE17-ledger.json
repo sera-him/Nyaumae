@@ -1,0 +1,637 @@
+{
+ "scope": "17 additional source candidates; existing actual objects and separate physical observation/behavior evidence, not 17 new meshes",
+ "core": 8,
+ "partial": 9,
+ "geometryTriangleDelta": 0,
+ "rows": [
+  {
+   "id": "wg2a-0393",
+   "priorStatus": "preview-record-only",
+   "name": "床头柜抽屉",
+   "source": "候选（家常卧室收纳）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "床侧小柜抽屉。",
+   "appearance": "抽屉半开，内叠纸巾、小首饰与便签；抽屉侧板留旧压痕，拉手磨亮；柜面水杯（与 0042 对位）；柜内暗。",
+   "interaction": "查看；抽屉不可拉。",
+   "sourceBatch": "wg2a_batch_008",
+   "geometryOwner": "BASE",
+   "newGeometry": false,
+   "existingNode": "BedDrawer",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "原BedDrawer物理抽屉，核证原Mesh origin错误导致其几乎在地板下；静态还原高度和前后位置，轻开0.092m，真实旧纸页可视。固定不可拉；未增加所述首饰与纸巾、未擅自补水杯。",
+   "nearFirst": "BedDrawer_3",
+   "standingFirst": "BedDrawer_3",
+   "material": "paper",
+   "at": [
+    -2.39226,
+    0.41717,
+    -4.58496
+   ],
+   "stand": [
+    -2.26,
+    -4.1
+   ],
+   "eye": [
+    -2.42,
+    0.79,
+    -4.508
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-0393.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-0844",
+   "priorStatus": "preview-record-only",
+   "name": "老房木作旧抽屉面",
+   "source": "候选（老房木作常规旧抽屉面）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "抽屉面板旧抽屉面。",
+   "appearance": "旧抽屉面磨白露木，边角磕碰掉漆；拉手磨亮，板缝嵌灰；与全套家具磨痕体系统一，屉面半掩。",
+   "interaction": "查看；屉不开（占位）。",
+   "sourceBatch": "wg2a_batch_017",
+   "geometryOwner": "BASE",
+   "newGeometry": false,
+   "existingNode": "BedDrawer",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "同一个还原的原抽屉，另取真正木面旧铜拉手旁屉缝，不当作第二个抽屉。旧木色来自已有图与几何，未补独立碎裂。",
+   "nearFirst": "BedDrawer_1",
+   "standingFirst": "BedDrawer_1",
+   "material": "wood",
+   "at": [
+    -2.63003,
+    0.4423,
+    -4.49
+   ],
+   "stand": [
+    -2.71,
+    -3.94
+   ],
+   "eye": [
+    -2.62,
+    0.715,
+    -4.1
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-0844.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-0447",
+   "priorStatus": "preview-record-only",
+   "name": "餐椅坐垫",
+   "source": "候选（家常餐椅坐垫）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "餐椅座面。",
+   "appearance": "布坐垫套旧色，坐垫压出浅坑；椅腿旧漆，垫角系带松脱；桌旁留餐椅挪动磨痕。",
+   "interaction": "查看；椅可坐。",
+   "sourceBatch": "wg2a_batch_009",
+   "geometryOwner": "D4-first (if merged its owner is new D2)",
+   "newGeometry": false,
+   "existingNode": "W4D_ChairN2",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "新建餐厅第一批另一张实际椅N2的布坐垫与椅架。真实E坐下/起身、相机高度1.247m，非已登记南椅。坐垫压坑与系带末端未独立建。",
+   "nearFirst": "W4D_ChairN2_2",
+   "standingFirst": "W4D_ChairN2_2",
+   "material": "W4D_fabric",
+   "at": [
+    3.87861,
+    0.467,
+    -3.08923
+   ],
+   "stand": [
+    3.91,
+    -3.62
+   ],
+   "eye": [
+    3.54,
+    0.94,
+    -2.95
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-0447.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-0697",
+   "priorStatus": "preview-record-only",
+   "name": "卧室旧床沿",
+   "source": "候选（家常卧室旧床沿）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "床边旧床沿。",
+   "appearance": "旧木床沿磨白露木，边角磕碰掉漆；床腿旧漆，铺旧凉席与薄褥；床边置旧枕，地面留床腿磨痕。",
+   "interaction": "查看；床可坐卧（占位）。",
+   "sourceBatch": "wg2a_batch_014",
+   "geometryOwner": "BASE",
+   "newGeometry": false,
+   "existingNode": "QuiltedBed",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "原木床边实际座位，真实E坐定/起身；相机高度1.275m，保原床、薄褥和枕。未声称躺卧功能或另有凉席。",
+   "nearFirst": "QuiltedBed_2",
+   "standingFirst": "QuiltedBed_2",
+   "material": "fabric",
+   "at": [
+    -3.15491,
+    0.44301,
+    -3.26594
+   ],
+   "stand": [
+    -2.68,
+    -3.41
+   ],
+   "eye": [
+    -2.64,
+    0.81,
+    -3.21
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-0697.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-0947",
+   "priorStatus": "preview-record-only",
+   "name": "卧室旧床侧板",
+   "source": "候选（家常卧室旧床侧板）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "床边旧侧板。",
+   "appearance": "旧床侧板磨白，板边磕碰掉漆；板后叠旧被褥，床边置旧凳；地面留板下摆痕。",
+   "interaction": "查看；板不可取。",
+   "sourceBatch": "wg2a_batch_019",
+   "geometryOwner": "BASE",
+   "newGeometry": false,
+   "existingNode": "QuiltedBed",
+   "coverage": "core",
+   "observationEvidenceAndCaveat": "原QuiltedBed右侧长木板实际几何及被角，观察床板与床垫交界的暴露木面。与床尾板独立取景，不复制床。",
+   "nearFirst": "QuiltedBed_1",
+   "standingFirst": "QuiltedBed_1",
+   "material": "wood",
+   "at": [
+    -3.158,
+    0.2654,
+    -3.07717
+   ],
+   "stand": [
+    -2.62,
+    -2.56
+   ],
+   "eye": [
+    -2.78,
+    0.44,
+    -2.91
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-0947.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-1347",
+   "priorStatus": "preview-record-only",
+   "name": "卧室旧床尾板条片",
+   "source": "候选（卧室常规旧床板）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "卧室床边旧床尾板条片。",
+   "appearance": "旧木床尾板条磨毛，板边掉漆；板上积灰，床沿垂旧床毯；床垫旧，床头柜留旧镜框。",
+   "interaction": "查看；板条不拆（占位）。",
+   "sourceBatch": "wg2a_batch_027",
+   "geometryOwner": "BASE",
+   "newGeometry": false,
+   "existingNode": "QuiltedBed",
+   "coverage": "core",
+   "observationEvidenceAndCaveat": "原床尾木板实际宽木面及上沿下方旧被、床垫织物，非0947侧板。",
+   "nearFirst": "QuiltedBed_1",
+   "standingFirst": "QuiltedBed_1",
+   "material": "wood",
+   "at": [
+    -4.43013,
+    0.30754,
+    -2.928
+   ],
+   "stand": [
+    -4.45,
+    -1.92
+   ],
+   "eye": [
+    -4.38,
+    0.49,
+    -2.53
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-1347.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-1647",
+   "priorStatus": "preview-record-only",
+   "name": "卧室旧床垫边片",
+   "source": "候选（卧室常规旧床垫边片）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "卧室床边旧床垫边片。",
+   "appearance": "旧床垫边片磨毛，边角塌陷；片上积灰，床沿垂旧床毯；床板旧木，床头柜留旧镜框。",
+   "interaction": "查看；床垫不压（占位）。",
+   "sourceBatch": "wg2a_batch_033",
+   "geometryOwner": "BASE",
+   "newGeometry": false,
+   "existingNode": "QuiltedBed",
+   "coverage": "core",
+   "observationEvidenceAndCaveat": "原床垫边缘可见浅色织物和软角，实际平台与木床脚相邻；静态不压床垫。",
+   "nearFirst": "QuiltedBed_2",
+   "standingFirst": "QuiltedBed_2",
+   "material": "fabric",
+   "at": [
+    -3.19341,
+    0.38048,
+    -3.07883
+   ],
+   "stand": [
+    -2.59,
+    -2.74
+   ],
+   "eye": [
+    -2.83,
+    0.53,
+    -2.96
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-1647.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-1697",
+   "priorStatus": "preview-record-only",
+   "name": "卧室旧枕头边片",
+   "source": "候选（卧室常规旧枕头边片）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "卧室床边旧枕头边片。",
+   "appearance": "旧枕头边片磨毛，边角塌陷；片上积灰，床沿垂旧床毯；床板旧木，床头柜留旧镜框。",
+   "interaction": "查看；枕头不压（占位）。",
+   "sourceBatch": "wg2a_batch_034",
+   "geometryOwner": "BASE",
+   "newGeometry": false,
+   "existingNode": "QuiltedBed",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "原床头软枕边实际压扁弧面和旧织物；不重建旧D1已登记起球枕角。本次独立观察压陷边缘。未新增毛球/脱线。",
+   "nearFirst": "QuiltedBed_2",
+   "standingFirst": "QuiltedBed_2",
+   "material": "fabric",
+   "at": [
+    -4.29781,
+    0.6118,
+    -4.66883
+   ],
+   "stand": [
+    -2.78,
+    -4.02
+   ],
+   "eye": [
+    -3.85,
+    0.98,
+    -4.43
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-1697.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-0895",
+   "priorStatus": "preview-record-only",
+   "name": "客厅旧柜腿",
+   "source": "候选（家常客厅旧柜腿）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "客厅靠墙旧柜腿。",
+   "appearance": "旧矮柜柜腿旧漆磨白，腿底磨痕；柜面置旧相框与搪瓷缸，抽屉缝嵌灰；整体旧而可用。",
+   "interaction": "查看；柜不开（占位）。",
+   "sourceBatch": "wg2a_batch_018",
+   "geometryOwner": "D1",
+   "newGeometry": false,
+   "existingNode": "D_SideCabinet",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "原D1客厅矮边柜真实磨白前脚、漆边，旧相框与茶具位保留；不声称原设的所有搪瓷物件一致。",
+   "nearFirst": "D_SideCabinet_1",
+   "standingFirst": "D_SideCabinet_1",
+   "material": "wood",
+   "at": [
+    2.15084,
+    0.05129,
+    -4.8455
+   ],
+   "stand": [
+    2.68,
+    -4.08
+   ],
+   "eye": [
+    2.28,
+    0.25,
+    -4.46
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-0895.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-1695",
+   "priorStatus": "preview-record-only",
+   "name": "客厅旧柜侧板片",
+   "source": "既有+候选（家用沙发、柜面磨损为既有；柜侧板片为候选）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "客厅靠墙旧柜侧板片。",
+   "appearance": "旧矮柜侧板片磨亮，柜门把手旧铜；柜面摞旧杂志与纸盒，柜腿垫旧垫；墙面旧，沙发靠柜。",
+   "interaction": "查看；柜不开（占位）。",
+   "sourceBatch": "wg2a_batch_034",
+   "geometryOwner": "D1",
+   "newGeometry": false,
+   "existingNode": "D_SideCabinet",
+   "coverage": "core",
+   "observationEvidenceAndCaveat": "同一旧边柜的侧板，左面真实木纹/侧面位置，别于0450磨痕、0895柜脚，不复制整柜。",
+   "nearFirst": "D_SideCabinet_1",
+   "standingFirst": "D_SideCabinet_1",
+   "material": "wood",
+   "at": [
+    2.0985,
+    0.4704,
+    -5.03953
+   ],
+   "stand": [
+    1.48,
+    -4.65
+   ],
+   "eye": [
+    1.76,
+    0.74,
+    -4.72
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-1695.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-1245",
+   "priorStatus": "preview-record-only",
+   "name": "客厅旧矮储物柜沿",
+   "source": "既有+候选（家用沙发、柜面磨损为既有；矮储物柜沿为候选）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "客厅靠墙旧矮储物柜沿。",
+   "appearance": "旧矮柜沿磨亮，柜门把手旧铜；柜面摞旧杂志与纸盒，柜腿垫旧垫；墙面旧，沙发靠柜。",
+   "interaction": "查看；柜不开（占位）。",
+   "sourceBatch": "wg2a_batch_025",
+   "geometryOwner": "D1",
+   "newGeometry": false,
+   "existingNode": "D_SideCabinet",
+   "coverage": "core",
+   "observationEvidenceAndCaveat": "原D1边柜前沿旧木边、台面杂志和纸巾盒，实际邻近沙发与拉手；区别原顶面擦痕。",
+   "nearFirst": "D_SideCabinet_1",
+   "standingFirst": "D_SideCabinet_1",
+   "material": "wood",
+   "at": [
+    2.33753,
+    0.84631,
+    -4.8061
+   ],
+   "stand": [
+    2.68,
+    -4.25
+   ],
+   "eye": [
+    2.57,
+    1.1,
+    -4.42
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-1245.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-1244",
+   "priorStatus": "preview-record-only",
+   "name": "老房木作旧桌角片",
+   "source": "候选（老房常规旧木作）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "老房木桌桌角片。",
+   "appearance": "旧木桌角磨圆，漆面掉露木色；角边磕小缺，桌面留烫印圈；木台面磨亮，桌腿旧。",
+   "interaction": "查看；桌不挪（占位）。",
+   "sourceBatch": "wg2a_batch_025",
+   "geometryOwner": "D4-first (if merged its owner is new D2)",
+   "newGeometry": false,
+   "existingNode": "W4D_DiningTable",
+   "coverage": "core",
+   "observationEvidenceAndCaveat": "D4第一批真实餐桌东边圆润倒角木沿，作为独立桌角细部；桌面已有磨痕和汤圈候选，不重复桌子；未夸大裂纹。",
+   "nearFirst": "W4D_DiningTable_1",
+   "standingFirst": "W4D_DiningTable_1",
+   "material": "W4D_wood",
+   "at": [
+    4.14558,
+    0.78,
+    -2.87821
+   ],
+   "stand": [
+    3.6,
+    -3.55
+   ],
+   "eye": [
+    4,
+    1.13,
+    -3.3
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-1244.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-1344",
+   "priorStatus": "preview-record-only",
+   "name": "老房木作旧桌面片",
+   "source": "候选（老房常规旧木作）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "老房木桌桌面片。",
+   "appearance": "旧木桌面磨圆，漆面掉露木色；桌面留烫印圈，角边磕小缺；木台面磨亮，桌腿旧。",
+   "interaction": "查看；桌不挪（占位）。",
+   "sourceBatch": "wg2a_batch_027",
+   "geometryOwner": "D1",
+   "newGeometry": false,
+   "existingNode": "D_TablePatina",
+   "coverage": "core",
+   "observationEvidenceAndCaveat": "原D1茶几实体水/热圈细部，目标取左圈面，与旧0200台面综合擦痕不同位置。",
+   "nearFirst": "D_TablePatina",
+   "standingFirst": "D_TablePatina",
+   "material": "matte",
+   "at": [
+    1.40712,
+    0.43427,
+    -2.2128
+   ],
+   "stand": [
+    1.12,
+    -1.52
+   ],
+   "eye": [
+    1.56,
+    0.77,
+    -1.96
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-1344.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-1494",
+   "priorStatus": "preview-record-only",
+   "name": "老房木作旧桌腿片",
+   "source": "候选（老房常规旧木作）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "老房木桌桌腿片。",
+   "appearance": "旧木桌腿磨圆，漆面掉露木色；腿端磕小缺，腿间横撑旧木；桌面磨亮，腿下垫旧垫。",
+   "interaction": "查看；桌不挪（占位）。",
+   "sourceBatch": "wg2a_batch_030",
+   "geometryOwner": "BASE",
+   "newGeometry": false,
+   "existingNode": "LivingRoom",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "原客厅LivingRoom茶几实际木腿与分层支撑架，不把整张沙发/另一桌当腿。脚底旧垫未补。",
+   "nearFirst": "LivingRoom_1",
+   "standingFirst": "LivingRoom_1",
+   "material": "wood",
+   "at": [
+    0.84395,
+    0.23307,
+    -2.18066
+   ],
+   "stand": [
+    0.73,
+    -1.48
+   ],
+   "eye": [
+    0.61,
+    0.41,
+    -1.93
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-1494.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-0348",
+   "priorStatus": "preview-record-only",
+   "name": "玄关拖鞋收纳",
+   "source": "候选（家常玄关收纳）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "鞋柜下层与门旁。",
+   "appearance": "柜内/地面散放日常拖鞋与布鞋，鞋头压塌；一双归位、一双歪放；地面留细沙与鞋印；旁置鞋拔。",
+   "interaction": "查看；拖鞋不可取。",
+   "sourceBatch": "wg2a_batch_007",
+   "geometryOwner": "D1",
+   "newGeometry": false,
+   "existingNode": "D_EntryShoeBench",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "原D1换鞋凳下的一双实体拖鞋，独立低视线观察；不冒充新增鞋柜或多双布鞋。",
+   "nearFirst": "D_EntryShoeBench_3",
+   "standingFirst": "D_EntryShoeBench_3",
+   "material": "fabric",
+   "at": [
+    1.10586,
+    0.04815,
+    -0.31602
+   ],
+   "stand": [
+    1.03,
+    -1.5
+   ],
+   "eye": [
+    1.01,
+    0.14,
+    -0.79
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-0348.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-0650",
+   "priorStatus": "preview-record-only",
+   "name": "储物旧杂志捆",
+   "source": "候选（家庭储物旧杂志捆）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "储物间旧杂志捆。",
+   "appearance": "旧杂志捆成摞塞墙角，纸色发黄；捆绳旧色，旁叠旧纸盒；角落落灰，杂志封面卷边。",
+   "interaction": "查看；不可取。",
+   "sourceBatch": "wg2a_batch_013",
+   "geometryOwner": "D4-first (if merged its owner is new D2)",
+   "newGeometry": false,
+   "existingNode": "W4D_StorageBookRope",
+   "coverage": "core",
+   "observationEvidenceAndCaveat": "D4第一批储藏角第二个真实绑扎纸书/旧报堆，与0346的另一摞不同；旧卷页/杂志名不虚构。",
+   "nearFirst": "W4D_StorageBookRope_2",
+   "standingFirst": "W4D_StorageBookRope_2",
+   "material": "W4D_paper",
+   "at": [
+    -10.1215,
+    0.067,
+    -1.47642
+   ],
+   "stand": [
+    -9.48,
+    -1.19
+   ],
+   "eye": [
+    -9.79,
+    0.34,
+    -1.22
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-0650.png",
+   "formalDelta": 0
+  },
+  {
+   "id": "wg2a-2300",
+   "priorStatus": "preview-record-only",
+   "name": "餐桌旧垫布边角片",
+   "source": "候选（餐桌常规垫布）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "餐桌边旧垫布边角片。",
+   "appearance": "餐桌边旧桌垫布，布边脱线、角上溅油点；布面压碗碟与筷子，垫布边角卷起；布色发旧，下压旧餐垫纸。",
+   "interaction": "查看。",
+   "sourceBatch": "wg2a_batch_046",
+   "geometryOwner": "D4-first (if merged its owner is new D2)",
+   "newGeometry": false,
+   "existingNode": "W4D_DiningTable",
+   "coverage": "partial",
+   "observationEvidenceAndCaveat": "D4第一批餐桌布垫真实边角与旧色，可见实际布面、汤圈附近；源描述中的纸餐垫/碗筷不强行冒认。",
+   "nearFirst": "W4D_DiningTable_2",
+   "standingFirst": "W4D_DiningTable_2",
+   "material": "W4D_fabric",
+   "at": [
+    3.27974,
+    0.78265,
+    -2.09224
+   ],
+   "stand": [
+    2.69,
+    -2.08
+   ],
+   "eye": [
+    2.91,
+    1.1,
+    -1.79
+   ],
+   "actualWalkPassed": true,
+   "strictAimPassed": true,
+   "evidence": "evidence/frames/wg2a-2300.png",
+   "formalDelta": 0
+  }
+ ]
+}

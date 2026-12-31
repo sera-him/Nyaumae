@@ -1,0 +1,99 @@
+.chess-defense .chess-puzzle-nav select,
+.chess-defense .defense-picker select {
+  color: #e6f5ff;
+  background-color: #182d42;
+  border: 1px solid #3a566a;
+  padding: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+.chess-defense .defense-board {
+  position: relative;
+  width: 100%;
+  max-width: 535px;
+  margin: 8px auto 0;
+}
+.chess-defense .defense-board .chess-diagram { margin: 0; }
+.defense-grid {
+  position: absolute;
+  /* Same coordinates as the board in ChessDiagram's -28 -27 520 519 viewBox. */
+  left: calc(2800% / 520);
+  top: calc(2700% / 519);
+  width: calc(48000% / 520);
+  height: calc(48000% / 519);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0,1fr));
+  grid-template-rows: repeat(12, minmax(0,1fr));
+}
+.chess-defense .defense-grid .defense-cell {
+  position: relative;
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  background: transparent;
+  color: #f3d892;
+  padding: 0;
+  border: 0;
+  border-radius: 12%;
+  outline-offset: -2px;
+  touch-action: manipulation;
+}
+.chess-defense .defense-cell[aria-pressed="true"],
+.chess-defense .defense-cell:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px #8bffec;
+  background: #60ead41a;
+}
+.chess-defense .defense-grid .defense-cell.is-hint { outline: 2.5px solid #ffd376; }
+.chess-defense .defense-cell.is-target::after {
+  position: absolute;
+  content: '';
+  inset: 29%;
+  background-color: #ffdf85;
+  border: 1px solid #725839;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #42311d6b;
+}
+.chess-defense .defense-cell.is-target[aria-pressed="true"]::after {
+  inset: 3%;
+  border-radius: 15%;
+  border: 2px dashed #ffdf85;
+  background: transparent;
+}
+.defense-picker {
+  display: grid;
+  max-width: 535px;
+  margin: 10px auto 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  gap: 7px;
+}
+.defense-actions, .defense-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.chess-defense .defense-actions button, .chess-defense .defense-tools button {
+  padding: 7px 10px;
+  color: #d3ebff;
+  border: 1px solid #37546d;
+  background: #193047;
+}
+.chess-defense .defense-actions button { color: #ffdf85; }
+.chess-defense .chess-note { margin-top: 16px; overflow-wrap: anywhere; }
+.chess-defense .defense-safe { display: flex; gap: 6px; align-items: center; color: var(--jade); }
+.chess-defense .chess-copy p.defense-limit { font-size: 12px; color: #adc2d3; margin-top: 15px; }
+.chess-defense .chess-stage .chess-chapters button { overflow-wrap: anywhere; min-width: 0; }
+@container (max-width: 520px) {
+  .chess-defense .chess-puzzle-nav { gap: 3px; }
+  .chess-defense .chess-puzzle-nav select { font-size: 12px; padding: 4px; }
+  .chess-defense .defense-tools button { font-size: 12px; padding: 6px; }
+  .chess-defense .defense-picker select { font-size: 12px; padding: 6px 4px; }
+}
+.chess-defense .defense-reason {
+  color: #ffe1ae;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.chess-defense .defense-reason button {
+  display: flex;
+  margin-top: 6px;
+  color: var(--jade);
+  background: #1a3d47;
+}

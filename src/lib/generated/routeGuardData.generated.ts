@@ -73,6 +73,6 @@ export const storyGuardData: StoryGuardEntry[] = [
   {"id":"zhenhai-refining","title":"镇海炼化录","chapterTitles":["引子·冥髓渡海","第一劫·洗髓","第二劫·地火淬炼","第三劫·转生","第四劫·蕴丹温养","第五劫·天鉴","第六劫·封坛·遁行","尾声·入凡"],"subtitle":"东海之滨的炼器宗门"},
   {"id":"agi-land","title":"AGI 应许之地","chapterTitles":["AGI 应许之地"],"subtitle":"咪呀的愿景"},
   {"id":"star-child","title":"星尘之子","chapterTitles":["星尘之子"],"subtitle":"恒星硅基文明 · 恒温层"},
-  {"id":"little-girl-in-giant-country","title":"大人国的小女孩","chapterTitles":[],"subtitle":"两卷合订 · 小满与小谷的三十天","chapterCount":85,"contentSource":"/stories-content/little-girl-in-giant-country.txt"},
+  {"id":"little-girl-in-giant-country","title":"大人国的小女孩","chapterTitles":[],"subtitle":"三卷合订 · 小满、小谷与小禾的三十天","chapterCount":120,"contentSource":"/stories-content/little-girl-in-giant-country.txt"},
   {"id":"delan-succession","title":"德澜思拓继位事件","chapterTitles":["Chap1 名字之争","Chap2 保守路线","Chap3 命案","Chap4 遗嘱","Chap5 新王座"],"subtitle":"外传 · 深海公地的博弈"},
 ];

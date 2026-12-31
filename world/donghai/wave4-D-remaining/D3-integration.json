@@ -1,0 +1,284 @@
+{
+  "scope": "CONDITIONAL after exact verified index-only release + wave1 actual installation + reuse17 state; NOT safe on 319984-triangle current stage",
+  "guard": "If 1472 triangle optimization not actually accepted and revalidated against latest D2+D4 merged asset, STOP. Do not overwrite current merged D2 with pre-D4 old optimized D2. If not accepted separate candidate, no new formal IDs.",
+  "requiredOriginal73TargetSHA": "f6b259c8f2340b2fb307ade066d32fed3b4d77063610d8038d459d0230db3893",
+  "sourceLedgerSHA": "b96ef3ce53b65cb0a3822535dd5473947b62f5dc490ed6ec99a7f6f54d01e7c9",
+  "requiredOriginalGLB": [
+    {
+      "sourceSHA": "1b24d5944057bea2e7c30127c06eea70b93fef193977ba1d69a1a1001a24d582",
+      "independentlyTestedOptimizedSHA": "eb562c34dd901a95e33ae9c2d6dbf671563eb7fd14f9504a35a2dabeac67a138",
+      "removedTriangles": 1056
+    },
+    {
+      "sourceSHA": "608e102f65efa0788950b3b2fcc15659a8eead5049976ebb4154227c151b7fcb",
+      "independentlyTestedOptimizedSHA": "2b9db3ab94ad682df7d08682a80788d06792250ad8204cf6dd735e2cba865d68",
+      "removedTriangles": 122
+    },
+    {
+      "sourceSHA": "384a34f038e91d7c9f509aef43f52bef7b053d65ef5f73a7e072c7b5795f7a4d",
+      "independentlyTestedOptimizedSHA": "24370c1cb610edc969817ed1a9faefbf0cfc7d3f045b704b4d51589ad44a1aa7",
+      "removedTriangles": 294
+    }
+  ],
+  "requiredFirstD4GLBsha": "80aa0efa89983158d312203f2bdd34eaf943e9246abf17fdb587dbaac9606801",
+  "requiredSecondReuse17TargetSHA": "d9fcded18c353baacb7cc3956d3df70c938341ed71a1a72dd576d3b860ba3f2e",
+  "requiredBedDrawerStateSourceSHA": "f23672afee5698fdec1dbdb06f15652c9145ef2d0a79dce20e378fd0aad6cff0",
+  "prior114FixtureSHA": "49b4d5d2b1b84de1db354923857b2d9ecdf59ffcef792fae0b0b07587a85a4b1",
+  "priorGeoTotal": 319984,
+  "conditionalIndexReduction": 1472,
+  "conditionalPriorTotal": 318512,
+  "newTriangles": 1381,
+  "combinedConditional": 319893,
+  "ifNotOptimized": 321365,
+  "maxTriangles": 320000,
+  "conditionalHeadroom": 107,
+  "candidate": {
+    "GLB": {
+      "file": "deliver/residence-entry-d4conditional.glb",
+      "sha256": "1f5822ea8ffee6817434311989e13a486323c6091c3b5affdfd020002edd7ca7",
+      "bytes": 87360,
+      "proposedPath": "public/local-scene/donghai/residence-entry-d4conditional.glb"
+    },
+    "Blend": {
+      "file": "deliver/residence-entry-d4conditional.blend",
+      "sha256": "d00c08e6e287e8f23d1fdc0e56c34c6166eacade07ddcb79800974dc4a71b968",
+      "proposedPath": "world/donghai/residence-entry-d4conditional.blend"
+    },
+    "source": {
+      "file": "src/residence_entry_d4conditional.py",
+      "sha256": "d8636f028cd839d36ec1eadaafe15852c27e1eb47f7f88732ae81c99966c6a2e",
+      "proposedPath": "scripts/donghai/residence_entry_d4conditional.py",
+      "requiresOriginalStudioSHA": "9f7dd9b2fa59255711fdaa46261e3854bac0ea5ecf171e088a69777393ac2be1"
+    },
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "yaw": 0,
+    "newGeometricBlocksXZ": [
+      [
+        2.12,
+        -0.32,
+        0.72,
+        0.31
+      ],
+      [
+        -0.76,
+        -0.31,
+        0.26,
+        0.24
+      ],
+      [
+        -1.11,
+        -0.44,
+        0.28,
+        0.28
+      ]
+    ],
+    "allNodesStaticNoAnimations": true,
+    "borrowedBaseMaps": "W4D_E_* uses base map handles; no embedded copies. Existing release/lease contract applies. W4D_E_mirror remains static PBR, no mirror capture/reflection claim."
+  },
+  "newTargets": [
+    {
+      "id": "wg2a-0097",
+      "at": [
+        2.03198,
+        0.52898,
+        -0.4695
+      ],
+      "stand": [
+        2.04,
+        -1.18
+      ],
+      "eye": [
+        1.94,
+        1.04,
+        -0.91
+      ]
+    },
+    {
+      "id": "wg2a-0198",
+      "at": [
+        2.09446,
+        0.08,
+        -0.39887
+      ],
+      "stand": [
+        2.04,
+        -1.32
+      ],
+      "eye": [
+        1.99,
+        0.33,
+        -0.88
+      ]
+    },
+    {
+      "id": "wg2a-0249",
+      "at": [
+        1.7938,
+        1.26244,
+        -0.18484
+      ],
+      "stand": [
+        1.74,
+        -1.12
+      ],
+      "eye": [
+        1.76,
+        1.43,
+        -0.68
+      ]
+    },
+    {
+      "id": "wg2a-0150",
+      "at": [
+        -1.02872,
+        1.19071,
+        -0.1595
+      ],
+      "stand": [
+        -0.35,
+        -0.91
+      ],
+      "eye": [
+        -0.49,
+        1.49,
+        -0.79
+      ]
+    },
+    {
+      "id": "wg2a-0298",
+      "at": [
+        -1.0267,
+        0.01355,
+        -0.54628
+      ],
+      "stand": [
+        -0.56,
+        -1.24
+      ],
+      "eye": [
+        -0.69,
+        0.23,
+        -0.89
+      ]
+    },
+    {
+      "id": "wg2a-0799",
+      "at": [
+        -1.101,
+        0.29702,
+        -0.55642
+      ],
+      "stand": [
+        -0.51,
+        -1.15
+      ],
+      "eye": [
+        -0.71,
+        0.64,
+        -0.87
+      ]
+    },
+    {
+      "id": "wg2a-0849",
+      "at": [
+        2.0377,
+        0.917,
+        -0.35674
+      ],
+      "stand": [
+        2.03,
+        -1.11
+      ],
+      "eye": [
+        1.87,
+        1.24,
+        -0.82
+      ]
+    },
+    {
+      "id": "wg2a-2746",
+      "at": [
+        -0.75326,
+        0.13248,
+        -0.4295
+      ],
+      "stand": [
+        -0.25,
+        -0.92
+      ],
+      "eye": [
+        -0.39,
+        0.59,
+        -0.78
+      ]
+    }
+  ],
+  "actualNodes": [
+    {
+      "id": "wg2a-0097",
+      "node": "W4D_E_ShoeCabinet",
+      "actualNearMesh": "W4D_E_ShoeCabinet_1",
+      "actualStandMesh": "W4D_E_ShoeCabinet_1"
+    },
+    {
+      "id": "wg2a-0198",
+      "node": "W4D_E_ShoeCabinet",
+      "actualNearMesh": "W4D_E_ShoeCabinet_6",
+      "actualStandMesh": "W4D_E_ShoeCabinet_6"
+    },
+    {
+      "id": "wg2a-0249",
+      "node": "W4D_E_DoorHooksBagsApron",
+      "actualNearMesh": "W4D_E_DoorHooksBagsApron_3",
+      "actualStandMesh": "W4D_E_DoorHooksBagsApron_3"
+    },
+    {
+      "id": "wg2a-0150",
+      "node": "W4D_E_Mirror",
+      "actualNearMesh": "W4D_E_Mirror_2",
+      "actualStandMesh": "W4D_E_Mirror_2"
+    },
+    {
+      "id": "wg2a-0298",
+      "node": "W4D_E_WetUmbrellaTray",
+      "actualNearMesh": "W4D_E_WetUmbrellaTray_1",
+      "actualStandMesh": "W4D_E_WetUmbrellaTray_1"
+    },
+    {
+      "id": "wg2a-0799",
+      "node": "W4D_E_IronUmbrellaRack",
+      "actualNearMesh": "W4D_E_IronUmbrellaRack_1",
+      "actualStandMesh": "W4D_E_IronUmbrellaRack_1"
+    },
+    {
+      "id": "wg2a-0849",
+      "node": "W4D_E_KeyBasketSlip",
+      "actualNearMesh": "W4D_E_KeyBasketSlip_2",
+      "actualStandMesh": "W4D_E_KeyBasketSlip_2"
+    },
+    {
+      "id": "wg2a-2746",
+      "node": "W4D_E_WoodenShoeBox",
+      "actualNearMesh": "W4D_E_WoodenShoeBox_1",
+      "actualStandMesh": "W4D_E_WoodenShoeBox_1"
+    }
+  ],
+  "verified": {
+    "newDualRays": 8,
+    "oldFixedPoints": 114,
+    "actualOriginalWalk": 122,
+    "naturalAimV16": 122,
+    "oldLoops": 8,
+    "oldSeats": 6,
+    "faucet": true,
+    "animationCloth": true,
+    "physicalGLBReopen": 7,
+    "staticObjectsOnly": true
+  },
+  "noEWrite": true,
+  "noDeployment": true
+}

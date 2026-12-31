@@ -1,0 +1,707 @@
+[
+  {
+    "source": {
+      "id": "wg2a-0106",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 停放",
+      "name": "小区门口自行车停放架",
+      "scene": "店前或小区门口人行道，一排金属架。",
+      "interaction": "查看；车辆不可骑行（占位）。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "U 形金属架 3~5 个一排，高 0.7 m，灰漆磨亮、局部锈点；架上零散停靠 2~3 辆自行车（候选色），车锁挂圈、车筐沾灰；架脚固定于水泥基座。",
+      "purpose": "非机动停放的秩序设施；旧车架与自行车辆呈现街坊通勤痕迹。",
+      "implementation": "车架模块 + 自行车小件；锈点磨亮贴片；基座小件；与 0057 共享单车点区分（私人车）。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0108",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 墙面",
+      "name": "小广告与撕除痕",
+      "scene": "临街墙面、楼道口、电线杆。",
+      "interaction": "查看。",
+      "source": "候选（城市墙面常见现象）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "反复张贴后的残留胶纸、白底撕痕与铅笔/印章字（候选：办证、维修、疏通）；墙面涂料被撕出斑驳；残留纸边卷曲、积灰。",
+      "purpose": "墙面脏乱年代感；层层撕除痕呈现反复清理又反复粘贴的状态。",
+      "implementation": "残胶/撕痕贴片分层；斑驳涂料遮罩；印章字候选。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0159",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 围墙",
+      "name": "铁栅栏围墙与爬藤",
+      "scene": "小区/地块边界，沿人行道延伸。",
+      "interaction": "查看；不可翻越。",
+      "source": "候选（小区常规围墙）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_004",
+      "appearance": "铁栅栏高约 1.8 m，竖条等距，黑绿漆剥落露锈；墙顶尖桩；内侧爬藤沿栅栏攀援，叶色杂绿；墙根杂草，局部栅栏变形歪扭。",
+      "purpose": "地块边界的竖向围合；爬藤与锈栏呈现小区围墙半自然化的状态。",
+      "implementation": "栅栏模块 + 爬藤面片实例；锈斑贴片；变形单件；墙根杂草。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_004.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0212",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 墙根",
+      "name": "围墙根苔藓带",
+      "scene": "背阴围墙根与人行道交界。",
+      "interaction": "查看。",
+      "source": "候选（背阴墙根常见现象）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_005",
+      "appearance": "墙根一线深绿苔藓，宽窄不一，潮湿处发黑；苔带上缘墙脚返潮发白；砖缝长细草；带内散落烟头与碎屑。",
+      "purpose": "背阴潮湿墙根的自然痕迹；苔藓带强化街巷日照不均的微气候。",
+      "implementation": "苔藓贴片沿墙根；返潮发白；细草碎屑；与 0159 围墙配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_005.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0263",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 围墙",
+      "name": "围墙根砖堆",
+      "scene": "围墙内侧或外侧靠墙。",
+      "interaction": "查看；砖石不可取。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_006",
+      "appearance": "旧砖散乱码成小堆，砖面风化发白；旁置半截水泥块与碎石；砖缝积灰，地面留砖压痕；占墙根约半幅。",
+      "purpose": "零星修缮余料堆放；旧砖堆呈现街区自行修补的边角积累。",
+      "implementation": "砖堆小件阵列；风化发白贴片；压痕；与 0127 后门杂物、0190 绳头堆区分（砖料）。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_006.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0313",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 绿化",
+      "name": "围墙根杂草带",
+      "scene": "围墙外侧墙根一线。",
+      "interaction": "查看。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_007",
+      "appearance": "杂草沿墙根丛生，高低不齐，间杂野草穗；草带宽 0.2~0.4 m，地面留踩踏裸斑；草叶沾灰。",
+      "purpose": "围墙外侧自然杂草层；杂草带呈现街巷半自然绿化状态。",
+      "implementation": "杂草面片实例；裸斑贴片；与 0212 苔痕、0263 砖堆配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_007.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0362",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 墙根",
+      "name": "墙根旧自行车",
+      "scene": "围墙根靠墙长期停放。",
+      "interaction": "查看；不可骑。",
+      "source": "候选（街角常见弃置车辆）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_008",
+      "appearance": "旧自行车歪靠墙根，轮胎干瘪、车把歪斜；车架锈褐，车座磨裂；车篮挂旧布袋，地面留锈水痕；与 0158 残骸、0276 修车摊区分（弃置单车）。",
+      "purpose": "被遗忘的两轮车；锈车架呈现街角长期无人收拾状态。",
+      "implementation": "旧车模块；锈裂布袋；锈水痕；靠墙倾斜角度。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_008.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0412",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 墙根",
+      "name": "墙根废弃童车",
+      "scene": "围墙根长期弃置。",
+      "interaction": "查看；不可骑。",
+      "source": "候选（街角常见弃置童车）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_009",
+      "appearance": "旧童车/小三轮车歪靠墙根，轮胎干瘪、车架锈褐；塑料件褪色，车把挂旧布袋；地面留锈水痕，无人挪动。",
+      "purpose": "被遗忘的儿童用车；锈车架呈现街角长期闲置状态。",
+      "implementation": "童车模块；锈色布袋；锈水痕；与 0362 旧自行车、0158 残骸区分。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_009.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0462",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 墙根",
+      "name": "墙根废弃藤椅",
+      "scene": "围墙根长期弃置。",
+      "interaction": "查看；不可坐。",
+      "source": "候选（街角常见弃置旧椅）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_010",
+      "appearance": "旧藤椅歪靠墙根，藤条断缺、椅腿松动；塑料件褪色，椅面落灰；地面留锈水痕与落叶。",
+      "purpose": "被遗忘的旧座椅；断藤灰面呈现街角长期闲置状态。",
+      "implementation": "藤椅模块；断条落灰；与 0412 童车、0362 旧自行车区分（座椅）。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_010.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0507",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 绿化",
+      "name": "小区花坛围石沿",
+      "scene": "住宅楼前花坛围边。",
+      "interaction": "查看；石沿可坐。",
+      "source": "候选（小区花坛常规围石）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_011",
+      "appearance": "花坛以条石围边，石沿磨圆可坐；石面留擦痕与土渍，缝内长细草；内植候选灌木与落叶。",
+      "purpose": "小区花坛围边坐凳；磨圆石沿呈现居民常坐歇脚。",
+      "implementation": "石沿模块；磨圆土渍；与 0152 街角花池、0307 树池配组。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_011.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0654",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "老旧小区步道砖",
+      "scene": "小区步道铺装。",
+      "interaction": "查看；可步行。",
+      "source": "候选（老旧小区常规步道砖）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_014",
+      "appearance": "旧方砖步道，砖面磨白、局部拱起；缝内积沙长细草，个别砖松动；两侧花坛围石，落叶贴地。",
+      "purpose": "老旧小区步道铺装；拱砖细草呈现少养护状态。",
+      "implementation": "步道砖面片；拱起沙草；与 0507 花坛石沿、0409 松动砖配组。",
+      "blueprint": "gangway",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_014.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0704",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "老旧小区围墙砖",
+      "scene": "小区围墙旧砖。",
+      "interaction": "查看。",
+      "source": "候选（老旧小区常规围墙砖）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_015",
+      "appearance": "旧砖墙返潮发白，砖缝冒细草；墙皮局部剥落，压顶落灰；墙根青苔，砖面风化磕坑。",
+      "purpose": "小区围墙旧砖层；白砖细草呈现围墙少养护状态。",
+      "implementation": "砖贴片；返潮草；与 0608 缝草、0458 角柱配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_015.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0754",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "老旧小区步道砖缝",
+      "scene": "小区步道砖缝。",
+      "interaction": "查看；可步行。",
+      "source": "候选（老旧小区常规步道砖缝）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_016",
+      "appearance": "旧方砖缝内积沙冒细草，砖面磨白；个别砖松动拱起，两侧花坛围石；落叶贴地，缝内长苔。",
+      "purpose": "步道砖缝植被；细草沙缝呈现小区少养护状态。",
+      "implementation": "砖缝面片；沙草；与 0654 步道砖、0407 缝草配组。",
+      "blueprint": "gangway",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_016.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0854",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "老旧小区步道边石",
+      "scene": "小区步道边石。",
+      "interaction": "查看；可步行。",
+      "source": "候选（老旧小区常规步道边石）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_018",
+      "appearance": "旧方砖步道两侧立石，石面磨圆；缝内积沙长细草，个别砖松动；落叶贴地，边石接花坛围边。",
+      "purpose": "步道边石围护；磨圆石边呈现小区少养护状态。",
+      "implementation": "边石模块；磨圆沙草；与 0754 砖缝、0654 步道砖配组。",
+      "blueprint": "gangway",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_018.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0904",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "老旧小区花坛土面",
+      "scene": "小区花坛土面。",
+      "interaction": "查看。",
+      "source": "候选（老旧小区常规花坛土面）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_019",
+      "appearance": "花坛内翻土板结，土面带碎叶与烟蒂；沿边立石磨白，缺口长细草；土面留浇水湿痕。",
+      "purpose": "小区花坛土面；板结碎叶呈现少养护绿化状态。",
+      "implementation": "土面片；碎叶石沿；与 0854 边石、0754 砖缝配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_019.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-0954",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "老旧小区绿化枯草面",
+      "scene": "小区绿地枯草面。",
+      "interaction": "查看。",
+      "source": "候选（老旧小区常规枯草面）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_020",
+      "appearance": "绿地内草色枯黄，土面带碎叶与烟蒂；沿边立石磨白，缺口长细草；土面留浇水湿痕。",
+      "purpose": "小区绿化枯草面；枯黄碎叶呈现少养护绿化状态。",
+      "implementation": "草面片；碎叶石沿；与 0904 花坛土面、0854 边石配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_020.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-1004",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "老旧小区花坛石沿",
+      "scene": "小区花坛石沿。",
+      "interaction": "查看。",
+      "source": "候选（老旧小区常规花坛石沿）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_021",
+      "appearance": "花坛沿石磨白，边角磕碰掉碴；缝内积沙长细草，土面带碎叶；沿石接步道砖。",
+      "purpose": "小区花坛石沿围护；磨白石边呈现少养护状态。",
+      "implementation": "石沿模块；磨圆沙草；与 0954 枯草面、0904 土面配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_021.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-1104",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "老旧小区树池土面",
+      "scene": "小区树池土面。",
+      "interaction": "查看。",
+      "source": "候选（老旧小区常规树池土面）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_023",
+      "appearance": "树池内翻土板结，土面带碎叶与烟蒂；沿石磨白，缺口长细草；土面留浇水湿痕。",
+      "purpose": "小区树池土面；板结碎叶呈现少养护绿化状态。",
+      "implementation": "土面片；碎叶石沿；与 1054 枯草沿、1004 石沿配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_023.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-1254",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "小区花坛旧围石片",
+      "scene": "小区花坛围石片。",
+      "interaction": "查看。",
+      "source": "候选（小区常规花坛围石）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_026",
+      "appearance": "花坛围石磨圆发白，石片边角掉碴；石缝嵌细土，内种旧草；花坛土面板结，围石踩出浅槽。",
+      "purpose": "小区花坛围石；磨圆旧石呈现花坛养护一般的日常感。",
+      "implementation": "围石片模块；磨面；与 1204 树池土面、1154 花坛沿配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_026.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-1604",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "小区旧石墩花台",
+      "scene": "小区空地旧石墩花台。",
+      "interaction": "查看。",
+      "source": "候选（小区常规石墩花台）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_033",
+      "appearance": "旧石墩围出小花台，石面风化发白；台内种旧草与候选盆栽，土面板结；石墩边角磨圆，旁置旧砖。",
+      "purpose": "小区石墩花台；风化旧石呈现小区零星绿化日常感。",
+      "implementation": "石墩花台模块；风化；与 1554 树池砖围片、1504 砖围片配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_033.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2a-1654",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "theme": "城市街道 · 小区",
+      "name": "小区旧石墩座",
+      "scene": "小区空地旧石墩座。",
+      "interaction": "查看。",
+      "source": "候选（小区常规石墩座）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_034",
+      "appearance": "旧石墩座磨圆，石面风化发白；墩座内积旧草与落叶，土面板结；石墩边角磨圆，旁置旧砖。",
+      "purpose": "小区石墩座；风化旧石呈现小区零星休闲设施日常感。",
+      "implementation": "石墩座模块；风化；与 1604 石墩花台、1554 树池砖围片配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_034.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-street.json",
+    "sha256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0067",
+      "zone": "world",
+      "subarea": "world:city-donghai-signage",
+      "theme": "街头广告海报",
+      "name": "本地房产与租房信息广告",
+      "scene": "街巷布告墙、小区门口公告栏。",
+      "interaction": "可阅读广告方向；电话占位；不可联系。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_002",
+      "appearance": "白纸 / 彩印 A2 海报，印房源方向（合租、单间、铺面）、电话占位；部分贴房源草图；边角被新广告压住一角。",
+      "purpose": "市井居住信息层，反映城区房屋租赁与流通日常。",
+      "implementation": "文案写实，不虚构具体房价；海报叠压层序固定；不与正规中介广告混贴；纸张干湿分层。",
+      "blueprint": "sign",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_002.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-signage.json",
+    "sha256": "fcaa38c1bea6fb0d2c775e527fcc65c5885baec77e2af5301e2fe1327ef5871b",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0120",
+      "zone": "world",
+      "subarea": "world:city-donghai-signage",
+      "theme": "报纸杂志便签",
+      "name": "楼道过期通知残留层",
+      "scene": "楼道墙面、楼梯口。",
+      "interaction": "可查看残留痕迹；不可揭除。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_003",
+      "appearance": "旧通知被新通知覆盖，只留边缘残纸与钉孔；墙面一层灰黄胶痕；图钉孔零星分布。",
+      "purpose": "楼道信息更替的时间层，安静细节。",
+      "implementation": "残层贴图；钉孔与胶痕；旧通知无完整可读内容；与 0073 现行留言区分。",
+      "blueprint": "sign",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_003.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-signage.json",
+    "sha256": "fcaa38c1bea6fb0d2c775e527fcc65c5885baec77e2af5301e2fe1327ef5871b",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0269",
+      "zone": "world",
+      "subarea": "world:city-donghai-signage",
+      "theme": "街头广告海报",
+      "name": "社区安全提示贴",
+      "scene": "楼道 / 小区入口墙面",
+      "interaction": "可阅读提示；张贴固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_006",
+      "appearance": "浅色提示贴，配简笔图案与安全 / 卫生提示语；版式规整；贴显眼处。",
+      "purpose": "社区公益提示层，衔接 0155 公益海报。",
+      "implementation": "主题受控；图案简笔；纸张平整；与商业广告区分。",
+      "blueprint": "sign",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_006.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-signage.json",
+    "sha256": "fcaa38c1bea6fb0d2c775e527fcc65c5885baec77e2af5301e2fe1327ef5871b",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0468",
+      "zone": "world",
+      "subarea": "world:city-donghai-signage",
+      "theme": "街头广告海报",
+      "name": "社区便民服务栏",
+      "scene": "小区门口公告栏",
+      "interaction": "可阅读服务栏；不可揭。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_010",
+      "appearance": "公告栏分栏贴便民服务与电话占位；纸张分层；图钉固定。",
+      "purpose": "社区便民信息汇总，衔接 0270 便民告示。",
+      "implementation": "分栏；服务类别受控；电话占位；新旧分层。",
+      "blueprint": "sign",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_010.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-signage.json",
+    "sha256": "fcaa38c1bea6fb0d2c775e527fcc65c5885baec77e2af5301e2fe1327ef5871b",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "sign",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  }
+]

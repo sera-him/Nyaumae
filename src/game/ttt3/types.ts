@@ -96,7 +96,7 @@ export interface TTT3GameState {
   phase: 'setup' | 'playing' | 'o_wins' | 'x_wins';
   playerOWins: number;
   playerXWins: number;
-  // 控制器：0=玩家, 1-3=AI 等级
+  // 控制器：0=玩家, 1-5=AI 等级
   controllerO: number;
   controllerX: number;
   // 行动日志

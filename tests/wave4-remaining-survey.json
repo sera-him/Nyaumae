@@ -1,0 +1,580 @@
+{
+  "port": [
+    {
+      "id": "wg2a-0335",
+      "nodes": [
+        "W4A_ToolHouse_0335"
+      ]
+    },
+    {
+      "id": "wg2a-0435",
+      "nodes": [
+        "W4A_ToolCabinet_0435"
+      ]
+    },
+    {
+      "id": "wg2a-2533",
+      "nodes": [
+        "W4A_DutyBoard_2533"
+      ]
+    },
+    {
+      "id": "wg2a-2733",
+      "nodes": [
+        "W4A_DutyBench_2733"
+      ]
+    },
+    {
+      "id": "wg2a-2735",
+      "nodes": [
+        "W4A_IceBox_2735"
+      ]
+    },
+    {
+      "id": "wg2a-0685",
+      "nodes": [
+        "W4A_IcePool_0685"
+      ]
+    },
+    {
+      "id": "wg2a-0384",
+      "nodes": [
+        "W4A_IceTray_0384"
+      ]
+    },
+    {
+      "id": "wg2a-0385",
+      "nodes": [
+        "W4A_Bench_0385"
+      ]
+    },
+    {
+      "id": "wg2a-0583",
+      "nodes": [
+        "W4A_Bench_0583"
+      ]
+    },
+    {
+      "id": "wg2a-0338",
+      "nodes": [
+        "W4A_TirePile_0338"
+      ]
+    },
+    {
+      "id": "wg2a-0136",
+      "nodes": [
+        "W4A_CatchScale_0136"
+      ]
+    },
+    {
+      "id": "wg2a-0184",
+      "nodes": [
+        "W4A_DryStall_0184"
+      ]
+    },
+    {
+      "id": "wg2a-0235",
+      "nodes": [
+        "W4A_DryingTrays_0235"
+      ]
+    },
+    {
+      "id": "wg2a-0183",
+      "nodes": [
+        "W4A_KnotRoll_0183"
+      ]
+    },
+    {
+      "id": "wg2a-0283",
+      "nodes": [
+        "W4A_RepairScissors_0283"
+      ]
+    },
+    {
+      "id": "wg2a-0337",
+      "nodes": [
+        "FreightApron_0187_0287_0487"
+      ]
+    },
+    {
+      "id": "wg2a-2540",
+      "nodes": [
+        "Beacon2340"
+      ]
+    },
+    {
+      "id": "wg2a-2740",
+      "nodes": [
+        "Beacon2490"
+      ]
+    },
+    {
+      "id": "wg2a-0883",
+      "nodes": [
+        "PortA2_EmptyStack_0733"
+      ]
+    },
+    {
+      "id": "wg2a-0938",
+      "nodes": [
+        "PortA2_WaitingCanopy_0633"
+      ]
+    },
+    {
+      "id": "wg2a-0681",
+      "nodes": [
+        "RailGantry_0037_0238"
+      ]
+    },
+    {
+      "id": "wg2a-0288",
+      "nodes": [
+        "QuayTackleShop_2781"
+      ]
+    }
+  ],
+  "transit": [
+    {
+      "id": "wg2b-1104",
+      "nodes": [
+        "W5B_BackPocket"
+      ]
+    },
+    {
+      "id": "wg2b-1404",
+      "nodes": [
+        "W5B_FoldingArm"
+      ]
+    },
+    {
+      "id": "wg2b-1501",
+      "nodes": [
+        "W5B_GripWrap"
+      ]
+    },
+    {
+      "id": "wg2b-1505",
+      "nodes": [
+        "W5B_FareTear"
+      ]
+    },
+    {
+      "id": "wg2b-1555",
+      "nodes": [
+        "W5B_RearPullBelt"
+      ]
+    },
+    {
+      "id": "wg2b-1601",
+      "nodes": [
+        "W5B_ClothBanner"
+      ]
+    },
+    {
+      "id": "wg2b-1705",
+      "nodes": [
+        "W5B_WallAd"
+      ]
+    },
+    {
+      "id": "wg2b-0752",
+      "nodes": [
+        "W5B_VentSlat2"
+      ]
+    },
+    {
+      "id": "wg2b-0307",
+      "nodes": [
+        "W5B_MastDust"
+      ]
+    },
+    {
+      "id": "wg2b-0357",
+      "nodes": [
+        "W5B_AdGlue"
+      ]
+    },
+    {
+      "id": "wg2b-0407",
+      "nodes": [
+        "W5B_LightInspectionCap"
+      ]
+    },
+    {
+      "id": "wg2b-0451",
+      "nodes": [
+        "W5B_BackClipPocket"
+      ]
+    },
+    {
+      "id": "wg2b-1202",
+      "nodes": [
+        "W5B_CornerWrap"
+      ]
+    },
+    {
+      "id": "wg2b-1252",
+      "nodes": [
+        "W5B_RubberMat"
+      ]
+    },
+    {
+      "id": "wg2b-1302",
+      "nodes": [
+        "W5B_FootCircle"
+      ]
+    },
+    {
+      "id": "wg2b-1454",
+      "nodes": [
+        "W5B_PhosphorEdge"
+      ]
+    },
+    {
+      "id": "wg2b-1503",
+      "nodes": [
+        "W5B_TriBrace"
+      ]
+    },
+    {
+      "id": "wg2b-1603",
+      "nodes": [
+        "W5B_HandMap"
+      ]
+    },
+    {
+      "id": "wg2b-1703",
+      "nodes": [
+        "W5B_Raincoat"
+      ]
+    },
+    {
+      "id": "wg2b-0906",
+      "nodes": [
+        "W5B_NoticeCabinet"
+      ]
+    },
+    {
+      "id": "wg2b-1255",
+      "nodes": [
+        "W5B_NoticeHingeBar"
+      ]
+    },
+    {
+      "id": "wg2b-0854",
+      "nodes": [
+        "W5B_CurlLaminate"
+      ]
+    },
+    {
+      "id": "wg2b-1553",
+      "nodes": [
+        "W5B_ScheduleCard"
+      ]
+    },
+    {
+      "id": "wg2b-1602",
+      "nodes": [
+        "W5B_HungAd"
+      ]
+    },
+    {
+      "id": "wg2b-0657",
+      "nodes": [
+        "W5B_UmbrellaBase"
+      ]
+    },
+    {
+      "id": "wg2b-0056",
+      "nodes": [
+        "W5B_RampRail_N11_95_0_53"
+      ]
+    },
+    {
+      "id": "wg2b-0254",
+      "nodes": [
+        "W5B_StopLine"
+      ]
+    },
+    {
+      "id": "wg2b-0807",
+      "nodes": [
+        "W5B_LastBusSticker"
+      ]
+    },
+    {
+      "id": "wg2b-1702",
+      "nodes": [
+        "W5B_ColumnPlanter"
+      ]
+    }
+  ],
+  "campus": [
+    {
+      "id": "wg2b-0014",
+      "nodes": [
+        "W4E2_StudyBoard",
+        "W4E2_ID0014_StudyWall"
+      ]
+    },
+    {
+      "id": "wg2b-0108",
+      "nodes": [
+        "W4E2_GalleryArt1",
+        "W4E2_ID0108_ArtGallery"
+      ]
+    },
+    {
+      "id": "wg2b-0660",
+      "nodes": [
+        "W4E2_SmallBoard",
+        "W4E2_ID0660_SmallRecessBoard"
+      ]
+    },
+    {
+      "id": "wg2b-0259",
+      "nodes": [
+        "W4E2_HallMetalHooks",
+        "W4E2_ID0259_CorridorHooks"
+      ]
+    },
+    {
+      "id": "wg2b-1706",
+      "nodes": [
+        "W4E2_ClassroomCoatHooks",
+        "W4E2_ID1706_CoatHooks"
+      ]
+    },
+    {
+      "id": "wg2b-1106",
+      "nodes": [
+        "W4E2_SchedulePocket",
+        "W4E2_ID1106_InnerScheduleSleeve"
+      ]
+    },
+    {
+      "id": "wg2b-0409",
+      "nodes": [
+        "W4E2_AnnouncementPage",
+        "W4E2_ID0409_AnnouncementClip"
+      ]
+    },
+    {
+      "id": "wg2b-0258",
+      "nodes": [
+        "W4E2_ClockHousing",
+        "W4E2_ID0258_ClassWallClock"
+      ]
+    },
+    {
+      "id": "wg2b-1007",
+      "nodes": [
+        "W4E2_ActualLecternTrough",
+        "W4E2_ID1007_LecternChalkSlot"
+      ]
+    },
+    {
+      "id": "wg2b-1056",
+      "nodes": [
+        "W4E2_SteelDustReceptacle",
+        "W4E2_ID1056_ChalkDustBox"
+      ]
+    },
+    {
+      "id": "wg2b-0063",
+      "nodes": [
+        "W4E2_WaterDispenserCabinet",
+        "W4E2_ID0063_HallWaterDispenser"
+      ]
+    },
+    {
+      "id": "wg2b-0359",
+      "nodes": [
+        "W4E2_CupRackAndStack",
+        "W4E2_ID0359_HallPaperCups"
+      ]
+    },
+    {
+      "id": "wg2b-1058",
+      "nodes": [
+        "W4E2_ActualIndexDrawer",
+        "W4E2_ID1058_CatalogDrawer"
+      ]
+    },
+    {
+      "id": "wg2b-1759",
+      "nodes": [
+        "W4E2_CopperRingHandle",
+        "W4E2_ID1759_DrawerPull"
+      ]
+    },
+    {
+      "id": "wg2b-0362",
+      "nodes": [
+        "W4E2_WoodCatalogCase",
+        "W4E2_ID0362_CardCatalogBox"
+      ]
+    },
+    {
+      "id": "wg2b-1559",
+      "nodes": [
+        "W4E2_CatalogueMachine",
+        "W4E2_ID1559_CatalogueTerminal"
+      ]
+    },
+    {
+      "id": "wg2b-1208",
+      "nodes": [
+        "W4E2_RealLowStool",
+        "W4E2_ID1208_CatalogueLowSeat"
+      ]
+    },
+    {
+      "id": "wg2b-0512",
+      "nodes": [
+        "W4E2_PeriodicalRackFrame",
+        "W4E2_ID0512_PeriodicalRack"
+      ]
+    },
+    {
+      "id": "wg2b-0662",
+      "nodes": [
+        "W4E2_NewspaperRackFrame",
+        "W4E2_ID0662_NewspaperRack"
+      ]
+    },
+    {
+      "id": "wg2b-1010",
+      "nodes": [
+        "W4E2_RecommendationHolder",
+        "W4E2_ID1010_NewIssueCard"
+      ]
+    },
+    {
+      "id": "wg2b-0412",
+      "nodes": [
+        "W4E2_PaperSpineRibbons",
+        "W4E2_ID0412_SpineBookmarks"
+      ]
+    },
+    {
+      "id": "wg2b-1108",
+      "nodes": [
+        "W4E2_FootRailWithSeats",
+        "W4E2_ID1108_ReadingDeskFootRail"
+      ]
+    },
+    {
+      "id": "wg2b-1609",
+      "nodes": [
+        "W4E2_ThreeCardSleeveHolder",
+        "W4E2_ID1609_BorrowCardSleeves"
+      ]
+    },
+    {
+      "id": "wg2b-1709",
+      "nodes": [
+        "W4E2_RolledSoftMat",
+        "W4E2_ID1709_BookReturnMat"
+      ]
+    },
+    {
+      "id": "wg2b-0013",
+      "nodes": [
+        "BulletinFrame",
+        "Bulletin"
+      ]
+    },
+    {
+      "id": "wg2b-0761",
+      "nodes": [
+        "EntryShoeBench",
+        "ChangingBench"
+      ]
+    },
+    {
+      "id": "wg2b-0064",
+      "nodes": [
+        "ParkedBikes",
+        "BikeShelter"
+      ]
+    },
+    {
+      "id": "wg2b-0015",
+      "nodes": [
+        "W4E3_SwingSeat0",
+        "W4E3_ID0015_Swing"
+      ]
+    },
+    {
+      "id": "wg2b-0713",
+      "nodes": [
+        "W4E3_BarsAndFootings",
+        "W4E3_ID0713_ParallelBars"
+      ]
+    },
+    {
+      "id": "wg2b-0863",
+      "nodes": [
+        "W4E3_StitchedPads",
+        "W4E3_ID0863_LandingMat"
+      ]
+    },
+    {
+      "id": "wg2b-1610",
+      "nodes": [
+        "W4E3_OldBarWornSteel",
+        "W4E3_ID1610_OldSingleBar"
+      ]
+    },
+    {
+      "id": "wg2b-0413",
+      "nodes": [
+        "W4E3_BasketAndRopes",
+        "W4E3_ID0413_RopeBasket"
+      ]
+    },
+    {
+      "id": "wg2b-1110",
+      "nodes": [
+        "W4E3_RegisterBoardAndStand",
+        "W4E3_ID1110_RegisterBoard"
+      ]
+    },
+    {
+      "id": "wg2b-1009",
+      "nodes": [
+        "W4E3_ShadePosts",
+        "W4E3_ID1009_ShadeCanvas"
+      ]
+    },
+    {
+      "id": "wg2b-0363",
+      "nodes": [
+        "W4E3_ThreeSidesAndGap",
+        "W4E3_ID0363_SandPit"
+      ]
+    },
+    {
+      "id": "wg2b-0614",
+      "nodes": [
+        "W4E3_TakeoffAndMarks",
+        "W4E3_ID0614_StepPoints"
+      ]
+    },
+    {
+      "id": "wg2b-0763",
+      "nodes": [
+        "W4E3_RubberLaneAndStakes",
+        "W4E3_ID0763_PracticeRunway"
+      ]
+    },
+    {
+      "id": "wg2b-1210",
+      "nodes": [
+        "W4E3_WallRailAndHooks",
+        "W4E3_ID1210_RopeWallRack"
+      ]
+    }
+  ]
+}

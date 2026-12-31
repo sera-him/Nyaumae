@@ -1,0 +1,1503 @@
+{
+  "groups": [
+    {
+      "place": "transit",
+      "oldTargetCount": 204,
+      "oldAimChanges": [],
+      "nearestOld": [
+        {
+          "id": "wg2b-1079",
+          "target": {
+            "id": "wg2b-1079",
+            "at": [
+              -5.53,
+              0.496,
+              -2.307
+            ],
+            "stand": [
+              -5.414,
+              -1.24
+            ],
+            "eye": [
+              -5.87,
+              1.045,
+              -1.341
+            ]
+          },
+          "hits": [
+            {
+              "node": "NewsFold",
+              "face": 36,
+              "material": "Transit_Print",
+              "point": [
+                -5.53655,
+                0.50658,
+                -2.28838
+              ]
+            },
+            {
+              "node": "NewsFold",
+              "face": 55,
+              "material": "Transit_Print",
+              "point": [
+                -5.52914,
+                0.50449,
+                -2.29912
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-1129",
+          "target": {
+            "id": "wg2b-1129",
+            "at": [
+              -5.43,
+              0.49,
+              -2.235
+            ],
+            "stand": [
+              -5.18,
+              -1.36
+            ],
+            "eye": [
+              -5.33,
+              0.87,
+              -1.9
+            ],
+            "action": "观察深夜纸页"
+          },
+          "hits": [
+            {
+              "node": "NewsFold",
+              "face": 13,
+              "material": "Transit_Print",
+              "point": [
+                -5.42854,
+                0.49556,
+                -2.2301
+              ]
+            },
+            {
+              "node": "NewsFold",
+              "face": 13,
+              "material": "Transit_Print",
+              "point": [
+                -5.4288,
+                0.49553,
+                -2.23081
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-0008",
+          "target": {
+            "id": "wg2b-0008",
+            "at": [
+              -12.66,
+              1.125,
+              -0.517
+            ],
+            "stand": [
+              -12.36,
+              0.35
+            ],
+            "eye": [
+              -10.8,
+              1.38,
+              2.65
+            ],
+            "action": "申请过街"
+          },
+          "hits": [
+            {
+              "node": "B2_CrossingKey_0_2",
+              "face": 19,
+              "material": "Transit_Enamel",
+              "point": [
+                -12.65706,
+                1.1254,
+                -0.512
+              ]
+            },
+            {
+              "node": "B2_CrossingKey_0_2",
+              "face": 19,
+              "material": "Transit_Enamel",
+              "point": [
+                -12.65827,
+                1.128,
+                -0.512
+              ]
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "wg2a-0303",
+          "selected": {
+            "candidate": {
+              "id": "wg2a-0303",
+              "at": [
+                -12.62483,
+                2.45467,
+                -0.497
+              ],
+              "stand": [
+                -12.625,
+                0.25
+              ],
+              "eye": [
+                -12.62493,
+                1.96887,
+                -0.0488
+              ],
+              "reach": 1.6
+            },
+            "node": "B2_Countdown_0",
+            "face": 0,
+            "material": "Transit_B2Signal",
+            "nearest": {
+              "id": "wg2b-0008",
+              "d": 1.3302853971234898
+            },
+            "standingHit": [
+              -12.62483,
+              2.45467,
+              -0.497
+            ],
+            "closeHit": [
+              -12.62483,
+              2.45467,
+              -0.497
+            ],
+            "note": "Existing independently visible signal countdown display; same already-used button 0008 requests phase. No duplicate switch."
+          },
+          "faces": [
+            {
+              "node": "B2_Countdown_0",
+              "face": 0,
+              "material": "Transit_B2Signal",
+              "at": [
+                -12.62483,
+                2.45467,
+                -0.497
+              ],
+              "area": 0.012870999868303534
+            },
+            {
+              "node": "B2_Countdown_0",
+              "face": 1,
+              "material": "Transit_B2Signal",
+              "at": [
+                -12.69517,
+                2.49533,
+                -0.497
+              ],
+              "area": 0.012870999868303534
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "candidate": {
+            "id": "wg2a-0303",
+            "at": [
+              -12.62483,
+              2.45467,
+              -0.497
+            ],
+            "stand": [
+              -12.625,
+              0.25
+            ],
+            "eye": [
+              -12.62493,
+              1.96887,
+              -0.0488
+            ],
+            "reach": 1.6
+          },
+          "node": "B2_Countdown_0",
+          "face": 0,
+          "material": "Transit_B2Signal",
+          "nearest": {
+            "id": "wg2b-0008",
+            "d": 1.3302853971234898
+          },
+          "standingHit": [
+            -12.62483,
+            2.45467,
+            -0.497
+          ],
+          "closeHit": [
+            -12.62483,
+            2.45467,
+            -0.497
+          ],
+          "note": "Existing independently visible signal countdown display; same already-used button 0008 requests phase. No duplicate switch."
+        }
+      ]
+    },
+    {
+      "place": "residence",
+      "oldTargetCount": 122,
+      "oldAimChanges": [],
+      "nearestOld": [
+        {
+          "id": "wg2a-2605",
+          "target": {
+            "id": "wg2a-2605",
+            "at": [
+              -2.808,
+              1.49,
+              0.261
+            ],
+            "stand": [
+              -2.028,
+              1.456
+            ],
+            "eye": [
+              -2.077,
+              1.611,
+              1.673
+            ]
+          },
+          "hits": [
+            {
+              "node": "Notice_1",
+              "face": 11,
+              "material": "wood",
+              "point": [
+                -2.83984,
+                1.48473,
+                0.1995
+              ]
+            },
+            {
+              "node": "Notice_1",
+              "face": 11,
+              "material": "wood",
+              "point": [
+                -2.84814,
+                1.48537,
+                0.1995
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-0096",
+          "target": {
+            "id": "wg2b-0096",
+            "at": [
+              2.47,
+              1.677,
+              0.404
+            ],
+            "stand": [
+              2.465,
+              1.142
+            ],
+            "eye": [
+              2.338,
+              1.738,
+              0.895
+            ],
+            "action": "掀起翻盖"
+          },
+          "hits": [
+            {
+              "node": "MailFlap1_1",
+              "face": 11,
+              "material": "paint",
+              "point": [
+                2.47148,
+                1.67632,
+                0.3985
+              ]
+            },
+            {
+              "node": "MailFlap1_1",
+              "face": 11,
+              "material": "paint",
+              "point": [
+                2.47004,
+                1.67772,
+                0.3985
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-0195",
+          "target": {
+            "id": "wg2b-0195",
+            "at": [
+              2.61,
+              1.314,
+              0.404
+            ],
+            "stand": [
+              2.52,
+              1.33
+            ],
+            "eye": [
+              2.69,
+              1.42,
+              0.77
+            ],
+            "action": "轻推搭扣"
+          },
+          "hits": [
+            {
+              "node": "Catch5",
+              "face": 44,
+              "material": "metal",
+              "point": [
+                2.61285,
+                1.31778,
+                0.41706
+              ]
+            },
+            {
+              "node": "Catch5",
+              "face": 46,
+              "material": "metal",
+              "point": [
+                2.60888,
+                1.31732,
+                0.41557
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-0495",
+          "target": {
+            "id": "wg2b-0495",
+            "at": [
+              3.033,
+              1.317,
+              0.41
+            ],
+            "stand": [
+              3.1,
+              1.26
+            ],
+            "eye": [
+              3.18,
+              1.422,
+              0.833
+            ],
+            "action": "拨动小扣"
+          },
+          "hits": [
+            {
+              "node": "Catch6",
+              "face": 44,
+              "material": "metal",
+              "point": [
+                3.03399,
+                1.31771,
+                0.41286
+              ]
+            },
+            {
+              "node": "Catch6",
+              "face": 47,
+              "material": "metal",
+              "point": [
+                3.03322,
+                1.31785,
+                0.41276
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-0470",
+          "target": {
+            "id": "wg2b-0470",
+            "at": [
+              2.057,
+              1.027,
+              0.398
+            ],
+            "stand": [
+              2.04,
+              1.191
+            ],
+            "eye": [
+              1.986,
+              1.104,
+              0.861
+            ],
+            "action": "翻看报纸"
+          },
+          "hits": [
+            {
+              "node": "MailFlap8_1",
+              "face": 10,
+              "material": "paint",
+              "point": [
+                2.05692,
+                1.02708,
+                0.3985
+              ]
+            },
+            {
+              "node": "MailFlap8_1",
+              "face": 10,
+              "material": "paint",
+              "point": [
+                2.05699,
+                1.02735,
+                0.3985
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2a-2355",
+          "target": {
+            "id": "wg2a-2355",
+            "at": [
+              -10.89813,
+              1.12068,
+              3.77838
+            ],
+            "stand": [
+              -9.91,
+              3.75
+            ],
+            "eye": [
+              -10.14,
+              1.45,
+              3.46
+            ]
+          },
+          "hits": [
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 555,
+              "material": "paper",
+              "point": [
+                -10.89813,
+                1.12068,
+                3.77838
+              ]
+            },
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 555,
+              "material": "paper",
+              "point": [
+                -10.89813,
+                1.12068,
+                3.77838
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2a-2455",
+          "target": {
+            "id": "wg2a-2455",
+            "at": [
+              -10.9045,
+              1.94942,
+              3.98082
+            ],
+            "stand": [
+              -9.98,
+              3.65
+            ],
+            "eye": [
+              -10.13,
+              1.73,
+              3.56
+            ]
+          },
+          "hits": [
+            {
+              "node": "D2_OuterNoticeGlass_2",
+              "face": 231,
+              "material": "metal",
+              "point": [
+                -10.9045,
+                1.94942,
+                3.98082
+              ]
+            },
+            {
+              "node": "D2_OuterNoticeGlass_2",
+              "face": 231,
+              "material": "metal",
+              "point": [
+                -10.9045,
+                1.94942,
+                3.98082
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2a-2705",
+          "target": {
+            "id": "wg2a-2705",
+            "at": [
+              -3.23035,
+              2.0375,
+              0.2652
+            ],
+            "stand": [
+              -2.03,
+              1.32
+            ],
+            "eye": [
+              -3.13,
+              2.18,
+              0.78
+            ]
+          },
+          "hits": [
+            {
+              "node": "D2_OriginalNoticePinTraces_1",
+              "face": 67,
+              "material": "matte",
+              "point": [
+                -3.23035,
+                2.0375,
+                0.2652
+              ]
+            },
+            {
+              "node": "D2_OriginalNoticePinTraces_1",
+              "face": 67,
+              "material": "matte",
+              "point": [
+                -3.23035,
+                2.0375,
+                0.2652
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2a-0047",
+          "target": {
+            "id": "wg2a-0047",
+            "at": [
+              -2.42031,
+              2.01478,
+              0.30614
+            ],
+            "stand": [
+              -1.95,
+              1.37
+            ],
+            "eye": [
+              -2.23,
+              2.15,
+              0.83
+            ]
+          },
+          "hits": [
+            {
+              "node": "W4D_LineOldShirt",
+              "face": 84,
+              "material": "W4D_fabric",
+              "point": [
+                -2.41443,
+                2.01896,
+                0.32233
+              ]
+            },
+            {
+              "node": "W4D_LineOldShirt",
+              "face": 85,
+              "material": "W4D_fabric",
+              "point": [
+                -2.41117,
+                2.00633,
+                0.32681
+              ]
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "wg2b-0075",
+          "selected": {
+            "candidate": {
+              "id": "wg2b-0075",
+              "at": [
+                -2.46475,
+                1.43017,
+                0.25581
+              ],
+              "stand": [
+                -2.25,
+                1
+              ],
+              "eye": [
+                -2.3359,
+                1.52007,
+                0.70232
+              ],
+              "reach": 1.6
+            },
+            "node": "Notice_3",
+            "face": 14,
+            "material": "print",
+            "uv": [
+              [
+                327.44140625,
+                363.671875
+              ],
+              [
+                349.08853471279144,
+                363.671875
+              ],
+              [
+                349.08853471279144,
+                132.16144442558289
+              ]
+            ],
+            "nearest": {
+              "id": "wg2a-2605",
+              "d": 0.34846395437691957
+            },
+            "standingHit": [
+              -2.46475,
+              1.43017,
+              0.25581
+            ],
+            "closeHit": [
+              -2.46475,
+              1.43017,
+              0.25581
+            ],
+            "note": "Existing printed lost-and-found paper actual atlas lost keys registration 03; no return slip or extra prop invented."
+          },
+          "faces": [
+            {
+              "node": "Notice_3",
+              "face": 0,
+              "material": "print",
+              "uv": [
+                [
+                  175.91146528720856,
+                  363.671875
+                ],
+                [
+                  197.55859375,
+                  363.671875
+                ],
+                [
+                  197.55859375,
+                  132.16144442558289
+                ]
+              ],
+              "at": [
+                -2.7535,
+                1.43017,
+                0.25262
+              ],
+              "area": 0.00937955614090318
+            },
+            {
+              "node": "Notice_3",
+              "face": 1,
+              "material": "print",
+              "uv": [
+                [
+                  175.91146528720856,
+                  363.671875
+                ],
+                [
+                  197.55859375,
+                  132.16144442558289
+                ],
+                [
+                  175.91146528720856,
+                  132.16144442558289
+                ]
+              ],
+              "at": [
+                -2.76725,
+                1.57783,
+                0.25581
+              ],
+              "area": 0.00937955614090318
+            },
+            {
+              "node": "Notice_3",
+              "face": 14,
+              "material": "print",
+              "uv": [
+                [
+                  327.44140625,
+                  363.671875
+                ],
+                [
+                  349.08853471279144,
+                  363.671875
+                ],
+                [
+                  349.08853471279144,
+                  132.16144442558289
+                ]
+              ],
+              "at": [
+                -2.46475,
+                1.43017,
+                0.25581
+              ],
+              "area": 0.009379504697584558
+            },
+            {
+              "node": "Notice_3",
+              "face": 15,
+              "material": "print",
+              "uv": [
+                [
+                  327.44140625,
+                  363.671875
+                ],
+                [
+                  349.08853471279144,
+                  132.16144442558289
+                ],
+                [
+                  327.44140625,
+                  132.16144442558289
+                ]
+              ],
+              "at": [
+                -2.4785,
+                1.57783,
+                0.25262
+              ],
+              "area": 0.009379504697584558
+            },
+            {
+              "node": "Notice_3",
+              "face": 12,
+              "material": "print",
+              "uv": [
+                [
+                  305.79427778720856,
+                  363.671875
+                ],
+                [
+                  327.44140625,
+                  363.671875
+                ],
+                [
+                  327.44140625,
+                  132.16144442558289
+                ]
+              ],
+              "at": [
+                -2.506,
+                1.43017,
+                0.24824
+              ],
+              "area": 0.00917078740098642
+            },
+            {
+              "node": "Notice_3",
+              "face": 13,
+              "material": "print",
+              "uv": [
+                [
+                  305.79427778720856,
+                  363.671875
+                ],
+                [
+                  327.44140625,
+                  132.16144442558289
+                ],
+                [
+                  305.79427778720856,
+                  132.16144442558289
+                ]
+              ],
+              "at": [
+                -2.51975,
+                1.57783,
+                0.24706
+              ],
+              "area": 0.00917078740098642
+            },
+            {
+              "node": "Notice_3",
+              "face": 2,
+              "material": "print",
+              "uv": [
+                [
+                  197.55859375,
+                  363.671875
+                ],
+                [
+                  219.20572221279144,
+                  363.671875
+                ],
+                [
+                  219.20572221279144,
+                  132.16144442558289
+                ]
+              ],
+              "at": [
+                -2.71225,
+                1.43017,
+                0.24706
+              ],
+              "area": 0.009170734786273657
+            },
+            {
+              "node": "Notice_3",
+              "face": 3,
+              "material": "print",
+              "uv": [
+                [
+                  197.55859375,
+                  363.671875
+                ],
+                [
+                  219.20572221279144,
+                  132.16144442558289
+                ],
+                [
+                  197.55859375,
+                  132.16144442558289
+                ]
+              ],
+              "at": [
+                -2.726,
+                1.57783,
+                0.24824
+              ],
+              "area": 0.009170734786273657
+            }
+          ]
+        },
+        {
+          "id": "wg2b-0171",
+          "selected": {
+            "candidate": {
+              "id": "wg2b-0171",
+              "at": [
+                -10.9376,
+                1.79422,
+                2.72
+              ],
+              "stand": [
+                -10.25,
+                2.75
+              ],
+              "eye": [
+                -10.52504,
+                1.66569,
+                2.738
+              ],
+              "reach": 1.6
+            },
+            "node": "D2_OuterNoticeGlass_5",
+            "face": 209,
+            "material": "paper",
+            "nearest": {
+              "id": "wg2a-2355",
+              "d": 1.255142317388749
+            },
+            "standingHit": [
+              -10.9376,
+              1.79422,
+              2.72
+            ],
+            "closeHit": [
+              -10.9376,
+              1.79422,
+              2.72
+            ],
+            "note": "Existing independent exterior notice paper plane, other old IDs are its glazing/old corner; paper is real, exact notification text or event rotation not invented."
+          },
+          "faces": [
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 209,
+              "material": "paper",
+              "at": [
+                -10.9376,
+                1.79422,
+                2.72
+              ],
+              "area": 0.002715413355489707
+            },
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 29,
+              "material": "paper",
+              "at": [
+                -10.9376,
+                1.78651,
+                3.69317
+              ],
+              "area": 0.0027154086626351177
+            },
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 119,
+              "material": "paper",
+              "at": [
+                -10.9376,
+                1.79042,
+                3.20652
+              ],
+              "area": 0.0027154079751138165
+            },
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 389,
+              "material": "paper",
+              "at": [
+                -10.9376,
+                1.44146,
+                3.21734
+              ],
+              "area": 0.0027154053538108623
+            },
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 479,
+              "material": "paper",
+              "at": [
+                -10.9376,
+                1.44488,
+                2.73118
+              ],
+              "area": 0.0027153984480210876
+            },
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 299,
+              "material": "paper",
+              "at": [
+                -10.9376,
+                1.4379,
+                3.70361
+              ],
+              "area": 0.0027153936472843793
+            },
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 208,
+              "material": "paper",
+              "at": [
+                -10.93852,
+                1.76444,
+                2.7
+              ],
+              "area": 0.002705276573086903
+            },
+            {
+              "node": "D2_OuterNoticeGlass_5",
+              "face": 478,
+              "material": "paper",
+              "at": [
+                -10.93852,
+                1.41729,
+                2.70826
+              ],
+              "area": 0.002705272964838128
+            }
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "candidate": {
+            "id": "wg2b-0075",
+            "at": [
+              -2.46475,
+              1.43017,
+              0.25581
+            ],
+            "stand": [
+              -2.25,
+              1
+            ],
+            "eye": [
+              -2.3359,
+              1.52007,
+              0.70232
+            ],
+            "reach": 1.6
+          },
+          "node": "Notice_3",
+          "face": 14,
+          "material": "print",
+          "uv": [
+            [
+              327.44140625,
+              363.671875
+            ],
+            [
+              349.08853471279144,
+              363.671875
+            ],
+            [
+              349.08853471279144,
+              132.16144442558289
+            ]
+          ],
+          "nearest": {
+            "id": "wg2a-2605",
+            "d": 0.34846395437691957
+          },
+          "standingHit": [
+            -2.46475,
+            1.43017,
+            0.25581
+          ],
+          "closeHit": [
+            -2.46475,
+            1.43017,
+            0.25581
+          ],
+          "note": "Existing printed lost-and-found paper actual atlas lost keys registration 03; no return slip or extra prop invented."
+        },
+        {
+          "candidate": {
+            "id": "wg2b-0171",
+            "at": [
+              -10.9376,
+              1.79422,
+              2.72
+            ],
+            "stand": [
+              -10.25,
+              2.75
+            ],
+            "eye": [
+              -10.52504,
+              1.66569,
+              2.738
+            ],
+            "reach": 1.6
+          },
+          "node": "D2_OuterNoticeGlass_5",
+          "face": 209,
+          "material": "paper",
+          "nearest": {
+            "id": "wg2a-2355",
+            "d": 1.255142317388749
+          },
+          "standingHit": [
+            -10.9376,
+            1.79422,
+            2.72
+          ],
+          "closeHit": [
+            -10.9376,
+            1.79422,
+            2.72
+          ],
+          "note": "Existing independent exterior notice paper plane, other old IDs are its glazing/old corner; paper is real, exact notification text or event rotation not invented."
+        }
+      ]
+    }
+  ],
+  "aliasPrimary": [
+    {
+      "place": "market",
+      "rows": [
+        {
+          "id": "wg2a-1256",
+          "target": {
+            "id": "wg2a-1256",
+            "at": [
+              4.3,
+              0.736,
+              11.863
+            ],
+            "stand": [
+              4.06,
+              12.95
+            ],
+            "eye": [
+              4.14,
+              1.03,
+              12.5
+            ]
+          },
+          "blocked": false,
+          "aim": "wg2a-1256",
+          "rays": [
+            {
+              "node": "C_WorksBoard",
+              "material": "Corner_works",
+              "face": 201,
+              "point": [
+                4.300000021079645,
+                0.735999961266151,
+                11.86299991607666
+              ]
+            },
+            {
+              "node": "C_WorksBoard",
+              "material": "Corner_works",
+              "face": 201,
+              "point": [
+                4.300000018529532,
+                0.7359999348378117,
+                11.86299991607666
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2a-1956",
+          "target": {
+            "id": "wg2a-1956",
+            "at": [
+              3.08,
+              0.417,
+              10.2
+            ],
+            "stand": [
+              2.24,
+              11.35
+            ],
+            "eye": [
+              2.82,
+              0.65,
+              10.92
+            ]
+          },
+          "blocked": false,
+          "aim": "wg2a-1956",
+          "rays": [
+            {
+              "node": "UnlitWarning",
+              "material": "Market_Paint",
+              "face": 529,
+              "point": [
+                3.020529045050604,
+                0.4702951250123432,
+                10.364688798321403
+              ]
+            },
+            {
+              "node": "UnlitWarning",
+              "material": "Market_Paint",
+              "face": 271,
+              "point": [
+                2.9947694898421777,
+                0.5350036706113663,
+                10.31668462700178
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2a-2006",
+          "target": {
+            "id": "wg2a-2006",
+            "at": [
+              6.76,
+              0.81,
+              11.66
+            ],
+            "stand": [
+              6.74,
+              12.59
+            ],
+            "eye": [
+              6.74,
+              1.08,
+              12.37
+            ]
+          },
+          "blocked": false,
+          "aim": "wg2a-2006",
+          "rays": [
+            {
+              "node": "Batch_CornerRoadworks_18",
+              "material": "Corner_paint",
+              "face": 517,
+              "point": [
+                6.760171864149514,
+                0.8076798339815502,
+                11.653898822692225
+              ]
+            },
+            {
+              "node": "Batch_CornerRoadworks_18",
+              "material": "Corner_paint",
+              "face": 517,
+              "point": [
+                6.760168405945381,
+                0.8035163711028303,
+                11.652169123539782
+              ]
+            }
+          ]
+        }
+      ],
+      "dynamic": null
+    },
+    {
+      "place": "transit",
+      "rows": [
+        {
+          "id": "wg2b-0052",
+          "target": {
+            "id": "wg2b-0052",
+            "at": [
+              -3.239,
+              0.477,
+              -2.329
+            ],
+            "stand": [
+              -3.179,
+              -1.412
+            ],
+            "eye": [
+              -2.748,
+              0.87,
+              -1.28
+            ],
+            "seat": [
+              -3.095,
+              0.482,
+              -2.31
+            ]
+          },
+          "blocked": false,
+          "aim": "wg2b-0052",
+          "rays": [
+            {
+              "node": "BenchJoinery_3",
+              "material": "Transit_SeatPolish",
+              "face": 60,
+              "point": [
+                -3.2345022907912275,
+                0.48059999942779535,
+                -2.319390841221992
+              ]
+            },
+            {
+              "node": "BenchJoinery_3",
+              "material": "Transit_SeatPolish",
+              "face": 61,
+              "point": [
+                -3.2388150685225447,
+                0.4805999994277954,
+                -2.3261736305862257
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-0701",
+          "target": {
+            "id": "wg2b-0701",
+            "at": [
+              -5.064,
+              0.461,
+              -2.186
+            ],
+            "stand": [
+              -5.058,
+              -1.205
+            ],
+            "eye": [
+              -4.667,
+              1.128,
+              -1.323
+            ],
+            "seat": [
+              -5.143,
+              0.482,
+              -2.339
+            ]
+          },
+          "blocked": false,
+          "aim": "wg2b-0701",
+          "rays": [
+            {
+              "node": "BenchJoinery_3",
+              "material": "Transit_SeatPolish",
+              "face": 12,
+              "point": [
+                -5.052334033324086,
+                0.4805999994277955,
+                -2.1606404805004686
+              ]
+            },
+            {
+              "node": "BenchJoinery_3",
+              "material": "Transit_SeatPolish",
+              "face": 12,
+              "point": [
+                -5.063900675678576,
+                0.4805999994277954,
+                -2.1697604734470715
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-1079",
+          "target": {
+            "id": "wg2b-1079",
+            "at": [
+              -5.53,
+              0.496,
+              -2.307
+            ],
+            "stand": [
+              -5.414,
+              -1.24
+            ],
+            "eye": [
+              -5.87,
+              1.045,
+              -1.341
+            ]
+          },
+          "blocked": false,
+          "aim": "wg2b-1079",
+          "rays": [
+            {
+              "node": "NewsFold",
+              "material": "Transit_Print",
+              "face": 36,
+              "point": [
+                -5.536762678510444,
+                0.5069197367712762,
+                -2.287786036937973
+              ]
+            },
+            {
+              "node": "NewsFold",
+              "material": "Transit_Print",
+              "face": 55,
+              "point": [
+                -5.529116958048775,
+                0.504746682775489,
+                -2.2988775365348593
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wg2b-1129",
+          "target": {
+            "id": "wg2b-1129",
+            "at": [
+              -5.43,
+              0.49,
+              -2.235
+            ],
+            "stand": [
+              -5.18,
+              -1.36
+            ],
+            "eye": [
+              -5.33,
+              0.87,
+              -1.9
+            ],
+            "action": "观察深夜纸页"
+          },
+          "blocked": false,
+          "aim": "wg2b-1129",
+          "rays": [
+            {
+              "node": "NewsFold",
+              "material": "Transit_Print",
+              "face": 13,
+              "point": [
+                -5.428451709261984,
+                0.4958835048044552,
+                -2.2298132260276513
+              ]
+            },
+            {
+              "node": "NewsFold",
+              "material": "Transit_Print",
+              "face": 13,
+              "point": [
+                -5.428734435905591,
+                0.49584690611616566,
+                -2.2305705256695716
+              ]
+            }
+          ]
+        }
+      ],
+      "dynamic": {
+        "paper": "NewsFold",
+        "benchLight": [
+          -5.69,
+          2.3,
+          -1.836
+        ],
+        "states": [
+          {
+            "hour": 14,
+            "night": 0,
+            "time": 1,
+            "rotation": -0.01087397484123658,
+            "benchLight": 0
+          },
+          {
+            "hour": 21,
+            "night": 1,
+            "time": 1,
+            "rotation": -0.01087397484123658,
+            "benchLight": 1.3568
+          },
+          {
+            "hour": 23.5,
+            "night": 1,
+            "time": 1,
+            "rotation": -0.3860482581828817,
+            "benchLight": 1.0865
+          },
+          {
+            "hour": 23.5,
+            "night": 1,
+            "time": 2.2,
+            "rotation": -0.04,
+            "benchLight": 1.0865
+          }
+        ]
+      }
+    }
+  ],
+  "priorTargets": {
+    "residence": "targets/residence-bc8dfd469c41f68bfceb.json",
+    "transit": "targets/transit-935e5ce332bc778a0b9a.json"
+  },
+  "models": {
+    "bridge-observation.glb": "f86840ff6a3c08dbf11f20aaa64f175eeb5324c2e2c355233dea72f036ebd2f2",
+    "campus-combined-v20.glb": "aa308e08fdc83ebadac203ce80601c7091fd6a11d6166766bf7d6d7e921fe3a8",
+    "community.glb": "714cb5436c18dcadb7b9d701d87e30215ad9f27ccae16aa2c48ebbeae2d2a9e2",
+    "market.glb": "02fd78405524771ce8c7d34a2cdd04bac6bef74e0e929068d1d52ad1b54d4d1b",
+    "shops.glb": "f7c66008a22625c6b032c63ab96f695f56f49405b06ff952b89d1bd072df5438",
+    "parking-observation.glb": "6557d7dafc6d9b2e44dda77f0192f4393c06fb69f1e1f085413eebc500e157c6",
+    "port.glb": "0a856f8a092751c9ed71174849d76d55e8a6b47ae5c2699f40485d6ef0a114c1",
+    "residence-combined-v17.glb": "24b4a45e6627e1e4d5d198b5cf7eca67faaca8d37cef2cd8ab4b3e7543ed1760",
+    "transit.glb": "e50db7ed912da3df05b4651e4227e4e43f9190ea7d8a895fe9acf7e613275467",
+    "market-regions.nmpack.bin": "de58351b56611b656772edb7624393824fe4a37df10b2e7db91a6a9a66d15f22"
+  }
+}

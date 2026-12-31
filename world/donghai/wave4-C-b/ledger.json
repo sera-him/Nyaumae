@@ -1,0 +1,929 @@
+{
+  "schema": 1,
+  "base": "V15 exact",
+  "installed": false,
+  "originalSourceSHA": "a50e28c239a3215e85229a3203cf102df23c496a0192b4d22481f41d0a36729f",
+  "notRepeatC_A": true,
+  "rows": [
+    {
+      "id": "wg2a-0067",
+      "sourceName": "水果筐与摊布",
+      "oldStatus": "legacy-mapped-only",
+      "sourceInteraction": "查看；水果不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "三只实木水果筐，苹果、柑橘、条纹瓜真实形体；蓝白格防水摊布与垫纸、候选品名、落果皮。",
+      "nodes": [
+        "W4C_B_FruitMain"
+      ],
+      "proof": {
+        "id": "wg2a-0067",
+        "physicalHit": {
+          "object": "W4C_B_FruitMain_2",
+          "parentNames": [
+            "W4C_B_FruitMain_2",
+            "W4C_B_FruitMain",
+            ""
+          ],
+          "face": 4323,
+          "distanceError": 0,
+          "point": [
+            -4.910999774932861,
+            1.3299200615862106,
+            7.35
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0067",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0177",
+      "sourceName": "秤盘与空果筐",
+      "oldStatus": "legacy-mapped-only",
+      "sourceInteraction": "查看。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "独立机械台秤、圆盘刻线与实体秤针、浅不锈钢秤盘，两只台下空木条筐与垫纸。",
+      "nodes": [
+        "W4C_B_FruitScale"
+      ],
+      "proof": {
+        "id": "wg2a-0177",
+        "physicalHit": {
+          "object": "W4C_B_FruitScale_3",
+          "parentNames": [
+            "W4C_B_FruitScale_3",
+            "W4C_B_FruitScale",
+            ""
+          ],
+          "face": 14,
+          "distanceError": 0,
+          "point": [
+            -5.0980000495910645,
+            1.1086399831450129,
+            5.590120001498188
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0177",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-2418",
+      "sourceName": "果摊旧木箱苹果筐片",
+      "oldStatus": "legacy-mapped-only",
+      "sourceInteraction": "查看。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "另一张低台上的老苹果木箱，磨白边板，箱板缝塞碎纸，有别于主摊三筐。",
+      "nodes": [
+        "W4C_B_OldApple"
+      ],
+      "proof": {
+        "id": "wg2a-2418",
+        "physicalHit": {
+          "object": "W4C_B_OldApple_1",
+          "parentNames": [
+            "W4C_B_OldApple_1",
+            "W4C_B_OldApple",
+            ""
+          ],
+          "face": 1198,
+          "distanceError": 0.00365,
+          "point": [
+            -5.013000011444092,
+            0.9879767364679379,
+            9.170488373956015
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-2418",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-2622",
+      "sourceName": "果摊旧纸箱格片",
+      "oldStatus": "legacy-mapped-only",
+      "sourceInteraction": "查看。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真实十字分隔的旧纸箱、8个梨隔放、候选果名、箱腰封带与纸板缝。",
+      "nodes": [
+        "W4C_B_DividedFruit"
+      ],
+      "proof": {
+        "id": "wg2a-2622",
+        "physicalHit": {
+          "object": "W4C_B_DividedFruit_2",
+          "parentNames": [
+            "W4C_B_DividedFruit_2",
+            "W4C_B_DividedFruit",
+            ""
+          ],
+          "face": 231,
+          "distanceError": 0,
+          "point": [
+            -5.285809994881546,
+            0.9835000038146973,
+            10.270719999951691
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-2622",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-2722",
+      "sourceName": "果摊旧旧纸箱片",
+      "oldStatus": "legacy-mapped-only",
+      "sourceInteraction": "查看。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "实际压瘪开箱与折皱边、旧果枝叶、空箱底纸堆。2776同样原描述，未复制计数。",
+      "nodes": [
+        "W4C_B_CrushedBoxes"
+      ],
+      "proof": {
+        "id": "wg2a-2722",
+        "physicalHit": {
+          "object": "W4C_B_CrushedBoxes_1",
+          "parentNames": [
+            "W4C_B_CrushedBoxes_1",
+            "W4C_B_CrushedBoxes",
+            ""
+          ],
+          "face": 161,
+          "distanceError": 0.00887,
+          "point": [
+            -5.0970168456973886,
+            0.764577891961109,
+            4.82015947376585
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-2722",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0374",
+      "sourceName": "切开水果盘",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；果盘不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真实半剖条纹瓜与籽、切块水果、油纸盘及不锈钢食夹，区别完整水果陈列。",
+      "nodes": [
+        "W4C_B_CutFruit"
+      ],
+      "proof": {
+        "id": "wg2a-0374",
+        "physicalHit": {
+          "object": "W4C_B_CutFruit_3",
+          "parentNames": [
+            "W4C_B_CutFruit_3",
+            "W4C_B_CutFruit",
+            ""
+          ],
+          "face": 137,
+          "distanceError": 0,
+          "point": [
+            -5.469999916408373,
+            1.0950000286102295,
+            4.1499999935316
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0374",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0221",
+      "sourceName": "花摊花桶与包装纸",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；花束不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "7个真实花桶水面、茎叶与35朵立体花瓣、包装纸/丝带台及散落花瓣。",
+      "nodes": [
+        "W4C_B_FlowerStall"
+      ],
+      "proof": {
+        "id": "wg2a-0221",
+        "physicalHit": {
+          "object": "W4C_B_FlowerStall_4",
+          "parentNames": [
+            "W4C_B_FlowerStall_4",
+            "W4C_B_FlowerStall",
+            ""
+          ],
+          "face": 354,
+          "distanceError": -1e-05,
+          "point": [
+            -5.156318147504878,
+            1.055273627949647,
+            2.500309716901421
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0221",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0068",
+      "sourceName": "五金修理铺挂板与零件盒",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；工具不可取（背景工位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "带真孔眼原木挂板、五把开口扳手/钳锤，另有可辨台虎钳、旧电表及绕线盘，候选修理纸牌。",
+      "nodes": [
+        "W4C_B_HardwareBoard"
+      ],
+      "proof": {
+        "id": "wg2a-0068",
+        "physicalHit": {
+          "object": "W4C_B_HardwareBoard_3",
+          "parentNames": [
+            "W4C_B_HardwareBoard_3",
+            "W4C_B_HardwareBoard",
+            ""
+          ],
+          "face": 821,
+          "distanceError": 0,
+          "point": [
+            -6.431789875030518,
+            1.8899800004722072,
+            -0.9799300018883573
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0068",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)",
+      "notImplemented": "Original marks background NPC or reserved spot; no invented NPC scheduling/agent."
+    },
+    {
+      "id": "wg2a-0121",
+      "sourceName": "挂锁与手电货架",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；五金件不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "另一块独立挂板，五个真锁体/拱环、链环和手电实体、电池、候选牌，非扳手挂板复算。",
+      "nodes": [
+        "W4C_B_LockRack"
+      ],
+      "proof": {
+        "id": "wg2a-0121",
+        "physicalHit": {
+          "object": "W4C_B_LockRack_3",
+          "parentNames": [
+            "W4C_B_LockRack_3",
+            "W4C_B_LockRack",
+            ""
+          ],
+          "face": 659,
+          "distanceError": 0,
+          "point": [
+            -6.397500038146973,
+            2.0300700011435113,
+            -2.5199899998366413
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0121",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0570",
+      "sourceName": "五金零件盒摊",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；零件不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真实15分格塑料盒，每格独立螺纹小螺丝或六角中空螺母；近台面油色，非挂板。",
+      "nodes": [
+        "W4C_B_HardwareParts"
+      ],
+      "proof": {
+        "id": "wg2a-0570",
+        "physicalHit": {
+          "object": "W4C_B_HardwareParts_3",
+          "parentNames": [
+            "W4C_B_HardwareParts_3",
+            "W4C_B_HardwareParts",
+            ""
+          ],
+          "face": 1735,
+          "distanceError": -0.02262,
+          "point": [
+            -5.600828438933784,
+            0.9739999771118164,
+            -2.5496449710913662
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0570",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0524",
+      "sourceName": "五金店靠墙铁货架",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；货品不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "独立实际靠墙铁层架，管件内孔、六角耗材、真实纸箱及磨旧架体；区别台面零件盒。",
+      "nodes": [
+        "W4C_B_PartsShelves"
+      ],
+      "proof": {
+        "id": "wg2a-0524",
+        "physicalHit": {
+          "object": "W4C_B_PartsShelves_1",
+          "parentNames": [
+            "W4C_B_PartsShelves_1",
+            "W4C_B_PartsShelves",
+            ""
+          ],
+          "face": 430,
+          "distanceError": 0,
+          "point": [
+            -6.387499809265137,
+            1.1631900396579842,
+            0.22380000283265727
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0524",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0222",
+      "sourceName": "配钥匙修表摊",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；工具不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真实独立修钥匙台机器轮廓、钥匙坯挂环、夹具、放大镜与候选修表纸牌；非五金板重复。",
+      "nodes": [
+        "W4C_B_KeyBench"
+      ],
+      "proof": {
+        "id": "wg2a-0222",
+        "physicalHit": {
+          "object": "W4C_B_KeyBench_3",
+          "parentNames": [
+            "W4C_B_KeyBench_3",
+            "W4C_B_KeyBench",
+            ""
+          ],
+          "face": 1183,
+          "distanceError": 0,
+          "point": [
+            -5.852469844094531,
+            1.1681100363523746,
+            -4.190000057220459
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0222",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)",
+      "notImplemented": "Original marks background NPC or reserved spot; no invented NPC scheduling/agent."
+    },
+    {
+      "id": "wg2a-2767",
+      "sourceName": "修表铺旧零件盒片",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "修表台另侧半开旧铁零件盒，六枚实体齿轮、细表针与真实分格，不用通用螺母盒替代。",
+      "nodes": [
+        "W4C_B_WatchTin"
+      ],
+      "proof": {
+        "id": "wg2a-2767",
+        "physicalHit": {
+          "object": "W4C_B_WatchTin_3",
+          "parentNames": [
+            "W4C_B_WatchTin_3",
+            "W4C_B_WatchTin",
+            ""
+          ],
+          "face": 255,
+          "distanceError": -0.00611,
+          "point": [
+            -5.774499893188477,
+            0.9726518372126989,
+            -5.36
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-2767",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0223",
+      "sourceName": "修鞋摊鞋拐与鞋钉",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；工具不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "独立矮鞋凳、鞋拐铁撑与二只真鞋、钉盒/锥子/线轱辘、皮屑和小棚布。",
+      "nodes": [
+        "W4C_B_ShoeBench"
+      ],
+      "proof": {
+        "id": "wg2a-0223",
+        "physicalHit": {
+          "object": "W4C_B_ShoeBench_2",
+          "parentNames": [
+            "W4C_B_ShoeBench_2",
+            "W4C_B_ShoeBench",
+            ""
+          ],
+          "face": 43,
+          "distanceError": 0,
+          "point": [
+            -5.585000038146973,
+            1.035319986471137,
+            -6.2502599993346095
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0223",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0224",
+      "sourceName": "缝纫改衣铺缝纫机",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；机器不开。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真可辨老式缝纫机弧壳、手轮、穿线针头/踏板、布料碎边与软尺候选台；机器按原设定不开。",
+      "nodes": [
+        "W4C_B_SewBench"
+      ],
+      "proof": {
+        "id": "wg2a-0224",
+        "physicalHit": {
+          "object": "W4C_B_SewBench_2",
+          "parentNames": [
+            "W4C_B_SewBench_2",
+            "W4C_B_SewBench",
+            ""
+          ],
+          "face": 142,
+          "distanceError": 0,
+          "point": [
+            -5.730000019073486,
+            1.2695199957156298,
+            -7.739109990594539
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0224",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0276",
+      "sourceName": "自行车修理摊",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；工具不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "本区真实双轮/花鼓/28辐条、骑行车架、维修支架、手泵与两旧内胎，非住宅自行车棚。",
+      "nodes": [
+        "W4C_B_BikeRepair"
+      ],
+      "proof": {
+        "id": "wg2a-0276",
+        "physicalHit": {
+          "object": "W4C_B_BikeRepair_2",
+          "parentNames": [
+            "W4C_B_BikeRepair_2",
+            "W4C_B_BikeRepair",
+            ""
+          ],
+          "face": 1289,
+          "distanceError": 0,
+          "point": [
+            -5.56654064153255,
+            0.7260696987907551,
+            -10.417850032248996
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0276",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0069",
+      "sourceName": "文具柜台与笔架",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；柜内文具不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真玻璃分格柜，笔、橡皮、带实际刻度尺、成摞小本，后方四筒插立多色笔。",
+      "nodes": [
+        "W4C_B_StationeryCase"
+      ],
+      "proof": {
+        "id": "wg2a-0069",
+        "physicalHit": {
+          "object": "W4C_B_StationeryCase_4",
+          "parentNames": [
+            "W4C_B_StationeryCase_4",
+            "W4C_B_StationeryCase",
+            ""
+          ],
+          "face": 46,
+          "distanceError": 0,
+          "point": [
+            5.03849983215332,
+            1.0096901047600348,
+            7.6
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0069",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0119",
+      "sourceName": "作业本与纸张堆",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；纸张不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "另外货位三种真实纸摞与封面，草纸堆、页边线及削笔屑；非玻璃柜本子重复。",
+      "nodes": [
+        "W4C_B_NotebookStacks"
+      ],
+      "proof": {
+        "id": "wg2a-0119",
+        "physicalHit": {
+          "object": "W4C_B_NotebookStacks_2",
+          "parentNames": [
+            "W4C_B_NotebookStacks_2",
+            "W4C_B_NotebookStacks",
+            ""
+          ],
+          "face": 1079,
+          "distanceError": 0.01043,
+          "point": [
+            5.4085307406023215,
+            1.0520000457763672,
+            9.059857820989961
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0119",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-2178",
+      "sourceName": "文具店旧橡皮摞片",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "独立旧纸盒里的8块泛黄掉角橡皮、磨花纸套、掉落铅笔，真实旧橡皮小堆非柜内新货。",
+      "nodes": [
+        "W4C_B_OldErasers"
+      ],
+      "proof": {
+        "id": "wg2a-2178",
+        "physicalHit": {
+          "object": "W4C_B_OldErasers_3",
+          "parentNames": [
+            "W4C_B_OldErasers_3",
+            "W4C_B_OldErasers",
+            ""
+          ],
+          "face": 270,
+          "distanceError": -0.02056,
+          "point": [
+            5.322732594817184,
+            0.9369999766349792,
+            10.031918600575867
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-2178",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0175",
+      "sourceName": "印章台与印泥",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；印章不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "小木桌上石木印坯、真实圆开盖印泥与盖、毛刷和候选刻字单；只查看不制作印章。",
+      "nodes": [
+        "W4C_B_StampTable"
+      ],
+      "proof": {
+        "id": "wg2a-0175",
+        "physicalHit": {
+          "object": "W4C_B_StampTable_2",
+          "parentNames": [
+            "W4C_B_StampTable_2",
+            "W4C_B_StampTable",
+            ""
+          ],
+          "face": 137,
+          "distanceError": 0,
+          "point": [
+            5.259999982565641,
+            0.9300000071525575,
+            6.1800000003352755
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0175",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0122",
+      "sourceName": "书架与书堆",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；书不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "木层架真实数十册不同厚度/候选虚构书脊及单独推荐书摞和计算器，不引现实作品内容。",
+      "nodes": [
+        "W4C_B_BookShelf"
+      ],
+      "proof": {
+        "id": "wg2a-0122",
+        "physicalHit": {
+          "object": "W4C_B_BookShelf_3",
+          "parentNames": [
+            "W4C_B_BookShelf_3",
+            "W4C_B_BookShelf",
+            ""
+          ],
+          "face": 88,
+          "distanceError": 0,
+          "point": [
+            5.376399993896484,
+            1.3103300012461059,
+            2.269979999926701
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0122",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0071",
+      "sourceName": "报刊亭与杂志架",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；报刊不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "独立约1.8×1.5铁皮路口亭，真实窗台/三层杂志封面/绳夹报纸和一捆报纸；区别书架。",
+      "nodes": [
+        "W4C_B_NewsKiosk"
+      ],
+      "proof": {
+        "id": "wg2a-0071",
+        "physicalHit": {
+          "object": "W4C_B_NewsKiosk_4",
+          "parentNames": [
+            "W4C_B_NewsKiosk_4",
+            "W4C_B_NewsKiosk",
+            ""
+          ],
+          "face": 32,
+          "distanceError": 0,
+          "point": [
+            4.7170000076293945,
+            1.9701000003983842,
+            -0.18
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0071",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0120",
+      "sourceName": "玩具柜台与样品",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；玩具不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真透明柜内原创新造木推车/彩积木/小兔玩偶，其后候选盒装图文，非现实角色或品牌。",
+      "nodes": [
+        "W4C_B_ToyCounter"
+      ],
+      "proof": {
+        "id": "wg2a-0120",
+        "physicalHit": {
+          "object": "W4C_B_ToyCounter_4",
+          "parentNames": [
+            "W4C_B_ToyCounter_4",
+            "W4C_B_ToyCounter",
+            ""
+          ],
+          "face": 47,
+          "distanceError": 0,
+          "point": [
+            4.99399995803833,
+            1.1495900212064727,
+            -3.1484099997743624
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0120",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0118",
+      "sourceName": "茶叶铺茶罐与茶筒",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；茶叶不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "七具锡/铁候选茶罐与纸筒，茶则、包纸及小秤，真实独立茶叶摊。",
+      "nodes": [
+        "W4C_B_TeaCanisters"
+      ],
+      "proof": {
+        "id": "wg2a-0118",
+        "physicalHit": {
+          "object": "W4C_B_TeaCanisters_3",
+          "parentNames": [
+            "W4C_B_TeaCanisters_3",
+            "W4C_B_TeaCanisters",
+            ""
+          ],
+          "face": 7,
+          "distanceError": 0,
+          "point": [
+            5.771999835968018,
+            1.1198400346559203,
+            -7.899910035317512
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0118",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0373",
+      "sourceName": "茶馆小座",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；桌椅可坐。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "两组真茶馆方桌与四凳、茶壶/杯/小碟、候选茶单；所指独立座面可坐/起。",
+      "nodes": [
+        "W4C_B_TeaSeat"
+      ],
+      "proof": {
+        "id": "wg2a-0373",
+        "physicalHit": {
+          "object": "W4C_B_TeaSeat_2",
+          "parentNames": [
+            "W4C_B_TeaSeat_2",
+            "W4C_B_TeaSeat",
+            ""
+          ],
+          "face": 1966,
+          "distanceError": 0,
+          "point": [
+            3.6599799791828183,
+            0.575500011444092,
+            -5.84
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0373",
+        "verified": true
+      },
+      "nativeAction": "seat/stand"
+    },
+    {
+      "id": "wg2a-0130",
+      "sourceName": "店外折叠桌凳",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；桌凳可坐。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "两组独立街边X铰架折叠桌和四可坐矮凳、磨面残茶圈；默认候选营业摆出，时段折叠需正式集成另行核对。",
+      "nodes": [
+        "W4C_B_FoldingSeat"
+      ],
+      "proof": {
+        "id": "wg2a-0130",
+        "physicalHit": {
+          "object": "W4C_B_FoldingSeat_1",
+          "parentNames": [
+            "W4C_B_FoldingSeat_1",
+            "W4C_B_FoldingSeat",
+            ""
+          ],
+          "face": 902,
+          "distanceError": 0,
+          "point": [
+            3.7919999558585022,
+            0.5605000257492065,
+            -9.34
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0130",
+        "verified": true
+      },
+      "nativeAction": "seat/stand",
+      "notImplemented": "Source reserves time-of-day folding schedule; tables/metal hinges/stools exist and seating works, but no scheduled or automatic furniture movement assumed."
+    }
+  ],
+  "duplicateNotCounted": [
+    {
+      "id": "wg2a-2776",
+      "sameObjectAs": "wg2a-2722",
+      "reason": "Exact same appearance and interaction text; use 2722 once, do not fabricate new box merely for count. Preserve source record."
+    }
+  ]
+}

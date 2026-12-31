@@ -91,7 +91,7 @@ export default function ResilienceNotices() {
   return (
     <aside className="pointer-events-none fixed inset-x-3 bottom-3 z-[160] mx-auto flex max-w-xl flex-col gap-2" aria-label={L("站点状态提示")}>
       {networkNotice && (
-        <div className={`aurora-notice aurora-notice--${networkNotice} pointer-events-auto`} role="status" aria-live="polite">
+        <div className={`aurora-notice aurora-notice--${networkNotice} site-network-notice pointer-events-none`} role="status" aria-live="polite">
           {networkNotice === 'offline' ? <CloudOff className="mt-0.5 h-5 w-5 text-amber-300" /> : <Wifi className="mt-0.5 h-5 w-5 text-emerald-300" />}
           <div className="min-w-0 flex-1">
             <strong>{networkNotice === 'offline' ? '当前处于离线状态' : '网络已恢复'}</strong>

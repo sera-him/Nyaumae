@@ -15,7 +15,9 @@ export interface RouteDirectoryItem {
 }
 
 export interface RouteDirectoryGroup {
-  id: 'stories' | 'characters' | 'world' | 'miia' | 'math' | 'playground' | 'ai' | 'other';
+  id: 'miia' | 'world' | 'stories' | 'playground' | 'ai' | 'lab';
+  labelEn: string;
+  descriptionEn: string;
   root: string;
   /**
    * Target the top bar and the homepage directory open for this space. Defaults
@@ -81,7 +83,9 @@ const canonicalRoutes: Record<string, RouteInfo> = {
   '/codex': { canonical: '/codex', domain: 'codex', kind: 'page', label: '全站搜索' },
   '/nctb': { canonical: '/nctb', domain: 'math', kind: 'page', label: 'NCTB 认知实验室' },
   '/analytics': { canonical: '/analytics', domain: 'analytics', kind: 'page', label: '数据统计' },
-  '/other': { canonical: '/other', domain: 'other', kind: 'page', label: '其他入口' },
+  '/lab': { canonical: '/lab', domain: 'math', kind: 'page', label: '实验室' },
+  '/characters/zero': { canonical: '/characters/zero', domain: 'characters', kind: 'detail', label: '零（主档案）' },
+  '/characters/extra-zero': { canonical: '/characters/extra-zero', domain: 'characters', kind: 'detail', label: '零（补充档案）' },
   '/okcomputer': { canonical: '/okcomputer', domain: 'other', kind: 'page', label: '自我观察档案' },
   '/ocr': { canonical: '/ocr', domain: 'other', kind: 'page', label: '手写识别' },
   '/about': { canonical: '/about', domain: 'other', kind: 'page', label: '关于本站' },
@@ -109,122 +113,63 @@ function directoryItems(paths: string[]): RouteDirectoryItem[] {
   });
 }
 
-export const ROOT_DIRECTORY_ITEMS: RouteDirectoryItem[] = directoryItems([
-  '/settings/ai',
-  '/codex',
-  '/nctb',
-]);
+export const ROOT_DIRECTORY_ITEMS: RouteDirectoryItem[] = directoryItems(['/codex', '/settings/ai', '/analytics', '/about']);
 
+// One editorial navigation taxonomy; detailed catalogs live in their own hubs.
 export const ROUTE_DIRECTORY_GROUPS: RouteDirectoryGroup[] = [
-  {
-    id: 'miia',
-    root: '/miia',
-    label: '咪呀',
-    caption: 'MIIA',
-    description: '咪呀的世界、数学笔记与诗歌',
-    items: directoryItems(['/miia/world', '/miia/math', '/miia/poems']),
-  },
-  {
-    id: 'world',
-    root: '/world',
-    landing: '/world/settings',
-    label: '世界观',
-    caption: 'WORLD',
-    description: '世界设定、历史、组织与未来线',
-    items: directoryItems([
-      '/world/settings',
-      '/world/overview',
-      '/world/qet',
-      '/world/timeline',
-      '/world/organizations',
-      '/world/dictionary',
-      '/world/prime-focus',
-      '/world/pacific-islands',
-    ]),
-  },
-  {
-    id: 'stories',
-    root: '/stories',
-    label: '故事',
-    caption: 'STORIES',
-    description: '全部故事作品与完整阅读目录',
-    items: directoryItems([
-      '/stories',
-      '/stories/mia-world',
-      '/stories/fox-penguin',
-      '/stories/zhenhai-refining',
-      '/stories/agi-land',
-      '/stories/star-child',
-      '/stories/little-girl-in-giant-country',
-      '/stories/delan-succession',
-    ]),
-  },
-  {
-    id: 'characters',
-    root: '/characters',
-    label: '角色',
-    caption: 'CHARACTERS',
-    description: '角色档案、人物关系与阵营筛选',
-    items: directoryItems([
-      '/characters',
-      '/characters?group=mia-family',
-      '/characters?group=zhehua',
-      '/characters?group=yin',
-      '/characters?group=delansi',
-      '/characters?group=grownup-country',
-      '/characters?group=other',
-    ]),
-  },
-  {
-    id: 'math',
-    root: '/math',
-    label: '数学',
-    caption: 'MATH',
-    description: 'FSIII、FLA 与身高体重模型',
-    items: directoryItems(['/math/fsiii', '/math/fla', '/math/height-weight']),
-  },
-  {
-    id: 'playground',
-    root: '/playground',
-    label: '游戏',
-    caption: 'PLAYGROUND',
-    description: '可玩游戏与 Scratch 作品',
-    items: directoryItems(['/playground/games', '/playground/scratch']),
-  },
-  {
-    id: 'ai',
-    root: '/chat',
-    label: 'AI',
-    caption: 'AI CHAT',
-    description: '聊天空间、主题与 AI 设置',
-    // The '/chat' hub (星海甜梦舱) is intentionally not listed here: the three
-    // themed rooms below already cover every entry point, and the group root
-    // still reaches the hub from the top bar.
-    items: [
-      ...directoryItems(['/chat/ocean', '/chat/sweetdream', '/chat/aurora']),
-      ...directoryItems(['/settings/ai']),
-    ],
-  },
-  {
-    id: 'other',
-    // 与 /chat 一致：分组根路由指向 hub 导航页本身，而 hub 页不进入目录 items。
-    root: '/other',
-    label: '其他',
-    caption: 'OTHER',
-    description: '全站搜索、认知实验与本机数据',
-    items: directoryItems(['/codex', '/nctb', '/analytics', '/ocr', '/okcomputer', '/about']),
-  },
+  { id: 'miia', root: '/miia', landing: '/miia/world', label: '咪呀', labelEn: 'Miia', caption: 'MIIA',
+    description: '咪呀的独立空间：文本、数学与完整诗文档案', descriptionEn: 'Miia’s own space: texts, mathematics and the complete literary archive',
+    items: directoryItems(['/miia/world', '/miia/math', '/miia/poems']) },
+  { id: 'world', root: '/world', landing: '/world/overview', label: '世界', labelEn: 'World', caption: 'WORLD',
+    description: '人物、地点、历史、组织和设定', descriptionEn: 'Characters, places, history, organizations and lore',
+    items: directoryItems(['/world/overview', '/characters', '/world/pacific-islands', '/world/timeline', '/world/organizations', '/world/settings', '/world/dictionary', '/world/prime-focus', '/world/qet']) },
+  { id: 'stories', root: '/stories', label: '阅读', labelEn: 'Read', caption: 'READING',
+    description: '全部作品索引、短篇跨链和继续阅读', descriptionEn: 'All works, links to the short-work archive and reading progress',
+    items: directoryItems(['/stories']) },
+  { id: 'playground', root: '/playground', landing: '/playground/games', label: '游戏', labelEn: 'Games', caption: 'PLAY',
+    description: '站内游戏和 Scratch 作品', descriptionEn: 'Browser games and Scratch projects',
+    items: directoryItems(['/playground/games', '/playground/scratch']) },
+  { id: 'ai', root: '/chat', label: 'AI', labelEn: 'AI', caption: 'AI',
+    description: '对话、自研模型和模型设置', descriptionEn: 'Conversations, local models and model configuration',
+    items: directoryItems(['/chat', '/settings/ai']) },
+  { id: 'lab', root: '/lab', label: '实验室', labelEn: 'Lab', caption: 'LAB',
+    description: '数学、认知实验、识别和词频工具', descriptionEn: 'Mathematics, cognition, recognition and word-frequency tools',
+    items: directoryItems(['/lab', '/math/fsiii', '/math/fla', '/math/height-weight', '/miia/math', '/nctb', '/ocr', '/codex', '/okcomputer']) },
 ];
+export const NAVIGATION_GROUPS = ROUTE_DIRECTORY_GROUPS.filter(group => !isNavigationExcluded(group.root));
 
-// This is the single source consumed by the top bar, the expanded navigation
-// panel, and the homepage directory. Add future public spaces to the groups
-// above; API routes remain filtered even if they are ever listed by mistake.
-export const NAVIGATION_GROUPS: RouteDirectoryGroup[] = ROUTE_DIRECTORY_GROUPS.filter(
-  (group) => !isNavigationExcluded(group.root),
-);
+/** Map detail routes to the editorial hub without changing their IDs. */
+export function navigationGroupFor(pathname: string): RouteDirectoryGroup | undefined {
+  const p = normalizePathname(pathname);
+  if (p === '/open-world' || p === '/analytics' || p === '/about' || p === '/') return undefined;
+  const id = /^\/miia(\/|$)/.test(p) ? 'miia'
+    : /^(\/world|\/characters)(\/|$)/.test(p) ? 'world'
+    : /^\/stories(\/|$)/.test(p) ? 'stories'
+    : /^(\/playground|\/cat-mouse|\/neural-clash)(\/|$)/.test(p) ? 'playground'
+    : /^(\/chat|\/settings|\/api)(\/|$)/.test(p) ? 'ai'
+    : /^(\/lab|\/math|\/nctb|\/ocr|\/codex|\/okcomputer|\/other)(\/|$)/.test(p) ? 'lab' : undefined;
+  return NAVIGATION_GROUPS.find(group => group.id === id);
+}
+
+/** Old reading-page links to the one full short-work archive. These are all
+ * original ExtraStories element IDs; unrelated page hashes are not redirected. */
+const SHORT_ARCHIVE_ANCHORS = new Set([
+  'extra-stories', 'extra-free-buffet-secret', 'extra-grandma-cat-dream',
+  'extra-rocket-launch-hallucination', 'extra-app-store-nyau-mae',
+]);
+export function getStoryArchiveAnchor(hash: string): string | null {
+  if (!hash.startsWith('#')) return null;
+  try {
+    const id = decodeURIComponent(hash.slice(1));
+    return SHORT_ARCHIVE_ANCHORS.has(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
 
 const aliasMap: Record<string, string> = {
-  '/world': '/world/settings',
+  '/world': '/world/overview',
+  '/other': '/lab',
   '/miia': '/miia/world',
   '/math': '/math/fsiii',
   '/settings': '/settings/ai',
@@ -306,6 +251,7 @@ const playgroundItems: Record<string, PlaygroundItem> = {
   'honeycomb-maze': { category: 'scratch', label: '蜂巢迷宫' },
   'reinforcement-simulator': { category: 'scratch', label: '强化模拟器' },
   'reach-finish': { category: 'games', label: '到达终点' },
+  'femme-library': { category: 'games', label: '卷王女神的图书馆' },
 };
 
 const worldSections = new Set(['overview', 'qet', 'timeline', 'organizations', 'settings', 'dictionary', 'pacific-islands', 'prime-focus']);
@@ -330,7 +276,7 @@ export function isKnownCharacterFilter(s: string): boolean {
 }
 
 export function isKnownCharacterId(id: string): boolean {
-  return knownCharacterIds.has(id);
+  return id === 'extra-zero' || id === 'extra:zero' || id === 'zero' || knownCharacterIds.has(id);
 }
 
 export function isKnownProviderId(id: string): boolean {

@@ -1,676 +1,338 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { L } from '@/lib/translations/manual';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, BriefcaseBusiness, Check, ChevronRight, CirclePlay, Pause, Play, RotateCcw, Star } from 'lucide-react';
+import { getLocale } from '@/lib/i18n';
 import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
-import { DEFAULT_AI_DIFFICULTY, type AiDifficultyLevel } from '@/game/ai/difficulty';
-import {
-  chooseCapitalistCounterDecision,
-  chooseCapitalistOffer,
-  chooseCaseIndex,
-  chooseContestantAction,
-} from '@/game/boxDuel/ai';
+import { actingSeat, stageOf, STAGES, validPrice, type BoxMove } from '@/game/boxDuel/engine';
+import { advanceBox, beginBox, recordMatch, EXHIBITION, type BoxFrame, type BoxSettings, type Seats } from '@/game/boxDuel/record';
+import { compact, fmt, frameText, seatName } from '@/game/boxDuel/format';
+import { NextGoal, Pool, PriceCheck, RoundEnd, Scoreboard } from './BoxTable';
+import './boxDuel.css';
 
+type Mode='live'|'example'|'learn';
+type Options=BoxSettings & {mode:Mode};
 
-const AMOUNTS = [0.01, 1, 5, 10, 25, 50, 75, 100, 200, 300, 400, 500, 750, 1000, 5000, 10000, 25000, 50000, 75000, 100000, 200000, 300000, 400000, 500000, 750000, 1000000];
-const OFFER_NODES = [6, 11, 15, 18, 20, 21, 22, 23, 24];
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
+function Rules({en}:{en:boolean}) {
+  return <details className="bd-rules">
+    <summary>{en?'How to play':'完整规则'}</summary>
+    {en?<ol>
+      <li>Each round shuffles 26 amounts. Reserve one case, then open the others.</li>
+      <li>The banker offers to buy the reserved case after 6, 11, 15, 18, 20, 21, 22, 23 and 24 openings.</li>
+      <li>Accept, refuse or spend your one energy point to ask for at least the offer. A refusal sends you back to opening.</li>
+      <li>On a sale, you get the price. The banker earns the hidden value minus that price and can lose money. Keep your case to the end and you get its full value. The banker gets zero.</li>
+      <li>Swap roles every round. The higher net total wins. K means thousand and M means million.</li>
+    </ol>:<ol>
+      <li>每轮把 26 种金额随机装进箱子。参赛者先留一只幸运箱，再逐个打开其他箱子。</li>
+      <li>打开 6、11、15、18、20、21、22、23、24 个箱子时，资本家出价购买幸运箱。</li>
+      <li>参赛者可接受、拒绝，或花 1 点精神力议价，议价不能低于出价。每轮只有 1 点，议价被拒也会消耗。任一方拒绝都要继续开箱。</li>
+      <li>成交后，参赛者拿成交价，资本家拿箱内金额减成交价，可能亏损。开完其余 25 箱仍未成交，参赛者拿走箱内全额，资本家得 0。</li>
+      <li>每轮交换角色，最后比较累计净收益。箱面 k 表示千，M 表示百万。</li>
+    </ol>}
+  </details>;
 }
-
-function randomUnit(): number {
-  return Math.random();
-}
-
-function fmt(v: number) {
-  return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v < 1 && v > 0 ? 2 : 0, maximumFractionDigits: 2 });
-}
-
-interface Case {
-  id: number; amount: number; opened: boolean; isPlayer: boolean;
-}
-
-interface RoundHist {
-  round: number; conIdx: number; capIdx: number; type: string;
-  conGain: number; capGain: number; actual: number;
-}
-
-interface LogEntry { time: string; msg: string; }
 
 export default function BoxDuel() {
-  const [phase, setPhase] = useState<'setup' | 'select' | 'opening' | 'offer' | 'decide' | 'negotiate' | 'capDecide' | 'end' | 'result'>('setup');
-  const [totalRounds, setTotalRounds] = useState(4);
-  const [round, setRound] = useState(1);
-  const [playerTypes, setPlayerTypes] = useState<[string, string]>(['human', 'ai']);
-  const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
-  const [scores, setScores] = useState<[number, number]>([0, 0]);
-  const [cases, setCases] = useState<Case[]>([]);
-  const [playerCaseId, setPlayerCaseId] = useState<number | null>(null);
-  const [openedCount, setOpenedCount] = useState(0);
-  const [roles, setRoles] = useState<[string, string]>(['contestant', 'capitalist']);
-  const [energy, setEnergy] = useState(1);
-  const [, setOffer] = useState(0);
-  const [history, setHistory] = useState<RoundHist[]>([]);
-  const [logs, setLogs] = useState<LogEntry[]>([]);
-  const [hint, setHint] = useState('');
-  const [modal, setModal] = useState<{ title: string; desc: string; amount?: string; showInput?: boolean; showEnergy?: boolean; inputPlaceholder?: string; inputHint?: string; buttons: { text: string; cls: string; action: () => void; disabled?: boolean }[] } | null>(null);
-  const [transition, setTransition] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const logRef = useRef<HTMLDivElement>(null);
-  const blockRef = useRef(false);
-  const casesRef = useRef<Case[]>([]);
-  const openedCountRef = useRef(0);
-  const startedRoundRef = useRef<number | null>(null);
-
-  const conIdx = roles[0] === 'contestant' ? 0 : 1;
-  const capIdx = roles[0] === 'capitalist' ? 0 : 1;
-  const conName = playerTypes[conIdx] === 'ai' ? `AI ${conIdx + 1}` : `玩家 ${conIdx + 1}`;
-  const capName = playerTypes[capIdx] === 'ai' ? `AI ${capIdx + 1}` : `玩家 ${capIdx + 1}`;
-  const isConAI = playerTypes[conIdx] === 'ai';
-  const isCapAI = playerTypes[capIdx] === 'ai';
-
-  const addLog = useCallback((msg: string) => {
-    const time = new Date().toLocaleTimeString('zh-CN', { hour12: false });
-    setLogs(l => [...l, { time, msg }]);
-  }, []);
-
-  useEffect(() => {
-    casesRef.current = cases;
-    openedCountRef.current = openedCount;
-  }, [cases, openedCount]);
-
-  useEffect(() => { logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' }); }, [logs]);
-
-  useEffect(() => {
-    if (!modal?.showInput) return undefined;
-    const frame = window.requestAnimationFrame(() => inputRef.current?.focus());
-    return () => window.cancelAnimationFrame(frame);
-  }, [modal]);
-
-  const getNextStage = useCallback((count = openedCount) => {
-    for (let i = 0; i < OFFER_NODES.length; i++) if (OFFER_NODES[i] > count) return { target: OFFER_NODES[i], roman: ROMAN[i] };
-    return { target: 25, roman: '终' };
-  }, [openedCount]);
-
-  const getStage = useCallback((count = openedCount) => {
-    const idx = OFFER_NODES.indexOf(count);
-    return idx >= 0 ? ROMAN[idx] : null;
-  }, [openedCount]);
-
-  const startRound = useCallback(() => {
-    if (startedRoundRef.current === round) return;
-    startedRoundRef.current = round;
-    const p1Con = round % 2 === 1;
-    const nextRoles: [string, string] = p1Con ? ['contestant', 'capitalist'] : ['capitalist', 'contestant'];
-    const nextConIdx = nextRoles[0] === 'contestant' ? 0 : 1;
-    const nextCapIdx = nextRoles[0] === 'capitalist' ? 0 : 1;
-    const namesByPlayer: [string, string] = conIdx === 0 ? [conName, capName] : [capName, conName];
-    const roundConName = namesByPlayer[nextConIdx];
-    const roundCapName = namesByPlayer[nextCapIdx];
-    setRoles(nextRoles);
-    const shuffled = shuffle(AMOUNTS);
-    const newCases: Case[] = shuffled.map((amt, i) => ({ id: i + 1, amount: amt, opened: false, isPlayer: false }));
-    casesRef.current = newCases;
-    openedCountRef.current = 0;
-    setCases(newCases);
-    setPlayerCaseId(null);
-    setOpenedCount(0);
-    setEnergy(1);
-    setOffer(0);
-    blockRef.current = false;
-    setHint(`${roundConName}（参赛者）请选择你的幸运箱子`);
-    addLog(`第 ${round} 轮开始！${roundConName} 是参赛者，${roundCapName} 是资本家。`);
-
-    setPhase('select');
-  }, [round, conIdx, conName, capName, addLog]);
-
-  function selectCase(id: number) {
-    if (blockRef.current) return;
-    const newCases = casesRef.current.map(x => x.id === id ? { ...x, isPlayer: true } : x);
-    casesRef.current = newCases;
-    setCases(newCases);
-    setPlayerCaseId(id);
-    const currentOpenedCount = openedCountRef.current;
-    const need = getNextStage(currentOpenedCount);
-    setHint(`开始打开箱子！还需打开 ${need.target - currentOpenedCount} 个箱子进入 ${need.roman} 阶段`);
-    addLog(`${conName} 选择了 ${id} 号箱子作为幸运箱。`);
-    setPhase('opening');
+  const en=getLocale()==='en';
+  const t=(zh:string,english:string)=>en?english:zh;
+  const [seats,setSeats]=useState<Seats>([0,3]);
+  const [rounds,setRounds]=useState(4);
+  const [options,play]=useState<Options|null>(null);
+  function begin(mode:Mode) {
+    if (mode==='live') play({seed:Math.floor(Math.random()*4294967296),rounds,seats,mode});
+    else play({...EXHIBITION,mode});
   }
+  return <section id="box-duel" className="bd">
+    <header className="bd-title"><BriefcaseBusiness/><h2>{t('箱子对决','Box Duel')}</h2></header>
+    {options?<Table key={options.mode} options={options} en={en} exit={()=>play(null)} example={()=>begin('example')}/>:
+      <div className="bd-setup">
+        <p>{t('一只幸运箱，九次报价。你愿意多少钱出手？','One lucky case, nine offers. What is your price?')}</p>
+        <div className="bd-picks">
+          <button onClick={()=>begin('learn')}><Star/><span>{t('规则演练','Learn by playing')}<small>{t('3 道实战题','3 decisions')}</small></span><ChevronRight/></button>
+          <button onClick={()=>begin('example')}><CirclePlay/><span>{t('AI 对局示例','Watch a match')}<small>{t('普通对专家 · 两轮','Normal vs Expert · 2 rounds')}</small></span><ChevronRight/></button>
+        </div>
+        <div className="bd-card">
+          {([0,1] as const).map(i=>{
+            const change=(level:Seats[0])=>setSeats(p=>i===0?[level,p[1]]:[p[0],level]);
+            return <div className="bd-row" data-seat={i} key={i}>
+              <div><strong>{t('玩家 ','Player ')}{i+1}</strong>
+                <small>{i===0?t('首轮参赛者','Contestant first'):t('首轮资本家','Banker first')}</small>
+                <div className="bd-choices">
+                  <button aria-pressed={!seats[i]} onClick={()=>change(0)}>{t('人类','Human')}</button>
+                  <button aria-pressed={!!seats[i]} onClick={()=>change(seats[i]||3)}>AI</button>
+                </div>
+              </div>
+              {seats[i]!==0 && <AiDifficultyPicker value={seats[i]||3} onChange={change} en={en}
+                label={t('AI 难度','AI level')} showLabel={false} showDescription={false} />}
+            </div>;
+          })}
+          <div className="bd-rounds"><strong>{t('总轮数','Rounds')}</strong>
+            <div className="bd-choices">{[2,4,6,8].map(n=>
+              <button key={n} aria-pressed={n===rounds} onClick={()=>setRounds(n)}>{n}</button>)}</div>
+          </div>
+          <button className="bd-primary bd-start" onClick={()=>begin('live')}>
+            {seats.includes(0)?t('开始游戏','Start match'):t('开始观战','Watch AI duel')}<ArrowRight size={18}/>
+          </button>
+        </div>
+        <Rules en={en}/>
+      </div>}
+  </section>;
+}
 
-  function aiSelectCase() {
-    const index = chooseCaseIndex(casesRef.current, aiLevel, randomUnit, true);
-    if (index >= 0) selectCase(casesRef.current[index].id);
-  }
+const lessons=[
+  { at:21, after:23, correct:1, name:['议价机会','One counter'],
+    question:['出价 $129,588.12。还剩 1 点精神力，能提交哪一笔议价？','The offer is $129,588.12. Which counter is legal?'],
+    choices:[['$120,000','$167,811.95'],['$120,000','$167,811.95']],
+    why:['议价不得低于出价。资本家拒绝了这次议价，参赛者也用掉了本轮唯一的精神力。','You cannot ask for less. The banker refused, but the only energy point is spent.'] },
+  { at:34, after:35, correct:0, name:['成交分账','Split the proceeds'],
+    question:['如果幸运箱里是 $400,000，以 $289,864.02 成交，资本家能拿多少？','If the case holds $400,000, what does the banker net on a $289,864.02 sale?'],
+    choices:[['$110,135.98','$400,000'],['$110,135.98','$400,000']],
+    why:['资本家需要支付成交价。箱子实际就是 $400,000，扣除后剩 $110,135.98。接下来双方交换角色。','The banker pays the sale price. The case does hold $400,000, leaving $110,135.98. The players swap roles.'] },
+  { at:44, after:45, correct:0, name:['末轮逆转','Final round'],
+    question:['参赛者落后 $179,728.04。哪种选择能赢下更多种箱内金额？','The contestant trails by $179,728.04. Which option wins for more possible case values?'],
+    choices:[['接受 $98,000','留箱到底'],['Accept $98,000','Keep to the end']],
+    why:['留箱需要箱内超过 $179,728.04，只有 4 种能赢。成交时对方要付钱，低于 $16,271.96 的 12 种金额都能赢。','Holding needs more than $179,728.04, just 4 wins. A sale also costs the banker money. All 12 amounts below $16,271.96 win.'] },
+];
 
-  useEffect(() => {
-    if (phase === 'select' && isConAI && !blockRef.current) {
-      blockRef.current = true;
-      const timer = window.setTimeout(() => {
-        blockRef.current = false;
-        aiSelectCase();
-      }, 800);
-      return () => window.clearTimeout(timer);
-    }
-    return undefined;
-    // The delayed AI action intentionally uses the current case snapshot.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, isConAI]);
+interface TableProps { options:Options; en:boolean; exit:()=>void; example:()=>void }
+function Table({options,en,exit,example}:TableProps) {
+  const {seats,mode}=options;
+  const t=(zh:string,english:string)=>en?english:zh;
+  const study=mode==='learn', demo=mode==='example', spectator=!seats.includes(0);
+  const [tape,setTape]=useState<BoxFrame[]>(()=>spectator?recordMatch(options):[beginBox(options)]);
+  const [review,setReview]=useState(false);
+  const [at,seek]=useState(study?lessons[0].at:0);
+  const [playing,run]=useState(!study && !demo);
+  const [speed,pace]=useState(1);
+  const [hidden,hide]=useState(()=>document.hidden);
+  const [outerPaused,suspend]=useState(false);
+  const [leave,confirmLeave]=useState(false);
+  const [lesson,setLesson]=useState(0);
+  const [choice,answer]=useState<number>();
+  const [draft,setDraft]=useState<{price:number;inputHint:string}|null>(null);
+  const [input,setInput]=useState('');
+  const [problem,error]=useState('');
+  const blockRef=useRef(false);
+  const lang=en?1:0;
+  const drill=lessons[lesson];
+  const correct=choice===drill.correct;
+  const playback=spectator || review;
+  const position=playback?at:tape.length-1;
+  const last=tape.length-1;
+  const frame=tape[position];
+  const s=frame.state;
+  const actor=actingSeat(s);
+  const human=!playback && actor!==null && seats[actor]===0;
+  const done=s.phase==='result', settled=s.phase==='end';
+  const stage=stageOf(s.opened);
+  const active=playing && !hidden && !outerPaused && !leave && !study && !done && !human;
+  const price=s.phase==='capDecide'?s.counter:s.offer;
+  const dealing=s.phase==='decide'||s.phase==='capDecide';
+  const manualPrice=human && (s.phase==='offer'||draft!==null);
+  const o=s.offer;
 
-  function aiOpenCase() {
-    if (blockRef.current) return;
-    const index = chooseCaseIndex(casesRef.current, aiLevel, randomUnit, true);
-    if (index >= 0) openCase(casesRef.current[index].id);
-  }
+  useEffect(()=>{
+    const visibility=()=>hide(document.hidden);
+    const session=(e:Event)=>{
+      const v=(e as CustomEvent).detail;
+      if(v?.gameId==='box-battle') suspend(!!v.paused);
+    };
+    document.addEventListener('visibilitychange',visibility);
+    window.addEventListener('nc-game-session-state',session);
+    return ()=>{
+      document.removeEventListener('visibilitychange',visibility);
+      window.removeEventListener('nc-game-session-state',session);
+    };
+  },[]);
 
-  useEffect(() => {
-    if (phase !== 'opening' || !isConAI || blockRef.current) return;
-    blockRef.current = true;
-    const timer = window.setTimeout(() => {
-      blockRef.current = false;
-      aiOpenCase();
-    }, 800);
-    return () => window.clearTimeout(timer);
-    // The delayed AI action intentionally uses the current case snapshot.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, isConAI]);
-
-  function openCase(id: number) {
-    if (blockRef.current) return;
-    const currentCases = casesRef.current;
-    const currentOpenedCount = openedCountRef.current;
-    const c = currentCases.find(x => x.id === id);
-    if (!c || c.opened || c.isPlayer) return;
-
-    const newCases = currentCases.map(x => x.id === id ? { ...x, opened: true } : x);
-    const newCount = currentOpenedCount + 1;
-    casesRef.current = newCases;
-    openedCountRef.current = newCount;
-    setCases(newCases);
-    setOpenedCount(newCount);
-    addLog(`打开 ${id} 号箱子：${fmt(c.amount)}`);
-
-    if (OFFER_NODES.includes(newCount)) {
-      const stage = getStage(newCount);
-      addLog(`已打开 ${newCount} 个，进入第 ${stage} 阶段！资本家准备出价...`);
-      setPhase('offer');
-      blockRef.current = true;
-      setTimeout(() => makeOffer(newCases, newCount), 800);
-    } else if (newCount >= 25) {
-      blockRef.current = true;
-      setTimeout(() => resolveKeep(), 1200);
-    } else {
-      const need = getNextStage(newCount);
-      setHint(`还需打开 ${need.target - newCount} 个箱子进入 ${need.roman} 阶段`);
-      if (isConAI) {
-        blockRef.current = true;
-        setTimeout(() => {
-          blockRef.current = false;
-          aiOpenCase();
-        }, 800);
+  useEffect(()=>{
+    blockRef.current=false;
+    if (!active) return;
+    const delay=settled?3200:dealing||s.phase==='offer'?1700:s.phase==='select'?850:480;
+    const timer=window.setTimeout(()=>{
+      if (document.hidden) return;
+      if (playback) {
+        seek(i=>i===position?Math.min(i+1,last):i);
+      } else {
+        setTape(prev=>{
+          if (prev.at(-1)!==frame) return prev;
+          const next=advanceBox(options,frame);
+          return next===frame?prev:[...prev,next];
+        });
       }
-    }
-  }
+    },delay/speed);
+    return ()=>window.clearTimeout(timer);
+  },[active,frame,options,speed,playback,position,settled,dealing,s.phase,last]);
 
-  function makeOffer(cs: Case[], oc: number) {
-    if (isCapAI) {
-      const idx = Math.max(0, OFFER_NODES.indexOf(oc));
-      const o = chooseCapitalistOffer(cs, idx, aiLevel, randomUnit);
-      setOffer(o);
-      addLog(`${capName}(资本家) 出价 ${fmt(o)}`);
-      proceedToDecision(o);
-    } else {
-      setModal({
-        title: '💰 资本家出价',
-        desc: `${capName}，请输入你的出价金额`,
-        showInput: true,
-        inputHint: '请根据剩余金额面板自行判断',
-        buttons: [{
-          text: '确认出价', cls: 'btn-primary',
-          action: () => {
-            const val = parseFloat(inputRef.current?.value || '');
-            if (isNaN(val) || val < 0) return;
-            setOffer(val);
-            setModal(null);
-            addLog(`${capName}(资本家) 出价 ${fmt(val)}`);
-            proceedToDecision(val);
-          },
-        }],
-        inputPlaceholder: '输入出价金额',
-      });
-    }
-  }
-
-  function proceedToDecision(o: number) {
-    setPhase('decide');
-    if (isConAI) {
-      blockRef.current = true;
-      setTimeout(() => aiDecide(o), 1200);
-    } else {
-      setModal({
-        title: '💰 资本家出价',
-        desc: `${capName} 出价购买你的箱子`,
-        amount: fmt(o),
-        showEnergy: true,
-        buttons: [
-          { text: '接受', cls: 'btn-accept', action: () => { setModal(null); resolveDeal(o, 'accept'); } },
-          { text: '拒绝', cls: 'btn-reject', action: () => { setModal(null); onReject(); } },
-          { text: `议价${energy > 0 ? ' (-1精神力)' : ' (无精神力)'}`, cls: 'btn-negotiate', disabled: energy <= 0, action: () => showNegotiate(o) },
-        ],
-      });
-    }
-  }
-
-  function showNegotiate(baseOffer: number) {
-    setPhase('negotiate');
-    setModal({
-      title: '🤝 议价',
-      desc: `${conName}，请输入你的议价金额`,
-      showInput: true,
-      inputPlaceholder: '输入议价金额',
-      inputHint: `当前出价: ${fmt(baseOffer)}`,
-      buttons: [
-        { text: '提交议价', cls: 'btn-primary', action: () => submitNegotiate(baseOffer) },
-        { text: '取消', cls: 'btn-secondary', action: () => { setModal(null); proceedToDecision(baseOffer); } },
-      ],
-    });
-  }
-
-  function submitNegotiate(baseOffer: number) {
-    const val = parseFloat(inputRef.current?.value || '');
-    if (isNaN(val) || val < 0) return;
-    if (val < baseOffer) return;
-    setEnergy(e => e - 1);
-    addLog(`${conName} 议价至 ${fmt(val)}！（精神力已耗尽）`);
-    setModal(null);
-    proceedToCapDecision(val);
-  }
-
-  function proceedToCapDecision(newOffer: number) {
-    setPhase('capDecide');
-    if (isCapAI) {
-      blockRef.current = true;
-      setTimeout(() => aiCapDecide(newOffer), 1200);
-    } else {
-      setModal({
-        title: '🤝 议价请求',
-        desc: `${conName} 议价至 ${fmt(newOffer)}，是否接受？`,
-        amount: fmt(newOffer),
-        buttons: [
-          { text: '接受议价', cls: 'btn-accept', action: () => { setModal(null); resolveDeal(newOffer, 'negotiate-accept'); } },
-          { text: '拒绝议价', cls: 'btn-reject', action: () => { setModal(null); addLog(`${capName} 拒绝了议价！`); continueOpening(); } },
-        ],
-      });
-    }
-  }
-
-  function aiDecide(o: number) {
-    const currentOpenedCount = openedCountRef.current;
-    const stageIndex = Math.max(0, OFFER_NODES.indexOf(currentOpenedCount));
-    const decision = chooseContestantAction(
-      o,
-      casesRef.current,
-      energy,
-      stageIndex,
-      aiLevel,
-      randomUnit,
-    );
-
-    if (decision.action === 'accept') {
-      resolveDeal(o, 'accept');
-    } else if (decision.action === 'negotiate') {
-      setEnergy(e => e - 1);
-      const newOffer = decision.counter;
-      addLog(`${conName} 议价至 ${fmt(newOffer)}！`);
-      proceedToCapDecision(newOffer);
-    } else {
-      onReject();
-    }
-  }
-
-  function aiCapDecide(newOffer: number) {
-    const currentOpenedCount = openedCountRef.current;
-    const stageIndex = Math.max(0, OFFER_NODES.indexOf(currentOpenedCount));
-    const accept = chooseCapitalistCounterDecision(
-      newOffer,
-      casesRef.current,
-      stageIndex,
-      aiLevel,
-      randomUnit,
-    );
-
-    if (accept) {
-      resolveDeal(newOffer, 'negotiate-accept');
-    } else {
-      addLog(`${capName} 拒绝了议价！`);
-      continueOpening();
-    }
-  }
-
-  function onReject() {
-    addLog(`${conName} 拒绝了出价！`);
-    continueOpening();
+  function commit(move:BoxMove) {
+    if (!human || blockRef.current || leave || outerPaused) return;
+    const next=advanceBox(options,frame,move);
+    if (next===frame) return;
+    blockRef.current=true;
+    setTape(prev=>prev.at(-1)===frame?[...prev,next]:prev);
+    setDraft(null); setInput(''); error('');
   }
 
   function continueOpening() {
-    const currentOpenedCount = openedCountRef.current;
-    // 拒绝出价 / 拒绝议价后，先解除开箱拦截：人类参赛者分支此前不复位，
-    // blockRef 一直保持 true，openCase 守卫会把后续点击全部静默吞掉导致软锁。
-    // 这里统一复位，AI 分支再在排程前重新上锁，保证重复调用与竞态下都能继续开箱。
     blockRef.current = false;
-    if (currentOpenedCount >= 25) {
-      resolveKeep();
-    } else {
-      setPhase('opening');
-      const need = getNextStage(currentOpenedCount);
-      setHint(`继续打开箱子！还需打开 ${need.target - currentOpenedCount} 个箱子进入 ${need.roman} 阶段`);
-      if (isConAI) {
-        blockRef.current = true;
-        setTimeout(() => {
-          blockRef.current = false;
-          aiOpenCase();
-        }, 800);
-      }
+    commit({type:s.phase==='capDecide'?'decline':'reject'});
+  }
+  function resolveDeal() {
+    commit({type:s.phase==='capDecide'?'agree':'accept'});
+  }
+  function showNegotiate(baseOffer: number) {
+    if (!s.energy || s.phase!=='decide' || baseOffer!==s.offer) return;
+    const zh={ inputHint: `当前出价: ${fmt(baseOffer)}` };
+    setDraft({price:baseOffer,inputHint:en?'Current offer '+fmt(baseOffer):zh.inputHint});
+    setInput(''); error('');
+  }
+  function proceedToDecision(baseOffer:number) {
+    if (s.phase==='decide' && baseOffer===s.offer) {
+      setDraft(null); setInput(''); error('');
     }
   }
-
-  function resolveDeal(price: number, type: string) {
-    const actual = casesRef.current.find(c => c.id === playerCaseId)?.amount ?? 0;
-    const cGain = price;
-    const capGain = actual - price;
-    setScores(s => {
-      const ns = [...s] as [number, number];
-      ns[conIdx] += cGain;
-      ns[capIdx] += capGain;
-      return ns;
-    });
-    if (type === 'accept') addLog(`${conName} 接受 ${fmt(price)}！箱子实际为 ${fmt(actual)}。`);
-    else addLog(`${capName} 接受议价 ${fmt(price)}！箱子实际为 ${fmt(actual)}。`);
-    addLog(`${conName} 收益: ${fmt(cGain)} | ${capName} 净收益: ${fmt(capGain)}${capGain < 0 ? ' (亏损!)' : ''}`);
-    setHistory(h => [...h, { round, conIdx, capIdx, type, conGain: cGain, capGain, actual }]);
-    endRound();
+  function submitNegotiate(baseOffer: number) {
+    const val=Number(input);
+    if (val < baseOffer) return;
+    commit({type:'negotiate',price:val});
   }
-
-  function resolveKeep() {
-    const actual = casesRef.current.find(c => c.id === playerCaseId)?.amount ?? 0;
-    setScores(s => {
-      const ns = [...s] as [number, number];
-      ns[conIdx] += actual;
-      return ns;
-    });
-    addLog(`全部拒绝/已开完25箱！${conName} 保留箱子，获得 ${fmt(actual)}。资本家本局无收益。`);
-    setHistory(h => [...h, { round, conIdx, capIdx, type: 'keep', conGain: actual, capGain: 0, actual }]);
-    endRound();
-  }
-
-  function endRound() {
-    setPhase('end');
-    blockRef.current = true;
-    const finalCases = casesRef.current.map(x => x.opened || x.isPlayer ? x : { ...x, opened: true });
-    casesRef.current = finalCases;
-    setCases(finalCases);
-    setTimeout(() => {
-      if (round < totalRounds) {
-        setTransition(true);
-        setTimeout(() => {
-          setTransition(false);
-          setRound(r => r + 1);
-        }, 3000);
-      } else {
-        setPhase('result');
+  function submitPrice() {
+    if (!/^\d+(\.\d{1,2})?$/.test(input.trim()) || !validPrice(Number(input))) {
+      error(t('请输入非负金额，最多两位小数。','Enter a non-negative amount with up to two decimals.')); return;
+    }
+    if (draft) {
+      if (Number(input)<draft.price) {
+        error(t('议价不能低于当前出价。','Your counter cannot be below the current offer.'));return;
       }
-    }, 2500);
+      submitNegotiate(draft.price);
+    } else commit({type:'offer',price:Number(input)});
   }
 
-  useEffect(() => {
-    if (phase !== 'setup' && phase !== 'result') return;
-    if (phase === 'result') return;
-  }, [phase]);
+  function go(i:number) {
+    run(false);
+    seek(Math.max(0,Math.min(i,last)));
+  }
+  function startLesson(i:number) {
+    setLesson(i); answer(undefined); go(lessons[i].at);
+  }
+  function replay() {
+    setReview(true);seek(0);run(false);
+  }
+  const counterChoice={ name:s.energy?t('议价','Counter'):t('议价已用','Counter spent'),action: () => showNegotiate(o) };
+  const winner=s.scores[0]===s.scores[1]?null:(s.scores[0]>s.scores[1]?0:1);
+  const stepName=review?t('本局回放','Replay'):demo?t('AI 对局示例','Sample match'):spectator?t('观战','Spectate'):t('对决','Play');
+  const jump=tape.findIndex((f,i)=>i>at && ['decide','capDecide','end'].includes(f.state.phase));
+  const showPause=playback && !study;
+  const lastMove=frame.move;
+  const offered=dealing && !manualPrice;
+  const peek=manualPrice && input.trim()!=='' && validPrice(Number(input))?Number(input):offered?price:undefined;
 
-  useEffect(() => { if (phase !== 'end') return; }, [phase]);
-
-  useEffect(() => {
-    const isInitialStart = phase === 'select' && cases.length === 0;
-    const isNextRound = phase === 'end' && round > 1 && startedRoundRef.current !== round;
-    if (!isInitialStart && !isNextRound) return;
-    const timer = window.setTimeout(() => {
-      if (startedRoundRef.current !== round) startRound();
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [cases.length, phase, round, startRound]);
-
-  if (phase === 'setup') return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
-      <h2 className="text-2xl font-bold text-center mb-2" style={{ color: '#e9c46a' }}>{L("💼 箱子对决")}</h2>
-      <p className="text-center text-nc-text-muted mb-6">{L("资本与命运的博弈")}</p>
-      <div className="rounded-2xl border border-white/[0.06] bg-nc-bg-tertiary/20 p-6 mb-6">
-        <h3 className="text-center text-lg font-medium mb-4" style={{ color: '#e9c46a' }}>{L("🎮 玩家设置")}</h3>
-        {[0, 1].map(i => (
-          <div key={i} className="flex items-center justify-between py-3 px-4 rounded-xl bg-black/20 mb-2">
-            <span className="text-sm">{L("玩家 ")}{i + 1}</span>
-            <div className="flex gap-2">
-              <button onClick={() => setPlayerTypes(pts => { const n = [...pts] as [string, string]; n[i] = 'human'; return n; })} className={`px-4 py-1.5 rounded-lg text-xs font-medium transition-all ${playerTypes[i] === 'human' ? 'bg-nc-violet text-white' : 'border border-white/20 text-nc-text-muted'}`}>{L("人类")}</button>
-              <button onClick={() => setPlayerTypes(pts => { const n = [...pts] as [string, string]; n[i] = 'ai'; return n; })} className={`px-4 py-1.5 rounded-lg text-xs font-medium transition-all ${playerTypes[i] === 'ai' ? 'bg-nc-violet text-white' : 'border border-white/20 text-nc-text-muted'}`}>AI</button>
-            </div>
-          </div>
-        ))}
-      </div>
-      {(playerTypes.includes('ai')) && (
-        <div className="rounded-2xl border border-white/[0.06] bg-nc-bg-tertiary/20 p-6 mb-6">
-          <h3 className="text-center text-lg font-medium mb-3" style={{ color: '#e9c46a' }}>{L("🤖 AI 难度")}</h3>
-          <AiDifficultyPicker value={aiLevel} onChange={setAiLevel} label="AI 难度" showDescription showLabel={false} />
-          <p className="mt-2 text-[11px] text-center text-nc-text-muted">
-            {L("难度同时影响 AI 的出价、接受门槛与议价策略；两名 AI 对局时使用同一档位。")}
-          </p>
-        </div>
-      )}
-      <div className="rounded-2xl border border-white/[0.06] bg-nc-bg-tertiary/20 p-6 mb-6">
-        <h3 className="text-center text-lg font-medium mb-4" style={{ color: '#e9c46a' }}>{L("🔄 回合数（必须为偶数）")}</h3>
-        <div className="flex justify-center gap-3 flex-wrap">
-          {[2, 4, 6, 8].map(n => (
-            <button key={n} onClick={() => setTotalRounds(n)} className={`px-5 py-2 rounded-xl text-sm font-medium transition-all ${totalRounds === n ? 'bg-nc-violet text-white shadow-lg shadow-nc-violet/20' : 'border border-white/20 text-nc-text-muted hover:text-nc-text'}`}>{n}{L("轮")}</button>
-          ))}
-        </div>
-      </div>
-      <div className="rounded-2xl border border-white/[0.06] bg-nc-bg-tertiary/20 p-6 mb-6">
-        <h3 className="text-center text-lg font-medium mb-4" style={{ color: '#e9c46a' }}>{L("📋 规则")}</h3>
-        <ul className="text-sm text-nc-text-secondary space-y-1.5">
-          <li>{L("• 26个箱子固定编号 1~26，内部金额随机打乱")}</li>
-          <li>• <strong className="text-nc-text">{L("参赛者")}</strong>{L("：先选自己的箱子，然后逐个打开其他箱子")}</li>
-          <li>• <strong className="text-nc-text">{L("资本家")}</strong>{L("：在阶段节点出价购买参赛者的箱子（手动输入价格）")}</li>
-          <li>{L("• 打开 ")}<strong className="text-nc-text">6/11/15/18/20/21/22/23/24</strong> {L("个箱子时触发 I ~ IX 阶段出价")}</li>
-          <li>{L("• 参赛者可选：")}<span style={{ color: '#2ecc71' }}>{L("接受")}</span> / <span style={{ color: '#e74c3c' }}>{L("拒绝")}</span> / <span style={{ color: '#f39c12' }}>{L("议价")}</span></li>
-          <li>{L("• 每局参赛者仅有 ")}<strong className="text-nc-text">{L("1点精神力")}</strong>{L("，议价消耗1点")}</li>
-          <li>{L("• 资本家")}<strong className="text-nc-text">{L("扣减出价成本")}</strong>{L("，净收益 = 箱子实际金额 − 成交价")}</li>
-          <li>{L("• 多轮后比较")}<strong className="text-nc-text">{L("净收益")}</strong>{L("，高者获胜")}</li>
-        </ul>
-      </div>
-      <div className="text-center">
-        <button onClick={() => {
-          casesRef.current = [];
-          openedCountRef.current = 0;
-          startedRoundRef.current = null;
-          setCases([]);
-          setOpenedCount(0);
-          setPlayerCaseId(null);
-          setPhase('select');
-          setRound(1);
-          setLogs([]);
-          setHistory([]);
-          setScores([0, 0]);
-        }} className="px-10 py-3 text-base font-bold rounded-xl transition-all" style={{ background: '#e9c46a', color: '#1a1a2e' }}>{L("开始游戏")}</button>
-      </div>
+  return <div className="bd-table" data-phase={s.phase} data-position={position} data-energy={s.energy}>
+    <div className="bd-top">
+      <button onClick={()=>study||demo||done||review?exit():confirmLeave(true)}><ArrowLeft size={14}/>{t('返回设置','Settings')}</button>
+      <b>{study?t('规则演练','Practice'):stepName}</b>
+      <span>{t('第 ','Round ')}{s.round} / {s.rounds}{t(' 轮','')}</span>
     </div>
-  );
-
-  if (phase === 'result') {
-    const [s1, s2] = scores;
-    const winner = s1 > s2 ? 1 : s2 > s1 ? 2 : 0;
-    return (
-      <div className="max-w-3xl mx-auto px-4 py-8 text-center">
-        <h2 className="text-3xl font-bold mb-4" style={winner === 0 ? { color: '#e9c46a' } : { color: '#2ecc71' }}>{winner === 0 ? '🤝 平局！' : `🏆 ${winner === 1 ? playerTypes[0] === 'ai' ? 'AI 1' : '玩家 1' : playerTypes[1] === 'ai' ? 'AI 2' : '玩家 2'} 获胜！`}</h2>
-        <div className="rounded-2xl border border-white/[0.06] bg-nc-bg-tertiary/20 p-6 text-left">
-          {history.map((h, i) => (
-            <div key={i} className="flex justify-between py-3 px-4 border-b border-white/5 text-sm">
-              <span><strong>{L("第")}{h.round}{L("轮")}</strong> {h.type === 'accept' ? '接受出价' : h.type === 'negotiate-accept' ? '议价成交' : '保留箱子'} {L("| 箱子: ")}{fmt(h.actual)}</span>
-              <span className="text-right"><span style={{ color: '#2ecc71' }}>{h.conGain >= 0 ? `+${fmt(h.conGain)}` : fmt(h.conGain)}</span> / <span style={{ color: h.capGain >= 0 ? '#2ecc71' : '#e74c3c' }}>{h.capGain >= 0 ? `+${fmt(h.capGain)}` : fmt(h.capGain)}</span></span>
-            </div>
-          ))}
-          <div className="flex justify-between py-3 px-4 font-bold text-base" style={{ color: '#e9c46a' }}>
-            <span>{L("总计")}</span>
-            <span>{playerTypes[0] === 'ai' ? 'AI 1' : '玩家 1'}: {fmt(s1)} &nbsp;|&nbsp; {playerTypes[1] === 'ai' ? 'AI 2' : '玩家 2'}: {fmt(s2)}</span>
-          </div>
-        </div>
-        <button onClick={() => {
-          casesRef.current = [];
-          openedCountRef.current = 0;
-          startedRoundRef.current = null;
-          setCases([]);
-          setOpenedCount(0);
-          setPlayerCaseId(null);
-          setPhase('setup');
-          setLogs([]);
-          setHistory([]);
-          setScores([0, 0]);
-        }} className="mt-6 px-10 py-3 text-base font-bold rounded-xl transition-all" style={{ background: '#e9c46a', color: '#1a1a2e' }}>{L("再来一局")}</button>
+    {leave && <div className="bd-bar" role="alert">
+      <span>{t('退出会清除当前对局。','Leave and lose this match?')}</span>
+      <button onClick={()=>confirmLeave(false)}>{t('继续本局','Stay')}</button>
+      <button onClick={exit}>{t('确认退出','Leave')}</button>
+    </div>}
+    {study && <div className="bd-card bd-drill">
+      <nav>{lessons.map((d,i)=><button key={i} aria-pressed={lesson===i} onClick={()=>startLesson(i)}>
+        0{i+1} · {d.name[lang]}</button>)}</nav>
+      <h3>{drill.question[lang]}</h3>
+      <div className="bd-choices">{drill.choices[lang].map((label,i)=>
+        <button key={i} disabled={correct} aria-pressed={choice===i} onClick={()=>{
+          answer(i);
+          if (i===drill.correct) go(drill.after);
+        }}>{label}</button>)}</div>
+      {choice!==undefined && <p role="status">{correct?<><Check size={15}/>{drill.why[lang]}</>:t('再试一下。可以对照下方的金额和比分。','Try again. Check the amounts and totals below.')}</p>}
+      {correct && <button className="bd-primary" onClick={()=>lesson<2?startLesson(lesson+1):example()}>
+        {lesson<2?t('下一题','Next question'):t('看完整对局','See the full match')}<ArrowRight size={15}/></button>}
+    </div>}
+    {showPause && <div className="bd-play">
+      <div>
+        <button onClick={()=>go(at-1)} disabled={at===0} aria-label={t('上一步','Previous')}><ArrowLeft size={16}/></button>
+        <button className="bd-primary" onClick={()=>{
+          if (done) {seek(0); run(true);} else run(p=>!p);
+        }}>{done?<RotateCcw size={15}/>:playing?<Pause size={15}/>:<Play size={15}/>}
+          {done?t('重播','Replay'):playing?t('暂停','Pause'):t('播放','Play')}</button>
+        <button onClick={()=>go(at+1)} disabled={done} aria-label={t('下一步','Next')}><ArrowRight size={16}/></button>
+        <button onClick={()=>go(jump)} disabled={jump<0}>{t('下一决策','Next decision')}</button>
+        <select aria-label={t('播放速度','Speed')} value={speed} onChange={e=>pace(Number(e.target.value))}>
+          {[.5,1,2,4,8].map(v=><option value={v} key={v}>{v}×</option>)}
+        </select>
       </div>
-    );
-  }
-
-  if (transition) {
-    return (
-      <div className="flex items-center justify-center min-h-[300px]">
-        <div className="text-center">
-          <h2 className="text-3xl font-bold mb-3" style={{ color: '#e9c46a' }}>{L("第 ")}{round} {L("轮结束")}</h2>
-          <p className="text-nc-text-secondary">{playerTypes[0] === 'ai' ? 'AI 1' : '玩家 1'}: {fmt(scores[0])} &nbsp;|&nbsp; {playerTypes[1] === 'ai' ? 'AI 2' : '玩家 2'}: {fmt(scores[1])}</p>
-        </div>
+      <div><input aria-label={t('对局进度','Progress')} type="range" min="0" max={last} value={at}
+        onChange={e=>go(Number(e.target.value))}/><span>{at} / {last}</span></div>
+    </div>}
+    {!playback && !done && <div className="bd-controls">
+      <button onClick={()=>pace(speed===1?4:1)}>{speed===1?t('加速开箱','Faster reveals'):t('恢复原速','Normal speed')}</button>
+    </div>}
+    <Scoreboard game={s} seats={seats} en={en}/>
+    {done?<div className="bd-result bd-card">
+      <h3>{winner===null?t('平局','Draw'):seatName(seats,winner,en)+t(' 获胜',' wins')}</h3>
+      <table><thead><tr>
+        <th>{t('轮次','Round')}</th><th>{t('箱内金额','Value')}</th>
+        {([0,1] as const).map(i=><th key={i}>{seatName(seats,i,en)}</th>)}
+      </tr></thead><tbody>
+        {s.history.map(h=><tr key={h.round}>
+          <td>{h.round} · {h.type==='agree'?t('议价','Counter'):h.type==='keep'?t('留箱','Kept'):t('接受','Sold')}</td>
+          <td>{fmt(h.actual)}</td><td>{fmt(h.gains[0])}</td><td>{fmt(h.gains[1])}</td>
+        </tr>)}
+      </tbody></table>
+      <div className="bd-choices"><button onClick={replay}>{t('本局回放','View replay')}</button>
+        <button className="bd-primary" onClick={exit}>{t('再来一局','New match')}</button></div>
+    </div>:<>
+      <section className="bd-action" aria-label={t('当前行动','Current action')}>
+        <header><span>{stage>=0&&!settled && <b>{STAGES[stage]} · </b>}{actor!==null&&seatName(seats,actor,en)}</span>
+          <NextGoal game={s} en={en}/></header>
+        <p aria-live={playback?'off':'polite'} key={position}>{frameText(frame,en)}</p>
+        {settled && <RoundEnd game={s} en={en}/>}
+        {manualPrice && <form onSubmit={e=>{e.preventDefault(); submitPrice();}}>
+          <label htmlFor="box-duel-offer-input">{draft?draft.inputHint:t('输入出价金额','Make an offer')}</label>
+          <div><input id="box-duel-offer-input" type="text" inputMode="decimal" autoComplete="off"
+            value={input} aria-invalid={!!problem} placeholder="0.00" aria-label={draft?t('输入议价金额','Counter amount'):t('输入出价金额','Offer amount')}
+            onChange={e=>{setInput(e.target.value); error('');}}/>
+            <button type="submit" className="bd-primary">{draft?t('提交议价','Counter'):t('确认出价','Submit offer')}</button>
+            {draft && <button type="button" onClick={()=>{
+              const baseOffer=draft.price;
+              proceedToDecision(baseOffer);
+            }}>{t('取消','Cancel')}</button>}</div>
+          {problem && <span role="alert">{problem}</span>}
+        </form>}
+        {human && offered && <div className="bd-choices">
+          <button className="bd-primary" onClick={resolveDeal}>{s.phase==='capDecide'?t('接受议价','Take counter'):t('接受','Accept')}</button>
+          <button onClick={continueOpening}>{s.phase==='capDecide'?t('拒绝议价','Decline counter'):t('拒绝','Reject')}</button>
+          {s.phase==='decide' && <button className="bd-counter" onClick={counterChoice.action} disabled={!s.energy}>{counterChoice.name}</button>}
+        </div>}
+        {peek!==undefined && (!study || correct) && <details key={s.phase+s.round}>
+          <summary>{t('比较成交与留箱','Compare sale and hold')}</summary>
+          <PriceCheck game={s} price={peek} en={en}/>
+        </details>}
+        {study && lesson===2 && correct && <PriceCheck game={tape[drill.at].state} price={tape[drill.at].state.offer} en={en}/>}
+      </section>
+      <div className="bd-grid grid sm:grid-cols-[repeat(13,minmax(0,1fr))]">
+        {s.cases.map(c=>{
+          const allowed=human && !leave && !c.opened && !c.isPlayer && (s.phase==='select'||s.phase==='opening');
+          const shown=c.opened || settled;
+          const recent=lastMove?.type==='open' && lastMove.id===c.id;
+          const label=(en?'Case ':'箱子 ')+c.id;
+          const aria=shown?label+' · '+fmt(c.amount):c.isPlayer?label+t('，幸运箱',' reserved'):
+            (s.phase==='select'?t('选择','Reserve '):t('打开','Open '))+label;
+          return <button className={'box-duel-case'+(c.isPlayer?' is-player':'')+(c.opened?' is-opened':'')+(recent?' latest':'')}
+            disabled={!allowed} key={c.id} aria-label={aria} title={aria} onClick={()=>commit({type:s.phase==='select'?'select':'open',id:c.id})}>
+            {shown?<><small>#{c.id}</small><b>{compact(c.amount)}</b></>:
+              <>{c.isPlayer?<Star size={15}/>:<BriefcaseBusiness size={15}/>}<b>{c.id}</b></>}
+          </button>;
+        })}
       </div>
-    );
-  }
-
-  const sorted = [...cases].sort((a, b) => a.id - b.id);
-
-  return (
-    <div className="max-w-6xl mx-auto px-4 py-6">
-      <h2 className="text-2xl font-bold text-center mb-1" style={{ color: '#e9c46a' }}>{L("💼 箱子对决")}</h2>
-      <p className="text-center text-sm text-nc-text-muted mb-4">{L("第 ")}{round} / {totalRounds} {L("轮")}</p>
-
-      <div className="text-center py-2 px-4 rounded-xl mb-4 border" style={{ borderColor: 'rgba(233,196,106,0.25)', background: 'rgba(255,255,255,0.04)', minHeight: '44px' }}>
-        <span className="text-sm text-nc-text-secondary">{hint || '等待游戏开始...'}</span>
-      </div>
-
-      <div className="flex gap-4 mb-4">
-        {[0, 1].map(i => (
-          <div key={i} className="flex-1 rounded-xl p-4 border-2 transition-all" style={{ borderColor: roles[i] === 'contestant' ? '#e9c46a' : 'transparent', background: roles[i] === 'contestant' ? 'rgba(233,196,106,0.1)' : 'rgba(255,255,255,0.05)' }}>
-            <div className="font-bold text-base">{playerTypes[i] === 'ai' ? 'AI' : '玩家'} {i + 1}</div>
-            <div className="text-xs mb-2" style={{ color: '#e9c46a' }}>{roles[i] === 'contestant' ? '参赛者' : '资本家'}</div>
-            <div className="text-xs text-nc-text-muted">{L("总净收益: ")}<span style={{ color: scores[i] >= 0 ? '#2ecc71' : '#e74c3c' }}>{fmt(scores[i])}</span></div>
-          </div>
-        ))}
-      </div>
-
-      <div className="grid grid-cols-1 xl:grid-cols-[1fr_280px] gap-4 mb-4">
-        <div className="grid grid-cols-7 sm:grid-cols-[repeat(13,minmax(0,1fr))] gap-1.5 p-4 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)' }}>
-          {sorted.map(c => {
-            let cls = 'box-duel-case aspect-square flex items-center justify-center rounded-lg font-bold text-xs transition-all border-2 cursor-pointer select-none overflow-hidden text-center';
-            let style: React.CSSProperties = {};
-            if (c.opened) {
-              cls += ' is-opened opacity-85 cursor-default';
-              style = { background: 'linear-gradient(145deg, #2c3e50, #1a252f)', borderColor: '#34495e', color: '#e74c3c' };
-            } else if (c.isPlayer) {
-              cls += ' is-player cursor-default';
-              style = { background: 'linear-gradient(145deg, #2ecc71, #27ae60)', borderColor: '#27ae60', color: '#fff', fontSize: '1.3em' };
-            } else {
-              style = { background: 'linear-gradient(145deg, #e9c46a, #c8956c)', borderColor: '#f4a261', color: '#1a1a2e' };
-              if (phase !== 'select' && phase !== 'opening') { cls += ' opacity-35 cursor-not-allowed'; }
-            }
-            const available = (phase === 'select' || phase === 'opening') && !c.opened && !c.isPlayer;
-            return (
-              <button
-                key={c.id}
-                type="button"
-                className={cls}
-                style={style}
-                disabled={!available}
-                aria-label={c.opened ? `箱子 ${c.id}，已打开，金额 ${fmt(c.amount)}` : c.isPlayer ? `箱子 ${c.id}，玩家保留箱` : `选择箱子 ${c.id}`}
-                onClick={() => {
-                if (available) {
-                  if (phase === 'select') selectCase(c.id);
-                  else openCase(c.id);
-                }
-              }}
-              >
-                {c.opened ? fmt(c.amount) : c.isPlayer ? '👤' : c.id}
-              </button>
-            );
-          })}
-        </div>
-
-        <div>
-          <div className="rounded-xl p-4" style={{ background: 'rgba(255,255,255,0.04)' }}>
-            <h3 className="text-center text-sm mb-3" style={{ color: '#e9c46a' }}>{L("💰 金额面板")}</h3>
-            <div className="flex flex-col gap-0.5 max-h-[400px] overflow-y-auto">
-              {[...AMOUNTS].sort((a, b) => a - b).map(amt => {
-                const eliminated = cases.filter(c => c.opened).some(c => c.amount === amt);
-                return (
-                  <div key={amt} className="flex justify-between px-2.5 py-1 text-xs rounded" style={eliminated ? { background: 'rgba(231,76,60,0.15)', color: '#888', textDecoration: 'line-through', opacity: 0.35 } : { background: 'rgba(0,0,0,0.25)' }}>
-                    <span>{fmt(amt)}</span>
-                    <span>{eliminated ? '✕' : '•'}</span>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="mt-3 pt-3 text-xs space-y-1.5" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-              <div className="flex justify-between"><span>{L("已打开:")}</span><span style={{ color: '#e9c46a' }}>{openedCount} / 25</span></div>
-              <div className="flex justify-between"><span>{L("精神力:")}</span><span style={{ color: '#e74c3c', fontWeight: 'bold' }}>{energy} / 1</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div ref={logRef} className="rounded-xl p-3 text-xs max-h-[150px] overflow-y-auto border" style={{ background: 'rgba(0,0,0,0.25)', borderColor: 'rgba(255,255,255,0.08)' }}>
-        {logs.map((l, i) => (
-          <div key={i} className="py-1 border-b border-white/[0.04] last:border-b-0">
-            <span className="text-nc-text-muted mr-1">[{l.time}]</span>
-            <span className="text-nc-text-secondary">{l.msg}</span>
-          </div>
-        ))}
-      </div>
-
-      {modal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.88)', backdropFilter: 'blur(6px)' }}>
-          <div role="dialog" aria-modal="true" aria-labelledby="box-duel-modal-title" aria-describedby="box-duel-modal-description" className="rounded-2xl p-8 max-w-md w-[90%] text-center border-2" style={{ borderColor: '#e9c46a', background: 'linear-gradient(145deg, #12122a, #1a1a3e)', animation: 'slideIn 0.35s' }}>
-            <h2 id="box-duel-modal-title" className="text-xl font-bold mb-3" style={{ color: '#e9c46a' }}>{modal.title}</h2>
-            <p id="box-duel-modal-description" className="text-sm text-nc-text-secondary mb-3">{modal.desc}</p>
-            {modal.amount && <div className={`text-4xl font-bold my-4 ${modal.amount?.startsWith('-') ? '' : ''}`} style={{ color: modal.amount?.startsWith('-') ? '#e74c3c' : '#2ecc71' }}>{modal.amount}</div>}
-            {modal.showInput && (
-              <div className="my-4">
-                <label htmlFor="box-duel-offer-input" className="sr-only">{modal.inputPlaceholder || '输入金额'}</label>
-                <input id="box-duel-offer-input" ref={inputRef} type="number" aria-describedby={modal.inputHint ? 'box-duel-input-hint' : undefined} placeholder={modal.inputPlaceholder || '输入金额'} min={0} step={100} className="w-full p-3 text-lg text-center font-bold rounded-xl border-2 bg-black/40 text-white" style={{ borderColor: '#e9c46a' }} />
-                {modal.inputHint && <p id="box-duel-input-hint" className="text-xs text-nc-text-muted mt-2">{modal.inputHint}</p>}
-              </div>
-            )}
-            {modal.showEnergy && (
-              <div className="my-3 text-sm" style={{ color: '#aaa' }}>
-                <span className={`inline-block w-2.5 h-2.5 rounded-full mr-1.5 ${energy > 0 ? '' : 'opacity-30'}`} style={{ background: energy > 0 ? '#e74c3c' : '#555', boxShadow: energy > 0 ? '0 0 8px #e74c3c' : 'none' }}></span>
-                {L("剩余 ")}{energy} {L("点精神力\n              ")}</div>
-            )}
-            <div className="flex gap-3 justify-center mt-5 flex-wrap">
-              {modal.buttons.map((b, i) => (
-                <button key={i} onClick={b.action} disabled={b.disabled} className="px-6 py-2.5 rounded-xl text-sm font-bold transition-all disabled:opacity-40 disabled:cursor-not-allowed"
-                  style={b.cls === 'btn-accept' ? { background: '#2ecc71', color: 'white' } : b.cls === 'btn-reject' ? { background: '#e74c3c', color: 'white' } : b.cls === 'btn-negotiate' ? { background: '#f39c12', color: 'white' } : b.cls === 'btn-primary' ? { background: '#e9c46a', color: '#1a1a2e' } : { background: 'rgba(255,255,255,0.15)', color: 'white' }}
-                  onMouseEnter={e => { if (!b.disabled) (e.target as HTMLElement).style.transform = 'scale(1.05)'; }}
-                  onMouseLeave={e => { (e.target as HTMLElement).style.transform = 'scale(1)'; }}
-                >{b.text}</button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+      <Pool game={s} en={en}/>
+    </>}
+    <details className="bd-log">
+      <summary>{t('对局记录','Match log')} · {position}</summary>
+      <ol>{tape.slice(0,position+1).map((f,i)=>
+        <li key={i}>{playback?<button onClick={()=>go(i)}>{frameText(f,en)}</button>:frameText(f,en)}</li>)}</ol>
+    </details>
+    <Rules en={en}/>
+  </div>;
 }

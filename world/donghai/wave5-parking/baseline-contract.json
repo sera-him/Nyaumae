@@ -1,0 +1,45 @@
+{
+  "scope": "Standalone 3D candidate baseline only, no private sync or other owner source",
+  "formalNative": 726,
+  "existingParking": 1,
+  "globalActivePhysicalBytes": 110047438,
+  "strict112MiBActiveModelHeadroom": 7393074,
+  "newParkingMaxBytes": 1572864,
+  "newParkingMaxTriangles": 24000,
+  "newParkingMaxDraws": 70,
+  "sourceRows": 2,
+  "files": {
+    "public/local-scene/donghai/parking-observation.glb": {
+      "sha256": "6557d7dafc6d9b2e44dda77f0192f4393c06fb69f1e1f085413eebc500e157c6",
+      "bytes": 868060
+    },
+    "world/donghai/parking-observation.blend": {
+      "sha256": "9bc75de5e05a2befb458f2786e2af2978d91816d7d5a734c70bc95a4607120c0",
+      "bytes": 698434
+    },
+    "public/local-scene/donghai/targets/parking-af313bb9193a181971d0.json": {
+      "sha256": "af313bb9193a181971d0c771f88b88c987b65834e47b621d4e8daa90f8735828",
+      "bytes": 162
+    },
+    "src/game/openWorld/localScene/donghai/parking.ts": {
+      "sha256": "6f283f35f93594143fc3df538d7dba48f86de8044288860b0ee7daa6411c9455",
+      "bytes": 800
+    },
+    "src/game/openWorld/localScene/donghai/parkingTargetAuthoring.ts": {
+      "sha256": "ad268f763c290d993d01cde0411a10bcc1c1403f66a97b810e5b14e1ff1d9cc4",
+      "bytes": 347
+    },
+    "src/game/openWorld/localScene/donghai/travel.ts": {
+      "sha256": "3fbefe4d3a8544a9716bb7648b8e54f89dda81500b076ccb5ffa9a38ad3e7ac2",
+      "bytes": 2882
+    },
+    "src/game/openWorld/localScene/donghai/targetData.ts": {
+      "sha256": "4ca63e611a3756f979f2f4d00711c920e3d23dafba01ceb4fb74c40e3524da67",
+      "bytes": 6190
+    },
+    "src/game/openWorld/localScene/donghai/types.ts": {
+      "sha256": "d70c21fd67b2cb56ae0bed8a52f7b1c77098f3aed48096cadc869ea877907a82",
+      "bytes": 4033
+    }
+  }
+}

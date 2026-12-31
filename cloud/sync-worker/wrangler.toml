@@ -7,3 +7,13 @@ compatibility_date = "2026-09-01"
 [[kv_namespaces]]
 binding = "SYNC_KV"
 id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Conditional writes for conversation-state and ai-config. Legacy KV data
+# is imported on first access. See README.md for rollout and compatibility.
+[[durable_objects.bindings]]
+name = "SYNC_SNAPSHOTS"
+class_name = "SyncSnapshot"
+
+[[migrations]]
+tag = "v1-sync-snapshots"
+new_sqlite_classes = ["SyncSnapshot"]

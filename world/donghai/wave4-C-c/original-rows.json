@@ -1,0 +1,363 @@
+{
+  "sourceFile": "public/local-scene/details/world__world-city-donghai-shop.json",
+  "sha256": "a50e28c239a3215e85229a3203cf102df23c496a0192b4d22481f41d0a36729f",
+  "rows": [
+    {
+      "id": "wg2a-0022",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 陈列",
+      "name": "摞叠竹蒸笼与白汽",
+      "scene": "包子铺出餐口案板内侧，灶台前。",
+      "interaction": "查看。",
+      "source": "既有设定（小说包子铺蒸笼摞高、白汽、面粉与竹笼清香）；候选：蒸笼层数与面团盆。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_001",
+      "appearance": "竹制蒸笼直径约 35 cm，多层摞高至 1.2~1.5 m；竹圈黄褐、屉布边缘微焦；笼缝持续冒白汽，面香随热气升腾；旁置搪瓷盆装待蒸面团。",
+      "purpose": "出餐感与清晨热气的视觉核心；蒸笼摞高是包子铺最易辨认的轮廓特征。",
+      "implementation": "蒸笼可复用模块叠放；竹材纹理贴图；蒸汽粒子从笼缝向上；屉布/搪瓷盆小件配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_001.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0024",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 工具",
+      "name": "长铝夹与蒸笼边抹布",
+      "scene": "出餐口案板、蒸笼边。",
+      "interaction": "查看；工具不可取用（后厨陈设）。",
+      "source": "既有设定（小说包子铺铝夹子、老板娘手持夹子）。",
+      "canon": "既有可回溯",
+      "batch": "wg2a_batch_001",
+      "appearance": "长铝制食物夹长约 25 cm，夹口磨亮；一块旧抹布搭在笼边或案板角，布面发黄、有面渍；旁有小盆盛待装纸袋。",
+      "purpose": "补全小店后厨操作细节，让摊位不只是布景，而是有人持续忙碌的工位。",
+      "implementation": "铝夹小件模型；抹布为面片搭挂；与蒸笼模块配组摆放。",
+      "blueprint": "crate",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_001.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0179",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 杂货",
+      "name": "叠放蒸笼屉",
+      "scene": "杂货/早点铺台面，备用屉笼。",
+      "interaction": "查看。",
+      "source": "既有设定（小说竹蒸笼语境）；候选：备用屉数量与细节。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_004",
+      "appearance": "空竹屉 4~6 只摞叠，屉圈磨黄、屉布旧白；屉边沾面屑；旁置屉盖；与 0022 在用蒸笼区分，为备用空屉。",
+      "purpose": "备货备用炊具；空屉摞叠呈现店铺常备的蒸制能力。",
+      "implementation": "屉模块复用；面屑贴片；屉布面片；与蒸笼体系一致。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_004.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0025",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 早餐摊",
+      "name": "豆浆油条推车",
+      "scene": "清晨街角，紧邻包子铺或公交站一侧。",
+      "interaction": "查看；凳可坐。",
+      "source": "既有设定（小说第一章豆浆摊蒸汽、清晨市井）；候选：推车结构与油条筐。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_001",
+      "appearance": "不锈钢推车约 1.2×0.7 m，上置大保温豆浆桶（带龙头）、油条竹筐、瓷碗摞；车旁两条矮塑料凳；清晨冒热气，地面有少量油点与豆浆渍；摊主（背景 NPC）站于车后。",
+      "purpose": "对应小说开篇\"豆浆摊蒸汽\"的城市苏醒声景；清晨摊位构成居民通勤动线第一站。",
+      "implementation": "推车模块 + 桶/筐/碗小件；蒸汽粒子；早高峰时段布置，午后可撤（预留时段参数）。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_001.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0167",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 烧饼铺",
+      "name": "烧饼炉与炉盖",
+      "scene": "临街炉台，靠近门口。",
+      "interaction": "查看；炉口高温不靠近。",
+      "source": "候选（传统烧饼铺）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_004",
+      "appearance": "圆桶形烤炉约 0.8 m 高，炉口铁圈，内衬焦黑；炉盖半开，内贴饼坯；炉台置擀面杖、芝麻罐、托盘；炉壁烫痕，地面落碎屑。",
+      "purpose": "炭火烤制的小店节点；旧烤炉与芝麻托盘呈现早点铺的现场制作感。",
+      "implementation": "烤炉模块 + 盖/工具小件；焦黑烫痕贴片；碎屑；预留炭火暖色微光。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_004.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0174",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 粮油",
+      "name": "油桶与油缸",
+      "scene": "粮油店内靠墙地面。",
+      "interaction": "查看；油品不可取（占位）。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_004",
+      "appearance": "金属/塑料油桶 2~3 只，桶口配提手与小龙头；桶身候选油品标签；地面留油渍与油瓶；桶面落灰，旁置量油提子。",
+      "purpose": "粮油散售备货；油桶油渍与提子呈现散装油的称重售卖方式。",
+      "implementation": "油桶模块 + 提子小件；油渍贴片；标签贴图；与 0116 米桶配组。",
+      "blueprint": "crate",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_004.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0216",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 饭馆",
+      "name": "馄饨饺子店灶台",
+      "scene": "小店后部半开放厨房，临街可见。",
+      "interaction": "查看；不出餐交互。",
+      "source": "候选（家常小饭馆后厨）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_005",
+      "appearance": "一排汤锅/煮锅，沸水翻滚冒热气；锅边置漏勺、长筷、一摞瓷碗；案板摆包好的馄饨饺子；墙面油烟渍，台面撒薄面；暖光灯照汤锅。",
+      "purpose": "包煮一体的小饭馆后厨；汤锅热气与薄面呈现街边面食店的家常节奏。",
+      "implementation": "灶台模块 + 锅/碗/漏勺小件；油烟渍贴片；蒸汽粒子；与 0166 面馆灶台区分（包制案板）。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_005.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0166",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 面馆",
+      "name": "面馆灶台出餐口",
+      "scene": "面馆店内后部，临街可见半开放厨房。",
+      "interaction": "查看；不出餐交互。",
+      "source": "候选（常规面馆后厨）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_004",
+      "appearance": "灶台排面大锅小锅，汤锅冒热气；出餐口案板置面碗、汤勺、一摞瓷碗；墙面油烟黄渍，灶台边调料罐；蒸汽升腾，傍晚店内暖光。",
+      "purpose": "面馆后厨出餐动线；汤锅热气与油烟渍呈现街边面馆的烟火节奏。",
+      "implementation": "灶台模块 + 锅/碗/勺小件；油烟渍贴片；蒸汽粒子；暖光自发光。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_004.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0219",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 豆腐坊",
+      "name": "豆腐坊豆腐板",
+      "scene": "临街小铺案板与泡缸。",
+      "interaction": "查看；豆腐不可取。",
+      "source": "候选（传统豆腐坊）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_005",
+      "appearance": "木案上叠压豆腐板，板间码白嫩豆腐；旁置卤水碗、纱布包与压石；案面留豆渣与水迹；地面排泡豆桶；豆香氛围靠蒸汽/暖色暗示。",
+      "purpose": "豆制品现制摊位；豆腐板、压石与豆渣呈现手作豆腐坊的备货状态。",
+      "implementation": "案台模块 + 豆腐板/纱布/压石小件；豆渣水渍贴片；泡豆桶小件。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_005.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0124",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 糕点铺",
+      "name": "玻璃糕点柜",
+      "scene": "临街店铺台面，临街一面。",
+      "interaction": "查看；糕点不可取（占位）。",
+      "source": "候选（常规糕点铺）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "弧形玻璃柜内分层摆候选糕点（面包、糕点、馅饼）；柜内托盘垫纸，点心排列；柜顶标价牌；玻璃面有手指印与糖霜痕；柜边置纸袋与夹板。",
+      "purpose": "糕点新鲜陈列的暖调窗口；玻璃柜与点心是沿街最易闻到甜味的节点。",
+      "implementation": "柜模块 + 点心实例阵列；糖霜手印贴片；纸袋夹板小件；与 0022 蒸笼出餐区区分（成品柜）。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0327",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 糕点",
+      "name": "糕点铺饼盘",
+      "scene": "糕点柜台托盘。",
+      "interaction": "查看；糕点不可取。",
+      "source": "候选（传统糕点铺）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_007",
+      "appearance": "金属/搪瓷托盘分摆候选糕点，垫油纸；饼盘边缘留糖渍与碎屑；柜台置食品夹与纸袋；玻璃柜面反光。",
+      "purpose": "糕点分盘陈列；饼盘碎屑糖渍呈现现备货柜状态。",
+      "implementation": "盘模块 + 糕点实例；碎屑糖渍；与 0124 玻璃糕点柜配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_007.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0220",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 炒货",
+      "name": "干果炒货柜",
+      "scene": "杂货/炒货店柜台与墙面。",
+      "interaction": "查看；炒货不可取（占位）。",
+      "source": "候选（常规炒货店）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_005",
+      "appearance": "玻璃/木格柜分盛候选炒货（瓜子、花生、核桃、干货）；柜顶置大竹筛盛刚出锅货品；台面置秤与纸袋；柜面油亮落薄灰，标签候选品名。",
+      "purpose": "干货零食陈列；分格柜与竹筛呈现炒货店现炒现卖的备货感。",
+      "implementation": "柜模块 + 货品实例；竹筛小件；秤纸袋；标签候选。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_005.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0125",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 熟食店",
+      "name": "熟食店柜台与秤",
+      "scene": "临街店铺内侧柜台。",
+      "interaction": "查看；熟食不可取。",
+      "source": "候选（常规熟食店）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "不锈钢/玻璃柜台内摆候选熟食（卤味、腌货、豆制品）；台面置电子秤、刀剪、食品夹；柜台贴候选价目；托盘垫油纸，柜内灯光偏暖；墙面挂半成品钩子。",
+      "purpose": "熟食称重购买环节；柜台工具与暖色灯光呈现熟食铺的烟火与食欲感。",
+      "implementation": "柜台模块 + 熟食小件/秤；油纸托盘；价目牌贴图；暖光自发光。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0267",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 卤味",
+      "name": "卤味档吊挂",
+      "scene": "档口上方横轨。",
+      "interaction": "查看；卤味不可取。",
+      "source": "候选（传统卤味档）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_006",
+      "appearance": "金属轨挂候选卤味（整鸭、肉块、蛋串），酱色油亮；旁置剪刀与挂钩；档口玻璃罩挡尘；墙面留油点，地面接油盘。",
+      "purpose": "卤味现挂陈列；酱色挂货与油点呈现档口现切现卖状态。",
+      "implementation": "挂轨模块 + 卤味实例；油点贴片；接油盘；与 0217 鲜肉挂钩区分（熟食）。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_006.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0266",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 凉菜",
+      "name": "凉菜拌菜柜台",
+      "scene": "临街店铺玻璃/不锈钢柜台。",
+      "interaction": "查看；凉菜不可取。",
+      "source": "候选（街边凉菜铺）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_006",
+      "appearance": "分格托盘分盛候选凉菜（拌菜、卤豆、海带丝）；柜台后置调料盆与拌菜勺；托盘垫油纸，菜色油亮；台面留酱汁渍，玻璃反光。",
+      "purpose": "家常凉菜外带摊位；分格凉菜与酱汁渍呈现熟食铺备货状态。",
+      "implementation": "柜台模块 + 托盘/菜实例；酱汁渍贴片；与 0125 熟食柜台区分（凉拌菜）。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_006.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0330",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 早点",
+      "name": "早点铺折叠凳",
+      "scene": "店前或店内靠墙。",
+      "interaction": "查看；凳可坐。",
+      "source": "候选（早点铺常规坐具）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_007",
+      "appearance": "折叠小凳 3~4 只叠放或撑开，凳面塑料旧色、凳腿铁管锈点；凳面留汤圈；早高峰撑开、收摊叠起（预留时段参数）。",
+      "purpose": "早点铺临时座位；旧凳汤圈呈现街边早餐的拥挤坐席。",
+      "implementation": "折叠凳模块复用；汤圈锈点；时段收放占位；与 0225 豆浆摊、0268 面点铺配组。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_007.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0277",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 饭馆",
+      "name": "小饭馆堂座餐桌",
+      "scene": "店内堂食区，成排摆放。",
+      "interaction": "查看；桌凳可坐。",
+      "source": "候选（家常小饭馆）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_006",
+      "appearance": "方木桌 4~6 张，配长条凳/方凳；桌面留油痕与汤圈，筷筒插一次性筷；桌间过道窄，靠墙挂菜单牌；椅面磨亮。",
+      "purpose": "堂食用餐空间；油痕桌面与窄过道呈现家常小馆的拥挤热闹。",
+      "implementation": "桌凳模块复用；油痕汤圈贴片；筷筒小件；与 0130 外摆桌凳区分（室内堂座）。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_006.md"
+      },
+      "batch1": false
+    }
+  ]
+}

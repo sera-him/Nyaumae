@@ -1,0 +1,135 @@
+{
+  "shopsb": {
+    "wg2a-0067": [
+      "W4C_B_FruitMain"
+    ],
+    "wg2a-0177": [
+      "W4C_B_FruitScale"
+    ],
+    "wg2a-2418": [
+      "W4C_B_OldApple"
+    ],
+    "wg2a-2622": [
+      "W4C_B_DividedFruit"
+    ],
+    "wg2a-2722": [
+      "W4C_B_CrushedBoxes"
+    ],
+    "wg2a-0374": [
+      "W4C_B_CutFruit"
+    ],
+    "wg2a-0221": [
+      "W4C_B_FlowerStall"
+    ],
+    "wg2a-0068": [
+      "W4C_B_HardwareBoard"
+    ],
+    "wg2a-0121": [
+      "W4C_B_LockRack"
+    ],
+    "wg2a-0570": [
+      "W4C_B_HardwareParts"
+    ],
+    "wg2a-0524": [
+      "W4C_B_PartsShelves"
+    ],
+    "wg2a-0222": [
+      "W4C_B_KeyBench"
+    ],
+    "wg2a-2767": [
+      "W4C_B_WatchTin"
+    ],
+    "wg2a-0223": [
+      "W4C_B_ShoeBench"
+    ],
+    "wg2a-0224": [
+      "W4C_B_SewBench"
+    ],
+    "wg2a-0276": [
+      "W4C_B_BikeRepair"
+    ],
+    "wg2a-0069": [
+      "W4C_B_StationeryCase"
+    ],
+    "wg2a-0119": [
+      "W4C_B_NotebookStacks"
+    ],
+    "wg2a-2178": [
+      "W4C_B_OldErasers"
+    ],
+    "wg2a-0175": [
+      "W4C_B_StampTable"
+    ],
+    "wg2a-0122": [
+      "W4C_B_BookShelf"
+    ],
+    "wg2a-0071": [
+      "W4C_B_NewsKiosk"
+    ],
+    "wg2a-0120": [
+      "W4C_B_ToyCounter"
+    ],
+    "wg2a-0118": [
+      "W4C_B_TeaCanisters"
+    ],
+    "wg2a-0373": [
+      "W4C_B_TeaSeat"
+    ],
+    "wg2a-0130": [
+      "W4C_B_FoldingSeat"
+    ]
+  },
+  "shopsc": {
+    "wg2a-0022": [
+      "W4C_C_ActiveSteamTower"
+    ],
+    "wg2a-0024": [
+      "W4C_C_SteamTools"
+    ],
+    "wg2a-0179": [
+      "W4C_C_SpareTrays"
+    ],
+    "wg2a-0025": [
+      "W4C_C_SoyCart"
+    ],
+    "wg2a-0167": [
+      "W4C_C_FlatbreadOven"
+    ],
+    "wg2a-0174": [
+      "W4C_C_OilDrums"
+    ],
+    "wg2a-0216": [
+      "W4C_C_WontonStove"
+    ],
+    "wg2a-0166": [
+      "W4C_C_NoodleCounter"
+    ],
+    "wg2a-0219": [
+      "W4C_C_TofuPress"
+    ],
+    "wg2a-0124": [
+      "W4C_C_PastryArcCase"
+    ],
+    "wg2a-0327": [
+      "W4C_C_SeparatePastryTray"
+    ],
+    "wg2a-0220": [
+      "W4C_C_RoastedNuts"
+    ],
+    "wg2a-0125": [
+      "W4C_C_CookedFoodCase"
+    ],
+    "wg2a-0267": [
+      "W4C_C_BraisedHanging"
+    ],
+    "wg2a-0266": [
+      "W4C_C_ColdDishCase"
+    ],
+    "wg2a-0330": [
+      "W4C_C_BreakfastFoldingSeats"
+    ],
+    "wg2a-0277": [
+      "W4C_C_DiningRoom"
+    ]
+  }
+}

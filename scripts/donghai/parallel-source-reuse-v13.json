@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "aliases": [
+    {
+      "sourceId": "wg2b-1344",
+      "primaryId": "wg2b-1144",
+      "reason": "原两条候船石凳设计的场景/外观/动作/实现完全相同；同一真实石凳，单个坐起锚点。",
+      "candidateOnly": true
+    },
+    {
+      "sourceId": "wg2b-0954",
+      "primaryId": "wg2b-0802",
+      "reason": "原0802双语站名牌真实显示幸福小区汉字及拼音；0954同物实景核验，不新增第二标牌。",
+      "candidateOnly": true
+    }
+  ],
+  "sharedPhysicalAnchorGroups": [
+    {
+      "ids": [
+        "wg2b-1347",
+        "wg2b-1447"
+      ],
+      "reason": "原同文晾绳钩双出处对应同一条实际晾绳的两侧实体挂钩，两处独立检查点，不是两个晾绳模型。"
+    }
+  ]
+}

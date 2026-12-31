@@ -681,6 +681,15 @@
       1280
     ]
   },
+  "/fox-penguin.jpg": {
+    "sourceWidth": 1344,
+    "sourceHeight": 768,
+    "widths": [
+      320,
+      640,
+      960
+    ]
+  },
   "/fsiii-banner.jpg": {
     "sourceWidth": 1344,
     "sourceHeight": 708,

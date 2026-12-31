@@ -19,7 +19,7 @@ import {
   storyEditorial,
   worldConcepts,
 } from '../src/data/contentGuide.ts';
-import { NAVIGATION_GROUPS } from '../src/lib/routeManifest.ts';
+import { NAVIGATION_GROUPS, getCanonicalInfo } from '../src/lib/routeManifest.ts';
 
 const storyIds = new Set(stories.map((story) => story.id));
 const characterIds = new Set([...characters, ...extraCharacters].map((character) => character.id));
@@ -78,9 +78,14 @@ test('home page provides three complete reading routes', () => {
   }
 });
 
-test('main navigation includes every formerly omitted story entry', () => {
+test('the reading hub retains all story entries, including the formerly omitted star child', () => {
   const serialized = JSON.stringify(NAVIGATION_GROUPS);
-  assert.ok(serialized.includes('/stories/star-child'));
+  const hub = NAVIGATION_GROUPS.find(group => group.id === 'stories');
+  assert.ok(hub.items.some(item => item.to === '/stories'));
+  for (const story of stories) assert.ok(getCanonicalInfo('/stories/' + story.id), story.id);
+  assert.ok(storyIds.has('star-child'));
+  const page = readFileSync(new URL('../src/pages/StoriesPage.tsx', import.meta.url), 'utf8');
+  assert.match(page, /stories\.map\(/);
   assert.ok(!serialized.includes('六个故事世界'));
   assert.ok(!serialized.includes('五个故事世界'));
 });

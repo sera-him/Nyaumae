@@ -120,6 +120,16 @@ export default function MiiaWorld() {
             <Heart className="w-5 h-5 text-[var(--aurora-brand-cyan)]" />
             <h3 className="text-lg font-semibold text-[var(--aurora-brand-text)]">{semanticHighlight("AGI 应许之地")}</h3>
           </div>
+          <SmartImage
+            localSrc="/story-agi-pyramid.jpg"
+            alt={_en ? 'Early AGI Land pyramid illustration' : 'AGI 应许之地早期层级金字塔插画'}
+            aspectRatio="16/9"
+            containerClassName="w-full rounded-lg border border-[#00E5CC]/10 mb-4"
+            className="object-cover"
+          />
+          <p className="mb-3 text-xs text-nc-text-muted">
+            {_en ? 'Archived concept image: three-layer AGI pyramid.' : '早期概念配图：三层金字塔结构（历史图档中的文字字形以正文表述为准）。'}
+          </p>
           <p className="mb-5 text-sm leading-relaxed text-nc-text-secondary">
             {semanticHighlight("这篇作品从物质与能力保障、行为纯粹化、感知私有化，逐层抵达由私人游乐场构成的集合。完整正文统一收录在故事目录。")}
           </p>

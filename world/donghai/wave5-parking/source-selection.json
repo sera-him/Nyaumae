@@ -1,0 +1,58 @@
+[
+  {
+    "source": {
+      "id": "wg2b-0006",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "维修三轮摩托停靠点",
+      "scene": "老城区街巷空地、停车场凉棚附近（呼应既有维修师傅周济的三轮摩托）。",
+      "interaction": "可绕车查看工具；车斗内工具不可永久拿走；车辆不可驾驶。",
+      "source": "既有设定（周济三轮摩托、焊碗修物，`大人国的小女孩` 第十二章及后续）；具体停靠点布置为候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_001",
+      "appearance": "载货三轮摩托，车长约 2.6m、车斗约 1.3m×1.0m；车架旧红/深蓝色掉漆，车斗内放工具箱、焊具、铁丝捆、备用零件；车把挂毛巾，车尾绑一块挡泥板；轮胎沾泥。",
+      "purpose": "对应城市里流动的维修、补缀劳力，强化普通人谋生的生活气息；是 NPC 行为 0029 的停靠载体。",
+      "implementation": "工具箱分层（扳手、錾子、铁丝、零件盒）；车斗木板有焊渣烫痕；车身旧化按\"常使用、常擦拭\"处理，而非废弃；钥匙留在点火孔（候选细节）。",
+      "blueprint": "canopy",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_001.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0029",
+      "zone": "characters",
+      "subarea": "characters:daily-behavior",
+      "theme": "NPC 日常行为",
+      "name": "维修师傅三轮摩托旁检修行为",
+      "scene": "0006 三轮摩托停靠点旁。",
+      "interaction": "可搭话；检修动作循环（拧、比量、放置）；工具不可永久拾取。",
+      "source": "既有设定（周济维修、焊碗，`大人国的小女孩` 第十二、十七章）；行为编排为候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_001",
+      "appearance": "师傅着旧工装，蹲/站在车斗旁，手持工具检修零件，身边摊开工具箱；不时擦拭零件、比量尺寸；旁边一件待修物件（锅、水龙头、小电器）。",
+      "purpose": "流动修补劳力的劳作状态，与故事中\"焊碗、修东西\"的人物线呼应。",
+      "implementation": "动作分拆为取工具 → 加工 → 放下；身侧待修物件随时段更换；汗巾搭在车把；不出现焊接明火等危险特效（候选：火花点到为止）。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_001.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/characters__characters-daily-behavior.json",
+    "sha256": "a2167cef06e1e7f0af616c35695767ba696b9d184c3f1683180cb308b34561e6",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  }
+]

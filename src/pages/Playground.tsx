@@ -31,6 +31,7 @@ const LazyNeuralClash = lazy(() => import('@/pages/NeuralClash'));
 const LazyCatMouseGame = lazy(() => import('@/pages/CatMouseGame'));
 const LazyCityBuilder = lazy(() => import('@/pages/CityBuilderGame'));
 const LazyReachFinishGame = lazy(() => import('@/sections/ReachFinishGame'));
+const LazyFemmeLibrary = lazy(() => import('@/sections/FemmeLibrary'));
 
 /* ─── Types ─── */
 
@@ -80,6 +81,7 @@ const GAME_COMPONENTS: Record<string, React.ComponentType> = {
   'cat-mouse': LazyCatMouseGame,
   'giant-catch': LazyGiantCatch,
   'reach-finish': LazyReachFinishGame,
+  'femme-library': LazyFemmeLibrary,
 };
 
 const games: GameEntry[] = GAME_CATALOG.map((entry) => ({

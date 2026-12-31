@@ -23,13 +23,17 @@ declare global {
       abortTrial: () => void;
       trialGates: (id: string) => Array<{ x: number; y: number; z: number }>;
       dismissAchievement: () => void;
+      /** 本地场景预览（`?localScene`）的调试入口。 */
+      openLocal: (id: string) => void;
       snapshot: () => Record<string, unknown>;
     };
   }
 }
 
 export function startOpenWorld(canvas: HTMLCanvasElement, callbacks: OpenWorldCallbacks): OpenWorldGame {
-  stopOpenWorld();
+  // Dev StrictMode may immediately remount the same canvas. Never synthetically
+  // lose its context in that transient development-only remount.
+  stopOpenWorld(!import.meta.env.DEV);
   session = new OpenWorldGame(canvas, callbacks, readQuality());
   window.__gameProbe = () => session?.getProbe() ?? { x: 0, y: 0, z: 0 };
   window.__openWorldProbe = () => session?.getDebugSnapshot() ?? {};
@@ -49,14 +53,15 @@ export function startOpenWorld(canvas: HTMLCanvasElement, callbacks: OpenWorldCa
       abortTrial: () => session?.abortTrial(),
       trialGates: (id) => session?.debugTrialGates(id) ?? [],
       dismissAchievement: () => session?.dismissAchievement(),
+      openLocal: (id) => session?.openLocalEntry(id),
       snapshot: () => session?.getDebugSnapshot() ?? {},
     };
   }
   return session;
 }
 
-export function stopOpenWorld(): void {
-  session?.dispose();
+export function stopOpenWorld(loseContext=true): void {
+  session?.dispose(loseContext);
   session = null;
   delete window.__gameProbe;
   delete window.__openWorldProbe;

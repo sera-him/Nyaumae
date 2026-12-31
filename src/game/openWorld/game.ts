@@ -8,11 +8,20 @@ import { Effects } from './effects';
 import { GameLoop } from './engine';
 import { FLOW_GRACE, flowAfterAction, flowAfterIdle, flowMultiplier, type FlowAction } from './flow';
 import { Input } from './input';
+import { harborAction, harborArrival, toWorld } from './localScene/harbor';
+import { LocalSceneLayer } from './localScene/layer';
+import { createLocalSceneLoader, isLocalSceneEnabled } from './localScene/loader';
+import type { LocalSceneEntry } from './localScene/types';
+import type { DonghaiWalk } from './localScene/donghai/walk';
+import type { Place, TripListener } from './localScene/donghai/travel';
+import {loadQichaoBridge,isPendingQichaoReturn,type LocalPortPosition} from './qichaoTravel';
 import { UPGRADE_BY_ID, upgradeBlocker } from './progression';
 import { drawCommission, isWrongAnswer } from './quests';
 import { clearSave, defaultSave, loadSave, writeQuality, writeSave } from './storage';
 import { TRIAL_BY_ID, gateReached, medalForTime, trialBlocker } from './trials';
+import { clubTransition, clubView, destination, emptyClub, nearby, type ClubAction } from './boardClub';
 import { OpenWorldScene } from './world';
+import { invalidateTreeGpu, sessionGraphicsQuality, graphicsPixelRatio } from './gpuLifetime';
 import type {
   Commission,
   Difficulty,
@@ -74,6 +83,15 @@ export class OpenWorldGame {
   private notificationKey = 0;
   private targetId: string | null = null;
   private panelId: string | null = null;
+  /** Optional local scene preview; null unless `?localScene` is present. */
+  private localScene: LocalSceneLayer | null = null;
+  private tripToken = 0;
+  private tripListener?: TripListener;
+  district?: DonghaiWalk;
+  private localTargetId: string | null = null;
+  private localPanelId: string | null = null;
+  private seatedAt: string | null = null;
+  private readonly feet: THREE.Mesh[] = [];
   private mapOpen = false;
   private hasSave: boolean;
   private zone: ZoneId = 'hub';
@@ -106,6 +124,7 @@ export class OpenWorldGame {
   private flow = 0;
   private flowIdle = 0;
   private trial: TrialState | null = null;
+  private boardClub = emptyClub();
   private readonly trialRecords: Record<string, TrialRecord> = {};
   private readonly achievements = new Set<string>();
   private achievementBanner: string | null = null;
@@ -115,14 +134,20 @@ export class OpenWorldGame {
   private peakFlow = 0;
   private airSeconds = 0;
   private airClock = 0;
+  private graphicsLost=false;
+  private graphicsLosses=0;
+  private graphicsRestores=0;
+  private completeQichaoReturn?:()=>void;
 
   constructor(canvas: HTMLCanvasElement, callbacks: OpenWorldCallbacks, initialQuality: Quality) {
     this.canvas = canvas;
     this.callbacks = callbacks;
-    this.quality = initialQuality;
+    this.quality = sessionGraphicsQuality(initialQuality,isPendingQichaoReturn(window.location.search));
     this.hasSave = loadSave() !== null;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: initialQuality === 'high', preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: this.quality === 'high', preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    // 高分屏清晰度与 GPU 负载折中：像素比封顶 2（WG5-010）。
+    // resize() applies the actual high/low pixel budget before the first frame.
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.12;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -136,11 +161,31 @@ export class OpenWorldGame {
     this.world.scene.add(this.player);
 
     this.applySave(defaultSave());
-    this.setQuality(initialQuality);
+    this.applyGraphicsQuality(this.quality);
+
+    // 可选的本地场景预览：默认关闭，只有 URL 带 `?localScene` 才启用。
+    // 只往场景里加自己的实例化网格，不进 ENTITY_BY_ID、不写存档。
+    if (isLocalSceneEnabled(window.location.search)) {
+      const base = new URL('/local-scene', document.baseURI).toString();
+      const loader = createLocalSceneLoader(base, (url) => fetch(url));
+      const layer = new LocalSceneLayer({
+        harborUrl: base + '/donghai/port-legacy.glb',
+        scene: this.world.scene,
+        loader,
+        zones: Object.fromEntries(ZONES.map((zone) => [zone.id, { x: zone.x, z: zone.z, radius: zone.radius }])),
+        zoneIdAt: (x, z) => this.zoneAt(x, z),
+        isSpotClear: (x, z, margin) => this.world.isSpotClear(x, z, margin),
+      });
+      this.localScene = layer;
+      void layer.init();
+    }
+
     this.loop = new GameLoop({ update: (dt) => this.update(dt), render: () => this.render() });
     this.resize();
     window.addEventListener('resize', this.resize);
     document.addEventListener('visibilitychange', this.onVisibility);
+    this.canvas.addEventListener('webglcontextlost',this.onGraphicsLost);
+    this.canvas.addEventListener('webglcontextrestored',this.onGraphicsRestored);
     this.loop.start();
     this.emitSnapshot();
   }
@@ -175,6 +220,7 @@ export class OpenWorldGame {
       const foot = new THREE.Mesh(track(new THREE.CapsuleGeometry(0.15, 0.32, 3, 7)), darkMaterial);
       foot.position.set(side * 0.25, 0.27, 0);
       foot.castShadow = true;
+      this.feet.push(foot);
       this.player.add(foot);
       const ear = new THREE.Mesh(track(new THREE.ConeGeometry(0.16, 0.45, 5)), bodyMaterial);
       ear.position.set(side * 0.35, 2.43, 0);
@@ -203,13 +249,16 @@ export class OpenWorldGame {
   }
 
   private beginPlay(): void {
+    this.stand();
     this.phase = 'playing';
     this.mapOpen = false;
     this.panelId = null;
+    this.localPanelId = null;
     this.input.setEnabled(true);
     this.audio.unlock();
     this.audio.startMusic();
     if (!this.commission) this.nextCommission();
+    this.localScene?.forceRefresh();
     this.emitSnapshot();
   }
 
@@ -228,6 +277,7 @@ export class OpenWorldGame {
 
   returnToTitle(): void {
     this.save();
+    this.stand();
     this.phase = 'title';
     this.mapOpen = false;
     this.panelId = null;
@@ -243,11 +293,16 @@ export class OpenWorldGame {
     this.emitSnapshot();
   }
 
-  setQuality(quality: Quality): void {
+  private applyGraphicsQuality(quality: Quality): void {
     this.quality = quality;
     this.renderer.shadowMap.enabled = quality === 'high';
     this.world.setQuality(quality);
-    writeQuality(quality);
+  }
+
+  setQuality(quality: Quality): void {
+    this.applyGraphicsQuality(quality);
+    this.resize();
+    writeQuality(quality); // Only an explicit user choice persists.
     this.emitSnapshot();
   }
 
@@ -294,7 +349,7 @@ export class OpenWorldGame {
       this.audio.setProgress(this.visited.size / TOTAL_ENTITIES);
       const gained = this.addStardust(PLAY_CONFIG.visitReward);
       this.gainFlow('visit');
-      this.notify(`已点亮 ${this.visited.size} / ${TOTAL_ENTITIES}　+${gained} 星尘`);
+      this.notify(`已点亮 ${this.visited.size} / ${TOTAL_ENTITIES}\u3000+${gained} 星尘`);
       this.checkZoneComplete(entity.zone);
       this.save();
     }
@@ -307,6 +362,23 @@ export class OpenWorldGame {
     this.effects.burst(entity.x, 2.2, entity.z, zone.color, 18, 4.5);
     this.emitSnapshot();
     this.callbacks.onOpenEntity(id);
+  }
+
+  /** Remote panels are for browsing. Matches and rewards require a physical visit. */
+  actOnClub(entityId: string, action: ClubAction) {
+    if (this.disposed || this.graphicsLost || this.phase !== 'playing' || this.trial || this.panelId !== entityId ||
+        !nearby(ENTITY_BY_ID[entityId],this.player.position.x,this.player.position.z)) return false;
+    const change = clubTransition(this.boardClub, entityId, action);
+    if (!change) return false;
+    this.boardClub = change.next;
+    if (change.reward) {
+      const gained = this.addStardust(change.reward);
+      this.notify(`棋局首胜\u3000+${gained} 星尘`);
+      this.audio.sfx('win');
+    }
+    this.save();
+    this.emitSnapshot();
+    return true;
   }
 
   /** Opens an entity from the atlas; only lit-up destinations may be opened remotely. */
@@ -322,8 +394,9 @@ export class OpenWorldGame {
   }
 
   closePanel(): void {
-    if (!this.panelId) return;
+    if (!this.panelId && !this.localPanelId) return;
     this.panelId = null;
+    this.localPanelId = null;
     this.input.setEnabled(true);
     this.audio.sfx('ui');
     this.emitSnapshot();
@@ -364,16 +437,19 @@ export class OpenWorldGame {
     let dz = zone.z - entity.z;
     const length = Math.hypot(dx, dz);
     if (length < 0.01) { dx = 0; dz = 1; } else { dx /= length; dz /= length; }
-    const reach = entity.radius + 2.6;
+    this.stand();
+    const reach = entity.radius + WORLD_CONFIG.interactionRange - 0.5;
     this.player.position.set(entity.x + dx * reach, PHYSICS_CONFIG.groundY, entity.z + dz * reach);
     this.velocityY = 0;
     this.onGround = true;
     this.yaw = Math.atan2(this.player.position.x - entity.x, this.player.position.z - entity.z);
     this.mapOpen = false;
     this.panelId = null;
+    this.localPanelId = null;
     this.input.setEnabled(true);
     this.audio.sfx('dash');
     this.effects.burst(this.player.position.x, 1.4, this.player.position.z, zone.color, 14, 4);
+    this.localScene?.forceRefresh();
     this.save();
     this.emitSnapshot();
     return true;
@@ -382,6 +458,7 @@ export class OpenWorldGame {
   travelToZone(zoneId: ZoneId): void {
     const zone = ZONE_BY_ID[zoneId];
     if (!zone || this.phase !== 'playing') return;
+    this.stand();
     if (zoneId === 'hub') {
       this.player.position.set(0, PHYSICS_CONFIG.groundY, 15);
       this.yaw = 0;
@@ -394,8 +471,10 @@ export class OpenWorldGame {
     this.onGround = true;
     this.mapOpen = false;
     this.panelId = null;
+    this.localPanelId = null;
     this.input.setEnabled(true);
     this.audio.sfx('dash');
+    this.localScene?.forceRefresh();
     this.emitSnapshot();
   }
 
@@ -453,7 +532,7 @@ export class OpenWorldGame {
     if (this.difficulty !== 'hard') return;
     const lost = Math.min(this.stardust, amount);
     this.stardust -= lost;
-    if (lost > 0) this.notify(`${reason}　−${lost} 星尘`);
+    if (lost > 0) this.notify(`${reason}\u3000−${lost} 星尘`);
   }
 
   private nextCommission(): void {
@@ -475,11 +554,14 @@ export class OpenWorldGame {
       this.solved += 1;
       this.bestStreak = Math.max(this.bestStreak, this.streak);
       this.audio.sfx('win');
-      this.notify(`委托完成　+${gained} 星尘${this.streak > 1 ? `　连击 ×${this.streak}` : ''}`);
+      this.notify(`委托完成\u3000+${gained} 星尘${this.streak > 1 ? `\u3000连击 ×${this.streak}` : ''}`);
       this.recentTargets.add(commission.targetId);
       this.nextCommission();
       return;
     }
+    // An invited visit has its own objective. It can satisfy a commission but cannot break its streak.
+    const invite = this.boardClub.active;
+    if (invite && (entityId === invite.host || entityId === destination(invite))) return;
     if (!isWrongAnswer(commission, entity)) return;
     if (this.difficulty !== 'relaxed') this.streak = 0;
     this.penalize(PLAY_CONFIG.hardPenalty, '认错了目标');
@@ -497,7 +579,7 @@ export class OpenWorldGame {
     this.gainFlow('zone');
     const zone = ZONE_BY_ID[zoneId];
     this.audio.sfx('sync');
-    this.notify(`「${zone.label.zh}」全部点亮　+${gained} 星尘`);
+    this.notify(`「${zone.label.zh}」全部点亮\u3000+${gained} 星尘`);
     this.effects.pulse(zone.x, 0.7, zone.z, zone.color);
   }
 
@@ -505,6 +587,12 @@ export class OpenWorldGame {
 
   private update(dt: number): void {
     if (this.disposed) return;
+    if (this.tripListener) {
+      this.district?.update(dt, this.quality === 'low', this.audio.muted);
+      return;
+    }
+    // Reading a panel suspends the simulation as well as the scene behind it.
+    if (this.panelId || this.localPanelId) return;
     this.time += dt;
 
     if (this.phase === 'title') {
@@ -548,7 +636,7 @@ export class OpenWorldGame {
       }
     }
 
-    if (!this.panelId) {
+    if (!this.panelId && !this.localPanelId) {
       const look = this.input.consumeLook();
       this.yaw += look.yaw;
       this.pitch = THREE.MathUtils.clamp(this.pitch + look.pitch, 0.2, 1.05);
@@ -559,10 +647,14 @@ export class OpenWorldGame {
       );
       if (this.input.consumeAction('ShiftLeft') || this.input.consumeAction('ShiftRight')) this.dash();
       if (this.input.consumeAction(SCAN_KEY)) this.triggerScan();
-      if (this.input.consumeAction('KeyE')) this.interact();
+      if (this.input.consumeAction('KeyE')) {
+        this.interact();
+        if (this.panelId || this.localPanelId) return;
+      }
       if (this.input.consumeAction('KeyX')) this.abortTrial();
       this.updatePlayer(dt);
       this.updateInteraction();
+      this.updateLocalScene(dt);
       this.updateShards();
       this.updateMeteor(dt);
       this.updateTrial(dt);
@@ -589,7 +681,7 @@ export class OpenWorldGame {
 
   /** Highest surface the visitor can stand on at a spot, given their height. */
   private surfaceAt(x: number, z: number, y: number): number {
-    let surface: number = PHYSICS_CONFIG.groundY;
+    let surface: number = PHYSICS_CONFIG.groundY + (this.localScene?.deckHeight(x, z) ?? 0);
     for (const platform of PLATFORMS) {
       if (Math.hypot(x - platform.x, z - platform.z) > platform.radius) continue;
       const top = PHYSICS_CONFIG.groundY + platform.height;
@@ -604,6 +696,10 @@ export class OpenWorldGame {
     const length = Math.hypot(moveX, moveZ);
     if (length > 1) { moveX /= length; moveZ /= length; }
     const moving = Math.abs(moveX) + Math.abs(moveZ) > 0.02;
+    if (this.seatedAt) {
+      if (moving || this.dashTimer > 0 || this.input.consumeAction(JUMP_KEY)) this.stand();
+      else return;
+    }
     const dashing = this.dashTimer > 0;
     const speed = WORLD_CONFIG.playerSpeed * (dashing ? WORLD_CONFIG.dashMultiplier : 1);
     const sin = Math.sin(this.yaw);
@@ -630,6 +726,17 @@ export class OpenWorldGame {
           nextZ = collider.z + dz / distance * minimum;
         }
       }
+    }
+
+    // Keep the shoreline walkable. A model streaming in around the player must not trap them.
+    if (this.localScene?.waterAt(nextX, nextZ) && !this.localScene.waterAt(this.player.position.x, this.player.position.z)) {
+      if (this.localScene.waterAt(nextX, this.player.position.z)) nextX = this.player.position.x;
+      if (this.localScene.waterAt(nextX, nextZ)) nextZ = this.player.position.z;
+    }
+    if (this.localScene && this.player.position.y < 2.6 && this.localScene.blocked(nextX, nextZ, PLAYER_RADIUS)) {
+      if (!this.localScene.blocked(nextX, this.player.position.z, PLAYER_RADIUS)) nextZ = this.player.position.z;
+      else if (!this.localScene.blocked(this.player.position.x, nextZ, PLAYER_RADIUS)) nextX = this.player.position.x;
+      else { nextX = this.player.position.x; nextZ = this.player.position.z; }
     }
 
     /* vertical */
@@ -698,6 +805,11 @@ export class OpenWorldGame {
     }
   }
 
+  private atHarbor() {
+    const { x, z } = this.player.position;
+    return x > ZONE_BY_ID.world.x + 30 && x < ZONE_BY_ID.world.x + 54 && Math.abs(z - ZONE_BY_ID.world.z) <= 17;
+  }
+
   private zoneAt(x: number, z: number): ZoneId {
     for (const zone of ZONES) {
       if (zone.id === 'hub') continue;
@@ -727,7 +839,158 @@ export class OpenWorldGame {
   }
 
   private interact(): void {
-    if (this.targetId) this.openEntity(this.targetId);
+    if (this.targetId) { this.openEntity(this.targetId); return; }
+    if (this.localTargetId) this.openLocalEntry(this.localTargetId);
+  }
+
+  /* ── local scene preview (optional, `?localScene`) ── */
+
+  /** A first-person visit can start at the title without starting or overwriting a save. */
+  async visitDonghai(place: Place, report: TripListener, resume?:LocalPortPosition) {
+    if (this.disposed || this.graphicsLost || this.trial || this.panelId || this.localPanelId || this.mapOpen || this.phase === 'paused') return;
+    if (this.district) return this.district.visit(place);
+    const token = ++this.tripToken;
+    this.tripListener = report;
+    // The atlas is hidden for the entire local visit. Release only its GPU 
+    // allocations now; CPU meshes, textures, progress and transforms remain 
+    // intact and Three uploads them again when the atlas is shown.
+    invalidateTreeGpu(this.world.scene);
+    this.flushDistrictGraphics();
+    this.input.setEnabled(false);
+    this.callbacks.onLabels([]);
+    try {
+      const { DonghaiWalk } = await import('./localScene/donghai/walk');
+      if (this.disposed || token !== this.tripToken) return;
+      this.district = new DonghaiWalk(this.input, report, () => this.leaveDonghai(), () => this.audio.sfx('ui'),
+        place, this.quality === 'low', this.audio.muted, state=>this.departQichao(state), resume,this.flushDistrictGraphics);
+    } catch (err) {
+      if (token !== this.tripToken) return;
+      this.leaveDonghai();
+      throw err;
+    }
+  }
+
+  /** Save the atlas only if actually playing; title visits never overwrite it. */
+  private async departQichao(position:LocalPortPosition):Promise<boolean>{
+    const district=this.district;
+    if(!district||this.disposed||(this.phase!=='playing'&&this.phase!=='title'))return false;
+    try{
+      const bridge=await loadQichaoBridge();
+      if(this.district!==district||this.disposed||(this.phase!=='playing'&&this.phase!=='title'))return false;
+      const atlasPhase=this.phase;
+      if(atlasPhase==='playing'&&!this.save())return false;
+      return bridge.beginQichao({...position,atlasPhase,atlasCandidateScenes:new URLSearchParams(window.location.search).has('localScene')},undefined,undefined,undefined,()=>{this.dispose(false);return new Promise<void>(resolve=>window.setTimeout(resolve,200));});
+    }catch{return false;}
+  }
+
+  /** Consume a validated same-tab return only after the original port is loaded. */
+  async resumeFromQichao(report:TripListener){
+    const url=new URL(window.location.href);
+    if(url.searchParams.get('returnFrom')!=='qichao')return;
+    const bridge=await loadQichaoBridge();
+    if(this.disposed)return;
+    const origin=bridge.peekDonghaiReturn();
+    const clearFlag=()=>{const current=new URL(window.location.href);current.searchParams.delete('returnFrom');window.history.replaceState(null,'',current)};
+    if(!origin){clearFlag();return;}
+    if(origin.atlasPhase==='playing'&&loadSave())this.continueSaved();
+    let consumed=false;
+    await this.visitDonghai('port',state=>{
+      report(state);
+      // A decoded scene is not a successful GPU frame. Do not consume the
+      // once-only return origin until the port actually renders.
+      if(!consumed&&state?.place==='port'&&!state.loading&&!state.failed){
+        this.completeQichaoReturn=()=>{if(consumed)return;consumed=true;bridge.consumeDonghaiReturn();clearFlag();};
+      }
+    },origin);
+  }
+
+  leaveDonghai() {
+    this.completeQichaoReturn=undefined;
+    this.tripToken++;
+    const report = this.tripListener;
+    this.tripListener = undefined;
+    this.district?.dispose();
+    this.district = undefined;
+    this.input.setEnabled(true);
+    this.input.resetAll();
+    report?.(null);
+  }
+
+  /** Streams the chunks near the visitor and refreshes the nearest preview entry. */
+  private updateLocalScene(dt: number): void {
+    if (!this.localScene) return;
+    this.localScene.update(this.player.position.x, this.player.position.z, dt);
+    const entry = this.localScene.getTarget();
+    const id = entry ? entry.id : null;
+    if (id === this.localTargetId) return;
+    this.localTargetId = id;
+    this.emitSnapshot();
+  }
+
+  /**
+   * Opens a candidate detail from the local preview.
+   * Deliberately does not light anything up, grant stardust or touch the save:
+   * these entries are candidates and never enter the main world.
+   */
+  openLocalEntry(id: string): void {
+    if (!this.localScene || this.phase !== 'playing') return;
+    const entry: LocalSceneEntry | null = this.localScene.getTarget();
+    if (!entry || entry.id !== id) return;
+    this.localPanelId = id;
+    this.mapOpen = false;
+    this.input.setEnabled(false);
+    this.audio.sfx('ui');
+    this.emitSnapshot();
+    this.callbacks.onOpenLocalScene?.(entry);
+  }
+
+  private stand() {
+    if (!this.seatedAt) return;
+    this.seatedAt = null;
+    for (const foot of this.feet) {
+      foot.rotation.x = 0;
+      foot.position.set(foot.position.x, 0.27, 0);
+    }
+    this.playerBody.rotation.x = 0;
+    this.player.position.y = PHYSICS_CONFIG.groundY;
+  }
+
+  visitHarbor() {
+    if (!this.localScene || this.phase !== 'playing' || this.trial || this.panelId || this.localPanelId) return;
+    this.stand();
+    const spot = harborArrival(ZONE_BY_ID.world);
+    this.player.position.set(spot.x, PHYSICS_CONFIG.groundY, spot.z);
+    this.velocityY = this.dashTimer = 0;
+    this.onGround = true;
+    this.yaw = spot.yaw;
+    this.mapOpen = false;
+    this.localScene.forceRefresh();
+    this.updateInteraction();
+    this.updateLocalScene(0);
+    this.emitSnapshot();
+  }
+
+  useHarborItem(id: string) {
+    const layer = this.localScene;
+    const item = layer?.getTargetItem();
+    if (!layer || !item || id !== item.entry.id || this.localPanelId !== id) return;
+    if (harborAction(id) === 'sit') {
+      if (this.seatedAt) this.stand();
+      else {
+        const p = toWorld(item, 0, 0.12);
+        this.seatedAt = id;
+        this.dashTimer = this.velocityY = 0;
+        this.onGround = true;
+        this.player.position.set(p.x, PHYSICS_CONFIG.groundY + 0.47, p.z);
+        this.player.rotation.y = item.yaw + Math.PI;
+        this.playerBody.rotation.x = 0.11;
+        for (const foot of this.feet) {
+          foot.rotation.x = -1.08;
+          foot.position.set(foot.position.x, 0.23, -0.5);
+        }
+      }
+    } else layer.toggle(id);
+    this.emitSnapshot();
   }
 
   private dash(): void {
@@ -754,7 +1017,7 @@ export class OpenWorldGame {
       this.gainFlow('shard');
       this.audio.sfx('pickup');
       this.effects.burst(shard.x, shard.y, shard.z, 0xffd27d, 10, 3.4);
-      if (!collected) this.notify(`星屑 ${this.shards.size} / ${TOTAL_SHARDS}　+${gained} 星尘`);
+      if (!collected) this.notify(`星屑 ${this.shards.size} / ${TOTAL_SHARDS}\u3000+${gained} 星尘`);
       collected = true;
     }
     if (collected) {
@@ -812,7 +1075,7 @@ export class OpenWorldGame {
       this.audio.sfx('win');
       this.effects.burst(meteor.x, 1.6, meteor.z, 0xffb347, 26, 6);
       this.effects.pulse(meteor.x, 0.7, meteor.z, 0xffb347);
-      this.notify(`捕获流星　+${gained} 星尘`);
+      this.notify(`捕获流星\u3000+${gained} 星尘`);
       this.clearMeteor();
       this.save();
       this.emitSnapshot();
@@ -908,7 +1171,7 @@ export class OpenWorldGame {
     this.audio.sfx(medal === 'none' ? 'lose' : 'win');
     this.effects.pulse(this.player.position.x, 0.7, this.player.position.z, 0xffd27d);
     const label = medal === 'gold' ? '金牌' : medal === 'silver' ? '银牌' : medal === 'bronze' ? '铜牌' : '完赛';
-    this.notify(`${course.name.zh}　${label}　${seconds.toFixed(1)}s${gained > 0 ? `　+${gained} 星尘` : ''}${previous && improved ? '　新纪录' : ''}`);
+    this.notify(`${course.name.zh}\u3000${label}\u3000${seconds.toFixed(1)}s${gained > 0 ? `\u3000+${gained} 星尘` : ''}${previous && improved ? '\u3000新纪录' : ''}`);
     this.checkAchievements();
     this.save();
     this.emitSnapshot();
@@ -944,7 +1207,7 @@ export class OpenWorldGame {
       const gained = Math.max(1, Math.round(item.reward * PLAY_CONFIG.difficultyScale[this.difficulty]));
       this.stardust += gained;
       this.achievementBanner = item.id;
-      this.notify(`成就「${item.name.zh}」　+${gained} 星尘`);
+      this.notify(`成就「${item.name.zh}」\u3000+${gained} 星尘`);
     }
     this.audio.sfx('win');
     this.save();
@@ -956,7 +1219,8 @@ export class OpenWorldGame {
   }
 
   private handleClick(clientX: number, clientY: number): void {
-    if (this.phase !== 'playing' || this.panelId || this.mapOpen) return;
+    if (this.tripListener) return;
+    if (this.phase !== 'playing' || this.panelId || this.localPanelId || this.mapOpen) return;
     const picked = this.pick(clientX, clientY);
     if (picked) this.openEntity(picked);
   }
@@ -1044,6 +1308,7 @@ export class OpenWorldGame {
     this.flowIdle = 0;
     for (const key of Object.keys(this.trialRecords)) delete this.trialRecords[key];
     Object.assign(this.trialRecords, save.trialRecords);
+    this.boardClub = save.boardClub;
     this.achievements.clear();
     for (const id of save.achievements) this.achievements.add(id);
     this.achievementBanner = null;
@@ -1051,8 +1316,9 @@ export class OpenWorldGame {
     this.world.setTrialCourse(null);
   }
 
-  private save(): void {
+  private save(): boolean {
     const data: SaveData = {
+      boardClub: this.boardClub,
       version: 5,
       playerX: this.player.position.x,
       playerZ: this.player.position.z,
@@ -1076,7 +1342,9 @@ export class OpenWorldGame {
       trialRecords: { ...this.trialRecords },
       achievements: [...this.achievements],
     };
-    if (writeSave(data)) this.hasSave = true;
+    const saved=writeSave(data);
+    if(saved)this.hasSave=true;
+    return saved;
   }
 
   private notify(text: string): void {
@@ -1122,9 +1390,12 @@ export class OpenWorldGame {
       muted: this.audio.muted,
       quality: this.quality,
       mapOpen: this.mapOpen,
+      mapVisited: this.mapOpen ? [...this.visited] : null,
       hasSave: this.hasSave,
       panelId: this.panelId,
       zones,
+      boardClub: clubView(this.boardClub, this.panelId, this.player.position.x, this.player.position.z, this.yaw,
+        this.boardClub.active ? this.warpCost(destination(this.boardClub.active)) : 0),
       notification: this.notification,
       notificationKey: this.notificationKey,
       elapsed: this.elapsed,
@@ -1153,6 +1424,17 @@ export class OpenWorldGame {
       achievements: [...this.achievements],
       stats: this.buildStats(),
       achievementBanner: this.achievementBanner,
+      localScene: this.localScene ? {
+        enabled: true,
+        targetId: this.localTargetId,
+        targetName: this.localScene.getTarget()?.name ?? null,
+        targetCanon: this.localScene.getTarget()?.canon ?? null,
+        panelId: this.localPanelId,
+        seated: !!this.seatedAt,
+        switchedOn: this.localScene.isOn(this.localTargetId ?? ''),
+        atHarbor: this.atHarbor(),
+        stats: this.localScene.stats(),
+      } : null,
     };
   }
 
@@ -1200,15 +1482,56 @@ export class OpenWorldGame {
     this.callbacks.onLabels(labels);
   }
 
+  private readonly flushDistrictGraphics=()=>{
+    const gl=this.renderer.getContext();
+    if(this.graphicsLost||gl.isContextLost())return;
+    // One synchronous barrier per district transition, never in the frame loop:
+    // discard old-scene render-list references and complete queued GPU deletes.
+    this.renderer.setRenderTarget(null);
+    this.renderer.renderLists.dispose();
+    this.renderer.resetState();
+    gl.finish();
+  };
+  private readonly onGraphicsLost=(event:Event)=>{
+    event.preventDefault();
+    if(this.disposed||this.graphicsLost)return;
+    this.graphicsLost=true;this.graphicsLosses++;
+    this.loop.stop();this.input.resetAll();
+    // Three's restore handler replaces its cache but old resource listeners may
+    // still reference the prior GPU generation. Detach those while lost.
+    this.renderer.renderLists.dispose();
+    invalidateTreeGpu(this.world.scene);
+    this.district?.invalidateGpu();
+    this.district?.pauseForGraphics();
+    this.notify('图形上下文暂时丢失，正在等待恢复；进度保留。');
+    this.emitSnapshot();
+  };
+  private readonly onGraphicsRestored=()=>{
+    if(this.disposed||!this.graphicsLost)return;
+    this.graphicsLost=false;this.graphicsRestores++;
+    // Restore in-session at low quality after an actual driver reset; keep
+    // the user's stored preference, atlas progress and current street.
+    this.applyGraphicsQuality('low');
+    this.renderer.resetState();this.resize();this.district?.resumeGraphics();
+    this.notify('图形已恢复，暂用低负载画质；已保留进度。');
+    this.emitSnapshot();this.loop.start();
+  };
   private render(): void {
-    if (this.disposed) return;
+    if (this.disposed || this.graphicsLost || this.renderer.getContext().isContextLost() || this.panelId || this.localPanelId) return;
+    if (this.tripListener) {
+      const rendered=this.district?.render(this.renderer);
+      if(rendered&&this.completeQichaoReturn&&this.district?.debug().place==='port'&&!this.renderer.getContext().isContextLost()){
+        const complete=this.completeQichaoReturn;this.completeQichaoReturn=undefined;complete();
+      }
+      return;
+    }
     if (this.phase === 'title') {
       const orbit = this.time * 0.05;
       this.camera.position.set(Math.sin(orbit) * 52, 24, Math.cos(orbit) * 52);
       this.camera.lookAt(0, 4.5, 0);
     } else {
       const horizontal = Math.cos(this.pitch) * this.cameraDistance;
-      const yaw = this.panelId ? this.yaw + this.time * 0.05 : this.yaw;
+      const yaw = this.yaw;
       this.camera.position.set(
         this.player.position.x + Math.sin(yaw) * horizontal,
         this.player.position.y + 1.3 + Math.sin(this.pitch) * this.cameraDistance,
@@ -1227,11 +1550,15 @@ export class OpenWorldGame {
     this.camera.aspect = width / Math.max(1, height);
     this.camera.updateProjectionMatrix();
     this.world.setViewport(width, height);
+    if(this.graphicsLost||this.renderer.getContext().isContextLost())return;
+    const ratio=graphicsPixelRatio(this.quality,width,height,window.devicePixelRatio||1);
+    if(Math.abs(this.renderer.getPixelRatio()-ratio)>1e-6)this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(width, height, false);
   };
 
   private readonly onVisibility = (): void => {
-    if (document.hidden && this.phase === 'playing' && !this.panelId) this.pause();
+    if (this.tripListener) return;
+    if (document.hidden && this.phase === 'playing' && !this.panelId && !this.localPanelId) this.pause();
   };
 
   /* ── debug / probes ── */
@@ -1242,6 +1569,9 @@ export class OpenWorldGame {
 
   getDebugSnapshot(): Record<string, unknown> {
     return {
+      boardClub: this.boardClub,
+      district: this.district?.debug() ?? null,
+      graphics: { quality:this.quality,pixelRatio:this.renderer.getPixelRatio(),drawPixels:this.canvas.width*this.canvas.height,calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles, ...this.renderer.info.memory,programs:this.renderer.info.programs?.length??0,contextLost:this.graphicsLost||this.renderer.getContext().isContextLost(),losses:this.graphicsLosses,restores:this.graphicsRestores },
       phase: this.phase,
       zone: this.zone,
       targetId: this.targetId,
@@ -1268,6 +1598,9 @@ export class OpenWorldGame {
       meteors: this.meteors,
       peakHeight: this.peakHeight,
       peakFlow: this.peakFlow,
+      localScene: this.localScene
+        ? { ...this.localScene.stats(), ...this.localScene.debugState(), seated: !!this.seatedAt, activeIds: this.localScene.activeIds(), targetHeight: this.localScene.targetHeight() }
+        : null,
       ...this.getProbe(),
     };
   }
@@ -1278,9 +1611,11 @@ export class OpenWorldGame {
 
   /** Test hook: puts the visitor somewhere and settles them on the ground. */
   debugPlace(x: number, y: number, z: number): void {
+    this.stand();
     this.player.position.set(x, y, z);
     this.velocityY = 0;
     this.onGround = false;
+    this.localScene?.forceRefresh();
   }
 
   debugGrant(stardust: number): void {
@@ -1294,17 +1629,30 @@ export class OpenWorldGame {
     return course ? course.gates.map((gate) => ({ x: gate.x, y: gate.y, z: gate.z })) : [];
   }
 
-  dispose(): void {
+  dispose(loseContext=true): void {
     if (this.disposed) return;
     this.disposed = true;
     this.loop.stop();
+    this.tripListener = undefined;
+    this.district?.dispose();
+    this.district = undefined;
+    this.canvas.removeEventListener('webglcontextlost',this.onGraphicsLost);
+    this.canvas.removeEventListener('webglcontextrestored',this.onGraphicsRestored);
     window.removeEventListener('resize', this.resize);
     document.removeEventListener('visibilitychange', this.onVisibility);
     this.input.dispose();
     this.audio.dispose();
     this.effects.dispose();
     for (const resource of this.playerResources) resource.dispose();
+    this.localScene?.dispose();
+    this.localScene = null;
     this.world.dispose();
+    // Normal site exit still releases the renderer and forces loss. A native
+    // same-tab transport is a document transition: explicitly release the
+    // resources, without a synthetic context-loss event that Chromium may
+    // rate-limit when the next renderer starts immediately.
+    try{if(!this.renderer.getContext().isContextLost()){this.renderer.setRenderTarget(null);this.renderer.getContext().finish();}}catch{ /* The context may disappear during disposal. */ }
     this.renderer.dispose();
+    if(loseContext&&!this.renderer.getContext().isContextLost())this.renderer.forceContextLoss();
   }
 }

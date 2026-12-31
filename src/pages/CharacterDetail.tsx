@@ -2,12 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import { L } from '@/lib/translations/manual';
 
 import { useParams, Link, useLocation } from 'react-router';
-import { characters, type Character } from '@/data/characters';
+import { characters, zeroChar, type Character } from '@/data/characters';
 import { extraCharacters } from '@/data/extraCharacters';
+import { zeroCharEn } from '@/data/characters.en';
+import { extraCharactersEn } from '@/data/extraCharacters.en';
 import { characterRelations, relationLabels, relationColors } from '@/data/relationships';
 import { stories } from '@/data/stories';
 import { getStoryCover } from '@/data/storyCovers';
 import { getCharacterImageLocal, getCharacterImageSetLocal, getCharacterVideoSetLocal } from '@/data/characterImages';
+import { getCharacterLegacyImages } from '@/data/characterLegacyImages';
 import SmartImage from '@/components/SmartImage';
 import RotatingImage from '@/components/RotatingImage';
 import { semanticHighlight } from '@/lib/semanticHighlight';
@@ -35,8 +38,9 @@ function isDeepArchiveUrl(id: string | undefined, search: string, hash: string):
 export default function CharacterDetail() {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
-  const all = [...characters, ...extraCharacters] as (Character | typeof extraCharacters[0])[];
-  const char = all.find((c) => c.id === id);
+  const all = [...characters, zeroChar, ...extraCharacters] as (Character | typeof extraCharacters[0])[];
+  const supplementaryZero = id === 'extra-zero' || id === 'extra:zero';
+  const char = supplementaryZero ? (getLocale() === 'en' ? extraCharactersEn : extraCharacters).find(c => c.id === 'zero') : id === 'zero' && getLocale() === 'en' ? zeroCharEn : all.find(c => c.id === id);
   const archiveUrl = isDeepArchiveUrl(id, location.search, location.hash);
   const [showArchive, setShowArchive] = useState(() => {
     if (typeof window === 'undefined') return false;
@@ -119,13 +123,14 @@ export default function CharacterDetail() {
   const mainChar = isMain ? (char as Character) : null;
   const localSrc = getCharacterImageLocal(char.id);
   const localImages = getCharacterImageSetLocal(char.id);
+  const legacyImages = getCharacterLegacyImages(char.id);
   const localVideos = getCharacterVideoSetLocal(char.id);
 
   const related = characterRelations.filter((r) => r.from === id || r.to === id);
   const isEn = getLocale() === 'en';
-  const editorial = isEn ? undefined : characterEditorial[char.id];
-  const charStories = stories.filter((story) => storyEditorial[story.id]?.characterIds.includes(char.id));
-  const additionalAppearances = isEn ? [] : (additionalCharacterAppearances[char.id] ?? []);
+  const editorial = isEn || supplementaryZero ? undefined : characterEditorial[char.id];
+  const charStories = supplementaryZero ? [] : stories.filter((story) => storyEditorial[story.id]?.characterIds.includes(char.id));
+  const additionalAppearances = isEn || supplementaryZero ? [] : (additionalCharacterAppearances[char.id] ?? []);
 
   // 当前语言范围下实际展示的词频数据（云图 / 明细 / 汇总数字 / 文档篇数解析器）
   const activeFrequency = freqSource === 'en'
@@ -200,11 +205,11 @@ export default function CharacterDetail() {
           </div>
           <div className="flex-1 min-w-0">
             <h1 className="text-3xl font-bold text-nc-text mb-1">
-              {semanticHighlight(char.name)}
+              {semanticHighlight(char.name)}{char.id === 'zero' && (supplementaryZero ? (isEn ? ' (supplementary archive)' : '（补充档案）') : (isEn ? ' (main archive)' : '（主档案）'))}
               {mainChar?.pinyin && (
                 <span className="text-lg font-normal text-nc-text-muted ml-2">{mainChar.pinyin}</span>
               )}
-            </h1>
+            </h1>{char.id === 'zero' && <Link className="text-sm text-nc-cyan" to={supplementaryZero ? '/characters/zero' : '/characters/extra-zero'}>{isEn ? (supplementaryZero ? 'Open main archive' : 'Open supplementary archive') : (supplementaryZero ? '打开主档案' : '打开补充档案')}</Link>}
             {(mainChar?.title || char.alias) && (
               <p className="text-sm text-nc-text-muted mb-3">
                 {[mainChar?.title, char.alias && char.alias !== char.name ? char.alias : null].filter(Boolean).join(' · ')}
@@ -390,6 +395,29 @@ export default function CharacterDetail() {
                   className="object-cover w-full h-full"
                 />
               </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {legacyImages.length > 0 && (
+        <section className="char-section" data-legacy-gallery={char.id}>
+          <h2 className="char-section-title">
+            <Images className="w-5 h-5 text-nc-violet" /> {isEn ? 'Early concepts & thematic art' : '早期设定与主题插画'}
+          </h2>
+          <p className="text-sm text-nc-text-muted mb-4">
+            {isEn
+              ? 'Archived early generations tied to character traits. They do not replace the default portrait.'
+              : '以下早期生成图与角色设定特征对应，仅作历史设定参考，不替换当前默认头像与立绘。'}
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {legacyImages.map((item) => (
+              <figure key={item.src} className="m-0 rounded-xl overflow-hidden border border-white/10 bg-black/20">
+                <a href={item.src} target="_blank" rel="noreferrer">
+                  <img src={item.src} alt={isEn ? item.captionEn : item.captionZh} loading="lazy" className="w-full h-72 object-contain" />
+                </a>
+                <figcaption className="p-3 text-xs text-nc-text-muted leading-relaxed">{isEn ? item.captionEn : item.captionZh}</figcaption>
+              </figure>
             ))}
           </div>
         </section>

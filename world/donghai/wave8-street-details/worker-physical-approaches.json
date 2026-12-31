@@ -1,0 +1,841 @@
+{
+  "exactCombinedSHA": "01fd2626ac7cca0dd677cd48e2e6cadaf7f4500b95dfd0fec26e32ce6d1a6fb2",
+  "routeCount": 20,
+  "physicalNewLegSamples": 10061,
+  "results": [
+    {
+      "id": "wg2a-0109",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -6.65,
+          2.09
+        ],
+        [
+          -6.65,
+          1.94
+        ]
+      ],
+      "count": 539,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0154",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          5.8
+        ],
+        [
+          4.25,
+          5.8
+        ],
+        [
+          5.13,
+          5.8
+        ],
+        [
+          5.13,
+          7.87
+        ],
+        [
+          5.06,
+          7.87
+        ]
+      ],
+      "count": 645,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "W26S_Paving_0002_1/W26S_Paving_0002"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0155",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          -8.8
+        ],
+        [
+          -4.2,
+          -8.8
+        ],
+        [
+          -4.2,
+          -9.41
+        ]
+      ],
+      "count": 216,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "W26S_CurbRamp_0164_2/W26S_CurbRamp_0164",
+        "W26S_Paving_0002_1/W26S_Paving_0002"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0254",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -7.43,
+          2.09
+        ],
+        [
+          -7.43,
+          1.7
+        ]
+      ],
+      "count": 565,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0259",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -9.35,
+          2.09
+        ],
+        [
+          -9.35,
+          2.1
+        ]
+      ],
+      "count": 604,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0261",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          -4.5,
+          -12.45
+        ],
+        [
+          -4.5,
+          -12.45
+        ]
+      ],
+      "count": 116,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0304",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -8.05,
+          2.09
+        ],
+        [
+          -8.05,
+          1.82
+        ]
+      ],
+      "count": 577,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0305",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          5.8
+        ],
+        [
+          4.25,
+          5.8
+        ],
+        [
+          4.23,
+          5.93
+        ]
+      ],
+      "count": 571,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "W26S_Paving_0002_1/W26S_Paving_0002"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0310",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -7.5,
+          2.09
+        ],
+        [
+          -7.5,
+          2.03
+        ]
+      ],
+      "count": 559,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "W26S_Lightwell_0204_5/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0353",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -9.5,
+          2.09
+        ],
+        [
+          -9.5,
+          2.38
+        ]
+      ],
+      "count": 614,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "W26S_Lightwell_0204_5/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0354",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          -0.41
+        ],
+        [
+          -4.81,
+          -0.41
+        ]
+      ],
+      "count": 424,
+      "maxFloorError": 0.005,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0359",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -9.31,
+          2.09
+        ],
+        [
+          -9.31,
+          2.08
+        ]
+      ],
+      "count": 603,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0404",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          -0.35
+        ],
+        [
+          -4.76,
+          -0.35
+        ]
+      ],
+      "count": 424,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0502",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -9.4,
+          2.09
+        ],
+        [
+          -9.4,
+          1.66
+        ]
+      ],
+      "count": 615,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0505",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -6.68,
+          2.09
+        ],
+        [
+          -6.68,
+          2.05
+        ]
+      ],
+      "count": 538,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0510",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -6.76,
+          2.09
+        ],
+        [
+          -6.76,
+          2.28
+        ]
+      ],
+      "count": 543,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0552",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -7.85,
+          2.09
+        ],
+        [
+          -7.85,
+          2.24
+        ]
+      ],
+      "count": 569,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0555",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          -10.73
+        ],
+        [
+          4.27,
+          -10.73
+        ]
+      ],
+      "count": 152,
+      "maxFloorError": 0.003,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0602",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -8.72,
+          2.09
+        ],
+        [
+          -8.72,
+          2.02
+        ]
+      ],
+      "count": 589,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    },
+    {
+      "id": "wg2a-0705",
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -8.95,
+          2.09
+        ],
+        [
+          -8.95,
+          2.28
+        ]
+      ],
+      "count": 598,
+      "maxFloorError": 0.016,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204"
+      ],
+      "failCount": 0
+    }
+  ],
+  "guardProof": [
+    {
+      "block": [
+        -6.66,
+        1.03,
+        0.42,
+        0.46
+      ],
+      "expected": "EntryLineBox_0109",
+      "actualHit": {
+        "node": "W28S_EntryLineBox_0109_3/W28S_EntryLineBox_0109/W28S_DetailRoot",
+        "point": [
+          -6.66,
+          1.6315,
+          1.03
+        ],
+        "face": 67,
+        "mat": "W28S_Uncoated_surfaces"
+      },
+      "blocked": true
+    },
+    {
+      "block": [
+        -5.35,
+        -12.58,
+        0.65,
+        0.73
+      ],
+      "expected": "PoleGuyAnchor_0261",
+      "actualHit": {
+        "node": "W28S_PoleGuyAnchor_0261_2/W28S_PoleGuyAnchor_0261/W28S_DetailRoot",
+        "point": [
+          -5.35,
+          0.70961,
+          -12.58
+        ],
+        "face": 25,
+        "mat": "W28S_Patinated_steel"
+      },
+      "blocked": true
+    },
+    {
+      "block": [
+        -5.58,
+        -0.38,
+        0.4,
+        0.3
+      ],
+      "expected": "RainpipeElbow_0404",
+      "actualHit": {
+        "node": "W28S_RainpipeElbow_0404_1/W28S_RainpipeElbow_0404/W28S_DetailRoot",
+        "point": [
+          -5.58,
+          0.23959,
+          -0.38
+        ],
+        "face": 45,
+        "mat": "W28S_Chipped_enamel"
+      },
+      "blocked": true
+    },
+    {
+      "block": [
+        -10.11,
+        2.1,
+        0.52,
+        1.25
+      ],
+      "expected": "AlleyRearStep_0259",
+      "actualHit": {
+        "node": "W28S_AlleyRearStep_0259/W28S_DetailRoot",
+        "point": [
+          -10.11,
+          0.29966,
+          2.1
+        ],
+        "face": 102,
+        "mat": "W28S_Salt_worn_cement"
+      },
+      "blocked": true
+    },
+    {
+      "block": [
+        -6.77,
+        3.02,
+        0.72,
+        0.48
+      ],
+      "expected": "CinderHeap_0510",
+      "actualHit": {
+        "node": "W28S_CinderHeap_0510_1/W28S_CinderHeap_0510/W28S_DetailRoot",
+        "point": [
+          -6.77,
+          0.156,
+          3.02
+        ],
+        "face": 10,
+        "mat": "W28S_Oiled_fir"
+      },
+      "blocked": true
+    },
+    {
+      "block": [
+        -8.72,
+        1.31,
+        0.68,
+        0.36
+      ],
+      "expected": "BrickStack_0602",
+      "actualHit": {
+        "node": "W28S_BrickStack_0602_1/W28S_BrickStack_0602/W28S_DetailRoot",
+        "point": [
+          -8.72,
+          0.157,
+          1.31
+        ],
+        "face": 10,
+        "mat": "W28S_Oiled_fir"
+      },
+      "blocked": true
+    },
+    {
+      "block": [
+        -9.1,
+        3.05,
+        0.47,
+        0.47
+      ],
+      "expected": "BasketStack_0705",
+      "actualHit": {
+        "node": "W28S_BasketStack_0705_2/W28S_BasketStack_0705/W28S_DetailRoot",
+        "point": [
+          -9.1,
+          0.56,
+          3.05
+        ],
+        "face": 42,
+        "mat": "W28S_Sailcloth"
+      },
+      "blocked": true
+    },
+    {
+      "block": [
+        5.12,
+        -10.75,
+        0.58,
+        0.34
+      ],
+      "expected": "StreetHydrant_0555",
+      "actualHit": {
+        "node": "W28S_StreetHydrant_0555_1/W28S_StreetHydrant_0555/W28S_DetailRoot",
+        "point": [
+          5.12,
+          0.81,
+          -10.75
+        ],
+        "face": 203,
+        "mat": "W28S_Chipped_enamel"
+      },
+      "blocked": true
+    }
+  ],
+  "fail": []
+}

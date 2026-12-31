@@ -300,7 +300,7 @@ export const ROUTE_MANIFEST: RouteEntry[] = [
   {
     path: '/stories/little-girl-in-giant-country',
     title: '大人国的小女孩',
-    description: '两卷合订 · 小满与小谷的三十天，85 章节',
+    description: '三卷合订 · 小满、小谷与小禾的三十天，120 章节',
     parentRoute: '/stories',
     theme: 'story-giant',
     imageAssets: [

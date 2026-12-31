@@ -1,0 +1,689 @@
+{
+  "scope": "D4 conditional residence entrance 8 original IDs; seven new independently editable mesh groups; no formal installation",
+  "count": 8,
+  "meshGroups": 7,
+  "draws": 27,
+  "triangleDelta": 1381,
+  "rows": [
+    {
+      "id": "wg2a-0097",
+      "priorStatus": "preview-record-only",
+      "sourceEntry": {
+        "id": "wg2a-0097",
+        "zone": "world",
+        "subarea": "world:city-donghai-home",
+        "theme": "住宅 · 玄关",
+        "name": "鞋柜与玄关杂物",
+        "scene": "进门处靠墙，邻近入户门。",
+        "interaction": "查看；鞋物不可取。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "矮鞋柜高约 0.9 m，柜面摆钥匙盘、快递单、小杂物；柜内/柜旁散放拖鞋、布鞋；墙上粘挂钩挂外套/布袋；门边置鞋拔与伞；地面有鞋底带进的细沙。",
+        "purpose": "入户过渡空间；钥匙盘、拖鞋与挂钩外套呈现进门脱鞋的家庭习惯。",
+        "implementation": "鞋柜模块 + 钥匙盘/鞋/挂钩小件；细沙贴片；外套布料面片；与 0065 门槛对位。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      },
+      "status": "conditional-candidate-only, independently verified, not installed",
+      "sourceOwner": "W4D_E_ShoeCabinet",
+      "scope": "new geometry family; distinct observable source detail",
+      "coverage": "真实矮柜、钥匙盘、单据、旧鞋、上方挂袋与旁边旧伞均同一组；核心衣柜/鞋物只观察。",
+      "limitations": "鞋形低面，鞋拔及独立门槛砂尘未补。",
+      "proposedFocus": {
+        "id": "wg2a-0097",
+        "at": [
+          2.03198,
+          0.52898,
+          -0.4695
+        ],
+        "stand": [
+          2.04,
+          -1.18
+        ],
+        "eye": [
+          1.94,
+          1.04,
+          -0.91
+        ]
+      },
+      "firstGeometryEvidence": {
+        "id": "wg2a-0097",
+        "node": "W4D_E_ShoeCabinet",
+        "expectedSeed": [
+          2.03,
+          0.54,
+          -0.479
+        ],
+        "at": [
+          2.03198,
+          0.52898,
+          -0.4695
+        ],
+        "eye": [
+          1.94,
+          1.04,
+          -0.91
+        ],
+        "stand": [
+          2.04,
+          -1.18
+        ],
+        "reachM": 0.7105452150909801,
+        "walkable": true,
+        "nearest": "W4D_E_ShoeCabinet_1",
+        "material": "W4D_E_wood",
+        "face": 60,
+        "firstPoint": [
+          2.03198,
+          0.52898,
+          -0.4695
+        ],
+        "closePass": true,
+        "standNearest": "W4D_E_ShoeCabinet_1",
+        "standPass": true,
+        "conditionalCurtain": false
+      },
+      "frame": "evidence/frames/wg2a-0097.png"
+    },
+    {
+      "id": "wg2a-0198",
+      "priorStatus": "preview-record-only",
+      "sourceEntry": {
+        "id": "wg2a-0198",
+        "zone": "world",
+        "subarea": "world:city-donghai-home",
+        "theme": "住宅 · 玄关",
+        "name": "鞋柜内杂物",
+        "scene": "鞋柜下层格内。",
+        "interaction": "查看；杂物不可取。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "格内散放旧鞋、鞋油盒、擦鞋布与旧报纸；鞋头压塌，盒盖半开；格内落灰，隔板留鞋跟压痕；柜面钥匙盘与 0097 衔接。",
+        "purpose": "玄关收纳的内层细节；旧鞋与鞋油呈现进门换鞋角落的杂乱真实感。",
+        "implementation": "鞋柜格模块 + 鞋/盒小件；压痕落灰贴片；与 0097 鞋柜配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "status": "conditional-candidate-only, independently verified, not installed",
+      "sourceOwner": "W4D_E_ShoeCabinet",
+      "scope": "new geometry family; distinct observable source detail",
+      "coverage": "独立柜内近看：真实两鞋、半开鞋油盒、纸与布，开格可见。",
+      "limitations": "鞋跟压痕/落灰为简化颜色；不称完全复原材质。",
+      "proposedFocus": {
+        "id": "wg2a-0198",
+        "at": [
+          2.09446,
+          0.08,
+          -0.39887
+        ],
+        "stand": [
+          2.04,
+          -1.32
+        ],
+        "eye": [
+          1.99,
+          0.33,
+          -0.88
+        ]
+      },
+      "firstGeometryEvidence": {
+        "id": "wg2a-0198",
+        "node": "W4D_E_ShoeCabinet",
+        "expectedSeed": [
+          2.09,
+          0.092,
+          -0.407
+        ],
+        "at": [
+          2.09446,
+          0.08,
+          -0.39887
+        ],
+        "eye": [
+          1.99,
+          0.33,
+          -0.88
+        ],
+        "stand": [
+          2.04,
+          -1.32
+        ],
+        "reachM": 0.9227368787639849,
+        "walkable": true,
+        "nearest": "W4D_E_ShoeCabinet_6",
+        "material": "W4D_E_paint",
+        "face": 63,
+        "firstPoint": [
+          2.09504,
+          0.08,
+          -0.38315
+        ],
+        "closePass": true,
+        "standNearest": "W4D_E_ShoeCabinet_6",
+        "standPass": true,
+        "conditionalCurtain": false
+      },
+      "frame": "evidence/frames/wg2a-0198.png"
+    },
+    {
+      "id": "wg2a-0249",
+      "priorStatus": "preview-record-only",
+      "sourceEntry": {
+        "id": "wg2a-0249",
+        "zone": "world",
+        "subarea": "world:city-donghai-home",
+        "theme": "住宅 · 玄关",
+        "name": "门后挂钩与布袋",
+        "scene": "入户门背面或门侧墙。",
+        "interaction": "查看；布袋不可取。",
+        "source": "候选（家常玄关挂物）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "一排挂钩挂布袋、围裙与布包；布料洗旧，包带垂落；挂钩金属旧漆；门后留衣物蹭出的浅痕；挂钩间距 10~15 cm。",
+        "purpose": "门后随手挂物层；布袋围裙与垂带呈现入户后的日常收纳习惯。",
+        "implementation": "挂钩模块 + 布袋面片；旧漆蹭痕；与 0150 衣帽镜、0248 换鞋凳配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "status": "conditional-candidate-only, independently verified, not installed",
+      "sourceOwner": "W4D_E_DoorHooksBagsApron",
+      "scope": "new geometry family; distinct observable source detail",
+      "coverage": "墙挂独立五个旧金属钩、两个有垂带布袋和围裙。",
+      "limitations": "墙蹭痕和精细洗旧布料仅简化。",
+      "proposedFocus": {
+        "id": "wg2a-0249",
+        "at": [
+          1.7938,
+          1.26244,
+          -0.18484
+        ],
+        "stand": [
+          1.74,
+          -1.12
+        ],
+        "eye": [
+          1.76,
+          1.43,
+          -0.68
+        ]
+      },
+      "firstGeometryEvidence": {
+        "id": "wg2a-0249",
+        "node": "W4D_E_DoorHooksBagsApron",
+        "expectedSeed": [
+          1.813,
+          1.28,
+          -0.167
+        ],
+        "at": [
+          1.7938,
+          1.26244,
+          -0.18484
+        ],
+        "eye": [
+          1.76,
+          1.43,
+          -0.68
+        ],
+        "stand": [
+          1.74,
+          -1.12
+        ],
+        "reachM": 0.9367049738220332,
+        "walkable": true,
+        "nearest": "W4D_E_DoorHooksBagsApron_3",
+        "material": "W4D_E_fabric",
+        "face": 18,
+        "firstPoint": [
+          1.81041,
+          1.28732,
+          -0.19205
+        ],
+        "closePass": true,
+        "standNearest": "W4D_E_DoorHooksBagsApron_3",
+        "standPass": true,
+        "conditionalCurtain": false
+      },
+      "frame": "evidence/frames/wg2a-0249.png"
+    },
+    {
+      "id": "wg2a-0150",
+      "priorStatus": "preview-record-only",
+      "sourceEntry": {
+        "id": "wg2a-0150",
+        "zone": "world",
+        "subarea": "world:city-donghai-home",
+        "theme": "住宅 · 玄关",
+        "name": "衣帽镜与雨伞架",
+        "scene": "进门墙面与门后角落。",
+        "interaction": "查看；雨伞不可取。",
+        "source": "候选（家常玄关常规陈设）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_003",
+        "appearance": "全身挂镜约 1.6×0.5 m，镜面旧、框边磨白；旁置雨伞架（桶/架），内插 2~3 把旧伞，伞柄挂套；门边挂钩挂布袋/外套；地面留鞋底细沙与伞滴水痕。",
+        "purpose": "入户出门整理位；衣帽镜与伞架呈现雨天回家、出门整装的过渡功能。",
+        "implementation": "镜/伞架模块；旧伞小件；沙渍水滴贴片；挂钩外套面片；与 0097 鞋柜配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_003.md"
+        },
+        "batch1": false
+      },
+      "status": "conditional-candidate-only, independently verified, not installed",
+      "sourceOwner": "W4D_E_Mirror",
+      "scope": "new geometry family; distinct observable source detail",
+      "coverage": "全身旧框镜和旁边真实铁伞架，两把各有伞柄旧伞。",
+      "limitations": "物理金属镜面而非实时反射，低档画面较暗；无虚构反射或油膜。",
+      "proposedFocus": {
+        "id": "wg2a-0150",
+        "at": [
+          -1.02872,
+          1.19071,
+          -0.1595
+        ],
+        "stand": [
+          -0.35,
+          -0.91
+        ],
+        "eye": [
+          -0.49,
+          1.49,
+          -0.79
+        ]
+      },
+      "firstGeometryEvidence": {
+        "id": "wg2a-0150",
+        "node": "W4D_E_Mirror",
+        "expectedSeed": [
+          -1.03,
+          1.19,
+          -0.158
+        ],
+        "at": [
+          -1.02872,
+          1.19071,
+          -0.1595
+        ],
+        "eye": [
+          -0.49,
+          1.49,
+          -0.79
+        ],
+        "stand": [
+          -0.35,
+          -0.91
+        ],
+        "reachM": 1.0118838110316681,
+        "walkable": true,
+        "nearest": "W4D_E_Mirror_2",
+        "material": "W4D_E_mirror",
+        "face": 0,
+        "firstPoint": [
+          -1.02872,
+          1.19071,
+          -0.1595
+        ],
+        "closePass": true,
+        "standNearest": "W4D_E_Mirror_2",
+        "standPass": true,
+        "conditionalCurtain": false
+      },
+      "frame": "evidence/frames/wg2a-0150.png"
+    },
+    {
+      "id": "wg2a-0298",
+      "priorStatus": "preview-record-only",
+      "sourceEntry": {
+        "id": "wg2a-0298",
+        "zone": "world",
+        "subarea": "world:city-donghai-home",
+        "theme": "住宅 · 玄关",
+        "name": "雨伞滴水盘",
+        "scene": "玄关伞架下方。",
+        "interaction": "查看；不可取。",
+        "source": "候选（玄关常规接水盘）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "浅盘承接雨伞滴水，盘内留积水与泥印；盘边锈点/瓷面磕碰；伞架插湿伞（与 0150 对位）；盘周地面湿圈。",
+        "purpose": "雨天入户接水器具；滴水盘与泥印呼应进门潮湿痕迹。",
+        "implementation": "盘模块 + 积水贴片；锈点磕碰；湿圈；与 0150 雨伞架、0249 挂钩配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      },
+      "status": "conditional-candidate-only, independently verified, not installed",
+      "sourceOwner": "W4D_E_WetUmbrellaTray",
+      "scope": "new geometry family; distinct observable source detail",
+      "coverage": "独立实际浅盘，水面/浅积水与泥印、盘边斑点，伞架有两旧伞。",
+      "limitations": "无雨水流动/地面真实湿圈，泥与损痕简化。",
+      "proposedFocus": {
+        "id": "wg2a-0298",
+        "at": [
+          -1.0267,
+          0.01355,
+          -0.54628
+        ],
+        "stand": [
+          -0.56,
+          -1.24
+        ],
+        "eye": [
+          -0.69,
+          0.23,
+          -0.89
+        ]
+      },
+      "firstGeometryEvidence": {
+        "id": "wg2a-0298",
+        "node": "W4D_E_WetUmbrellaTray",
+        "expectedSeed": [
+          -1.026,
+          0.014,
+          -0.547
+        ],
+        "at": [
+          -1.0267,
+          0.01355,
+          -0.54628
+        ],
+        "eye": [
+          -0.69,
+          0.23,
+          -0.89
+        ],
+        "stand": [
+          -0.56,
+          -1.24
+        ],
+        "reachM": 0.8360983172514157,
+        "walkable": true,
+        "nearest": "W4D_E_WetUmbrellaTray_1",
+        "material": "W4D_E_metal",
+        "face": 23,
+        "firstPoint": [
+          -1.0267,
+          0.01355,
+          -0.54628
+        ],
+        "closePass": true,
+        "standNearest": "W4D_E_WetUmbrellaTray_1",
+        "standPass": true,
+        "conditionalCurtain": false
+      },
+      "frame": "evidence/frames/wg2a-0298.png"
+    },
+    {
+      "id": "wg2a-0799",
+      "priorStatus": "preview-record-only",
+      "sourceEntry": {
+        "id": "wg2a-0799",
+        "zone": "world",
+        "subarea": "world:city-donghai-home",
+        "theme": "住宅 · 玄关",
+        "name": "玄关旧伞架",
+        "scene": "进门侧旧伞架。",
+        "interaction": "查看；伞不可取。",
+        "source": "候选（玄关常规旧伞架）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_016",
+        "appearance": "旧铁伞架插候选旧伞，架体锈点；伞面半干，架底盘积水；旁置拖鞋与鞋架，地面留细沙。",
+        "purpose": "玄关雨具收纳架；锈架积水呈现进出日常状态。",
+        "implementation": "架模块 + 伞；锈点积水；与既有雨伞架、0749 雨衣挂配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_016.md"
+        },
+        "batch1": false
+      },
+      "status": "conditional-candidate-only, independently verified, not installed",
+      "sourceOwner": "W4D_E_IronUmbrellaRack",
+      "scope": "new geometry family; distinct observable source detail",
+      "coverage": "与0150同一个新铁架，单独锚定真实铁杆、环和锈片；湿伞与托盘可见。",
+      "limitations": "同一伞架不同部件观察，不称又一新伞架；细锈、砂简化。",
+      "proposedFocus": {
+        "id": "wg2a-0799",
+        "at": [
+          -1.101,
+          0.29702,
+          -0.55642
+        ],
+        "stand": [
+          -0.51,
+          -1.15
+        ],
+        "eye": [
+          -0.71,
+          0.64,
+          -0.87
+        ]
+      },
+      "firstGeometryEvidence": {
+        "id": "wg2a-0799",
+        "node": "W4D_E_IronUmbrellaRack",
+        "expectedSeed": [
+          -1.109,
+          0.29,
+          -0.55
+        ],
+        "at": [
+          -1.101,
+          0.29702,
+          -0.55642
+        ],
+        "eye": [
+          -0.71,
+          0.64,
+          -0.87
+        ],
+        "stand": [
+          -0.51,
+          -1.15
+        ],
+        "reachM": 0.8376294336153653,
+        "walkable": true,
+        "nearest": "W4D_E_IronUmbrellaRack_1",
+        "material": "W4D_E_metal",
+        "face": 46,
+        "firstPoint": [
+          -1.101,
+          0.29702,
+          -0.55642
+        ],
+        "closePass": true,
+        "standNearest": "W4D_E_IronUmbrellaRack_1",
+        "standPass": true,
+        "conditionalCurtain": false
+      },
+      "frame": "evidence/frames/wg2a-0799.png"
+    },
+    {
+      "id": "wg2a-0849",
+      "priorStatus": "preview-record-only",
+      "sourceEntry": {
+        "id": "wg2a-0849",
+        "zone": "world",
+        "subarea": "world:city-donghai-home",
+        "theme": "住宅 · 玄关",
+        "name": "玄关旧钥匙筐",
+        "scene": "进门侧旧筐。",
+        "interaction": "查看；钥匙不可取。",
+        "source": "候选（玄关常规旧钥匙筐）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_017",
+        "appearance": "旧小筐置台面，内塞候选钥匙与零碎；筐壁磨毛，旁置拖鞋与鞋架；台面留细沙，角落落灰。",
+        "purpose": "玄关零碎收纳筐；旧筐细沙呈现进门日常状态。",
+        "implementation": "筐模块 + 零碎；磨毛沙；与 0799 伞架、0648 鞋架配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_017.md"
+        },
+        "batch1": false
+      },
+      "status": "conditional-candidate-only, independently verified, not installed",
+      "sourceOwner": "W4D_E_KeyBasketSlip",
+      "scope": "new geometry family; distinct observable source detail",
+      "coverage": "可独立观察低面编织样钥匙筐、两片真正金属钥匙与单据。",
+      "limitations": "毛边/沙尘简化，未添加真实隐私编号。",
+      "proposedFocus": {
+        "id": "wg2a-0849",
+        "at": [
+          2.0377,
+          0.917,
+          -0.35674
+        ],
+        "stand": [
+          2.03,
+          -1.11
+        ],
+        "eye": [
+          1.87,
+          1.24,
+          -0.82
+        ]
+      },
+      "firstGeometryEvidence": {
+        "id": "wg2a-0849",
+        "node": "W4D_E_KeyBasketSlip",
+        "expectedSeed": [
+          2.045,
+          0.918,
+          -0.346
+        ],
+        "at": [
+          2.0377,
+          0.917,
+          -0.35674
+        ],
+        "eye": [
+          1.87,
+          1.24,
+          -0.82
+        ],
+        "stand": [
+          2.03,
+          -1.11
+        ],
+        "reachM": 0.7532956998867248,
+        "walkable": true,
+        "nearest": "W4D_E_KeyBasketSlip_2",
+        "material": "W4D_E_metal",
+        "face": 2,
+        "firstPoint": [
+          2.05132,
+          0.90637,
+          -0.32888
+        ],
+        "closePass": true,
+        "standNearest": "W4D_E_KeyBasketSlip_2",
+        "standPass": true,
+        "conditionalCurtain": false
+      },
+      "frame": "evidence/frames/wg2a-0849.png"
+    },
+    {
+      "id": "wg2a-2746",
+      "priorStatus": "legacy-mapped-only",
+      "sourceEntry": {
+        "id": "wg2a-2746",
+        "zone": "world",
+        "subarea": "world:city-donghai-home",
+        "theme": "住宅 · 玄关",
+        "name": "玄关旧鞋箱片",
+        "scene": "入户侧旧鞋箱片。",
+        "interaction": "查看。",
+        "source": "候选（玄关常规旧鞋箱）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_055",
+        "appearance": "旧木鞋箱搁入户侧边，箱面磨白失光，箱沿磨毛；箱内塞旧鞋盒，箱缝积灰，箱角磕裂。",
+        "purpose": "鞋箱片；旧鞋箱呈现玄关鞋子收纳盛具状态。",
+        "implementation": "鞋箱模块；磨白箱面；与 2696 鞋凳片、2646 鞋架横档片配组。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_055.md"
+        },
+        "batch1": false
+      },
+      "status": "conditional-candidate-only, independently verified, not installed",
+      "sourceOwner": "W4D_E_WoodenShoeBox",
+      "scope": "new geometry family; distinct observable source detail",
+      "coverage": "与鞋柜分开的旧木鞋箱，半开盖、实体内纸鞋盒、磨白箱沿。",
+      "limitations": "箱角磕裂和积灰为简化表现。",
+      "proposedFocus": {
+        "id": "wg2a-2746",
+        "at": [
+          -0.75326,
+          0.13248,
+          -0.4295
+        ],
+        "stand": [
+          -0.25,
+          -0.92
+        ],
+        "eye": [
+          -0.39,
+          0.59,
+          -0.78
+        ]
+      },
+      "firstGeometryEvidence": {
+        "id": "wg2a-2746",
+        "node": "W4D_E_WoodenShoeBox",
+        "expectedSeed": [
+          -0.76,
+          0.124,
+          -0.423
+        ],
+        "at": [
+          -0.75326,
+          0.13248,
+          -0.4295
+        ],
+        "eye": [
+          -0.39,
+          0.59,
+          -0.78
+        ],
+        "stand": [
+          -0.25,
+          -0.92
+        ],
+        "reachM": 0.7027547490417124,
+        "walkable": true,
+        "nearest": "W4D_E_WoodenShoeBox_1",
+        "material": "W4D_E_wood",
+        "face": 0,
+        "firstPoint": [
+          -0.75326,
+          0.13248,
+          -0.4295
+        ],
+        "closePass": true,
+        "standNearest": "W4D_E_WoodenShoeBox_1",
+        "standPass": true,
+        "conditionalCurtain": false
+      },
+      "frame": "evidence/frames/wg2a-2746.png"
+    }
+  ]
+}

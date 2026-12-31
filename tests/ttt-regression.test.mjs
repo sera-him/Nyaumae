@@ -16,6 +16,7 @@ import {
   getMaxOverdraft,
   getSkillCost,
   getRodCost,
+  handleGridRewriteKey,
   computeFinalProb,
   computeDisplayProb,
   findStallReason,
@@ -58,6 +59,15 @@ function simulate(levelO, levelX, maxActions = 400) {
       if (r.success && TURN_ENDING_SKILLS.includes(action.skill)) {
         state = endTurn(state);
       }
+    } else if (action.type === 'key') {
+      const key = handleGridRewriteKey(state, cp, action.key);
+      state = key.state;
+      if (key.canPlace) {
+        const r = placePiece(state, cp, key.physicalPos);
+        state = r.gamblerRetry ? r.state : endTurn(r.state);
+      }
+    } else if (action.type === 'pass') {
+      state = endTurn(state);
     } else if (action.type === 'move' && action.move >= 0) {
       const r = placePiece(state, cp, action.move);
       state = r.state;

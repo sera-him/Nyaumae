@@ -95,6 +95,36 @@ test('NCTB complete coverage still produces a ten-dimension composite', () => {
   assert.equal(report.composite?.coverage, 10);
 });
 
+test('WG6-O04：快捷搜索结果支持 ↑/↓ 导航、Enter 打开与读屏高亮', () => {
+  const src = readFileSync('src/components/SearchModal.tsx', 'utf8');
+  // 键盘导航本身。
+  assert.match(src, /ArrowDown/);
+  assert.match(src, /ArrowUp/);
+  assert.match(src, /setActiveIndex\(\(prev\) => \(prev \+ 1\) % visible\.length\)/);
+  assert.match(src, /setActiveIndex\(\(prev\) => \(prev <= 0 \? visible\.length - 1 : prev - 1\)\)/);
+  // 回车只在焦点位于输入框时生效，避免顶掉按钮自身的 click。
+  assert.match(src, /if \(active !== inputRef\.current\) return;/);
+  // 输入法组词期间不拦截。
+  assert.match(src, /event\.isComposing \|\| event\.keyCode === 229/);
+  // 结果变化后高亮位必须复位，否则会指到别的条目。
+  assert.match(src, /const activeIndex = selection\?\.results === results && selection\.group === activeGroup && selection\.query === trimmedQuery \? selection\.index : -1;/);
+  assert.match(src, /if \(selection && activeIndex < 0\) setSelection\(null\);/);
+  assert.match(src, /const previousIndex = previous\?\.results === results && previous\.group === activeGroup && previous\.query === trimmedQuery \? previous\.index : -1;/);
+  assert.match(src, /return \{ results, group: activeGroup, query: trimmedQuery, index: update\(previousIndex\) \};/);
+  // 读屏契约：combobox + listbox + option + activedescendant。
+  assert.match(src, /role="combobox"/);
+  assert.match(src, /aria-activedescendant=/);
+  assert.match(src, /role="listbox"/);
+  assert.match(src, /role="option"/);
+  assert.match(src, /aria-selected=\{idx === activeIndex\}/);
+});
+
+test('WG6-S01：权重缓存冒烟用贪心解码，避免把两次随机抽样当成缓存不一致', () => {
+  const src = readFileSync('scripts/weights-cache-smoke.mjs', 'utf8');
+  assert.match(src, /temperature: 0 \}/);
+  assert.doesNotMatch(src, /temperature: 0\.7/);
+});
+
 test('NCTB public question counts follow the engine and focused reports do not pad zeroes', () => {
   const fullCount = NCTB_DIMENSION_IDS.reduce(
     (total, dimensionId) => total + questionsRequiredForDimension(dimensionId, 'all', 'formal'),

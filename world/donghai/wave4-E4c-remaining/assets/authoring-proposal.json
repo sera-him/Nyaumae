@@ -1,0 +1,740 @@
+{
+  "candidateOnly": true,
+  "base": {
+    "v15TargetSHA256": "d60d7342100356fe034d76159a797bc61e384e6d6d8e96cbd5bc67461f327c5a",
+    "v15CampusTS": "a53500f65b43d39c523227af35711b954929b9dcc4ff955a9c0654371f54d8f2",
+    "v15AuthorTS": "90da5b97af6b5eddb3379351b4b1c626380b9fff4613f91bafa789787978c181",
+    "campusGLB": "fad0c46e4ccfe43890c0ed5288e8e169244858193a9996896d0f056aeabe0a81",
+    "v15ReadingGLB": "be37bdf04a03b882d8f192d3dbe18a2f5213b7955dc1c9172469888d0f86b83e",
+    "v15InputZIP": "e101a6ff3edb8b3c56c02f716d5ad11a264cf4c5587d043bb32418aab2b59760",
+    "v15SupplementZIP": "211af9ee1ad1aabe7c46d63b082b8194216315a5e3c8212bbf23b81c22790165",
+    "travelUsedSHA256": "5539e409403ebb47989fe1a3f83585472cb962d0572bf30884927aab7b21e833",
+    "travelV15ReportedSHA256": "7cd1bc70112f4b0f8c1b61d103a9f0a6431c3a1ff9c1254894e6664b8f3fca7c"
+  },
+  "previousE4": "2c88eacb12b0a9607fe7eabcb2eaa41203326afe6eb0ad5d666a521c722fe3f1",
+  "previousE4b": "aeadc5934c741cc959e891f290ea8e7ff8d2a4387efbcb7d47b64917d61e47c0",
+  "previousE4bGLB": "5eb9f44e6a6a9d2205a449e801895e04d65a2867ee250adc967a714fd44fe0a2",
+  "newAsset": "E4c-Campus-Outdoor-Equipment.glb",
+  "newAssetSHA256": "749dd2662d8938058b7f7ab9c8792c9720573359d4ecd9812f25fc7ba4872a1b",
+  "editableSHA256": "f86da624364cc23470ba6ce8f76f8f3d653f4b97ef79310f41f05adf6cc41962",
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "targets": [
+    {
+      "id": "wg2b-0015",
+      "node": "W4E3_ID0015_Swing",
+      "inspect": "W4E3_SwingSeat0",
+      "at": [
+        8.284072871009508,
+        1.6166667143503826,
+        4.858559412881732
+      ],
+      "stand": [
+        8.55,
+        6.22
+      ],
+      "eye": [
+        8.55,
+        1.58,
+        6.22
+      ],
+      "reach": 1.5771689551695063,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_SwingSeat0_1",
+          "W4E3_SwingSeat0",
+          "W4E3_SwingPendulum0",
+          "W4E3_ID0015_Swing",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          8.284072871009508,
+          1.6166667143503826,
+          4.858559412881732
+        ],
+        "distance": 1.3876534719185065
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "推一下双座秋千",
+      "interaction": {
+        "kind": "clip-toggle",
+        "node": "W4E3_ID0015_Swing",
+        "clip": "W4E3_SwingPulse",
+        "mode": "pulse",
+        "closeAction": "恢复原位",
+        "openedNote": "秋千自由衰减摆动后归位。",
+        "closedNote": "器材已恢复原位。"
+      }
+    },
+    {
+      "id": "wg2b-0713",
+      "node": "W4E3_ID0713_ParallelBars",
+      "inspect": "W4E3_BarsAndFootings",
+      "at": [
+        10.499999612569809,
+        1.4141730864842732,
+        3.0509999990463257
+      ],
+      "stand": [
+        10.86,
+        2.77
+      ],
+      "eye": [
+        10.86,
+        1.58,
+        2.77
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_BarsAndFootings_4",
+          "W4E3_BarsAndFootings",
+          "W4E3_ID0713_ParallelBars",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          10.499999612569809,
+          1.4141730864842732,
+          3.0509999990463257
+        ],
+        "distance": 0.4858599012679312
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "查看操场单双杠架",
+      "interaction": {
+        "kind": "inspect"
+      }
+    },
+    {
+      "id": "wg2b-0863",
+      "node": "W4E3_ID0863_LandingMat",
+      "inspect": "W4E3_StitchedPads",
+      "at": [
+        11.605039616425833,
+        0.09811039765675833,
+        4.022440019994974
+      ],
+      "stand": [
+        11.85,
+        4.01
+      ],
+      "eye": [
+        11.85,
+        1.58,
+        4.01
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_StitchedPads_1",
+          "W4E3_StitchedPads",
+          "W4E3_ID0863_LandingMat",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          11.605039616425833,
+          0.09811039765675811,
+          4.022440019994974
+        ],
+        "distance": 1.5020509768817067
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "查看操场单双杠护垫",
+      "interaction": {
+        "kind": "inspect"
+      }
+    },
+    {
+      "id": "wg2b-1610",
+      "node": "W4E3_ID1610_OldSingleBar",
+      "inspect": "W4E3_OldBarWornSteel",
+      "at": [
+        10.790000001589457,
+        1.8192975918451946,
+        5.70455730954806
+      ],
+      "stand": [
+        10.98,
+        6.2
+      ],
+      "eye": [
+        10.98,
+        1.58,
+        6.2
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_OldBarWornSteel_5",
+          "W4E3_OldBarWornSteel",
+          "W4E3_ID1610_OldSingleBar",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          10.790000001589457,
+          1.8192975918451946,
+          5.70455730954806
+        ],
+        "distance": 0.5820883063429328
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "查看操场边旧单杠架",
+      "interaction": {
+        "kind": "inspect"
+      }
+    },
+    {
+      "id": "wg2b-0413",
+      "node": "W4E3_ID0413_RopeBasket",
+      "inspect": "W4E3_BasketAndRopes",
+      "at": [
+        7.313086040318012,
+        0.3182317713896432,
+        3.7865179777145386
+      ],
+      "stand": [
+        6.82,
+        4.17
+      ],
+      "eye": [
+        6.82,
+        1.58,
+        4.17
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_BasketAndRopes_2",
+          "W4E3_BasketAndRopes",
+          "W4E3_ID0413_RopeBasket",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          7.313086040318012,
+          0.3182317713896434,
+          3.7865179777145386
+        ],
+        "distance": 1.407924489205
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "提起一份示例跳绳",
+      "interaction": {
+        "kind": "clip-toggle",
+        "node": "W4E3_ID0413_RopeBasket",
+        "clip": "W4E3_RopeLift",
+        "mode": "pulse",
+        "closeAction": "恢复原位",
+        "openedNote": "跳绳从筐中提起并原位放回。",
+        "closedNote": "器材已恢复原位。"
+      }
+    },
+    {
+      "id": "wg2b-1110",
+      "node": "W4E3_ID1110_RegisterBoard",
+      "inspect": "W4E3_RegisterBoardAndStand",
+      "at": [
+        6.407499959071477,
+        1.3018800020217896,
+        4.841500172391534
+      ],
+      "stand": [
+        6.17,
+        5.5
+      ],
+      "eye": [
+        6.17,
+        1.58,
+        5.5
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_RegisterBoardAndStand_1",
+          "W4E3_RegisterBoardAndStand",
+          "W4E3_ID1110_RegisterBoard",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          6.407499959071477,
+          1.3018800020217896,
+          4.841500172391534
+        ],
+        "distance": 0.7532456350983081
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "查看操场边器材登记小黑板",
+      "interaction": {
+        "kind": "inspect"
+      }
+    },
+    {
+      "id": "wg2b-1009",
+      "node": "W4E3_ID1009_ShadeCanvas",
+      "inspect": "W4E3_ShadePosts",
+      "at": [
+        5.904610753059387,
+        2.121133168538411,
+        2.6376382907231655
+      ],
+      "stand": [
+        5.55,
+        3.05
+      ],
+      "eye": [
+        5.55,
+        1.58,
+        3.05
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_ShadePosts_4",
+          "W4E3_ShadePosts",
+          "W4E3_ID1009_ShadeCanvas",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          5.904610753059387,
+          2.121133168538411,
+          2.6376382907231655
+        ],
+        "distance": 0.7672131852070316
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "观察帆布风动",
+      "interaction": {
+        "kind": "clip-toggle",
+        "node": "W4E3_ID1009_ShadeCanvas",
+        "clip": "W4E3_CanopyBreeze",
+        "mode": "pulse",
+        "closeAction": "恢复原位",
+        "openedNote": "遮阳棚边角微微摆动后复位。",
+        "closedNote": "器材已恢复原位。"
+      }
+    },
+    {
+      "id": "wg2b-0363",
+      "node": "W4E3_ID0363_SandPit",
+      "inspect": "W4E3_ThreeSidesAndGap",
+      "at": [
+        -7.39050038655599,
+        0.16914666692415858,
+        5.586666772762935
+      ],
+      "stand": [
+        -7,
+        5.15
+      ],
+      "eye": [
+        -7,
+        1.58,
+        5.15
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_ThreeSidesAndGap_2",
+          "W4E3_ThreeSidesAndGap",
+          "W4E3_ID0363_SandPit",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          -7.39050038655599,
+          0.16914666692415858,
+          5.586666772762935
+        ],
+        "distance": 1.5276372441737558
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [
+        "wg2b-1510",
+        "wg2b-1760"
+      ],
+      "action": "查看操场沙坑围栏",
+      "interaction": {
+        "kind": "inspect"
+      }
+    },
+    {
+      "id": "wg2b-0614",
+      "node": "W4E3_ID0614_StepPoints",
+      "inspect": "W4E3_TakeoffAndMarks",
+      "at": [
+        -7.002000013987223,
+        0.04811333244045546,
+        5.621666759252548
+      ],
+      "stand": [
+        -6.75,
+        5.95
+      ],
+      "eye": [
+        -6.75,
+        1.58,
+        5.95
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_TakeoffAndMarks_1",
+          "W4E3_TakeoffAndMarks",
+          "W4E3_ID0614_StepPoints",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          -7.002000013987223,
+          0.048113332440455236,
+          5.621666759252548
+        ],
+        "distance": 1.586815517404573
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "查看操场跳远沙坑步点线",
+      "interaction": {
+        "kind": "inspect"
+      }
+    },
+    {
+      "id": "wg2b-0763",
+      "node": "W4E3_ID0763_PracticeRunway",
+      "inspect": "W4E3_RubberLaneAndStakes",
+      "at": [
+        -3.5325000286102295,
+        0.02866666639844584,
+        5.527666757504146
+      ],
+      "stand": [
+        -3.75,
+        5.8
+      ],
+      "eye": [
+        -3.75,
+        1.58,
+        5.8
+      ],
+      "reach": 0.95,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_RubberLaneAndStakes_3",
+          "W4E3_RubberLaneAndStakes",
+          "W4E3_ID0763_PracticeRunway",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          -3.5325000286102295,
+          0.02866666639844584,
+          5.527666757504146
+        ],
+        "distance": 1.5900021208998936
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [],
+      "action": "查看操场跳远助跑道",
+      "interaction": {
+        "kind": "inspect"
+      }
+    },
+    {
+      "id": "wg2b-1210",
+      "node": "W4E3_ID1210_RopeWallRack",
+      "inspect": "W4E3_WallRailAndHooks",
+      "at": [
+        8.469790986916298,
+        1.3871324912242808,
+        0.27457429046148685
+      ],
+      "stand": [
+        8.55,
+        1.06
+      ],
+      "eye": [
+        8.55,
+        1.58,
+        1.06
+      ],
+      "reach": 0.9795106275307119,
+      "strictInspect": true,
+      "firstRay": {
+        "names": [
+          "W4E3_WallRailAndHooks_2",
+          "W4E3_WallRailAndHooks",
+          "W4E3_ID1210_RopeWallRack",
+          "W4E3_OutdoorEquipment",
+          "Scene"
+        ],
+        "point": [
+          8.469790986916298,
+          1.387132491224281,
+          0.27457429046148796
+        ],
+        "distance": 0.8127268341363519
+      },
+      "sourceKind": "physical",
+      "sourceEvidence": "original V15 exact source record; existing outdoor red court and exterior gym wall geometry",
+      "productionInstalled": false,
+      "canon": "candidate",
+      "aliases": [
+        "wg2b-1310",
+        "wg2b-1410"
+      ],
+      "action": "查看操场跳绳收纳挂绳",
+      "interaction": {
+        "kind": "inspect"
+      }
+    }
+  ],
+  "newWorldBlocks": [
+    [
+      8.6,
+      4.85,
+      1.72,
+      1.98
+    ],
+    [
+      7.41,
+      4.15,
+      0.24,
+      0.26
+    ],
+    [
+      7.41,
+      5.55,
+      0.24,
+      0.26
+    ],
+    [
+      9.79,
+      4.15,
+      0.24,
+      0.26
+    ],
+    [
+      9.79,
+      5.55,
+      0.24,
+      0.26
+    ],
+    [
+      6.76,
+      5.75,
+      0.59,
+      0.46
+    ],
+    [
+      10.9,
+      3.98,
+      1.26,
+      1.86
+    ],
+    [
+      10.14,
+      5.67,
+      0.24,
+      0.26
+    ],
+    [
+      11.86,
+      5.67,
+      0.24,
+      0.26
+    ],
+    [
+      11.0,
+      5.67,
+      1.75,
+      0.25
+    ],
+    [
+      7.35,
+      3.55,
+      0.66,
+      0.76
+    ],
+    [
+      6.79,
+      4.82,
+      0.79,
+      0.54
+    ],
+    [
+      5.92,
+      2.6,
+      0.22,
+      0.25
+    ],
+    [
+      8.08,
+      2.6,
+      0.22,
+      0.25
+    ],
+    [
+      5.92,
+      3.7,
+      0.22,
+      0.25
+    ],
+    [
+      8.08,
+      3.7,
+      0.22,
+      0.25
+    ],
+    [
+      -8.6,
+      4.3,
+      2.6,
+      0.095
+    ],
+    [
+      -8.6,
+      6.0,
+      2.6,
+      0.095
+    ],
+    [
+      -9.85,
+      5.15,
+      0.095,
+      1.69
+    ],
+    [
+      -7.35,
+      4.525,
+      0.095,
+      0.4
+    ],
+    [
+      -7.35,
+      5.775,
+      0.095,
+      0.4
+    ],
+    [
+      -9.15,
+      5.7,
+      0.98,
+      0.4
+    ]
+  ],
+  "sourceAliasesNotCounted": {
+    "wg2b-0363": [
+      "wg2b-1510",
+      "wg2b-1760"
+    ],
+    "wg2b-1210": [
+      "wg2b-1310",
+      "wg2b-1410"
+    ]
+  },
+  "aimEquivalentAllPass": true,
+  "animationSweeps": {
+    "swing": {
+      "frames": 161,
+      "min": [
+        7.847499921917915,
+        0.4122901925077571,
+        3.920197670885078
+      ],
+      "max": [
+        9.352500841021538,
+        2.193905731297681,
+        5.779802138380059
+      ]
+    },
+    "rope": {
+      "frames": 161,
+      "min": [
+        7.154279828071594,
+        0.2989412867464125,
+        3.440044067800045
+      ],
+      "max": [
+        7.625969782471657,
+        0.9008526280590985,
+        3.884954668586738
+      ]
+    },
+    "hem": {
+      "frames": 161,
+      "min": [
+        5.929999947547913,
+        2.020321772122927,
+        3.670979807718592
+      ],
+      "max": [
+        8.074000000953674,
+        2.1268712979366615,
+        3.744504718417266
+      ]
+    }
+  },
+  "newTriangles": 22456,
+  "estimateAfterPrior": 283607,
+  "triangleBudget": 320000,
+  "cachePolicy": "Append to sole existing campus model, no additional cache key, no changes to E4/E4b/V16; integrator validates exact V16 base and current source.",
+  "sourceCount": 11,
+  "anonymousBehaviorCount": 0,
+  "currentProductionCount": 0
+}

@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "district": "transit",
+  "owner": "B",
+  "scope": "B5 independently reversible of B4; shared-source changes via guarded splice, not overwrite",
+  "base": {
+    "glb": "67c2e7273655bc6176dfb1da5ea6754f39bb8a6bae35f7bef4a0b5fde9942de9",
+    "target": "acc54e9faa1f524ddb1c6883ab8eb78a3dab1d065de0bd27f3e40129859a72c4",
+    "originalDesignSHA": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "originalTargets": 143
+  },
+  "append": {
+    "file": "editable/B5-transit-additions.glb",
+    "sha256": "68db5ba42c7acbaec67f6de0eba228006524a7f6752d72b0e8a69c9ee97d3435",
+    "editableBlend": "editable/B5-transit-additions.blend",
+    "mergedGLBSHA": "567187cc9abd2476cb2ca3b2cdeff2be06274087d76915df4a7b6ab399db67c2",
+    "nodes": [
+      "W5B_BackPocket",
+      "W5B_PocketTicket",
+      "W5B_SeatHinge",
+      "W5B_FoldingArm",
+      "W5B_GripWrap",
+      "W5B_FareTear",
+      "W5B_RearPullBelt",
+      "W5B_ClothBanner",
+      "W5B_WallAd",
+      "W5B_VentHousing",
+      "W5B_VentSlat0",
+      "W5B_VentSlat1",
+      "W5B_VentSlat2",
+      "W5B_VentSlat3",
+      "W5B_MastDust",
+      "W5B_AdGlue",
+      "W5B_LightInspectionCap",
+      "W5B_BackClipPocket",
+      "W5B_CornerWrap",
+      "W5B_RubberMat",
+      "W5B_FootCircle",
+      "W5B_PhosphorEdge",
+      "W5B_TriBrace",
+      "W5B_HandMap",
+      "W5B_RainHook",
+      "W5B_Raincoat",
+      "W5B_NoticeCabinet",
+      "W5B_NoticeHingeBar",
+      "W5B_NoticeGlassDoor",
+      "W5B_CurlLaminate",
+      "W5B_ScheduleSlot",
+      "W5B_ScheduleCard",
+      "W5B_SpareCardHolder",
+      "W5B_AlternateCard",
+      "W5B_HungAd",
+      "W5B_UmbrellaBase",
+      "W5B_UmbrellaPanel0",
+      "W5B_UmbrellaPanel1",
+      "W5B_UmbrellaPanel2",
+      "W5B_UmbrellaPanel3",
+      "W5B_UmbrellaPanel4",
+      "W5B_UmbrellaPanel5",
+      "W5B_UmbrellaPanel6",
+      "W5B_UmbrellaPanel7",
+      "W5B_RampRail_N11_95_0_53",
+      "W5B_RampRail_N7_69_0_53",
+      "W5B_RampRail_N11_95_8_36",
+      "W5B_RampRail_N8_16_8_36",
+      "W5B_RampTactile",
+      "W5B_StopLine",
+      "W5B_LastBusSticker",
+      "W5B_ColumnPlanter"
+    ],
+    "geometryProof": "proof/geometry-preservation.json",
+    "absoluteCoordinates": "V15 world Y up metres; no local offset",
+    "mergeTool": "tools/merge_geometry.py",
+    "animationInitialPose": "tools/fix_initial_pose.py; mandatory for re-export since Blender can omit initial animated node TRS"
+  },
+  "independentPayload": {
+    "path": "overlay/public/local-scene/donghai/targets/transit-806d8f7404fbf0f2abef.json",
+    "sha256": "806d8f7404fbf0f2abeffcb691ebca3a5241fe82bec6e2863a1692d976830a58",
+    "targets": 172
+  },
+  "verifiedOptionalCombined": {
+    "existingB4BaseSHA": "9e8a2ba4a1b91a56cf97fede3178ff1f8e15d0b128441f62c5ebae8913c96ba2",
+    "mergedGLBSHA": "e50db7ed912da3df05b4651e4227e4e43f9190ea7d8a895fe9acf7e613275467",
+    "payloadPreview": "combined-preview/transit-72ad69d2fbcf061905f1.json",
+    "payloadSHA": "72ad69d2fbcf061905f12536a4e530aa09328fecdfe5c894a1598fb2073bccf4",
+    "targets": 203,
+    "regression": "112/112",
+    "scope": "actual original meshes + B4 + B5 with independent test clip contract; not formal production shared-clip target hash"
+  },
+  "guardedOverlay": [
+    {
+      "path": "scripts/donghai/transit.py",
+      "expectedV15BaseSHA": "4de9213a139fd8137ef7947ee0ec2543a5d90581ab317419bbf41b17d3a2588d",
+      "overlaySHA": "7e917eddbcf89fdf1dd6365c98380792f899235e52d3ee0044aac8c9d52a9815"
+    },
+    {
+      "path": "scripts/donghai/transit_b5.py",
+      "expectedV15BaseSHA": null,
+      "overlaySHA": "7930d3310d35988e2f6e8affd3e8900b9ea166db42cd8b0ddc50d352f6e567e2"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transit.ts",
+      "expectedV15BaseSHA": "aa430774fc6dcac0d4a17db71e7a1e92e012742ddd75a3bac9bda0654a82a4f2",
+      "overlaySHA": "1e6f26e419bde097d748bce4fc3036849cc5080368f9da91aab0d752df0d6f84"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transitLayout.ts",
+      "expectedV15BaseSHA": "d493c42ce6ee8a68540640b74dac3f2abbdb601f360301776321b49e6526bd86",
+      "overlaySHA": "839b4d29711f419405696ec8e8a4a89c50d08b1f6b898c59c756b3ee610ba81d"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transitTargetAuthoring.ts",
+      "expectedV15BaseSHA": "efe2ca4f55e639a597078f3e6c6131b81de509cc90681b83b25f39da00bf80a9",
+      "overlaySHA": "fc27719ba66b483518b1319b3165e05e0d789334f4610e2ce9fae59f47949762"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transitB5Authoring.ts",
+      "expectedV15BaseSHA": null,
+      "overlaySHA": "6cde385f1ceb2255a1eee7a6f297ce7e786cdad18062ff8f3cb6fdf49e8d5386"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transitB5Night.ts",
+      "expectedV15BaseSHA": null,
+      "overlaySHA": "08a08f062e7b8498c4f4b3b681bdd872b987f987d5a216f8f1048ff4d6d19ff0"
+    }
+  ],
+  "controlContract": {
+    "blockChanges": "src/game/openWorld/localScene/donghai/transitLayout.ts",
+    "targetAuthoring": "src/game/openWorld/localScene/donghai/transitB5Authoring.ts",
+    "clipContract": "clip-contract.json",
+    "continuousAPI": "mountTransitB5Night(root): update(night), sheltered(x,z) returns true only if all eight umbrella facets actually deployed, dispose(); merge returned sheltered predicate as original||B5 geometry. No shared controller changes.",
+    "twoCardSwap": "exact actual two same-route physical sheets with no intersection on 32 time samples; no fictional route/time change",
+    "B3": "byte proof old 33→14; actual combined software WebGL batch diff below; keep original complete GLB fallback until Windows actual renderer pixel/perf gate passes",
+    "fallback": "v15 full exact GLB and target/controller; B5 can also be reverted independently from previously verified B4. No destructive overrides"
+  },
+  "ledger": "ledger-B5-29.json",
+  "summary": {
+    "uniqueNewPhysicalIDs": 29,
+    "completeCandidate": 26,
+    "partialCandidate": 3,
+    "newEditableMeshes": 52,
+    "realClipCount": 8,
+    "realNlaTrackCount": 19,
+    "reuseOnlyIDs": 0,
+    "originalRoadRampSupplementID": "wg2b-0056",
+    "formalAdds": 0
+  },
+  "unfulfilledOriginals": {
+    "wg2b-1501": "手部实际握持姿态暂未实现；固定实体可观察。",
+    "wg2b-0056": "两端缓坡实地可通行；扶手实体完整，手部扶握姿态暂未实现。",
+    "wg2b-0254": "车辆NPC停车尚未实现；只建真实墨迹。"
+  },
+  "crossGroupFerryCandidates": "42 original transit source IDs explicitly passed A/sole integrator, not counted here",
+  "proof": {
+    "independent": "78/78",
+    "both": "112/112",
+    "WebGL": "29 real views, eight real actions, no errors",
+    "b3ActualBatch": {
+      "source": 33,
+      "batches": 14,
+      "views": [
+        {
+          "name": "cabin",
+          "before": {
+            "calls": 408,
+            "triangles": 208485
+          },
+          "after": {
+            "calls": 389,
+            "triangles": 208485
+          },
+          "pixelEqual": false,
+          "changedPixels": 1,
+          "changedPct": 0.00025,
+          "maxChannelDiff": 19,
+          "rmse": 0.019600170067289382
+        },
+        {
+          "name": "station",
+          "before": {
+            "calls": 222,
+            "triangles": 156377
+          },
+          "after": {
+            "calls": 208,
+            "triangles": 158517
+          },
+          "pixelEqual": true,
+          "changedPixels": 0,
+          "changedPct": 0,
+          "maxChannelDiff": 0,
+          "rmse": 0
+        },
+        {
+          "name": "coast",
+          "before": {
+            "calls": 346,
+            "triangles": 196929
+          },
+          "after": {
+            "calls": 330,
+            "triangles": 196943
+          },
+          "pixelEqual": true,
+          "changedPixels": 0,
+          "changedPct": 0,
+          "maxChannelDiff": 0,
+          "rmse": 0
+        },
+        {
+          "name": "crossing",
+          "before": {
+            "calls": 130,
+            "triangles": 81987
+          },
+          "after": {
+            "calls": 127,
+            "triangles": 82509
+          },
+          "pixelEqual": false,
+          "changedPixels": 2,
+          "changedPct": 0.0005,
+          "maxChannelDiff": 29,
+          "rmse": 0.03107785921413078
+        }
+      ]
+    }
+  }
+}

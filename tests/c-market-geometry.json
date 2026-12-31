@@ -1,0 +1,133 @@
+{
+  "wg2a-0004": {
+    "nodes": [
+      "C_BlueSign"
+    ],
+    "physical": "1.20 m bolt-fixed blue double-skinned plate; candidate 滨海路 and Latin letters are in authored texture"
+  },
+  "wg2a-0054": {
+    "nodes": [
+      "C_BlueSign"
+    ],
+    "physical": "Independently aimable left sign border; source plate switches from matte daylight to a more reflective raking-night coating."
+  },
+  "wg2a-0352": {
+    "nodes": [
+      "C_YieldPost"
+    ],
+    "physical": "Post, concrete foot, four exposed rusted bolt heads and back clamps, not the yield-face hit."
+  },
+  "wg2a-0402": {
+    "nodes": [
+      "C_YieldFace"
+    ],
+    "physical": "Actual triangular stop-priority shape, aged red rim, original readable 让 and rivets."
+  },
+  "wg2a-0405": {
+    "nodes": [
+      "C_RetroTab"
+    ],
+    "physical": "Lifted triangular foil film and adhesive, separate metallic surface in front of plate edge."
+  },
+  "wg2a-0452": {
+    "nodes": [
+      "C_NoPark"
+    ],
+    "physical": "Circular red/blue crossed face, metal skin, bolts, base and anchors."
+  },
+  "wg2a-2610": {
+    "nodes": [
+      "C_ParkingArrow"
+    ],
+    "physical": "Candidate temporary parking guidance, right arrow, scuffed metal face, seams and supports."
+  },
+  "wg2a-2006": {
+    "nodes": [
+      "C_Barriers"
+    ],
+    "physical": "Two staggered metal barriers with slats, feet and worn clip-on reflectors; fixed collision."
+  },
+  "wg2a-1256": {
+    "nodes": [
+      "C_WorksBoard"
+    ],
+    "physical": "A-frame warning, four splayed legs, brick weights, legible faded roadworks message and adjacent gravel."
+  },
+  "wg2a-2056": {
+    "nodes": [
+      "C_CatsEyes"
+    ],
+    "physical": "Seven chamfered road studs, scratches and six remaining amber inserts along the crossing shoulder."
+  },
+  "wg2a-0565": {
+    "nodes": [
+      "C_CycleLine"
+    ],
+    "physical": "Segmented worn lane-edge paint, missing segments, line bridging sidewalk/crossing; not a cycling simulation."
+  },
+  "wg2a-0260": {
+    "nodes": [
+      "StreetBed",
+      "StreetTraces"
+    ],
+    "physical": "Source market_lane.ground() chamfered roadside kerb, not a second curb; original chipped ochre trace in market_details.trim()."
+  },
+  "wg2a-0407": {
+    "nodes": [
+      "StreetBed"
+    ],
+    "physical": "Original market_lane.ground() raised slab and small grass fans in the actual joint; no new paver."
+  },
+  "wg2a-2067": {
+    "nodes": [
+      "FishStand",
+      "C_FishIce"
+    ],
+    "physical": "Original slatted orange fish crate, fish, nets, wet patches and scales; augmented with ice and scale chips, not a replacement crate."
+  },
+  "wg2a-2313": {
+    "nodes": [
+      "WasteBoard"
+    ],
+    "physical": "Original flattened, warped cardboard layers and rope binding. Added three bottles and a tied sack alongside, not another cardboard heap."
+  },
+  "wg2a-2562": {
+    "nodes": [
+      "BlindSlats"
+    ],
+    "physical": "Existing head rail, 23 bamboo slats and brass cord ring. Observe actual motion via existing pull; no new curtain."
+  },
+  "wg2a-2028": {
+    "nodes": [
+      "BulbSwitch"
+    ],
+    "physical": "The physical toggle on the pole is a different point from the old strand. Operates existing eight aging bulbs and the original market closing rules."
+  },
+  "wg2a-0064": {
+    "nodes": [
+      "HousePair2",
+      "C_DrainBed",
+      "C_RainRills"
+    ],
+    "physical": "Existing downpipe toe and grilled plate; added scale-appropriate moss/silt/leaves, visible water trickles only in rain."
+  },
+  "wg2a-0162": {
+    "nodes": [
+      "C_DrainBed",
+      "C_RainRills"
+    ],
+    "physical": "Two newly cut 0.31 m-wide iron sections continue an original grate, with chipped bars and debris; rain adds visible trickles."
+  },
+  "wg2a-2017": {
+    "nodes": [
+      "C_FishIce"
+    ],
+    "physical": "The second original (green) vented crate now contains a separate ice/fish load and hollow hanging dipper; distinct from orange 2067."
+  },
+  "wg2a-2414": {
+    "nodes": [
+      "TornNotices"
+    ],
+    "physical": "Reuse 25 individually uneven, curling notice layers on the actual old wall; aim at a separate glue/paper section rather than the 2306 front-center."
+  }
+}

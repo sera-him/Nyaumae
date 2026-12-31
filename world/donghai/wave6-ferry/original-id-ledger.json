@@ -1,0 +1,1915 @@
+[
+  {
+    "id": "wg2b-0007",
+    "sourceName": "海堤渡口候船栏",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "20m×8m水泥平台、盐渍、链栏、石凳、候船告示、白船及真实微动缆绳、北端实体步道",
+    "limits": "候选未定为正史；原文即为船仅可见不可登乘，未建真实航线",
+    "focus": {
+      "id": "wg2b-0007",
+      "at": [
+        0.02,
+        0,
+        -6.3
+      ],
+      "stand": [
+        0,
+        -7.45
+      ],
+      "eye": [
+        -0.25,
+        3.2,
+        -10.25
+      ]
+    },
+    "targetNode": "W24F_Platform_0007",
+    "hit": {
+      "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+      "point": [
+        0.02,
+        0,
+        -6.3
+      ],
+      "dist": 0,
+      "face": 298,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0058",
+    "sourceName": "渡口长凳与候船排队隔离桩",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "legacy-mapped-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "入口双长石凳、真实坐姿、木桩链栏及排队通道",
+    "limits": "无NPC按班次排队，无真实候船运营状态",
+    "focus": {
+      "id": "wg2b-0058",
+      "at": [
+        -3.03,
+        0.47,
+        -6.08
+      ],
+      "stand": [
+        -1.92,
+        -6.08
+      ],
+      "eye": [
+        -2.26,
+        1.1,
+        -6.18
+      ],
+      "seat": [
+        -3.03,
+        0.47,
+        -6.08
+      ]
+    },
+    "targetNode": "W24F_StoneBenchRow_0058",
+    "hit": {
+      "node": "W24F_StoneBenchRow_0058_1/W24F_StoneBenchRow_0058",
+      "point": [
+        -3.03,
+        0.47,
+        -6.08
+      ],
+      "dist": 0,
+      "face": 187,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "seatYaw": -1.5707963267948966,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "seatYaw",
+      "real sit surface"
+    ]
+  },
+  {
+    "id": "wg2b-0104",
+    "sourceName": "渡口天气公告牌",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "legacy-mapped-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "物理受潮木框实体牌，实际晴/雨/雾三态CanvasTexture",
+    "limits": "海况/风力、停航及台风事件待核，不据此判断启航",
+    "focus": {
+      "id": "wg2b-0104",
+      "at": [
+        -1.98,
+        1.45,
+        -8.467
+      ],
+      "stand": [
+        -1.73,
+        -9.22
+      ],
+      "eye": [
+        -1.98,
+        1.53,
+        -9.5
+      ]
+    },
+    "targetNode": "W24F_BoardFace_0104",
+    "hit": {
+      "node": "W24F_BoardFace_0104",
+      "point": [
+        -1.98,
+        1.45,
+        -8.467
+      ],
+      "dist": 0,
+      "face": 0,
+      "mat": "W24F_BoardFace_0104_paper"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "f.weather",
+      "actual CanvasTexture"
+    ]
+  },
+  {
+    "id": "wg2b-0155",
+    "sourceName": "渡口候船围栏与排队绳",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "绳栏木柱、绳圈、磨损股、物理标线和可达排队通道；固定障碍",
+    "limits": "未提供绳子可拉动作，固定符合原文",
+    "focus": {
+      "id": "wg2b-0155",
+      "at": [
+        0.79041,
+        0.62757,
+        -3.63668
+      ],
+      "stand": [
+        0.12,
+        -3.46
+      ],
+      "eye": [
+        0.28,
+        1.03,
+        -3.46
+      ]
+    },
+    "targetNode": "W24F_QueueRope_0155",
+    "hit": {
+      "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+      "point": [
+        0.79041,
+        0.62757,
+        -3.63668
+      ],
+      "dist": 0.01266,
+      "face": 508,
+      "mat": "W24F_Uncoated_surfaces"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0203",
+    "sourceName": "渡口候船长椅磨损",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "legacy-mapped-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "磨白木凳、三条靠背、地脚；实际坐面和朝向",
+    "limits": "无独立倚靠动画",
+    "focus": {
+      "id": "wg2b-0203",
+      "at": [
+        -3.02,
+        0.472,
+        -0.6
+      ],
+      "stand": [
+        -1.93,
+        -0.6
+      ],
+      "eye": [
+        -2.24,
+        1.06,
+        -0.45
+      ],
+      "seat": [
+        -3.02,
+        0.472,
+        -0.6
+      ]
+    },
+    "targetNode": "W24F_WoodBenchSeat_0203",
+    "hit": {
+      "node": "W24F_WoodBenchSeat_0203_1/W24F_WoodBenchSeat_0203",
+      "point": [
+        -3.02,
+        0.472,
+        -0.6
+      ],
+      "dist": 0,
+      "face": 55,
+      "mat": "W24F_Oiled_fir"
+    },
+    "seatYaw": -1.5707963267948966,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "seatYaw",
+      "real sit surface"
+    ]
+  },
+  {
+    "id": "wg2b-0253",
+    "sourceName": "渡口候船班次告示牌",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "legacy-mapped-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "木框班次纸牌、受潮与边框，原地查看",
+    "limits": "航线/班次待核定；未实现班次天气业务联动",
+    "focus": {
+      "id": "wg2b-0253",
+      "at": [
+        2.14,
+        1.45,
+        -8.467
+      ],
+      "stand": [
+        1.94,
+        -9.23
+      ],
+      "eye": [
+        2.14,
+        1.55,
+        -9.5
+      ]
+    },
+    "targetNode": "W24F_BoardFace_0253",
+    "hit": {
+      "node": "W24F_BoardFace_0253",
+      "point": [
+        2.14,
+        1.45,
+        -8.467
+      ],
+      "dist": 0,
+      "face": 0,
+      "mat": "W24F_BoardFace_0253_paper"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0303",
+    "sourceName": "渡口候船排队扶手",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "金属横杆、磨亮握位、可达观察",
+    "limits": "未实现手部抓握动作",
+    "focus": {
+      "id": "wg2b-0303",
+      "at": [
+        2.90704,
+        0.93677,
+        -1.89878
+      ],
+      "stand": [
+        2.2,
+        -1.9
+      ],
+      "eye": [
+        2.4,
+        1.24,
+        -1.69
+      ]
+    },
+    "targetNode": "W24F_QueueMetalGrip_0303",
+    "hit": {
+      "node": "W24F_QueueMetalGrip_0303",
+      "point": [
+        2.90704,
+        0.93677,
+        -1.89878
+      ],
+      "dist": 0.00366,
+      "face": 185,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0353",
+    "sourceName": "渡口候船顶棚滴雨",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "棚下遮雨、檐口12雨滴和积水随雨显隐、地面湿痕",
+    "limits": "未模拟完整水循环",
+    "focus": {
+      "id": "wg2b-0353",
+      "at": [
+        -0.72,
+        0.003,
+        2.63
+      ],
+      "stand": [
+        0.04,
+        2.45
+      ],
+      "eye": [
+        0.22,
+        0.79,
+        2.75
+      ]
+    },
+    "targetNode": "W24F_StaticRainTraces",
+    "hit": {
+      "node": "W24F_StaticRainTraces",
+      "point": [
+        -0.72,
+        0.003,
+        2.63
+      ],
+      "dist": 0,
+      "face": 29,
+      "mat": "W24F_Uncoated_surfaces"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "f.rain",
+      "RainDrop0..5",
+      "RainDropSecondary0..5",
+      "RainPuddles_0353"
+    ]
+  },
+  {
+    "id": "wg2b-0403",
+    "sourceName": "渡口候船长凳靠背",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "held-component-or-action",
+    "countNativeIfInstalled": false,
+    "relatedId": "wg2b-0203",
+    "reason": "真实木凳三条靠背（实射线），附属部件不独立计点；独立倚靠姿态未实现。",
+    "physicalEvidence": {
+      "id": "wg2b-0403",
+      "node": "WoodBenchBack_0403",
+      "focus": {
+        "id": "wg2b-0403",
+        "at": [
+          -3.224,
+          0.79045,
+          -0.60005
+        ],
+        "stand": [
+          -1.95,
+          -0.71
+        ],
+        "eye": [
+          -2.2,
+          1.25,
+          -0.65
+        ]
+      },
+      "hit": {
+        "node": "W24F_WoodBenchBack_0403_1/W24F_WoodBenchBack_0403",
+        "point": [
+          -3.224,
+          0.79045,
+          -0.60005
+        ],
+        "dist": 0.0011,
+        "face": 62,
+        "mat": "W24F_Oiled_fir"
+      },
+      "walk": true
+    },
+    "limits": "不注册Focus，不按已完成/同源关闭统计。"
+  },
+  {
+    "id": "wg2b-0453",
+    "sourceName": "渡口候船栏缆绳",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "alias-source-same-host",
+    "countNativeIfInstalled": false,
+    "primaryId": "wg2b-0155",
+    "implemented": "同一排队尼龙绳另外一跨；实射线同网格",
+    "limits": "无扶握",
+    "proof": {
+      "id": "wg2b-0453",
+      "node": "QueueRope_0155",
+      "focus": {
+        "id": "wg2b-0453",
+        "at": [
+          0.79449,
+          0.63334,
+          -1.64941
+        ],
+        "stand": [
+          0.1,
+          -1.65
+        ],
+        "eye": [
+          0.24,
+          0.97,
+          -1.59
+        ]
+      },
+      "hit": {
+        "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+        "point": [
+          0.79449,
+          0.63334,
+          -1.64941
+        ],
+        "dist": 0.00647,
+        "face": 781,
+        "mat": "W24F_Uncoated_surfaces"
+      },
+      "walk": true
+    }
+  },
+  {
+    "id": "wg2b-0503",
+    "sourceName": "渡口候船棚顶透光板",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "legacy-mapped-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "半透明PC板、金属压条、实际棚下顶面雨遮和可走地面",
+    "limits": "不承诺屋面完整积灰或每片独立交互",
+    "focus": {
+      "id": "wg2b-0503",
+      "at": [
+        -1.55796,
+        2.34138,
+        -2.4026
+      ],
+      "stand": [
+        -1.95,
+        -2.65
+      ],
+      "eye": [
+        -1.34,
+        1.42,
+        -2.68
+      ]
+    },
+    "targetNode": "W24F_ShelterPC_0503",
+    "hit": {
+      "node": "W24F_ShelterPC_0503_3/W24F_ShelterPC_0503",
+      "point": [
+        -1.55796,
+        2.34138,
+        -2.4026
+      ],
+      "dist": 0.00924,
+      "face": 17,
+      "mat": "W24F_Fogged_glass"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0558",
+    "sourceName": "渡口系船缆绳桩头",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "短桩、旧缆圈、动态连接船端的绳体",
+    "limits": "仅系船状态观察，无解缆操船",
+    "focus": {
+      "id": "wg2b-0558",
+      "at": [
+        3.41915,
+        0.439,
+        1.21087
+      ],
+      "stand": [
+        2.43,
+        1.88
+      ],
+      "eye": [
+        3.02,
+        0.91,
+        1.62
+      ]
+    },
+    "targetNode": "W24F_MooringPost_0558",
+    "hit": {
+      "node": "W24F_MooringPost_0558_2/W24F_MooringPost_0558",
+      "point": [
+        3.41915,
+        0.439,
+        1.21087
+      ],
+      "dist": 0.00157,
+      "face": 183,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "FerryBoat",
+      "MoorLine_0558",
+      "BoatMoorEnd"
+    ]
+  },
+  {
+    "id": "wg2b-0605",
+    "sourceName": "渡口候船栏杆铁链",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "真实链环弧线、金属杆/石柱、外围防越界",
+    "limits": "无NPC凭栏",
+    "focus": {
+      "id": "wg2b-0605",
+      "at": [
+        3.82194,
+        0.5991,
+        -4.64597
+      ],
+      "stand": [
+        2.24,
+        -4.15
+      ],
+      "eye": [
+        3.25,
+        0.89,
+        -4.36
+      ]
+    },
+    "targetNode": "W24F_OuterChainRail_0605",
+    "hit": {
+      "node": "W24F_OuterChainRail_0605",
+      "point": [
+        3.82194,
+        0.5991,
+        -4.64597
+      ],
+      "dist": 0.0099,
+      "face": 955,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0654",
+    "sourceName": "渡口候船石台阶",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "真实防滑阶级、磨损苔痕、两侧扶手",
+    "limits": "安全阻挡，不能走阶或上下船",
+    "focus": {
+      "id": "wg2b-0654",
+      "at": [
+        4.2095,
+        -0.13,
+        4.70246
+      ],
+      "stand": [
+        2.99,
+        4.67
+      ],
+      "eye": [
+        3.35,
+        1.68,
+        4.48
+      ],
+      "reach": 2.4
+    },
+    "targetNode": "W24F_StoneSteps_0654",
+    "hit": {
+      "node": "W24F_StoneSteps_0654_1/W24F_StoneSteps_0654",
+      "point": [
+        4.2095,
+        -0.13,
+        4.70246
+      ],
+      "dist": 0.02228,
+      "face": 55,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0658",
+    "sourceName": "轮渡班次调整告示牌",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "真实告示牌，方向/时段占位文字",
+    "limits": "不编实际停航/调整日期",
+    "focus": {
+      "id": "wg2b-0658",
+      "at": [
+        -3.253,
+        1.39,
+        5.64
+      ],
+      "stand": [
+        -2.38,
+        5.92
+      ],
+      "eye": [
+        -2.53,
+        1.49,
+        5.67
+      ]
+    },
+    "targetNode": "W24F_BoardFace_0658",
+    "hit": {
+      "node": "W24F_BoardFace_0658",
+      "point": [
+        -3.253,
+        1.39,
+        5.64
+      ],
+      "dist": 0,
+      "face": 1,
+      "mat": "W24F_BoardFace_0658_paper"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0703",
+    "sourceName": "渡口候船石礅座",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "独立两只矮石墩实际坐面和磨边",
+    "limits": "竹篮位未单列交互",
+    "focus": {
+      "id": "wg2b-0703",
+      "at": [
+        -2.95,
+        0.483,
+        7.12
+      ],
+      "stand": [
+        -1.99,
+        7.08
+      ],
+      "eye": [
+        -2.24,
+        1.09,
+        7.27
+      ],
+      "seat": [
+        -2.95,
+        0.483,
+        7.12
+      ]
+    },
+    "targetNode": "W24F_StonePlinthSeats_0703",
+    "hit": {
+      "node": "W24F_StonePlinthSeats_0703_1/W24F_StonePlinthSeats_0703",
+      "point": [
+        -2.95,
+        0.483,
+        7.12
+      ],
+      "dist": 0,
+      "face": 54,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "seatYaw": -1.5707963267948966,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "seatYaw",
+      "real sit surface"
+    ]
+  },
+  {
+    "id": "wg2b-0708",
+    "sourceName": "轮渡候船饮水点",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "实际饮水台、纸杯、龙头旋转和水流开关归位",
+    "limits": "没有取水容器、饮用动作、库存/口渴",
+    "focus": {
+      "id": "wg2b-0708",
+      "at": [
+        -3.04045,
+        1.04286,
+        -3.38011
+      ],
+      "stand": [
+        -1.9,
+        -3.35
+      ],
+      "eye": [
+        -2.26,
+        1.29,
+        -3.19
+      ],
+      "action": "打开饮水龙头"
+    },
+    "targetNode": "W24F_DrinkBasin_0708",
+    "hit": {
+      "node": "W24F_DrinkBasin_0708_1/W24F_DrinkBasin_0708",
+      "point": [
+        -3.04045,
+        1.04286,
+        -3.38011
+      ],
+      "dist": 0.00048,
+      "face": 593,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "mountFerry.act",
+      "DrinkTapPivot",
+      "DrinkStream"
+    ]
+  },
+  {
+    "id": "wg2b-0753",
+    "sourceName": "渡口候船牵绳栏",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "alias-source-same-host",
+    "countNativeIfInstalled": false,
+    "primaryId": "wg2b-0155",
+    "implemented": "同一绳栏不同跨度；实射线",
+    "limits": "无候船NPC",
+    "proof": {
+      "id": "wg2b-0753",
+      "node": "QueueRope_0155",
+      "focus": {
+        "id": "wg2b-0753",
+        "at": [
+          0.80215,
+          0.63074,
+          0.18051
+        ],
+        "stand": [
+          0.1,
+          0.12
+        ],
+        "eye": [
+          0.26,
+          1.03,
+          0.17
+        ]
+      },
+      "hit": {
+        "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+        "point": [
+          0.80215,
+          0.63074,
+          0.18051
+        ],
+        "dist": 0.03248,
+        "face": 1039,
+        "mat": "W24F_Uncoated_surfaces"
+      },
+      "walk": true
+    }
+  },
+  {
+    "id": "wg2b-0758",
+    "sourceName": "候船棚角休息石凳",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "alias-source-same-host",
+    "countNativeIfInstalled": false,
+    "primaryId": "wg2b-0857",
+    "implemented": "同棚角双石凳组包含实际可坐矮凳、磨边及编织篮",
+    "limits": "共享0857真实座面，不额外建凳",
+    "proof": {
+      "representativeFocus": {
+        "id": "wg2b-0857",
+        "at": [
+          -3.03,
+          0.455,
+          3.02
+        ],
+        "stand": [
+          -1.92,
+          3.03
+        ],
+        "eye": [
+          -2.26,
+          1.02,
+          3.11
+        ],
+        "seat": [
+          -3.03,
+          0.455,
+          3.02
+        ]
+      },
+      "representativeHit": {
+        "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+        "point": [
+          -3.03,
+          0.455,
+          3.02
+        ],
+        "dist": 0,
+        "face": 187,
+        "mat": "W24F_Salt_worn_cement"
+      }
+    }
+  },
+  {
+    "id": "wg2b-0805",
+    "sourceName": "渡口候船栏扶手横杆",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "海边独立磨亮横杆，固定真实几何",
+    "limits": "未实现人手可靠握姿态",
+    "focus": {
+      "id": "wg2b-0805",
+      "at": [
+        3.77259,
+        1.03859,
+        5.45895
+      ],
+      "stand": [
+        2.91,
+        5.45
+      ],
+      "eye": [
+        3.19,
+        1.31,
+        5.28
+      ]
+    },
+    "targetNode": "W24F_RailHandgrip_0805",
+    "hit": {
+      "node": "W24F_RailHandgrip_0805",
+      "point": [
+        3.77259,
+        1.03859,
+        5.45895
+      ],
+      "dist": 0.0039,
+      "face": 209,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0853",
+    "sourceName": "渡口候船石礅靠垫",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "独立旧布垫石墩、实际布坐面",
+    "limits": "旁竹篮未另建，附近棚角篮属于0857",
+    "focus": {
+      "id": "wg2b-0853",
+      "at": [
+        -1.87059,
+        0.53355,
+        8.72014
+      ],
+      "stand": [
+        -0.96,
+        8.67
+      ],
+      "eye": [
+        -1.17,
+        1.06,
+        8.55
+      ],
+      "seat": [
+        -1.87,
+        0.53359,
+        8.72
+      ]
+    },
+    "targetNode": "W24F_PaddedStoneSeat_0853",
+    "hit": {
+      "node": "W24F_PaddedStoneSeat_0853_2/W24F_PaddedStoneSeat_0853",
+      "point": [
+        -1.87059,
+        0.53355,
+        8.72014
+      ],
+      "dist": 0.00076,
+      "face": 81,
+      "mat": "W24F_Sailcloth"
+    },
+    "seatYaw": -1.5707963267948966,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "seatYaw",
+      "real sit surface"
+    ]
+  },
+  {
+    "id": "wg2b-0857",
+    "sourceName": "候船棚角石凳排",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "棚角两条带间隙石凳及真实编织篮、实际坐面",
+    "limits": "无需重复登记同一组凳",
+    "focus": {
+      "id": "wg2b-0857",
+      "at": [
+        -3.03,
+        0.455,
+        3.02
+      ],
+      "stand": [
+        -1.92,
+        3.03
+      ],
+      "eye": [
+        -2.26,
+        1.02,
+        3.11
+      ],
+      "seat": [
+        -3.03,
+        0.455,
+        3.02
+      ]
+    },
+    "targetNode": "W24F_ShelterStoneRow_0857",
+    "hit": {
+      "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+      "point": [
+        -3.03,
+        0.455,
+        3.02
+      ],
+      "dist": 0,
+      "face": 187,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "seatYaw": -1.5707963267948966,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "seatYaw",
+      "real sit surface"
+    ]
+  },
+  {
+    "id": "wg2b-0903",
+    "sourceName": "渡口候船扶手石柱",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "held-component-or-action",
+    "countNativeIfInstalled": false,
+    "relatedId": "wg2b-0605",
+    "reason": "真实外围石柱与链栏/横杆共存（实射线），独立石柱握姿不足。",
+    "physicalEvidence": {
+      "id": "wg2b-0903",
+      "node": "PerimeterPosts_0903",
+      "focus": {
+        "id": "wg2b-0903",
+        "at": [
+          -3.81629,
+          1.07786,
+          -1.49786
+        ],
+        "stand": [
+          -2.08,
+          -1.53
+        ],
+        "eye": [
+          -2.65,
+          1.32,
+          -1.74
+        ]
+      },
+      "hit": {
+        "node": "W24F_PerimeterPosts_0903_1/W24F_PerimeterPosts_0903",
+        "point": [
+          -3.81629,
+          1.07786,
+          -1.49786
+        ],
+        "dist": 0.01072,
+        "face": 257,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "walk": true
+    },
+    "limits": "不注册Focus，不按已完成/同源关闭统计。"
+  },
+  {
+    "id": "wg2b-0907",
+    "sourceName": "候船棚顶集水板",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "legacy-mapped-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "坡面及檐沟构件、真实檐滴/遮雨",
+    "limits": "未模拟集水面逐滴汇流",
+    "focus": {
+      "id": "wg2b-0907",
+      "at": [
+        -0.66119,
+        2.29546,
+        4.69693
+      ],
+      "stand": [
+        0.03,
+        4.67
+      ],
+      "eye": [
+        0.16,
+        2.48,
+        4.35
+      ]
+    },
+    "targetNode": "W24F_RoofGutter_0907",
+    "hit": {
+      "node": "W24F_RoofGutter_0907",
+      "point": [
+        -0.66119,
+        2.29546,
+        4.69693
+      ],
+      "dist": 0.07629,
+      "face": 189,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0953",
+    "sourceName": "渡口候船台阶扶手",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "台阶侧向扶手、支点、防滑阶面",
+    "limits": "未实际抓握及踩踏台阶",
+    "focus": {
+      "id": "wg2b-0953",
+      "at": [
+        4.53546,
+        0.678,
+        5.4218
+      ],
+      "stand": [
+        2.86,
+        5.4
+      ],
+      "eye": [
+        3.3,
+        1.46,
+        5.53
+      ],
+      "reach": 2.65
+    },
+    "targetNode": "W24F_StepsSideRail_0953",
+    "hit": {
+      "node": "W24F_StepsSideRail_0953",
+      "point": [
+        4.53546,
+        0.678,
+        5.4218
+      ],
+      "dist": 0.02437,
+      "face": 97,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-0957",
+    "sourceName": "候棚角石凳排",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "alias-source-same-host",
+    "countNativeIfInstalled": false,
+    "primaryId": "wg2b-0857",
+    "implemented": "原scene、appearance、interaction同位同物；同一双石凳组",
+    "limits": "使用0857座位",
+    "proof": {
+      "representativeFocus": {
+        "id": "wg2b-0857",
+        "at": [
+          -3.03,
+          0.455,
+          3.02
+        ],
+        "stand": [
+          -1.92,
+          3.03
+        ],
+        "eye": [
+          -2.26,
+          1.02,
+          3.11
+        ],
+        "seat": [
+          -3.03,
+          0.455,
+          3.02
+        ]
+      },
+      "representativeHit": {
+        "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+        "point": [
+          -3.03,
+          0.455,
+          3.02
+        ],
+        "dist": 0,
+        "face": 187,
+        "mat": "W24F_Salt_worn_cement"
+      }
+    }
+  },
+  {
+    "id": "wg2b-1004",
+    "sourceName": "候船绳栏间隔挂钩",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "实际金属挂钩、安装底板及螺钉",
+    "limits": "未实现挂包或库存",
+    "focus": {
+      "id": "wg2b-1004",
+      "at": [
+        0.97181,
+        0.64835,
+        -0.76617
+      ],
+      "stand": [
+        1.53,
+        -0.78
+      ],
+      "eye": [
+        1.31,
+        0.96,
+        -0.76
+      ]
+    },
+    "targetNode": "W24F_RopeHook_1004",
+    "hit": {
+      "node": "W24F_RopeHook_1004",
+      "point": [
+        0.97181,
+        0.64835,
+        -0.76617
+      ],
+      "dist": 0.28534,
+      "face": 89,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-1053",
+    "sourceName": "候船栏立柱铸铁底座",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "圆盘铸铁底座、四螺栓及磨损",
+    "limits": "部件观察，不虚构倚靠动作",
+    "focus": {
+      "id": "wg2b-1053",
+      "at": [
+        2.84649,
+        0.053,
+        -0.84363
+      ],
+      "stand": [
+        2.23,
+        -0.84
+      ],
+      "eye": [
+        2.43,
+        0.6,
+        -0.93
+      ]
+    },
+    "targetNode": "W24F_QueueIronFoot_1053",
+    "hit": {
+      "node": "W24F_QueueIronFoot_1053_1/W24F_QueueIronFoot_1053",
+      "point": [
+        2.84649,
+        0.053,
+        -0.84363
+      ],
+      "dist": 0.02914,
+      "face": 183,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-1103",
+    "sourceName": "候船台阶侧傍石墩",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "held-component-or-action",
+    "countNativeIfInstalled": false,
+    "relatedId": "wg2b-0654",
+    "reason": "真实侧石墩（实射线），仍在不可登船侧，未实现可靠傍。",
+    "physicalEvidence": {
+      "id": "wg2b-1103",
+      "node": "StepSideStone_1103",
+      "focus": {
+        "id": "wg2b-1103",
+        "at": [
+          3.88916,
+          0.491,
+          3.84985
+        ],
+        "stand": [
+          2.91,
+          3.83
+        ],
+        "eye": [
+          3.28,
+          1.22,
+          3.74
+        ]
+      },
+      "hit": {
+        "node": "W24F_StepSideStone_1103_1/W24F_StepSideStone_1103",
+        "point": [
+          3.88916,
+          0.491,
+          3.84985
+        ],
+        "dist": 0.00131,
+        "face": 10,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "walk": true
+    },
+    "limits": "不注册Focus，不按已完成/同源关闭统计。"
+  },
+  {
+    "id": "wg2b-1153",
+    "sourceName": "候船栏端首石望柱",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "入口两端磨圆石望柱、铁链端位及开口",
+    "limits": "未实现倚靠动作",
+    "focus": {
+      "id": "wg2b-1153",
+      "at": [
+        1.52858,
+        1.14481,
+        -9.73288
+      ],
+      "stand": [
+        0.7,
+        -9.44
+      ],
+      "eye": [
+        0.93,
+        1.3,
+        -9.54
+      ]
+    },
+    "targetNode": "W24F_TerminalStonePost_1153",
+    "hit": {
+      "node": "W24F_TerminalStonePost_1153_1/W24F_TerminalStonePost_1153",
+      "point": [
+        1.52858,
+        1.14481,
+        -9.73288
+      ],
+      "dist": 0.0634,
+      "face": 333,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-1203",
+    "sourceName": "渡口登船窄跳板",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "legacy-mapped-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "岸船窄木跳板，船端跟随连接且岸端固定",
+    "limits": "不可跨板或上下船，无真实航线",
+    "focus": {
+      "id": "wg2b-1203",
+      "at": [
+        5.29104,
+        -0.47133,
+        4.70018
+      ],
+      "stand": [
+        2.99,
+        4.9
+      ],
+      "eye": [
+        3.34,
+        2.02,
+        4.36
+      ],
+      "reach": 3.05
+    },
+    "targetNode": "W24F_Gangplank_1203",
+    "hit": {
+      "node": "W24F_Gangplank_1203_1/W24F_Gangplank_1203",
+      "point": [
+        5.29104,
+        -0.47133,
+        4.70018
+      ],
+      "dist": 0.0017,
+      "face": 54,
+      "mat": "W24F_Oiled_fir"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": [
+      "FerryBoat",
+      "Gangplank_1203",
+      "BoatGangEnd",
+      "actionView"
+    ]
+  },
+  {
+    "id": "wg2b-1253",
+    "sourceName": "候船台阶侧墙扶手",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "台阶侧墙真实固定扶手、独立构件可观察",
+    "limits": "未实现抓握及登船通行",
+    "focus": {
+      "id": "wg2b-1253",
+      "at": [
+        4.6032,
+        0.13372,
+        4.05358
+      ],
+      "stand": [
+        2.94,
+        4
+      ],
+      "eye": [
+        3.23,
+        1.7,
+        3.63
+      ],
+      "reach": 2.55
+    },
+    "targetNode": "W24F_StepWallGrip_1253",
+    "hit": {
+      "node": "W24F_StepWallGrip_1253_2/W24F_StepWallGrip_1253",
+      "point": [
+        4.6032,
+        0.13372,
+        4.05358
+      ],
+      "dist": 0.0322,
+      "face": 94,
+      "mat": "W24F_Patinated_steel"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-1303",
+    "sourceName": "候船石级防滑齿纹",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "实际突出防滑条纹/缝，实射线",
+    "limits": "未模拟鞋底摩擦或开放阶级步行",
+    "focus": {
+      "id": "wg2b-1303",
+      "at": [
+        4.42961,
+        -0.242,
+        4.67
+      ],
+      "stand": [
+        2.98,
+        4.2
+      ],
+      "eye": [
+        3.43,
+        2.35,
+        4.68
+      ],
+      "reach": 2.55
+    },
+    "targetNode": "W24F_StepGripTreads_1303",
+    "hit": {
+      "node": "W24F_StepGripTreads_1303",
+      "point": [
+        4.42961,
+        -0.242,
+        4.67
+      ],
+      "dist": 0.00107,
+      "face": 186,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-1353",
+    "sourceName": "候船绳栏立柱顶球",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "held-component-or-action",
+    "countNativeIfInstalled": false,
+    "relatedId": "wg2b-0155",
+    "reason": "真实木柱圆顶球（实射线）是部件；源要求铁链侧系，而主体尼龙绳，不能称落实。",
+    "physicalEvidence": {
+      "id": "wg2b-1353",
+      "node": "RopePostTop_1353",
+      "focus": {
+        "id": "wg2b-1353",
+        "at": [
+          0.80103,
+          0.99522,
+          -4.60657
+        ],
+        "stand": [
+          0.1,
+          -4.94
+        ],
+        "eye": [
+          0.3,
+          1.24,
+          -4.75
+        ]
+      },
+      "hit": {
+        "node": "W24F_RopePostTop_1353_1/W24F_RopePostTop_1353",
+        "point": [
+          0.80103,
+          0.99522,
+          -4.60657
+        ],
+        "dist": 0.02639,
+        "face": 67,
+        "mat": "W24F_Oiled_fir"
+      },
+      "walk": true
+    },
+    "limits": "不注册Focus，不按已完成/同源关闭统计。"
+  },
+  {
+    "id": "wg2b-1403",
+    "sourceName": "候船绳栏石础座",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "held-component-or-action",
+    "countNativeIfInstalled": false,
+    "relatedId": "wg2b-0155",
+    "reason": "真实石础/螺栓（实射线），源提铁链关系不足，不能单列。",
+    "physicalEvidence": {
+      "id": "wg2b-1403",
+      "node": "RopeStoneFoot_1403",
+      "focus": {
+        "id": "wg2b-1403",
+        "at": [
+          0.73514,
+          0.116,
+          -4.58971
+        ],
+        "stand": [
+          0.13,
+          -4.3
+        ],
+        "eye": [
+          0.28,
+          0.57,
+          -4.46
+        ]
+      },
+      "hit": {
+        "node": "W24F_RopeStoneFoot_1403_1/W24F_RopeStoneFoot_1403",
+        "point": [
+          0.73514,
+          0.116,
+          -4.58971
+        ],
+        "dist": 0.07945,
+        "face": 10,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "walk": true
+    },
+    "limits": "不注册Focus，不按已完成/同源关闭统计。"
+  },
+  {
+    "id": "wg2b-1455",
+    "sourceName": "渡口候船长条座椅脚钉",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "held-component-or-action",
+    "countNativeIfInstalled": false,
+    "relatedId": "wg2b-0203",
+    "reason": "真实座椅钢地脚/销钉（实射线），同一凳；防滑力学未实现。",
+    "physicalEvidence": {
+      "id": "wg2b-1455",
+      "node": "BenchFootPins_1455",
+      "focus": {
+        "id": "wg2b-1455",
+        "at": [
+          -2.766,
+          0.06,
+          -1.32
+        ],
+        "stand": [
+          -2.03,
+          -1.27
+        ],
+        "eye": [
+          -2.39,
+          0.42,
+          -1.18
+        ]
+      },
+      "hit": {
+        "node": "W24F_BenchFootPins_1455_1/W24F_BenchFootPins_1455",
+        "point": [
+          -2.766,
+          0.06,
+          -1.32
+        ],
+        "dist": 0,
+        "face": 286,
+        "mat": "W24F_Patinated_steel"
+      },
+      "walk": true
+    },
+    "limits": "不注册Focus，不按已完成/同源关闭统计。"
+  },
+  {
+    "id": "wg2b-1504",
+    "sourceName": "渡口系缆旧绳桩",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "独立备用石桩、缆绳套圈和尾端，非0558动态桩",
+    "limits": "未提供解绳或系新船操作",
+    "focus": {
+      "id": "wg2b-1504",
+      "at": [
+        3.42807,
+        0.386,
+        7.45061
+      ],
+      "stand": [
+        2.57,
+        7.53
+      ],
+      "eye": [
+        2.99,
+        0.84,
+        7.59
+      ]
+    },
+    "targetNode": "W24F_OldMoorStone_1504",
+    "hit": {
+      "node": "W24F_OldMoorStone_1504_1/W24F_OldMoorStone_1504",
+      "point": [
+        3.42807,
+        0.386,
+        7.45061
+      ],
+      "dist": 0.00285,
+      "face": 54,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-1554",
+    "sourceName": "渡口木船登船跳板",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "legacy-mapped-only",
+    "finalInstalled": false,
+    "disposition": "alias-source-same-host",
+    "countNativeIfInstalled": false,
+    "primaryId": "wg2b-1203",
+    "implemented": "同一候选渡口岸船木跳板真实实体",
+    "limits": "源要求走过未实现；船体材料不据原木船描述认定",
+    "proof": {
+      "representativeFocus": {
+        "id": "wg2b-1203",
+        "at": [
+          5.29104,
+          -0.47133,
+          4.70018
+        ],
+        "stand": [
+          2.99,
+          4.9
+        ],
+        "eye": [
+          3.34,
+          2.02,
+          4.36
+        ],
+        "reach": 3.05
+      },
+      "representativeHit": {
+        "node": "W24F_Gangplank_1203_1/W24F_Gangplank_1203",
+        "point": [
+          5.29104,
+          -0.47133,
+          4.70018
+        ],
+        "dist": 0.0017,
+        "face": 54,
+        "mat": "W24F_Oiled_fir"
+      }
+    }
+  },
+  {
+    "id": "wg2b-1604",
+    "sourceName": "渡口候船入口地垫",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "native-candidate",
+    "countNativeIfInstalled": true,
+    "implemented": "磨损编织地垫及实际脚底高程可通行",
+    "limits": "未模拟软体或脱线动态",
+    "focus": {
+      "id": "wg2b-1604",
+      "at": [
+        0.02937,
+        0.0365,
+        -10.59776
+      ],
+      "stand": [
+        0,
+        -11.4
+      ],
+      "eye": [
+        0.16,
+        0.76,
+        -11.06
+      ]
+    },
+    "targetNode": "W24F_EntryMat_1604",
+    "hit": {
+      "node": "W24F_EntryMat_1604_1/W24F_EntryMat_1604",
+      "point": [
+        0.02937,
+        0.0365,
+        -10.59776
+      ],
+      "dist": 0.0042,
+      "face": 10,
+      "mat": "W24F_Sailcloth"
+    },
+    "seatYaw": null,
+    "physicalProofFile": "evidence/ray-and-action-proof.json",
+    "runtimeActions": []
+  },
+  {
+    "id": "wg2b-1654",
+    "sourceName": "渡口候船绳栏木杆",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "held-component-or-action",
+    "countNativeIfInstalled": false,
+    "relatedId": "wg2b-0155",
+    "reason": "旧木柱/绳圈属同组排队栏；原横穿木杆及石础关系尚不完整，无独立首射线，不闭账。",
+    "physicalEvidence": null,
+    "limits": "不注册Focus，不按已完成/同源关闭统计。"
+  },
+  {
+    "id": "wg2b-1704",
+    "sourceName": "渡口候船栏穿铁链",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "alias-source-same-host",
+    "countNativeIfInstalled": false,
+    "primaryId": "wg2b-0058",
+    "implemented": "同一木柱之间旧铁链固定实体；额外真实钢链首射线face616",
+    "limits": "固定观察，不提供攀拉",
+    "proof": {
+      "id": "wg2b-1704",
+      "host": "wg2b-0058",
+      "node": "W24F_WaitingIsolationChain_0058",
+      "near": [
+        2.91,
+        0.58,
+        -5.6
+      ],
+      "stand": [
+        2.2,
+        -5.6
+      ],
+      "eye": [
+        2.44,
+        0.92,
+        -5.64
+      ],
+      "hit": {
+        "node": "W24F_WaitingIsolationChain_0058_3/W24F_WaitingIsolationChain_0058",
+        "point": [
+          2.9010206554196136,
+          0.5855340343034174,
+          -5.5496037930549775
+        ],
+        "face": 616,
+        "mat": "W24F_Patinated_steel"
+      },
+      "standClear": true,
+      "noNewFocus": true
+    }
+  },
+  {
+    "id": "wg2b-1754",
+    "sourceName": "渡口候船石墩坐凳",
+    "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "priorV23Status": "preview-record-only",
+    "finalInstalled": false,
+    "disposition": "alias-source-same-host",
+    "countNativeIfInstalled": false,
+    "primaryId": "wg2b-0703",
+    "implemented": "同一沿平台西南侧栏两只磨圆边石墩，真实座面",
+    "limits": "不另登记第三组石墩",
+    "proof": {
+      "representativeFocus": {
+        "id": "wg2b-0703",
+        "at": [
+          -2.95,
+          0.483,
+          7.12
+        ],
+        "stand": [
+          -1.99,
+          7.08
+        ],
+        "eye": [
+          -2.24,
+          1.09,
+          7.27
+        ],
+        "seat": [
+          -2.95,
+          0.483,
+          7.12
+        ]
+      },
+      "representativeHit": {
+        "node": "W24F_StonePlinthSeats_0703_1/W24F_StonePlinthSeats_0703",
+        "point": [
+          -2.95,
+          0.483,
+          7.12
+        ],
+        "dist": 0,
+        "face": 54,
+        "mat": "W24F_Salt_worn_cement"
+      }
+    }
+  }
+]

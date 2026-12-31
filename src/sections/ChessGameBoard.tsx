@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
+import './chessGameBoard.css';
+import { chessPieces } from '@/data/chess';
+import { ChessPieceIcon } from './ChessPieceIcon';
+import { ChessDisplay, displayModes, saveDisplay, type DisplayMode } from './chessDisplay';
+import { shortNames } from '@/game/chess/glyphs';
+import { getLocale } from '@/lib/i18n';
 import { L } from '@/lib/translations/manual';
 
 import { AnimatePresence, motion } from 'framer-motion';
@@ -7,18 +13,24 @@ import { pieceTierColorMap } from '@/lib/highlightUtils';
 import { confirmAction } from '@/lib/confirmAction';
 import { useChessStore } from '@/stores/chessStore';
 import type { CheeseType, PieceType, Player } from '@/game/chess/types';
-import { BOARD_SIZE, POISON_IMMUNE } from '@/game/chess/types';
-import { getPiece, coordName } from '@/game/chess/board';
+import { BOARD_SIZE, POISON_IMMUNE, CRITICAL_PIECES } from '@/game/chess/types';
+import { boardPopulation, exchangeValue } from '@/game/chess/evaluation';
+import { getPiece, coordName, pieceKey } from '@/game/chess/board';
 import { applyPoisonFilter, canDecrypt, getNonCriticalVariety } from '@/game/chess/rules';
 import { tierColorClass, tierIcon } from '@/data/chessValue';
 import { CATEGORY_ORDER, CLOCK_PRESETS } from '@/game/chess/clockPresets';
 import { formatClock, formatDuration, formatSignedClock, poisonData } from './chessRulesModel';
 import { ChessEditPanel, ChessRecordPanel } from './ChessRecordPanels';
 import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
-import { chessAiThinkingTime, chooseChessAiMove } from '@/game/chess/ai';
+import { requestChessMove } from '@/game/chess/requestMove';
+import { entryToNotation } from '@/game/chess/record';
+import { isCheck } from '@/game/chess/engine';
 import { DEFAULT_AI_DIFFICULTY, normalizeAiDifficulty, type AiDifficultyLevel } from '@/game/ai/difficulty';
 
-export function ChessGameBoard() {
+export function ChessGameBoard({ active = true, onDisplay }: {
+  active?: boolean;
+  onDisplay: (mode: DisplayMode) => void;
+}) {
   const {
     gameState, gameStarted, selectedPos, legalMoves,
     promoteChoice, witchSkillMode, selectedCheeseType, startGame, resetGame,
@@ -28,44 +40,60 @@ export function ChessGameBoard() {
     antennaPushMode, antennaPushTargets, antennaPushPlayer,
     ostrichRevertChoice, confirmOstrichRevert, cancelOstrichRevert,
     starshipDeployMode, starshipDeployTarget, setStarshipDeployMode, confirmStarshipDeploy, synthesizeStarship,
-    clockRunning, tick, setClockConfig, setMaxRoundsEnabled, setMaxRounds,
+    sessionPaused, clockRunning, tick, setClockConfig, setMaxRoundsEnabled, setMaxRounds,
     editMode, recordOpen, setEditMode, setRecordOpen, editCellAt,
   } = useChessStore();
 
   const { board, currentPlayer, phase, moveCount, poison, clock, maxRoundsEnabled, maxRounds } = gameState;
 
+  const en = getLocale() === 'en';
+  const display = useContext(ChessDisplay);
+  const showChinese = display === 'chinese';
+  const icons = display === 'icons';
+  const displayLabels = en ? ['Icons', 'Chinese pieces', 'Letters'] : ['图标棋子', '中文棋子', '字母棋子'];
   const [opponentMode, setOpponentMode] = useState<'ai' | 'human'>('ai');
   const [aiLevel, setAiLevel] = useState<AiDifficultyLevel>(DEFAULT_AI_DIFFICULTY);
   const aiEnabled = opponentMode === 'ai';
   const aiColor: Player = 'black';
-  const isAiTurn = aiEnabled && gameStarted && phase === 'playing' && currentPlayer === aiColor;
+  const isAiTurn = active && !sessionPaused && !editMode && !recordOpen && !antennaPushMode &&
+    aiEnabled && gameStarted && phase === 'playing' && currentPlayer === aiColor;
+  const lastEntry = gameState.history.at(-1);
+  const previousMove = lastEntry && !lastEntry.move.isEdit && !lastEntry.move.isDecryption ? lastEntry.move : null;
 
-  // AI 自动走子：玩家执白，AI 执黑。AI 走完后由正式引擎结算棋钟/终局。
+  // 棋钟的 tick 会更新 state，但不会更换 board。仅在局面改变时重新开始计算。
   useEffect(() => {
-    if (!isAiTurn || editMode || recordOpen) return undefined;
-    let cancelled = false;
-    const timer = window.setTimeout(() => {
-      if (cancelled) return;
+    if (!isAiTurn) return;
+    const position = useChessStore.getState().gameState;
+    return requestChessMove(position, aiLevel, result => {
       const live = useChessStore.getState();
-      if (live.gameState.phase !== 'playing' || live.gameState.currentPlayer !== aiColor) return;
-      const result = chooseChessAiMove(live.gameState, aiLevel);
-      if (!cancelled && result) live.applyAiMove(result.move);
-    }, chessAiThinkingTime(aiLevel));
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-    };
-  }, [isAiTurn, aiColor, aiLevel, editMode, recordOpen, moveCount, phase, currentPlayer]);
+      if (!result || !live.gameStarted || live.sessionPaused || live.editMode || live.recordOpen || live.antennaPushMode ||
+        live.gameState.board !== position.board || live.gameState.phase !== 'playing' ||
+        live.gameState.currentPlayer !== aiColor) return;
+      live.applyAiMove(result.move);
+    });
+  }, [isAiTurn, aiColor, aiLevel, board, moveCount]);
+
+  const undoTurn = () => {
+    undoLastMove();
+    if (!aiEnabled || editMode || recordOpen || lastEntry?.move.isEdit) return;
+    // 连走与天线推子不一定正好两手，撤回到上一次可以由玩家决策的局面。
+    let live = useChessStore.getState();
+    while (live.gameState.currentPlayer === aiColor && live.gameState.history.length &&
+      !live.gameState.history.at(-1)?.move.isEdit) {
+      live.undoLastMove();
+      live = useChessStore.getState();
+    }
+  };
 
   const preset = gameState.clockConfigId ? (CLOCK_PRESETS.find(p => p.id === gameState.clockConfigId) ?? null) : null;
   const currentRound = Math.floor(moveCount / 2) + 1;
 
   // 棋钟 tick —— 每秒一次
   useEffect(() => {
-    if (!clockRunning || phase !== 'playing') return;
+    if (!active || !clockRunning || phase !== 'playing') return;
     const interval = setInterval(() => { tick(); }, 1000);
     return () => clearInterval(interval);
-  }, [clockRunning, phase, tick]);
+  }, [active, clockRunning, phase, tick]);
 
   // Pool 模式宽限重置 per-move
   useEffect(() => {
@@ -76,17 +104,20 @@ export function ChessGameBoard() {
   }, [currentPlayer, preset, phase]);
 
   const handleCellClick = useCallback((row: number, col: number) => {
+    if (sessionPaused) return;
     if (editMode) {
       editCellAt({ row, col });
       return;
     }
     // AI 回合时锁住棋盘，避免玩家替 AI 走子。
-    if (aiEnabled && currentPlayer === aiColor && phase === 'playing') return;
+    if (aiEnabled && !antennaPushMode && currentPlayer === aiColor && phase === 'playing') return;
     selectCell({ row, col });
-  }, [selectCell, editMode, editCellAt, aiEnabled, currentPlayer, aiColor, phase]);
+  }, [selectCell, editMode, editCellAt, aiEnabled, sessionPaused, antennaPushMode, currentPlayer, aiColor, phase]);
 
   // 编辑模式 / 棋谱打开时在格子角落显示坐标，方便对照记法
   const showCoords = gameStarted && (editMode || recordOpen);
+
+  if (!active) return null;
 
   const legalSet = new Set(legalMoves.map(m => `${m.to.row},${m.to.col}`));
   const captureSet = new Set(legalMoves.filter(m => m.isCapture).map(m => `${m.to.row},${m.to.col}`));
@@ -133,7 +164,10 @@ export function ChessGameBoard() {
           ? '黑方获胜'
           : '和棋';
 
-  const cellSize = 'min(calc((100vw - 80px) / 12), 44px)';
+  const cellSize = 'min(calc((100cqw - 22px) / 12), 44px)';
+  const clockChoice = CLOCK_PRESETS.find(p => p.id === (gameState.clockConfigId ?? 15))!;
+  const selectedPiece = selectedPos && getPiece(board, selectedPos);
+  const selectedInfo = selectedPiece && chessPieces.find(p => p.letter === selectedPiece.type);
 
   return (
     <motion.div
@@ -186,19 +220,25 @@ export function ChessGameBoard() {
 
       {/* 棋钟预设选择器（游戏未开始时显示） */}
       {!gameStarted && (<>
-        <div className="space-y-2">
-          <div className="text-xs text-nc-text-secondary font-medium">{L("⏱ 棋钟")}</div>
-          <div className="flex flex-wrap gap-1">
+        <details className="chess-clock-settings">
+          <summary>
+            <span>{en ? 'Clock' : '棋钟'} · {L(clockChoice.label)}</span>
+            <small>{L(clockChoice.description)}</small>
+          </summary>
+          <div className="chess-clock-groups">
             {CATEGORY_ORDER.map(cat => {
               const catPresets = CLOCK_PRESETS.filter(p => p.category === cat);
               return (
-                <div key={cat} className="flex items-center gap-0.5">
+                <div key={cat} className="chess-clock-group">
                   <span className="text-[10px] text-nc-text-secondary px-1 select-none">{cat}</span>
                   {catPresets.map(p => {
                     const active = (gameState.clockConfigId ?? 15) === p.id;
                     return (
                       <button
                         key={p.id}
+                        type="button"
+                        aria-pressed={active}
+                        title={L(p.description)}
                         onClick={() => setClockConfig(p.id)}
                         className={`px-1.5 py-0.5 rounded text-[11px] font-medium transition-all ${
                           active
@@ -214,16 +254,7 @@ export function ChessGameBoard() {
               );
             })}
           </div>
-        </div>
-        {/* 选中预设的规则说明 */}
-        {(() => {
-          const selPreset = CLOCK_PRESETS.find(p => p.id === (gameState.clockConfigId ?? 15));
-          return selPreset ? (
-            <div className="text-[11px] text-nc-text-muted leading-relaxed">
-              {selPreset.description}
-            </div>
-          ) : null;
-        })()}
+        </details>
         {/* 回合上限（走满自动和棋，默认开启 325 回合=650手） */}
         <div className="flex items-center gap-2 flex-wrap">
           <button
@@ -251,8 +282,8 @@ export function ChessGameBoard() {
       </>)}
 
       {/* Controls Bar */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between flex-wrap gap-3 chess-play-controls">
+        <div className="flex items-center gap-2 flex-wrap">
           {!gameStarted ? (
             <button
               onClick={startGame}
@@ -307,8 +338,17 @@ export function ChessGameBoard() {
           )}
         </div>
 
+        <div className="chess-display" role="group" aria-label={en ? 'Piece style' : '棋子样式'}>
+          {displayModes.map((mode, i) => (
+            <button key={mode} type="button" className="chess-glyph-mode" aria-pressed={mode === display}
+              onClick={() => { onDisplay(mode); saveDisplay(mode); }}>
+              {mode === 'icons' && <ChessPieceIcon type="T" side="white" size={19} />}
+              {displayLabels[i]}
+            </button>
+          ))}
+        </div>
         {gameStarted && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={() => setEditMode(!editMode)}
               aria-pressed={editMode}
@@ -334,7 +374,7 @@ export function ChessGameBoard() {
               {L("棋谱")}
             </button>
             <button
-              onClick={undoLastMove}
+              onClick={undoTurn}
               disabled={gameState.history.length === 0 || (phase !== 'playing' && !gameState.history[gameState.history.length - 1]?.move.isEdit)}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-nc-bg-tertiary text-nc-text-secondary hover:text-nc-text border border-nc-violet/10 hover:border-nc-violet/20 disabled:opacity-30 disabled:cursor-not-allowed"
             >
@@ -513,7 +553,7 @@ export function ChessGameBoard() {
       })()}
 
       {/* Decryption Button */}
-      {gameStarted && !editMode && phase === 'playing' && !gameState.decryptionActive && canDecrypt(board, currentPlayer, poison) && (
+      {gameStarted && !editMode && !sessionPaused && !antennaPushMode && !(aiEnabled && currentPlayer === aiColor) && phase === 'playing' && !gameState.decryptionActive && canDecrypt(board, currentPlayer, poison) && (
         <div className="flex items-center gap-2">
           <button
             onClick={executeDecrypt}
@@ -523,14 +563,38 @@ export function ChessGameBoard() {
         </div>
       )}
 
+      {gameStarted && phase === 'playing' && (
+        <div className="chess-turn-info flex gap-3 items-center flex-wrap text-xs text-nc-text-secondary" role="status">
+          {selectedPiece && selectedInfo && selectedPos && (
+            <span className="chess-selection-info">
+              <strong>{coordName(selectedPos)} · {L(selectedInfo.name)} {getPieceLabel(selectedPiece)}</strong>
+              <span className="text-nc-cyan">
+                {CRITICAL_PIECES.includes(selectedPiece.type)
+                  ? (en ? 'Critical piece' : '关键子')
+                  : (en ? 'Exchange estimate · ' : '换子参考 · ') + exchangeValue(
+                      selectedPiece.type, poison[pieceKey(selectedPiece, selectedPos)], boardPopulation(gameState))}
+              </span>
+              {!en && !editMode && !antennaPushMode && <span>{selectedInfo.move}{selectedInfo.eat !== selectedInfo.move && selectedInfo.eat !== '—' ? ' · ' + selectedInfo.eat : ''}</span>}
+            </span>
+          )}
+          {!selectedPiece && previousMove && lastEntry && (
+            <span>{L('上一步')} <strong className="font-mono text-nc-cyan">{entryToNotation(lastEntry)}</strong></span>
+          )}
+          {isCheck(board, currentPlayer, poison) && <strong className="text-nc-rose">{L('将军')}</strong>}
+          {antennaPushMode && <button type="button" className="rounded-lg px-3 py-2 bg-nc-gold/15 text-nc-gold"
+            onClick={() => selectedPos && selectCell(selectedPos)}>{L('跳过推子')}</button>}
+        </div>
+      )}
+
       {/* Board + 棋钟侧栏 */}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4">
         {/* 棋盘 */}
         <div className="bg-nc-bg-secondary border border-nc-violet/10 rounded-xl p-3 sm:p-4 overflow-x-auto flex-shrink-0">
-          <div className="flex justify-center">
+          <div className="flex justify-center" style={{ containerType: 'inline-size' }}>
             <div
               role="grid"
               aria-label={L(`复合象棋棋盘，${boardStatusLabel}`)}
+              data-display={display}
               aria-rowcount={BOARD_SIZE}
               aria-colcount={BOARD_SIZE}
               className="grid gap-0.5 bg-nc-violet/10 rounded-lg overflow-hidden"
@@ -545,6 +609,8 @@ export function ChessGameBoard() {
               const isDark = row % 2 === 0 ? col % 2 === 0 : col % 2 === 1;
               const piece = getPiece(board, { row, col });
               const isSelected = selectedPos?.row === row && selectedPos?.col === col;
+              const wasFrom = previousMove?.from.row === row && previousMove.from.col === col;
+              const wasTo = previousMove?.to.row === row && previousMove.to.col === col;
               const isLegal = legalSet.has(`${row},${col}`);
               const isCapture = captureSet.has(`${row},${col}`);
               const isPushFrom = pushFromSet.has(`${row},${col}`);
@@ -572,12 +638,13 @@ export function ChessGameBoard() {
               // 格子阵营：0-3行=黑方，4-7行=中立，8-11行=白方
               // 角标颜色：根据该格棋子的归属方
               const pieceOwner = piece?.owner;
-              const triangleColor = pieceOwner === 'white' ? '#ffffff' : pieceOwner === 'black' ? '#111' : null;
+              const triangleColor = pieceOwner === 'white' ? '#ffffff' : pieceOwner === 'black' ? (showChinese ? '#ff9a85' : '#111') : null;
               const cellLabel = [
                 `${coordName({ row, col })}，第 ${row + 1} 行，第 ${col + 1} 列`,
-                piece ? `${piece.owner === 'white' ? '白方' : '黑方'} ${getPieceLabel(piece)} 棋子` : null,
+                piece ? `${piece.owner === 'white' ? '白方' : '黑方'} ${getPieceLabel(piece)} 棋子 ${L(chessPieces.find(p => p.letter === piece.type)?.name ?? piece.type)}` : null,
                 isPoison ? '毒药' : null,
                 isCheese ? `奶酪 ${cell as string}` : null,
+                wasTo ? '上一步终点' : wasFrom ? '上一步起点' : null,
                 isSelected ? '已选中' : null,
                 isCapture ? '可吃子' : isLegal ? '可移动' : null,
                 isPushFrom ? '可推子' : null,
@@ -599,6 +666,7 @@ export function ChessGameBoard() {
                   role="gridcell"
                   tabIndex={gameStarted ? 0 : -1}
                   aria-label={cellLabel}
+                  title={piece ? coordName({ row, col }) + ' · ' + L(chessPieces.find(p => p.letter === piece.type)?.name ?? piece.type) + ' ' + getPieceLabel(piece) : undefined}
                   aria-rowindex={row + 1}
                   aria-colindex={col + 1}
                   aria-selected={isSelected}
@@ -618,12 +686,13 @@ export function ChessGameBoard() {
                       ? 'ring-1 ring-nc-gold/40 bg-nc-gold/10 rounded-sm'
                       : isDeployTarget
                       ? 'ring-1 ring-emerald-400/50 bg-emerald-400/10 rounded-sm cursor-pointer'
-                      : ''
+                      : wasTo ? 'ring-2 ring-inset ring-nc-cyan/80'
+                      : wasFrom ? 'ring-1 ring-inset ring-nc-cyan/45' : ''
                   }`}
                   style={{ fontSize: `calc(${cellSize} * 0.55)` }}
                 >
                   {/* 右上角棋子归属三角 */}
-                  {triangleColor !== null && gameStarted && (
+                  {!icons && triangleColor !== null && (gameStarted || showChinese) && (
                     <span className="absolute top-0 right-0" style={{
                       width: 0, height: 0,
                       borderStyle: 'solid',
@@ -634,7 +703,7 @@ export function ChessGameBoard() {
 
                   {/* 左下角棋谱坐标（编辑 / 棋谱模式） */}
                   {showCoords && (
-                    <span className="absolute bottom-0 left-0 text-[8px] leading-none text-nc-text-muted/70 px-0.5 pointer-events-none select-none font-mono">
+                    <span className="chess-coordinate absolute bottom-0 left-0 text-[8px] leading-none text-nc-text-muted/70 px-0.5 pointer-events-none select-none font-mono">
                       {coordName({ row, col })}
                     </span>
                   )}
@@ -642,16 +711,18 @@ export function ChessGameBoard() {
                   {/* 左上角中毒次数 */}
                   {/* 左上角中毒次数 + 等级徽章：永久免疫不显示；暂时免疫绿色；有影响按面板档位着色并显示等级图标 */}
                   {!isPermImmune && poisonCount > 0 && (
-                    <span className={`absolute top-0 left-0 text-[9px] font-bold leading-none px-0.5 z-20 ${
+                    <span className={`chess-dose absolute top-0 left-0 text-[9px] font-bold leading-none px-0.5 z-20 ${
                       poisonTier ? tierColorClass(poisonTier) : isTempImmune ? 'text-green-400' : 'text-red-400'
                     }`}>
                       {poisonTier ? `${tierIcon(poisonTier)}${poisonCount}` : poisonCount}
                     </span>
                   )}
 
-                  {piece && (
-                    <span className={`${getPieceColor(piece, poisonCount)} drop-shadow-sm`}>
-                      {getPieceLabel(piece)}
+                  {isLegal && !isCapture && !piece && !cell && <span aria-hidden="true" className="chess-destination-dot" />}
+                  {piece && icons && <ChessPieceIcon type={piece.type} side={piece.owner} />}
+                  {piece && !icons && (
+                    <span className={showChinese ? 'chess-board-glyph' : `${getPieceColor(piece, poisonCount)} drop-shadow-sm`} data-side={piece.owner}>
+                      {showChinese ? shortNames[piece.type] : getPieceLabel(piece)}
                     </span>
                   )}
                   {!piece && isPoison && gameStarted && (
@@ -844,6 +915,7 @@ export function ChessGameBoard() {
                     } bg-nc-bg border-nc-violet/10 hover:border-nc-violet/30`}
                     style={{ pointerEvents: 'auto' }}
                   >
+                    {icons && <ChessPieceIcon type={opt as PieceType} side={currentPlayer} size={24} />}
                     {opt}
                   </button>
                 ))}
@@ -909,6 +981,7 @@ export function ChessGameBoard() {
                       pieceTierColorMap[opt] || 'text-nc-text'
                     } bg-nc-bg border-nc-violet/10 hover:border-emerald-500/40`}
                   >
+                    {icons && <ChessPieceIcon type={opt as PieceType} side={currentPlayer} size={24} />}
                     {opt}
                   </button>
                 ))}

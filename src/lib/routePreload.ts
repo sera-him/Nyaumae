@@ -84,7 +84,7 @@ export function getRouteLoader(pathname: string): PageLoader | null {
   if (path === '/chat/ocean') return routeLoaders.oceanChat;
   if (path === '/chat/sweetdream') return routeLoaders.sweetDreamChat;
   if (path === '/chat/aurora') return routeLoaders.auroraChat;
-  if (path === '/other') return routeLoaders.otherSelect;
+  if (path === '/lab' || path === '/other') return routeLoaders.otherSelect;
 
   return null;
 }

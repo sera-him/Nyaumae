@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "district": "transit",
+  "owner": "B",
+  "base": {
+    "glb": "67c2e7273655bc6176dfb1da5ea6754f39bb8a6bae35f7bef4a0b5fde9942de9",
+    "target": "acc54e9faa1f524ddb1c6883ab8eb78a3dab1d065de0bd27f3e40129859a72c4",
+    "originalDesignSHA": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "originalTargets": 143
+  },
+  "append": {
+    "file": "editable/B4-transit-additions.glb",
+    "sha256": "de463f8f2e76ced3afd0a5e96548d712e92ac6562e094bc8f9db6182fcc21025",
+    "editableBlend": "editable/B4-transit-additions.blend",
+    "mergedGLBSHA": "9e8a2ba4a1b91a56cf97fede3178ff1f8e15d0b128441f62c5ebae8913c96ba2",
+    "nodes": [
+      "W4B_ChargeCanopy",
+      "W4B_ChargingWall",
+      "W4B_ChargeOutlets",
+      "W4B_ChargeBike0",
+      "W4B_ChargeBike1",
+      "W4B_ChargeBike2",
+      "W4B_PrivateRack",
+      "W4B_PrivateBike0",
+      "W4B_PrivateBike1",
+      "W4B_StationMark",
+      "W4B_LongLaneCanopy",
+      "W4B_CoastRack",
+      "W4B_CoastBike0",
+      "W4B_CoastBike1",
+      "W4B_CoastBike2",
+      "W4B_CoastBell",
+      "W4B_SharedMarks",
+      "W4B_ClothCanopy",
+      "W4B_StationIronRack",
+      "W4B_ClothBike0",
+      "W4B_ClothBike1",
+      "W4B_ClothBike2",
+      "W4B_HelmetHook",
+      "W4B_LockPosts",
+      "W4B_BasketLooseGoods",
+      "W4B_DualBinBody",
+      "W4B_BinFootLid",
+      "W4B_BinManualLid",
+      "W4B_BinPedal",
+      "W4B_BinFill",
+      "W4B_BinPuddle",
+      "W4B_BinLitter",
+      "W4B_EastGutter",
+      "W4B_RainDrips",
+      "W4B_RunoffPuddle",
+      "W4B_DispatchBooth",
+      "W4B_TerminalInfo",
+      "W4B_DepartureBoard",
+      "W4B_DriverRestRoof",
+      "W4B_DriverRestBench",
+      "W4B_TransferCorridor",
+      "W4B_CycleLaneMark",
+      "W4B_LaneRail",
+      "W4B_RailReflector",
+      "W4B_LaneBlocks",
+      "W4B_FareSticker",
+      "W4B_BrushStand"
+    ],
+    "geometryProof": "proof/geometry-preservation.json",
+    "absoluteCoordinates": "same world as V15, do not offset, Y up metres",
+    "mergeTool": "tools/merge_geometry.py"
+  },
+  "fullCandidatePayload": {
+    "file": "overlay/public/local-scene/donghai/targets/transit-5099dd091cba87f711a4.json",
+    "sha256": "5099dd091cba87f711a48672fddebf0b1eeb984a9e61f33bcd13eae6e14b8547",
+    "targets": 174
+  },
+  "guardedOverlay": [
+    {
+      "path": "scripts/donghai/transit.py",
+      "expectedBaseSHA": "4de9213a139fd8137ef7947ee0ec2543a5d90581ab317419bbf41b17d3a2588d",
+      "overlaySHA": "dc8764fe29111af2b6ad8bf3232f58a5bcf8c69ce4cfcd60598659710f67e70c"
+    },
+    {
+      "path": "scripts/donghai/transit_b4.py",
+      "expectedBaseSHA": null,
+      "overlaySHA": "f8e2291ad654d91bd28494d64fe7d0bbbc7e36c7ffae1c0fb058f11b4705aa1c"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transit.ts",
+      "expectedBaseSHA": "aa430774fc6dcac0d4a17db71e7a1e92e012742ddd75a3bac9bda0654a82a4f2",
+      "overlaySHA": "93325b47251f1def04c3c5492c2dc31a708bdbe9ac10c12627d20fb2d8ec0348"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transitLayout.ts",
+      "expectedBaseSHA": "d493c42ce6ee8a68540640b74dac3f2abbdb601f360301776321b49e6526bd86",
+      "overlaySHA": "14e62c988486d6dcc51fc2ac9d987a3504154a61f306e1bf42089910e227f515"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transitTargetAuthoring.ts",
+      "expectedBaseSHA": "efe2ca4f55e639a597078f3e6c6131b81de509cc90681b83b25f39da00bf80a9",
+      "overlaySHA": "265b986f1940433db8996eb33c7e4fa83f5116cc727638c08ffcc446edf9e8f8"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transitB4Authoring.ts",
+      "expectedBaseSHA": null,
+      "overlaySHA": "cc02f055a17e18e881b10030a45ed763221f3b7cb65745e6c1a9015f26e8dfd1"
+    },
+    {
+      "path": "src/game/openWorld/localScene/donghai/transitB4Weather.ts",
+      "expectedBaseSHA": null,
+      "overlaySHA": "2fdfc38eb7d55abc76dec0557480a14612512a8a3e28fddd2c30535739349b5f"
+    }
+  ],
+  "forIntegrator": {
+    "blockChanges": "src/game/openWorld/localScene/donghai/transitLayout.ts",
+    "targetAuthoring": "src/game/openWorld/localScene/donghai/transitB4Authoring.ts",
+    "animationContract": "clip-contract.json",
+    "weatherApi": "mountTransitB4Weather(root): update({dt,rain,hour}), dispose(); isolated transit.ts wiring supplied; shared loader and target behavior unchanged",
+    "sharedCardAlias": "wg2b-0858 routes existing wg2b-0004 card action",
+    "B3Batch": "original 33 exact, 14 batch reversible; reenable only after main actual new GLB SHA and pixel/perf check",
+    "fallback": "original v15 exact GLB+target/controller; no partial replacement of original"
+  },
+  "ledger": "ledger-B4-31.json",
+  "summary": {
+    "newIDs": 31,
+    "completeCandidate": 25,
+    "partialCandidate": 6,
+    "formalAdds": 0
+  },
+  "sameOrDeferred": {
+    "wg2b-0958": "same terminal fixture or context no independent object added",
+    "wg2b-0855": "existing variants not separately counted",
+    "wg2b-0454": "same-entity alternative not double counted"
+  }
+}

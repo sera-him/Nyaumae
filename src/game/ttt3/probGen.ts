@@ -201,3 +201,18 @@ export function isCenter(pos: number): boolean {
 // 模拟 C++ main() 中的 srand(static_cast<unsigned>(time(nullptr)));
 // 只在模块加载时执行一次，多局游戏共享同一个 rand() 状态
 srand(Math.floor(Date.now() / 1000));
+
+/** Private stream for a second board, e.g. an NPC game next to a paused free game. */
+export function createDiceStream(seed: number) {
+  let saved = seed >>> 0;
+  return function roll<T>(operation: () => T): T {
+    const previous = holdrand;
+    holdrand = saved;
+    try {
+      return operation();
+    } finally {
+      saved = holdrand;
+      holdrand = previous;
+    }
+  };
+}

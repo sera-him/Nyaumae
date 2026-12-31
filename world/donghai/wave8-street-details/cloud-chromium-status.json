@@ -1,0 +1,8 @@
+{
+  "attempts": 1,
+  "exit": 127,
+  "stdout": "",
+  "stderr": "/usr/bin/chromium: 9: [: 5225697280: unexpected operator\n/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\n",
+  "available": false,
+  "fullSiteVerified": false
+}

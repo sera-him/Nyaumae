@@ -1,0 +1,1548 @@
+{
+  "schema": 1,
+  "group": "A",
+  "area": "port",
+  "batch": "A4.1",
+  "status": "cloud-tested-candidate-not-installed",
+  "base": {
+    "version": "V15",
+    "model": {
+      "file": "port.glb",
+      "sha256": "351860f44e1315e5a1fd3d368dcbaa529cd24bbfca16527b80ef48f63224ed39",
+      "bytes": 21795160,
+      "triangles": 335049,
+      "draws": 230,
+      "nodes": 94,
+      "meshes": 92,
+      "images": 4,
+      "materials": [
+        "Quay • Chipped enamel",
+        "Quay • Oiled fir",
+        "Quay • Salt worn cement",
+        "Quay • Patinated steel",
+        "Quay • Sailcloth",
+        "Quay • Fresnel lantern",
+        "Quay • Uncoated surfaces",
+        "Quay • Tide",
+        "Quay • Fogged glass"
+      ]
+    },
+    "targetPayloadSha256": "7eeca2f9a2eaa8cbec8ae514b14fa687ba77243c43d4c1d841d13d82bc6b583a",
+    "portTsSha256": "4f3a8c4c310fa9a8185d2ca33eede616ce0e2d95e54359aad68f2493a6e54f02",
+    "authorSha256": "587a7ec4e38dd80b85cd155abab3219185540c22678e1ebefd7c4bd10c254c6b",
+    "resourcesSha256": "9352ae8ebe6cd8e8c8670eeb8a58ed6aeed8a77d0a2266994d0461340d8b563f",
+    "oldCount": 130
+  },
+  "supplement": {
+    "file": "asset/port-a41-shore.glb",
+    "sha256": "e429e2aaf8275f0c1bcae5cc929c2e74cce921ac6c3283deb6a6c27d852934d3",
+    "bytes": 1552420,
+    "triangles": 24055,
+    "draws": 33,
+    "nodes": 18,
+    "meshes": 18,
+    "images": 4,
+    "materials": "exact same named V15 materials; original per-vertex color and UV, no duplicated images in merged file",
+    "at": [
+      0,
+      0,
+      0
+    ],
+    "yaw": 0,
+    "editableBlendSha256": "b191ed0ca4425ef885296b195a92c6b92514686b635e63b71703ac30cd176a8f",
+    "mount": "source/portA41Runtime.ts#mountPortA41",
+    "requiredOriginalNode": "Trawler"
+  },
+  "exactMergedResult": {
+    "file": "merged41-plate.glb",
+    "sha256": "641d7c989860378f0560745fd36a59a1d63b2a99d1e0750436d84b9d8c8c9170",
+    "bytes": 23024132,
+    "triangles": 359104,
+    "draws": 263,
+    "nodes": 112,
+    "meshes": 110,
+    "images": 4,
+    "materials": [
+      "Quay • Chipped enamel",
+      "Quay • Oiled fir",
+      "Quay • Salt worn cement",
+      "Quay • Patinated steel",
+      "Quay • Sailcloth",
+      "Quay • Fresnel lantern",
+      "Quay • Uncoated surfaces",
+      "Quay • Tide",
+      "Quay • Fogged glass"
+    ]
+  },
+  "targets": [
+    {
+      "id": "wg2a-0340",
+      "name": "避风锚地浮标",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "两件独立红白区域锚地浮标，编号31/32；见原网格，波浪升降/摆动；不是旧系泊球。",
+      "behavior": "wave",
+      "focus": {
+        "id": "wg2a-0340",
+        "at": [
+          10.59842,
+          -0.44356,
+          7.77619
+        ],
+        "stand": [
+          7.13,
+          5.26
+        ],
+        "eye": [
+          9.78,
+          0.18,
+          7.48
+        ],
+        "reach": 4.585
+      },
+      "mountMotion": {
+        "node": "PortA4_AnchorMark0_0340",
+        "at": [
+          -0.21774463,
+          0.66115811,
+          -0.08381013
+        ],
+        "eye": [
+          -1.02289038,
+          1.30176617,
+          -0.38000013
+        ]
+      },
+      "proof": {
+        "id": "wg2a-0340",
+        "expected": "PortA4_AnchorMark0_0340_1",
+        "walk": true,
+        "aim": "wg2a-0340",
+        "hits": [
+          {
+            "obj": "PortA4_AnchorMark0_0340_1/PortA4_AnchorMark0_0340",
+            "at": [
+              10.59842,
+              -0.44356,
+              7.77619
+            ],
+            "dist": 0,
+            "face": 265,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA4_AnchorMark0_0340_1/PortA4_AnchorMark0_0340",
+            "at": [
+              10.60201,
+              -0.42066,
+              7.78262
+            ],
+            "dist": 0,
+            "face": 265,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA4_AnchorMark0_0340_1/PortA4_AnchorMark0_0340",
+            "at": [
+              10.6206,
+              -0.41006,
+              7.78709
+            ],
+            "dist": 0,
+            "face": 265,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA4_AnchorMark0_0340_1/PortA4_AnchorMark0_0340",
+            "at": [
+              10.622,
+              -0.458,
+              7.77478
+            ],
+            "dist": 0,
+            "face": 265,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA4_AnchorMark0_0340_1/PortA4_AnchorMark0_0340",
+            "at": [
+              10.61629,
+              -0.46648,
+              7.78201
+            ],
+            "dist": 0,
+            "face": 265,
+            "mat": "Quay • Chipped enamel"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0340.jpg",
+      "source": {
+        "id": "wg2a-0340",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 系泊",
+        "name": "避风锚地浮标",
+        "scene": "外侧水面划定锚地区域。",
+        "interaction": "查看。",
+        "source": "候选（水域常规航标）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_007",
+        "appearance": "圆柱形/球形浮标间隔浮设，旧红白漆，顶系信号小架；浮标随波起伏，标身编号候选；与 0289 系泊浮球区分（锚地区域标）。",
+        "purpose": "港池水域分界标识；浮标起伏补充开阔水面层次。",
+        "implementation": "浮标模块 + 编号；起伏动画；与 0189 浮筒、0289 浮球成体系。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_007.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0489",
+      "name": "岸线漂浮杂物",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "真实叶片/泡沫/塑料漂移和残留线；06–07四组逐步清理，下午复现。",
+      "behavior": "timed-cleanup",
+      "focus": {
+        "id": "wg2a-0489",
+        "at": [
+          3.63282,
+          -1.03472,
+          -10.1843
+        ],
+        "stand": [
+          2.4,
+          -9.97
+        ],
+        "eye": [
+          3.44,
+          -0.37,
+          -9.89
+        ]
+      },
+      "mountMotion": {
+        "node": "PortA4_ResidualLine_0489",
+        "at": [
+          0.00281989,
+          0.01828006,
+          -0.01629969
+        ],
+        "eye": [
+          -0.19000011,
+          0.68300006,
+          0.27800031
+        ]
+      },
+      "proof": {
+        "id": "wg2a-0489",
+        "expected": "PortA4_ResidualLine_0489",
+        "walk": true,
+        "aim": "wg2a-0489",
+        "hits": [
+          {
+            "obj": "PortA4_ResidualLine_0489",
+            "at": [
+              3.63282,
+              -1.03472,
+              -10.1843
+            ],
+            "dist": 0,
+            "face": 66,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_ResidualLine_0489",
+            "at": [
+              3.63734,
+              -1.03724,
+              -10.18543
+            ],
+            "dist": 0,
+            "face": 66,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_ResidualLine_0489",
+            "at": [
+              3.64061,
+              -1.05149,
+              -10.19325
+            ],
+            "dist": 0,
+            "face": 66,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_CleanableDrift2_0489",
+            "at": [
+              3.62593,
+              -1.03571,
+              -10.1948
+            ],
+            "dist": 0.02507,
+            "face": 16,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_CleanableDrift2_0489",
+            "at": [
+              3.63522,
+              -1.04858,
+              -10.1799
+            ],
+            "dist": 0.01133,
+            "face": 16,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0489.jpg",
+      "source": {
+        "id": "wg2a-0489",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 岸线",
+        "name": "岸线漂浮杂物",
+        "scene": "港池水面近岸漂杂物。",
+        "interaction": "查看。",
+        "source": "候选（港池常规漂浮杂物）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_010",
+        "appearance": "水面近岸漂落叶、碎泡沫与旧塑料片，随水轻晃；杂物贴边聚成细线，水色偏浑；每日清理后再现（时段参数）。",
+        "purpose": "岸线水面漂浮层；杂物聚线补充码头近岸真实生态。",
+        "implementation": "漂浮片实例微动；浑水贴片；与 0439 水洼、0239 油污、0389 散件配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_010.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0490",
+      "name": "堤顶标杆",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "三根真实间隔钢杆，红白纹、小编号板、锈根，三个碰撞块。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0490",
+        "at": [
+          2.80423,
+          0.83865,
+          -3.50515
+        ],
+        "stand": [
+          1.9,
+          -3.45
+        ],
+        "eye": [
+          2.55,
+          1.22,
+          -3.26
+        ]
+      },
+      "mountMotion": null,
+      "proof": {
+        "id": "wg2a-0490",
+        "expected": "PortA4_BreakwaterMarkers_0490_1",
+        "walk": true,
+        "aim": "wg2a-0490",
+        "hits": [
+          {
+            "obj": "PortA4_BreakwaterMarkers_0490_1/PortA4_BreakwaterMarkers_0490",
+            "at": [
+              2.80423,
+              0.83864,
+              -3.50515
+            ],
+            "dist": 1e-05,
+            "face": 141,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA4_BreakwaterMarkers_0490_1/PortA4_BreakwaterMarkers_0490",
+            "at": [
+              2.80423,
+              0.83864,
+              -3.50515
+            ],
+            "dist": 1e-05,
+            "face": 141,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA4_BreakwaterMarkers_0490_1/PortA4_BreakwaterMarkers_0490",
+            "at": [
+              2.80423,
+              0.83864,
+              -3.50515
+            ],
+            "dist": 1e-05,
+            "face": 141,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA4_BreakwaterMarkers_0490_1/PortA4_BreakwaterMarkers_0490",
+            "at": [
+              2.80423,
+              0.83864,
+              -3.50515
+            ],
+            "dist": 1e-05,
+            "face": 141,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA4_BreakwaterMarkers_0490_1/PortA4_BreakwaterMarkers_0490",
+            "at": [
+              2.80423,
+              0.83864,
+              -3.50515
+            ],
+            "dist": 1e-05,
+            "face": 141,
+            "mat": "Quay • Chipped enamel"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0490.jpg",
+      "source": {
+        "id": "wg2a-0490",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 岸线",
+        "name": "堤顶标杆",
+        "scene": "防波堤顶标识杆。",
+        "interaction": "查看。",
+        "source": "候选（防波堤常规标杆）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_010",
+        "appearance": "细钢杆立堤顶，杆身刷候选红白相间；杆顶留小标识板，杆根锈褐；杆身沾海风盐霜，间隔排布。",
+        "purpose": "堤顶位置标识标杆；盐霜杆身呈现临海长期受风受潮。",
+        "implementation": "标杆模块；盐霜锈斑；与 0440 防护铁链、0133 栈桥、0390 航标灯配组。",
+        "blueprint": "sign",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_010.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-2288",
+      "name": "岸线旧渔网晾架片",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "插泥木架、连续网眼、浮子、绳头；风中微摆。",
+      "behavior": "wind",
+      "focus": {
+        "id": "wg2a-2288",
+        "at": [
+          5.68278,
+          -0.06123,
+          9.54775
+        ],
+        "stand": [
+          2.41,
+          9.72
+        ],
+        "eye": [
+          4.95,
+          0.3,
+          9.62
+        ],
+        "reach": 3.577
+      },
+      "mountMotion": {
+        "node": "PortA4_WindNet_2288",
+        "at": [
+          0.0327799,
+          -0.66022998,
+          -0.00225019
+        ],
+        "eye": [
+          -0.7000001,
+          -0.29899998,
+          0.06999981
+        ]
+      },
+      "proof": {
+        "id": "wg2a-2288",
+        "expected": "PortA4_WindNet_2288",
+        "walk": true,
+        "aim": "wg2a-2288",
+        "hits": [
+          {
+            "obj": "PortA4_WindNet_2288",
+            "at": [
+              5.68277,
+              -0.06123,
+              9.54775
+            ],
+            "dist": 1e-05,
+            "face": 2486,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindNet_2288",
+            "at": [
+              5.68468,
+              -0.06113,
+              9.54775
+            ],
+            "dist": 1e-05,
+            "face": 2486,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindNet_2288",
+            "at": [
+              5.69389,
+              -0.06058,
+              9.54775
+            ],
+            "dist": 1e-05,
+            "face": 2486,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindNet_2288",
+            "at": [
+              5.67333,
+              -0.06163,
+              9.54775
+            ],
+            "dist": 1e-05,
+            "face": 2486,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindNet_2288",
+            "at": [
+              5.66702,
+              -0.06182,
+              9.54775
+            ],
+            "dist": 1e-05,
+            "face": 2486,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-2288.jpg",
+      "source": {
+        "id": "wg2a-2288",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 岸线",
+        "name": "岸线旧渔网晾架片",
+        "scene": "岸线滩地旧渔网晾架片。",
+        "interaction": "查看。",
+        "source": "候选（岸线常规渔具晾架）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_046",
+        "appearance": "滩地旧木架撑起晾干渔网，网眼挂旧浮子，网线沾海盐白霜；架脚插在滩泥里，网边搭木杆；岸风里网片轻晃，旁堆旧浮子。",
+        "purpose": "渔网晾架片；盐霜晾网呈现岸线渔户晾晒渔具状态。",
+        "implementation": "晾架模块；盐霜；与 2284 长凳片、2286 浮球缆绳片配组。",
+        "blueprint": "net",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_046.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-2386",
+      "name": "码头旧晾鱼干网架片",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "不同干鱼网架、实体双面鱼干(眼/脊纹/尾鳍)、竹筐；风中微摆。",
+      "behavior": "wind",
+      "focus": {
+        "id": "wg2a-2386",
+        "at": [
+          6.01969,
+          0.40024,
+          11.19994
+        ],
+        "stand": [
+          2.4,
+          11.16
+        ],
+        "eye": [
+          5.38,
+          0.89,
+          11.08
+        ],
+        "reach": 3.92
+      },
+      "mountMotion": {
+        "node": "PortA4_WindFish_2386",
+        "at": [
+          -0.04149746,
+          -0.2535685,
+          -0.02006027
+        ],
+        "eye": [
+          -0.67888768,
+          0.23918079,
+          -0.14000027
+        ]
+      },
+      "proof": {
+        "id": "wg2a-2386",
+        "expected": "PortA4_WindFish_2386",
+        "walk": true,
+        "aim": "wg2a-2386",
+        "hits": [
+          {
+            "obj": "PortA4_WindFish_2386",
+            "at": [
+              6.01969,
+              0.40024,
+              11.19994
+            ],
+            "dist": 0,
+            "face": 1192,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindFish_2386",
+            "at": [
+              6.01953,
+              0.40026,
+              11.19994
+            ],
+            "dist": 0,
+            "face": 1192,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindFish_2386",
+            "at": [
+              6.01872,
+              0.40039,
+              11.19994
+            ],
+            "dist": 0,
+            "face": 1192,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindFish_2386",
+            "at": [
+              6.01452,
+              0.40111,
+              11.19994
+            ],
+            "dist": 0,
+            "face": 1192,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindFish_2386",
+            "at": [
+              6.01614,
+              0.40083,
+              11.19994
+            ],
+            "dist": 0,
+            "face": 1192,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-2386.jpg",
+      "source": {
+        "id": "wg2a-2386",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 岸线",
+        "name": "码头旧晾鱼干网架片",
+        "scene": "岸线滩地旧晾鱼干网架片。",
+        "interaction": "查看。",
+        "source": "候选（岸线常规晾鱼干网架）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_048",
+        "appearance": "滩地旧网架晾晒鱼干，网面挂咸鱼干串，网绳沾海盐；网架脚插滩泥，旁搁竹筐；鱼干风干卷边，网架发白。",
+        "purpose": "晾鱼干网架片；盐霜鱼干呈现岸线渔户晾晒海产状态。",
+        "implementation": "网架模块；鱼干；与 2288 晾架片、2384 浮子串片配组。",
+        "blueprint": "net",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_048.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-2436",
+      "name": "码头旧网片晾晒绳架片",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "独立木/绳架，三种实际网片、旧浮子、筐；网片风中微摆。",
+      "behavior": "wind",
+      "focus": {
+        "id": "wg2a-2436",
+        "at": [
+          6.48764,
+          0.10533,
+          13.48631
+        ],
+        "stand": [
+          2.41,
+          13.45
+        ],
+        "eye": [
+          5.76764,
+          0.52533,
+          13.58631
+        ],
+        "reach": 4.378
+      },
+      "mountMotion": {
+        "node": "PortA4_WindStrips_2436",
+        "at": [
+          0.03526943,
+          -0.33992434,
+          0.36631011
+        ],
+        "eye": [
+          -0.68178275,
+          0.08508881,
+          0.46631011
+        ]
+      },
+      "proof": {
+        "id": "wg2a-2436",
+        "expected": "PortA4_WindStrips_2436",
+        "walk": true,
+        "aim": "wg2a-2436",
+        "hits": [
+          {
+            "obj": "PortA4_WindStrips_2436",
+            "at": [
+              6.48764,
+              0.10533,
+              13.48631
+            ],
+            "dist": 0,
+            "face": 2605,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindStrips_2436",
+            "at": [
+              6.48634,
+              0.10519,
+              13.48631
+            ],
+            "dist": 0,
+            "face": 2605,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindStrips_2436",
+            "at": [
+              6.47998,
+              0.10457,
+              13.48631
+            ],
+            "dist": 0,
+            "face": 2605,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindStrips_2436",
+            "at": [
+              6.48216,
+              0.10477,
+              13.48631
+            ],
+            "dist": 0,
+            "face": 2605,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_WindStrips_2436",
+            "at": [
+              6.48865,
+              0.10544,
+              13.48631
+            ],
+            "dist": 0,
+            "face": 2605,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-2436.jpg",
+      "source": {
+        "id": "wg2a-2436",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 岸线",
+        "name": "码头旧网片晾晒绳架片",
+        "scene": "岸线滩地旧网片晾晒绳架片。",
+        "interaction": "查看。",
+        "source": "候选（岸线常规晾网绳架）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_049",
+        "appearance": "滩地旧绳架挂晾干渔网片，网眼挂旧浮子，网线沾海盐；架脚插泥里，旁搁竹筐；网片风干发硬，绳索磨毛。",
+        "purpose": "网片晾晒架片；盐霜网片呈现岸线渔具晾晒状态。",
+        "implementation": "绳架模块；海盐；与 2386 网架片、2288 晾架片配组。",
+        "blueprint": "net",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_049.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0438",
+      "name": "码头备用浮子",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "独立帆布上13个实体有孔备用浮子，旧绳与磨损；不重复系泊球。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0438",
+        "at": [
+          1.03373,
+          0.11089,
+          -2.9597
+        ],
+        "stand": [
+          0.95,
+          -1.9
+        ],
+        "eye": [
+          0.78,
+          0.73,
+          -2.3
+        ]
+      },
+      "mountMotion": null,
+      "proof": {
+        "id": "wg2a-0438",
+        "expected": "PortA4_SpareFloats_0438_2",
+        "walk": true,
+        "aim": "wg2a-0438",
+        "hits": [
+          {
+            "obj": "PortA4_SpareFloats_0438_2/PortA4_SpareFloats_0438",
+            "at": [
+              1.03373,
+              0.11089,
+              -2.9597
+            ],
+            "dist": 0,
+            "face": 1843,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_SpareFloats_0438_2/PortA4_SpareFloats_0438",
+            "at": [
+              1.03373,
+              0.11089,
+              -2.9597
+            ],
+            "dist": 0,
+            "face": 1843,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_SpareFloats_0438_2/PortA4_SpareFloats_0438",
+            "at": [
+              1.03373,
+              0.11089,
+              -2.9597
+            ],
+            "dist": 0,
+            "face": 1843,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_SpareFloats_0438_2/PortA4_SpareFloats_0438",
+            "at": [
+              1.03373,
+              0.11089,
+              -2.9597
+            ],
+            "dist": 0,
+            "face": 1843,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_SpareFloats_0438_2/PortA4_SpareFloats_0438",
+            "at": [
+              1.03373,
+              0.11089,
+              -2.9597
+            ],
+            "dist": 0,
+            "face": 1843,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0438.jpg",
+      "source": {
+        "id": "wg2a-0438",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 渔具",
+        "name": "码头备用浮子",
+        "scene": "泊位边角堆放。",
+        "interaction": "查看；不可取。",
+        "source": "候选（渔港常规备用浮子）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_009",
+        "appearance": "备用塑料浮子 10~20 只成堆，橙/白褪色；浮子挂旧绳头，堆下垫旧帆布；沾盐沙，局部开裂。",
+        "purpose": "渔具备件堆放；褪色浮子呈现码头露天存放状态。",
+        "implementation": "浮子实例阵列；褪色盐沙；与 0036 渔网浮子、0183 绳卷配组。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_009.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0081",
+      "name": "船名船号与吃水线",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "reused-object-refined",
+      "implemented": "精确复用旧Trawler船舷及同号3207；新增牌/字面，随原船移动；近看旧白舷条遮住数字顶边，尚可辨识，完整船名不锁定。",
+      "behavior": "boat-carried-observe",
+      "focus": {
+        "id": "wg2a-0081",
+        "at": [
+          7.35298,
+          -0.41966,
+          3.67571
+        ],
+        "stand": [
+          6.86,
+          5.22
+        ],
+        "eye": [
+          7.34,
+          0.12,
+          4.19
+        ]
+      },
+      "mountMotion": {
+        "node": "Trawler",
+        "at": [
+          -0.38192313,
+          0.68651525,
+          1.32400363
+        ],
+        "eye": [
+          -0.3908785,
+          1.22754199,
+          1.83694171
+        ]
+      },
+      "proof": {
+        "id": "wg2a-0081",
+        "expected": "PortA4_ReadableRegister_0081",
+        "walk": true,
+        "aim": "wg2a-0081",
+        "hits": [
+          {
+            "obj": "PortA4_ReadableRegister_0081_2/PortA4_ReadableRegister_0081/Trawler",
+            "at": [
+              7.3529,
+              -0.41651,
+              3.67871
+            ],
+            "dist": 0.00436,
+            "face": 29,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_ReadableRegister_0081_2/PortA4_ReadableRegister_0081/Trawler",
+            "at": [
+              7.35452,
+              -0.39487,
+              3.68469
+            ],
+            "dist": 0.00436,
+            "face": 29,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_ReadableRegister_0081_2/PortA4_ReadableRegister_0081/Trawler",
+            "at": [
+              7.36247,
+              -0.40207,
+              3.68773
+            ],
+            "dist": 0.00436,
+            "face": 29,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_ReadableRegister_0081_2/PortA4_ReadableRegister_0081/Trawler",
+            "at": [
+              7.36165,
+              -0.40496,
+              3.66795
+            ],
+            "dist": 0.00436,
+            "face": 29,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "PortA4_ReadableRegister_0081_2/PortA4_ReadableRegister_0081/Trawler",
+            "at": [
+              7.35764,
+              -0.4328,
+              3.66461
+            ],
+            "dist": 0.00436,
+            "face": 29,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0081.jpg",
+      "source": {
+        "id": "wg2a-0081",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 船舶",
+        "name": "船名船号与吃水线",
+        "scene": "小型渔船舷侧船帮，近水线处。",
+        "interaction": "查看；可读候选船名。",
+        "source": "候选（常规渔船标识）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "船舷漆候选船名与编号（虚构，不对应真实船只）；水线上下分界，线上海水渍、线下盐霜与贝壳附着；漆皮局部剥落，编号数字有重描痕迹。",
+        "purpose": "船只身份与尺度参照；水线分界、盐霜贝壳呈现常年受潮的船体状态。",
+        "implementation": "船舷贴片 + 船名字体；水线颜色分层；盐霜/贝壳贴片；船名编号标候选。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0082",
+      "name": "驾驶舱小窗与驾驶位",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "reused-existing-geometry",
+      "implemented": "精确旧Trawler真实驾驶舱窗、窗内座椅可见；不入舱；未宣称完整仪表功能。",
+      "behavior": "boat-carried-observe",
+      "focus": {
+        "id": "wg2a-0082",
+        "at": [
+          6.07006,
+          0.72034,
+          3.07056
+        ],
+        "stand": [
+          6.08,
+          5.1
+        ],
+        "eye": [
+          6.15,
+          1.15,
+          3.77
+        ]
+      },
+      "mountMotion": {
+        "node": "Trawler",
+        "at": [
+          -1.65633808,
+          1.83451007,
+          0.71600307
+        ],
+        "eye": [
+          -1.5731909,
+          2.26531219,
+          1.4143658
+        ]
+      },
+      "proof": {
+        "id": "wg2a-0082",
+        "expected": "PlankedHull0_4",
+        "walk": true,
+        "aim": "wg2a-0082",
+        "hits": [
+          {
+            "obj": "PlankedHull0_4/PlankedHull0/Trawler",
+            "at": [
+              6.07006,
+              0.72034,
+              3.07056
+            ],
+            "dist": 0,
+            "face": 57,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "PlankedHull0_4/PlankedHull0/Trawler",
+            "at": [
+              6.07435,
+              0.7503,
+              3.0866
+            ],
+            "dist": 0,
+            "face": 57,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "PlankedHull0_4/PlankedHull0/Trawler",
+            "at": [
+              6.09549,
+              0.76041,
+              3.09496
+            ],
+            "dist": 0,
+            "face": 57,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "PlankedHull0_4/PlankedHull0/Trawler",
+            "at": [
+              6.09331,
+              0.73855,
+              3.04211
+            ],
+            "dist": 0,
+            "face": 57,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "PlankedHull0_4/PlankedHull0/Trawler",
+            "at": [
+              6.08265,
+              0.70036,
+              3.0335
+            ],
+            "dist": 0,
+            "face": 57,
+            "mat": "Quay • Fogged glass"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0082.jpg",
+      "source": {
+        "id": "wg2a-0082",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 船舶",
+        "name": "驾驶舱小窗与驾驶位",
+        "scene": "渔船前部驾驶舱，位于甲板上方。",
+        "interaction": "查看；不入舱。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "驾驶舱约 1.5×1.2 m 木/铁壳，正面两三扇小玻璃窗，玻璃有盐雾与雨痕；舱内隐约可见方向盘、座椅、小仪表；舱顶挂旧信号牌；窗沿积灰。",
+        "purpose": "渔船操作位的外观细节；小窗盐雾与舱内物件呈现海上作业舱室的粗粝感。",
+        "implementation": "舱体模块 + 窗玻璃/座椅小件；盐雾贴片；舱内低照度；预留登舱位占位。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0135",
+      "name": "潮间带礁石",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "reused-existing-geometry",
+      "implemented": "精确旧 TideNet 潮间带礁石/贝壳/海藻独立观察；不攀爬，不宣称物理潮汐系统。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0135",
+        "at": [
+          4.61931,
+          -0.57812,
+          8.36963
+        ],
+        "stand": [
+          1.5,
+          8.94
+        ],
+        "eye": [
+          4.3,
+          0.29,
+          8.2
+        ],
+        "reach": 3.471
+      },
+      "mountMotion": null,
+      "proof": {
+        "id": "wg2a-0135",
+        "expected": "TideNet_2136_1",
+        "walk": true,
+        "aim": "wg2a-0135",
+        "hits": [
+          {
+            "obj": "TideNet_2136_1/TideNet_2136",
+            "at": [
+              4.61931,
+              -0.57812,
+              8.36963
+            ],
+            "dist": 0,
+            "face": 1817,
+            "mat": "Quay • Salt worn cement"
+          },
+          {
+            "obj": "TideNet_2136_1/TideNet_2136",
+            "at": [
+              4.61931,
+              -0.57812,
+              8.36963
+            ],
+            "dist": 0,
+            "face": 1817,
+            "mat": "Quay • Salt worn cement"
+          },
+          {
+            "obj": "TideNet_2136_1/TideNet_2136",
+            "at": [
+              4.61931,
+              -0.57812,
+              8.36963
+            ],
+            "dist": 0,
+            "face": 1817,
+            "mat": "Quay • Salt worn cement"
+          },
+          {
+            "obj": "TideNet_2136_1/TideNet_2136",
+            "at": [
+              4.61931,
+              -0.57812,
+              8.36963
+            ],
+            "dist": 0,
+            "face": 1817,
+            "mat": "Quay • Salt worn cement"
+          },
+          {
+            "obj": "TideNet_2136_1/TideNet_2136",
+            "at": [
+              4.61931,
+              -0.57812,
+              8.36963
+            ],
+            "dist": 0,
+            "face": 1817,
+            "mat": "Quay • Salt worn cement"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0135.jpg",
+      "source": {
+        "id": "wg2a-0135",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 岸线",
+        "name": "潮间带礁石",
+        "scene": "防波堤外侧与岸线交界潮间带。",
+        "interaction": "查看；不设攀爬上礁（边界占位）。",
+        "source": "既有设定（小说海边沙滩/海岸交界）；候选：礁石分布与附生细节。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_003",
+        "appearance": "灰褐礁石大小错落，表面附贝壳、海藻与盐白渍；石缝积水留小水洼；涨潮线以上干燥、以下湿黑；礁石棱角磨圆。",
+        "purpose": "潮汐交界的自然岸线细节；礁石贝壳与水洼呈现海洋与陆地的过渡带。",
+        "implementation": "礁石模型实例 + 贝壳/海藻贴片；水洼薄片；潮汐干湿分层贴图。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_003.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0334",
+      "name": "渔获分拣台",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "reused-object-refined",
+      "implemented": "精确旧A1分拣台、鱼鳞篮及真实新增台边挂布；不重复建台。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0334",
+        "at": [
+          0.24,
+          0.8065,
+          2.86798
+        ],
+        "stand": [
+          0.2,
+          3.66
+        ],
+        "eye": [
+          0.24,
+          1.34,
+          3.3
+        ]
+      },
+      "mountMotion": null,
+      "proof": {
+        "id": "wg2a-0334",
+        "expected": "PortA_SortingTable_2",
+        "walk": true,
+        "aim": "wg2a-0334",
+        "hits": [
+          {
+            "obj": "PortA_SortingTable_2/PortA_SortingTable",
+            "at": [
+              0.24,
+              0.8065,
+              2.86798
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "PortA_SortingTable_2/PortA_SortingTable",
+            "at": [
+              0.24,
+              0.8065,
+              2.86798
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "PortA_SortingTable_2/PortA_SortingTable",
+            "at": [
+              0.24,
+              0.8065,
+              2.86798
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "PortA_SortingTable_2/PortA_SortingTable",
+            "at": [
+              0.24,
+              0.8065,
+              2.86798
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "PortA_SortingTable_2/PortA_SortingTable",
+            "at": [
+              0.24,
+              0.8065,
+              2.86798
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "Quay • Oiled fir"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0334.jpg",
+      "source": {
+        "id": "wg2a-0334",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 渔获",
+        "name": "渔获分拣台",
+        "scene": "泊位平台长条分拣台。",
+        "interaction": "查看；不可取。",
+        "source": "候选（渔港常规分拣台）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_007",
+        "appearance": "长木/不锈钢台分候选筐分拣渔获；台面留鱼鳞血水，旁置挑拣筐；台边挂抹布；地面湿滑留脚印。",
+        "purpose": "渔获分类作业台；鱼鳞血水呈现分拣忙碌状态。",
+        "implementation": "台模块 + 筐实例；鱼鳞血水贴片；与 0136 称重台、0284 冰模配组。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_007.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0286",
+      "name": "集装箱内衬板",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "reused-existing-geometry",
+      "implemented": "精确旧A2集装箱透缝内衬板、灰底板，门不入；不另建箱。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0286",
+        "at": [
+          -12.5475,
+          1.2,
+          3.00612
+        ],
+        "stand": [
+          -11.36,
+          7.45
+        ],
+        "eye": [
+          -11.25,
+          1.2,
+          6.18
+        ],
+        "reach": 4.9
+      },
+      "mountMotion": null,
+      "proof": {
+        "id": "wg2a-0286",
+        "expected": "PortA2_EmptyStack_0733_1",
+        "walk": true,
+        "aim": "wg2a-0286",
+        "hits": [
+          {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -12.5475,
+              1.2,
+              3.00612
+            ],
+            "dist": 0,
+            "face": 514,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -12.5475,
+              1.2,
+              3.00612
+            ],
+            "dist": 0,
+            "face": 514,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -12.5475,
+              1.2,
+              3.00612
+            ],
+            "dist": 0,
+            "face": 514,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -12.5475,
+              1.2,
+              3.00612
+            ],
+            "dist": 0,
+            "face": 514,
+            "mat": "Quay • Chipped enamel"
+          },
+          {
+            "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+            "at": [
+              -12.5475,
+              1.2,
+              3.00612
+            ],
+            "dist": 0,
+            "face": 514,
+            "mat": "Quay • Chipped enamel"
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0286.jpg",
+      "source": {
+        "id": "wg2a-0286",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 货运",
+        "name": "集装箱内衬板",
+        "scene": "堆场敞开柜门内部可见。",
+        "interaction": "查看；不入柜。",
+        "source": "候选（集装箱常规内衬）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "柜内波纹内衬板，旧灰、留划痕与货载压痕；底板积灰与纸屑；柜角锈水痕；空柜可见内部结构。",
+        "purpose": "集装箱内部载货空间；内衬划痕与压痕呈现柜体反复装货痕迹。",
+        "implementation": "柜内模块；划痕压痕贴片；积灰纸屑；与 0237 箱门密封条配组。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      }
+    }
+  ],
+  "blocks": [
+    [
+      2.83,
+      -3.53,
+      0.17,
+      0.17
+    ],
+    [
+      2.83,
+      -7.04,
+      0.17,
+      0.17
+    ],
+    [
+      2.83,
+      -11.08,
+      0.17,
+      0.17
+    ]
+  ],
+  "payload": {
+    "file": "patch/port-8df6a767cd0bea6876ad8.json",
+    "sha256": "8df6a767cd0bea6876ad886b8b6cd22eab0db941ef5942956af4cbf9452e3e2c",
+    "count": 142
+  },
+  "guards": {
+    "baseNodesUnchanged": 94,
+    "baseMeshesUnchanged": 92,
+    "fivePhaseOldRayExact": 650,
+    "uniqueNew": 12,
+    "newPhaseRays": 60,
+    "reachableAndAim": 12,
+    "testedRealBrowserViews": 12,
+    "transferStandReachable": true,
+    "fullSiteTest": false,
+    "newTextureCopiesMerged": 0,
+    "noClipToggle": true,
+    "mergeMethod": "append new BIN buffer views and JSON records, preserve old arrays and BIN byte prefix; old named materials reused."
+  },
+  "limits": [
+    "V15 formal Controller exact; Chromium resources/atmosphere restored from v12, not full site.",
+    "No standalone UI input test; geometric aim and actual controller actionView, timed behavior tested.",
+    "No actual production GPU/browser baseline; original old source not touched; no C/E writes.",
+    "Candidate source/canon only.",
+    "Browser runtime existing qichao anchor stub for geometry tests only, no bridge journey test.",
+    "No fake labels/actions; no seat or clip toggles in A4.1. Existing old rail may partially hide top of 3207 stencil."
+  ]
+}

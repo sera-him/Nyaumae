@@ -1,0 +1,6773 @@
+{
+  "exactAssetSha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+  "targetPayloadSha256": "d532f62efdd2506b49d01b54e1fa8c42a8379e64e389dc86c6fa86d4412a2ec4",
+  "sourceTargetCount": 28,
+  "newRays": 140,
+  "oldReturnReal": {
+    "focus": {
+      "id": "local-ferry-port",
+      "name": "返回渔港的海堤步道",
+      "at": [
+        0,
+        0.008,
+        -13.3
+      ],
+      "stand": [
+        0,
+        -12.45
+      ],
+      "reach": 1.45
+    },
+    "aim": {
+      "id": "local-ferry-port",
+      "pitch": -1.0751116108959309
+    },
+    "physical": {
+      "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+      "point": [
+        0,
+        0.008,
+        -13.3
+      ],
+      "dist": 0,
+      "face": 570,
+      "mat": "W24F_Salt_worn_cement"
+    },
+    "reachable": true
+  },
+  "gridCells": 7267,
+  "routeWeather": {
+    "points": [
+      [
+        0,
+        -11.8
+      ],
+      [
+        0,
+        -9.22
+      ],
+      [
+        -1.73,
+        -9.22
+      ],
+      [
+        0,
+        -9.22
+      ],
+      [
+        0,
+        -12.45
+      ]
+    ],
+    "count": 238,
+    "maxFloorDiff": 0.04,
+    "minZ": -12.45
+  },
+  "routeSchedule": {
+    "points": [
+      [
+        0,
+        -11.8
+      ],
+      [
+        0,
+        -9.23
+      ],
+      [
+        1.94,
+        -9.23
+      ],
+      [
+        0,
+        -9.23
+      ],
+      [
+        0,
+        -12.45
+      ]
+    ],
+    "count": 248,
+    "maxFloorDiff": 0.04,
+    "minZ": -12.45
+  },
+  "seaBlockedSamples": 1920,
+  "fiveSeatCount": 5,
+  "results": [
+    {
+      "id": "wg2b-0007",
+      "expected": "Platform_0007",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0007",
+        "pitch": -0.9415518735412528
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          0,
+          -0.008,
+          -7.45
+        ],
+        "dist": 0.242,
+        "face": 11,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0007",
+            "at": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "stand": [
+              0,
+              -7.45
+            ],
+            "eye": [
+              -0.25,
+              3.2,
+              -10.25
+            ]
+          },
+          "h": {
+            "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+            "point": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "dist": 0,
+            "face": 298,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0007",
+            "at": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "stand": [
+              0,
+              -7.45
+            ],
+            "eye": [
+              -0.25,
+              3.2,
+              -10.25
+            ]
+          },
+          "h": {
+            "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+            "point": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "dist": 0,
+            "face": 298,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0007",
+            "at": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "stand": [
+              0,
+              -7.45
+            ],
+            "eye": [
+              -0.25,
+              3.2,
+              -10.25
+            ]
+          },
+          "h": {
+            "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+            "point": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "dist": 0,
+            "face": 298,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0007",
+            "at": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "stand": [
+              0,
+              -7.45
+            ],
+            "eye": [
+              -0.25,
+              3.2,
+              -10.25
+            ]
+          },
+          "h": {
+            "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+            "point": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "dist": 0,
+            "face": 298,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0007",
+            "at": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "stand": [
+              0,
+              -7.45
+            ],
+            "eye": [
+              -0.25,
+              3.2,
+              -10.25
+            ]
+          },
+          "h": {
+            "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+            "point": [
+              0.02,
+              0,
+              -6.3
+            ],
+            "dist": 0,
+            "face": 298,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0058",
+      "expected": "StoneBenchRow_0058",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0058",
+        "pitch": -0.7853981633974485
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -1.92,
+          0,
+          -6.08
+        ],
+        "dist": 0.25,
+        "face": 178,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0058",
+            "at": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "stand": [
+              -1.92,
+              -6.08
+            ],
+            "eye": [
+              -2.26,
+              1.1,
+              -6.18
+            ],
+            "seat": [
+              -3.03,
+              0.47,
+              -6.08
+            ]
+          },
+          "h": {
+            "node": "W24F_StoneBenchRow_0058_1/W24F_StoneBenchRow_0058",
+            "point": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0058",
+            "at": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "stand": [
+              -1.92,
+              -6.08
+            ],
+            "eye": [
+              -2.26,
+              1.1,
+              -6.18
+            ],
+            "seat": [
+              -3.03,
+              0.47,
+              -6.08
+            ]
+          },
+          "h": {
+            "node": "W24F_StoneBenchRow_0058_1/W24F_StoneBenchRow_0058",
+            "point": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0058",
+            "at": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "stand": [
+              -1.92,
+              -6.08
+            ],
+            "eye": [
+              -2.26,
+              1.1,
+              -6.18
+            ],
+            "seat": [
+              -3.03,
+              0.47,
+              -6.08
+            ]
+          },
+          "h": {
+            "node": "W24F_StoneBenchRow_0058_1/W24F_StoneBenchRow_0058",
+            "point": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0058",
+            "at": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "stand": [
+              -1.92,
+              -6.08
+            ],
+            "eye": [
+              -2.26,
+              1.1,
+              -6.18
+            ],
+            "seat": [
+              -3.03,
+              0.47,
+              -6.08
+            ]
+          },
+          "h": {
+            "node": "W24F_StoneBenchRow_0058_1/W24F_StoneBenchRow_0058",
+            "point": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0058",
+            "at": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "stand": [
+              -1.92,
+              -6.08
+            ],
+            "eye": [
+              -2.26,
+              1.1,
+              -6.18
+            ],
+            "seat": [
+              -3.03,
+              0.47,
+              -6.08
+            ]
+          },
+          "h": {
+            "node": "W24F_StoneBenchRow_0058_1/W24F_StoneBenchRow_0058",
+            "point": [
+              -3.03,
+              0.47,
+              -6.08
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        }
+      ],
+      "seat": {
+        "surface": {
+          "node": "W24F_StoneBenchRow_0058_1/W24F_StoneBenchRow_0058",
+          "point": [
+            -3.03,
+            0.47,
+            -6.08
+          ],
+          "dist": 0.018,
+          "face": 187,
+          "mat": "W24F_Salt_worn_cement"
+        },
+        "seat": [
+          -3.03,
+          0.47,
+          -6.08
+        ],
+        "camera": [
+          -3.03,
+          1.25,
+          -6.08
+        ],
+        "direction": [
+          0.9939560979566969,
+          -0.1097783008371748,
+          0
+        ],
+        "yaw": -1.5707963267948966,
+        "front": null,
+        "routeStandReachable": true
+      }
+    },
+    {
+      "id": "wg2b-0104",
+      "expected": "BoardFace_0104",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0104",
+        "pitch": -0.16240539781245827
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -1.73,
+          0,
+          -9.22
+        ],
+        "dist": 0.25,
+        "face": 166,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0104",
+            "at": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              -1.73,
+              -9.22
+            ],
+            "eye": [
+              -1.98,
+              1.53,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0104",
+            "point": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0104_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0104",
+            "at": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              -1.73,
+              -9.22
+            ],
+            "eye": [
+              -1.98,
+              1.53,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0104",
+            "point": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0104_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0104",
+            "at": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              -1.73,
+              -9.22
+            ],
+            "eye": [
+              -1.98,
+              1.53,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0104",
+            "point": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0104_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0104",
+            "at": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              -1.73,
+              -9.22
+            ],
+            "eye": [
+              -1.98,
+              1.53,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0104",
+            "point": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0104_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0104",
+            "at": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              -1.73,
+              -9.22
+            ],
+            "eye": [
+              -1.98,
+              1.53,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0104",
+            "point": [
+              -1.98,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0104_paper"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0155",
+      "expected": "QueueRope_0155",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0155",
+        "pitch": -0.9415716616016916
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          0.12,
+          0,
+          -3.46
+        ],
+        "dist": 0.25,
+        "face": 322,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0155",
+            "at": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "stand": [
+              0.12,
+              -3.46
+            ],
+            "eye": [
+              0.28,
+              1.03,
+              -3.46
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+            "point": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "dist": 0,
+            "face": 508,
+            "mat": "W24F_Uncoated_surfaces"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0155",
+            "at": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "stand": [
+              0.12,
+              -3.46
+            ],
+            "eye": [
+              0.28,
+              1.03,
+              -3.46
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+            "point": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "dist": 0,
+            "face": 508,
+            "mat": "W24F_Uncoated_surfaces"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0155",
+            "at": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "stand": [
+              0.12,
+              -3.46
+            ],
+            "eye": [
+              0.28,
+              1.03,
+              -3.46
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+            "point": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "dist": 0,
+            "face": 508,
+            "mat": "W24F_Uncoated_surfaces"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0155",
+            "at": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "stand": [
+              0.12,
+              -3.46
+            ],
+            "eye": [
+              0.28,
+              1.03,
+              -3.46
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+            "point": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "dist": 0,
+            "face": 508,
+            "mat": "W24F_Uncoated_surfaces"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0155",
+            "at": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "stand": [
+              0.12,
+              -3.46
+            ],
+            "eye": [
+              0.28,
+              1.03,
+              -3.46
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+            "point": [
+              0.79041,
+              0.62757,
+              -3.63668
+            ],
+            "dist": 0,
+            "face": 508,
+            "mat": "W24F_Uncoated_surfaces"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0203",
+      "expected": "WoodBenchSeat_0203",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0203",
+        "pitch": -0.7935872433028273
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -1.93,
+          0,
+          -0.6
+        ],
+        "dist": 0.25,
+        "face": 214,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0203",
+            "at": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "stand": [
+              -1.93,
+              -0.6
+            ],
+            "eye": [
+              -2.24,
+              1.06,
+              -0.45
+            ],
+            "seat": [
+              -3.02,
+              0.472,
+              -0.6
+            ]
+          },
+          "h": {
+            "node": "W24F_WoodBenchSeat_0203_1/W24F_WoodBenchSeat_0203",
+            "point": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Oiled_fir"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0203",
+            "at": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "stand": [
+              -1.93,
+              -0.6
+            ],
+            "eye": [
+              -2.24,
+              1.06,
+              -0.45
+            ],
+            "seat": [
+              -3.02,
+              0.472,
+              -0.6
+            ]
+          },
+          "h": {
+            "node": "W24F_WoodBenchSeat_0203_1/W24F_WoodBenchSeat_0203",
+            "point": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Oiled_fir"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0203",
+            "at": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "stand": [
+              -1.93,
+              -0.6
+            ],
+            "eye": [
+              -2.24,
+              1.06,
+              -0.45
+            ],
+            "seat": [
+              -3.02,
+              0.472,
+              -0.6
+            ]
+          },
+          "h": {
+            "node": "W24F_WoodBenchSeat_0203_1/W24F_WoodBenchSeat_0203",
+            "point": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Oiled_fir"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0203",
+            "at": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "stand": [
+              -1.93,
+              -0.6
+            ],
+            "eye": [
+              -2.24,
+              1.06,
+              -0.45
+            ],
+            "seat": [
+              -3.02,
+              0.472,
+              -0.6
+            ]
+          },
+          "h": {
+            "node": "W24F_WoodBenchSeat_0203_1/W24F_WoodBenchSeat_0203",
+            "point": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Oiled_fir"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0203",
+            "at": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "stand": [
+              -1.93,
+              -0.6
+            ],
+            "eye": [
+              -2.24,
+              1.06,
+              -0.45
+            ],
+            "seat": [
+              -3.02,
+              0.472,
+              -0.6
+            ]
+          },
+          "h": {
+            "node": "W24F_WoodBenchSeat_0203_1/W24F_WoodBenchSeat_0203",
+            "point": [
+              -3.02,
+              0.472,
+              -0.6
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Oiled_fir"
+          }
+        }
+      ],
+      "seat": {
+        "surface": {
+          "node": "W24F_WoodBenchSeat_0203_1/W24F_WoodBenchSeat_0203",
+          "point": [
+            -3.02,
+            0.472,
+            -0.6
+          ],
+          "dist": 0.018,
+          "face": 55,
+          "mat": "W24F_Oiled_fir"
+        },
+        "seat": [
+          -3.02,
+          0.472,
+          -0.6
+        ],
+        "camera": [
+          -3.02,
+          1.252,
+          -0.6
+        ],
+        "direction": [
+          0.9939560979566969,
+          -0.1097783008371748,
+          0
+        ],
+        "yaw": -1.5707963267948966,
+        "front": null,
+        "routeStandReachable": true
+      }
+    },
+    {
+      "id": "wg2b-0253",
+      "expected": "BoardFace_0253",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0253",
+        "pitch": -0.16334372103019237
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          1.94,
+          0,
+          -9.23
+        ],
+        "dist": 0.25,
+        "face": 287,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0253",
+            "at": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              1.94,
+              -9.23
+            ],
+            "eye": [
+              2.14,
+              1.55,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0253",
+            "point": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0253_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0253",
+            "at": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              1.94,
+              -9.23
+            ],
+            "eye": [
+              2.14,
+              1.55,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0253",
+            "point": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0253_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0253",
+            "at": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              1.94,
+              -9.23
+            ],
+            "eye": [
+              2.14,
+              1.55,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0253",
+            "point": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0253_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0253",
+            "at": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              1.94,
+              -9.23
+            ],
+            "eye": [
+              2.14,
+              1.55,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0253",
+            "point": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0253_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0253",
+            "at": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "stand": [
+              1.94,
+              -9.23
+            ],
+            "eye": [
+              2.14,
+              1.55,
+              -9.5
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0253",
+            "point": [
+              2.14,
+              1.45,
+              -8.467
+            ],
+            "dist": 0,
+            "face": 0,
+            "mat": "W24F_BoardFace_0253_paper"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0303",
+      "expected": "QueueMetalGrip_0303",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0303",
+        "pitch": -0.7381753390589666
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.2,
+          0,
+          -1.9
+        ],
+        "dist": 0.25,
+        "face": 455,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0303",
+            "at": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "stand": [
+              2.2,
+              -1.9
+            ],
+            "eye": [
+              2.4,
+              1.24,
+              -1.69
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueMetalGrip_0303",
+            "point": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "dist": 0,
+            "face": 185,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0303",
+            "at": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "stand": [
+              2.2,
+              -1.9
+            ],
+            "eye": [
+              2.4,
+              1.24,
+              -1.69
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueMetalGrip_0303",
+            "point": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "dist": 0,
+            "face": 185,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0303",
+            "at": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "stand": [
+              2.2,
+              -1.9
+            ],
+            "eye": [
+              2.4,
+              1.24,
+              -1.69
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueMetalGrip_0303",
+            "point": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "dist": 0,
+            "face": 185,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0303",
+            "at": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "stand": [
+              2.2,
+              -1.9
+            ],
+            "eye": [
+              2.4,
+              1.24,
+              -1.69
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueMetalGrip_0303",
+            "point": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "dist": 0,
+            "face": 185,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0303",
+            "at": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "stand": [
+              2.2,
+              -1.9
+            ],
+            "eye": [
+              2.4,
+              1.24,
+              -1.69
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueMetalGrip_0303",
+            "point": [
+              2.90704,
+              0.93677,
+              -1.89878
+            ],
+            "dist": 0,
+            "face": 185,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0353",
+      "expected": "StaticRainTraces",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0353",
+        "pitch": -1.1109479294920943
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          0.04,
+          0,
+          2.45
+        ],
+        "dist": 0.25,
+        "face": 358,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0353",
+            "at": [
+              -0.72,
+              0.003,
+              2.63
+            ],
+            "stand": [
+              0.04,
+              2.45
+            ],
+            "eye": [
+              0.22,
+              0.79,
+              2.75
+            ]
+          },
+          "h": {
+            "node": "W24F_StaticRainTraces",
+            "point": [
+              -0.72,
+              0.003,
+              2.63
+            ],
+            "dist": 0,
+            "face": 29,
+            "mat": "W24F_Uncoated_surfaces"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0353",
+            "at": [
+              -0.72,
+              0.003,
+              2.63
+            ],
+            "stand": [
+              0.04,
+              2.45
+            ],
+            "eye": [
+              0.22,
+              0.79,
+              2.75
+            ]
+          },
+          "h": {
+            "node": "W24F_RainPuddles_0353",
+            "point": [
+              -0.71642,
+              0.006,
+              2.63046
+            ],
+            "dist": 0.0047,
+            "face": 29,
+            "mat": "W24F_Tide"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0353",
+            "at": [
+              -0.72,
+              0.003,
+              2.63
+            ],
+            "stand": [
+              0.04,
+              2.45
+            ],
+            "eye": [
+              0.22,
+              0.79,
+              2.75
+            ]
+          },
+          "h": {
+            "node": "W24F_StaticRainTraces",
+            "point": [
+              -0.72,
+              0.003,
+              2.63
+            ],
+            "dist": 0,
+            "face": 29,
+            "mat": "W24F_Uncoated_surfaces"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0353",
+            "at": [
+              -0.72,
+              0.003,
+              2.63
+            ],
+            "stand": [
+              0.04,
+              2.45
+            ],
+            "eye": [
+              0.22,
+              0.79,
+              2.75
+            ]
+          },
+          "h": {
+            "node": "W24F_RainPuddles_0353",
+            "point": [
+              -0.71642,
+              0.006,
+              2.63046
+            ],
+            "dist": 0.0047,
+            "face": 29,
+            "mat": "W24F_Tide"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0353",
+            "at": [
+              -0.72,
+              0.003,
+              2.63
+            ],
+            "stand": [
+              0.04,
+              2.45
+            ],
+            "eye": [
+              0.22,
+              0.79,
+              2.75
+            ]
+          },
+          "h": {
+            "node": "W24F_StaticRainTraces",
+            "point": [
+              -0.72,
+              0.003,
+              2.63
+            ],
+            "dist": 0,
+            "face": 29,
+            "mat": "W24F_Uncoated_surfaces"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0503",
+      "expected": "ShelterPC_0503",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0503",
+        "pitch": 1.0238861008758644
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -1.95,
+          0,
+          -2.65
+        ],
+        "dist": 0.25,
+        "face": 202,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0503",
+            "at": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "stand": [
+              -1.95,
+              -2.65
+            ],
+            "eye": [
+              -1.34,
+              1.42,
+              -2.68
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterPC_0503_3/W24F_ShelterPC_0503",
+            "point": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "dist": 0.00001,
+            "face": 17,
+            "mat": "W24F_Fogged_glass"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0503",
+            "at": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "stand": [
+              -1.95,
+              -2.65
+            ],
+            "eye": [
+              -1.34,
+              1.42,
+              -2.68
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterPC_0503_3/W24F_ShelterPC_0503",
+            "point": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "dist": 0.00001,
+            "face": 17,
+            "mat": "W24F_Fogged_glass"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0503",
+            "at": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "stand": [
+              -1.95,
+              -2.65
+            ],
+            "eye": [
+              -1.34,
+              1.42,
+              -2.68
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterPC_0503_3/W24F_ShelterPC_0503",
+            "point": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "dist": 0.00001,
+            "face": 17,
+            "mat": "W24F_Fogged_glass"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0503",
+            "at": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "stand": [
+              -1.95,
+              -2.65
+            ],
+            "eye": [
+              -1.34,
+              1.42,
+              -2.68
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterPC_0503_3/W24F_ShelterPC_0503",
+            "point": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "dist": 0.00001,
+            "face": 17,
+            "mat": "W24F_Fogged_glass"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0503",
+            "at": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "stand": [
+              -1.95,
+              -2.65
+            ],
+            "eye": [
+              -1.34,
+              1.42,
+              -2.68
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterPC_0503_3/W24F_ShelterPC_0503",
+            "point": [
+              -1.55796,
+              2.34138,
+              -2.4026
+            ],
+            "dist": 0.00001,
+            "face": 17,
+            "mat": "W24F_Fogged_glass"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0558",
+      "expected": "MooringPost_0558",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0558",
+        "pitch": -0.7626134924341578
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.43,
+          0,
+          1.88
+        ],
+        "dist": 0.25,
+        "face": 466,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0558",
+            "at": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "stand": [
+              2.43,
+              1.88
+            ],
+            "eye": [
+              3.02,
+              0.91,
+              1.62
+            ]
+          },
+          "h": {
+            "node": "W24F_MooringPost_0558_2/W24F_MooringPost_0558",
+            "point": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0558",
+            "at": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "stand": [
+              2.43,
+              1.88
+            ],
+            "eye": [
+              3.02,
+              0.91,
+              1.62
+            ]
+          },
+          "h": {
+            "node": "W24F_MooringPost_0558_2/W24F_MooringPost_0558",
+            "point": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0558",
+            "at": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "stand": [
+              2.43,
+              1.88
+            ],
+            "eye": [
+              3.02,
+              0.91,
+              1.62
+            ]
+          },
+          "h": {
+            "node": "W24F_MooringPost_0558_2/W24F_MooringPost_0558",
+            "point": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0558",
+            "at": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "stand": [
+              2.43,
+              1.88
+            ],
+            "eye": [
+              3.02,
+              0.91,
+              1.62
+            ]
+          },
+          "h": {
+            "node": "W24F_MooringPost_0558_2/W24F_MooringPost_0558",
+            "point": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0558",
+            "at": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "stand": [
+              2.43,
+              1.88
+            ],
+            "eye": [
+              3.02,
+              0.91,
+              1.62
+            ]
+          },
+          "h": {
+            "node": "W24F_MooringPost_0558_2/W24F_MooringPost_0558",
+            "point": [
+              3.41915,
+              0.439,
+              1.21087
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0605",
+      "expected": "OuterChainRail_0605",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0605",
+        "pitch": -0.5342676486004517
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.24,
+          0,
+          -4.15
+        ],
+        "dist": 0.25,
+        "face": 430,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0605",
+            "at": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "stand": [
+              2.24,
+              -4.15
+            ],
+            "eye": [
+              3.25,
+              0.89,
+              -4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_OuterChainRail_0605",
+            "point": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "dist": 0,
+            "face": 955,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0605",
+            "at": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "stand": [
+              2.24,
+              -4.15
+            ],
+            "eye": [
+              3.25,
+              0.89,
+              -4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_OuterChainRail_0605",
+            "point": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "dist": 0,
+            "face": 955,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0605",
+            "at": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "stand": [
+              2.24,
+              -4.15
+            ],
+            "eye": [
+              3.25,
+              0.89,
+              -4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_OuterChainRail_0605",
+            "point": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "dist": 0,
+            "face": 955,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0605",
+            "at": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "stand": [
+              2.24,
+              -4.15
+            ],
+            "eye": [
+              3.25,
+              0.89,
+              -4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_OuterChainRail_0605",
+            "point": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "dist": 0,
+            "face": 955,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0605",
+            "at": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "stand": [
+              2.24,
+              -4.15
+            ],
+            "eye": [
+              3.25,
+              0.89,
+              -4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_OuterChainRail_0605",
+            "point": [
+              3.82194,
+              0.5991,
+              -4.64597
+            ],
+            "dist": 0,
+            "face": 955,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0654",
+      "expected": "StoneSteps_0654",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0654",
+        "pitch": -0.951126626161755
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.99,
+          0,
+          4.67
+        ],
+        "dist": 0.25,
+        "face": 491,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0654",
+            "at": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "stand": [
+              2.99,
+              4.67
+            ],
+            "eye": [
+              3.35,
+              1.68,
+              4.48
+            ],
+            "reach": 2.4
+          },
+          "h": {
+            "node": "W24F_StoneSteps_0654_1/W24F_StoneSteps_0654",
+            "point": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0654",
+            "at": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "stand": [
+              2.99,
+              4.67
+            ],
+            "eye": [
+              3.35,
+              1.68,
+              4.48
+            ],
+            "reach": 2.4
+          },
+          "h": {
+            "node": "W24F_StoneSteps_0654_1/W24F_StoneSteps_0654",
+            "point": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0654",
+            "at": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "stand": [
+              2.99,
+              4.67
+            ],
+            "eye": [
+              3.35,
+              1.68,
+              4.48
+            ],
+            "reach": 2.4
+          },
+          "h": {
+            "node": "W24F_StoneSteps_0654_1/W24F_StoneSteps_0654",
+            "point": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0654",
+            "at": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "stand": [
+              2.99,
+              4.67
+            ],
+            "eye": [
+              3.35,
+              1.68,
+              4.48
+            ],
+            "reach": 2.4
+          },
+          "h": {
+            "node": "W24F_StoneSteps_0654_1/W24F_StoneSteps_0654",
+            "point": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0654",
+            "at": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "stand": [
+              2.99,
+              4.67
+            ],
+            "eye": [
+              3.35,
+              1.68,
+              4.48
+            ],
+            "reach": 2.4
+          },
+          "h": {
+            "node": "W24F_StoneSteps_0654_1/W24F_StoneSteps_0654",
+            "point": [
+              4.2095,
+              -0.13,
+              4.70246
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0658",
+      "expected": "BoardFace_0658",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0658",
+        "pitch": -0.2043489846670237
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -2.38,
+          0,
+          5.92
+        ],
+        "dist": 0.25,
+        "face": 130,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0658",
+            "at": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "stand": [
+              -2.38,
+              5.92
+            ],
+            "eye": [
+              -2.53,
+              1.49,
+              5.67
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0658",
+            "point": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "dist": 0,
+            "face": 1,
+            "mat": "W24F_BoardFace_0658_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0658",
+            "at": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "stand": [
+              -2.38,
+              5.92
+            ],
+            "eye": [
+              -2.53,
+              1.49,
+              5.67
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0658",
+            "point": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "dist": 0,
+            "face": 1,
+            "mat": "W24F_BoardFace_0658_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0658",
+            "at": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "stand": [
+              -2.38,
+              5.92
+            ],
+            "eye": [
+              -2.53,
+              1.49,
+              5.67
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0658",
+            "point": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "dist": 0,
+            "face": 1,
+            "mat": "W24F_BoardFace_0658_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0658",
+            "at": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "stand": [
+              -2.38,
+              5.92
+            ],
+            "eye": [
+              -2.53,
+              1.49,
+              5.67
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0658",
+            "point": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "dist": 0,
+            "face": 1,
+            "mat": "W24F_BoardFace_0658_paper"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0658",
+            "at": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "stand": [
+              -2.38,
+              5.92
+            ],
+            "eye": [
+              -2.53,
+              1.49,
+              5.67
+            ]
+          },
+          "h": {
+            "node": "W24F_BoardFace_0658",
+            "point": [
+              -3.253,
+              1.39,
+              5.64
+            ],
+            "dist": 0,
+            "face": 1,
+            "mat": "W24F_BoardFace_0658_paper"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0703",
+      "expected": "StonePlinthSeats_0703",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0703",
+        "pitch": -0.851471948468599
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -1.99,
+          0,
+          7.08
+        ],
+        "dist": 0.25,
+        "face": 262,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0703",
+            "at": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "stand": [
+              -1.99,
+              7.08
+            ],
+            "eye": [
+              -2.24,
+              1.09,
+              7.27
+            ],
+            "seat": [
+              -2.95,
+              0.483,
+              7.12
+            ]
+          },
+          "h": {
+            "node": "W24F_StonePlinthSeats_0703_1/W24F_StonePlinthSeats_0703",
+            "point": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0703",
+            "at": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "stand": [
+              -1.99,
+              7.08
+            ],
+            "eye": [
+              -2.24,
+              1.09,
+              7.27
+            ],
+            "seat": [
+              -2.95,
+              0.483,
+              7.12
+            ]
+          },
+          "h": {
+            "node": "W24F_StonePlinthSeats_0703_1/W24F_StonePlinthSeats_0703",
+            "point": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0703",
+            "at": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "stand": [
+              -1.99,
+              7.08
+            ],
+            "eye": [
+              -2.24,
+              1.09,
+              7.27
+            ],
+            "seat": [
+              -2.95,
+              0.483,
+              7.12
+            ]
+          },
+          "h": {
+            "node": "W24F_StonePlinthSeats_0703_1/W24F_StonePlinthSeats_0703",
+            "point": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0703",
+            "at": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "stand": [
+              -1.99,
+              7.08
+            ],
+            "eye": [
+              -2.24,
+              1.09,
+              7.27
+            ],
+            "seat": [
+              -2.95,
+              0.483,
+              7.12
+            ]
+          },
+          "h": {
+            "node": "W24F_StonePlinthSeats_0703_1/W24F_StonePlinthSeats_0703",
+            "point": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0703",
+            "at": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "stand": [
+              -1.99,
+              7.08
+            ],
+            "eye": [
+              -2.24,
+              1.09,
+              7.27
+            ],
+            "seat": [
+              -2.95,
+              0.483,
+              7.12
+            ]
+          },
+          "h": {
+            "node": "W24F_StonePlinthSeats_0703_1/W24F_StonePlinthSeats_0703",
+            "point": [
+              -2.95,
+              0.483,
+              7.12
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        }
+      ],
+      "seat": {
+        "surface": {
+          "node": "W24F_StonePlinthSeats_0703_1/W24F_StonePlinthSeats_0703",
+          "point": [
+            -2.95,
+            0.483,
+            7.12
+          ],
+          "dist": 0.018,
+          "face": 54,
+          "mat": "W24F_Salt_worn_cement"
+        },
+        "seat": [
+          -2.95,
+          0.483,
+          7.12
+        ],
+        "camera": [
+          -2.95,
+          1.263,
+          7.12
+        ],
+        "direction": [
+          0.9939560979566969,
+          -0.1097783008371748,
+          0
+        ],
+        "yaw": -1.5707963267948966,
+        "front": null,
+        "routeStandReachable": true
+      }
+    },
+    {
+      "id": "wg2b-0708",
+      "expected": "DrinkBasin_0708",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0708",
+        "pitch": -0.4400367752032616
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -1.9,
+          0,
+          -3.35
+        ],
+        "dist": 0.25,
+        "face": 202,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0708",
+            "at": [
+              -3.04045,
+              1.04286,
+              -3.38011
+            ],
+            "stand": [
+              -1.9,
+              -3.35
+            ],
+            "eye": [
+              -2.26,
+              1.29,
+              -3.19
+            ],
+            "action": "打开饮水龙头"
+          },
+          "h": {
+            "node": "W24F_DrinkBasin_0708_1/W24F_DrinkBasin_0708",
+            "point": [
+              -3.04044,
+              1.04286,
+              -3.38011
+            ],
+            "dist": 0.00001,
+            "face": 593,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0708",
+            "at": [
+              -3.04045,
+              1.04286,
+              -3.38011
+            ],
+            "stand": [
+              -1.9,
+              -3.35
+            ],
+            "eye": [
+              -2.26,
+              1.29,
+              -3.19
+            ],
+            "action": "打开饮水龙头"
+          },
+          "h": {
+            "node": "W24F_DrinkBasin_0708_1/W24F_DrinkBasin_0708",
+            "point": [
+              -3.04044,
+              1.04286,
+              -3.38011
+            ],
+            "dist": 0.00001,
+            "face": 593,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0708",
+            "at": [
+              -3.04045,
+              1.04286,
+              -3.38011
+            ],
+            "stand": [
+              -1.9,
+              -3.35
+            ],
+            "eye": [
+              -2.26,
+              1.29,
+              -3.19
+            ],
+            "action": "打开饮水龙头"
+          },
+          "h": {
+            "node": "W24F_DrinkBasin_0708_1/W24F_DrinkBasin_0708",
+            "point": [
+              -3.04044,
+              1.04286,
+              -3.38011
+            ],
+            "dist": 0.00001,
+            "face": 593,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0708",
+            "at": [
+              -3.04045,
+              1.04286,
+              -3.38011
+            ],
+            "stand": [
+              -1.9,
+              -3.35
+            ],
+            "eye": [
+              -2.26,
+              1.29,
+              -3.19
+            ],
+            "action": "打开饮水龙头"
+          },
+          "h": {
+            "node": "W24F_DrinkBasin_0708_1/W24F_DrinkBasin_0708",
+            "point": [
+              -3.04044,
+              1.04286,
+              -3.38011
+            ],
+            "dist": 0.00001,
+            "face": 593,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0708",
+            "at": [
+              -3.04045,
+              1.04286,
+              -3.38011
+            ],
+            "stand": [
+              -1.9,
+              -3.35
+            ],
+            "eye": [
+              -2.26,
+              1.29,
+              -3.19
+            ],
+            "action": "打开饮水龙头"
+          },
+          "h": {
+            "node": "W24F_DrinkBasin_0708_1/W24F_DrinkBasin_0708",
+            "point": [
+              -3.04044,
+              1.04286,
+              -3.38011
+            ],
+            "dist": 0.00001,
+            "face": 593,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0805",
+      "expected": "RailHandgrip_0805",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0805",
+        "pitch": -0.5604829083382388
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.91,
+          0,
+          5.45
+        ],
+        "dist": 0.25,
+        "face": 490,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0805",
+            "at": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "stand": [
+              2.91,
+              5.45
+            ],
+            "eye": [
+              3.19,
+              1.31,
+              5.28
+            ]
+          },
+          "h": {
+            "node": "W24F_RailHandgrip_0805",
+            "point": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "dist": 0,
+            "face": 209,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0805",
+            "at": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "stand": [
+              2.91,
+              5.45
+            ],
+            "eye": [
+              3.19,
+              1.31,
+              5.28
+            ]
+          },
+          "h": {
+            "node": "W24F_RailHandgrip_0805",
+            "point": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "dist": 0,
+            "face": 209,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0805",
+            "at": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "stand": [
+              2.91,
+              5.45
+            ],
+            "eye": [
+              3.19,
+              1.31,
+              5.28
+            ]
+          },
+          "h": {
+            "node": "W24F_RailHandgrip_0805",
+            "point": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "dist": 0,
+            "face": 209,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0805",
+            "at": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "stand": [
+              2.91,
+              5.45
+            ],
+            "eye": [
+              3.19,
+              1.31,
+              5.28
+            ]
+          },
+          "h": {
+            "node": "W24F_RailHandgrip_0805",
+            "point": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "dist": 0,
+            "face": 209,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0805",
+            "at": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "stand": [
+              2.91,
+              5.45
+            ],
+            "eye": [
+              3.19,
+              1.31,
+              5.28
+            ]
+          },
+          "h": {
+            "node": "W24F_RailHandgrip_0805",
+            "point": [
+              3.77259,
+              1.03859,
+              5.45895
+            ],
+            "dist": 0,
+            "face": 209,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0853",
+      "expected": "PaddedStoneSeat_0853",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0853",
+        "pitch": -0.8539584705353614
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -0.96,
+          0,
+          8.67
+        ],
+        "dist": 0.25,
+        "face": 275,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0853",
+            "at": [
+              -1.87059,
+              0.53355,
+              8.72014
+            ],
+            "stand": [
+              -0.96,
+              8.67
+            ],
+            "eye": [
+              -1.17,
+              1.06,
+              8.55
+            ],
+            "seat": [
+              -1.87,
+              0.53359,
+              8.72
+            ]
+          },
+          "h": {
+            "node": "W24F_PaddedStoneSeat_0853_2/W24F_PaddedStoneSeat_0853",
+            "point": [
+              -1.87058,
+              0.53355,
+              8.72014
+            ],
+            "dist": 0.00001,
+            "face": 81,
+            "mat": "W24F_Sailcloth"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0853",
+            "at": [
+              -1.87059,
+              0.53355,
+              8.72014
+            ],
+            "stand": [
+              -0.96,
+              8.67
+            ],
+            "eye": [
+              -1.17,
+              1.06,
+              8.55
+            ],
+            "seat": [
+              -1.87,
+              0.53359,
+              8.72
+            ]
+          },
+          "h": {
+            "node": "W24F_PaddedStoneSeat_0853_2/W24F_PaddedStoneSeat_0853",
+            "point": [
+              -1.87058,
+              0.53355,
+              8.72014
+            ],
+            "dist": 0.00001,
+            "face": 81,
+            "mat": "W24F_Sailcloth"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0853",
+            "at": [
+              -1.87059,
+              0.53355,
+              8.72014
+            ],
+            "stand": [
+              -0.96,
+              8.67
+            ],
+            "eye": [
+              -1.17,
+              1.06,
+              8.55
+            ],
+            "seat": [
+              -1.87,
+              0.53359,
+              8.72
+            ]
+          },
+          "h": {
+            "node": "W24F_PaddedStoneSeat_0853_2/W24F_PaddedStoneSeat_0853",
+            "point": [
+              -1.87058,
+              0.53355,
+              8.72014
+            ],
+            "dist": 0.00001,
+            "face": 81,
+            "mat": "W24F_Sailcloth"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0853",
+            "at": [
+              -1.87059,
+              0.53355,
+              8.72014
+            ],
+            "stand": [
+              -0.96,
+              8.67
+            ],
+            "eye": [
+              -1.17,
+              1.06,
+              8.55
+            ],
+            "seat": [
+              -1.87,
+              0.53359,
+              8.72
+            ]
+          },
+          "h": {
+            "node": "W24F_PaddedStoneSeat_0853_2/W24F_PaddedStoneSeat_0853",
+            "point": [
+              -1.87058,
+              0.53355,
+              8.72014
+            ],
+            "dist": 0.00001,
+            "face": 81,
+            "mat": "W24F_Sailcloth"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0853",
+            "at": [
+              -1.87059,
+              0.53355,
+              8.72014
+            ],
+            "stand": [
+              -0.96,
+              8.67
+            ],
+            "eye": [
+              -1.17,
+              1.06,
+              8.55
+            ],
+            "seat": [
+              -1.87,
+              0.53359,
+              8.72
+            ]
+          },
+          "h": {
+            "node": "W24F_PaddedStoneSeat_0853_2/W24F_PaddedStoneSeat_0853",
+            "point": [
+              -1.87058,
+              0.53355,
+              8.72014
+            ],
+            "dist": 0.00001,
+            "face": 81,
+            "mat": "W24F_Sailcloth"
+          }
+        }
+      ],
+      "seat": {
+        "surface": {
+          "node": "W24F_PaddedStoneSeat_0853_2/W24F_PaddedStoneSeat_0853",
+          "point": [
+            -1.87,
+            0.53359,
+            8.72
+          ],
+          "dist": 0.018,
+          "face": 81,
+          "mat": "W24F_Sailcloth"
+        },
+        "seat": [
+          -1.87,
+          0.53359,
+          8.72
+        ],
+        "camera": [
+          -1.87,
+          1.31359,
+          8.72
+        ],
+        "direction": [
+          0.9939560979566969,
+          -0.1097783008371748,
+          0
+        ],
+        "yaw": -1.5707963267948966,
+        "front": {
+          "node": "W24F_OuterChainRail_0605",
+          "point": [
+            3.8301,
+            0.68404,
+            8.72
+          ],
+          "dist": 4.73476,
+          "face": 3131,
+          "mat": "W24F_Patinated_steel"
+        },
+        "routeStandReachable": true
+      }
+    },
+    {
+      "id": "wg2b-0857",
+      "expected": "ShelterStoneRow_0857",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0857",
+        "pitch": -0.792089184113529
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          -1.92,
+          0,
+          3.03
+        ],
+        "dist": 0.25,
+        "face": 238,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0857",
+            "at": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "stand": [
+              -1.92,
+              3.03
+            ],
+            "eye": [
+              -2.26,
+              1.02,
+              3.11
+            ],
+            "seat": [
+              -3.03,
+              0.455,
+              3.02
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+            "point": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0857",
+            "at": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "stand": [
+              -1.92,
+              3.03
+            ],
+            "eye": [
+              -2.26,
+              1.02,
+              3.11
+            ],
+            "seat": [
+              -3.03,
+              0.455,
+              3.02
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+            "point": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0857",
+            "at": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "stand": [
+              -1.92,
+              3.03
+            ],
+            "eye": [
+              -2.26,
+              1.02,
+              3.11
+            ],
+            "seat": [
+              -3.03,
+              0.455,
+              3.02
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+            "point": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0857",
+            "at": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "stand": [
+              -1.92,
+              3.03
+            ],
+            "eye": [
+              -2.26,
+              1.02,
+              3.11
+            ],
+            "seat": [
+              -3.03,
+              0.455,
+              3.02
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+            "point": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0857",
+            "at": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "stand": [
+              -1.92,
+              3.03
+            ],
+            "eye": [
+              -2.26,
+              1.02,
+              3.11
+            ],
+            "seat": [
+              -3.03,
+              0.455,
+              3.02
+            ]
+          },
+          "h": {
+            "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+            "point": [
+              -3.03,
+              0.455,
+              3.02
+            ],
+            "dist": 0,
+            "face": 187,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        }
+      ],
+      "seat": {
+        "surface": {
+          "node": "W24F_ShelterStoneRow_0857_2/W24F_ShelterStoneRow_0857",
+          "point": [
+            -3.03,
+            0.455,
+            3.02
+          ],
+          "dist": 0.018,
+          "face": 187,
+          "mat": "W24F_Salt_worn_cement"
+        },
+        "seat": [
+          -3.03,
+          0.455,
+          3.02
+        ],
+        "camera": [
+          -3.03,
+          1.235,
+          3.02
+        ],
+        "direction": [
+          0.9939560979566969,
+          -0.1097783008371748,
+          0
+        ],
+        "yaw": -1.5707963267948966,
+        "front": {
+          "node": "W24F_FerryCabin_1/W24F_FerryCabin/W24F_FerryBoat",
+          "point": [
+            6.43465,
+            0.18967,
+            3.02
+          ],
+          "dist": 8.5222,
+          "face": 15,
+          "mat": "W24F_Chipped_enamel"
+        },
+        "routeStandReachable": true
+      }
+    },
+    {
+      "id": "wg2b-0907",
+      "expected": "RoofGutter_0907",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0907",
+        "pitch": 0.802271213799055
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          0.03,
+          0,
+          4.67
+        ],
+        "dist": 0.25,
+        "face": 370,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0907",
+            "at": [
+              -0.66119,
+              2.29546,
+              4.69693
+            ],
+            "stand": [
+              0.03,
+              4.67
+            ],
+            "eye": [
+              0.16,
+              2.48,
+              4.35
+            ]
+          },
+          "h": {
+            "node": "W24F_RoofGutter_0907",
+            "point": [
+              -0.66118,
+              2.29546,
+              4.69693
+            ],
+            "dist": 0.00001,
+            "face": 189,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0907",
+            "at": [
+              -0.66119,
+              2.29546,
+              4.69693
+            ],
+            "stand": [
+              0.03,
+              4.67
+            ],
+            "eye": [
+              0.16,
+              2.48,
+              4.35
+            ]
+          },
+          "h": {
+            "node": "W24F_RoofGutter_0907",
+            "point": [
+              -0.66118,
+              2.29546,
+              4.69693
+            ],
+            "dist": 0.00001,
+            "face": 189,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0907",
+            "at": [
+              -0.66119,
+              2.29546,
+              4.69693
+            ],
+            "stand": [
+              0.03,
+              4.67
+            ],
+            "eye": [
+              0.16,
+              2.48,
+              4.35
+            ]
+          },
+          "h": {
+            "node": "W24F_RoofGutter_0907",
+            "point": [
+              -0.66118,
+              2.29546,
+              4.69693
+            ],
+            "dist": 0.00001,
+            "face": 189,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0907",
+            "at": [
+              -0.66119,
+              2.29546,
+              4.69693
+            ],
+            "stand": [
+              0.03,
+              4.67
+            ],
+            "eye": [
+              0.16,
+              2.48,
+              4.35
+            ]
+          },
+          "h": {
+            "node": "W24F_RoofGutter_0907",
+            "point": [
+              -0.66118,
+              2.29546,
+              4.69693
+            ],
+            "dist": 0.00001,
+            "face": 189,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0907",
+            "at": [
+              -0.66119,
+              2.29546,
+              4.69693
+            ],
+            "stand": [
+              0.03,
+              4.67
+            ],
+            "eye": [
+              0.16,
+              2.48,
+              4.35
+            ]
+          },
+          "h": {
+            "node": "W24F_RoofGutter_0907",
+            "point": [
+              -0.66118,
+              2.29546,
+              4.69693
+            ],
+            "dist": 0.00001,
+            "face": 189,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-0953",
+      "expected": "StepsSideRail_0953",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-0953",
+        "pitch": -0.49382702417442975
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.86,
+          0,
+          5.4
+        ],
+        "dist": 0.25,
+        "face": 490,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0953",
+            "at": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "stand": [
+              2.86,
+              5.4
+            ],
+            "eye": [
+              3.3,
+              1.46,
+              5.53
+            ],
+            "reach": 2.65
+          },
+          "h": {
+            "node": "W24F_StepsSideRail_0953",
+            "point": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "dist": 0,
+            "face": 97,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0953",
+            "at": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "stand": [
+              2.86,
+              5.4
+            ],
+            "eye": [
+              3.3,
+              1.46,
+              5.53
+            ],
+            "reach": 2.65
+          },
+          "h": {
+            "node": "W24F_StepsSideRail_0953",
+            "point": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "dist": 0,
+            "face": 97,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-0953",
+            "at": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "stand": [
+              2.86,
+              5.4
+            ],
+            "eye": [
+              3.3,
+              1.46,
+              5.53
+            ],
+            "reach": 2.65
+          },
+          "h": {
+            "node": "W24F_StepsSideRail_0953",
+            "point": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "dist": 0,
+            "face": 97,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-0953",
+            "at": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "stand": [
+              2.86,
+              5.4
+            ],
+            "eye": [
+              3.3,
+              1.46,
+              5.53
+            ],
+            "reach": 2.65
+          },
+          "h": {
+            "node": "W24F_StepsSideRail_0953",
+            "point": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "dist": 0,
+            "face": 97,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-0953",
+            "at": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "stand": [
+              2.86,
+              5.4
+            ],
+            "eye": [
+              3.3,
+              1.46,
+              5.53
+            ],
+            "reach": 2.65
+          },
+          "h": {
+            "node": "W24F_StepsSideRail_0953",
+            "point": [
+              4.53546,
+              0.678,
+              5.4218
+            ],
+            "dist": 0,
+            "face": 97,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-1004",
+      "expected": "RopeHook_1004",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-1004",
+        "pitch": -1.030873165954545
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          1.53,
+          0,
+          -0.78
+        ],
+        "dist": 0.25,
+        "face": 335,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1004",
+            "at": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "stand": [
+              1.53,
+              -0.78
+            ],
+            "eye": [
+              1.31,
+              0.96,
+              -0.76
+            ]
+          },
+          "h": {
+            "node": "W24F_RopeHook_1004",
+            "point": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "dist": 0,
+            "face": 89,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1004",
+            "at": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "stand": [
+              1.53,
+              -0.78
+            ],
+            "eye": [
+              1.31,
+              0.96,
+              -0.76
+            ]
+          },
+          "h": {
+            "node": "W24F_RopeHook_1004",
+            "point": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "dist": 0,
+            "face": 89,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-1004",
+            "at": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "stand": [
+              1.53,
+              -0.78
+            ],
+            "eye": [
+              1.31,
+              0.96,
+              -0.76
+            ]
+          },
+          "h": {
+            "node": "W24F_RopeHook_1004",
+            "point": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "dist": 0,
+            "face": 89,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1004",
+            "at": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "stand": [
+              1.53,
+              -0.78
+            ],
+            "eye": [
+              1.31,
+              0.96,
+              -0.76
+            ]
+          },
+          "h": {
+            "node": "W24F_RopeHook_1004",
+            "point": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "dist": 0,
+            "face": 89,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1004",
+            "at": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "stand": [
+              1.53,
+              -0.78
+            ],
+            "eye": [
+              1.31,
+              0.96,
+              -0.76
+            ]
+          },
+          "h": {
+            "node": "W24F_RopeHook_1004",
+            "point": [
+              0.97181,
+              0.64835,
+              -0.76617
+            ],
+            "dist": 0,
+            "face": 89,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-1053",
+      "expected": "QueueIronFoot_1053",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-1053",
+        "pitch": -1.1870757714982254
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.23,
+          0,
+          -0.84
+        ],
+        "dist": 0.25,
+        "face": 454,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1053",
+            "at": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "stand": [
+              2.23,
+              -0.84
+            ],
+            "eye": [
+              2.43,
+              0.6,
+              -0.93
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueIronFoot_1053_1/W24F_QueueIronFoot_1053",
+            "point": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1053",
+            "at": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "stand": [
+              2.23,
+              -0.84
+            ],
+            "eye": [
+              2.43,
+              0.6,
+              -0.93
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueIronFoot_1053_1/W24F_QueueIronFoot_1053",
+            "point": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-1053",
+            "at": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "stand": [
+              2.23,
+              -0.84
+            ],
+            "eye": [
+              2.43,
+              0.6,
+              -0.93
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueIronFoot_1053_1/W24F_QueueIronFoot_1053",
+            "point": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1053",
+            "at": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "stand": [
+              2.23,
+              -0.84
+            ],
+            "eye": [
+              2.43,
+              0.6,
+              -0.93
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueIronFoot_1053_1/W24F_QueueIronFoot_1053",
+            "point": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1053",
+            "at": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "stand": [
+              2.23,
+              -0.84
+            ],
+            "eye": [
+              2.43,
+              0.6,
+              -0.93
+            ]
+          },
+          "h": {
+            "node": "W24F_QueueIronFoot_1053_1/W24F_QueueIronFoot_1053",
+            "point": [
+              2.84649,
+              0.053,
+              -0.84363
+            ],
+            "dist": 0,
+            "face": 183,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-1153",
+      "expected": "TerminalStonePost_1153",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-1153",
+        "pitch": -0.4597989988950131
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          0.7,
+          0,
+          -9.44
+        ],
+        "dist": 0.25,
+        "face": 287,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1153",
+            "at": [
+              1.52858,
+              1.14481,
+              -9.73288
+            ],
+            "stand": [
+              0.7,
+              -9.44
+            ],
+            "eye": [
+              0.93,
+              1.3,
+              -9.54
+            ]
+          },
+          "h": {
+            "node": "W24F_TerminalStonePost_1153_1/W24F_TerminalStonePost_1153",
+            "point": [
+              1.52857,
+              1.14481,
+              -9.73288
+            ],
+            "dist": 0.00001,
+            "face": 333,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1153",
+            "at": [
+              1.52858,
+              1.14481,
+              -9.73288
+            ],
+            "stand": [
+              0.7,
+              -9.44
+            ],
+            "eye": [
+              0.93,
+              1.3,
+              -9.54
+            ]
+          },
+          "h": {
+            "node": "W24F_TerminalStonePost_1153_1/W24F_TerminalStonePost_1153",
+            "point": [
+              1.52857,
+              1.14481,
+              -9.73288
+            ],
+            "dist": 0.00001,
+            "face": 333,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-1153",
+            "at": [
+              1.52858,
+              1.14481,
+              -9.73288
+            ],
+            "stand": [
+              0.7,
+              -9.44
+            ],
+            "eye": [
+              0.93,
+              1.3,
+              -9.54
+            ]
+          },
+          "h": {
+            "node": "W24F_TerminalStonePost_1153_1/W24F_TerminalStonePost_1153",
+            "point": [
+              1.52857,
+              1.14481,
+              -9.73288
+            ],
+            "dist": 0.00001,
+            "face": 333,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1153",
+            "at": [
+              1.52858,
+              1.14481,
+              -9.73288
+            ],
+            "stand": [
+              0.7,
+              -9.44
+            ],
+            "eye": [
+              0.93,
+              1.3,
+              -9.54
+            ]
+          },
+          "h": {
+            "node": "W24F_TerminalStonePost_1153_1/W24F_TerminalStonePost_1153",
+            "point": [
+              1.52857,
+              1.14481,
+              -9.73288
+            ],
+            "dist": 0.00001,
+            "face": 333,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1153",
+            "at": [
+              1.52858,
+              1.14481,
+              -9.73288
+            ],
+            "stand": [
+              0.7,
+              -9.44
+            ],
+            "eye": [
+              0.93,
+              1.3,
+              -9.54
+            ]
+          },
+          "h": {
+            "node": "W24F_TerminalStonePost_1153_1/W24F_TerminalStonePost_1153",
+            "point": [
+              1.52857,
+              1.14481,
+              -9.73288
+            ],
+            "dist": 0.00001,
+            "face": 333,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-1203",
+      "expected": "Gangplank_1203",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-1203",
+        "pitch": -0.7262222015660521
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.99,
+          0,
+          4.9
+        ],
+        "dist": 0.25,
+        "face": 491,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "at": [
+              5.291039999999998,
+              -0.47133,
+              4.70018
+            ],
+            "eye": [
+              3.34,
+              2.02,
+              4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_Gangplank_1203_1/W24F_Gangplank_1203",
+            "point": [
+              5.29104,
+              -0.47133,
+              4.70018
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Oiled_fir"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "at": [
+              5.291461043282751,
+              -0.4664124224797987,
+              4.7003699508068655
+            ],
+            "eye": [
+              3.34,
+              2.02,
+              4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_Gangplank_1203_1/W24F_Gangplank_1203",
+            "point": [
+              5.29146,
+              -0.46641,
+              4.70037
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Oiled_fir"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "at": [
+              5.2929411695724315,
+              -0.46539580178777934,
+              4.699575525459168
+            ],
+            "eye": [
+              3.34,
+              2.02,
+              4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_Gangplank_1203_1/W24F_Gangplank_1203",
+            "point": [
+              5.29294,
+              -0.46539,
+              4.69958
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Oiled_fir"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "at": [
+              5.293716085296675,
+              -0.4727603855905705,
+              4.697536344074037
+            ],
+            "eye": [
+              3.34,
+              2.02,
+              4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_Gangplank_1203_1/W24F_Gangplank_1203",
+            "point": [
+              5.29371,
+              -0.47276,
+              4.69754
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Oiled_fir"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "at": [
+              5.294085889604429,
+              -0.47472544902977093,
+              4.700776201730902
+            ],
+            "eye": [
+              3.34,
+              2.02,
+              4.36
+            ]
+          },
+          "h": {
+            "node": "W24F_Gangplank_1203_1/W24F_Gangplank_1203",
+            "point": [
+              5.29408,
+              -0.47472,
+              4.70078
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Oiled_fir"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-1253",
+      "expected": "StepWallGrip_1253",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-1253",
+        "pitch": -0.7154933431876973
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.94,
+          -0.008,
+          4
+        ],
+        "dist": 0.242,
+        "face": 11,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1253",
+            "at": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "stand": [
+              2.94,
+              4
+            ],
+            "eye": [
+              3.23,
+              1.7,
+              3.63
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepWallGrip_1253_2/W24F_StepWallGrip_1253",
+            "point": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "dist": 0,
+            "face": 94,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1253",
+            "at": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "stand": [
+              2.94,
+              4
+            ],
+            "eye": [
+              3.23,
+              1.7,
+              3.63
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepWallGrip_1253_2/W24F_StepWallGrip_1253",
+            "point": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "dist": 0,
+            "face": 94,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-1253",
+            "at": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "stand": [
+              2.94,
+              4
+            ],
+            "eye": [
+              3.23,
+              1.7,
+              3.63
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepWallGrip_1253_2/W24F_StepWallGrip_1253",
+            "point": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "dist": 0,
+            "face": 94,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1253",
+            "at": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "stand": [
+              2.94,
+              4
+            ],
+            "eye": [
+              3.23,
+              1.7,
+              3.63
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepWallGrip_1253_2/W24F_StepWallGrip_1253",
+            "point": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "dist": 0,
+            "face": 94,
+            "mat": "W24F_Patinated_steel"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1253",
+            "at": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "stand": [
+              2.94,
+              4
+            ],
+            "eye": [
+              3.23,
+              1.7,
+              3.63
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepWallGrip_1253_2/W24F_StepWallGrip_1253",
+            "point": [
+              4.6032,
+              0.13372,
+              4.05358
+            ],
+            "dist": 0,
+            "face": 94,
+            "mat": "W24F_Patinated_steel"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-1303",
+      "expected": "StepGripTreads_1303",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-1303",
+        "pitch": -0.8742578770946008
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.98,
+          0,
+          4.2
+        ],
+        "dist": 0.25,
+        "face": 491,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1303",
+            "at": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "stand": [
+              2.98,
+              4.2
+            ],
+            "eye": [
+              3.43,
+              2.35,
+              4.68
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepGripTreads_1303",
+            "point": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1303",
+            "at": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "stand": [
+              2.98,
+              4.2
+            ],
+            "eye": [
+              3.43,
+              2.35,
+              4.68
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepGripTreads_1303",
+            "point": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-1303",
+            "at": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "stand": [
+              2.98,
+              4.2
+            ],
+            "eye": [
+              3.43,
+              2.35,
+              4.68
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepGripTreads_1303",
+            "point": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1303",
+            "at": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "stand": [
+              2.98,
+              4.2
+            ],
+            "eye": [
+              3.43,
+              2.35,
+              4.68
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepGripTreads_1303",
+            "point": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1303",
+            "at": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "stand": [
+              2.98,
+              4.2
+            ],
+            "eye": [
+              3.43,
+              2.35,
+              4.68
+            ],
+            "reach": 2.55
+          },
+          "h": {
+            "node": "W24F_StepGripTreads_1303",
+            "point": [
+              4.42961,
+              -0.242,
+              4.67
+            ],
+            "dist": 0,
+            "face": 186,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-1504",
+      "expected": "OldMoorStone_1504",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-1504",
+        "pitch": -0.9456407992749954
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          2.57,
+          0,
+          7.53
+        ],
+        "dist": 0.25,
+        "face": 502,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1504",
+            "at": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "stand": [
+              2.57,
+              7.53
+            ],
+            "eye": [
+              2.99,
+              0.84,
+              7.59
+            ]
+          },
+          "h": {
+            "node": "W24F_OldMoorStone_1504_1/W24F_OldMoorStone_1504",
+            "point": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1504",
+            "at": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "stand": [
+              2.57,
+              7.53
+            ],
+            "eye": [
+              2.99,
+              0.84,
+              7.59
+            ]
+          },
+          "h": {
+            "node": "W24F_OldMoorStone_1504_1/W24F_OldMoorStone_1504",
+            "point": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-1504",
+            "at": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "stand": [
+              2.57,
+              7.53
+            ],
+            "eye": [
+              2.99,
+              0.84,
+              7.59
+            ]
+          },
+          "h": {
+            "node": "W24F_OldMoorStone_1504_1/W24F_OldMoorStone_1504",
+            "point": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1504",
+            "at": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "stand": [
+              2.57,
+              7.53
+            ],
+            "eye": [
+              2.99,
+              0.84,
+              7.59
+            ]
+          },
+          "h": {
+            "node": "W24F_OldMoorStone_1504_1/W24F_OldMoorStone_1504",
+            "point": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1504",
+            "at": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "stand": [
+              2.57,
+              7.53
+            ],
+            "eye": [
+              2.99,
+              0.84,
+              7.59
+            ]
+          },
+          "h": {
+            "node": "W24F_OldMoorStone_1504_1/W24F_OldMoorStone_1504",
+            "point": [
+              3.42807,
+              0.386,
+              7.45061
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "W24F_Salt_worn_cement"
+          }
+        }
+      ],
+      "seat": null
+    },
+    {
+      "id": "wg2b-1604",
+      "expected": "EntryMat_1604",
+      "reachable": true,
+      "aim": {
+        "id": "wg2b-1604",
+        "pitch": -1.091196748118681
+      },
+      "standSupport": {
+        "node": "W24F_Platform_0007_1/W24F_Platform_0007",
+        "point": [
+          0,
+          0,
+          -11.4
+        ],
+        "dist": 0.25,
+        "face": 534,
+        "mat": "W24F_Salt_worn_cement"
+      },
+      "hits": [
+        {
+          "phase": {
+            "time": 0,
+            "hour": 12,
+            "rain": 0,
+            "wind": 0.25,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1604",
+            "at": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "stand": [
+              0,
+              -11.4
+            ],
+            "eye": [
+              0.16,
+              0.76,
+              -11.06
+            ]
+          },
+          "h": {
+            "node": "W24F_EntryMat_1604_1/W24F_EntryMat_1604",
+            "point": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "dist": 0,
+            "face": 10,
+            "mat": "W24F_Sailcloth"
+          }
+        },
+        {
+          "phase": {
+            "time": 0.67,
+            "hour": 7,
+            "rain": 0.8,
+            "wind": 0.84,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1604",
+            "at": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "stand": [
+              0,
+              -11.4
+            ],
+            "eye": [
+              0.16,
+              0.76,
+              -11.06
+            ]
+          },
+          "h": {
+            "node": "W24F_EntryMat_1604_1/W24F_EntryMat_1604",
+            "point": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "dist": 0,
+            "face": 10,
+            "mat": "W24F_Sailcloth"
+          }
+        },
+        {
+          "phase": {
+            "time": 1.82,
+            "hour": 14,
+            "rain": 0,
+            "wind": 0.48,
+            "weather": "mist"
+          },
+          "view": {
+            "id": "wg2b-1604",
+            "at": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "stand": [
+              0,
+              -11.4
+            ],
+            "eye": [
+              0.16,
+              0.76,
+              -11.06
+            ]
+          },
+          "h": {
+            "node": "W24F_EntryMat_1604_1/W24F_EntryMat_1604",
+            "point": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "dist": 0,
+            "face": 10,
+            "mat": "W24F_Sailcloth"
+          }
+        },
+        {
+          "phase": {
+            "time": 3.21,
+            "hour": 18,
+            "rain": 0.75,
+            "wind": 0.92,
+            "weather": "rain"
+          },
+          "view": {
+            "id": "wg2b-1604",
+            "at": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "stand": [
+              0,
+              -11.4
+            ],
+            "eye": [
+              0.16,
+              0.76,
+              -11.06
+            ]
+          },
+          "h": {
+            "node": "W24F_EntryMat_1604_1/W24F_EntryMat_1604",
+            "point": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "dist": 0,
+            "face": 10,
+            "mat": "W24F_Sailcloth"
+          }
+        },
+        {
+          "phase": {
+            "time": 8.7,
+            "hour": 19,
+            "rain": 0,
+            "wind": 0.32,
+            "weather": "clear"
+          },
+          "view": {
+            "id": "wg2b-1604",
+            "at": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "stand": [
+              0,
+              -11.4
+            ],
+            "eye": [
+              0.16,
+              0.76,
+              -11.06
+            ]
+          },
+          "h": {
+            "node": "W24F_EntryMat_1604_1/W24F_EntryMat_1604",
+            "point": [
+              0.02937,
+              0.0365,
+              -10.59776
+            ],
+            "dist": 0,
+            "face": 10,
+            "mat": "W24F_Sailcloth"
+          }
+        }
+      ],
+      "seat": null
+    }
+  ],
+  "aliases": [
+    {
+      "id": "wg2b-0403",
+      "node": "WoodBenchBack_0403",
+      "at": [
+        -3.224,
+        0.79045,
+        -0.60005
+      ],
+      "eye": [
+        -2.2,
+        1.25,
+        -0.65
+      ],
+      "h": {
+        "node": "W24F_WoodBenchBack_0403_1/W24F_WoodBenchBack_0403",
+        "point": [
+          -3.224,
+          0.79045,
+          -0.60005
+        ],
+        "dist": 0,
+        "face": 62,
+        "mat": "W24F_Oiled_fir"
+      }
+    },
+    {
+      "id": "wg2b-0453",
+      "node": "QueueRope_0155",
+      "at": [
+        0.79449,
+        0.63334,
+        -1.64941
+      ],
+      "eye": [
+        0.24,
+        0.97,
+        -1.59
+      ],
+      "h": {
+        "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+        "point": [
+          0.79449,
+          0.63334,
+          -1.64941
+        ],
+        "dist": 0,
+        "face": 781,
+        "mat": "W24F_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2b-0753",
+      "node": "QueueRope_0155",
+      "at": [
+        0.80215,
+        0.63074,
+        0.18051
+      ],
+      "eye": [
+        0.26,
+        1.03,
+        0.17
+      ],
+      "h": {
+        "node": "W24F_QueueRope_0155_4/W24F_QueueRope_0155",
+        "point": [
+          0.80215,
+          0.63074,
+          0.18051
+        ],
+        "dist": 0,
+        "face": 1039,
+        "mat": "W24F_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2b-0903",
+      "node": "PerimeterPosts_0903",
+      "at": [
+        -3.81629,
+        1.07786,
+        -1.49786
+      ],
+      "eye": [
+        -2.65,
+        1.32,
+        -1.74
+      ],
+      "h": {
+        "node": "W24F_PerimeterPosts_0903_1/W24F_PerimeterPosts_0903",
+        "point": [
+          -3.81628,
+          1.07786,
+          -1.49786
+        ],
+        "dist": 0.00001,
+        "face": 257,
+        "mat": "W24F_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2b-1103",
+      "node": "StepSideStone_1103",
+      "at": [
+        3.88916,
+        0.491,
+        3.84985
+      ],
+      "eye": [
+        3.28,
+        1.22,
+        3.74
+      ],
+      "h": {
+        "node": "W24F_StepSideStone_1103_1/W24F_StepSideStone_1103",
+        "point": [
+          3.88916,
+          0.491,
+          3.84985
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W24F_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2b-1353",
+      "node": "RopePostTop_1353",
+      "at": [
+        0.80103,
+        0.99522,
+        -4.60657
+      ],
+      "eye": [
+        0.3,
+        1.24,
+        -4.75
+      ],
+      "h": {
+        "node": "W24F_RopePostTop_1353_1/W24F_RopePostTop_1353",
+        "point": [
+          0.80103,
+          0.99522,
+          -4.60657
+        ],
+        "dist": 0,
+        "face": 67,
+        "mat": "W24F_Oiled_fir"
+      }
+    },
+    {
+      "id": "wg2b-1403",
+      "node": "RopeStoneFoot_1403",
+      "at": [
+        0.73514,
+        0.116,
+        -4.58971
+      ],
+      "eye": [
+        0.28,
+        0.57,
+        -4.46
+      ],
+      "h": {
+        "node": "W24F_RopeStoneFoot_1403_1/W24F_RopeStoneFoot_1403",
+        "point": [
+          0.73514,
+          0.116,
+          -4.58971
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W24F_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2b-1455",
+      "node": "BenchFootPins_1455",
+      "at": [
+        -2.766,
+        0.06,
+        -1.32
+      ],
+      "eye": [
+        -2.39,
+        0.42,
+        -1.18
+      ],
+      "h": {
+        "node": "W24F_BenchFootPins_1455_1/W24F_BenchFootPins_1455",
+        "point": [
+          -2.766,
+          0.06,
+          -1.32
+        ],
+        "dist": 0,
+        "face": 286,
+        "mat": "W24F_Patinated_steel"
+      }
+    }
+  ],
+  "frameProof": [
+    {
+      "phase": {
+        "time": 0,
+        "hour": 12,
+        "rain": 0,
+        "wind": 0.25,
+        "weather": "clear"
+      },
+      "boatBob": 0,
+      "boatBound": [
+        7.349999904632568,
+        -1.100000023841858,
+        3.509
+      ],
+      "lines": [
+        {
+          "node": "MoorLine_0558",
+          "marker": "BoatMoorEnd",
+          "endpointError": 0,
+          "nearestPhysicalVertexError": 0.02296792443672835,
+          "anchorError": 0
+        },
+        {
+          "node": "Gangplank_1203",
+          "marker": "BoatGangEnd",
+          "endpointError": 0,
+          "nearestPhysicalVertexError": 0.060500298814623786,
+          "anchorError": 0
+        }
+      ],
+      "weatherLabel": "查看天气公告 · 当前场景：晴",
+      "weatherTextureSha256": "ad0e5cab8473fe4bab4eaf90c7c75b75bafb88dfc6a1a1724c97b357e4e1b9e7",
+      "visibleRainDrops": 0,
+      "dropY": [
+        2.1600000858306885,
+        1.1777000858306885,
+        1.8883000858306886,
+        0.9060000858306885,
+        1.6166000858306884,
+        0.6343000858306886,
+        1.3449000858306883,
+        0.3626000858306888,
+        1.0732000858306885,
+        0.09090008583068876,
+        0.8015000858306887,
+        1.9092000858306883
+      ],
+      "wetPuddles": false
+    },
+    {
+      "phase": {
+        "time": 0.67,
+        "hour": 7,
+        "rain": 0.8,
+        "wind": 0.84,
+        "weather": "rain"
+      },
+      "boatBob": 0.027989279126467315,
+      "boatBound": [
+        7.354492583621481,
+        -1.0720107447153906,
+        3.50785821293111
+      ],
+      "lines": [
+        {
+          "node": "MoorLine_0558",
+          "marker": "BoatMoorEnd",
+          "endpointError": 1.1102230246251565e-16,
+          "nearestPhysicalVertexError": 0.022942958050083617,
+          "anchorError": 0
+        },
+        {
+          "node": "Gangplank_1203",
+          "marker": "BoatGangEnd",
+          "endpointError": 0,
+          "nearestPhysicalVertexError": 0.060989244919751134,
+          "anchorError": 0
+        }
+      ],
+      "weatherLabel": "查看天气公告 · 当前场景：雨",
+      "weatherTextureSha256": "a5ef15a223bbb1ea890ad09da7cc173a26367c321d5e7596bf7d670964ca3ba3",
+      "visibleRainDrops": 12,
+      "dropY": [
+        0.9809474858306884,
+        2.088647485830689,
+        0.7092474858306885,
+        1.8169474858306887,
+        0.4375474858306889,
+        1.5452474858306884,
+        0.16584748583068865,
+        1.2735474858306888,
+        1.9841474858306882,
+        1.0018474858306885,
+        1.7124474858306886,
+        0.7301474858306887
+      ],
+      "wetPuddles": true
+    },
+    {
+      "phase": {
+        "time": 1.82,
+        "hour": 14,
+        "rain": 0,
+        "wind": 0.48,
+        "weather": "mist"
+      },
+      "boatBob": 0.02703069980063333,
+      "boatBound": [
+        7.357990301114641,
+        -1.0729693240412246,
+        3.501678481409624
+      ],
+      "lines": [
+        {
+          "node": "MoorLine_0558",
+          "marker": "BoatMoorEnd",
+          "endpointError": 0,
+          "nearestPhysicalVertexError": 0.022991273213016965,
+          "anchorError": 0
+        },
+        {
+          "node": "Gangplank_1203",
+          "marker": "BoatGangEnd",
+          "endpointError": 0,
+          "nearestPhysicalVertexError": 0.061510017819901036,
+          "anchorError": 0
+        }
+      ],
+      "weatherLabel": "查看天气公告 · 当前场景：雾",
+      "weatherTextureSha256": "74a7d8219b28ec0303f15e0534b8efef805acf62f87647cc4d14a7f86cdf6300",
+      "visibleRainDrops": 0,
+      "dropY": [
+        1.3210740858306886,
+        0.3387740858306887,
+        1.0493740858306884,
+        2.157074085830688,
+        0.7776740858306885,
+        1.885374085830688,
+        0.5059740858306889,
+        1.6136740858306884,
+        0.23427408583068865,
+        1.3419740858306886,
+        2.0525740858306882,
+        1.0702740858306887
+      ],
+      "wetPuddles": false
+    },
+    {
+      "phase": {
+        "time": 3.21,
+        "hour": 18,
+        "rain": 0.75,
+        "wind": 0.92,
+        "weather": "rain"
+      },
+      "boatBob": -0.02545042504400885,
+      "boatBound": [
+        7.352246804548222,
+        -1.1254504488858668,
+        3.493127987297179
+      ],
+      "lines": [
+        {
+          "node": "MoorLine_0558",
+          "marker": "BoatMoorEnd",
+          "endpointError": 8.881784197001252e-16,
+          "nearestPhysicalVertexError": 0.023087970462955947,
+          "anchorError": 0
+        },
+        {
+          "node": "Gangplank_1203",
+          "marker": "BoatGangEnd",
+          "endpointError": 0,
+          "nearestPhysicalVertexError": 0.06121122523618618,
+          "anchorError": 0
+        }
+      ],
+      "weatherLabel": "查看天气公告 · 当前场景：雨",
+      "weatherTextureSha256": "a5ef15a223bbb1ea890ad09da7cc173a26367c321d5e7596bf7d670964ca3ba3",
+      "visibleRainDrops": 12,
+      "dropY": [
+        0.7212963358306883,
+        1.8289963358306878,
+        0.4495963358306885,
+        1.557296335830688,
+        0.17789633583068776,
+        1.285596335830688,
+        1.9961963358306878,
+        1.0138963358306885,
+        1.724496335830688,
+        0.7421963358306887,
+        1.4527963358306883,
+        0.47049633583068884
+      ],
+      "wetPuddles": true
+    },
+    {
+      "phase": {
+        "time": 8.7,
+        "hour": 19,
+        "rain": 0,
+        "wind": 0.32,
+        "weather": "clear"
+      },
+      "boatBob": -0.02382453909198934,
+      "boatBound": [
+        7.357950687488358,
+        -1.1238245629338472,
+        3.508517831924546
+      ],
+      "lines": [
+        {
+          "node": "MoorLine_0558",
+          "marker": "BoatMoorEnd",
+          "endpointError": 8.95090418262362e-16,
+          "nearestPhysicalVertexError": 0.023087132847653114,
+          "anchorError": 0
+        },
+        {
+          "node": "Gangplank_1203",
+          "marker": "BoatGangEnd",
+          "endpointError": 0,
+          "nearestPhysicalVertexError": 0.06118937067689406,
+          "anchorError": 0
+        }
+      ],
+      "weatherLabel": "查看天气公告 · 当前场景：晴",
+      "weatherTextureSha256": "ad0e5cab8473fe4bab4eaf90c7c75b75bafb88dfc6a1a1724c97b357e4e1b9e7",
+      "visibleRainDrops": 0,
+      "dropY": [
+        0.699090085830689,
+        1.8067900858306893,
+        0.42739008583068916,
+        1.5350900858306895,
+        0.15569008583068955,
+        1.26339008583069,
+        1.9739900858306896,
+        0.9916900858306901,
+        1.7022900858306897,
+        0.7199900858306902,
+        1.4305900858306881,
+        0.44829008583068863
+      ],
+      "wetPuddles": false
+    }
+  ],
+  "weatherTextures": {
+    "clear": {
+      "sha256": "ad0e5cab8473fe4bab4eaf90c7c75b75bafb88dfc6a1a1724c97b357e4e1b9e7",
+      "bytes": 26629,
+      "pixelDimensions": [
+        512,
+        320
+      ],
+      "label": "查看天气公告 · 当前场景：晴"
+    },
+    "rain": {
+      "sha256": "a5ef15a223bbb1ea890ad09da7cc173a26367c321d5e7596bf7d670964ca3ba3",
+      "bytes": 26826,
+      "pixelDimensions": [
+        512,
+        320
+      ],
+      "label": "查看天气公告 · 当前场景：雨"
+    },
+    "mist": {
+      "sha256": "74a7d8219b28ec0303f15e0534b8efef805acf62f87647cc4d14a7f86cdf6300",
+      "bytes": 27164,
+      "pixelDimensions": [
+        512,
+        320
+      ],
+      "label": "查看天气公告 · 当前场景：雾"
+    }
+  },
+  "sameGeometry": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "drinking": [
+    {
+      "stage": "closed",
+      "visible": false,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "label": "打开饮水龙头"
+    },
+    {
+      "stage": "opened",
+      "visible": true,
+      "q": [
+        0,
+        0.5358267949789967,
+        0,
+        0.8443279255020151
+      ],
+      "label": "关闭饮水龙头",
+      "message": "龙头已打开，可见接水台水流。",
+      "physicalStream": {
+        "node": "W24F_DrinkStream",
+        "point": [
+          -3.0258,
+          0.911,
+          -3.37982
+        ],
+        "dist": 0.00921,
+        "face": 25,
+        "mat": "W24F_Fogged_glass"
+      }
+    },
+    {
+      "stage": "closed-again",
+      "visible": false,
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "label": "打开饮水龙头",
+      "message": "龙头已关闭，水流停止。"
+    }
+  ],
+  "shelter": {
+    "inside": true,
+    "outside": false,
+    "roof": {
+      "node": "W24F_ShelterPC_0503_2/W24F_ShelterPC_0503",
+      "point": [
+        -1.83,
+        2.28839,
+        -1.35
+      ],
+      "dist": 0.31161,
+      "face": 598,
+      "mat": "W24F_Patinated_steel"
+    }
+  },
+  "restored": {
+    "map": true,
+    "removedSecondary": true,
+    "waterClosed": true
+  },
+  "fail": [],
+  "fullSite": false,
+  "actualCanvasPixels": true
+}

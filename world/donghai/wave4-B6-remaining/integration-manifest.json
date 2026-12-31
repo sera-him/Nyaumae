@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "district": "transit",
+  "owner": "B",
+  "scope": "optional behavior closure only, no new original IDs or target changes; depends on exact previously verified B4+B5 geometry",
+  "targetSHAUnchanged": "72ad69d2fbcf061905f12536a4e530aa09328fecdfe5c894a1598fb2073bccf4",
+  "targetsUnchanged": 203,
+  "baseCombinedGLBSHA": "e50db7ed912da3df05b4651e4227e4e43f9190ea7d8a895fe9acf7e613275467",
+  "mergedGLBSHA": "613e831d054a7b42d118ae47fb466014662e75fb93eec1dd97a2dae1a298ba46",
+  "geometry": {
+    "append": "editable/B6-cycle.glb",
+    "editableBlend": "editable/B6-cycle.blend",
+    "mergeTool": "tools/merge-b6.py",
+    "newNodes": [
+      "W6B_FrontWheel",
+      "W6B_RearWheel",
+      "W6B_CycleBody",
+      "W6B_Crank",
+      "W6B_RiderBody",
+      "W6B_ThighL",
+      "W6B_ShinL",
+      "W6B_ShoeL",
+      "W6B_ThighR",
+      "W6B_ShinR",
+      "W6B_ShoeR"
+    ],
+    "proof": "proof/geometry.json",
+    "stats": {
+      "before": {
+        "nodes": 230,
+        "triangles": 271765,
+        "primitives": 548,
+        "sha256": "e50db7ed912da3df05b4651e4227e4e43f9190ea7d8a895fe9acf7e613275467",
+        "bytes": 15995500
+      },
+      "supplement": {
+        "nodes": 11,
+        "triangles": 8582,
+        "primitives": 22,
+        "sha256": "071f9d5a23e228597598823bc7c99de63b5c3c453c5a0c448897aaf0135fc312",
+        "bytes": 301916
+      },
+      "after": {
+        "nodes": 241,
+        "triangles": 280347,
+        "primitives": 570,
+        "sha256": "613e831d054a7b42d118ae47fb466014662e75fb93eec1dd97a2dae1a298ba46",
+        "bytes": 16297208
+      }
+    }
+  },
+  "guardedController": {
+    "previousSHA": "8d7aec7c12e6604e58155f499650481e78519daa0aafcb82476e030c11753b6e",
+    "newSHA": "f145c14d37357cb3d4b467695835201469ad44bd055882e38c93f216ab5ccb9b",
+    "patch": "transit-B6-controller.patch",
+    "newModule": "src/game/openWorld/localScene/donghai/transitB6Cycle.ts",
+    "mount": "mountTransitB6Cycle(root): update({dt,x,z}), blocked(x,z,radius) real capsule, dispose(); only mount if actual B6 GLB present and verified exact known combined geometry. If other blocked callback exists use OR. No shared loader/target or global changes."
+  },
+  "closureCandidates": [
+    {
+      "id": "wg2b-0106",
+      "previous": "B4 partial physical",
+      "new": "B6 fully tested behavior candidate: actual cyclist along dedicated modeled lane, continuously returns on clear adjacent roadway; physical wheels/crank/IK, real avoidance/stop and resume"
+    },
+    {
+      "id": "wg2b-0706",
+      "previous": "B4 partial physical",
+      "new": "B6 fully tested behavior candidate: actual cyclist along dedicated modeled lane, continuously returns on clear adjacent roadway; physical wheels/crank/IK, real avoidance/stop and resume"
+    },
+    {
+      "id": "wg2b-0404",
+      "previous": "B4 partial physical",
+      "new": "B6 fully tested behavior candidate: actual cyclist along dedicated modeled lane, continuously returns on clear adjacent roadway; physical wheels/crank/IK, real avoidance/stop and resume"
+    },
+    {
+      "id": "wg2b-0504",
+      "previous": "B4 partial physical",
+      "new": "B6 fully tested behavior candidate: actual cyclist along dedicated modeled lane, continuously returns on clear adjacent roadway; physical wheels/crank/IK, real avoidance/stop and resume"
+    }
+  ],
+  "unchangedPartial": [
+    "wg2b-0057 rain shelter NPC absent",
+    "wg2b-0156 original reflective end cap night effect still needs actual lighting",
+    "wg2b-0254 separate motor/other vehicle stop at crossing line still not implemented",
+    "wg2b-0056 and wg2b-1501 hand poses still absent"
+  ],
+  "proof": {
+    "node": "116/116 total combined, includes four dedicated B6 checks",
+    "WebGL": "actual moving model, full rider shots, player yields and resumes; browser no error",
+    "geometry": "actual original BIN prefix unchanged, original nodes230 preserved",
+    "B3": "exact old batch byte check preserved; no auto-enable on a new full GLB hash"
+  },
+  "additionalOriginalIDs": 0,
+  "formalAdds": 0,
+  "fallback": "remove appended B6 GLB and B6 controller only; retain exact B4+B5 full GLB. No removal/reset of original player or card state."
+}

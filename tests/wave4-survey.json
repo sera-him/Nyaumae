@@ -1,0 +1,708 @@
+{
+  "port": [
+    {
+      "id": "wg2a-0340",
+      "nodes": [
+        "PortA4_AnchorMark0_0340_1"
+      ]
+    },
+    {
+      "id": "wg2a-0489",
+      "nodes": [
+        "PortA4_ResidualLine_0489", "PortA4_CleanableDrift0_0489", "PortA4_CleanableDrift1_0489", "PortA4_CleanableDrift2_0489", "PortA4_CleanableDrift3_0489"
+      ]
+    },
+    {
+      "id": "wg2a-0490",
+      "nodes": [
+        "PortA4_BreakwaterMarkers_0490_1"
+      ]
+    },
+    {
+      "id": "wg2a-2288",
+      "nodes": [
+        "PortA4_WindNet_2288"
+      ]
+    },
+    {
+      "id": "wg2a-2386",
+      "nodes": [
+        "PortA4_WindFish_2386"
+      ]
+    },
+    {
+      "id": "wg2a-2436",
+      "nodes": [
+        "PortA4_WindStrips_2436"
+      ]
+    },
+    {
+      "id": "wg2a-0438",
+      "nodes": [
+        "PortA4_SpareFloats_0438_2"
+      ]
+    },
+    {
+      "id": "wg2a-0081",
+      "nodes": [
+        "PortA4_ReadableRegister_0081"
+      ]
+    },
+    {
+      "id": "wg2a-0082",
+      "nodes": [
+        "PlankedHull0_4"
+      ]
+    },
+    {
+      "id": "wg2a-0135",
+      "nodes": [
+        "TideNet_2136_1"
+      ]
+    },
+    {
+      "id": "wg2a-0334",
+      "nodes": [
+        "PortA_SortingTable_2"
+      ]
+    },
+    {
+      "id": "wg2a-0286",
+      "nodes": [
+        "PortA2_EmptyStack_0733_1"
+      ]
+    }
+  ],
+  "transit": [
+    {
+      "id": "wg2b-0005",
+      "nodes": [
+        "W4B_CoastBell"
+      ]
+    },
+    {
+      "id": "wg2b-0054",
+      "nodes": [
+        "W4B_ChargeOutlets"
+      ]
+    },
+    {
+      "id": "wg2b-0206",
+      "nodes": [
+        "W4B_ChargeCanopy"
+      ]
+    },
+    {
+      "id": "wg2b-0905",
+      "nodes": [
+        "W4B_ChargingWall"
+      ]
+    },
+    {
+      "id": "wg2b-0306",
+      "nodes": [
+        "W4B_PrivateRack"
+      ]
+    },
+    {
+      "id": "wg2b-0955",
+      "nodes": [
+        "W4B_StationMark"
+      ]
+    },
+    {
+      "id": "wg2b-0607",
+      "nodes": [
+        "W4B_LongLaneCanopy"
+      ]
+    },
+    {
+      "id": "wg2b-0157",
+      "nodes": [
+        "W4B_SharedMarks"
+      ]
+    },
+    {
+      "id": "wg2b-0756",
+      "nodes": [
+        "W4B_ClothCanopy"
+      ]
+    },
+    {
+      "id": "wg2b-0801",
+      "nodes": [
+        "W4B_StationIronRack"
+      ]
+    },
+    {
+      "id": "wg2b-0356",
+      "nodes": [
+        "W4B_HelmetHook"
+      ]
+    },
+    {
+      "id": "wg2b-0406",
+      "nodes": [
+        "W4B_BasketLooseGoods"
+      ]
+    },
+    {
+      "id": "wg2b-0656",
+      "nodes": [
+        "W4B_LockPosts"
+      ]
+    },
+    {
+      "id": "wg2b-0053",
+      "nodes": [
+        "W4B_DualBinBody"
+      ]
+    },
+    {
+      "id": "wg2b-0455",
+      "nodes": [
+        "W4B_BinManualLid"
+      ]
+    },
+    {
+      "id": "wg2b-0506",
+      "nodes": [
+        "W4B_BinPedal"
+      ]
+    },
+    {
+      "id": "wg2b-0255",
+      "nodes": [
+        "W4B_BinPuddle"
+      ]
+    },
+    {
+      "id": "wg2b-1752",
+      "nodes": [
+        "W4B_EastGutter"
+      ]
+    },
+    {
+      "id": "wg2b-0057",
+      "nodes": [
+        "W4B_EastGutter"
+      ]
+    },
+    {
+      "id": "wg2b-0305",
+      "nodes": [
+        "W4B_DispatchBooth"
+      ]
+    },
+    {
+      "id": "wg2b-0606",
+      "nodes": [
+        "W4B_TerminalInfo"
+      ]
+    },
+    {
+      "id": "wg2b-0755",
+      "nodes": [
+        "W4B_DepartureBoard"
+      ]
+    },
+    {
+      "id": "wg2b-0651",
+      "nodes": [
+        "W4B_DriverRestBench"
+      ]
+    },
+    {
+      "id": "wg2b-1453",
+      "nodes": [
+        "W4B_TransferCorridor"
+      ]
+    },
+    {
+      "id": "wg2b-0106",
+      "nodes": [
+        "W4B_LaneRail"
+      ]
+    },
+    {
+      "id": "wg2b-0706",
+      "nodes": [
+        "W4B_LaneRail"
+      ]
+    },
+    {
+      "id": "wg2b-0156",
+      "nodes": [
+        "W4B_RailReflector"
+      ]
+    },
+    {
+      "id": "wg2b-0404",
+      "nodes": [
+        "W4B_CycleLaneMark"
+      ]
+    },
+    {
+      "id": "wg2b-0504",
+      "nodes": [
+        "W4B_LaneBlocks"
+      ]
+    },
+    {
+      "id": "wg2b-0302",
+      "nodes": [
+        "W4B_FareSticker"
+      ]
+    },
+    {
+      "id": "wg2b-0858",
+      "nodes": [
+        "W4B_BrushStand"
+      ]
+    }
+  ],
+  "shops": [
+    {
+      "id": "wg2a-0016",
+      "nodes": [
+        "W4C_A_DoorFrame_3",
+        "W4C_A_DoorFrame"
+      ]
+    },
+    {
+      "id": "wg2a-0017",
+      "nodes": [
+        "W4C_A_FoodPick",
+        ""
+      ]
+    },
+    {
+      "id": "wg2a-0018",
+      "nodes": [
+        "W4C_A_Oden_1",
+        "W4C_A_Oden"
+      ]
+    },
+    {
+      "id": "wg2a-0019",
+      "nodes": [
+        "W4C_A_Checkout_1",
+        "W4C_A_Checkout"
+      ]
+    },
+    {
+      "id": "wg2a-0020",
+      "nodes": [
+        "W4C_A_FridgeRight_2",
+        "W4C_A_FridgeRight"
+      ]
+    },
+    {
+      "id": "wg2a-0026",
+      "nodes": [
+        "W4C_A_Promotion_2",
+        "W4C_A_Promotion"
+      ]
+    },
+    {
+      "id": "wg2a-0027",
+      "nodes": [
+        "W4C_A_BreadPick",
+        ""
+      ]
+    },
+    {
+      "id": "wg2a-0029",
+      "nodes": [
+        "W4C_A_HoursNotice_1",
+        "W4C_A_HoursNotice"
+      ]
+    },
+    {
+      "id": "wg2a-0030",
+      "nodes": [
+        "W4C_A_Takeout_2",
+        "W4C_A_Takeout"
+      ]
+    },
+    {
+      "id": "wg2a-0077",
+      "nodes": [
+        "W4C_A_ChestLid_2",
+        "W4C_A_ChestLid"
+      ]
+    },
+    {
+      "id": "wg2a-0078",
+      "nodes": [
+        "W4C_A_GrainShelf_4",
+        "W4C_A_GrainShelf"
+      ]
+    },
+    {
+      "id": "wg2a-0116",
+      "nodes": [
+        "W4C_A_RiceTubs_2",
+        "W4C_A_RiceTubs"
+      ]
+    },
+    {
+      "id": "wg2a-0117",
+      "nodes": [
+        "W4C_A_CandyJars_4",
+        "W4C_A_CandyJars"
+      ]
+    },
+    {
+      "id": "wg2a-0073",
+      "nodes": [
+        "W4C_A_WeighCounter_1",
+        "W4C_A_WeighCounter"
+      ]
+    },
+    {
+      "id": "wg2a-0075",
+      "nodes": [
+        "W4C_A_Packing_4",
+        "W4C_A_Packing"
+      ]
+    },
+    {
+      "id": "wg2a-0079",
+      "nodes": [
+        "W4C_A_Trinkets_4",
+        "W4C_A_Trinkets"
+      ]
+    },
+    {
+      "id": "wg2a-0126",
+      "nodes": [
+        "W4C_A_BasketLift_1",
+        "W4C_A_BasketLift"
+      ]
+    }
+  ],
+  "residence": [
+    {
+      "id": "wg2a-0044",
+      "nodes": [
+        "W4D_YellowBottleAndTwoTablets"
+      ]
+    },
+    {
+      "id": "wg2a-0141",
+      "nodes": [
+        "W4D_ChairS"
+      ]
+    },
+    {
+      "id": "wg2a-0247",
+      "nodes": [
+        "W4D_ChairCoat"
+      ]
+    },
+    {
+      "id": "wg2a-0050",
+      "nodes": [
+        "W4D_EdamameAndReadingGlasses"
+      ]
+    },
+    {
+      "id": "wg2a-0094",
+      "nodes": [
+        "W4D_KitchenSinkAndDraining"
+      ]
+    },
+    {
+      "id": "wg2a-0392",
+      "nodes": [
+        "W4D_KitchenSinkAndDraining"
+      ]
+    },
+    {
+      "id": "wg2a-0144",
+      "nodes": [
+        "W4D_KnifeBoard"
+      ]
+    },
+    {
+      "id": "wg2a-0242",
+      "nodes": [
+        "W4D_UtensilJar"
+      ]
+    },
+    {
+      "id": "wg2a-0047",
+      "nodes": [
+        "W4D_LineOldShirt"
+      ]
+    },
+    {
+      "id": "wg2a-0048",
+      "nodes": [
+        "W4D_StoredWokStoveCylinder"
+      ]
+    },
+    {
+      "id": "wg2a-0049",
+      "nodes": [
+        "W4D_RadioRepairStool"
+      ]
+    },
+    {
+      "id": "wg2a-0146",
+      "nodes": [
+        "W4D_UnderBedCartonRoll"
+      ]
+    },
+    {
+      "id": "wg2a-0196",
+      "nodes": [
+        "D2_SeasonalBoxes"
+      ]
+    },
+    {
+      "id": "wg2a-0694",
+      "nodes": [
+        "W4D_PlasterRepair"
+      ]
+    },
+    {
+      "id": "wg2a-0250",
+      "nodes": [
+        "W4D_ThresholdMatWear"
+      ]
+    },
+    {
+      "id": "wg2a-0699",
+      "nodes": [
+        "W4D_ThresholdMatWear"
+      ]
+    },
+    {
+      "id": "wg2a-0346",
+      "nodes": [
+        "W4D_StorageBookRope"
+      ]
+    },
+    {
+      "id": "wg2a-0850",
+      "nodes": [
+        "W4D_StorageBookRope"
+      ]
+    },
+    {
+      "id": "wg2a-0450",
+      "nodes": [
+        "D_SideCabinet"
+      ]
+    },
+    {
+      "id": "wg2a-0400",
+      "nodes": [
+        "D_SideCabinet"
+      ]
+    },
+    {
+      "id": "wg2a-0794",
+      "nodes": [
+        "D_SideCabinet"
+      ]
+    },
+    {
+      "id": "wg2a-0795",
+      "nodes": [
+        "D_SideCabinet"
+      ]
+    },
+    {
+      "id": "wg2a-0894",
+      "nodes": [
+        "D_SideCabinet"
+      ]
+    },
+    {
+      "id": "wg2a-0695",
+      "nodes": [
+        "LivingRoom"
+      ]
+    }
+  ],
+  "campus": [
+    {
+      "id": "wg2b-0012",
+      "nodes": [
+        "W4E_MenuActualPrint",
+        "W4E_ID0012_Service"
+      ]
+    },
+    {
+      "id": "wg2b-0107",
+      "nodes": [
+        "W4E_WashSinkAndMachine",
+        "W4E_ID0107_WashCorner"
+      ]
+    },
+    {
+      "id": "wg2b-0160",
+      "nodes": [
+        "W4E_DiningTablesAndSeats",
+        "W4E_ID0160_DiningTables"
+      ]
+    },
+    {
+      "id": "wg2b-0210",
+      "nodes": [
+        "W4E_FixedSnakeQueueRail",
+        "W4E_ID0210_QueueLane"
+      ]
+    },
+    {
+      "id": "wg2b-0260",
+      "nodes": [
+        "W4E_FrostedServicePane",
+        "W4E_ID0260_FrostedGlass"
+      ]
+    },
+    {
+      "id": "wg2b-0310",
+      "nodes": [
+        "W4E_PickleChiliDishes",
+        "W4E_ID0310_CondimentDishes"
+      ]
+    },
+    {
+      "id": "wg2b-0360",
+      "nodes": [
+        "W4E_ReturnCounterDripRack",
+        "W4E_ID0360_DripRack"
+      ]
+    },
+    {
+      "id": "wg2b-0410",
+      "nodes": [
+        "W4E_RetractableBeltsAndPosts",
+        "W4E_ID0410_RetractablePost"
+      ]
+    },
+    {
+      "id": "wg2b-0460",
+      "nodes": [
+        "W4E_FoodPans",
+        "W4E_ID0460_HotFoodPans"
+      ]
+    },
+    {
+      "id": "wg2b-0510",
+      "nodes": [
+        "W4E_SoupThermalBucket",
+        "W4E_ID0510_SoupStation"
+      ]
+    },
+    {
+      "id": "wg2b-0811",
+      "nodes": [
+        "W4E_WallSuggestionHousing",
+        "W4E_ID0811_SuggestionBox"
+      ]
+    },
+    {
+      "id": "wg2b-1057",
+      "nodes": [
+        "W4E_WallDishDrier",
+        "W4E_ID1057_PrepDishRack"
+      ]
+    },
+    {
+      "id": "wg2b-1107",
+      "nodes": [
+        "W4E_NumberLeaf",
+        "W4E_ID1107_WindowNumberClip"
+      ]
+    },
+    {
+      "id": "wg2b-1157",
+      "nodes": [
+        "W4E_EarthenVinegarPot",
+        "W4E_ID1157_VinegarCrock"
+      ]
+    },
+    {
+      "id": "wg2b-1207",
+      "nodes": [
+        "W4E_GauzeCurtainPivot_Fabric",
+        "W4E_ID1207_GauzeCurtain"
+      ]
+    },
+    {
+      "id": "wg2b-1257",
+      "nodes": [
+        "W4E_DustClothActual",
+        "W4E_ID1257_DustCover"
+      ]
+    },
+    {
+      "id": "wg2b-1357",
+      "nodes": [
+        "W4E_PrepWallShelves",
+        "W4E_ID1357_WallStorage"
+      ]
+    },
+    {
+      "id": "wg2b-1407",
+      "nodes": [
+        "W4E_VerticalPanDrier",
+        "W4E_ID1407_PanDrier"
+      ]
+    },
+    {
+      "id": "wg2b-1508",
+      "nodes": [
+        "W4E_SelfServeRailAndBottles",
+        "W4E_ID1508_SelfServeStand"
+      ]
+    },
+    {
+      "id": "wg2b-1558",
+      "nodes": [
+        "W4E_GuestReturnBench",
+        "W4E_ID1558_ReturnCounter"
+      ]
+    },
+    {
+      "id": "wg2b-1608",
+      "nodes": [
+        "W4E_CanvasCurtainPivot_Fabric",
+        "W4E_ID1608_CanvasCurtain"
+      ]
+    },
+    {
+      "id": "wg2b-1658",
+      "nodes": [
+        "W4E_WarmSteelBody",
+        "W4E_ID1658_WarmingUnit"
+      ]
+    },
+    {
+      "id": "wg2b-1708",
+      "nodes": [
+        "W4E_ChopstickTubes",
+        "W4E_ID1708_ChopstickTubes"
+      ]
+    },
+    {
+      "id": "wg2b-1758",
+      "nodes": [
+        "W4E_ResidualBins",
+        "W4E_ID1758_SortedBins"
+      ]
+    },
+    {
+      "id": "wg2b-0378",
+      "nodes": [
+        "W4E_WorkerBody",
+        "W4E_CanteenWorker"
+      ]
+    }
+  ]
+}

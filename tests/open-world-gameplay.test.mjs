@@ -298,3 +298,23 @@ test('成就：定义完整、进度可算、达成后才解锁', () => {
   assert.ok(first.includes('first-light') && first.includes('wanderer'));
   assert.ok(!first.includes('whole-site'));
 });
+
+test('每个开放世界独立管理精灵几何体，释放时不影响其他实例或 Three 默认几何体', async () => {
+  const { OpenWorldScene } = await import('../src/game/openWorld/world.ts');
+  const THREE = await import('three');
+  const makeWorld = () => Object.assign(Object.create(OpenWorldScene.prototype), { geometries: new Set() });
+  const a = makeWorld(), b = makeWorld();
+  const mat = new THREE.SpriteMaterial();
+  const quad = a.makeSprite(mat).geometry;
+  assert.equal(quad, a.makeSprite(mat).geometry);
+  assert.notEqual(quad, new THREE.Sprite(mat).geometry);
+  assert.notEqual(quad, b.makeSprite(mat).geometry);
+  assert.equal(a.geometries.size, 1);
+  let releases = 0;
+  quad.addEventListener('dispose', () => releases++);
+  for (const geometry of b.geometries) geometry.dispose();
+  assert.equal(releases, 0);
+  for (const geometry of a.geometries) geometry.dispose();
+  assert.equal(releases, 1);
+  mat.dispose();
+});

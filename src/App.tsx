@@ -1,3 +1,4 @@
+import InformationBreadcrumbs from '@/components/InformationBreadcrumbs';
 import { lazy, Suspense, useState, useEffect, useCallback, useLayoutEffect, useRef } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import { useLocation, useNavigate, useNavigationType } from 'react-router';
@@ -268,6 +269,7 @@ function App() {
             <div className="aurora-app-atmosphere" data-motion-loop data-motion-kind="ambient" aria-hidden="true" />
             {!immersive && <Navigation onSearchClick={handleSearchOpen} onSearchIntent={handleSearchIntent} />}
             <main id="main" tabIndex={-1} className={`aurora-site-main relative z-[1]${isThemedChatRoute ? ' aurora-site-main--chat' : ''}`}>
+              {!immersive && !isThemedChatRoute && <InformationBreadcrumbs />}
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}

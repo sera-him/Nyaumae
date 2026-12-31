@@ -69,8 +69,8 @@ export function findAllPieces(board: Board, player: Player): { piece: Piece; pos
   const result: { piece: Piece; pos: Position }[] = [];
   for (let row = 0; row < BOARD_SIZE; row++) {
     for (let col = 0; col < BOARD_SIZE; col++) {
-      const p = getPiece(board, { row, col });
-      if (p && p.owner === player) result.push({ piece: p, pos: { row, col } });
+      const p = board[row][col];
+      if (p && typeof p !== 'string' && p.owner === player) result.push({ piece: p, pos: { row, col } });
     }
   }
   return result;
@@ -81,11 +81,11 @@ export function findCriticalPieces(board: Board, player: Player): Position[] {
   const result: Position[] = [];
   for (let row = 0; row < BOARD_SIZE; row++) {
     for (let col = 0; col < BOARD_SIZE; col++) {
-      const p = getPiece(board, { row, col });
+      const p = board[row][col];
       // 走 CRITICAL_PIECES 表，不在此处硬编码 'K'/'G'。
       // 这张表此前从未被引用，导致「谁是关键棋子」在 board.ts、moves.ts
       // 和 types.ts 三处各写一份，改一处就会漏掉另外两处。
-      if (p && p.owner === player && CRITICAL_PIECES.includes(p.type)) {
+      if (p && typeof p !== 'string' && p.owner === player && CRITICAL_PIECES.includes(p.type)) {
         result.push({ row, col });
       }
     }

@@ -1,408 +1,275 @@
-// ============================================================
-// 复合象棋 — 多档 AI
-// ------------------------------------------------------------
-// 目标不是做出锦标赛引擎，而是让五档难度“像五个不同水平的对手”：
-//   1 新手：会走，但经常漏看吃子和威胁；
-//   2 简单：一手贪吃，能抓明显机会；
-//   3 普通：会避开白送，开始保护关键棋子；
-//   4 困难：会预判你的一步回应，主动做交换；
-//   5 专家：会算两步并惩罚失误，但仍保留正常的可战胜性。
-//
-// 搜索使用轻量棋盘模拟，不调用 executeMove（后者每一步都会做终局判定，
-// 对浏览器里的 AI 来说太慢）。最终选出的走法仍交给正式引擎执行。
-// ============================================================
-
+// 搜索中的每一步都走正式引擎，和实战共用升变、毒、控制、清场和终局判定。
+import { getPiece, opponent, pieceKey } from './board';
+import { controllablePieces, executeMove, legalMoveBatch, isCheck } from './engine';
+import { antennaOptions, deploymentOptions, witchOptions } from './specials';
+import { probeEndgame } from './endgame';
+import { evaluatePosition, exchangeValue, placement } from './evaluation';
 import {
-  cloneBoard,
-  findAllPieces,
-  getPiece,
-  opponent,
-  pieceKey,
-} from './board';
-import { getLegalMoves } from './engine';
-import {
-  ELEPHANT_PROMOTIONS,
-  PAWN_PROMOTIONS,
-  elephantMustPromote,
-  isPoisonedRemoved,
-  pawnMustPromote,
+  ELEPHANT_PROMOTIONS, PAWN_PROMOTIONS, canSynthesizeStarship, elephantMustPromote,
+  getWhaleZones, pawnMustPromote,
 } from './rules';
-import type { Board, GameState, Move, Piece, PieceType, Player, Position } from './types';
-import {
-  aiMistakeChance,
-  chooseScoredIndex,
-  normalizeAiDifficulty,
-  type AiDifficultyLevel,
-} from '../ai/difficulty';
-import {
-  CHESS_MATE_SCORE,
-  chessPieceValueAtMoveCount,
-} from './values';
+import { BOARD_SIZE, CRITICAL_PIECES } from './types';
+import type { GameState, Move, Piece, PieceType, Player, Position } from './types';
+import { CHESS_MATE_SCORE } from './values';
+import { normalizeAiDifficulty, type AiDifficultyLevel } from '../ai/difficulty';
 
-const CRITICAL: PieceType[] = ['K', 'G', 'U', 'S'];
-const CENTER = 5.5;
-const WIN_SCORE = CHESS_MATE_SCORE;
-/** 新分值约为旧表的 10 倍，位置分和“几乎一样好”的阈值同步放大。 */
-const POSITION_SCALE = 10;
-
-function isCritical(type: PieceType): boolean {
-  return CRITICAL.includes(type);
-}
-
-function pieceScore(piece: Piece, poisonCount: number, moveCount: number): number {
-  const base = chessPieceValueAtMoveCount(piece.type, moveCount, piece.owner);
-  // 核心棋子的 100000 是兜底分，不让中毒按 2% 产生 2000 分的失真惩罚。
-  const poisonScale = isCritical(piece.type) ? 0.00002 : 0.06;
-  return base * Math.max(0.35, 1 - poisonCount * poisonScale);
-}
-
-/** 位置分：鼓励占中心、兵/象向前推进、关键棋子留在安全区域。 */
-function positionalScore(piece: Piece, pos: Position): number {
-  const center = Math.max(0, 5.5 - (Math.abs(pos.row - CENTER) + Math.abs(pos.col - CENTER)));
-  let score = center * 0.32 * POSITION_SCALE;
-  if (piece.type === 'P' || piece.type === 'E' || piece.type === 'Z' || piece.type === 'IZ') {
-    const advance = piece.owner === 'white' ? 11 - pos.row : pos.row;
-    score += advance * 0.22 * POSITION_SCALE;
-  }
-  if (isCritical(piece.type)) {
-    // 关键棋子越靠边越安全（复合象棋没有易位，边角更不容易被长距离棋子盯上）。
-    score += Math.max(0, Math.abs(pos.col - CENTER) - 2) * 0.18 * POSITION_SCALE;
-  }
-  return score;
-}
-
-function hasCritical(state: GameState, player: Player): boolean {
-  for (const { piece } of findAllPieces(state.board, player)) {
-    if (isCritical(piece.type)) return true;
-  }
-  return false;
-}
-
-/** 从 me 的视角静态评估局面。 */
-function evaluateState(state: GameState, me: Player): number {
-  const enemy = opponent(me);
-  if (!hasCritical(state, me)) return -WIN_SCORE;
-  if (!hasCritical(state, enemy)) return WIN_SCORE;
-
-  let score = 0;
-  for (let row = 0; row < state.board.length; row++) {
-    const line = state.board[row];
-    for (let col = 0; col < line.length; col++) {
-      const cell = line[col];
-      if (!cell || typeof cell === 'string') continue;
-      const key = pieceKey(cell, { row, col });
-      const poison = state.poison[key] || 0;
-      const value = pieceScore(cell, poison, state.moveCount) + positionalScore(cell, { row, col });
-      score += cell.owner === me ? value : -value;
-    }
-  }
-  return score;
-}
-
-function simulateMove(state: GameState, move: Move): GameState {
-  const board = cloneBoard(state.board);
-  const piece = getPiece(board, move.from);
-  if (!piece) return state;
-
-  const captured = getPiece(board, move.to);
-  const poison = { ...state.poison };
-  const oldKey = pieceKey(piece, move.from);
-  const oldPoison = poison[oldKey] || 0;
-  let inheritedPoison = 0;
-
-  if (captured) {
-    const capturedKey = pieceKey(captured, move.to);
-    const capturedPoison = poison[capturedKey] || 0;
-    if ((captured.type === 'M' || captured.type === 'RB') && capturedPoison > 0 && capturedPoison < 7) {
-      inheritedPoison = capturedPoison;
-    }
-    delete poison[capturedKey];
-  }
-  delete poison[oldKey];
-
-  const before = state.board[move.to.row][move.to.col];
-  board[move.from.row][move.from.col] = null;
-  const nextPiece: Piece = { type: move.promoteTo ?? piece.type, owner: piece.owner };
-
-  // 升变（兵/象到对方底线）。
-  if (piece.type === 'P' && pawnMustPromote(piece, move.to) && !move.promoteTo) {
-    nextPiece.type = 'Q';
-  } else if (piece.type === 'E' && elephantMustPromote(piece, move.to) && !move.promoteTo) {
-    nextPiece.type = 'Q';
-  }
-  board[move.to.row][move.to.col] = nextPiece;
-
-  // 移动、吃毒老鼠/兔子及继承来的毒层，都跟随最终棋子键。
-  let nextKey = pieceKey(nextPiece, move.to);
-  const transferred = oldPoison + inheritedPoison;
-  if (transferred > 0) poison[nextKey] = transferred;
-
-  // 变形奶酪：搜索模拟与正式引擎一致，保留全部毒层。
-  if (before === 'CM' && (nextPiece.type === 'M' || nextPiece.type === 'RB')) {
-    const previousKey = nextKey;
-    nextPiece.type = nextPiece.type === 'M' ? 'RB' : 'M';
-    nextKey = pieceKey(nextPiece, move.to);
-    if (poison[previousKey] !== undefined) {
-      poison[nextKey] = poison[previousKey];
-      delete poison[previousKey];
-    }
-  }
-
-  // 踏中毒药：毒药留在格里，棋子中毒层数 +1。
-  if (before === 'poison') {
-    poison[nextKey] = (poison[nextKey] || 0) + 1;
-  }
-
-  // 英语禁区：可被英语移除的棋子进入敌方英语十字 1–2 格会被消灭。
-  let finalPiece: Piece | null = nextPiece;
-  if (finalPiece && isEnglishVulnerable(finalPiece.type)) {
-    if (entersEnemyEnglish(board, move.to, opponent(piece.owner), poison)) {
-      board[move.to.row][move.to.col] = null;
-      finalPiece = null;
-    }
-  }
-
-  // 中毒移除。
-  if (finalPiece) {
-    const nextKey = pieceKey(finalPiece, move.to);
-    if (isPoisonedRemoved(finalPiece, poison[nextKey] || 0)) {
-      board[move.to.row][move.to.col] = null;
-      delete poison[nextKey];
-    }
-  }
-
-  // 猫娘 / 鸵鸟同步：搜索中只做最关键的一条——己方有鸵鸟时把王变猫娘，
-  // 没有鸵鸟时把猫娘变回王，避免评估把 G 当成永远不会消失的棋子。
-  syncCatgirlApprox(board, piece.owner);
-
-  return {
-    ...state,
-    board,
-    poison,
-    currentPlayer: opponent(piece.owner),
-    moveCount: state.moveCount + 1,
-  };
-}
-
-const ENGLISH_TYPES: PieceType[] = ['P', 'E', 'Z', 'IZ', 'M', 'RB', 'N', 'T', 'Y', 'W', 'IW', 'R', 'C', 'O', 'G', 'H'];
-
-function isEnglishVulnerable(type: PieceType): boolean {
-  return ENGLISH_TYPES.includes(type);
-}
-
-function entersEnemyEnglish(board: Board, to: Position, enemy: Player, poison: Record<string, number>): boolean {
-  for (let row = 0; row < board.length; row++) {
-    for (let col = 0; col < board[row].length; col++) {
-      const cell = board[row][col];
-      if (!cell || typeof cell === 'string' || cell.type !== 'L' || cell.owner !== enemy) continue;
-      if ((poison[pieceKey(cell, { row, col })] || 0) >= 4) continue;
-      const dr = Math.abs(to.row - row);
-      const dc = Math.abs(to.col - col);
-      if ((dr <= 2 && dc === 0) || (dc <= 2 && dr === 0)) return true;
-    }
-  }
-  return false;
-}
-
-function syncCatgirlApprox(board: Board, owner: Player): void {
-  let ostrich = false;
-  const kings: Position[] = [];
-  const catgirls: Position[] = [];
-  for (let row = 0; row < board.length; row++) {
-    for (let col = 0; col < board[row].length; col++) {
-      const cell = board[row][col];
-      if (!cell || typeof cell === 'string' || cell.owner !== owner) continue;
-      if (cell.type === 'O') ostrich = true;
-      if (cell.type === 'K') kings.push({ row, col });
-      if (cell.type === 'G') catgirls.push({ row, col });
-    }
-  }
-  if (ostrich) {
-    for (const pos of kings) board[pos.row][pos.col] = { type: 'G', owner };
-  } else {
-    for (const pos of catgirls) board[pos.row][pos.col] = { type: 'K', owner };
-  }
-}
-
-function promotionTargets(piece: Piece, to: Position): PieceType[] | null {
-  if (piece.type === 'P' && pawnMustPromote(piece, to)) return PAWN_PROMOTIONS;
-  if (piece.type === 'E' && elephantMustPromote(piece, to)) return ELEPHANT_PROMOTIONS;
+function promotions(piece: Piece, to: Position): PieceType[] | null {
+  if (pawnMustPromote(piece, to)) return PAWN_PROMOTIONS;
+  if (elephantMustPromote(piece, to)) return ELEPHANT_PROMOTIONS;
   return null;
 }
 
-/** 列出当前行棋方的全部合法走法（含所有升变选择）。 */
-export function generateChessAiMoves(state: GameState): Move[] {
+/** 普通档先用老鼠占线；困难档还会找炮架和巨鲸封锁。 */
+function deployments(state: GameState, from: Position, extended: boolean): Move[] {
+  const zones = getWhaleZones(state.board);
+  const options: Move[] = [];
+  for (let row = Math.max(0, from.row - 4); row <= Math.min(BOARD_SIZE - 1, from.row + 4); row++) {
+    for (let col = Math.max(0, from.col - 4); col <= Math.min(BOARD_SIZE - 1, from.col + 4); col++) {
+      if (state.board[row][col] || zones.has(`${row},${col}`)) continue;
+      if (extended) options.push(...deploymentOptions(state, from, { row, col }));
+      else options.push({ from, to: { row, col }, isStarshipDeploy: true, starshipDeployType: 'M' });
+    }
+  }
+  return options;
+}
+
+export function generateChessAiMoves(state: GameState, tacticsOnly = false, extended = true): Move[] {
   if (state.phase !== 'playing') return [];
   const moves: Move[] = [];
-  for (const { piece, pos } of findAllPieces(state.board, state.currentPlayer)) {
-    const targets = getLegalMoves(state, pos);
-    for (const target of targets) {
-      const promotions = promotionTargets(piece, target.to);
-      if (promotions) {
-        for (const promoteTo of promotions) {
-          moves.push({ from: pos, to: target.to, promoteTo });
-        }
+  const legalAt = legalMoveBatch(state);
+  for (const { piece, pos } of controllablePieces(state)) {
+    const targets = legalAt(pos, tacticsOnly ? 'tactical' : 'all');
+    for (const { to } of targets) {
+      const choices = promotions(piece, to);
+      if (choices) {
+        for (const promoteTo of choices) moves.push({ from: pos, to, promoteTo });
       } else {
-        moves.push({ from: pos, to: target.to });
+        const jump = { from: pos, to };
+        moves.push(jump);
+        if (extended && piece.type === 'A' && !state.decryptionActive) {
+          moves.push(...antennaOptions(state, jump));
+        }
       }
+    }
+    if (tacticsOnly || state.decryptionActive) continue;
+    if (piece.type === 'S') {
+      moves.push(...deployments(state, pos, extended));
+    } else if (piece.type === 'U' && canSynthesizeStarship(state.board, piece.owner)) {
+      moves.push({ from: pos, to: pos, isSpacemanToStarship: true });
+    } else if (piece.type === 'Q') {
+      moves.push({ from: pos, to: pos, isQueenToOstrich: true });
+    } else if (piece.type === 'W' || piece.type === 'IW') {
+      moves.push({ from: pos, to: pos, isWitchSkill: 'self_destruct' });
+      if (extended) moves.push(...witchOptions(state, pos));
     }
   }
   return moves;
 }
 
-/** 走法排序：吃子价值 + 静态位置，让 alpha-beta 更早遇到好棋。 */
-function moveOrderScore(state: GameState, move: Move, me: Player): number {
-  const captured = getPiece(state.board, move.to);
-  let score = 0;
-  if (captured) {
-    score += pieceScore(captured, state.poison[pieceKey(captured, move.to)] || 0, state.moveCount) * 2;
+function order(state: GameState, move: Move): number {
+  const piece = getPiece(state.board, move.from)!;
+  const target = getPiece(state.board, move.to);
+  let value = placement(piece, move.to) - placement(piece, move.from);
+  if (move.promoteTo) value += exchangeValue(move.promoteTo);
+  if (move.isStarshipDeploy) value += 600;
+  if (move.isSpacemanToStarship) value += 1500;
+  // 巨鲸与圣骑士能落在空格上清场，不能只按终点是否有子排序。
+  if (piece.type === 'H' || piece.type === 'J') {
+    const dr = move.to.row - move.from.row, dc = move.to.col - move.from.col;
+    for (let r = -1; r <= 1; r++) {
+      for (let c = -1; c <= 1; c++) {
+        if (!r && !c) continue;
+        if (piece.type === 'H' && dr * r + dc * c !== 1) continue;
+        const swept = getPiece(state.board, { row: move.to.row + r, col: move.to.col + c });
+        if (!swept || swept.owner === piece.owner) continue;
+        if (piece.type === 'J' && !(swept.type === 'Z' || swept.type === 'IZ' ||
+          ((swept.type === 'W' || swept.type === 'IW') && (!r || !c)))) continue;
+        if (CRITICAL_PIECES.includes(swept.type)) return CHESS_MATE_SCORE;
+        value += exchangeValue(swept.type) * 2;
+      }
+    }
   }
-  const piece = getPiece(state.board, move.from);
-  if (piece) score += positionalScore(piece, move.to) * 0.2;
-  if (move.promoteTo) score += chessPieceValueAtMoveCount(move.promoteTo, state.moveCount, piece?.owner ?? me) * 0.25;
-  void me;
-  return score;
+  if (target && target.owner !== piece.owner) {
+    if (CRITICAL_PIECES.includes(target.type)) return CHESS_MATE_SCORE;
+    value += exchangeValue(target.type, state.poison[pieceKey(target, move.to)]) * 2 - exchangeValue(piece.type) / 10;
+  }
+  return value;
 }
 
-function orderedMoves(state: GameState, me: Player): Move[] {
-  return generateChessAiMoves(state)
-    .map((move) => ({ move, order: moveOrderScore(state, move, me) }))
-    .sort((a, b) => b.order - a.order)
-    .map((entry) => entry.move);
-}
-
-/**
- * 对手最佳回应分（对手会选让 AI 最难受的一步）。
- * 只展开前 replyLimit 步，避免高难度在浏览器里卡住。
- */
-function opponentBestReply(
-  state: GameState,
-  me: Player,
-  replyLimit: number,
-  evaluate: (state: GameState, me: Player) => number,
-): number {
-  const replies = orderedMoves(state, opponent(me));
-  if (replies.length === 0) {
-    // 没有合法走法：按将死处理（对手无棋可走，AI 胜）。
-    return WIN_SCORE;
-  }
-  let worst = Number.POSITIVE_INFINITY;
-  for (const reply of replies.slice(0, replyLimit)) {
-    const after = simulateMove(state, reply);
-    const score = evaluate(after, me);
-    if (score < worst) worst = score;
-  }
-  return worst === Number.POSITIVE_INFINITY ? evaluate(state, me) : worst;
-}
-
-/** 仅吃子的延伸搜索：在双方交换后给出更接近真实的子力差。 */
-function captureExchange(state: GameState, me: Player, depth: number): number {
-  if (depth <= 0) return evaluateState(state, me);
-  const moves = orderedMoves(state, state.currentPlayer);
-  const captures = moves.filter((move) => getPiece(state.board, move.to) !== null);
-  if (captures.length === 0) return evaluateState(state, me);
-
-  const maximizing = state.currentPlayer === me;
-  let best = maximizing ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY;
-  for (const move of captures.slice(0, 8)) {
-    const score = captureExchange(simulateMove(state, move), me, depth - 1);
-    if (maximizing ? score > best : score < best) best = score;
-  }
-  return best;
+function ordered(state: GameState, tacticsOnly = false, extended = false) {
+  return generateChessAiMoves(state, tacticsOnly, extended).map(move => ({ move, priority: order(state, move) }))
+    .sort((a, b) => b.priority - a.priority).map(item => item.move);
 }
 
 export interface ChessAiResult {
   move: Move;
+  /** 行棋方视角的估值，非胜率。 */
   score: number;
-  /** 该档位的思考量，便于 UI 显示“AI 正在思考”。 */
+  /** 本次决策真正展开的边数，包括被剪枝前访问的节点。 */
   nodes: number;
+  depth: number;
 }
 
-/**
- * 选择一步棋。调用方负责把结果交给正式引擎执行。
- * 返回 null 表示当前没有合法走法。
- */
+interface Search {
+  me: Player;
+  nodes: number;
+  budget: number;
+  mates: Move[];
+  extended: boolean;
+}
+
+interface Root {
+  move: Move;
+  next: GameState;
+  score: number;
+  repeatCost: number;
+}
+
+function endgameMove(state: GameState, roots: Root[], nodes: number): ChessAiResult | null {
+  const ending = probeEndgame(state);
+  if (!ending || isCheck(state.board, opponent(state.currentPlayer), state.poison)) return null;
+  const attacking = ending.attacker === state.currentPlayer;
+  let best: ChessAiResult | null = null;
+  let distance = attacking ? Infinity : -Infinity;
+  for (const { move, next } of roots) {
+    // 变身会改变棋子集合，不能套用王后对单王的结论。和棋一律按正式引擎结算。
+    if (move.isQueenToOstrich) continue;
+    const plies = next.phase === 'draw' ? Infinity : probeEndgame(next)?.plies ?? Infinity;
+    if (best && (attacking ? plies >= distance : plies <= distance)) continue;
+    distance = plies;
+    const inTime = !next.maxRoundsEnabled || next.moveCount + plies <= next.maxRounds * 2;
+    const score = Number.isFinite(plies) && inTime ? (attacking ? 1 : -1) * (CHESS_MATE_SCORE - plies - 1) : 0;
+    best = { move, score, nodes, depth: 1 };
+  }
+  return best;
+}
+
+function advance(state: GameState, move: Move, search: Search) {
+  search.nodes++;
+  // 棋谱与时钟不影响选点，局面哈希仍保留，三次重复和回合上限仍会判和。
+  const next = executeMove(state, move, 'search');
+  return next.moveCount === state.moveCount ? null : next;
+}
+
+function sameAction(a: Move, b: Move): boolean {
+  const match = (p?: Position, q?: Position) => p?.row === q?.row && p?.col === q?.col;
+  return match(a.from, b.from) && match(a.to, b.to) &&
+    a.promoteTo === b.promoteTo && a.isWitchSkill === b.isWitchSkill && a.cheeseType === b.cheeseType &&
+    match(a.witchSkillTarget, b.witchSkillTarget) &&
+    a.isStarshipDeploy === b.isStarshipDeploy && a.starshipDeployType === b.starshipDeployType &&
+    a.isQueenToOstrich === b.isQueenToOstrich && a.isSpacemanToStarship === b.isSpacemanToStarship &&
+    match(a.throwAfterJump?.from, b.throwAfterJump?.from) && match(a.throwAfterJump?.to, b.throwAfterJump?.to);
+}
+
+/** 连走时继续取同一方的最优值，不能机械地每层翻转正负号。 */
+function minimax(state: GameState, depth: number, extra: number, ply: number,
+  alpha: number, beta: number, search: Search): number | undefined {
+  if (state.phase !== 'playing' || (depth === 0 && extra === 0)) return evaluatePosition(state, search.me, ply);
+  const maximize = state.currentPlayer === search.me;
+  const quiet = depth === 0 && !isCheck(state.board, state.currentPlayer, state.poison);
+  // 交换可以停止，但被将军时必须应将。
+  let best = quiet ? evaluatePosition(state, search.me, ply) : maximize ? -Infinity : Infinity;
+  if (maximize) alpha = Math.max(alpha, best);
+  else beta = Math.min(beta, best);
+  if (alpha >= beta) return best;
+  const replies = ordered(state, quiet, search.extended && ply <= 1);
+  // A mating reply to a neighbouring root often still works. Only reorder moves
+  // already generated for this exact board, and always recheck the resulting state.
+  if (ply === 1 && !maximize) {
+    for (const killer of search.mates) {
+      const at = replies.findIndex(m => sameAction(m, killer));
+      if (at > 0) replies.unshift(...replies.splice(at, 1));
+    }
+  }
+  for (const move of replies) {
+    if (search.nodes >= search.budget) return undefined;
+    const next = advance(state, move, search);
+    if (!next) continue;
+    if (next.phase === state.currentPlayer + '_wins') {
+      if (ply === 1 && !maximize && !search.mates.some(m => sameAction(m, move))) {
+        search.mates.push(move);
+        if (search.mates.length > 6) search.mates.shift();
+      }
+      return evaluatePosition(next, search.me, ply + 1);
+    }
+    const value = minimax(next, Math.max(0, depth - 1), depth ? extra : extra - 1, ply + 1, alpha, beta, search);
+    if (value === undefined) return undefined;
+    best = maximize ? Math.max(best, value) : Math.min(best, value);
+    if (maximize) alpha = Math.max(alpha, best);
+    else beta = Math.min(beta, best);
+    if (alpha >= beta) break;
+  }
+  return Number.isFinite(best) ? best : evaluatePosition(state, search.me, ply);
+}
+
 export function chooseChessAiMove(
   state: GameState,
   level: number | null | undefined = 3,
   random: () => number = Math.random,
 ): ChessAiResult | null {
-  const depthLevel = normalizeAiDifficulty(level);
+  const tier = normalizeAiDifficulty(level);
   const me = state.currentPlayer;
-  const candidates = orderedMoves(state, me);
-  if (candidates.length === 0) return null;
-
-  // 新手：完全不看局面，偶尔顺手吃一口。
-  if (depthLevel === 1) {
-    const captures = candidates.filter((move) => getPiece(state.board, move.to) !== null);
-    const pool = captures.length > 0 && random() < 0.25 ? captures : candidates;
-    return {
-      move: pool[Math.floor(random() * pool.length)],
-      score: evaluateState(state, me),
-      nodes: 1,
-    };
+  const choices = ordered(state, false, tier >= 4);
+  if (!choices.length) return null;
+  const search: Search = { me, nodes: 0, mates: [], extended: tier >= 4, budget: [0, 0, 750, 1500, 3600][tier - 1] };
+  const roots: Root[] = [];
+  for (const move of choices) {
+    const next = advance(state, move, search);
+    if (!next) continue;
+    // 入门和简单档保留单步贪心，不提前替对方计算反吃。
+    const score = evaluatePosition(next, me, 0, tier >= 3);
+    if (tier >= 2 && score === CHESS_MATE_SCORE) return { move, score, nodes: search.nodes, depth: 1 };
+    // 在优势局面尽量避免第二次回到同一局面。只扣很小的次序分，
+    // 防守方仍能争取三次重复。终局、将杀和精确残局不打折。
+    const last = next.stateHashes.at(-1);
+    const repeated = tier >= 3 && score > 100 && last && state.stateHashes.includes(last);
+    const repeatCost = repeated ? Math.min(36, Math.floor(score / 10)) : 0;
+    roots.push({ move, next, score, repeatCost });
+  }
+  if (!roots.length) return null;
+  roots.sort((a, b) => b.score - a.score);
+  if (tier <= 2) {
+    const k = tier === 1 ? roots.length : random() < 0.25 ? Math.ceil(roots.length / 3) : 1;
+    const { move, score } = roots[Math.min(k - 1, Math.floor(random() * k))];
+    return { move, score, nodes: search.nodes, depth: 1 };
+  }
+  if (tier >= 4) {
+    const exact = endgameMove(state, roots, search.nodes);
+    if (exact) return exact;
   }
 
-  const mistake = aiMistakeChance(depthLevel);
-  const scored = candidates.map((move) => {
-    const after = simulateMove(state, move);
-    const staticScore = evaluateState(after, me);
-    let score = staticScore;
-    let nodes = 1;
-
-    // 2 档只看自己这一步；3 档开始看对手最直接的一口反吃。
-    if (depthLevel >= 3) {
-      const replyLimit = depthLevel >= 5 ? 18 : 10;
-      const reply = opponentBestReply(after, me, replyLimit, evaluateState);
-      // 对手回应是“最坏情况”，与当前静态分取一个折中，避免 AI 变得过分保守。
-      score = staticScore * 0.35 + reply * 0.65;
-      nodes += replyLimit;
+  let result = { move: roots[0].move, score: roots[0].score, depth: 1 };
+  // 首层应手查到底，只有被更优候选剪枝或已找到将死才提前结束。
+  // 预算不足时只比较已查完应手的根走法，后续加深仍要求完整一层。
+  const rounds = [[2, 0]];
+  if (tier >= 4) rounds.push([2, 1]);
+  if (tier === 5) rounds.push([3, 1]);
+  layers: for (const [depth, extra] of rounds) {
+    let top = -Infinity;
+    let index = 0;
+    for (let i = 0; i < roots.length; i++) {
+      const { next, repeatCost } = roots[i];
+      const value = minimax(next, depth - 1, extra, 1, top, Infinity, search);
+      if (value === undefined) {
+        if (depth === 2 && extra === 0 && Number.isFinite(top)) {
+          result = { move: roots[index].move, score: top, depth };
+        }
+        break layers;
+      }
+      const score = value > 100 && value < CHESS_MATE_SCORE - 1000 ? value - repeatCost : value;
+      if (score > top) {
+        top = score;
+        index = i;
+      }
     }
-
-    // 4/5 档：如果对手能立刻吃回，再用吃子延伸估一次交换结果。
-    if (depthLevel >= 4) {
-      const exchange = captureExchange(after, me, depthLevel >= 5 ? 3 : 2);
-      score = score * 0.45 + exchange * 0.55;
-      nodes += 12;
-    }
-
-    return { move, score, nodes };
-  });
-
-  // 失误：低档位直接从前几名之外挑一步，模拟“看漏”。
-  if (random() < mistake) {
-    const weakPool = scored
-      .slice()
-      .sort((a, b) => a.score - b.score)
-      .slice(0, Math.max(1, Math.floor(scored.length * 0.45)));
-    if (weakPool.length > 0) {
-      const pick = weakPool[Math.floor(random() * weakPool.length)];
-      return { ...pick, nodes: pick.nodes };
-    }
+    const [principal] = roots.splice(index, 1);
+    roots.unshift(principal);
+    result = { move: principal.move, score: top, depth };
+    if (Math.abs(top) >= CHESS_MATE_SCORE - 8) break;
   }
-
-  const sorted = scored.slice().sort((a, b) => b.score - a.score);
-  if (depthLevel >= 4) {
-    return { move: sorted[0].move, score: sorted[0].score, nodes: sorted[0].nodes };
-  }
-  if (depthLevel === 3) {
-    // 普通档：基本选最好，但允许在“几乎一样好”的两步里犹豫。
-    const second = sorted[1];
-    if (second && Math.abs(second.score - sorted[0].score) < 2.5 * POSITION_SCALE && random() < 0.25) {
-      return { move: second.move, score: second.score, nodes: second.nodes };
-    }
-    return { move: sorted[0].move, score: sorted[0].score, nodes: sorted[0].nodes };
-  }
-  const candidateIndex = chooseScoredIndex(
-    scored.map((entry) => entry.score),
-    depthLevel,
-    random,
-  );
-  const chosen = scored[candidateIndex] ?? sorted[0];
-  return { move: chosen.move, score: chosen.score, nodes: chosen.nodes };
+  return { ...result, nodes: search.nodes };
 }
 
-/** 给 UI 用的简短说明。 */
 export function chessAiThinkingTime(level: number | null | undefined): number {
   return [180, 260, 420, 650, 900][normalizeAiDifficulty(level) - 1];
 }

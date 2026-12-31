@@ -1,0 +1,81 @@
+.ttt-theater {
+  --ttt-edge: #283c56;
+  --ttt-foam: #75e8d3;
+  --ttt-paper: #e5f0ff;
+  --ttt-dim: #9bb2cf;
+  max-width: 925px;
+  margin: 1rem auto;
+  background: radial-gradient(ellipse at 13% 30%,#163a48,transparent 60%),#0c1629;
+  border: 1px solid var(--ttt-edge);
+  color: var(--ttt-paper);
+  padding: clamp(12px,3vw,32px);
+  border-radius: 24px;
+  text-align: left;
+  line-height: 1.6;
+  color-scheme: dark;
+}
+.ttt-theater nav { display:grid;grid-template-columns: repeat(4,minmax(0,1fr));gap:8px;margin:0 0 24px }
+.ttt-theater button,.ttt-theater select {
+  background:#101e33;color:inherit;border:1px solid var(--ttt-edge);
+  padding:9px 10px;border-radius:11px;font-size:14px;
+}
+.ttt-theater button:enabled,.ttt-theater select,.ttt-theater input { cursor:pointer }
+.ttt-theater button:enabled:hover,.ttt-theater button[aria-pressed=true] { color:var(--ttt-foam);border-color:#68cabb;background:#12333e }
+.ttt-theater :focus-visible { outline:2px solid var(--ttt-foam);outline-offset:3px }
+.ttt-theater nav span { color:var(--ttt-dim);font:12px monospace;margin-right:9px }
+.ttt-stage { display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,58px);align-items:center }
+.ttt-position { width:min(100%,360px);margin:auto }
+.ttt-scores,.ttt-kicker,.ttt-controls { display:flex;align-items:center;justify-content:space-between;gap:7px }
+.ttt-scores { margin-bottom:12px;color:var(--ttt-dim);font:600 15px ui-monospace,monospace }
+.ttt-scores>div { display:flex;align-items:center;gap:8px;padding:0 4px;border-bottom:2px solid transparent }
+.ttt-scores b { font-size:21px }
+.ttt-scores>div[data-active=true] { border-color:currentColor }
+.ttt-theater [data-side=O] { color:#75e8bd }
+.ttt-theater [data-side=X] { color:#ffa3b8 }
+.ttt-mini { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;position:relative }
+.ttt-mini button {
+  position:relative;display:grid;place-content:center;aspect-ratio:1/1;
+  padding:8px 0 0;border-radius:14px;background:linear-gradient(150deg,#1e354a,#101e34);
+  font:600 clamp(17px,3.7vw,25px) ui-monospace,monospace;
+  box-shadow: inset 0 1px 0 #ffffff09,0 4px 9px #06122455;
+}
+.ttt-mini button[data-side="O"],.ttt-mini button[data-side="X"] {font-size:clamp(27px,6vw,44px)}
+.ttt-mini button[data-focus=true],.ttt-mini button[data-result=hit] {
+  background:#103b40;border-color:var(--ttt-foam);box-shadow:inset 0 0 0 2px #6fe2c653;
+}
+.ttt-mini button[data-result=miss] {border-color:#ffbf8a;background:#3c2931}
+.ttt-mini small { position:absolute;left:9%;top:7%;color:#9eb4c7;font-size:11px }
+.ttt-mini svg { position:absolute;inset:0;pointer-events:none;width:100%;height:100% }
+.ttt-kicker { color:var(--ttt-foam);font-size:14px;letter-spacing:.06em }
+.ttt-kicker span { font:13px monospace;color:var(--ttt-dim) }
+.ttt-caption h3 { font-size:clamp(22px,3.5vw,32px);font-weight:700;margin:.45rem 0 .75rem }
+.ttt-comment { min-height:148px;padding-left:15px;border-left:2px solid #417078 }
+.ttt-comment b { font-size:14px;color:#f2ca88 }
+.ttt-comment p { margin:.45rem 0;font-size:16px;line-height:1.8 }
+.ttt-caption small { font-size:13px;color:var(--ttt-dim) }
+.ttt-caption input {width:100%;accent-color:var(--ttt-foam);margin:14px 0;height:22px}
+.ttt-controls button { padding:9px;display:flex;gap:6px;align-items:center;justify-content:center;min-height:42px }
+.ttt-controls button:disabled { opacity:.46 }
+.ttt-controls svg { width:19px;height:19px }
+.ttt-controls .ttt-start { flex:1;background:var(--ttt-foam);color:#092331;font-weight:bold }
+.ttt-caption .ttt-next { color:var(--ttt-foam);margin-top:12px;width:100% }
+@media (prefers-reduced-motion:no-preference) {
+  .ttt-mini strong {animation:ttt-ink .35s ease-out}
+  .ttt-mini line {stroke-dasharray:1;animation:ttt-streak .6s ease-out}
+  @keyframes ttt-ink {from{opacity:.5;transform:scale(.7)}}
+  @keyframes ttt-streak {from{stroke-dashoffset:1}}
+}
+@media(max-width:730px) {
+  .ttt-theater {border-radius:16px}
+  .ttt-theater nav {grid-template-columns:repeat(2,1fr);margin-bottom:14px}
+  .ttt-theater nav button {font-size:13px;padding:7px 3px}
+  .ttt-stage {grid-template-columns:minmax(0,1fr);gap:14px}
+  .ttt-position {max-width:290px}
+  .ttt-caption h3 {margin:.2rem 0}
+  .ttt-comment {min-height:85px;padding-left:10px}
+  .ttt-comment p {margin:.16rem 0;font-size:14px}
+  .ttt-caption input {margin:8px 0}
+  .ttt-controls {gap:4px}
+  .ttt-controls button,.ttt-controls select {padding:6px;font-size:13px}
+  .ttt-mini button {border-radius:10px}
+}

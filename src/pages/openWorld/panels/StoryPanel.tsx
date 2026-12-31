@@ -45,20 +45,17 @@ export default function StoryPanel({ storyId }: { storyId: string }) {
     const list = en ? storiesEn : stories;
     return list.find((item) => item.id === storyId) ?? list[0];
   }, [storyId, en]);
+  return <StoryPanelBody key={`${story.id}:${en ? 'en' : 'zh'}`} story={story} en={en} />;
+}
 
+function StoryPanelBody({ story, en }: { story: (typeof stories)[number] | (typeof storiesEn)[number]; en: boolean }) {
   const [chapters, setChapters] = useState<Chapter[]>(story.chapters);
   const [index, setIndex] = useState(0);
-  const [status, setStatus] = useState<'ready' | 'loading' | 'failed'>('ready');
+  const [status, setStatus] = useState<'ready' | 'loading' | 'failed'>(story.contentSource ? 'loading' : 'ready');
 
   useEffect(() => {
-    setIndex(0);
-    if (!story.contentSource) {
-      setChapters(story.chapters);
-      setStatus('ready');
-      return undefined;
-    }
+    if (!story.contentSource) return undefined;
     let cancelled = false;
-    setStatus('loading');
     fetch(story.contentSource)
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));

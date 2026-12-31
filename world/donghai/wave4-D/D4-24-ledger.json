@@ -1,0 +1,910 @@
+{
+ "newAssetOriginalIds": 17,
+ "reuseActualGeometryIds": 7,
+ "totalDistinctUnregisteredIdsVerified": 24,
+ "formalDelta": 0,
+ "rows": [
+  {
+   "id": "wg2a-0044",
+   "priorStatus": "preview-record-only",
+   "name": "餐桌与黄色药瓶",
+   "source": "既有设定（小说第八章黄色药瓶、两粒白片、干吞；角色神经发育障碍需按时服药背景见 characters.ts）。",
+   "canon": "既有可回溯",
+   "scene": "餐厅近厨房处，靠墙或居中。",
+   "appearance": "家用方桌约 1.2×0.8 m，木色桌面；桌上一只黄色塑料药瓶（标签候选，不写真实药名），旁置两粒白色药片在瓶盖内/小碟；桌下可见餐椅腿；瓶身有指纹与标签卷边。",
+   "interaction": "查看；药瓶/药片为背景物，不可取用（剧情相关物品，非普通道具）。",
+   "sourceBatch": "wg2a_batch_001",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_YellowBottleAndTwoTablets",
+   "triangleHit": 146,
+   "material": "W4D_paint",
+   "nearFirstHit": "W4D_YellowBottleAndTwoTablets_1",
+   "standFirstHit": "W4D_YellowBottleAndTwoTablets_1",
+   "at": [
+    3.39253,
+    0.87567,
+    -2.6357
+   ],
+   "stand": [
+    2.54,
+    -2.49
+   ],
+   "eye": [
+    3.24,
+    1.045,
+    -2.37
+   ],
+   "reachM": 0.8648903770993762,
+   "screenshot": "evidence/frames/wg2a-0044.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0141",
+   "priorStatus": "legacy-mapped-only",
+   "name": "餐厅吊灯与餐椅",
+   "source": "候选（家常餐厅常规家具）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "餐桌上方及桌边。",
+   "appearance": "单头/三头吊灯垂于餐桌中心，灯罩候选布艺/金属，旧黄积灰；餐椅 3~4 把木/塑钢，椅面磨白；餐桌布面留汤圈与擦痕；灯线沿天花板垂下。",
+   "interaction": "查看；餐椅可坐。",
+   "sourceBatch": "wg2a_batch_003",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_ChairS",
+   "triangleHit": 19,
+   "material": "W4D_fabric",
+   "nearFirstHit": "W4D_ChairS_2",
+   "standFirstHit": "W4D_ChairS_2",
+   "at": [
+    3.5639,
+    0.467,
+    -1.94252
+   ],
+   "stand": [
+    2.82,
+    -1.8
+   ],
+   "eye": [
+    2.91,
+    0.97,
+    -1.52
+   ],
+   "reachM": 0.7574292995500967,
+   "screenshot": "evidence/frames/wg2a-0141.png",
+   "newFormalCount": 0,
+   "coverage": "实物/行为已证实，部分源细节保留待完善",
+   "sourceDetailCaveat": "真实吊灯（三椅均为实体）；南座明确可坐起，另外两座未设独立动作。"
+  },
+  {
+   "id": "wg2a-0247",
+   "priorStatus": "preview-record-only",
+   "name": "餐厅椅背衣物",
+   "source": "候选（家常餐厅常见状态）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "餐椅靠背搭放。",
+   "appearance": "一件外套/毛衣搭在椅背，布料自然垂坠；衣物洗旧，袖口磨毛；旁椅面留坐垫压痕；椅背靠墙一侧留衣料蹭痕。",
+   "interaction": "查看；衣物不可取。",
+   "sourceBatch": "wg2a_batch_005",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_ChairCoat",
+   "triangleHit": 49,
+   "material": "W4D_fabric",
+   "nearFirstHit": "W4D_ChairCoat",
+   "standFirstHit": "W4D_ChairCoat",
+   "at": [
+    3.18282,
+    0.70885,
+    -3.18707
+   ],
+   "stand": [
+    2.58,
+    -3.03
+   ],
+   "eye": [
+    2.83,
+    0.99,
+    -3.57
+   ],
+   "reachM": 0.6229486823745841,
+   "screenshot": "evidence/frames/wg2a-0247.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0050",
+   "priorStatus": "preview-record-only",
+   "name": "围裙、毛豆与老花镜等厨房台面小物",
+   "source": "既有设定（小说：深蓝围裙、毛豆、塑料袋、老花镜、小板凳、剥豆场景）。",
+   "canon": "既有可回溯",
+   "scene": "厨房灶台与案板边，秀兰奶奶做饭位。",
+   "appearance": "一件深蓝围裙搭在椅背或挂钩；案板上一篮带荚毛豆与剥好的豆粒，旁有塑料袋；一副老花镜搁在台面（候选位置）；台面有菜渍与水渍圈，墙角小盆盛待洗餐具。",
+   "interaction": "查看；小物不可取。",
+   "sourceBatch": "wg2a_batch_001",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_EdamameAndReadingGlasses",
+   "triangleHit": 111,
+   "material": "W4D_matte",
+   "nearFirstHit": "W4D_EdamameAndReadingGlasses_2",
+   "standFirstHit": "W4D_EdamameAndReadingGlasses_2",
+   "at": [
+    4.43176,
+    0.88267,
+    -1.70762
+   ],
+   "stand": [
+    3.43,
+    -1.3
+   ],
+   "eye": [
+    3.89,
+    1.17,
+    -1.46
+   ],
+   "reachM": 1.0815147763291975,
+   "screenshot": "evidence/frames/wg2a-0050.png",
+   "newFormalCount": 0,
+   "coverage": "实物/行为已证实，部分源细节保留待完善",
+   "sourceDetailCaveat": "实际围裙、毛豆碟、眼镜、袋和菜板；墙角洗盆未另建。"
+  },
+  {
+   "id": "wg2a-0094",
+   "priorStatus": "preview-record-only",
+   "name": "水槽与沥水架",
+   "source": "候选。",
+   "canon": "候选·待 canon 复核",
+   "scene": "厨房操作台靠窗位置。",
+   "appearance": "不锈钢单/双槽水槽，槽沿有水渍与水垢；旁置金属沥水架，架内倒扣碗盘、插筷子；龙头弯颈，台面留擦碗布与小瓶洗洁精；窗玻璃有雾气。",
+   "interaction": "查看；龙头可开关（占位出水）。",
+   "sourceBatch": "wg2a_batch_002",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_KitchenSinkAndDraining",
+   "triangleHit": 210,
+   "material": "W4D_metal",
+   "nearFirstHit": "W4D_KitchenSinkAndDraining_3",
+   "standFirstHit": "W4D_KitchenSinkAndDraining_3",
+   "at": [
+    4.52053,
+    1.01767,
+    -3.75883
+   ],
+   "stand": [
+    3.54,
+    -3.76
+   ],
+   "eye": [
+    3.91,
+    1.28,
+    -3.63
+   ],
+   "reachM": 0.9805349563863843,
+   "screenshot": "evidence/frames/wg2a-0094.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0392",
+   "priorStatus": "preview-record-only",
+   "name": "厨房碗碟沥水",
+   "source": "候选（家常厨房沥水）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "水槽上方沥水架。",
+   "appearance": "架内倒扣碗盘、插筷笼；碗面留水迹，架底积水盘；旁置洗碗布与海绵；架身锈点，台面水渍圈。",
+   "interaction": "查看；餐具不可取。",
+   "sourceBatch": "wg2a_batch_008",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_KitchenSinkAndDraining",
+   "triangleHit": 102,
+   "material": "W4D_glaze",
+   "nearFirstHit": "W4D_KitchenSinkAndDraining_4",
+   "standFirstHit": "W4D_KitchenSinkAndDraining_4",
+   "at": [
+    4.44236,
+    0.8939,
+    -3.40867
+   ],
+   "stand": [
+    3.51,
+    -3.65
+   ],
+   "eye": [
+    3.86,
+    1.19,
+    -3.35
+   ],
+   "reachM": 0.9630860796882228,
+   "screenshot": "evidence/frames/wg2a-0392.png",
+   "newFormalCount": 0,
+   "coverage": "实物/行为已证实，部分源细节保留待完善",
+   "sourceDetailCaveat": "实际水槽旁碗盘沥水架与筷子；旧锈点、独立接水盘、海绵细节未齐，标部分视觉。"
+  },
+  {
+   "id": "wg2a-0144",
+   "priorStatus": "preview-record-only",
+   "name": "菜刀架与砧板",
+   "source": "候选。",
+   "canon": "候选·待 canon 复核",
+   "scene": "操作台靠墙，靠近水槽。",
+   "appearance": "木/塑料砧板竖插架，板面刀痕交错、边角起毛；菜刀 2~3 把插架/挂墙，刀柄旧磨；台面置磨刀棒与小盆；砧板旁留菜叶碎屑。",
+   "interaction": "查看；刀具不可取（安全陈设）。",
+   "sourceBatch": "wg2a_batch_003",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_KnifeBoard",
+   "triangleHit": 9,
+   "material": "W4D_metal",
+   "nearFirstHit": "W4D_KnifeBoard_2",
+   "standFirstHit": "W4D_KnifeBoard_2",
+   "at": [
+    4.429,
+    0.99491,
+    -1.38696
+   ],
+   "stand": [
+    3.44,
+    -1.3
+   ],
+   "eye": [
+    3.97,
+    1.2,
+    -1.26
+   ],
+   "reachM": 0.9928153889833425,
+   "screenshot": "evidence/frames/wg2a-0144.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0242",
+   "priorStatus": "preview-record-only",
+   "name": "厨房锅铲筒",
+   "source": "候选（家常厨房常规收纳）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "灶台台面靠墙一角。",
+   "appearance": "陶瓷/金属筒内插锅铲、汤勺、筷子与漏勺；筒身旧渍，柄部磨亮；筒旁置小调料碟；台面留油渍圈。",
+   "interaction": "查看；厨具不可取。",
+   "sourceBatch": "wg2a_batch_005",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_UtensilJar",
+   "triangleHit": 43,
+   "material": "W4D_wood",
+   "nearFirstHit": "W4D_UtensilJar_2",
+   "standFirstHit": "W4D_UtensilJar_2",
+   "at": [
+    4.45698,
+    1.03017,
+    -1.96007
+   ],
+   "stand": [
+    3.6,
+    -1.25
+   ],
+   "eye": [
+    4.02,
+    1.21,
+    -1.68
+   ],
+   "reachM": 1.1129293933688957,
+   "screenshot": "evidence/frames/wg2a-0242.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0047",
+   "priorStatus": "preview-record-only",
+   "name": "晾衣杆与晾晒衣物",
+   "source": "既有设定（小说晾衣段落：晾衣杆、空衣架、老头衫、深蓝围裙、发黄枕巾）。",
+   "canon": "既有可回溯",
+   "scene": "阳台上方或小区围墙边晾衣线。",
+   "appearance": "横向晾衣杆/晾衣线挂若干衣架，夹着一件白色老头衫、一条深蓝色围裙、一块发黄枕巾；布料被风轻吹摆动，衣架金属轻碰；衣物有洗旧褪色与轻微褶皱。",
+   "interaction": "查看；衣物不可取。",
+   "sourceBatch": "wg2a_batch_001",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_LineOldShirt",
+   "triangleHit": 85,
+   "material": "W4D_fabric",
+   "nearFirstHit": "W4D_LineOldShirt",
+   "standFirstHit": "W4D_LineOldShirt",
+   "at": [
+    -2.42031,
+    2.01478,
+    0.30614
+   ],
+   "stand": [
+    -1.95,
+    1.37
+   ],
+   "eye": [
+    -2.23,
+    2.15,
+    0.83
+   ],
+   "reachM": 1.1631816688959722,
+   "screenshot": "evidence/frames/wg2a-0047.png",
+   "newFormalCount": 0,
+   "coverage": "实物/行为已证实，部分源细节保留待完善",
+   "sourceDetailCaveat": "实件与微风循环通过；不声称模拟衣架轻碰声音。"
+  },
+  {
+   "id": "wg2a-0048",
+   "priorStatus": "preview-record-only",
+   "name": "旧铁锅、猛火灶与气罐",
+   "source": "既有设定（小说第八章旧储物间、一米二铁锅、猛火灶、气罐）；候选：灶台细节与隔板。",
+   "canon": "候选·待 canon 复核",
+   "scene": "储物间或楼道角落，小区公共空间堆存处。",
+   "appearance": "一口直径约 1.2 m 旧铁锅（沿用小说\"旧食堂一米二铁锅\"），锅沿黑锈；一台单眼猛火灶，配一只小煤气罐；灶面有烟炱，罐身旧漆；堆放在墙角，旁置隔板。",
+   "interaction": "查看；不可开启。",
+   "sourceBatch": "wg2a_batch_001",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_StoredWokStoveCylinder",
+   "triangleHit": 23,
+   "material": "W4D_metal",
+   "nearFirstHit": "W4D_StoredWokStoveCylinder_1",
+   "standFirstHit": "W4D_StoredWokStoveCylinder_1",
+   "at": [
+    -9.96819,
+    0.75087,
+    -0.00793
+   ],
+   "stand": [
+    -9.95,
+    1.23
+   ],
+   "eye": [
+    -9.5,
+    1.15,
+    0.9
+   ],
+   "reachM": 1.2380638404560393,
+   "screenshot": "evidence/frames/wg2a-0048.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0049",
+   "priorStatus": "preview-record-only",
+   "name": "旧收音机与维修小物",
+   "source": "既有设定（小说收音机、螺丝刀、旧报纸、棉签、酒精、氧化绿触点、螺丝）；候选：收音机外壳型号。",
+   "canon": "候选·待 canon 复核",
+   "scene": "楼道口桌边或小板凳旁，周济维修位。",
+   "appearance": "一台外壳开裂的旧收音机，面板旋钮缺一颗；旁摊旧报纸、一把小螺丝刀、几根棉签、一小瓶酒精；电路板触点氧化发绿，拧下的小螺丝摆在报纸上。",
+   "interaction": "查看；工具不可取用（维修场景陈设）。",
+   "sourceBatch": "wg2a_batch_001",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_RadioRepairStool",
+   "triangleHit": 47,
+   "material": "W4D_paint",
+   "nearFirstHit": "W4D_RadioRepairStool_4",
+   "standFirstHit": "W4D_RadioRepairStool_4",
+   "at": [
+    -6.79163,
+    0.56187,
+    0.3195
+   ],
+   "stand": [
+    -6.77,
+    1.29
+   ],
+   "eye": [
+    -6.61,
+    0.91,
+    0.82
+   ],
+   "reachM": 0.9707410781871245,
+   "screenshot": "evidence/frames/wg2a-0049.png",
+   "newFormalCount": 0,
+   "coverage": "实物/行为已证实，部分源细节保留待完善",
+   "sourceDetailCaveat": "真实旧收音机、面板、裂壳装饰、报纸、螺丝刀、棉签、瓶、触点；缺钮的小孔细节未单独建。"
+  },
+  {
+   "id": "wg2a-0146",
+   "priorStatus": "preview-record-only",
+   "name": "床底杂物",
+   "source": "候选（家常储物盲区）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "床铺下方地面，视线低处。",
+   "appearance": "床底塞旧纸箱、收纳盒、折卷薄被与旧鞋；箱面落灰，盒盖半开；地面留滚积的灰团与纸屑；床腿旧漆，地面瓷砖/水泥地。",
+   "interaction": "查看；杂物不可取。",
+   "sourceBatch": "wg2a_batch_003",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_UnderBedCartonRoll",
+   "triangleHit": 15,
+   "material": "W4D_paper",
+   "nearFirstHit": "W4D_UnderBedCartonRoll_1",
+   "standFirstHit": "W4D_UnderBedCartonRoll_1",
+   "at": [
+    -4.63062,
+    0.08948,
+    -2.8905
+   ],
+   "stand": [
+    -4.55,
+    -2.27
+   ],
+   "eye": [
+    -4.68,
+    0.128,
+    -2.53
+   ],
+   "reachM": 0.6257148337843839,
+   "screenshot": "evidence/frames/wg2a-0146.png",
+   "newFormalCount": 0,
+   "coverage": "实物/行为已证实，部分源细节保留待完善",
+   "sourceDetailCaveat": "新增床下纸箱卷被，与旧木箱半开盖、旧鞋合组；灰层为低面痕，不逐粒模拟。"
+  },
+  {
+   "id": "wg2a-0196",
+   "priorStatus": "preview-record-only",
+   "name": "旧被褥卷",
+   "source": "既有设定（小说储物/收纳旧物背景）；候选：被卷数量与捆扎方式。",
+   "canon": "候选·待 canon 复核",
+   "scene": "储物间角落，靠墙码放。",
+   "appearance": "被褥/棉胎捆卷成卷，布套洗旧褪色，绳捆两道；卷边起绒，落薄灰；旁叠旧枕巾与衣物包；地面留灰印。",
+   "interaction": "查看；被褥不可取。",
+   "sourceBatch": "wg2a_batch_004",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "D2",
+   "model": "residence-storage-d2.glb",
+   "node": "D2_SeasonalBoxes",
+   "triangleHit": 1600,
+   "material": "fabric",
+   "nearFirstHit": "D2_SeasonalBoxes_3",
+   "standFirstHit": "D2_SeasonalBoxes_3",
+   "at": [
+    -9.48544,
+    0.10494,
+    -3.1264
+   ],
+   "stand": [
+    -9.38,
+    -2.43
+   ],
+   "eye": [
+    -9.51,
+    0.27,
+    -2.83
+   ],
+   "reachM": 0.7043325973683259,
+   "screenshot": "evidence/frames/wg2a-0196.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实",
+   "reuseNotice": "同一区真实原物上的独立观察部位；不新建或重复计资产。"
+  },
+  {
+   "id": "wg2a-0694",
+   "priorStatus": "preview-record-only",
+   "name": "老房墙面小修补",
+   "source": "候选（老房常规墙面小修补）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "房间墙面补丁。",
+   "appearance": "墙面留一小块新补水泥/灰泥，色差较浅；周边旧墙泛黄，补丁边嵌细裂；墙根留旧水渍。",
+   "interaction": "查看。",
+   "sourceBatch": "wg2a_batch_014",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_PlasterRepair",
+   "triangleHit": 4,
+   "material": "W4D_wall",
+   "nearFirstHit": "W4D_PlasterRepair_1",
+   "standFirstHit": "W4D_PlasterRepair_1",
+   "at": [
+    -0.94,
+    0.48,
+    -5.275
+   ],
+   "stand": [
+    -0.97,
+    -3.5
+   ],
+   "eye": [
+    -0.76,
+    0.92,
+    -4.65
+   ],
+   "reachM": 1.7752535979139552,
+   "screenshot": "evidence/frames/wg2a-0694.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0250",
+   "priorStatus": "preview-record-only",
+   "name": "地板磨损与门槛压痕",
+   "source": "候选（家常地面常规磨损）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "房间地面常走区域与门口。",
+   "appearance": "水泥/地砖/地板表面，常走路径磨亮、局部划痕；门槛处留鞋底压痕与沙粒；家具腿压出浅凹；砖缝嵌灰，近门处最明显。",
+   "interaction": "查看。",
+   "sourceBatch": "wg2a_batch_005",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_ThresholdMatWear",
+   "triangleHit": 18,
+   "material": "W4D_matte",
+   "nearFirstHit": "W4D_ThresholdMatWear_1",
+   "standFirstHit": "W4D_ThresholdMatWear_1",
+   "at": [
+    -0.20233,
+    0.008,
+    -0.89467
+   ],
+   "stand": [
+    0.09,
+    -1.22
+   ],
+   "eye": [
+    0.1,
+    0.32,
+    -1.15
+   ],
+   "reachM": 0.43737918688836014,
+   "screenshot": "evidence/frames/wg2a-0250.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0699",
+   "priorStatus": "preview-record-only",
+   "name": "玄关旧门垫",
+   "source": "候选（玄关常规旧门垫）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "进门处旧垫。",
+   "appearance": "候选旧布/胶垫铺门口，垫面磨薄沾沙；垫边卷边，旁置拖鞋与鞋架；地面留鞋印与细沙。",
+   "interaction": "查看；垫不踢。",
+   "sourceBatch": "wg2a_batch_014",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_ThresholdMatWear",
+   "triangleHit": 16,
+   "material": "W4D_fabric",
+   "nearFirstHit": "W4D_ThresholdMatWear_2",
+   "standFirstHit": "W4D_ThresholdMatWear_2",
+   "at": [
+    -0.46073,
+    0.03426,
+    -0.66057
+   ],
+   "stand": [
+    -0.05,
+    -1.12
+   ],
+   "eye": [
+    -0.39,
+    0.3,
+    -1.09
+   ],
+   "reachM": 0.6162612408693748,
+   "screenshot": "evidence/frames/wg2a-0699.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0346",
+   "priorStatus": "preview-record-only",
+   "name": "储物旧书本捆",
+   "source": "候选（家庭储物旧物）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "储物间角落靠墙。",
+   "appearance": "旧书旧报用绳捆成两摞，书脊褪色、卷角；捆面落灰，旁叠旧杂志；地面留书压痕；不显示现实书名。",
+   "interaction": "查看；书本不可取。",
+   "sourceBatch": "wg2a_batch_007",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_StorageBookRope",
+   "triangleHit": 66,
+   "material": "W4D_paper",
+   "nearFirstHit": "W4D_StorageBookRope_2",
+   "standFirstHit": "W4D_StorageBookRope_2",
+   "at": [
+    -9.95647,
+    0.094,
+    -1.46856
+   ],
+   "stand": [
+    -9.12,
+    -1.67
+   ],
+   "eye": [
+    -9.47,
+    0.37,
+    -1.27
+   ],
+   "reachM": 0.8603881179049273,
+   "screenshot": "evidence/frames/wg2a-0346.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实"
+  },
+  {
+   "id": "wg2a-0850",
+   "priorStatus": "preview-record-only",
+   "name": "储物旧麻绳捆",
+   "source": "候选（家庭储物旧麻绳捆）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "储物间旧麻绳捆。",
+   "appearance": "候选旧麻绳捆成摞塞墙角，绳色发黄；旁叠旧纸盒与布袋，角落落灰；绳捆沾灰屑，标签手写候选。",
+   "interaction": "查看；不可取。",
+   "sourceBatch": "wg2a_batch_017",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "new",
+   "model": "residence-everyday-d4.glb",
+   "node": "W4D_StorageBookRope",
+   "triangleHit": 105,
+   "material": "W4D_fabric",
+   "nearFirstHit": "W4D_StorageBookRope_1",
+   "standFirstHit": "W4D_StorageBookRope_1",
+   "at": [
+    -9.74764,
+    0.06476,
+    -1.45065
+   ],
+   "stand": [
+    -9.12,
+    -1.67
+   ],
+   "eye": [
+    -9.47,
+    0.31,
+    -1.23
+   ],
+   "reachM": 0.6648638562954642,
+   "screenshot": "evidence/frames/wg2a-0850.png",
+   "newFormalCount": 0,
+   "coverage": "实物/行为已证实，部分源细节保留待完善",
+   "sourceDetailCaveat": "真实盘绕麻绳捆并有相邻箱袋；单独原标签/全部灰屑未做。"
+  },
+  {
+   "id": "wg2a-0450",
+   "priorStatus": "preview-record-only",
+   "name": "老家具柜面磨痕",
+   "source": "候选（老家具常规磨损）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "桌椅柜台面与扶手。",
+   "appearance": "台面细划痕交错，边角磨白露木；扶手油光包浆，柜面留烫圈；抽屉缝嵌灰，整体旧而可用。",
+   "interaction": "查看。",
+   "sourceBatch": "wg2a_batch_009",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "D1",
+   "model": "residence-lived-in-d.glb",
+   "node": "D_SideCabinet",
+   "triangleHit": 942,
+   "material": "wood",
+   "nearFirstHit": "D_SideCabinet_1",
+   "standFirstHit": "D_SideCabinet_1",
+   "at": [
+    2.91027,
+    0.8495,
+    -4.92321
+   ],
+   "stand": [
+    2.92,
+    -4.15
+   ],
+   "eye": [
+    2.86,
+    1.13,
+    -4.51
+   ],
+   "reachM": 0.7732709098944216,
+   "screenshot": "evidence/frames/wg2a-0450.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实",
+   "reuseNotice": "同一区真实原物上的独立观察部位；不新建或重复计资产。"
+  },
+  {
+   "id": "wg2a-0400",
+   "priorStatus": "preview-record-only",
+   "name": "家具抽屉拉手",
+   "source": "候选（家常家具常规拉手）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "桌椅柜抽屉前脸。",
+   "appearance": "木/铁拉手磨亮，局部松脱；拉手旁漆面留指甲抠痕；抽屉缝嵌灰，柜腿旧漆露木。",
+   "interaction": "查看；抽屉不可拉。",
+   "sourceBatch": "wg2a_batch_008",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "D1",
+   "model": "residence-lived-in-d.glb",
+   "node": "D_SideCabinet",
+   "triangleHit": 483,
+   "material": "metal",
+   "nearFirstHit": "D_SideCabinet_2",
+   "standFirstHit": "D_SideCabinet_2",
+   "at": [
+    2.6277,
+    0.78129,
+    -4.78329
+   ],
+   "stand": [
+    2.61,
+    -4.26
+   ],
+   "eye": [
+    2.64,
+    0.998,
+    -4.44
+   ],
+   "reachM": 0.5235910366169065,
+   "screenshot": "evidence/frames/wg2a-0400.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实",
+   "reuseNotice": "同一区真实原物上的独立观察部位；不新建或重复计资产。"
+  },
+  {
+   "id": "wg2a-0794",
+   "priorStatus": "preview-record-only",
+   "name": "老房木作旧柜门",
+   "source": "候选（老房木作常规旧柜门）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "柜门板旧柜门。",
+   "appearance": "旧柜门旧漆磨白，边角磕碰掉漆；拉手磨亮，门板缝嵌灰；与全套家具磨痕体系统一，柜门半掩。",
+   "interaction": "查看；门不开（占位）。",
+   "sourceBatch": "wg2a_batch_016",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "D1",
+   "model": "residence-lived-in-d.glb",
+   "node": "D_SideCabinet",
+   "triangleHit": 802,
+   "material": "wood",
+   "nearFirstHit": "D_SideCabinet_1",
+   "standFirstHit": "D_SideCabinet_1",
+   "at": [
+    2.91037,
+    0.46682,
+    -4.77245
+   ],
+   "stand": [
+    2.89,
+    -4.18
+   ],
+   "eye": [
+    2.9,
+    0.84,
+    -4.42
+   ],
+   "reachM": 0.592800028610054,
+   "screenshot": "evidence/frames/wg2a-0794.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实",
+   "reuseNotice": "同一区真实原物上的独立观察部位；不新建或重复计资产。"
+  },
+  {
+   "id": "wg2a-0795",
+   "priorStatus": "preview-record-only",
+   "name": "客厅旧矮柜抽屉",
+   "source": "候选（家常客厅旧矮柜抽屉）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "客厅靠墙矮柜抽屉。",
+   "appearance": "旧矮柜屉面旧漆磨白，抽屉缝嵌灰；柜面置旧相框，拉手磨亮；柜腿磨痕，整体旧而可用。",
+   "interaction": "查看；屉不开（占位）。",
+   "sourceBatch": "wg2a_batch_016",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "D1",
+   "model": "residence-lived-in-d.glb",
+   "node": "D_SideCabinet",
+   "triangleHit": 978,
+   "material": "wood",
+   "nearFirstHit": "D_SideCabinet_1",
+   "standFirstHit": "D_SideCabinet_1",
+   "at": [
+    2.76842,
+    0.78223,
+    -4.818
+   ],
+   "stand": [
+    2.74,
+    -4.2
+   ],
+   "eye": [
+    2.91,
+    1.03,
+    -4.46
+   ],
+   "reachM": 0.6186528855442852,
+   "screenshot": "evidence/frames/wg2a-0795.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实",
+   "reuseNotice": "同一区真实原物上的独立观察部位；不新建或重复计资产。"
+  },
+  {
+   "id": "wg2a-0894",
+   "priorStatus": "preview-record-only",
+   "name": "老房木作旧柜门缝",
+   "source": "候选（老房木作常规旧柜门缝）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "柜门板旧门缝。",
+   "appearance": "旧柜门缝嵌灰，门板磨白露木；边角磕碰掉漆，拉手磨亮；与全套家具磨痕体系统一，柜门半掩。",
+   "interaction": "查看；门不开（占位）。",
+   "sourceBatch": "wg2a_batch_018",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "D1",
+   "model": "residence-lived-in-d.glb",
+   "node": "D_SideCabinet",
+   "triangleHit": 612,
+   "material": "wood",
+   "nearFirstHit": "D_SideCabinet_1",
+   "standFirstHit": "D_SideCabinet_1",
+   "at": [
+    2.59685,
+    0.55102,
+    -4.81829
+   ],
+   "stand": [
+    2.67,
+    -4.19
+   ],
+   "eye": [
+    2.57,
+    0.72,
+    -4.36
+   ],
+   "reachM": 0.6325366949965865,
+   "screenshot": "evidence/frames/wg2a-0894.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实",
+   "reuseNotice": "同一区真实原物上的独立观察部位；不新建或重复计资产。"
+  },
+  {
+   "id": "wg2a-0695",
+   "priorStatus": "preview-record-only",
+   "name": "客厅旧书架",
+   "source": "候选（家常客厅旧书架）。",
+   "canon": "候选·待 canon 复核",
+   "scene": "客厅靠墙书架。",
+   "appearance": "旧木书架靠墙，层板摆候选旧书与零碎；板面旧渍，书脊褪色；架顶落灰，旁置旧相框。",
+   "interaction": "查看；书不可取。",
+   "sourceBatch": "wg2a_batch_014",
+   "status": "new scene candidate verified; not formally installed",
+   "geometryOwner": "BASE",
+   "model": "residence.glb",
+   "node": "LivingRoom",
+   "triangleHit": 5653,
+   "material": "paper",
+   "nearFirstHit": "LivingRoom_5",
+   "standFirstHit": "LivingRoom_5",
+   "at": [
+    3.57248,
+    1.44758,
+    -4.86354
+   ],
+   "stand": [
+    3.63,
+    -3.61
+   ],
+   "eye": [
+    3.6,
+    1.57,
+    -4.42
+   ],
+   "reachM": 1.2548599517166348,
+   "screenshot": "evidence/frames/wg2a-0695.png",
+   "newFormalCount": 0,
+   "coverage": "核心特征及区别锚点已证实",
+   "reuseNotice": "同一区真实原物上的独立观察部位；不新建或重复计资产。"
+  }
+ ]
+}

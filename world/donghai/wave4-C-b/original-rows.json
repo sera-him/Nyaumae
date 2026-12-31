@@ -1,0 +1,552 @@
+{
+  "sourceFile": "public/local-scene/details/world__world-city-donghai-shop.json",
+  "sha256": "a50e28c239a3215e85229a3203cf102df23c496a0192b4d22481f41d0a36729f",
+  "rows": [
+    {
+      "id": "wg2a-0067",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 水果摊",
+      "name": "水果筐与摊布",
+      "scene": "店前人行道，与菜摊相邻。",
+      "interaction": "查看；水果不可取（占位）。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_002",
+      "appearance": "木条筐分码苹果、柑橘、瓜类（候选本地水果），筐内垫草纸；摊布为蓝白格子塑料布，边缘卷起；果皮少量散落，地面踩出果渍；筐上插手写品名小牌。",
+      "purpose": "街边鲜果陈列的色彩与时令感；筐码与摊布是水果摊最易辨认的轮廓。",
+      "implementation": "果筐模块 + 果实球体实例；格子摊布面片；手写小牌贴图；果渍贴片。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_002.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0177",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 水果",
+      "name": "秤盘与空果筐",
+      "scene": "水果摊台面边角。",
+      "interaction": "查看。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_004",
+      "appearance": "台秤金属秤盘磨亮、留果渍；旁叠 2~3 只空木条筐，筐边磨毛；筐内垫草纸碎屑；秤盘挂小砝码，台面落果皮痕。",
+      "purpose": "水果称重与周转容器；旧秤盘与空筐呈现售罄前后的摊位状态。",
+      "implementation": "秤盘/筐模块；磨亮果渍贴片；草纸碎屑；与 0067 水果筐配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_004.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-2418",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 水果",
+      "name": "果摊旧木箱苹果筐片",
+      "scene": "果摊旧木箱苹果筐片。",
+      "interaction": "查看。",
+      "source": "候选（果摊常规木箱果筐）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_049",
+      "appearance": "摊面旧木箱装苹果，箱板缝塞碎纸，筐边磨毛；箱内垫旧纸，旁摆柑橘筐；木盒发旧，箱面落灰。",
+      "purpose": "木箱苹果筐片；旧木箱呈现果摊鲜果整箱陈列状态。",
+      "implementation": "木箱模块；碎纸；与 2318 垫草片、2379 藤果盘片配组。",
+      "blueprint": "crate",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_049.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-2622",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 水果",
+      "name": "果摊旧纸箱格片",
+      "scene": "果摊旧纸箱分格片。",
+      "interaction": "查看。",
+      "source": "候选（果摊常规纸箱分格，果名虚构）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_053",
+      "appearance": "旧纸箱分格摆水果，箱面写旧果名（虚构），箱腰捆胶带；箱角磕瘪，箱底垫旧纸，格板落果霜。",
+      "purpose": "纸箱格片；旧纸箱呈现果摊分品类摆果状态。",
+      "implementation": "纸箱格模块；磕瘪箱角；与 2572 藤筐搁架片、2522 竹筐隔档片配组。",
+      "blueprint": "crate",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_053.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-2722",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 水果",
+      "name": "果摊旧旧纸箱片",
+      "scene": "果摊旧旧纸箱片。",
+      "interaction": "查看。",
+      "source": "候选（果摊常规旧纸箱）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_055",
+      "appearance": "旧纸箱叠在果摊脚边，箱面压瘪起皱，箱沿磨毛脱胶；箱内垫旧果叶，箱缝塞旧果枝，箱角磕裂。",
+      "purpose": "旧纸箱片；旧纸箱呈现果摊果品包装周转状态。",
+      "implementation": "旧纸箱模块；压瘪箱面；与 2672 旧果筐片、2622 果筐垫片配组。",
+      "blueprint": "crate",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_055.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0374",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 水果",
+      "name": "切开水果盘",
+      "scene": "水果柜台托盘。",
+      "interaction": "查看；果盘不可取。",
+      "source": "候选（水果店常规切果）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_008",
+      "appearance": "盘内摆候选切果块、半剖瓜果；果面失水发暗，垫油纸；盘边留果汁渍；柜台置食品夹与保鲜膜。",
+      "purpose": "即食鲜果陈列；切果失水暗面呈现备货久放状态。",
+      "implementation": "盘模块 + 果块实例；果汁渍；与 0067 水果筐、0177 空筐配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_008.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0221",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 花店",
+      "name": "花摊花桶与包装纸",
+      "scene": "店前人行道或街角。",
+      "interaction": "查看；花束不可取（占位）。",
+      "source": "候选（街头花摊）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_005",
+      "appearance": "塑料/铁皮花桶 5~8 只，分插候选时令花束；桶内蓄水，茎秆浸水；旁置捆扎纸、丝带与剪刀；花瓣零星落地，桶边湿痕。",
+      "purpose": "街边鲜花售卖点；花桶与包装纸补充街道暖色与人情味。",
+      "implementation": "花桶模块 + 花束面片；包装纸/丝带小件；落地花瓣。",
+      "blueprint": "crate",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_005.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0068",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 修理铺",
+      "name": "五金修理铺挂板与零件盒",
+      "scene": "临街小门脸，门面宽约 2.5 m。",
+      "interaction": "查看；工具不可取（背景工位）。",
+      "source": "既有设定（小说周济修理、修电饭锅/水龙头/电动车的背景）；候选：铺内具体件类。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_002",
+      "appearance": "店内墙面挂板挂扳手、钳子、锤子，零件盒分格排列螺丝/钉子/螺母；台面置台虎钳、旧电表、缠线盘；墙面有磨损油污；门口挂候选修理项目纸牌（配钥匙、修伞、修自行车）。",
+      "purpose": "手艺人店铺的工作台质感；挂板与零件盒呈现\"什么都能修\"的社区服务底色，呼应小说中周济修物的人物线。",
+      "implementation": "挂板模块 + 工具/零件盒小件；油污磨损贴图；门口纸牌贴片；预留修理 NPC 站位。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_002.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0121",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 五金",
+      "name": "挂锁与手电货架",
+      "scene": "五金铺墙面挂板与货架。",
+      "interaction": "查看；五金件不可取。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "挂板分排挂挂锁、链条、手电、电池；货架分格螺丝/螺母/钉子；小件沾机油痕，货架旧漆；台面置工具样品与旧价目牌。",
+      "purpose": "五金店铺货细节；挂锁手电与零件盒呈现修补零件的分类供应。",
+      "implementation": "挂板/货架模块 + 小件阵列；机油痕贴片；与 0068 修理铺挂板共用体系。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0570",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 修配",
+      "name": "五金零件盒摊",
+      "scene": "修配铺台面零件盒。",
+      "interaction": "查看；零件不可取。",
+      "source": "候选（修配铺常规零件盒）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_012",
+      "appearance": "分格塑料盒摆候选螺丝、螺母与小五金；盒壁磨毛，台面沾油灰；墙挂零件板，旁置旧工具。",
+      "purpose": "五金零碎分类收纳；旧盒油灰呈现修配铺备货习惯。",
+      "implementation": "零件盒模块；油灰磨毛；与 0521 修车工具、0186 挂板配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_012.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0524",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 五金",
+      "name": "五金店靠墙铁货架",
+      "scene": "五金店内靠墙架。",
+      "interaction": "查看；货品不可取。",
+      "source": "候选（五金店常规铁货架）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_011",
+      "appearance": "铁货架分层摆候选管件、五金件与耗材；架体锈点，货品沾油灰；柜顶落灰，地面排空箱。",
+      "purpose": "五金件整架备货；锈架油污呈现五金店粗粝日常。",
+      "implementation": "架模块 + 五金实例；油灰；与 0186 修理铺挂板、0320 塑料架区分。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_011.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0222",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 修配",
+      "name": "配钥匙修表摊",
+      "scene": "街角小门脸或靠墙摊位。",
+      "interaction": "查看；工具不可取。",
+      "source": "候选（街头修配摊）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_005",
+      "appearance": "小台面置配钥匙机、钥匙坯挂板、修表小工具与放大镜；抽屉内零件分格；台面磨损油污，墙挂候选业务纸牌；摊主（背景 NPC）坐台后。",
+      "purpose": "社区微型修配服务点；小机器与零件格呈现手艺人的紧凑工位。",
+      "implementation": "台面模块 + 机器/钥匙坯/工具小件；油污贴片；业务纸牌贴图；预留 NPC 站位。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_005.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-2767",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 修表",
+      "name": "修表铺旧零件盒片",
+      "scene": "修表铺旧零件盒片。",
+      "interaction": "查看。",
+      "source": "候选（修表铺常规零件盒）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_056",
+      "appearance": "旧分格铁盒搁修表铺柜台，盒内分格摆旧齿轮表针，盒盖半开；盒身锈褐，零件沾旧油脂，盒面落灰。",
+      "purpose": "零件盒片；旧零件盒呈现修表铺精密配件收纳状态。",
+      "implementation": "零件盒模块；分格铁盒；与 2752 表链片、2734 渔钩盒片配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_056.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0223",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 修鞋",
+      "name": "修鞋摊鞋拐与鞋钉",
+      "scene": "墙根或店前固定摊位。",
+      "interaction": "查看；工具不可取。",
+      "source": "候选（街头修鞋摊）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_005",
+      "appearance": "矮木凳配铁制鞋拐（撑鞋器），旁置鞋钉盒、锥子、线轱辘与旧鞋；摊面留皮屑与胶痕；头顶搭小棚布；一只旧鞋半修半搁。",
+      "purpose": "街头修补行当；鞋拐、钉盒与皮屑呈现修鞋匠的长期摊位痕迹。",
+      "implementation": "摊凳模块 + 鞋拐/钉盒/锥子小件；皮屑胶痕贴片；棚布面片。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_005.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0224",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 裁缝",
+      "name": "缝纫改衣铺缝纫机",
+      "scene": "临街小铺靠窗台面。",
+      "interaction": "查看；机器不开。",
+      "source": "候选（传统裁缝铺）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_005",
+      "appearance": "老式脚踏/电动缝纫机置于台面，机壳旧漆、针头穿线；旁置布料卷、线轴盒、软尺与划粉；台面留线迹碎布；墙挂候选改衣价格牌。",
+      "purpose": "改衣缝补服务工位；旧缝纫机与线轴呈现老街裁缝铺的手作节奏。",
+      "implementation": "缝纫机模块 + 线轴/布料小件；碎布线迹贴片；价格牌贴图。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_005.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0276",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 修理",
+      "name": "自行车修理摊",
+      "scene": "墙根或店前固定摊。",
+      "interaction": "查看；工具不可取。",
+      "source": "候选（街头修车摊）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_006",
+      "appearance": "摊后置修车支架，架上旧自行车拆装；地面摆内胎、补胶皮、气筒与扳手；轮胎堆靠墙；地面留油污与橡胶屑。",
+      "purpose": "两轮车修理摊位；补胎胶皮与油污呈现街头修理行当痕迹。",
+      "implementation": "摊架模块 + 车/工具小件；油污橡胶屑贴片；与 0222 修配摊、0223 修鞋摊区分（自行车）。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_006.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0069",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 文具店",
+      "name": "文具柜台与笔架",
+      "scene": "临街店铺，柜台内侧。",
+      "interaction": "查看；柜内文具不可取（占位）。",
+      "source": "既有设定（小说 A3 本子、粗马克笔、网购文具背景）；候选：铺内陈列与店招。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_002",
+      "appearance": "玻璃柜台约 1.2×0.55 m，内部分格摆笔、橡皮、尺子、笔记本；台面后墙笔架插满各色笔；纸张/本子叠码；柜面有擦痕与少量胶带残迹；店招候选虚构。",
+      "purpose": "学生文具购买场景；柜台笔架与本子叠码呼应小说中本子、马克笔的购买背景。",
+      "implementation": "柜台模块 + 笔/本小件；玻璃台面反光；笔架插立阵列；与 0079 玻璃柜台规格一致。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_002.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0119",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 文具",
+      "name": "作业本与纸张堆",
+      "scene": "文具店柜台与货架。",
+      "interaction": "查看；纸张不可取（占位）。",
+      "source": "既有设定（小说本子、马克笔文具背景）；候选：纸本花色与品名。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "笔记本/作业本成摞码放，封面候选色；白纸/草稿纸叠堆；柜台后格架插笔与橡皮；纸摞边角压痕，台面留削笔屑；价签条标候选品名。",
+      "purpose": "学生文具备货陈列；纸摞与笔架呼应小说本子、马克笔的购买背景。",
+      "implementation": "纸摞模块 + 笔/橡皮小件；削笔屑贴片；价签条贴图。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-2178",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 文具",
+      "name": "文具店旧橡皮摞片",
+      "scene": "文具店内旧橡皮摞片。",
+      "interaction": "查看。",
+      "source": "候选（文具店常规橡皮摞）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_044",
+      "appearance": "货架格内旧橡皮摞片，橡皮发黄掉角，包装纸磨花；橡皮摞在纸盒格内，旁搁铅笔与笔记本；台面落木屑屑。",
+      "purpose": "",
+      "implementation": "橡皮摞片模块；黄化；与 2128 棚布片、2078 灯泡串片配组。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_044.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0175",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 文具",
+      "name": "印章台与印泥",
+      "scene": "文具柜台一角。",
+      "interaction": "查看；印章不可取。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_004",
+      "appearance": "小木台置印章料、印泥盒（候选色）、小毛刷；旁摆刻字单与旧砂纸；印泥盒盖半开，台面留印泥色痕；印章石/木旧料。",
+      "purpose": "文具店刻章小工位；印泥与章料呈现老式文具体验的边角业务。",
+      "implementation": "台面模块 + 章料/印泥小件；色痕贴片；旧料贴图。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_004.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0122",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 书店",
+      "name": "书架与书堆",
+      "scene": "临街书店内墙与过道。",
+      "interaction": "查看；书不可取（占位）。",
+      "source": "候选（传统小书店）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "木质书架分层竖排书籍（候选虚构书名/题材，不用现实作品）；过道边堆平放书摞；台面置推荐书小牌与旧计算器；书脊褪色，架面落薄灰。",
+      "purpose": "读物陈列空间；旧书架与平放书堆呈现小书店的选书氛围。",
+      "implementation": "书架模块 + 书脊面片；平放书摞；推荐牌贴图；薄灰贴片。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0071",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 报刊亭",
+      "name": "报刊亭与杂志架",
+      "scene": "路口转角人行道，背靠绿化带。",
+      "interaction": "查看；报刊不可取（占位）。",
+      "source": "候选（传统街头报刊亭）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_002",
+      "appearance": "铁皮小亭约 1.8×1.5 m，正面开窗口，内置报纸/杂志/连环画架；玻璃贴旧期广告与候选读物封面；亭顶积灰，窗口挂细绳夹报纸；旁置一小摞捆扎报刊。",
+      "purpose": "街头信息与读物节点；旧期杂志与捆扎报纸呈现尚未数字化的阅读角落。",
+      "implementation": "亭体模块 + 报刊架/细绳夹小件；封面贴图槽；旧广告残贴；亭体风蚀贴片。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_002.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0120",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 玩具店",
+      "name": "玩具柜台与样品",
+      "scene": "临街店铺玻璃柜台与货架。",
+      "interaction": "查看；玩具不可取（占位）。",
+      "source": "候选（常规玩具店陈列）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "柜台内摆候选玩具模型、积木、玩偶（不挂现实品牌）；货架分层盒装玩具；样品积薄灰，盒面候选插画；柜台配小架摆热门款；地面留纸箱。",
+      "purpose": "儿童消费品陈列；盒装玩具与样品呈现小店玩具柜的挑选感。",
+      "implementation": "柜台模块 + 玩具小件；盒装贴图；薄灰贴片；纸箱小件。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0118",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 茶叶铺",
+      "name": "茶叶铺茶罐与茶筒",
+      "scene": "临街小铺内柜台与墙面。",
+      "interaction": "查看；茶叶不可取。",
+      "source": "候选（传统茶叶铺）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "锡/铁茶罐与纸筒分装候选茶叶（本地海茶/花茶），罐身旧标签；台面置茶则、小布袋与包茶纸；墙挂小秤；茶罐摞叠，罐面落薄灰。",
+      "purpose": "传统茶叶铺的柜台质感；旧茶罐与包茶纸呈现称重包茶的老式经营。",
+      "implementation": "罐/筒模块 + 茶则小件；标签贴图；薄灰贴片；柜台与 0073 称重台共用规格。",
+      "blueprint": "marker",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0373",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 茶馆",
+      "name": "茶馆小座",
+      "scene": "临街小铺堂座。",
+      "interaction": "查看；桌椅可坐。",
+      "source": "候选（传统街巷茶馆）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_008",
+      "appearance": "小方桌 2~3 张配长凳/竹椅；桌上置茶壶、小杯与烟灰缸；墙面贴候选茶单；空间局促，光线偏暗，老茶馆氛围。",
+      "purpose": "本地日常喝茶小聚点；旧桌竹椅呈现街坊茶馆的慢节奏。",
+      "implementation": "桌凳模块 + 茶壶小件；暗调光照；与 0277 饭馆堂座区分（茶馆）。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_008.md"
+      },
+      "batch1": false
+    },
+    {
+      "id": "wg2a-0130",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "theme": "商店 · 外摆",
+      "name": "店外折叠桌凳",
+      "scene": "店门前人行道，不占盲道。",
+      "interaction": "查看；桌凳可坐。",
+      "source": "候选（街边小店外摆常规配置）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2a_batch_003",
+      "appearance": "折叠小方桌 1~2 张，配塑料凳 2~4 只；桌面留汤圈与擦痕，凳面磨损发白；桌腿支架锈点；傍晚摆出、午后可收（预留时段参数）。",
+      "purpose": "临街消费的外摆座位；旧桌凳与汤圈呈现街坊久坐聊天的日常。",
+      "implementation": "桌凳模块；汤圈磨痕贴片；锈点；时段收放占位。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2a",
+        "batchFile": "wg2a_batch_003.md"
+      },
+      "batch1": false
+    }
+  ]
+}

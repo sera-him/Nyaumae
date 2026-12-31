@@ -18,6 +18,10 @@ function recoveryToken(): string {
 }
 
 export function attemptAsyncModuleRecovery(): boolean {
+  // Offline optional imports cannot be recovered by reloading. A successful
+  // cached route clears the usual per-URL marker, so reloading on an offline
+  // preload error would otherwise discard a working world in a reload loop.
+  if (window.navigator.onLine === false) return false;
   const token = recoveryToken();
   const stored = readStorageValue(RECOVERY_KEY, 'session');
   let attempts = 0;

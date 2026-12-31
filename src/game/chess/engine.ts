@@ -7,25 +7,26 @@ import type {
   Move, HistoryEntry,
 } from './types';
 import {
-  BOARD_SIZE, ENGLISH_VULNERABLE,
+  BOARD_SIZE, CHEESE_TYPES, CRITICAL_PIECES, ENGLISH_VULNERABLE, UNBLOCKABLE,
 } from './types';
 import {
-  getPiece, isEmpty, cloneBoard,
+  getPiece, isEmpty, cloneBoard, chebyshev, posEq,
   opponent, findAllPieces, findCriticalPieces,
   pieceKey, computeStateHash,
 } from './board';
 import { getRawMoves } from './moves';
+import { attacksCritical, canReachCritical } from './threats';
 import {
-  pawnMustPromote, elephantMustPromote,
+  PAWN_PROMOTIONS, ELEPHANT_PROMOTIONS, pawnMustPromote, elephantMustPromote, canSynthesizeStarship, canDecrypt,
   skeletonMustPromote, antiSkeletonMustPromote,
   transformKingToCatgirl,
-  transformCatgirlToKing, hasOwnOstrich,
-  filterWhaleZones,
-  filterOstrichDanger, getAttackRange,
+  transformCatgirlToKing,
+  filterWhaleZones, getWhaleZones,
+  filterOstrichDanger,
   applyCheese, paladinCleanse, whaleCleanse,
   maineCoonFear,
   isPoisonedRemoved, isInWhaleZone, placeGeneratedPiece,
-  getAntennaPushTargets,
+  getAntennaPushTargets, isAntennaJump,
 } from './rules';
 import type { PieceType } from './types';
 
@@ -77,32 +78,53 @@ function migrateBoardTransformPoison(
  * 并在 finalizeMove 里统一调用，所有生成/移除路径无需各自记得处理。
  */
 export function syncCatgirls(state: GameState): void {
-  for (const player of ['white', 'black'] as Player[]) {
-    const has = hasOwnOstrich(state.board, player);
+  syncCriticals(state);
+}
+
+// K 与 G 互换时仍属于关键子。一次扫描同时完成变身条件与双方存活检查。
+function syncCriticals(state: GameState) {
+  const alive = { white: false, black: false };
+  // 象升变、火箭同归于尽、巨鲸清场和天线推子都可能改变火箭位置。
+  const rockets: GameState['rocketPos'] = { white: null, black: null };
+  const ostrich = { white: false, black: false };
+  const king = { white: false, black: false };
+  const catgirl = { white: false, black: false };
+  for (let row = 0; row < BOARD_SIZE; row++) {
+    for (let col = 0; col < BOARD_SIZE; col++) {
+      const p = state.board[row][col];
+      if (!p || typeof p === 'string') continue;
+      if (p.type === 'X' && !rockets[p.owner]) rockets[p.owner] = { row, col };
+      if (p.type === 'O') ostrich[p.owner] = true;
+      if (!CRITICAL_PIECES.includes(p.type)) continue;
+      alive[p.owner] = true;
+      if (p.type === 'K') king[p.owner] = true;
+      if (p.type === 'G') catgirl[p.owner] = true;
+    }
+  }
+  for (const player of ['white', 'black'] as const) {
+    const has = ostrich[player];
+    state.hasOstrich[player] = has;
+    if (!(has ? king[player] : catgirl[player])) continue;
     const before = state.board;
     state.board = has
       ? transformKingToCatgirl(state.board, player)
       : transformCatgirlToKing(state.board, player);
     migrateBoardTransformPoison(before, state.board, state.poison);
-    state.hasOstrich[player] = has;
   }
+  state.rocketPos = rockets;
+  return alive;
 }
 
 /** 清理毒表里已经不在棋盘上的棋子键（英语/巨鲸/圣骑士/献祭等移除路径共用） */
 export function prunePoisonKeys(state: GameState): void {
-  const validKeys = new Set<string>();
-  for (let r = 0; r < BOARD_SIZE; r++) {
-    for (let c = 0; c < BOARD_SIZE; c++) {
-      const p = state.board[r][c];
-      if (p && typeof p === 'object') validKeys.add(pieceKey(p, { row: r, col: c }));
+  // 直接回查稀疏状态表的坐标。再验证完整键，防止留下变身、吃子前的旧标记。
+  for (const marks of [state.poison, state.fears]) {
+    for (const key of Object.keys(marks)) {
+      const [, , r, c] = key.split('_');
+      const pos = { row: Number(r), col: Number(c) };
+      const piece = state.board[pos.row]?.[pos.col];
+      if (!piece || typeof piece === 'string' || pieceKey(piece, pos) !== key) delete marks[key];
     }
-  }
-  for (const key of Object.keys(state.poison)) {
-    if (!validKeys.has(key)) delete state.poison[key];
-  }
-  // 恐惧表同理：只保留仍在棋盘上的棋子键
-  for (const key of Object.keys(state.fears)) {
-    if (!validKeys.has(key)) delete state.fears[key];
   }
 }
 
@@ -151,16 +173,41 @@ export function snapshotHistoryEntry(
 // 自将军检测：执行某走法后是否己方被将军
 // ============================================================
 
+// 英语十字禁区不受中间格影响。试走和正式结算查同样的 8 个位置。
+function capturedByEnglish(board: Board, player: Player, to: Position, poison?: Record<string, number>) {
+  for (const offset of [-2, -1, 1, 2]) {
+    for (const pos of [{ row: to.row + offset, col: to.col }, { row: to.row, col: to.col + offset }]) {
+      const p = getPiece(board, pos);
+      if (p?.type === 'L' && p.owner !== player && (poison?.[pieceKey(p, pos)] ?? 0) < 4) return true;
+    }
+  }
+  return false;
+}
+
+interface MoveContext {
+  zones: Set<string>;
+  attackers: Position[];
+  criticals: Position[];
+}
+
 function isKingSafeAfterMove(
   board: Board,
   player: Player,
   from: Position,
   to: Position,
   poisonMap?: Record<string, number>,
+  context?: MoveContext,
 ): boolean {
-  // 模拟执行走法
-  const simBoard = cloneBoard(board);
-  const piece = simBoard[from.row][from.col] as Piece;
+  const moving = board[from.row][from.col] as Piece;
+  const fixed = context && moving.owner === player && !CRITICAL_PIECES.includes(moving.type);
+  // 非关键子试走不会移动己方关键子或引入新的敌子。若几何上没有
+  // 任何潜在攻击者，走完后也不会出现新的攻击线。
+  if (fixed && !context.attackers.length) return !!context.criticals.length;
+  // 试走只改两个格，不需要为每个候选复制整盘棋子。
+  const simBoard = board.slice();
+  simBoard[from.row] = board[from.row].slice();
+  if (from.row !== to.row) simBoard[to.row] = board[to.row].slice();
+  const piece = moving;
   simBoard[to.row][to.col] = piece;
   simBoard[from.row][from.col] = null;
 
@@ -170,57 +217,60 @@ function isKingSafeAfterMove(
   // 巨鲸开局即在场（data/chess.ts），所以这条路径是可达的。
   const safeBoard = piece.type === 'H' ? whaleCleanse(simBoard, player, from, to) : simBoard;
 
-  // 模拟英语捕捉：仅 * 棋子进入敌方英语十字1-2格会被消灭
-  if (ENGLISH_VULNERABLE.includes(piece.type)) {
-    englishLoop: for (let row = 0; row < BOARD_SIZE; row++) {
-      for (let col = 0; col < BOARD_SIZE; col++) {
-        const ep = getPiece(safeBoard, { row, col });
-        if (ep && ep.owner !== player && ep.type === 'L') {
-          // 检查英语是否因中毒失去技能
-          if (poisonMap) {
-            const lKey = pieceKey(ep, { row, col });
-            if ((poisonMap[lKey] || 0) >= 4) continue;
-          }
-          const dr = Math.abs(to.row - row);
-          const dc = Math.abs(to.col - col);
-          if ((dr <= 2 && dc === 0) || (dc <= 2 && dr === 0)) {
-            safeBoard[to.row][to.col] = null;
-            break englishLoop;
-          }
-        }
-      }
-    }
+  if (ENGLISH_VULNERABLE.includes(piece.type) && capturedByEnglish(safeBoard, player, to, poisonMap)) {
+    safeBoard[to.row][to.col] = null;
   }
 
-  // 关键棋子：检查移动后是否被攻击
-  const criticals = findCriticalPieces(safeBoard, player);
-  if (criticals.length === 0) return false; // 没有关键棋子 = 已被将死
-
-  const enemyRange = getAttackRange(safeBoard, opponent(player), poisonMap);
-
-  for (const cPos of criticals) {
-    if (enemyRange.has(`${cPos.row},${cPos.col}`)) {
-      return false;
+  // 己方非关键子普通试走不会移动敌子。只需复核几何上可攻击原关键格的
+  // 敌子，仍在试走后的棋盘上逐一检查炮架、阻挡、毒层与清场。
+  if (fixed) {
+    if (!context.criticals.length) return false;
+    for (const pos of context.attackers) {
+      const enemy = getPiece(safeBoard, pos);
+      if (enemy && enemy.owner !== player && attacksCritical(safeBoard, pos, enemy, context.criticals, poisonMap)) return false;
     }
+    return true;
   }
-
-  return true;
+  return !isCheck(safeBoard, player, poisonMap);
 }
 
 // ============================================================
 // 获取某格子的所有合法走法（用于玩家交互）
 // ============================================================
 
-export function getLegalMoves(
+type MoveMode = 'all' | 'first' | 'tactical';
+
+/** 限同一局面一次批量枚举，局面变化后重新构造；不跨回合缓存。 */
+export function legalMoveBatch(state: GameState) {
+  const { board, currentPlayer } = state;
+  const criticals = findCriticalPieces(board, currentPlayer);
+  const attackers: Position[] = [];
+  for (const { pos, piece } of findAllPieces(board, opponent(currentPlayer))) {
+    if (UNBLOCKABLE.includes(piece.type)) continue;
+    if (criticals.some(p => canReachCritical(piece.type, Math.abs(pos.row - p.row), Math.abs(pos.col - p.col)))) {
+      attackers.push(pos);
+    }
+  }
+  const context = { criticals, attackers, zones: getWhaleZones(board) };
+  return (pos: Position, mode: MoveMode = 'all') => legalMoves(state, pos, mode, context);
+}
+
+export function getLegalMoves(state: GameState, pos: Position, mode: MoveMode = 'all') {
+  return legalMoves(state, pos, mode);
+}
+
+function legalMoves(
   state: GameState,
   pos: Position,
+  mode: MoveMode,
+  context?: MoveContext,
 ): { to: Position; isCapture: boolean }[] {
   const { board, currentPlayer, poison, fears } = state;
   const piece = getPiece(board, pos);
   if (!piece) return [];
 
   // 蓝奶酪控制：对手可操作被控制的老鼠
-  const isBlueCheeseMouse = piece.type === 'M' && state.blueCheeseMouseKey !== null && state.blueCheeseMouseKey === pieceKey(piece, pos) && piece.owner !== currentPlayer;
+  const isBlueCheeseMouse = piece.type === 'M' && state.blueCheeseControl === currentPlayer && state.blueCheeseMouseKey !== null && state.blueCheeseMouseKey === pieceKey(piece, pos) && piece.owner !== currentPlayer;
   if (!isBlueCheeseMouse && piece.owner !== currentPlayer) return [];
 
   if (piece.type === 'X') return []; // 火箭不可主动移动
@@ -235,11 +285,18 @@ export function getLegalMoves(
   if (piece.type === 'M' && (fears[key] || 0) > 0) return [];
 
   // 蓝奶酪：原主人不能操作被控制的老鼠
-  if (piece.type === 'M' && piece.owner === currentPlayer && state.blueCheeseMouseKey !== null && state.blueCheeseControl === opponent(currentPlayer)) {
+  if (piece.type === 'M' && piece.owner === currentPlayer && state.blueCheeseMouseKey === key && state.blueCheeseControl === opponent(currentPlayer)) {
     return [];
   }
 
   let moves = getRawMoves(board, pos, piece, poisonCount);
+
+  // 交换延伸只需吃子和升变。巨鲸与圣骑士也能在空格落子时清场。
+  if (mode === 'tactical' && piece.type !== 'H' && piece.type !== 'J') {
+    moves = moves.filter(m => m.isCapture || pawnMustPromote(piece, m.to) || elephantMustPromote(piece, m.to)
+      || skeletonMustPromote(piece, m.to) || antiSkeletonMustPromote(piece, m.to));
+  }
+  if (!moves.length) return [];
 
   // 鸵鸟过滤：不可入敌方攻击范围
   if (piece.type === 'O') {
@@ -247,12 +304,13 @@ export function getLegalMoves(
   }
 
   // 巨鲸排斥：不可进入巨鲸周围8格（含己方和敌方）
-  moves = filterWhaleZones(board, currentPlayer, moves, piece.type);
+  moves = filterWhaleZones(board, currentPlayer, moves, piece.type, context?.zones);
 
   // 过滤自将军
-  moves = moves.filter(m => isKingSafeAfterMove(board, currentPlayer, pos, m.to, poison));
-
-  return moves;
+  const safe = (m: { to: Position }) => isKingSafeAfterMove(board, currentPlayer, pos, m.to, poison, context);
+  if (mode !== 'first') return moves.filter(safe);
+  const first = moves.find(safe);
+  return first ? [first] : [];
 }
 
 // ============================================================
@@ -261,21 +319,44 @@ export function getLegalMoves(
 
 export function isCheck(board: Board, player: Player, poisonMap?: Record<string, number>): boolean {
   const criticals = findCriticalPieces(board, player);
-  if (criticals.length === 0) return true; // 没有关键棋子就是被将死
-  const enemyRange = getAttackRange(board, opponent(player), poisonMap);
-  return criticals.some(cPos => enemyRange.has(`${cPos.row},${cPos.col}`));
+  if (!criticals.length) return true;
+  for (let row = 0; row < BOARD_SIZE; row++) {
+    for (let col = 0; col < BOARD_SIZE; col++) {
+      const piece = board[row][col];
+      if (!piece || typeof piece === 'string' || piece.owner === player || UNBLOCKABLE.includes(piece.type)) continue;
+      if (attacksCritical(board, { row, col }, piece, criticals, poisonMap)) return true;
+    }
+  }
+  return false;
 }
 
 // ============================================================
 // 将死 / 逼和 / 无合法走法检测
 // ============================================================
 
+// 蓝奶酪允许临时操纵对方的老鼠。判无棋可走和 AI 搜索必须与选子入口一致。
+export function controllablePieces(state: GameState) {
+  const pieces = findAllPieces(state.board, state.currentPlayer);
+  if (state.blueCheeseControl === state.currentPlayer && state.blueCheeseMouseKey) {
+    const mouse = findAllPieces(state.board, opponent(state.currentPlayer))
+      .find(({ piece, pos }) => piece.type === 'M' && pieceKey(piece, pos) === state.blueCheeseMouseKey);
+    if (mouse) pieces.push(mouse);
+  }
+  return pieces;
+}
+
 /** 检查玩家是否没有任何合法走法 */
 export function hasNoLegalMoves(state: GameState, player: Player): boolean {
-  const pieces = findAllPieces(state.board, player);
-  for (const { pos } of pieces) {
-    const moves = getLegalMoves(state, pos);
-    if (moves.length > 0) return false;
+  const turn = player === state.currentPlayer ? state : { ...state, currentPlayer: player };
+  // 终局判定通常试一枚棋子就能返回。避免提前分配全军及所有坐标；
+  // 蓝奶酪临时受控子仍由 getLegalMoves 检查身份、归属和恐惧。
+  for (let row = 0; row < BOARD_SIZE; row++) {
+    for (let col = 0; col < BOARD_SIZE; col++) {
+      const p = turn.board[row][col];
+      if (!p || typeof p === 'string' || (p.owner !== player &&
+          !(p.type === 'M' && turn.blueCheeseControl === player && turn.blueCheeseMouseKey))) continue;
+      if (getLegalMoves(turn, { row, col }, 'first').length) return false;
+    }
   }
   return true;
 }
@@ -297,16 +378,15 @@ export function isStalemate(state: GameState, player: Player): boolean {
  */
 export function finalizeMove(newState: GameState, oldState: GameState): GameState {
   // 猫娘依赖鸵鸟：任何路径（吃子/毒/英语/巨鲸/部署/升变/编辑）结算完都以此为准
-  syncCatgirls(newState);
+  newState.hasOstrich = { ...newState.hasOstrich };
+  const alive = syncCriticals(newState);
   prunePoisonKeys(newState);
   // 吃王即赢（含巨鲸清除吃掉王）：谁先让对方无关键子（K/G），谁直接赢
-  const whiteCriticals = findCriticalPieces(newState.board, 'white');
-  const blackCriticals = findCriticalPieces(newState.board, 'black');
-  if (whiteCriticals.length === 0 && blackCriticals.length === 0) {
+  if (!alive.white && !alive.black) {
     newState.phase = 'draw';
-  } else if (whiteCriticals.length === 0) {
+  } else if (!alive.white) {
     newState.phase = 'black_wins';
-  } else if (blackCriticals.length === 0) {
+  } else if (!alive.black) {
     newState.phase = 'white_wins';
   }
   if (newState.phase !== 'playing') {
@@ -317,13 +397,11 @@ export function finalizeMove(newState: GameState, oldState: GameState): GameStat
     return newState;
   }
   const nextPlayer = newState.currentPlayer;
-  if (newState.decryptionActive && hasNoLegalMoves(newState, nextPlayer)) {
-    // 破译流程中任一行动方无法完成其行动 → 按规则文字“若无法满足则逼和”
-    newState.phase = 'draw';
-  } else if (isCheckmate(newState, nextPlayer)) {
-    newState.phase = nextPlayer === 'white' ? 'black_wins' : 'white_wins';
-  } else if (isStalemate(newState, nextPlayer)) {
-    newState.phase = 'draw';
+  // 只查一次是否有合法应手。破译期间无法行动一律逼和。
+  if (hasNoLegalMoves(newState, nextPlayer)) {
+    newState.phase = !newState.decryptionActive && isCheck(newState.board, nextPlayer, newState.poison)
+      ? (nextPlayer === 'white' ? 'black_wins' : 'white_wins')
+      : 'draw';
   }
 
   // 三次重复局面检测
@@ -354,16 +432,79 @@ export function finalizeMove(newState: GameState, oldState: GameState): GameStat
 // 执行走法
 // ============================================================
 
-export function executeMove(state: GameState, move: Move): GameState {
+// 只有消耗一次行动的操作走这里。天线免费推子和棋盘编辑只结算棋面，
+// 不得重复换边、递减恐惧、发放加时或推进破译。
+function finishAction(newState: GameState, state: GameState, skill = false): GameState {
+  const { currentPlayer } = state;
+  // ---- 切换回合 & 破译步骤推进 ----
+  // 玩家操作顺序：1 破译 → 2 对手 → 4 对手 → 3 破译者；判定口径视作 1→2→3→4。
+  // 破译发动后交给对手；对手连续完成第二、第四行动后，才交给破译者执行第三行动。
+  if (newState.decryptionActive) {
+    if (newState.decryptionStep === 1) {
+      newState.decryptionStep = 2;
+      newState.currentPlayer = opponent(currentPlayer);
+    } else if (newState.decryptionStep === 2) {
+      newState.decryptionStep = 4;
+      // 保持 currentPlayer 不变：对手继续做第四行动
+    } else if (newState.decryptionStep === 4) {
+      newState.decryptionStep = 3;
+      newState.currentPlayer = opponent(currentPlayer);
+    } else {
+      // 破译者的第三行动完成，破译结束，恢复正常轮转
+      newState.decryptionActive = false;
+      newState.decryptionStep = 0;
+      newState.currentPlayer = opponent(currentPlayer);
+    }
+  } else {
+    newState.currentPlayer = opponent(currentPlayer);
+  }
+  newState.moveCount++;
+
+  // ---- 蓝奶酪控制过期（即使破译令同一方连续行动也只生效一次） ----
+  if (newState.blueCheeseControl === opponent(newState.currentPlayer) ||
+      (state.blueCheeseControl === currentPlayer && newState.blueCheeseControl === currentPlayer)) {
+    newState.blueCheeseControl = null;
+    newState.blueCheeseMouseKey = null;
+  }
+
+  // ---- 恐惧计时器 ----
+  const newFears: Record<string, number> = {};
+  for (const [k, v] of Object.entries(newState.fears)) {
+    if (v > 1) newFears[k] = v - 1;
+  }
+  newState.fears = newFears;
+
+  const result = finalizeMove(newState, state);
+  // 普通走子已经过 getLegalMoves，原地施法则必须按施法后的真实棋面应将。
+  if (skill && isCheck(result.board, currentPlayer, result.poison)) return state;
+  return result;
+}
+
+export function executeMove(state: GameState, move: Move, mode: 'play' | 'search' = 'play'): GameState {
+  if (state.phase !== 'playing') return state;
+  const record = mode === 'play';
+  if (move.throwAfterJump) {
+    const { throwAfterJump, ...jump } = move;
+    const antenna = getPiece(state.board, jump.from);
+    if (antenna?.type !== 'A' || antenna.owner !== state.currentPlayer ||
+        !isAntennaJump(jump.from, jump.to) || jump.isDecryption || jump.promoteTo ||
+        !getLegalMoves(state, jump.from).some(({ to }) => to.row === jump.to.row && to.col === jump.to.col)) return state;
+    const after = executeMove(state, jump, mode);
+    if (after === state) return state;
+    // Reject the whole plan if landing removed the antenna, ended the game or
+    // changed its powers. Neither an invalid push nor a stale reply costs a turn.
+    const pushed = executeAntennaPush(after, jump.to, throwAfterJump.from, throwAfterJump.to, mode);
+    return pushed ?? state;
+  }
   const { board, currentPlayer } = state;
   const { from, to } = move;
 
   let newState: GameState = {
     ...state,
-    board: cloneBoard(board),
+    board: record ? cloneBoard(board) : board.map(row => row.slice()),
     poison: { ...state.poison },
     fears: { ...state.fears },
-    history: [...state.history],
+    history: record ? [...state.history] : [],
   };
 
   const player = currentPlayer;
@@ -374,19 +515,18 @@ export function executeMove(state: GameState, move: Move): GameState {
   // decryptionStep 1→2→3 的状态机将永远无法启动（按钮还在、状态还在推进代码里，
   // 但执行不到）。破译不依赖 piece/key，所以提前返回是安全的。
   if (move.isDecryption) {
+    if (state.decryptionActive || !canDecrypt(board, currentPlayer, state.poison)) return state;
     newState.decryptionActive = true;
-    // 破译本身是步骤 1；发动后立即交给对手做步骤 2，后续由末尾状态机继续。
-    newState.decryptionStep = 2;
-    newState.currentPlayer = opponent(currentPlayer);
-    newState.moveCount++;
+    // 本步占用行动 1，统一由 finishAction 切到 2。
+    newState.decryptionStep = 1;
     newState.clock = { ...state.clock };
     newState.clockAccelStep = { ...state.clockAccelStep };
     newState.clockPoolMs = state.clockPoolMs;
     newState.clockPerMoveMs = state.clockPerMoveMs;
     newState.clockBountyCells = { ...state.clockBountyCells };
-    newState.history.push(snapshotHistoryEntry(state, move));
+    if (record) newState.history.push(snapshotHistoryEntry(state, move));
     // 破译也要过终局判定（重复局面/将死），与女巫/变身分支一致
-    return finalizeMove(newState, state);
+    return finishAction(newState, state, true);
   }
 
   const piece = getPiece(board, from);
@@ -394,8 +534,19 @@ export function executeMove(state: GameState, move: Move): GameState {
 
   const key = pieceKey(piece, from);
 
+  // 棋谱、AI、手动点击共用相同的技能限制，不能由错误的标记退化成普通走子。
+  if ((move.isQueenToOstrich && piece.type !== 'Q') ||
+      (move.isOstrichToQueen && piece.type !== 'O') ||
+      (move.isSpacemanToStarship && (piece.type !== 'U' || !canSynthesizeStarship(board, player))) ||
+      (move.isStarshipDeploy && (piece.type !== 'S' || !move.starshipDeployType))) return state;
+  if ((move.isQueenToOstrich || move.isOstrichToQueen || move.isSpacemanToStarship || move.isStarshipDeploy) &&
+      (piece.owner !== player || (!move.isStarshipDeploy && !posEq(from, to)))) return state;
+
   // ---- 女巫技能 ----
-  if ((piece.type === 'W' || piece.type === 'IW') && move.isWitchSkill) {
+  if (move.isWitchSkill) {
+    if ((piece.type !== 'W' && piece.type !== 'IW') || piece.owner !== player || !posEq(from, to)) return state;
+    if (move.isWitchSkill !== 'self_destruct' &&
+        (!move.witchSkillTarget || chebyshev(from, move.witchSkillTarget) !== 1)) return state;
     // 保存献祭次数用于历史
     newState.sacrificeCount = { ...state.sacrificeCount };
 
@@ -430,21 +581,20 @@ export function executeMove(state: GameState, move: Move): GameState {
       const target = move.witchSkillTarget;
       if (!isEmpty(newState.board, target) || isInWhaleZone(newState.board, target)) return state;
       const cheeseType = move.cheeseType || 'CY';
+      if (!CHEESE_TYPES.includes(cheeseType)) return state;
       // 橙/黑/变形奶酪都消耗一次献祭；次数不足时引擎也必须拒绝，不能只靠 UI。
       if ((cheeseType === 'CO' || cheeseType === 'CK' || cheeseType === 'CM') && (state.sacrificeCount[player] || 0) <= 0) return state;
       newState.board[target.row][target.col] = cheeseType;
       if (cheeseType === 'CO' || cheeseType === 'CK' || cheeseType === 'CM') {
         newState.sacrificeCount[player] = (state.sacrificeCount[player] || 0) - 1;
       }
-    }
+    } else return state;
     // 女巫技能不移动位置，结束当前回合
-    newState.currentPlayer = opponent(currentPlayer);
-    newState.moveCount++;
 
     // 记录历史
-    newState.history.push(snapshotHistoryEntry(state, move));
+    if (record) newState.history.push(snapshotHistoryEntry(state, move));
     // 检测终局
-    return finalizeMove(newState, state);
+    return finishAction(newState, state, true);
   }
 
   // ---- 后变鸵鸟 ----
@@ -452,22 +602,18 @@ export function executeMove(state: GameState, move: Move): GameState {
     newState.board[from.row][from.col] = { type: 'O', owner: player };
     // Q->O 变身保留毒（免疫子也可带毒）
     migratePoisonOnTypeChange(newState.poison, player, from, 'Q', 'O');
-    newState.currentPlayer = opponent(currentPlayer);
-    newState.moveCount++;
-    newState.history.push(snapshotHistoryEntry(state, move));
+    if (record) newState.history.push(snapshotHistoryEntry(state, move));
     // 猫娘规则（王→猫娘）由 finalizeMove 的 syncCatgirls 统一结算
-    return finalizeMove(newState, state);
+    return finishAction(newState, state, true);
   }
 
   // ---- 鸵鸟变回后 ----
   if (move.isOstrichToQueen && piece.type === 'O') {
     newState.board[from.row][from.col] = { type: 'Q', owner: player };
     migratePoisonOnTypeChange(newState.poison, player, from, 'O', 'Q');
-    newState.currentPlayer = opponent(currentPlayer);
-    newState.moveCount++;
     // 猫娘同步变回王由 finalizeMove 的 syncCatgirls 统一结算（保留毒）
-    newState.history.push(snapshotHistoryEntry(state, move));
-    return finalizeMove(newState, state);
+    if (record) newState.history.push(snapshotHistoryEntry(state, move));
+    return finishAction(newState, state, true);
   }
 
   // ---- 星舰部署（不移动星舰，在 9×9 内生成非关键棋子） ----
@@ -476,26 +622,30 @@ export function executeMove(state: GameState, move: Move): GameState {
     const inRange = Math.abs(to.row - from.row) <= 4 && Math.abs(to.col - from.col) <= 4;
     if (forbidden.includes(move.starshipDeployType) || !inRange) return state;
     if (!placeGeneratedPiece(newState.board, to, { type: move.starshipDeployType, owner: player })) return state;
-    newState.currentPlayer = opponent(currentPlayer);
-    newState.moveCount++;
-    newState.history.push(snapshotHistoryEntry(state, move));
-    return finalizeMove(newState, state);
+    if (record) newState.history.push(snapshotHistoryEntry(state, move));
+    return finishAction(newState, state, true);
   }
 
   // ---- 太空人合成星舰（保留毒：免疫子也可带毒） ----
   if (move.isSpacemanToStarship && piece.type === 'U') {
     newState.board[from.row][from.col] = { type: 'S', owner: player };
     migratePoisonOnTypeChange(newState.poison, player, from, 'U', 'S');
-    newState.currentPlayer = opponent(currentPlayer);
-    newState.moveCount++;
-    newState.history.push(snapshotHistoryEntry(state, move));
-    return finalizeMove(newState, state);
+    if (record) newState.history.push(snapshotHistoryEntry(state, move));
+    return finishAction(newState, state, true);
   }
 
   // ---- 升变检查（检查目标位置是否在底线） ----
   const needsPromotion =
     (pawnMustPromote(piece, to) || elephantMustPromote(piece, to) ||
      skeletonMustPromote(piece, to) || antiSkeletonMustPromote(piece, to));
+
+  if (move.promoteTo) {
+    const allowed = pawnMustPromote(piece, to) ? PAWN_PROMOTIONS.includes(move.promoteTo)
+      : elephantMustPromote(piece, to) ? ELEPHANT_PROMOTIONS.includes(move.promoteTo)
+      : skeletonMustPromote(piece, to) ? move.promoteTo === 'IW'
+      : antiSkeletonMustPromote(piece, to) && move.promoteTo === 'W';
+    if (!allowed) return state;
+  }
 
   // ---- 保存旧位置的中毒次数（移动后转移） ----
   const oldPoisonCount = newState.poison[key] || 0;
@@ -661,73 +811,17 @@ export function executeMove(state: GameState, move: Move): GameState {
     }
   }
 
-  // ---- 英语的特殊能力（仅 * 棋子进入敌方十字1-2格被移除，中毒≥4 失去技能） ----
-  if (finalPiece && ENGLISH_VULNERABLE.includes(finalPiece.type)) {
-    englishLoop: for (let row = 0; row < BOARD_SIZE; row++) {
-      for (let col = 0; col < BOARD_SIZE; col++) {
-        const ep = getPiece(newState.board, { row, col });
-        if (ep && ep.owner !== player && ep.type === 'L') {
-          // 检查英语是否因中毒失去技能
-          const lKey = pieceKey(ep, { row, col });
-          const lPoison = (newState.poison[lKey] || 0);
-          if (lPoison >= 4) continue; // 失去技能，跳过
-          // 检查 to 是否在英语的范围内
-          const dr = Math.abs(to.row - row);
-          const dc = Math.abs(to.col - col);
-          if ((dr <= 2 && dc === 0) || (dc <= 2 && dr === 0)) {
-            // 在英语的上下左右1-2格范围
-            // 移除该棋子（被英语捕捉）
-            newState.board[to.row][to.col] = null;
-            break englishLoop;
-          }
-        }
-      }
-    }
+  if (finalPiece && ENGLISH_VULNERABLE.includes(finalPiece.type) &&
+      capturedByEnglish(newState.board, player, to, newState.poison)) {
+    newState.board[to.row][to.col] = null;
   }
 
   // ---- 记录历史 ----
-  newState.history.push(snapshotHistoryEntry(state, move, {
+  if (record) newState.history.push(snapshotHistoryEntry(state, move, {
     captured: captured && typeof captured === 'object' ? { ...(captured as Piece) } : undefined,
   }));
 
-  // ---- 切换回合 & 破译步骤推进 ----
-  // 玩家操作顺序：1 破译 → 2 对手 → 4 对手 → 3 破译者；判定口径视作 1→2→3→4。
-  // 破译发动后交给对手；对手连续完成第二、第四行动后，才交给破译者执行第三行动。
-  if (newState.decryptionActive) {
-    if (newState.decryptionStep === 1) {
-      newState.decryptionStep = 2;
-      newState.currentPlayer = opponent(currentPlayer);
-    } else if (newState.decryptionStep === 2) {
-      newState.decryptionStep = 4;
-      // 保持 currentPlayer 不变：对手继续做第四行动
-    } else if (newState.decryptionStep === 4) {
-      newState.decryptionStep = 3;
-      newState.currentPlayer = opponent(currentPlayer);
-    } else {
-      // 破译者的第三行动完成，破译结束，恢复正常轮转
-      newState.decryptionActive = false;
-      newState.decryptionStep = 0;
-      newState.currentPlayer = opponent(currentPlayer);
-    }
-  } else {
-    newState.currentPlayer = opponent(currentPlayer);
-  }
-  newState.moveCount++;
-
-  // ---- 蓝奶酪控制过期 ----
-  if (newState.blueCheeseControl === opponent(newState.currentPlayer)) {
-    newState.blueCheeseControl = null;
-    newState.blueCheeseMouseKey = null;
-  }
-
-  // ---- 恐惧计时器 ----
-  const newFears: Record<string, number> = {};
-  for (const [k, v] of Object.entries(newState.fears)) {
-    if (v > 1) newFears[k] = v - 1;
-  }
-  newState.fears = newFears;
-
-  return finalizeMove(newState, state);
+  return finishAction(newState, state);
 }
 
 // ============================================================
@@ -745,7 +839,15 @@ export function executeAntennaPush(
   antenna: Position,
   from: Position,
   to: Position,
+  mode: 'play' | 'search' = 'play',
 ): GameState | null {
+  if (state.phase !== 'playing') return null;
+  if (mode === 'play') {
+    const last = state.history.at(-1);
+    if (!last || last.move.isAntennaPush || last.move.isEdit ||
+        last.move.to.row !== antenna.row || last.move.to.col !== antenna.col ||
+        !isAntennaJump(last.move.from, antenna) || getPiece(last.boardBefore, last.move.from)?.type !== 'A') return null;
+  }
   const piece = getPiece(state.board, from);
   if (!piece) return null;
   const legal = getAntennaPushTargets(state.board, antenna, state.poison)
@@ -768,13 +870,21 @@ export function executeAntennaPush(
     newState.poison[newKey] = (newState.poison[newKey] || 0) + newState.poison[oldKey];
     delete newState.poison[oldKey];
   }
+  if (oldKey in newState.fears) {
+    newState.fears[newKey] = newState.fears[oldKey];
+    delete newState.fears[oldKey];
+  }
   if (newState.blueCheeseMouseKey !== null && newState.blueCheeseMouseKey === oldKey) {
     newState.blueCheeseMouseKey = newKey;
   }
 
-  const move: Move = { from, to, isAntennaPush: true, antennaPos: antenna };
-  newState.history.push(snapshotHistoryEntry(state, move));
-  return finalizeMove(newState, state);
+  if (mode === 'play') {
+    const move: Move = { from, to, isAntennaPush: true, antennaPos: antenna };
+    newState.history.push(snapshotHistoryEntry(state, move));
+  }
+  const result = finalizeMove(newState, state);
+  const owner = getPiece(state.board, antenna)!.owner;
+  return isCheck(result.board, owner, result.poison) ? null : result;
 }
 
 // ============================================================

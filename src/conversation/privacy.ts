@@ -5,10 +5,31 @@ import type { AiConfig, AiConfigExport } from './types.ts';
  * any of these substrings (case-insensitive), so custom headers like
  * `X-API-Key`, `X-Auth-Token` or `App-Secret` are removed too.
  */
-const SECRET_HEADER_PATTERN = /(key|token|secret|authorization|password)/i;
+const SECRET_HEADER_PATTERN = /(key|token|secret|auth|password|credential|cookie|signature)/i;
 
 function isSecretHeaderName(name: string): boolean {
   return SECRET_HEADER_PATTERN.test(name);
+}
+
+// Embeddings reuse the chat credentials, so both destinations must match.
+export function sameModelEndpoint(a: AiConfig, b: AiConfig): boolean {
+  return a.provider === b.provider && a.baseUrl === b.baseUrl && a.embeddingBaseUrl === b.embeddingBaseUrl;
+}
+
+export function hasModelCredentials(config: AiConfig): boolean {
+  return Boolean(config.apiKey) || Object.keys(config.headers).some(isSecretHeaderName);
+}
+
+/** Only credentials already held for this destination may survive a restore. */
+export function withLocalCredentials(next: AiConfig, current: AiConfig): AiConfig {
+  const same = sameModelEndpoint(next, current);
+  const headers = filterHeaders(next.headers);
+  if (same) {
+    for (const [name, value] of Object.entries(current.headers)) {
+      if (isSecretHeaderName(name)) headers[name] = value;
+    }
+  }
+  return { ...next, apiKey: same ? current.apiKey : undefined, headers };
 }
 
 export function maskSecret(secret?: string): string {
@@ -42,7 +63,7 @@ export function exportSafeAiConfig(config: AiConfig): AiConfigExport {
 export function sanitizeImportedConfig(value: unknown, current: AiConfig): AiConfig {
   if (!value || typeof value !== 'object') throw new Error('配置文件格式无效。');
   const candidate = value as Partial<AiConfig>;
-  return {
+  return withLocalCredentials({
     ...current,
     enabled: typeof candidate.enabled === 'boolean' ? candidate.enabled : current.enabled,
     provider: candidate.provider === 'local' || candidate.provider === 'browser' ? candidate.provider : 'openai-compatible',
@@ -56,13 +77,13 @@ export function sanitizeImportedConfig(value: unknown, current: AiConfig): AiCon
     timeoutMs: typeof candidate.timeoutMs === 'number' ? Math.max(1000, Math.round(candidate.timeoutMs)) : current.timeoutMs,
     retry: typeof candidate.retry === 'number' ? Math.min(3, Math.max(0, Math.round(candidate.retry))) : current.retry,
     headers: typeof candidate.headers === 'object' && candidate.headers !== null
-      ? filterHeaders(candidate.headers as Record<string, unknown>)
+      ? candidate.headers
       : current.headers,
     semanticSearch: typeof candidate.semanticSearch === 'boolean' ? candidate.semanticSearch : current.semanticSearch,
     embeddingModel: typeof candidate.embeddingModel === 'string' ? candidate.embeddingModel : current.embeddingModel,
     embeddingBaseUrl: typeof candidate.embeddingBaseUrl === 'string' ? candidate.embeddingBaseUrl : current.embeddingBaseUrl,
     updatedAt: new Date().toISOString(),
-  };
+  }, current);
 }
 
 function filterHeaders(headers: Record<string, unknown>): Record<string, string> {

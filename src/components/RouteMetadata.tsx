@@ -264,6 +264,13 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
     );
   }
 
+  if (canonicalPath === '/characters/extra-zero' || canonicalPath === '/characters/extra:zero') {
+    return page('零（补充档案）', '零：补充角色档案。', '/characters/extra-zero');
+  }
+  if (canonicalPath === '/characters/zero') {
+    return page('零（主档案）', '《心界》中的 AI，零的主角色档案。', canonicalPath);
+  }
+
   if (canonicalPath.startsWith('/characters/')) {
     const id = canonicalPath.slice('/characters/'.length);
     if (isKnownCharacterFilter(id)) {
@@ -422,10 +429,10 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
     );
   }
 
-  if (canonicalPath === '/other') {
+  if (canonicalPath === '/lab') {
     return page(
-      '其他入口',
-      '从全站搜索、NCTB 认知实验室与本机数据统计，进入 Neural Connection 的其他工具空间。',
+      '实验室',
+      '数学模型、NCTB 认知实验、手写识别、词频与观察档案。',
       canonicalPath,
     );
   }

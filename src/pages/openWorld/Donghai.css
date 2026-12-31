@@ -1,0 +1,75 @@
+.dh { position:absolute; inset:0; z-index:110; overflow:hidden; color:#fff8e8; font-size:14px; user-select:none; touch-action:none; --rim:rgba(245,236,201,.2); --bg:rgba(16,35,38,.87); --accent:#ffda93; --edge:clamp(14px,2.3vw,32px) }
+.dh-drag { position:absolute; inset:0; touch-action:none; cursor:grab; background:linear-gradient(to bottom,#15212424,transparent 17%, transparent 80%,#15252a38) }
+.dh-drag:active { cursor:grabbing }
+.dh svg { width:18px; height:18px; flex-shrink:0 }
+.dh button { display:flex; gap:8px; justify-content:center; align-items:center; min-height:37px; padding:0 10px; border:0; border-radius:8px; background:none; color:inherit; font-size:13px; cursor:pointer; font-family:inherit; white-space:nowrap; font-weight:550 }
+.dh button:hover,.dh button:focus-visible { background:rgba(235,247,237,.14); outline:1px solid #bdd6c0 }
+.dh button[aria-pressed=true],.dh button.dh-act { color:#263128; background:var(--accent) }
+.dh small { font-size:10px; letter-spacing:1.9px; display:block; color:var(--accent); font-weight:600 }
+.dh kbd { border:1px solid currentColor; padding:0 4px; line-height:17px; font-size:10px; opacity:.75; border-radius:4px }
+.dh-panel { position:absolute; display:flex; align-items:center; padding:5px; border:1px solid var(--rim); background:var(--bg); border-radius:13px; box-shadow:0 8px 32px #0c211f24; backdrop-filter:blur(13px) }
+.dh-place { left:var(--edge); top:var(--edge); padding:7px }
+.dh-place button:first-child { margin-right:4px }
+.dh-place .dh-name { text-align:left; padding:3px 6px 3px 13px; gap:20px; border-left:1px solid var(--rim); border-radius:0 }
+.dh-name strong { display:block; font-size:17px; line-height:24px; letter-spacing:1.5px; margin-top:1px }
+.dh-weather { top:var(--edge); right:var(--edge); gap:4px }
+.dh-weather input { accent-color:var(--accent); width:clamp(60px,9vw,142px); cursor:pointer; margin:0 8px 0 0 }
+.dh-weather button:first-child { font-feature-settings:"tnum"; min-width:73px }
+.dh-choices { bottom:var(--edge); left:var(--edge) }
+.dh-reticle { position:absolute; left:50%; top:50%; width:5px; height:5px; background:#fff7e4bb; border-radius:50%; box-shadow:0 0 4px #08192e; transform:translate(-50%,-50%); pointer-events:none }
+.dh-focus { bottom:var(--edge); left:50%; transform:translateX(-50%); gap:5px; flex-direction:column; padding:11px 10px 8px }
+.dh-focus strong { font-weight:600; font-size:15px; letter-spacing:.8px; margin:0 8px }
+.dh-focus>div { display:flex; gap:6px; flex-wrap:wrap; justify-content:center }
+.dh-tip,.dh-note { position:absolute; bottom:calc(var(--edge) + 9px); right:var(--edge); padding:7px 13px; border-radius:8px; background:#152e34ad; font-size:12px; color:#fff5db }
+.dh-note { bottom:calc(var(--edge) + 104px); right:50%; transform:translateX(50%); font-size:14px }
+.dh-wait { position:absolute; inset:0; background:radial-gradient(ellipse at 37% 9%,#315b60,#172b35 57%,#0a1b24); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:18px }
+.dh-wait strong { font-size:32px; font-weight:600; letter-spacing:5px }
+.dh-wait i { display:block; width:150px; height:2px; background:linear-gradient(to right,transparent,var(--accent),transparent); background-size:200% 100%; animation:dhload 1.25s ease-in-out infinite alternate }
+@keyframes dhload { from{background-position:0} to{background-position:100%} }
+.dh-shade { position:absolute; inset:0; background:linear-gradient(90deg,#00141e99,#00141e23); display:flex; padding:var(--edge) }
+.dh-guide { width:min(400px,100%); display:flex; flex-direction:column; padding:24px; border:1px solid var(--rim); background:#102729f7; border-radius:18px; box-shadow:0 15px 50px #00152170; touch-action:pan-y; overflow:auto; overscroll-behavior:contain }
+.dh-guide header,.dh-guide section { display:flex; justify-content:space-between; align-items:center; flex-shrink:0 }
+.dh-guide h2 { font-size:25px; font-weight:550; line-height:1.4; letter-spacing:1px; margin:4px 0 }
+.dh-guide p { color:#c0d0c8; font-size:13px; line-height:1.7; margin:7px 0 16px }
+.dh-guide nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px }
+.dh-guide nav button { border:1px solid var(--rim); padding:0 11px; min-height:33px }
+.dh-guide section { border-top:1px solid var(--rim); padding:17px 0 10px; font-size:16px; letter-spacing:1.2px }
+.dh-list { overflow:auto; overscroll-behavior:contain; min-height:132px; padding:2px; scrollbar-color:#79988d transparent; scrollbar-width:thin }
+.dh-list button { gap:12px; width:100%; padding:12px 9px; white-space:normal; text-align:left }
+.dh-list svg { color:#a5c7b9; width:16px }
+.dh-list span { flex:1 }
+.dh-stick { display:none; touch-action:none }
+.ow-title-copy > .ow-button[aria-pressed],.ow-title-copy > .ow-button.ow-donghai-link { display:inline-flex; align-items:center; justify-content:center; vertical-align:top; margin-top:12px; height:38px; pointer-events:auto }
+.ow-title-copy .ow-button.ow-donghai-link { width:fit-content; margin-left:10px; min-height:36px; padding:6px 14px; font-size:13px; color:#ffe4ae; background:#40392f91; border:1px solid #cca872a1 }
+.ow-title-copy .ow-button.ow-donghai-link:hover { background:#6a543b; color:#fff5dd }
+.dh,.dh button,.dh input,.dh-drag { pointer-events:auto }
+.ow-hud-top-left .ow-donghai-link { pointer-events:auto; margin:8px 0 0; border-radius:9px; min-height:37px; padding:6px 13px; align-self:flex-start; color:#ffdc9e; border:1px solid #d1ab684f; background:#13242eed }
+@media (pointer:coarse),(max-width:800px) {
+ .dh-stick { display:block; position:absolute; left:22px; bottom:calc(var(--edge) + 66px); width:91px; height:91px; border:1px solid #ffefd077; border-radius:50%; background:#11242e44 }
+ .dh-stick i { display:block; width:34px; height:34px; border-radius:50%; position:absolute; top:50%; left:50%; background:#fff4d899; transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) }
+ .dh-tip,.dh kbd { display:none }
+ .dh-focus { left:auto; right:var(--edge); transform:none; min-width:0; max-width:54%; padding:7px }
+ .dh-focus strong { font-size:13px; text-align:center }
+ .dh-focus button { padding:0 7px }
+ .dh-choices button { padding:0 7px; font-size:12px }
+ .dh-weather input { width:68px }
+}
+@media (max-width:590px) {
+ .dh-weather { top:calc(var(--edge) + 69px); left:var(--edge); right:auto; padding:3px }
+ .dh-name strong { font-size:15px }
+ .dh-place { padding:4px }
+ .dh button { min-height:33px }
+ .dh-focus { bottom:calc(var(--edge) + 57px); max-width:58% }
+ .dh-focus svg { display:none }
+ .dh-guide { padding:17px }
+ .dh-note { bottom:157px; width:max-content; max-width:87%; text-align:center }
+ .ow-title-copy > .ow-button[aria-pressed],.ow-title-copy > .ow-button.ow-donghai-link { font-size:12px; padding:5px 9px; margin-top:9px }
+ .ow-title-copy .ow-button.ow-donghai-link { margin-left:6px }
+}
+@media (max-width:340px) { .ow-title-copy > .ow-button.ow-donghai-link { display:flex; margin-left:0 } }
+@media (max-height:500px) { .dh-stick { width:70px; height:70px } .dh-guide p { display:none } .dh-guide { padding:13px } .dh-guide nav { margin:5px 0 } }
+
+/* A passive offline status must not cover/consume world controls or the guide list. */
+body:has(.dh[data-district]) .site-network-notice { position:fixed; top:calc(clamp(14px,2.3vw,32px) + 61px); right:clamp(14px,2.3vw,32px); bottom:auto; left:auto; max-width:min(280px,calc(100vw - 28px)); gap:8px; padding:8px 10px; pointer-events:none; }
+body:has(.dh[data-district]) .site-network-notice p { font-size:11px; line-height:1.35; }
+@media(max-width:590px) { body:has(.dh[data-district]) .site-network-notice { top:calc(clamp(14px,2.3vw,32px) + 122px); } }

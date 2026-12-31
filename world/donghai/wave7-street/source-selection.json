@@ -1,0 +1,1040 @@
+{
+  "scope": "Only the exact forty original 4600 street source entries, not any new city or website IA draft. Candidate classification, do not make unrelated scenery or claim duplicates as separate. Prior original native 776.",
+  "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+  "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+  "rows": [
+    {
+      "entry": {
+        "id": "wg2a-0001",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 路面",
+        "name": "老城区柏油路面",
+        "scene": "东海市幸福巷通往滨海路的临街街段，两侧为居民楼与底层小店。",
+        "interaction": "无交互（行走/碰撞用路面碰撞体）；选中可查看说明。",
+        "source": "既有设定（《大人国的小女孩》第八章奔跑、第十二章凌晨街道；柏油/巷弄环境）；候选：裂纹与修补块的具体分布。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "深灰黑色沥青路面，宽约 6~7 m，可容两车错车；表面有细颗粒骨料感、深浅不一的修补方块、发丝状裂纹，局部嵌有旧路面的补丁色差；雨季面层湿润带轻微镜面反光，干燥时呈哑光灰黑。",
+        "purpose": "奠定老城区熟悉、平实、可落脚的日常基调；粗糙磨损感呼应小说中\"水泥/柏油路被脚步踩透\"的生活气息。",
+        "implementation": "沥青粗糙度贴图 + 拼接修补块；雨天法线微反光；保留一条可识别的主行走方向；不做完整写实车道，只做玩家可达街段。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0002",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 人行道",
+        "name": "水泥方砖人行道",
+        "scene": "临街建筑外墙与车行道之间，宽约 2.5 m。",
+        "interaction": "查看；边缘台阶处可坐。",
+        "source": "既有设定（小说楼道/水泥地面环境）；候选：砖缝苔藓与局部翘起细节。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "30×30 cm 浅灰水泥方砖，错缝铺砌；部分砖角翘起、缝隙嵌沙与细草，潮湿缝隙带深绿苔藓色；砖面有长年踩踏的哑光磨损与少量污渍圈。",
+        "purpose": "提供贴近居民生活的步行层，缝隙杂草与旧砖传递\"有人长期使用\"的年代感。",
+        "implementation": "地砖可复用模块，翘起砖单独建模并错位抬高；缝内草/苔藓用贴片或细片模型；脚步声音区按地砖材质切换。",
+        "blueprint": "bench",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0003",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 路面",
+        "name": "圆形铸铁井盖",
+        "scene": "车行道偏中线及路口，间距数十米一处。",
+        "interaction": "查看；踩过无动作（可配轻微金属闷响）。",
+        "source": "候选（现代城市常规市政构件；东海市既有城市背景下的合理补充）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "直径约 70 cm 圆形铸铁盖，表面压纹防滑纹与圆形加强筋，铸有编号/字样（候选：供水、排水缩写）；盖面暗红褐锈迹与少量油污，边缘与路面接缝高低差约 1~2 cm。",
+        "purpose": "路面基础设施细节，强化城市可落地、可通行的真实感；可作为场景比例尺参照物。",
+        "implementation": "铸铁材质（高粗糙度、暗金属反射）；锈迹按斑块贴图；井盖与路面留细缝；数量按街段布置，避免均匀等距。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0005",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 行道树",
+        "name": "夏季梧桐行道树",
+        "scene": "人行道树池内，株距约 6~8 m。",
+        "interaction": "查看；冠下形成可遮荫区域。",
+        "source": "既有设定（小说滨海公园梧桐、槐树段落）；候选：树池尺寸与果球细节。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "成年梧桐，高约 8~10 m，树干直径 25~35 cm；树皮灰绿斑驳剥落；夏季树冠浓密阔叶，掌状叶；树池为方形水泥框，内填松土，落少量枯叶与梧桐果球。",
+        "purpose": "街景竖向层次与季节感来源；树荫提供自然停留点，呼应小说中梧桐树下的等待与对话。",
+        "implementation": "树干与冠部分层建模；树叶用可开关的叶片实例；树池单独模块；夏季叶片密度高，预留季节换叶参数（本批只做夏季）。",
+        "blueprint": "canopy",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0006",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 行道树",
+        "name": "槐花与地面落瓣",
+        "scene": "梧桐/槐树冠下人行道与街角树池。",
+        "interaction": "查看；可拾取一片落瓣（轻量拾取物，无背包逻辑可仅做动画）。",
+        "source": "既有设定（小说槐花段落）；候选：落瓣散落范围与拾取行为。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "白色细碎槐花成串挂于枝头，落地成稀疏白瓣散落，瓣长约 1 cm；偶有风吹动落瓣缓慢飘落；花期与小说槐花段落一致。",
+        "purpose": "用气味联想与轻量飘落物增强季节和温柔氛围，对应小说中\"槐花落在掌心被捂蔫\"的细腻情绪。",
+        "implementation": "落瓣用小面片实例 + 微风粒子；枝头花串做挂饰模型；拾取后该瓣隐藏，其余保留。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0010",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 环卫",
+        "name": "双色分类垃圾桶",
+        "scene": "路口转角、便利店/包子铺门前。",
+        "interaction": "查看；可开盖（开合动画），内桶为暗部。",
+        "source": "候选（城市环卫常规件）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "塑料桶约 0.5×0.4×0.9 m，绿/灰两色带脚踏开盖；桶身有污渍圈、小广告残贴，桶边偶有洒落包装袋；盖沿磨损发白。",
+        "purpose": "垃圾分类是东亚城市日常细节；桶旁洒落物增加生活化的\"轻微杂乱\"真实感。",
+        "implementation": "桶体模块，盖与桶身铰接；污渍/贴纸用贴片；内桶深色不投光；开盖配轻量塑料声。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0011",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 环卫",
+        "name": "墙角落叶积堆",
+        "scene": "墙根、台阶边、树池角背风处。",
+        "interaction": "查看。",
+        "source": "既有设定（小说街道落叶、风卷物环境）；候选：堆积分布。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "梧桐阔叶落叶堆积成浅堆，厚 2~5 cm，颜色枯黄褐杂绿；叶面卷曲、受潮边角发暗；风过时少数叶片贴地滑动，堆积主体位置固定。",
+        "purpose": "时段与天气变化的视觉痕迹；墙角积堆强化风路与街巷走向。",
+        "implementation": "落叶面片实例 + 堆积体；微风粒子只吹动表层少量叶片；雨后落叶转暗并贴地。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0012",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "水泥电线杆与架空线缆",
+        "scene": "人行道边缘，沿街间隔而立。",
+        "interaction": "查看。",
+        "source": "既有设定（小说风筝挂电线、凌晨城市架空环境）；候选：线盒与线缆具体数量。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "水泥杆高约 8 m，表面竖向纹理与水渍；上部横担固定瓷瓶与多股架空线，杆身挂小型变压器/接线盒（候选），线盒有锈斑与缠绕胶带；线缆沿街道走向斜拉，不在过街处横拉。",
+        "purpose": "老城天际线的肌理层；架空线呼应小说\"风筝挂在电线上\"的环境细节。",
+        "implementation": "杆体模块，线缆用样条曲线垂坠建模；瓷瓶与线盒做小件；线缆避免遮挡人物面部高度。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0014",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 路面",
+        "name": "磨损斑马线与停止线",
+        "scene": "路口横向过街处。",
+        "interaction": "无交互。",
+        "source": "候选（道路常规标识）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_001",
+        "appearance": "白色斑马线每条宽 0.4 m、间距 0.6 m，漆面磨花、边缘缺损，局部露出沥青底色；停止线为一条宽 0.3 m 白实线，同样褪色。",
+        "purpose": "路口空间识别；磨损漆面体现长年通行与日晒雨淋。",
+        "implementation": "标线做面层贴图/薄片；磨花用透明遮罩斑驳；雨夜标线微反光。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_001.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0051",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 标识",
+        "name": "站牌立杆与水泥基座",
+        "scene": "路口或公交站旁人行道边缘，立杆距路缘约 0.4 m。",
+        "interaction": "查看。",
+        "source": "候选（市政常规立杆基座）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "铝合金立杆底部一段 0.3×0.3×0.15 m 灰色水泥基座，基座磨圆、嵌细沙；杆身银灰，底部有锈点与旧贴胶残留；基座旁缝内长小草。",
+        "purpose": "路牌/站牌的落地节点，基座磨损与贴胶残痕呈现构件长期扎根街道的状态。",
+        "implementation": "立杆 + 基座模块；基座边角磕碰贴图；贴胶残痕为浅色贴片；与 0004 路牌、0007 候车亭共用杆体规格。",
+        "blueprint": "sign",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0052",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 行道树",
+        "name": "树池铸铁箅子",
+        "scene": "行道树根部方形树池内，覆盖树池四周。",
+        "interaction": "查看。",
+        "source": "候选（行道树常规树池设施）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "两块对拼铸铁箅子，约 1.0×1.0 m，镂空方格缝；表面深褐锈迹与泥尘，缝隙长出细草；树池中央松土略低于箅面。",
+        "purpose": "树池排水与根系覆盖细节；铸铁箅子与梧桐搭配，完善行道树竖向单元。",
+        "implementation": "箅子分两块模块，缝隙镂空；锈迹贴片；中央松土区与根系小模型。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0055",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "临街空调外机与支架",
+        "scene": "居民楼一层、二层外墙，距人行道约 3 m。",
+        "interaction": "查看。",
+        "source": "候选（临街住宅常规设施）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "灰白外机箱约 0.8×0.55×0.3 m，背后三角铁支架；外壳有晒黄与灰渍，百叶扇网积灰；排水管沿墙垂下，墙根留水渍痕；机架固定螺栓可见。",
+        "purpose": "住宅楼下街道的生活设施层；外机日晒灰渍与排水管呈现住户长期使用的痕迹。",
+        "implementation": "外机模块 + 支架；百叶扇网贴片；排水管样条曲线；墙面水渍纵向贴片；预留外机怠速声（可选）。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0056",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 路面",
+        "name": "车辙印与雨后雨渍",
+        "scene": "车行道两条轮胎轨迹及路口低洼处。",
+        "interaction": "查看。",
+        "source": "既有设定（小说雨天、雨后街道环境）；候选：车辙与渍圈分布。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "旧车辙为两条浅压痕，颜色略深于面层；雨后低洼处留薄水膜与深色渍圈，积水边缘混细沙；干后残留不规则色差块。",
+        "purpose": "天气与通行留痕；雨渍水膜反光把路面变成可观察的时段记录。",
+        "implementation": "车辙为面层色差贴片；雨渍水膜薄面片 + 湿反光；雨后/干燥两套状态参数化。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0057",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "共享单车停放点",
+        "scene": "公交站或路口侧边划定的方形停车区。",
+        "interaction": "查看；车辆不可骑行（占位背景物）。",
+        "source": "候选（现代城市常规出行设施；不对应既有正史交通设定）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "地面白线方框内零散停放 4~6 辆共享单车（候选配色：黄/蓝/灰），车把朝向不一、车座高低不齐；车轮沾泥、车架有剐蹭；框边立一块小型停放指示牌。",
+        "purpose": "现代通勤出行痕迹；参差停放与车辆磨损传递随用随停的日常节奏。",
+        "implementation": "单车模块复用；停放位方框贴图；车辆朝向/车座高度随机少量分布；品牌标识做虚化候选。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0058",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 施工",
+        "name": "铁皮施工围挡",
+        "scene": "待修路段或店铺门前，沿人行道边连续搭设。",
+        "interaction": "查看；不可翻越。",
+        "source": "候选（常规市政施工围挡）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "波纹铁皮围挡高约 1.8 m，灰蓝/灰白褪色，板面有旧广告残留与油漆补色；立柱插于水泥墩，底部压沙袋；围挡局部贴候选施工告示，转角留反光锥。",
+        "purpose": "城市修补中的封闭界面；围挡残旧广告与告示呈现街区持续小修小补的状态。",
+        "implementation": "围挡板 + 立柱模块；波纹肌理贴图；告示/反光锥小件；背面留空心占位。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0060",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 标识",
+        "name": "路口凸面反光镜",
+        "scene": "窄路口转角立杆，镜面对向来车方向。",
+        "interaction": "查看。",
+        "source": "候选（道路常规安全设施）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_002",
+        "appearance": "圆形凸面镜直径约 0.6 m，镜框黄/黑，镜面弧形映出变形街景；支架固定于墙角立杆，镜面沾灰与雨痕，镜边螺丝锈蚀。",
+        "purpose": "窄巷交会的安全设施；凸面变形映像是街角可观察的细节趣味点。",
+        "implementation": "凸面镜模块；镜面反射用环境反射贴图近似；镜框锈斑贴片；安装高度约 2.0 m。",
+        "blueprint": "sign",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_002.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0151",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 行道树",
+        "name": "行道树树洞与树瘤",
+        "scene": "梧桐主干中下部。",
+        "interaction": "查看。",
+        "source": "候选（老树常规形态）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "树干一处旧树洞，口径 10~20 cm，内填木屑/积灰；旁生木质树瘤，树皮皴裂；树洞边缘发黑，偶有落叶落入；不显示虫洞细节。",
+        "purpose": "老树的年龄痕迹；树洞树瘤增加树干表皮的可读细节，与 0005 梧桐配组。",
+        "implementation": "树干模块局部凹陷；木屑/积灰贴片；树瘤小包模型；树洞内部暗部。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0153",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "过街天桥梯段",
+        "scene": "路口上方连接两侧人行道。",
+        "interaction": "查看；可沿梯段上下（占位路径）。",
+        "source": "候选（常规城市过街天桥）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "水泥/钢梯段宽约 2.5 m，踏步磨圆、扶手铁管刷漆；桥身底面有水渍锈痕；梯段中段设平台，栏杆竖条；桥下阴影压在路面。",
+        "purpose": "跨路步行通道；梯段磨损与桥下阴影强化路口竖向层次。",
+        "implementation": "梯段模块 + 扶手；磨损锈痕贴片；桥下阴影贴片；预留上下路径碰撞体。",
+        "blueprint": "gangway",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0154",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "空调外机滴水与水渍",
+        "scene": "临街空调外机下方墙面与地面。",
+        "interaction": "查看。",
+        "source": "候选（住宅外机常规滴水）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "墙面纵向水渍带，深灰渗痕，墙根留一滩湿渍；地面砖缝长苔；外机滴水管口挂水珠；晴天水渍逐渐变浅（时段参数）。",
+        "purpose": "外机使用痕迹落地；滴水水渍把空调运转与墙面潮湿联系起来。",
+        "implementation": "水渍贴片纵向；滴水粒子可选；与 0055 外机对位。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0155",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 人行道",
+        "name": "地砖翘曲与修补块",
+        "scene": "人行道局部，树池周边与路口多见。",
+        "interaction": "查看。",
+        "source": "候选（人行道常规老化修补）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "个别方砖翘起 1~3 cm，缝内沙土拱起；周边一块新铺水泥/方砖补丁，色差较新；砖面裂纹延伸；翘砖边踩下微晃（视觉占位）。",
+        "purpose": "铺装老化细节；翘砖与补丁呈现人行道反复修补的状态。",
+        "implementation": "翘砖单独抬高模块；补丁色差贴片；沙土缝内填充；与 0002 人行道共用砖型。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0156",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄门槛石",
+        "scene": "单元门或巷弄入口，高出巷面。",
+        "interaction": "查看；可跨过。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "长条石/水泥门槛石宽约 1 m、高 5~8 cm，磨圆边角；石面踩光、嵌细沙，缝内长草；石侧被车胎蹭出白痕。",
+        "purpose": "室内外/巷内外分界；旧门槛石包浆与白痕呈现长年踩踏。",
+        "implementation": "门槛石模块；磨圆高光贴片；草缝小片；与 0065 台阶衔接。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0158",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 停放",
+        "name": "街角自行车残骸",
+        "scene": "围墙根或巷角，长期弃置。",
+        "interaction": "查看；不可骑。",
+        "source": "候选（街角常见弃置车辆）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "一辆旧自行车/两轮车歪靠墙根，轮胎干瘪、车把歪斜、车架锈褐；零件缺失（脚踏/车座），车身缠旧绳；地面留锈水痕；与 0106 在用自行车区分。",
+        "purpose": "被遗忘的街道废弃物；锈车架呈现城市角落长期无人收拾的状态。",
+        "implementation": "旧车模块 + 缺失件空位；锈褐贴片；锈水痕；靠墙倾斜角度。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0160",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 管线",
+        "name": "管线井盖板",
+        "scene": "人行道与车行道交界，间隔布置。",
+        "interaction": "查看。",
+        "source": "候选（市政常规管线井）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "方形/圆形铸铁盖板约 0.6 m，铸有管线类别缩写（候选）；盖面锈蚀、压纹磨平，接缝高差错落；旁立小管线井标桩。",
+        "purpose": "地下管线地面节点；旧盖板与错缝呈现市政井长期使用。",
+        "implementation": "盖板模块；锈蚀磨平贴图；井标桩小件；与 0003 井盖区分（方形管线井）。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0161",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 路面",
+        "name": "雨天积水洼",
+        "scene": "路面低洼处与路口边角。",
+        "interaction": "查看；踩过溅水（占位动画）。",
+        "source": "既有设定（小说雨天/雨后街道环境）；候选：水洼分布。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "薄水膜面积 0.5~2 m²，映出街灯与建筑倒影；水色混泥沙偏灰，边缘漂落叶；车过压出波纹；雨停水洼渐浅（时段参数）。",
+        "purpose": "天气与路面倒影载体；水洼倒影是雨天街道最直观的氛围细节。",
+        "implementation": "水洼薄片 + 反射近似；波纹动画；泥沙落叶贴片；雨后/干燥切换。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0163",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 入口",
+        "name": "小区门口道闸",
+        "scene": "小区车行出入口，紧邻人行道。",
+        "interaction": "查看；道闸抬落（开关占位）。",
+        "source": "候选（小区常规道闸）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "升降杆横杆（黑白/红白），机箱灰黑、贴候选小区编号；杆体落位横拦车道，机旁设人行开口；机箱掉漆、按钮罩旧；道闸抬落为占位动画。",
+        "purpose": "小区出入管控节点；旧机箱与横杆呈现社区日常通行秩序。",
+        "implementation": "道闸模块 + 机箱；掉漆贴片；抬落动画占位；人行开口留步行位。",
+        "blueprint": "switch",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0164",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 路面",
+        "name": "路缘石缺口",
+        "scene": "人行通道/店门口处路缘石断开。",
+        "interaction": "查看；可推坡上下。",
+        "source": "候选（道路常规缘石缺口）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "缘石断开成坡道缺口，宽约 1 m，石面磨圆、边缘崩缺；缺口处铺防滑条，缝嵌泥沙；方便推车/轮椅上下。",
+        "purpose": "人行道无障碍衔接；缺口崩缺与防滑条呈现长期推车碾压。",
+        "implementation": "缺口坡道模块；崩缺贴片；防滑条；与 0013 缘石衔接。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0201",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "电线杆与变压器箱",
+        "scene": "人行道边缘，沿街间隔而立。",
+        "interaction": "查看；不开箱。",
+        "source": "候选（市政常规供电设施）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "水泥杆上部挂小型变压器/接线箱，约 0.5×0.4 m，灰绿外壳、锈点与散热栅；杆身瓷瓶支撑线缆；箱体引线入杆，底段留检修小门。",
+        "purpose": "街道供电节点；旧箱体与锈斑呈现老城电力设施的长期使用。",
+        "implementation": "杆体模块 + 变压器箱；锈斑栅格贴片；与 0012 架空线、0112 配电箱区分（杆上变压器）。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0202",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 绿化",
+        "name": "路牙植草砖",
+        "scene": "人行道边线或树间带状绿地。",
+        "interaction": "查看。",
+        "source": "候选（街道常规绿化铺装）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "镂空植草砖铺成窄带，砖孔长浅草，砖面磨白；草色不均、局部斑秃；砖缝嵌泥沙，雨天砖面湿滑。",
+        "purpose": "路缘绿化过渡层；植草砖与斑秃草色呈现街道绿化的朴素养护状态。",
+        "implementation": "植草砖模块 + 草孔实例；斑秃遮罩；与 0102 花池、0209 环岛绿化配套。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0203",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "空调外机墙面阵列",
+        "scene": "居民楼一层、二层外墙，竖向成列。",
+        "interaction": "查看。",
+        "source": "候选（临街住宅常规设施）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "多台外机上下对齐或错落排列，灰白外壳晒黄；支架三角铁锈点，排水管沿墙串联；墙面留纵向水渍带；外机间距约 2~3 m。",
+        "purpose": "住宅立面的生活设施层；成列外机与水渍呈现整栋楼的居家使用密度。",
+        "implementation": "外机模块复用阵列；水渍纵向贴片；支架锈点；与 0055 单台外机、0154 滴水配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0204",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄采光井",
+        "scene": "两排居民楼夹巷上方，天井式开口。",
+        "interaction": "查看；可穿行。",
+        "source": "候选（老城夹巷常见采光井）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "夹巷上空一段露天采光井，四周楼墙围合；井底为硬化巷面，墙根留排水沟；井壁墙面斑驳、晾晒绳横拉；白昼光从井口落下，巷内偏暗。",
+        "purpose": "老城夹巷的竖向空间；井口天光与背阴墙面形成明暗对比，强化巷弄纵深。",
+        "implementation": "巷段模块 + 两侧墙；天光自上而下贴片；晾绳与 0047 体系衔接。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0205",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 路面",
+        "name": "路面修补补丁料色",
+        "scene": "车行道局部，管线开挖后回填处。",
+        "interaction": "查看。",
+        "source": "既有设定（小说老城街道环境）；候选：补丁分布与料色。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "不规则方形/长方补丁，新料色深于旧沥青，边缘接缝明显；补丁块数量沿管线走向分布；新旧料交界开裂，缝内嵌沙。",
+        "purpose": "路面反复开挖修补的痕迹；补丁色差是街道年龄的可读记录。",
+        "implementation": "补丁面层薄片；色差贴图；接缝裂纹；与 0001 路面、0155 地砖修补区分（车行道沥青补丁）。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0206",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 围墙",
+        "name": "围墙旧标语残痕",
+        "scene": "沿街长围墙墙面。",
+        "interaction": "查看。",
+        "source": "候选（老墙常见旧标语残痕；内容不引入正史主张）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "旧标语/口号被涂料覆盖后残留字迹笔画（候选内容，不涉现实政治），灰底上露浅色残字；墙面粉化起皮，局部爬藤遮挡；字迹断续不可全辨。",
+        "purpose": "围墙年代层；残痕与起皮呈现墙面被反复粉刷的历史感。",
+        "implementation": "残字贴片；起皮粉化遮罩；爬藤局部遮挡；文案克制、候选待复核。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0207",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 步行",
+        "name": "临街台阶踏面磨边",
+        "scene": "小店或单元入口台阶前缘。",
+        "interaction": "查看；可踏上下。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "踏面前缘磨圆发亮，棱角消失；石面踩光、嵌细沙；边角磕碰掉小块；磨边处比踏面中心色浅。",
+        "purpose": "入户台阶长期踩踏的磨损层；磨边包浆提示入口高频使用。",
+        "implementation": "台阶模块前缘磨圆高光；磕碰贴片；与 0065/0110 台阶配件配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0208",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 行道树",
+        "name": "树池落叶层",
+        "scene": "梧桐/槐树根部树池内。",
+        "interaction": "查看。",
+        "source": "既有设定（小说街道落叶、梧桐环境）；候选：落叶层厚度。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "树池松土上积一层枯叶，厚薄不均，叶色黄褐杂绿；落叶半埋土面，缝间冒细草；风过表层叶片微动；与 0011 墙角落叶区分（树根集中堆积）。",
+        "purpose": "行道树周边的自然落物层；落叶与细草呈现树池半自然状态。",
+        "implementation": "落叶面片实例 + 松土；细草小片；微动风效；与 0052 树池箅子区分（箅子未覆盖的根部土面）。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0209",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 绿化",
+        "name": "路口环岛绿化",
+        "scene": "多岔路口中心小岛。",
+        "interaction": "查看；不可上车行环岛。",
+        "source": "候选（道路常规环岛绿化）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "水泥围边小环岛，内植矮灌木与一株乔木；地砖围边磨白，内有圆形路牌/反光镜；灌木修剪不齐，落少量枝叶；环岛外周车行道绕行。",
+        "purpose": "路口导流与绿化节点；灌木与乔木提供交叉口竖向层次。",
+        "implementation": "环岛模块 + 灌木/乔木实例；围边磨白；与 0101 安全岛、0115 树岛座椅区分（车行环岛）。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0210",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 排水",
+        "name": "出水口铁篦子",
+        "scene": "墙根低洼处与绿地边。",
+        "interaction": "查看。",
+        "source": "候选（市政常规排水构件）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "长方形铸铁篦子约 0.5×0.3 m，格栅缝嵌落叶泥沙；篦面锈褐磨平，近水苔绿；口下暗接排水管，雨后可见细流。",
+        "purpose": "街边排水收集口；篦子杂物与苔痕呈现长期渗水墙根状态。",
+        "implementation": "篦子模块；缝内杂物贴片；与 0064 排水口、0162 排水沟盖板共用排水体系。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0211",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 管线",
+        "name": "管线走向标桩",
+        "scene": "人行道边线间隔立桩。",
+        "interaction": "查看。",
+        "source": "候选（市政常规管线标识）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "混凝土/塑料小桩高约 0.4 m，桩面印候选管线类别缩写与方向箭头；桩体磨损发白、沾泥；桩边地面留管线走向浅沟痕迹。",
+        "purpose": "地下管线地面标识；旧标桩提示街道下方的市政管线网络。",
+        "implementation": "标桩模块 + 印字贴片；磨损泥污；与 0160 管线井盖板配套。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0213",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 行道树",
+        "name": "树池边石",
+        "scene": "方形树池围边条石。",
+        "interaction": "查看。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "四条浅灰条石围合树池，石面磨圆、边角磕碰；石缝嵌沙，石面踩光；局部条石松动错位；边石高出人行道约 8 cm。",
+        "purpose": "树池边界石构件；磨圆磕碰呈现长年路人倚靠踩踏。",
+        "implementation": "边石分段模块；松动单件；磨圆高光；与 0052 箅子、0208 落叶层配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0214",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 墙面",
+        "name": "外墙勒脚与水渍",
+        "scene": "临街墙根以上 0.6~1.0 m 勒脚段。",
+        "interaction": "查看。",
+        "source": "候选（住宅外墙常规勒脚）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "墙脚勒脚刷深色涂料，上段返潮发白、留纵向水渍痕；勒脚石面磕碰掉皮；砖缝盐霜泛白；近墙地面湿痕。",
+        "purpose": "墙面底部防潮层与潮痕；勒脚斑驳呈现住宅墙脚常年受潮。",
+        "implementation": "勒脚贴图 + 水渍纵向；掉皮盐霜贴片；与 0203 外机墙面衔接。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    },
+    {
+      "entry": {
+        "id": "wg2a-0215",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 绿化",
+        "name": "墙面爬藤架",
+        "scene": "临街墙面或围墙前固定架。",
+        "interaction": "查看。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "铁格/木条爬藤架高约 2 m，藤蔓沿架攀援，叶色杂绿；架体锈点，藤蔓局部枯黄；架根置花盆或土槽；墙面留藤蔓吸盘痕。",
+        "purpose": "墙面垂直绿化；爬藤与旧架补充街道自然层次。",
+        "implementation": "架体模块 + 藤蔓面片实例；锈点枯黄贴片；与 0159 栅栏爬藤区分（墙面架）。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      },
+      "previousStatus": "preview-record-only",
+      "previousLegacy": null
+    }
+  ],
+  "oldCommunity": {
+    "file": "community-wave5-v23.glb",
+    "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+    "existingNative": 26,
+    "targetFile": "targets/community-9d5382cb1c83c103b7c5.json",
+    "spawn": [
+      0,
+      11.8,
+      0
+    ]
+  },
+  "neighborContract": {
+    "independentOriginalHost": "existing source 幸福巷通往滨海路临街街段, no new city",
+    "maxModelBytes": 3000000,
+    "targetCount": "20–30 actual independent sourced entities, explicit aliases and partials separate",
+    "geometryBudget": 115000,
+    "entrance": [
+      0,
+      -12.45,
+      3.141592653589793
+    ],
+    "northReturnAt": [
+      0,
+      0.008,
+      -13.3
+    ],
+    "northReturnStand": [
+      0,
+      -12.45
+    ],
+    "noDoorMenu": true,
+    "sourceOnly": true
+  }
+}

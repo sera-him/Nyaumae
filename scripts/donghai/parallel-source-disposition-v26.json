@@ -1,0 +1,352 @@
+{
+  "physical": {
+    "wg2a-0001": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实6.6m深灰柏油路、修补块、裂纹、车辙及盐渍色差、实际主行走方向；雨时实际路面粗糙度变化；限制：无车辆AI、真实交通与车道路权模拟",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_Asphalt_0001"
+    },
+    "wg2a-0002": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实30cm错缝水泥方砖、部分实抬砖、真实地砖脚底高程和可坐路缘石首射线；限制：无脚步声切换及翘砖摇晃；台阶低坐为候选",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_Paving_0002"
+    },
+    "wg2a-0003": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "约0.74m铸铁圆井盖、加强筋、防滑脊及锈色、真实略高面；限制：无真实管线标识或金属脚步声音",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_Manhole_0003"
+    },
+    "wg2a-0005": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "两株真实8m级枝干与阔叶树冠、斑驳树干、真实树池土面/落叶；限制：未制作换季；实际原机光照遮荫仍须验",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_PlaneTrees_0005"
+    },
+    "wg2a-0006": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立槐树、真实垂挂白花和地面散瓣，一枚小瓣拾起前可实射线、后隐而余瓣仍可看；限制：无库存/手部抓取动画或单花风落粒子；仅本区域状态",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_SophoraPetals_0006"
+    },
+    "wg2a-0010": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "绿灰双色实体桶、内部空腔/脚踏细节；绿色桶盖实体铰链0→81°→0开关，可见真实空腔；限制：灰色桶盖固定；无音效或垃圾处理、仅开合",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_WasteBins_0010"
+    },
+    "wg2a-0011": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立墙根卷曲真实叶片和积堆，四片表层独立叶几何随风微动；限制：未实现湿叶颜色/积水附着或真实风场模拟",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_WallLeafPile_0011"
+    },
+    "wg2a-0012": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "两根8m级真实水泥杆、横担瓷瓶、固定沿街垂坠电线，实际线缆；限制：无电网模拟/架空线路检修",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_PoleCables_0012"
+    },
+    "wg2a-0014": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实漆层白线、道路穿行斑马线和独立停止线，可踏路面；限制：无交通信号/NPC或单独标线湿反光控制",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_Crosswalk_0014"
+    },
+    "wg2a-0051": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "路口独立铝色方向牌真实立杆、0.31m水泥基座和箭头实体，非已有公交站牌复制；限制：仅候选街角方向指示，无公交运营或新站名",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_SignPoleBase_0051"
+    },
+    "wg2a-0052": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "树池真实两侧开孔铁箅子、锈色及中央露土，透空格栅首射线；限制：固定，可观察，无抬箅维护",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_TreeGrate_0052"
+    },
+    "wg2a-0055": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "同一东侧真实三台空调外机阵列（主机真实风扇网、三角支架、排水管、墙面渗痕）；限制：无空调开关、怠速音、实际滴流及设备温度；0203同物源",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_ACArray_0055"
+    },
+    "wg2a-0057": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实4辆共享单车、不同黄蓝灰车架、两轮/辐条/篮/停放划线，不同朝向；限制：不可骑行、无品牌/实际租用或真实车位运行",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_SharedCycles_0057"
+    },
+    "wg2a-0058": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实波纹施工围挡及柱座/沙袋/反光锥、南端同施工语境真实物理封挡；限制：无实际施工日期/单位、不可翻越，不新增返程伪控制",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_ConstructionFence_0058"
+    },
+    "wg2a-0060": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实约0.6m黄框凸面镜、立杆/背部支件、弧形金属面；限制：不能宣称实时街景反射或交通安全感知；金属近似",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_ConvexMirror_0060"
+    },
+    "wg2a-0156": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实6.2cm磨边石门槛、通向露天采光井，脚底高程及路线实测；限制：不开放周边居民室内或新业务",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_Threshold_0156"
+    },
+    "wg2a-0158": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立旧自行车残骸实体、歪靠/缺座/旧绳/锈痕，非共享车；限制：不可骑，无修复/拆卸",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_AbandonedCycle_0158"
+    },
+    "wg2a-0160": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立方形管线盖板、铸铁脊和接缝，非0003圆井盖；限制：管线类别未认定、不开放维修",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_UtilityCover_0160"
+    },
+    "wg2a-0161": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际干湿水渍几何、雨中真实水膜/环形波纹显隐及雨停缓退；限制：无车过/角色踩踏溅水、无实时环境反射",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_PuddleResidue_0161"
+    },
+    "wg2a-0164": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立真实四个缘石缺口坡道及防滑条，穿越实际物理路径与坡面高程；限制：无专门推车/轮椅动画或摩擦力仿真",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_CurbRamp_0164"
+    },
+    "wg2a-0201": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实体杆上灰绿变压箱/散热栅、引线及固定支件，独立近察实际命中；限制：不开放箱体、电网操作或开门测试",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_PoleTransformer_0201"
+    },
+    "wg2a-0202": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实开孔植草砖、稀疏草和泥面，非普通砖纹理标签；限制：无真实滑倒/季节植物模拟",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_GrassPavers_0202"
+    },
+    "wg2a-0204": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真正开放式两侧围合采光井、地面/沟槽、晾绳及后部服务门；可实体走入与返回；限制：不可进入后部上锁/未建住宅内景，无独立晾晒业务",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_Lightwell_0204"
+    },
+    "wg2a-0206": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "候选断续浅色涂覆字形物理在实墙表面，不编真实政治文字；限制：不完整可读标语、无新canon",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_OldWallTraces_0206"
+    },
+    "wg2a-0207": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际两阶磨边石踏面与落脚地高程，站位和上/下路线真实通过；限制：临街背景门不开放，不假冒进入店铺机制",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_StoreStep_0207"
+    },
+    "wg2a-0210": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际长方铁篦子、开缝暗底、固定叶片及锈蚀色；限制：无真实雨后排水管流体模拟",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_DrainGrate_0210"
+    },
+    "wg2a-0211": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际小混凝土标桩、箭头实体和旧化，非管线井盖；限制：管线类别未定，未冒造供水/电信服务",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_UtilityMarker_0211"
+    },
+    "wg2a-0215": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实墙面固定铁格/藤蔓杆、叶片、土槽及盆体；限制：无生长季节、浇水或攀爬功能",
+      "model": "street-original-v26.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+      "node": "W26S_WallVine_0215"
+    }
+  },
+  "aliases": [
+    {
+      "sourceId": "wg2a-0203",
+      "primaryId": "wg2a-0055",
+      "reason": "同一实际三台空调阵列，0055主机与0203阵列是同一宿主；额外上层主机真实首射线；限制：不新增Focus，不宣称真实运作、滴水或独立阵列业务",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+      "sourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba"
+    }
+  ],
+  "held": [
+    {
+      "id": "wg2a-0056",
+      "reason": "真实车辙/湿渍已在柏油路及0161雨洼几何体现；非额外独立实体点，无车辙形变与独立雨后参数。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0001"
+    },
+    {
+      "id": "wg2a-0151",
+      "reason": "主树干有斑剥树皮，但未开真正树洞/树瘤独立实体；不拿纹理假冒树洞。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0005"
+    },
+    {
+      "id": "wg2a-0153",
+      "reason": "当前6.6m幸福巷小段没有可证实的跨街天桥宿主，不能塞假梯段/传送路径；保原源待空间匹配。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": null
+    },
+    {
+      "id": "wg2a-0154",
+      "reason": "实际外机管与墙面水渍已建同组；无真实外机滴水持续动作或晴时渐退，不独立闭账。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0055"
+    },
+    {
+      "id": "wg2a-0155",
+      "reason": "独立抬高方砖及色差修补是同铺装组成；翘砖微晃未实现，不另增点。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0002"
+    },
+    {
+      "id": "wg2a-0163",
+      "reason": "原小区车辆出入口需对照既有旧社区实物，不能重复造；本候选无道闸，不把施工围挡代充。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": null
+    },
+    {
+      "id": "wg2a-0205",
+      "reason": "实际沥青补丁与裂纹在道路网格中，不另设任意点冒领。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0001"
+    },
+    {
+      "id": "wg2a-0208",
+      "reason": "真实树池土面散叶随树池组，非0011墙角独立堆；风动层未单独实现。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0005"
+    },
+    {
+      "id": "wg2a-0209",
+      "reason": "候选单一临街段并无多岔环岛实际宿主，保留原设计等待后续真实空间，未建。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": null
+    },
+    {
+      "id": "wg2a-0213",
+      "reason": "树池实际条石边框附属同一树池；不独立注册、不把部件数算新点。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0005"
+    },
+    {
+      "id": "wg2a-0214",
+      "reason": "旧楼背景勒脚及水渍只是建筑附属背景，非独立原实体Focus；不把背景墙计完成。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": null
+    }
+  ],
+  "sourceNotes": "Original forty existing 4600 Xingfu-lane source rows only; 28 independent physically realized partial observations, one actual AC-array same-host alias and eleven held source components/actions or site mismatch. No invented new city canon, actual traffic AI/business not claimed."
+}

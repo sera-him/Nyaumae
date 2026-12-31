@@ -35,7 +35,6 @@ const PNPM_CANDIDATES = [
   join(PROJECT_ROOT, 'node_modules', 'pnpm', 'bin', 'pnpm.mjs'),
   join(process.env.LOCALAPPDATA ?? '', 'pnpm', 'pnpm.cjs'),
   join(
-    'C:\\Users\\Administrator\\.cache\\codex-runtimes\\codex-primary-runtime',
     'dependencies',
     'node',
     'node_modules',

@@ -1,0 +1,10 @@
+{
+ "schema":1,"scope":"new transit-only 3 true Blender NLA clips; integrator owns shared loader/TargetBehavior",
+ "entries":[
+  {"id":"wg2b-0005","behavior":{"kind":"clip-toggle","node":"W4B_CoastBell","clip":"W4B_BikeBellPulse","closeAction":"按响车铃","openedNote":"车铃拨片轻弹后复位。","closedNote":"车铃已复位。","mode":"pulse"},"originalAction":"按响车铃","linkedMeshes":["W4B_CoastBell"]},
+  {"id":"wg2b-0455","behavior":{"kind":"clip-toggle","node":"W4B_BinManualLid","clip":"W4B_ManualBinOpen","closeAction":"合上投放口","openedNote":"手掀垃圾桶盖；桶体保持固定。","closedNote":"手动投放口已合上。","mode":"toggle"},"originalAction":"掀开投放口","linkedMeshes":["W4B_BinManualLid"]},
+  {"id":"wg2b-0506","behavior":{"kind":"clip-toggle","node":"W4B_BinFootLid","clip":"W4B_PedalBinOpen","closeAction":"松开踏板合盖","openedNote":"踏板压下，另一侧桶盖经铰链升起。","closedNote":"踏板和桶盖已复位。","mode":"toggle"},"originalAction":"踩踏板开盖","linkedMeshes":["W4B_BinFootLid","W4B_BinPedal"]}
+ ],
+ "sharedAction":{"wg2b-0858":"wg2b-0004"},
+ "continuousOnly":"mountTransitB4Weather. Existing weather state drives rain droplets, water and bin fullness."
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a1a28">
+<link rel="icon" href="./favicon.png" type="image/png">
+<title>栖潮市与西太平洋诸岛国 · 神经连接</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./hands.css">
+</head>
+<body>
+<svg aria-hidden="true" style="display:none"><defs>
+<symbol viewBox="0 0 24 24" id="rose"><circle cx="12" cy="12" r="8"/><path d="M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5Z"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol viewBox="0 0 24 24" id="map"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2Zm6-2v15m6-12v15"/></symbol>
+<symbol viewBox="0 0 24 24" id="heart"><path d="M1 12 Q12 -3 23 12Q12 27 1 12Z"/><circle cx="12" cy="12" r="3.6"/><path d="M12 2v3m0 14v3"/></symbol>
+<symbol viewBox="0 0 24 24" id="opt"><path d="M3 6h18M3 12h18M3 18h18"/><path stroke-width="4" d="M8 4v4m8 2v4m-6 2v4"/></symbol>
+<symbol viewBox="0 0 24 24" id="close"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="cam"><rect x="2" y="5" width="20" height="16" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M9 3h6"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="可以拖动视角的三维世界"></canvas>
+<div id="hud">
+<header>
+<div id="location"><svg><use href="#rose"/></svg><div><small>NEURAL CONNECTION</small><strong id="place">回澜街</strong></div></div>
+<nav><button id="perceive" title="切换感知 Q" aria-label="切换感知"><svg><use href="#heart"/></svg><span id="layer">共享</span></button>
+<button id="atlas" aria-label="地图" title="地图 M"><svg><use href="#map"/></svg><span>地图</span></button>
+<button id="ocean" title="群岛海图 G" aria-label="群岛海图"><svg viewBox="0 0 24 24"><path d="M3 15h18L12 3v12M9 7l-5 6h5ZM2 18q3-2 5 0t5 0 5 0 5 0M2 21q3-2 5 0t5 0 5 0 5 0"/></svg><span>海图</span></button>
+<button id="options" aria-label="设置与操作" title="设置与操作"><svg><use href="#opt"/></svg></button></nav>
+</header>
+<button id="quest" title="定位当前线索"><span><i></i><i></i><i></i></span><em>借走一片海</em><b id="next"></b></button>
+<div id="stick"><div id="knob"></div></div>
+<button id="mini" aria-label="打开街区地图" hidden></button><div id="focus"></div>
+<button id="act" hidden></button>
+<button id="bearing" hidden aria-label="取消指向"><span id="needle">↑</span><span id="range"></span> ×</button>
+<div id="controls">WASD 移动　拖动环视　Q 切换感知　M 地图</div>
+<button id="photo" title="纯净画面 P" aria-label="纯净画面"><svg><use href="#cam"/></svg></button>
+</div>
+<section id="hands" hidden></section>
+<div id="sailing" hidden><div class="ribbon"><small>WEST PACIFIC　 /　栖潮</small><strong id="line"></strong><progress max="1" id="path"></progress></div><button id="skip">跳过本次航行</button></div>
+<div id="notice" role="status" hidden></div>
+<div id="curtain"></div>
+<dialog id="panel"><div id="paper"><button id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button><section id="read"></section></div></dialog>
+<div id="load"><svg><use href="#rose"/></svg><div>栖潮市 · 星界馆</div><small id="msg">正在准备沿海街区</small></div>
+<script type="module" src="./entry.js"></script>
+</body>
+</html>

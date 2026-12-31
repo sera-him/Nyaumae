@@ -1,10 +1,11 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import { L } from '@/lib/translations/manual';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useIsPresent } from 'framer-motion';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useMusic } from '@/contexts/MusicContext';
-import { useTTT3Store } from '@/stores/ttt3Store';
+import { requestTTTMove } from '@/game/ttt3/request';
+import { createTTT3Store, useTTT3Store } from '@/stores/ttt3Store';
 import type { TTT3GameState, TTT3Player } from '@/game/ttt3/types';
 import {
   Profession as ProfessionEnum, Skill as SkillEnum,
@@ -14,7 +15,7 @@ import { roundTo5 } from '@/game/ttt3/probGen';
 import type { Skill as GameSkill } from '@/game/ttt3/types';
 import {
   canUseSkill, getSkillCost, getProfCost, hasProf, getRodCost, isSkillOncePerTurn,
-  computeDisplayProb,
+  computeDisplayProb, hasLegalCellMove,
 } from '@/game/ttt3/engine';
 import {
   professions as profData,
@@ -30,10 +31,11 @@ import {
   Briefcase, PlusCircle, Scale,
 } from 'lucide-react';
 import { semanticHighlight } from '@/lib/semanticHighlight';
-import { aiDecideAction } from '@/game/ttt3/ai';
+import { getLocale } from '@/lib/i18n';
 import {
   Tooltip, TooltipContent, TooltipTrigger, TooltipProvider,
 } from '@/components/ui/tooltip';
+import ProbabilityTheater from './ProbabilityTheater';
 import { RulesPanel, ProfessionsPanel, SkillsPanel } from './skillTicTacToePanels';
 
 // 3500常用字子集（约800字）用于信息过载随机化
@@ -64,9 +66,10 @@ function scrambleText(text: string, seed: number): string {
   return result;
 }
 
-type TabKey = 'game' | 'rules' | 'professions' | 'skills';
+type TabKey = 'game' | 'tactics' | 'rules' | 'professions' | 'skills';
 const tabs: { key: TabKey; label: string; icon: React.ElementType }[] = [
   { key: 'game', label: '对弈', icon: Swords },
+  { key: 'tactics', label: '战术演练', icon: Crosshair },
   { key: 'rules', label: '规则', icon: BookOpen },
   { key: 'professions', label: '职业', icon: Briefcase },
   { key: 'skills', label: '技能', icon: Sparkles },
@@ -163,7 +166,12 @@ export default function SkillTicTacToe() {
         <AnimatePresence mode="wait">
           {activeTab === 'game' && (
             <motion.div key="game" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-              <GamePanel onOpenSetup={() => setShowSetup(true)} />
+              <GamePanel settingsOpen={showSetup} onOpenSetup={() => setShowSetup(true)} />
+            </motion.div>
+          )}
+          {activeTab === 'tactics' && (
+            <motion.div key="tactics" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+              <ProbabilityTheater />
             </motion.div>
           )}
           {activeTab === 'rules' && (
@@ -183,7 +191,7 @@ export default function SkillTicTacToe() {
           )}
         </AnimatePresence>
 
-        <SetupModal open={showSetup} onClose={() => setShowSetup(false)} />
+        {showSetup && <SetupModal onClose={() => setShowSetup(false)} />}
       </div>
     </section>
   );
@@ -193,15 +201,33 @@ export default function SkillTicTacToe() {
 // Game Panel
 // ============================================================
 
-function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
-  const store = useTTT3Store();
+export function ClubProbabilityMatch({ level, onResult }: { level:number; onResult:(won:boolean)=>void }) {
+  // A separate store keeps the ordinary game, controllers, dice and replay intact.
+  const [useMatch] = useState(() => {
+    const match = createTTT3Store(Date.now());
+    match.getState().setControllerX(level);
+    match.getState().startGame();
+    return match;
+  });
+  return <GamePanel settingsOpen={false} useGame={useMatch} onResult={onResult} />;
+}
+
+function GamePanel({ settingsOpen, onOpenSetup, useGame=useTTT3Store, onResult }: {
+  settingsOpen:boolean; onOpenSetup?:()=>void; useGame?:typeof useTTT3Store; onResult?:(won:boolean)=>void;
+}) {
+  const en = getLocale() === 'en';
+  const present = useIsPresent();
+  const [stepAt, setStepAt] = useState<TTT3GameState | null>(null);
+  const [hidden, setHidden] = useState(() => typeof document !== 'undefined' && document.hidden);
+  const [sessionPaused, setSessionPaused] = useState(false);
+  const store = useGame();
   const {
     gameState, phase,
     startGame, restartWithSameSettings, resetGame,
     makeMove, activeSkill, setActiveSkill, executeSkill,
     showProfShop, setShowProfShop,
     buyProf, forgetProf,
-    isHumanTurn, getControllerLabel, getStallReason,
+    isHumanTurn, getControllerLabel, getStallReason, advanceAi, paused, setPaused, delay, setDelay,
   } = store;
 
   const stallReason = getStallReason();
@@ -225,48 +251,50 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
     makeMove(logicalPos);
   }, [phase, isHuman, makeMove]);
 
-  // AI 自动回合
+  const watching = gameState.controllerO > 0 && gameState.controllerX > 0;
   useEffect(() => {
-    if (phase !== 'playing' || isHuman) return;
-    // 双方均无合法行动：不再排程空转，由横幅给出可见提示与重开入口（P2-6）
-    if (getStallReason()) return;
-    const ctrl = player === 0 ? gameState.controllerO : gameState.controllerX;
-    if (ctrl < 1 || ctrl > 3) return;
+    const visible = () => setHidden(document.hidden);
+    const session = (event: Event) => {
+      const detail = (event as CustomEvent).detail;
+      if (detail?.gameId === 'skill-tic-tac-toe') setSessionPaused(!!detail.paused);
+    };
+    document.addEventListener('visibilitychange', visible);
+    window.addEventListener('nc-game-session-state', session);
+    return () => {
+      document.removeEventListener('visibilitychange', visible);
+      window.removeEventListener('nc-game-session-state', session);
+    };
+  }, []);
 
-    const timer = setTimeout(() => {
-      const action = aiDecideAction(gameState, player, ctrl);
-      if (action.type === 'buy_prof' && action.prof !== undefined) {
-        buyProf(action.prof, action.snatch);
-      } else if (action.type === 'skill' && action.skill !== undefined) {
-        executeSkill(action.skill, action.params);
-      } else if (action.type === 'move' && action.move !== undefined && action.move >= 0) {
-        // Grid Rewrite 封锁期间，AI 返回的是物理位置，需要转换为键盘数字索引
-        if (gameState.gridRewriteActive[player]) {
-          const keyIndex = gameState.gridRewriteMap[player].indexOf(action.move);
-          if (keyIndex >= 0) makeMove(keyIndex);
-        } else {
-          makeMove(action.move);
-        }
-      }
-      // move === -1：无合法行动，静默不动作由 stallReason 横幅兜底，不再空转
-    }, 600);
-
-    return () => clearTimeout(timer);
-  }, [gameState.currentPlayer, phase, isHuman, player, gameState.controllerO, gameState.controllerX, gameState, makeMove, executeSkill, buyProf, getStallReason]);
+  useEffect(() => {
+    if (!present || phase !== 'playing' || isHuman || stallReason || settingsOpen || hidden || sessionPaused ||
+        (watching && paused && stepAt !== gameState)) return;
+    return requestTTTMove(gameState, watching ? paused ? 0 : delay : 540, action => {
+      if (!document.hidden) advanceAi(gameState, action);
+    });
+  }, [present, phase, isHuman, stallReason, settingsOpen, hidden, sessionPaused, watching, paused, delay, gameState, advanceAi, stepAt]);
 
   if (phase === 'menu') {
     return (
-      <div className="bg-nc-bg-secondary border border-nc-violet/10 rounded-xl p-8 text-center">
+      <div className="bg-nc-bg-secondary border border-nc-violet/10 rounded-xl p-2 sm:p-8 text-center">
         <h3 className="text-2xl font-bold text-nc-text mb-4">{L("概率三子棋 v3")}</h3>
         <p className="text-nc-text-secondary mb-6 max-w-md mx-auto">
           {L("传统三子棋 × 概率机制 × SP 技能系统。每个格子有独立的成功概率，落子需要运气与策略！\n        ")}</p>
-        <div className="flex gap-3 justify-center">
+        <div className="flex gap-3 justify-center flex-wrap">
           <button
             onClick={startGame}
             className="px-6 py-3 rounded-lg font-bold text-white bg-nc-violet hover:bg-violet-500 transition-all flex items-center gap-2"
           >
             <Play className="w-5 h-5" />
             {L("开始对弈\n          ")}</button>
+          <button type="button" onClick={() => {
+            store.setControllerO(4);
+            store.setControllerX(5);
+            setPaused(false);
+            startGame();
+          }} className="px-4 py-3 rounded-lg text-sm font-medium border border-nc-cyan/40 text-nc-cyan">
+            {en ? 'Watch AI' : 'AI 观战'}
+          </button>
           <button
             onClick={onOpenSetup}
             className="px-6 py-3 rounded-lg font-medium text-nc-text border border-nc-violet/20 hover:border-nc-violet/40 transition-all flex items-center gap-2"
@@ -281,7 +309,7 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
   if (phase === 'ended') {
     const winner = gameState.phase === 'o_wins' ? 0 : 1;
     return (
-      <div className="bg-nc-bg-secondary border border-nc-violet/10 rounded-xl p-8 text-center">
+      <div className="bg-nc-bg-secondary border border-nc-violet/10 rounded-xl p-2 sm:p-8 text-center">
         <h3 className={`text-3xl font-bold mb-4 ${winner === 0 ? 'text-green-400' : 'text-rose-400'}`}>
           {s(`玩家 ${winner === 0 ? 'O' : 'X'} 获胜！`)}
         </h3>
@@ -295,7 +323,12 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
             <span className="text-nc-text-muted ml-2">{gameState.playerXWins} {s('胜')}</span>
           </div>
         </div>
-        <div className="flex gap-3 justify-center">
+        {onResult ? (
+          <button type="button" className="ow-club-button" onClick={() => onResult(winner === 0)}>
+            {en ? 'Record result' : '确认赛果'}
+          </button>
+        ) : (
+        <div className="flex gap-3 justify-center flex-wrap">
           <button
             onClick={restartWithSameSettings}
             className="px-6 py-3 rounded-lg font-bold text-white bg-nc-violet hover:bg-violet-500 transition-all flex items-center gap-2"
@@ -310,12 +343,14 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
             {s('返回菜单')}
           </button>
         </div>
+        )}
+        {store.frames.length > 1 && <ProbabilityTheater review={store.frames} />}
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" data-ttt-action={store.frames.length}>
       {/* Top bar */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-sm font-medium ${pBg} ${pColor}`}>
@@ -325,6 +360,7 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
           {gameState.probSurge[player] && <span className="text-cyan-400 text-xs">[{s('Surge')}]</span>}
           {gameState.venture[player] && <span className="text-yellow-400 text-xs">[{s('Venture')}]</span>}
         </div>
+        {!onResult && (
         <div className="flex gap-2">
           <button type="button" onClick={onOpenSetup} aria-label={L("打开对局设置")} title={L("对局设置")} className="p-2 rounded-lg bg-nc-bg-tertiary text-nc-text-muted hover:text-nc-text border border-nc-violet/10">
             <Settings className="w-4 h-4" aria-hidden="true" />
@@ -335,7 +371,29 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
             <RotateCcw className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
+        )}
       </div>
+
+      {watching && !stallReason && (
+        <div className="flex items-center flex-wrap gap-3 text-sm" role="group" aria-label={en ? 'Playback' : '观战控制'}>
+          <span className="mr-auto font-mono text-nc-text-secondary">
+            <b className="text-green-400">O · Lv{gameState.controllerO}</b> / <b className="text-rose-400">X · Lv{gameState.controllerX}</b>
+          </span>
+          <button type="button" onClick={() => { setStepAt(null); setPaused(!paused); }}
+            className="px-3 py-2 rounded-lg bg-nc-cyan/15 text-nc-cyan">
+            {paused ? (en ? 'Resume' : '继续观战') : (en ? 'Pause' : '暂停观战')}
+          </button>
+          <button type="button" disabled={!paused || hidden || sessionPaused || settingsOpen || stepAt === gameState} onClick={() => setStepAt(gameState)}
+            className="px-3 py-2 rounded-lg bg-nc-bg-tertiary disabled:opacity-50">
+            {en ? 'Step' : '下一步'}
+          </button>
+          <select className="px-2 py-2 rounded-lg bg-nc-bg-tertiary" aria-label={en ? 'Speed' : '观战速度'}
+            value={delay} onChange={e => setDelay(+e.currentTarget.value)}>
+            <option value={1700}>0.5×</option><option value={850}>1×</option>
+            <option value={425}>2×</option><option value={170}>5×</option>
+          </select>
+        </div>
+      )}
 
       {/* 无合法行动兜底横幅（P2-6）：如实描述现状，不承诺自动判平，提供重开入口 */}
       {stallReason && (
@@ -347,6 +405,9 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
               <p className="text-xs text-nc-text-secondary leading-relaxed">{s(stallReason)}</p>
             </div>
           </div>
+          {onResult ? <button type="button" className="ow-club-button" onClick={restartWithSameSettings}>
+            {en ? 'Try another board' : '重新开局'}
+          </button> : (
           <div className="flex gap-2 mt-3">
             <button
               type="button"
@@ -366,6 +427,7 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
               {s('返回菜单')}
             </button>
           </div>
+          )}
         </div>
       )}
 
@@ -388,6 +450,10 @@ function GamePanel({ onOpenSetup }: { onOpenSetup: () => void }) {
         <div className="space-y-3">
           <ActionLog logs={gameState.actionLog} isOverloaded={isOverloaded} seed={overloadSeed} />
 
+          {isHuman && gameState.fear[player] && !hasLegalCellMove(gameState, player) && !stallReason && (
+            <button type="button" className="w-full rounded-lg border border-amber-400/40 p-3 text-amber-200"
+              onClick={store.skipTurn}>{en ? 'No moves · End turn' : '没有可落子的格子，结束回合'}</button>
+          )}
           {isHuman && !gameState.fear[player] && (
             <SkillBar
               gameState={gameState}
@@ -1091,10 +1157,10 @@ function ProfShopModal({
 // Setup Modal
 // ============================================================
 
-function SetupModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { controllerO, controllerX, setControllerO, setControllerX, startGame } = useTTT3Store();
-
-  if (!open) return null;
+function SetupModal({ onClose }: { onClose: () => void }) {
+  const store = useTTT3Store();
+  const [controllerO, setControllerO] = useState(store.controllerO);
+  const [controllerX, setControllerX] = useState(store.controllerX);
 
   const options = [
     { value: 0, label: '玩家' },
@@ -1127,7 +1193,7 @@ function SetupModal({ open, onClose }: { open: boolean; onClose: () => void }) {
               {options.map(opt => (
                 <button
                   key={opt.value}
-                  onClick={() => setControllerO(opt.value)}
+                  aria-pressed={controllerO === opt.value} onClick={() => setControllerO(opt.value)}
                   className={`py-2 rounded-lg text-xs font-medium border transition-all ${
                     controllerO === opt.value
                       ? 'bg-green-500/15 text-green-400 border-green-500/30'
@@ -1146,7 +1212,7 @@ function SetupModal({ open, onClose }: { open: boolean; onClose: () => void }) {
               {options.map(opt => (
                 <button
                   key={opt.value}
-                  onClick={() => setControllerX(opt.value)}
+                  aria-pressed={controllerX === opt.value} onClick={() => setControllerX(opt.value)}
                   className={`py-2 rounded-lg text-xs font-medium border transition-all ${
                     controllerX === opt.value
                       ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
@@ -1162,7 +1228,12 @@ function SetupModal({ open, onClose }: { open: boolean; onClose: () => void }) {
 
         <div className="flex gap-3">
           <button
-            onClick={() => { startGame(); onClose(); }}
+            onClick={() => {
+              store.setControllerO(controllerO);
+              store.setControllerX(controllerX);
+              store.startGame();
+              onClose();
+            }}
             className="flex-1 py-2.5 rounded-lg font-bold text-white bg-nc-violet hover:bg-violet-500 transition-all"
           >
             {L("开始游戏\n          ")}</button>

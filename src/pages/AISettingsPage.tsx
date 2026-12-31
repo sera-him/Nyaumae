@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { L } from '@/lib/translations/manual';
 
 import {
@@ -38,18 +38,19 @@ import { getLocale } from '@/lib/i18n';
 import { Link } from 'react-router';
 import { conversationRepository } from '@/conversation/storage';
 import type { AiConfig } from '@/conversation/types';
-import { exportSafeAiConfig, maskSecret, sanitizeImportedConfig, validateAiConfig } from '@/conversation/privacy';
+import { exportSafeAiConfig, maskSecret, sameModelEndpoint, sanitizeImportedConfig, validateAiConfig, withLocalCredentials } from '@/conversation/privacy';
 import { browserSupportsLocalAI, prepareBrowserModel, testModelConnection } from '@/conversation/modelAdapters';
 import { formatModelBytes } from '@/conversation/modelDownload';
 import { isSiteBrowserModel, loadSiteModel, siteModelDisplayName } from '@/conversation/siteModels';
 import {
+  clearSyncConfig,
   getSyncConfig,
   getSyncStatus,
   restartSyncBridge,
   saveSyncConfig,
   subscribeSyncStatus,
   syncNow,
-  type SyncStatus,
+  SYNC_CONFIG_KEY,
 } from '@/conversation/syncBridge';
 import {
   findModelTier,
@@ -94,12 +95,12 @@ function readSettingsDraft(fallback: AiConfig): AiConfig {
     clearSettingsDraft();
     return fallback;
   }
-  return draft ? { ...fallback, ...draft, apiKey: fallback.apiKey } : fallback;
+  if (!draft) return fallback;
+  return withLocalCredentials({ ...fallback, ...draft }, fallback);
 }
 
 function writeSettingsDraft(config: AiConfig): void {
-  const safeDraft: Partial<AiConfig> = { ...config };
-  delete safeDraft.apiKey;
+  const safeDraft = { ...config, apiKey: undefined, headers: exportSafeAiConfig(config).headers };
   writeJsonStorage(AI_SETTINGS_DRAFT_KEY, safeDraft);
 }
 
@@ -213,7 +214,9 @@ function runtimeFromConfig(config: AiConfig): LocalRuntime {
 
 export default function AISettingsPage() {
   const _en = getLocale() === 'en';
-  const initialConfig = useMemo(() => readSettingsDraft(conversationRepository.getAiConfig()), []);
+  const initialSaved = useMemo(() => conversationRepository.getAiConfig(), []);
+  const savedRef = useRef(initialSaved);
+  const initialConfig = useMemo(() => readSettingsDraft(initialSaved), [initialSaved]);
   const memoryGb = useMemo(() => deviceMemory(), []);
   const [config, setConfig] = useState<AiConfig>(initialConfig);
   const [mode, setMode] = useState<SetupMode>(() => initialMode(initialConfig));
@@ -234,15 +237,10 @@ export default function AISettingsPage() {
   /** 哪个复制按钮正在显示对勾；'' = 无。2.5s 后自隐。 */
   const [copiedAction, setCopiedAction] = useState<'command' | 'config' | ''>('');
   const [draftSaved, setDraftSaved] = useState(() => readStorageValue(AI_SETTINGS_DRAFT_KEY).value !== null);
-  const [syncConfig, setSyncConfig] = useState(() => getSyncConfig());
-  const [syncKeyDraft, setSyncKeyDraft] = useState('');
-  const [syncStatus, setSyncStatus] = useState<SyncStatus>(() => getSyncStatus());
-  const [syncBusy, setSyncBusy] = useState(false);
   const showOriginalImages = useSyncExternalStore(subscribeShowOriginalImages, getShowOriginalImages);
 
-  useEffect(() => subscribeSyncStatus(setSyncStatus), []);
   const actionLockRef = useRef(false);
-  const skipDraftWriteRef = useRef(false);
+  const skipDraftWriteRef = useRef(true);
   const testAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => () => testAbortRef.current?.abort(), []);
@@ -280,7 +278,11 @@ export default function AISettingsPage() {
     && config.model === selectedTier.deviceModel;
 
   const update = <K extends keyof AiConfig>(key: K, value: AiConfig[K]) => {
-    setConfig((current) => ({ ...current, [key]: value }));
+    const next = { ...config, [key]: value };
+    if (!sameModelEndpoint(next, config)) {
+      setApiKeyDraft('');
+      setConfig(withLocalCredentials(next, config));
+    } else setConfig(next);
     setNotice(null);
   };
 
@@ -401,6 +403,22 @@ export default function AISettingsPage() {
     setNotice(null);
   };
 
+  const receiveConfig = useEffectEvent((next: AiConfig, fromSync: boolean) => {
+    const previous = savedRef.current;
+    savedRef.current = next;
+    if (!fromSync) return;
+    if (apiKeyDraft || actionLockRef.current ||
+        JSON.stringify({ ...config, updatedAt: '' }) !== JSON.stringify({ ...previous, updatedAt: '' })) {
+      setNotice({ kind: 'info', text: L("云端模型设置已更新，当前表单保留了你未保存的修改。") });
+      return;
+    }
+    applyQuickSaved(next);
+  });
+
+  useEffect(() => conversationRepository.subscribeAiConfig((next, fromSync) => {
+    receiveConfig(next, fromSync);
+  }), []);
+
   const openManual = (nextMode?: 'cloud') => {
     setManualOpen(true);
     setNotice(null);
@@ -410,14 +428,19 @@ export default function AISettingsPage() {
     }, 40);
   };
 
-  const buildNextConfig = (): AiConfig => ({
-    ...config,
-    enabled: true,
-    model: config.model.trim(),
-    baseUrl: config.baseUrl.trim(),
-    apiKey: mode === 'cloud' ? (apiKeyDraft.trim() || config.apiKey) : undefined,
-    updatedAt: new Date().toISOString(),
-  });
+  const buildNextConfig = (): AiConfig => {
+    const saved = conversationRepository.getAiConfig();
+    const same = sameModelEndpoint(config, saved);
+    return {
+      ...config,
+      enabled: true,
+      model: config.model.trim(),
+      baseUrl: config.baseUrl.trim(),
+      headers: same ? config.headers : exportSafeAiConfig(config).headers,
+      apiKey: mode === 'cloud' ? (apiKeyDraft.trim() || (same && config.apiKey ? saved.apiKey : undefined)) : undefined,
+      updatedAt: new Date().toISOString(),
+    };
+  };
 
   /** validateAiConfig 只对 local 分支校验协议头；云端自定义连接在这里补一道 http(s):// 检查。 */
   const validateConfig = (next: AiConfig): string[] => {
@@ -551,6 +574,7 @@ export default function AISettingsPage() {
     })) return;
     conversationRepository.clearAiConfig();
     const fresh = conversationRepository.getAiConfig();
+    savedRef.current = fresh;
     skipDraftWriteRef.current = true;
     setConfig(fresh);
     setMode('cloud');
@@ -580,6 +604,7 @@ export default function AISettingsPage() {
         title: _en ? 'Load this AI config?' : '载入这份 AI 配置？',
         consequence: _en ? 'The service, model and parameters in the current form will be replaced; the imported content has no API key, and you still need to review and save it yourself.' : '当前表单中的服务、模型和参数会被替换；导入内容不包含 API Key，仍需你自行确认后保存。',
       })) return;
+      if (!sameModelEndpoint(next, config)) setApiKeyDraft('');
       setConfig(next);
       setMode(initialMode(next));
       setCloudPresetId(findCloudPreset(next).id);
@@ -588,37 +613,6 @@ export default function AISettingsPage() {
       setNotice({ kind: 'success', text: _en ? 'Config loaded. Once you have reviewed it, click "Save only".' : '配置已载入。确认无误后，请点击“仅保存”。' });
     } catch (error) {
       setNotice({ kind: 'error', text: error instanceof Error ? error.message : (_en ? 'Could not recognize this config.' : '无法识别这份配置。') });
-    }
-  };
-
-  const saveSync = async () => {
-    if (syncBusy) return;
-    setSyncBusy(true);
-    try {
-      const next = saveSyncConfig({
-        ...syncConfig,
-        syncKey: syncKeyDraft.trim() || syncConfig.syncKey,
-      });
-      setSyncConfig(next);
-      setSyncKeyDraft('');
-      await restartSyncBridge();
-      setNotice({ kind: 'success', text: L("同步设置已保存。") });
-    } finally {
-      setSyncBusy(false);
-    }
-  };
-
-  const runSyncNow = async () => {
-    if (syncBusy) return;
-    setSyncBusy(true);
-    try {
-      await syncNow();
-      const latest = getSyncStatus();
-      setNotice(latest.state === 'error'
-        ? { kind: 'error', text: latest.message }
-        : { kind: 'success', text: L("同步完成。") });
-    } finally {
-      setSyncBusy(false);
     }
   };
 
@@ -850,31 +844,7 @@ export default function AISettingsPage() {
           {showTransfer && <div className="ai-transfer-body"><p>{L("可复制或导入不含密钥的配置，适合在不同设备间迁移。")}</p><div className="ai-settings-actions"><button type="button" className="ai-button ai-button-secondary" onClick={() => void exportConfig()}>{copiedAction === 'config' ? <Check /> : <Clipboard />}{copiedAction === 'config' ? L("已复制") : L("复制配置")}</button><button type="button" className="ai-button ai-button-danger" onClick={clear}><Trash2 />{L("清除本机设置")}</button><button type="button" className="ai-button ai-button-secondary" onClick={() => setImportText('')}><RotateCcw />{L("清空文本")}</button></div><textarea className="ai-import-box" value={importText} onChange={(event) => setImportText(event.target.value)} placeholder={_en ? 'Paste the config JSON here' : '在这里粘贴配置 JSON'} rows={6} /><button type="button" className="ai-button ai-button-secondary" onClick={importConfig} disabled={!importText.trim()}>{L("载入配置")}</button></div>}
         </section>
 
-        <section className="ai-setup-card" data-motion-reveal>
-          <div className="ai-step-heading"><span><Cloud /></span><div><h2>{L("云端同步")}</h2><p>{L("把对话和配置（不含 API Key）加密后保存到同步服务，多台设备用同一个同步密钥共享。")}</p></div></div>
-          <div className="ai-primary-fields ai-cloud-fields">
-            <label className="ai-field">
-              <span>{L("同步地址")}</span>
-              <input value={syncConfig.baseUrl} onChange={(event) => { setSyncConfig((current) => ({ ...current, baseUrl: event.target.value })); setNotice(null); }} placeholder="https://nyaumae-sync.example.workers.dev" />
-            </label>
-            <label className="ai-field">
-              <span>{L("同步密钥")} <small>{syncConfig.syncKey ? (_en ? `Saved ${maskSecret(syncConfig.syncKey)}` : `已保存 ${maskSecret(syncConfig.syncKey)}`) : L("至少 8 位；忘记密钥无法找回云端数据")}</small></span>
-              <div className="ai-secret-input"><KeyRound /><input type="password" value={syncKeyDraft} onChange={(event) => { setSyncKeyDraft(event.target.value); setNotice(null); }} placeholder={syncConfig.syncKey ? (_en ? 'Leave blank to keep the saved key' : '留空则继续使用已保存的密钥') : L("同步密钥")} autoComplete="new-password" /></div>
-            </label>
-          </div>
-          <label className="ai-switch-row"><span><strong>{L("启用云端同步")}</strong><small>{L("所有数据在浏览器内加密后才上传，服务端只存密文；API Key 永不上传。")}</small></span><input type="checkbox" checked={syncConfig.enabled} onChange={(event) => setSyncConfig((current) => ({ ...current, enabled: event.target.checked }))} /></label>
-          <div className="ai-settings-actions">
-            <button type="button" className="ai-button ai-button-secondary" onClick={() => void saveSync()} disabled={syncBusy}><Save />{L("保存同步设置")}</button>
-            <button type="button" className="ai-button ai-button-secondary" onClick={() => void runSyncNow()} disabled={syncBusy || !syncConfig.enabled}>{syncBusy ? <LoaderCircle className="is-spinning" data-motion-loop /> : <RotateCcw />}{L("立即同步")}</button>
-          </div>
-          <p className="ai-draft-status">
-            <ShieldCheck />
-            {syncStatus.state === 'disabled' && L("未启用")}
-            {syncStatus.state === 'syncing' && L("同步中…")}
-            {syncStatus.state === 'idle' && `${L("上次同步")}：${syncStatus.lastSyncAt ? new Date(syncStatus.lastSyncAt).toLocaleString() : '—'}`}
-            {syncStatus.state === 'error' && `${L("同步出错")}：${syncStatus.message}`}
-          </p>
-        </section>
+        <SyncSettings />
 
         <section className="ai-setup-card" data-motion-reveal>
           <div className="ai-step-heading"><span><Images /></span><div><h2>{L("图片显示")}</h2><p>{_en ? 'How site images are loaded.' : '控制站点图片的加载方式。'}</p></div></div>
@@ -890,5 +860,114 @@ export default function AISettingsPage() {
         </section>
       </div>
     </div>
+  );
+}
+
+function SyncSettings() {
+  const status = useSyncExternalStore(subscribeSyncStatus, getSyncStatus);
+  const [saved, setSaved] = useState(getSyncConfig);
+  const [baseUrl, setBaseUrl] = useState(saved.baseUrl);
+  const [enabled, setEnabled] = useState(saved.enabled);
+  const [keyDraft, setKeyDraft] = useState('');
+  const [error, setError] = useState('');
+  const addressChanged = baseUrl.trim().replace(/\/+$/, '') !== saved.baseUrl.trim().replace(/\/+$/, '');
+  const dirty = addressChanged || enabled !== saved.enabled || Boolean(keyDraft.trim());
+  const busy = status.state === 'syncing';
+  const keySaved = saved.syncKey && !addressChanged;
+  const warning = error || (!dirty && (status.state === 'error' || (status.state === 'idle' && !status.conditional)));
+
+  function refresh() {
+    const next = getSyncConfig();
+    setSaved(next);
+    setBaseUrl(next.baseUrl);
+    setEnabled(next.enabled);
+    setKeyDraft('');
+    setError('');
+  }
+
+  useEffect(() => {
+    const changed = (event: StorageEvent) => {
+      if (!event.key || event.key === SYNC_CONFIG_KEY) refresh();
+    };
+    window.addEventListener('storage', changed);
+    return () => window.removeEventListener('storage', changed);
+  }, []);
+
+  function save() {
+    if (addressChanged && saved.syncKey && !keyDraft.trim()) {
+      setError(L("更换同步地址时，请重新输入同步密钥。"));
+      return;
+    }
+    try {
+      saveSyncConfig({ ...saved, baseUrl, enabled, syncKey: keyDraft.trim() || saved.syncKey });
+      refresh();
+      void restartSyncBridge();
+    } catch (reason) {
+      setError(L(reason instanceof Error ? reason.message : "请检查同步地址。"));
+    }
+  }
+
+  function forget() {
+    if (!confirmAction({
+      title: L("停用同步并清除本机同步密钥？"),
+      consequence: L("本机对话和云端记录都会保留。请先备份密钥，遗失后无法再访问云端记录。"),
+    })) return;
+    clearSyncConfig();
+    refresh();
+  }
+
+  function statusText() {
+    if (error) return error;
+    if (dirty) return L("请先保存修改，再同步。");
+    if (status.state === 'error') return status.message.startsWith('同步服务返回 ')
+      ? `${L("同步服务返回")} ${status.message.slice(-3)}` : L(status.message);
+    if (status.state === 'disabled') return L("未启用");
+    if (status.state === 'syncing') return L("同步中…");
+    return <>{L("上次同步")} {new Date(status.lastSyncAt).toLocaleString()}
+      {!status.conditional && <> · {L("当前同步服务不支持版本检查，请避免在多台设备上同时编辑。")}</>}
+    </>;
+  }
+
+  return (
+    <section className="ai-setup-card ai-sync-card" data-motion-reveal aria-labelledby="sync-title" onChange={() => setError('')}>
+      <div className="ai-step-heading">
+        <span><Cloud /></span>
+        <div>
+          <h2 id="sync-title">{L("云端同步")}</h2>
+          <p>{L("把对话和配置（不含 API Key）加密后保存到同步服务，多台设备用同一个同步密钥共享。")}</p>
+        </div>
+      </div>
+      <div className="ai-primary-fields ai-cloud-fields">
+        <label className="ai-field">
+          <span>{L("同步地址")}</span>
+          <input value={baseUrl} onChange={event => setBaseUrl(event.target.value)} placeholder="https://nyaumae-sync.example.workers.dev" />
+        </label>
+        <label className="ai-field">
+          <span>{L("同步密钥")} <small>{keySaved ? maskSecret(saved.syncKey) : L("至少 8 位；忘记密钥无法找回云端数据")}</small></span>
+          <div className="ai-secret-input">
+            <KeyRound />
+            <input type="password" value={keyDraft} onChange={event => setKeyDraft(event.target.value)}
+              placeholder={keySaved ? L("留空则继续使用已保存的密钥") : L("同步密钥")} autoComplete="new-password" />
+          </div>
+        </label>
+      </div>
+      <label className="ai-switch-row">
+        <span>
+          <strong>{L("启用云端同步")}</strong>
+          <small>{L("同步密钥以明文保存在此浏览器中，每次同步都会发送给你填写的服务。请只使用可信地址。")}</small>
+        </span>
+        <input type="checkbox" checked={enabled} onChange={event => setEnabled(event.target.checked)} />
+      </label>
+      <div className="ai-settings-actions">
+        <button type="button" className="ai-button ai-button-secondary" onClick={save} disabled={busy && !dirty}><Save />{L("保存同步设置")}</button>
+        <button type="button" className="ai-button ai-button-secondary" onClick={() => void syncNow()} disabled={busy || dirty || !enabled || Boolean(error)}>
+          {busy ? <LoaderCircle className="is-spinning" data-motion-loop /> : <RotateCcw />}{L("立即同步")}
+        </button>
+        {saved.syncKey && <button type="button" className="ai-button ai-button-danger" onClick={forget}><Trash2 />{L("清除本机同步设置")}</button>}
+      </div>
+      <div role="status" className={`ai-capability-note ${warning ? 'is-warning' : 'is-ready'}`}>
+        {warning ? <CircleAlert /> : <ShieldCheck />}<span>{statusText()}</span>
+      </div>
+    </section>
   );
 }

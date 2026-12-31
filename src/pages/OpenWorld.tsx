@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { ArrowLeft, Award, BookOpen, Check, Compass, Flag, Gamepad2, Map, Pause, Play, RotateCcw, Search, Settings2, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { startOpenWorld, stopOpenWorld } from '@/game/openWorld/boot';
 import type { OpenWorldGame } from '@/game/openWorld/game';
-import { ENTITIES, ENTITIES_BY_ZONE, ENTITY_BY_ID, TOTAL_ENTITIES, ZONES, ZONE_BY_ID } from '@/game/openWorld/atlas';
+import type { LocalSceneEntry } from '@/game/openWorld/localScene/types';
+import { ENTITIES, ENTITIES_BY_ZONE, ENTITY_BY_ID, ZONES, ZONE_BY_ID } from '@/game/openWorld/atlas';
 import { ACHIEVEMENT_BY_ID } from '@/game/openWorld/achievements';
 import { PLAY_CONFIG } from '@/game/openWorld/config';
 import { FLOW_MAX, flowTier } from '@/game/openWorld/flow';
@@ -11,8 +12,12 @@ import { DIFFICULTIES } from '@/game/openWorld/progression';
 import { TRIAL_BY_ID } from '@/game/openWorld/trials';
 import type { Difficulty, ProjectedLabel, UpgradeId, WorldSnapshot, ZoneId } from '@/game/openWorld/types';
 import { useLocale } from '@/hooks/useLocale';
+import { ClubGuide } from './openWorld/panels/BoardClub';
 import WorldPanel from './openWorld/WorldPanel';
 import AchievementsPanel from './openWorld/panels/AchievementsPanel';
+import LocalScenePanel from './openWorld/panels/LocalScenePanel';
+import Donghai from './openWorld/Donghai';
+import type { TripState } from '@/game/openWorld/localScene/donghai/travel';
 import ShopPanel from './openWorld/panels/ShopPanel';
 import TrialsPanel from './openWorld/panels/TrialsPanel';
 import './OpenWorld.css';
@@ -86,10 +91,21 @@ export default function OpenWorld() {
   const locale = useLocale();
   const en = locale === 'en';
   const enRef = useRef(en);
-  enRef.current = en;
+  useEffect(() => { enRef.current = en; }, [en]);
 
   const [snapshot, setSnapshot] = useState<WorldSnapshot | null>(null);
   const [panelId, setPanelId] = useState<string | null>(null);
+  const [localEntry, setLocalEntry] = useState<LocalSceneEntry | null>(null);
+  const [trip, setTrip] = useState<{ game: OpenWorldGame; state: TripState } | null>(null);
+  const reportTrip = useCallback((game: OpenWorldGame) => (state: TripState | null) => {
+    if (gameRef.current === game) setTrip(state ? { game, state } : null);
+  }, []);
+  const [tripError, setTripError] = useState(false);
+  const enterCity = (place: 'residence' | 'port' = 'residence') => {
+    setTripError(false);
+    const game = gameRef.current;
+    if (game) void game.visitDonghai(place, reportTrip(game)).catch(() => setTripError(true));
+  };
   const [shopOpen, setShopOpen] = useState(false);
   const [trialsOpen, setTrialsOpen] = useState(false);
   const [achievementsOpen, setAchievementsOpen] = useState(false);
@@ -106,7 +122,10 @@ export default function OpenWorld() {
         onSnapshot: setSnapshot,
         onLabels: (labels) => paintLabels(labelsRef.current, labels, enRef.current),
         onOpenEntity: (id) => setPanelId(id),
+        onOpenLocalScene: (entry) => setLocalEntry(entry),
       });
+      const game = gameRef.current;
+      void game.resumeFromQichao(reportTrip(game)).catch(() => setTripError(true));
     } catch (reason) {
       const message = reason instanceof Error ? reason.message : (enRef.current ? 'This browser cannot build the 3D world.' : '当前浏览器无法建立三维世界');
       queueMicrotask(() => {
@@ -114,26 +133,51 @@ export default function OpenWorld() {
       });
     }
     return () => {
-      stopOpenWorld();
+      stopOpenWorld(!import.meta.env.DEV);
       gameRef.current = null;
     };
-  }, []);
+  }, [reportTrip]);
 
+  const mapVisited = useMemo(() => new Set(snapshot?.mapVisited), [snapshot?.mapVisited]);
   const phase = snapshot?.phase ?? 'title';
   const zone = snapshot ? ZONE_BY_ID[snapshot.zone] : null;
   const target = snapshot?.targetId ? ENTITY_BY_ID[snapshot.targetId] : null;
   const panelEntity = panelId ? ENTITY_BY_ID[panelId] : null;
+  const localScene = snapshot?.localScene ?? null;
+  const localTargetId = localScene?.targetId ?? null;
   const difficulty = snapshot?.difficulty ?? 'standard';
+
+  const [members, setMembers] = useState<Array<{ target: string; label: string; synonym: string }>>([]);
+  const mapVisible = !!snapshot?.mapOpen;
+  useEffect(() => {
+    if (!mapVisible || members.length) return;
+    let live = true;
+    void import('@/content/generated/collectionLookupsRuntime.json').then(({ default: data }) => {
+      if (live) setMembers((data.rows as unknown as Array<[number,string,string?]>).map(([i,label,synonym])=>({target:data.targets[i],label,synonym:synonym??''})));
+    }).catch(() => { /* Keep the original entity search available offline. */ });
+    return () => { live = false; };
+  }, [mapVisible, members.length]);
 
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     if (!needle) return null;
+    const matches = new globalThis.Map<string, string>();
+    for (const item of members) {
+      if (item.label.toLowerCase().includes(needle) || item.synonym.toLowerCase().includes(needle)) {
+        if (!matches.has(item.target) || item.label.toLowerCase() === needle) matches.set(item.target, item.label);
+      }
+    }
     return ENTITIES.filter((entity) => (
+      matches.has(entity.id) ||
       entity.label.zh.toLowerCase().includes(needle)
       || entity.label.en.toLowerCase().includes(needle)
       || entity.caption.toLowerCase().includes(needle)
-    ));
-  }, [query]);
+    )).map(entity => {
+      const hit = matches.get(entity.id);
+      if (!hit || /^[a-z]+[A-Z][a-zA-Z]+$/.test(hit)) return entity;
+      return { ...entity, label: { zh: entity.label.zh + ' · ' + hit, en: entity.label.en + ' · ' + hit } };
+    });
+  }, [query, members]);
 
   const updateStick = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (stickPointer.current !== event.pointerId) return;
@@ -158,18 +202,17 @@ export default function OpenWorld() {
   const closePanel = () => {
     gameRef.current?.closePanel();
     setPanelId(null);
+    setLocalEntry(null);
   };
 
   /** Opening from the atlas or a directory only works for destinations already lit up. */
   const openEntity = (id: string) => {
-    if (!gameRef.current?.remoteOpen(id)) {
-      gameRef.current?.travelTo(id);
-    }
+    const game = gameRef.current;
+    if (game && !game.remoteOpen(id) && game.travelTo(id)) setPanelId(null);
   };
 
   const travel = (id: string) => {
-    gameRef.current?.travelTo(id);
-    setPanelId(null);
+    if (gameRef.current?.travelTo(id)) setPanelId(null);
   };
 
   const travelZone = (id: ZoneId) => {
@@ -216,6 +259,8 @@ export default function OpenWorld() {
       <div ref={labelsRef} className="ow-labels" aria-hidden="true" />
       <div className="open-world-vignette" aria-hidden="true" />
       <div className="open-world-grain" aria-hidden="true" />
+      {trip && <Donghai game={trip.game} trip={trip.state} en={en} />}
+      {tripError && <div className="dh-note" role="alert">{en ? 'The city could not load. Try again.' : '街区暂时无法加载，请重试。'}</div>}
 
       {error && (
         <section className="ow-modal ow-error" role="alert">
@@ -227,16 +272,16 @@ export default function OpenWorld() {
         </section>
       )}
 
-      {!error && phase === 'title' && (
+      {!error && !trip && phase === 'title' && (
         <div className="ow-title-screen">
           <header className="ow-title-brand"><span className="ow-brand-mark">N</span><span>NEURAL CONNECTION<small>AURORA ATLAS / OPEN WORLD</small></span></header>
           <main className="ow-title-copy">
             <p className="ow-eyebrow"><span /> THE WHOLE SITE, WALKABLE</p>
-            <h1>{en ? <>Every page,<br /><em>as one world.</em></> : <>让整座网站，<br /><em>成为一座世界。</em></>}</h1>
+            <h1>{en ? <>One journey,<br /><em>one world.</em></> : <>一段旅程，<br /><em>一座世界。</em></>}</h1>
             <p className="ow-title-lead">
               {en
-                ? `Stories, characters, world canon, maths, games and the AI rooms all stand here as places you can walk up to. ${TOTAL_ENTITIES} destinations — read, play and talk without ever leaving the world.`
-                : `故事、角色、世界观、数学、游戏与 AI 聊天舱，全部立在这里等你走近。${TOTAL_ENTITIES} 个去处，在世界里直接读、直接玩、直接聊。`}
+                ? `Explore Aurora Atlas and Donghai in one journey with your saved progress. The city connection is provisional while continuous physical travel is being completed.`
+                : `从同一段旅程探索星界馆与东海市，保留原有进度。跨区域连续步行接驳尚在完善，临时东海接驳保留。`}
             </p>
             <div className="ow-title-actions">
               {snapshot?.hasSave && (
@@ -249,6 +294,18 @@ export default function OpenWorld() {
                 <span>{snapshot?.hasSave ? (en ? 'OVERWRITES SAVE' : '覆盖当前进度') : (en ? 'SPACE ALSO STARTS' : '按 Space 也可以开始')}</span>
               </button>
             </div>
+            <details className="ow-title-controls">
+              <summary>{en ? 'Advanced preview settings' : '高级：候选场景设置'}</summary>
+              <button className="ow-button ow-secondary" aria-pressed={!!localScene} onClick={() => {
+              const url = new URL(window.location.href);
+              if (localScene) url.searchParams.delete('localScene');
+              else url.searchParams.set('localScene', '1');
+              window.location.assign(url.href);
+            }}>
+              {localScene ? (en ? 'Hide candidate scenes' : '关闭候选场景') : (en ? 'Preview candidate scenes' : '体验候选场景')}
+            </button>
+              {localScene && <button type="button" className="ow-button ow-secondary" data-donghai-preview onClick={() => enterCity()}>{en ? 'Inspect Donghai without changing save' : '只预览东海实景（不改存档）'}</button>}
+            </details>
             {difficultyPicker}
             <div className="ow-title-controls">
               <span><b>WASD</b>{en ? 'move' : '移动'}</span>
@@ -268,11 +325,28 @@ export default function OpenWorld() {
         </div>
       )}
 
-      {!error && snapshot && (phase === 'playing' || phase === 'paused') && (
+      {!error && !trip && snapshot && (phase === 'playing' || phase === 'paused') && (
         <div className="ow-hud">
           <div className="ow-hud-top-left">
             <div className="ow-hud-brand"><span className="ow-brand-mark">N</span><div><b>NEURAL CONNECTION</b><small>{zone ? zone.caption : 'AURORA ATLAS / CENTRAL HUB'}</small></div></div>
-            <div className="ow-location"><Compass size={15} /><span>{zone ? zone.label[en ? 'en' : 'zh'] : (en ? 'Aurora Atlas · Central Hub' : '星界馆 · 中央枢纽')}</span></div>
+            <div className="ow-location"><Compass size={15} /><span>{localScene?.atHarbor ? (en ? 'Donghai Harbor' : '东海市港口') : zone ? zone.label[en ? 'en' : 'zh'] : (en ? 'Aurora Atlas · Central Hub' : '星界馆 · 中央枢纽')}</span></div>
+            {localScene && (
+              <div className="ow-local-chip">
+                <span>{en ? 'Preview' : '候选场景'}</span>
+                {localScene.stats.error ? (en ? 'Some details are unavailable' : '部分场景暂时无法加载')
+                  : !snapshot.trial && phase === 'playing' && (
+                    <button type="button" data-harbor-travel onClick={() => {
+                      if (localScene.atHarbor) gameRef.current?.travelToZone('world');
+                      else gameRef.current?.visitHarbor();
+                    }}>
+                      {localScene.atHarbor ? (en ? 'Return to the plaza' : '返回世界广场') : (en ? 'Visit the harbor' : '前往东海市港口')}
+                    </button>
+                  )}
+              </div>
+            )}
+            {!snapshot.trial && phase === 'playing' && !mapVisible && <button data-donghai className="ow-button ow-donghai-link" onClick={() => enterCity()}>
+              <Compass size={15}/>{en ? 'Donghai city connection (provisional)' : '东海市接驳（临时）'}
+            </button>}
           </div>
 
           <div className="ow-objective">
@@ -309,7 +383,11 @@ export default function OpenWorld() {
                 {snapshot.streak > 0 && <em>{en ? `streak ×${snapshot.streak}` : `连击 ×${snapshot.streak}`}</em>}
                 {snapshot.difficulty !== 'relaxed' && <i>{en ? 'a wrong guess breaks the streak' : '认错会断连击'}</i>}
               </footer>
+              {!snapshot.trial && <ClubGuide view={snapshot.boardClub} en={en} onTravel={travel}/>}
             </div>
+          )}
+          {!snapshot.commission && !snapshot.trial && !panelEntity && snapshot.boardClub.state.active && (
+            <div className="ow-commission"><ClubGuide view={snapshot.boardClub} en={en} onTravel={travel}/></div>
           )}
 
           {snapshot.meteor && snapshot.meteorBearing !== null && !panelEntity && (
@@ -371,6 +449,12 @@ export default function OpenWorld() {
               <b>{target.label[en ? 'en' : 'zh']}</b>
             </button>
           )}
+          {!target && localTargetId && !panelEntity && !localEntry && (
+            <button className="ow-interaction" onClick={() => gameRef.current?.openLocalEntry(localTargetId)}>
+              <span>E</span>
+              <b>{localScene?.targetName}</b>
+            </button>
+          )}
           {snapshot.trial && trialCourse && !panelEntity && (
             <div className="ow-trial-hud">
               <div className="ow-trial-hud-top">
@@ -413,7 +497,10 @@ export default function OpenWorld() {
               onPointerCancel={stopStick}
             ><span style={{ transform: `translate(${stick.x}px,${stick.y}px)` }} /></div>
             <div className="ow-touch-actions">
-              <button onPointerDown={() => { if (target) gameRef.current?.openEntity(target.id); }}>{en ? 'Open' : '打开'}</button>
+              <button onPointerDown={() => {
+                if (target) gameRef.current?.openEntity(target.id);
+                else if (localTargetId) gameRef.current?.openLocalEntry(localTargetId);
+              }}>{en ? 'Open' : '打开'}</button>
               <button onPointerDown={() => gameRef.current?.pressJump()}>{en ? 'Jump' : '跳'}</button>
               <button onPointerDown={() => gameRef.current?.setVirtualMove(0, 1)}>{en ? 'Dash' : '前进'}</button>
             </div>
@@ -438,7 +525,7 @@ export default function OpenWorld() {
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder={en ? 'Search every destination…' : '搜索全站去处…'}
+                placeholder={en ? 'Search destinations, terms and stories…' : '搜索去处、词条、短篇和规则…'}
                 aria-label={en ? 'Search destinations' : '搜索去处'}
               />
               {query && <button onClick={() => setQuery('')} aria-label={en ? 'Clear' : '清除'}><X size={14} /></button>}
@@ -454,7 +541,7 @@ export default function OpenWorld() {
                         key={entity.id}
                         entity={entity}
                         en={en}
-                        visited={gameRef.current?.isVisited(entity.id) ?? false}
+                        visited={mapVisited.has(entity.id)}
                         onTravel={travel}
                         onOpen={openEntity}
                       />
@@ -481,7 +568,7 @@ export default function OpenWorld() {
                             key={entity.id}
                             entity={entity}
                             en={en}
-                            visited={gameRef.current?.isVisited(entity.id) ?? false}
+                            visited={mapVisited.has(entity.id)}
                             onTravel={travel}
                             onOpen={openEntity}
                           />
@@ -528,10 +615,19 @@ export default function OpenWorld() {
       {!error && panelEntity && (
         <WorldPanel
           entity={panelEntity}
+          club={snapshot?.boardClub}
+          onClub={action=>gameRef.current?.actOnClub(panelEntity.id,action) ?? false}
           onClose={closePanel}
           onOpen={openEntity}
           onTravel={travel}
         />
+      )}
+
+      {!error && localEntry && !panelEntity && (
+        <LocalScenePanel entry={localEntry} onClose={closePanel}
+          active={!!(localScene?.switchedOn || localScene?.seated)}
+          onUse={() => { gameRef.current?.useHarborItem(localEntry.id); closePanel(); }}
+          onPortConnection={localScene?.atHarbor && localEntry.id === 'wg2a-0090' ? () => { closePanel(); enterCity('port'); } : undefined} />
       )}
 
       {!error && shopOpen && snapshot && (

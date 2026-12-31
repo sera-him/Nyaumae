@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ScanLine } from 'lucide-react';
 import { L } from '@/lib/translations/manual';
 import { useLocale } from '@/hooks/useLocale';
+import { darkMask, hasTwoHorizontalStrokes, otsuThreshold, stripBorderLines } from '@/lib/ocrPreprocess';
 import './HandwritingOcrPage.css';
 
 /* ── 采集纸常量（与训练脚本一致） ───────────────────────── */
@@ -16,12 +17,13 @@ const GLYPH = 64;
 const LOW_CONF = 0.75;
 const MAX_SIDE = 2400;
 
-const ORT_CDN = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+const ORT_LOCAL_BASE = `${import.meta.env.BASE_URL}ocr/ort/`;
 const MODEL_URL = `${import.meta.env.BASE_URL}ocr/model.onnx`;
 
 /* ── ONNX Runtime 的最小类型 ─────────────────────────────── */
 
 interface OrtSession {
+  release(): Promise<void>;
   run(feeds: Record<string, unknown>): Promise<Record<string, { data: Float32Array; dims: number[] }>>;
 }
 
@@ -38,7 +40,10 @@ function loadScript(src: string): Promise<void> {
     const existing = document.querySelector<HTMLScriptElement>(`script[data-ort="${src}"]`);
     if (existing) {
       if (existing.dataset.loaded === '1') resolve();
-      else existing.addEventListener('load', () => resolve(), { once: true });
+      else {
+        existing.addEventListener('load', () => resolve(), { once: true });
+        existing.addEventListener('error', () => reject(new Error('运行时脚本加载失败')), { once: true });
+      }
       return;
     }
     const el = document.createElement('script');
@@ -49,7 +54,7 @@ function loadScript(src: string): Promise<void> {
       el.dataset.loaded = '1';
       resolve();
     };
-    el.onerror = () => reject(new Error('运行时脚本加载失败'));
+    el.onerror = () => { el.remove(); reject(new Error('运行时脚本加载失败')); };
     document.head.appendChild(el);
   });
 }
@@ -57,48 +62,21 @@ function loadScript(src: string): Promise<void> {
 async function loadOrt(): Promise<OrtApi> {
   if (!ortPromise) {
     ortPromise = (async () => {
-      await loadScript(`${ORT_CDN}ort.min.js`);
+      await loadScript(`${ORT_LOCAL_BASE}ort.min.js`);
       const api = (window as unknown as { ort?: OrtApi }).ort;
       if (!api) throw new Error('没能初始化推理运行时');
-      api.env.wasm.wasmPaths = ORT_CDN;
+      api.env.wasm.wasmPaths = ORT_LOCAL_BASE;
       api.env.wasm.numThreads = 1;
       return api;
-    })();
+    })().catch((error) => {
+      ortPromise = null;
+      throw error;
+    });
   }
   return ortPromise;
 }
 
 /* ── 图像处理 ────────────────────────────────────────────── */
-
-function otsuThreshold(gray: Uint8ClampedArray | Float32Array, stride = 1): number {
-  const hist = new Uint32Array(256);
-  let total = 0;
-  for (let i = 0; i < gray.length; i += stride) {
-    hist[gray[i] | 0] += 1;
-    total += 1;
-  }
-  let sum = 0;
-  for (let i = 0; i < 256; i += 1) sum += i * hist[i];
-  let sumB = 0;
-  let wB = 0;
-  let best = 0;
-  let bestVar = -1;
-  for (let t = 0; t < 256; t += 1) {
-    wB += hist[t];
-    if (wB === 0) continue;
-    const wF = total - wB;
-    if (wF === 0) break;
-    sumB += t * hist[t];
-    const mB = sumB / wB;
-    const mF = (sum - sumB) / wF;
-    const between = wB * wF * (mB - mF) * (mB - mF);
-    if (between > bestVar) {
-      bestVar = between;
-      best = t;
-    }
-  }
-  return best || 128;
-}
 
 function refineLines(
   inkMask: Uint8Array,
@@ -191,31 +169,7 @@ function normalizeCell(
   for (let i = 0; i < cell.length; i += 1) norm[i] = Math.min(255, cell[i] * scale);
 
   const th = otsuThreshold(norm, 3);
-  const ink = new Uint8Array(cell.length);
-  for (let i = 0; i < cell.length; i += 1) ink[i] = norm[i] < th ? 1 : 0;
-
-  // 去掉贴边的残余格线
-  const band = Math.max(2, Math.floor(Math.min(cw, ch) * 0.14));
-  const rowInk = new Float32Array(ch);
-  for (let y = 0; y < ch; y += 1) {
-    let c = 0;
-    for (let x = 0; x < cw; x += 1) c += ink[y * cw + x];
-    rowInk[y] = c / cw;
-  }
-  for (let y = 0; y < ch; y += 1) {
-    if (y < band || y >= ch - band) {
-      if (rowInk[y] > 0.55) ink.fill(0, y * cw, (y + 1) * cw);
-    }
-  }
-  for (let x = 0; x < cw; x += 1) {
-    if (x < band || x >= cw - band) {
-      let c = 0;
-      for (let y = 0; y < ch; y += 1) c += ink[y * cw + x];
-      if (c / ch > 0.55) {
-        for (let y = 0; y < ch; y += 1) ink[y * cw + x] = 0;
-      }
-    }
-  }
+  const ink = stripBorderLines(darkMask(norm, th), cw, ch);
 
   let minX = cw;
   let minY = ch;
@@ -292,7 +246,7 @@ interface OcrResult {
   cells: number;
   gridOk: boolean;
   meanConf: number;
-  rows: { char: string; pred: string; conf: number[] }[];
+  rows: { char: string; pred: (string | null)[]; conf: (number | null)[] }[];
   low: { row: string; col: number; char: string; conf: number }[];
   hits: CellHit[];
 }
@@ -320,8 +274,7 @@ async function recognizeSheet(
   }
 
   const th = otsuThreshold(gray, 5);
-  const inkMask = new Uint8Array(width * height);
-  for (let i = 0; i < gray.length; i += 1) inkMask[i] = gray[i] < th ? 1 : 0;
+  const inkMask = darkMask(gray, th);
 
   const sx = width / REF_W;
   const sy = height / REF_H;
@@ -378,29 +331,34 @@ async function recognizeSheet(
     let bestIdx = 0;
     let denom = 0;
     for (let k = 0; k < classes; k += 1) {
-      const v = Math.exp(logits[i * classes + k]);
-      denom += v;
       if (logits[i * classes + k] > best) {
         best = logits[i * classes + k];
         bestIdx = k;
       }
     }
-    let maxProb = 0;
-    for (let k = 0; k < classes; k += 1) {
-      const p = Math.exp(logits[i * classes + k]) / denom;
-      if (p > maxProb) maxProb = p;
+    // A thin pair of separate strokes can be misclassified as 一. Keep the
+    // model's actual score for the selected character so corrections are
+    // flagged for review, never borrowing confidence from a different class.
+    if (CHARS[bestIdx] === '一' && hasTwoHorizontalStrokes(tiles[i], GLYPH)) {
+      bestIdx = CHARS.indexOf('二');
     }
-    confSum += maxProb;
-    hits.push({ ...meta[i], char: CHARS[bestIdx], conf: maxProb });
+    for (let k = 0; k < classes; k += 1) {
+      denom += Math.exp(logits[i * classes + k] - best);
+    }
+    const confidence = Math.exp(logits[i * classes + bestIdx] - best) / denom;
+    confSum += confidence;
+    hits.push({ ...meta[i], char: CHARS[bestIdx], conf: confidence });
   }
 
   const rows = CHARS.map((char, r) => {
-    const rowHits = hits.filter((h) => h.row === r);
-    return {
-      char,
-      pred: rowHits.map((h) => h.char).join(''),
-      conf: rowHits.map((h) => h.conf),
-    };
+    const pred: (string | null)[] = Array(15).fill(null);
+    const conf: (number | null)[] = Array(15).fill(null);
+    for (const hit of hits) {
+      if (hit.row !== r || hit.col < 0 || hit.col >= 15) continue;
+      pred[hit.col] = hit.char;
+      conf[hit.col] = hit.conf;
+    }
+    return { char, pred, conf };
   });
 
   const low = hits
@@ -457,6 +415,19 @@ export default function HandwritingOcrPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sessionRef = useRef<OrtSession | null>(null);
   const drawRef = useRef<HTMLCanvasElement | null>(null);
+  const disposed = useRef(false);
+  const working = useRef(false);
+  const previewRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    disposed.current = false;
+    return () => {
+      disposed.current = true;
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+      if (!working.current && sessionRef.current) void sessionRef.current.release();
+      drawRef.current = null;
+    };
+  }, []);
 
   const paint = useCallback(() => {
     const canvas = canvasRef.current;
@@ -473,6 +444,11 @@ export default function HandwritingOcrPage() {
 
   const handleFile = useCallback(
     async (file: File) => {
+      if (working.current) return;
+      if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+      previewRef.current = null;
+      drawRef.current = null;
+      setPreview(null);
       setError('');
       setResult(null);
       setStatus('');
@@ -480,23 +456,30 @@ export default function HandwritingOcrPage() {
         setError(en ? 'Please upload an image (JPG / PNG). Export the PDF page as an image first.' : '请上传图片（JPG / PNG）。PDF 请先导出成图片再上传。');
         return;
       }
+      working.current = true;
       setBusy(true);
+      let bitmap: ImageBitmap | undefined;
       const t0 = performance.now();
       try {
         setStatus(en ? 'Loading model…' : '正在加载模型…');
         const ort = await loadOrt();
+        if (disposed.current) return;
         if (!sessionRef.current) {
           sessionRef.current = await ort.InferenceSession.create(MODEL_URL, {
             executionProviders: ['wasm'],
             graphOptimizationLevel: 'all',
           });
         }
+        if (disposed.current) return;
         setStatus(en ? 'Locating the grid and reading cells…' : '正在定位网格、切格识别…');
-        const bitmap = await createImageBitmap(file);
+        bitmap = await createImageBitmap(file);
+        if (disposed.current) return;
         const { result: res, draw } = await recognizeSheet(bitmap, ort, sessionRef.current);
+        if (disposed.current) return;
         drawRef.current = draw;
         setResult(res);
-        setPreview(URL.createObjectURL(file));
+        previewRef.current = URL.createObjectURL(file);
+        setPreview(previewRef.current);
         const sec = ((performance.now() - t0) / 1000).toFixed(1);
         setStatus(
           en
@@ -505,9 +488,16 @@ export default function HandwritingOcrPage() {
         );
         paint();
       } catch (e) {
-        setError(e instanceof Error ? e.message : String(e));
+        if (!disposed.current) {
+          setStatus('');
+          setError(e instanceof Error ? e.message : String(e));
+        }
       } finally {
-        setBusy(false);
+        bitmap?.close();
+        working.current = false;
+        if (disposed.current) {
+          if (sessionRef.current) void sessionRef.current.release();
+        } else setBusy(false);
       }
     },
     [en, paint],
@@ -534,9 +524,13 @@ export default function HandwritingOcrPage() {
             if (file) void handleFile(file);
           }}
           role="button"
-          tabIndex={0}
+          aria-disabled={busy}
+          tabIndex={busy ? -1 : 0}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click();
+            if (!busy && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              inputRef.current?.click();
+            }
           }}
         >
           <ScanLine size={26} aria-hidden />
@@ -547,6 +541,7 @@ export default function HandwritingOcrPage() {
           <input
             ref={inputRef}
             type="file"
+            disabled={busy}
             accept="image/*"
             hidden
             onChange={(e) => {
@@ -584,11 +579,11 @@ export default function HandwritingOcrPage() {
                     <tr key={row.char}>
                       <th scope="row">{row.char}</th>
                       {Array.from({ length: 15 }, (_, i) => {
-                        const ch = row.pred[i] ?? '';
-                        const conf = row.conf[i] ?? 0;
+                        const ch = row.pred[i];
+                        const conf = row.conf[i];
                         return (
-                          <td key={i} className={conf < LOW_CONF ? 'is-low' : ''} title={`置信度 ${(conf * 100).toFixed(1)}%`}>
-                            {ch}
+                          <td key={i} className={conf !== null && conf < LOW_CONF ? 'is-low' : ''} title={conf === null ? '空字格' : `置信度 ${(conf * 100).toFixed(1)}%`}>
+                            {ch ?? '—'}
                           </td>
                         );
                       })}

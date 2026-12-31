@@ -1,0 +1,2130 @@
+[
+  {
+    "id": "wg2b-0005",
+    "owner": "B",
+    "original": {
+      "name": "滨水步行道与自行车停放架",
+      "scene": "沿海堤步行道 / 河桥旁步道，与既有\"河、桥、海\"场景相接。",
+      "appearance": "步道铺浅灰防滑砖宽约 3.0m，外侧金属护栏高 1.1m（圆管扶手 + 竖杆）；步道边间隔设置 U 形自行车停放架（镀锌钢，弯杆高约 0.85m）；架上常停 2–4 辆自行车 / 小电动自行车，轮胎粗细、车筐、车锁各不相同。",
+      "interaction": "自行车可被查看，车铃可按（联动 0044）；停放架固定；步道护栏不可翻越穿模。",
+      "canon": "候选·待 canon 复核",
+      "source": "既有河、桥、海场景（`大人国的小女孩_两卷精编约10万字.txt` 章节）；步道与停放架为候选。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_001.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0005",
+      "at": [
+        3.903,
+        1.132,
+        10.028
+      ],
+      "stand": [
+        4.36,
+        11.13
+      ],
+      "eye": [
+        4.07,
+        1.28,
+        10.76
+      ],
+      "action": "按响车铃"
+    },
+    "evidence": {
+      "id": "wg2b-0005",
+      "at": [
+        3.903,
+        1.132,
+        10.028
+      ],
+      "stand": [
+        4.36,
+        11.13
+      ],
+      "eye": [
+        4.07,
+        1.28,
+        10.76
+      ],
+      "node": "W4B_CoastBell",
+      "evidence": "海滨原护栏+镀锌U架、3辆真实不同车，车铃实体挂在第3辆车把，按压回弹",
+      "action": "按响车铃"
+    },
+    "realBrowser": {
+      "id": "wg2b-0005",
+      "ray": {
+        "id": "wg2b-0005",
+        "first": "W4B_CoastBell_1",
+        "opaque": "W4B_CoastBell_1",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": "车铃拨片轻弹后复位。"
+    },
+    "proofFile": "proof/webgl/wg2b-0005.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W4B_CoastBell",
+      "clip": "W4B_BikeBellPulse",
+      "closeAction": "按响车铃",
+      "openedNote": "车铃拨片轻弹后复位。",
+      "closedNote": "车铃已复位。",
+      "mode": "pulse"
+    }
+  },
+  {
+    "id": "wg2b-0054",
+    "owner": "B",
+    "original": {
+      "name": "电动车 / 自行车充电停靠点",
+      "scene": "街角空坪、店家门口墙边。",
+      "appearance": "一排金属停车架，旁设壁挂式充电插座排（带防雨罩）；几辆电动车插着充电线，车座挂雨衣；地面留充电线走线痕迹。",
+      "interaction": "可查看插座与充电线；车辆不可骑走；充电枪不可拔下（候选）。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_002.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0054",
+      "at": [
+        7.5,
+        1.333,
+        -7.551
+      ],
+      "stand": [
+        7.95,
+        -5.6
+      ],
+      "eye": [
+        7.65,
+        1.4,
+        -6.79
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0054",
+      "at": [
+        7.5,
+        1.333,
+        -7.551
+      ],
+      "stand": [
+        7.95,
+        -5.6
+      ],
+      "eye": [
+        7.65,
+        1.4,
+        -6.79
+      ],
+      "node": "W4B_ChargeOutlets",
+      "evidence": "带防雨罩壁接插座、三根真实走线接入实体电瓶，只可看不连接真实电力"
+    },
+    "realBrowser": {
+      "id": "wg2b-0054",
+      "ray": {
+        "id": "wg2b-0054",
+        "first": "W4B_ChargeOutlets_1",
+        "opaque": "W4B_ChargeOutlets_1",
+        "material": "Transit_Enamel"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0054.png"
+  },
+  {
+    "id": "wg2b-0206",
+    "owner": "B",
+    "original": {
+      "name": "非机动车停车充电雨棚",
+      "scene": "街角电动车集中停放区",
+      "appearance": "小型金属雨棚，下停电动车，壁挂充电插座；棚顶积水槽；车辆排列。",
+      "interaction": "可查看充电车辆；插座防雨罩；车辆不可骑走。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_005.md"
+      }
+    },
+    "V15status": "legacy-mapped-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0206",
+      "at": [
+        6.9,
+        2.269,
+        -5.983
+      ],
+      "stand": [
+        6.9,
+        -5.26
+      ],
+      "eye": [
+        7,
+        2.47,
+        -4.97
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0206",
+      "at": [
+        6.9,
+        2.269,
+        -5.983
+      ],
+      "stand": [
+        6.9,
+        -5.26
+      ],
+      "eye": [
+        7.0,
+        2.47,
+        -4.97
+      ],
+      "node": "W4B_ChargeCanopy",
+      "evidence": "独立电动车金属雨棚、桶形落水管、实际受保护三辆车和锁住充电插头"
+    },
+    "realBrowser": {
+      "id": "wg2b-0206",
+      "ray": {
+        "id": "wg2b-0206",
+        "first": "W4B_ChargeCanopy_2",
+        "opaque": "W4B_ChargeCanopy_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0206.png"
+  },
+  {
+    "id": "wg2b-0905",
+    "owner": "B",
+    "original": {
+      "name": "非机动车棚靠墙车位",
+      "scene": "自行车停车区靠墙",
+      "appearance": "靠墙留出一排自行车位，铁架贴墙；地面标线；墙边放锁链。",
+      "interaction": "可靠车上锁（候选）；车位固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_019.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0905",
+      "at": [
+        9.22,
+        0.845,
+        -7.633
+      ],
+      "stand": [
+        9.95,
+        -6.35
+      ],
+      "eye": [
+        9.72,
+        1.01,
+        -6.88
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0905",
+      "at": [
+        9.22,
+        0.845,
+        -7.633
+      ],
+      "stand": [
+        9.95,
+        -6.35
+      ],
+      "eye": [
+        9.72,
+        1.01,
+        -6.88
+      ],
+      "node": "W4B_ChargingWall",
+      "evidence": "靠墙独立真实后轮锁位及墙环，电动车停在有锁件的物理槽"
+    },
+    "realBrowser": {
+      "id": "wg2b-0905",
+      "ray": {
+        "id": "wg2b-0905",
+        "first": "W4B_ChargingWall_2",
+        "opaque": "W4B_ChargingWall_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0905.png"
+  },
+  {
+    "id": "wg2b-0306",
+    "owner": "B",
+    "original": {
+      "name": "沿街自行车停放架群",
+      "scene": "商业街外侧停车带",
+      "appearance": "一排 U 形停车架，停私人自行车；车筐雨衣各异；架脚水泥固定。",
+      "interaction": "可查看车辆；架体固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_007.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0306",
+      "at": [
+        -4.22,
+        0.865,
+        -6.54
+      ],
+      "stand": [
+        -4.22,
+        -5.08
+      ],
+      "eye": [
+        -4.2,
+        1.21,
+        -5.65
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0306",
+      "at": [
+        -4.22,
+        0.865,
+        -6.54
+      ],
+      "stand": [
+        -4.22,
+        -5.08
+      ],
+      "eye": [
+        -4.2,
+        1.21,
+        -5.65
+      ],
+      "node": "W4B_PrivateRack",
+      "evidence": "独立私车带；镀锌U架、水泥地脚、2辆不同私人自行车、篮筐和锁"
+    },
+    "realBrowser": {
+      "id": "wg2b-0306",
+      "ray": {
+        "id": "wg2b-0306",
+        "first": "W4B_PrivateRack_2",
+        "opaque": "W4B_PrivateRack_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0306.png"
+  },
+  {
+    "id": "wg2b-0955",
+    "owner": "B",
+    "original": {
+      "name": "车站非机动车停放标线",
+      "scene": "站牌旁地面",
+      "appearance": "地面画非机动车停放框线与车位编号，标线磨淡；砖面磨亮。",
+      "interaction": "地面固定；车辆停靠（候选）。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_020.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0955",
+      "at": [
+        -4.22,
+        0.067,
+        -5.375
+      ],
+      "stand": [
+        -4.22,
+        -4.9
+      ],
+      "eye": [
+        -4.19,
+        0.74,
+        -4.95
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0955",
+      "at": [
+        -4.22,
+        0.067,
+        -5.375
+      ],
+      "stand": [
+        -4.22,
+        -4.9
+      ],
+      "eye": [
+        -4.19,
+        0.74,
+        -4.95
+      ],
+      "node": "W4B_StationMark",
+      "evidence": "私车停车位长短涂线和实体磨损编号，非共享区地面线"
+    },
+    "realBrowser": {
+      "id": "wg2b-0955",
+      "ray": {
+        "id": "wg2b-0955",
+        "first": "W4B_StationMark",
+        "opaque": "W4B_StationMark",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0955.png"
+  },
+  {
+    "id": "wg2b-0607",
+    "owner": "B",
+    "original": {
+      "name": "非机动车道遮阳雨棚",
+      "scene": "沿街非机动车道旁",
+      "appearance": "长条形棚沿车道搭设，棚板半透明；支架间隔排列；棚下留自行车停靠位。",
+      "interaction": "棚下停靠避雨；棚体固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_013.md"
+      }
+    },
+    "V15status": "legacy-mapped-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0607",
+      "at": [
+        0.92,
+        2.245,
+        10.382
+      ],
+      "stand": [
+        0.92,
+        11.28
+      ],
+      "eye": [
+        0.89,
+        2.35,
+        11.38
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0607",
+      "at": [
+        0.92,
+        2.245,
+        10.382
+      ],
+      "stand": [
+        0.92,
+        11.28
+      ],
+      "eye": [
+        0.89,
+        2.35,
+        11.38
+      ],
+      "node": "W4B_LongLaneCanopy",
+      "evidence": "沿真正非机动车道路侧长条半透明顶棚，与现有两候车亭和充电棚独立，棚下停靠位与遮雨状态"
+    },
+    "realBrowser": {
+      "id": "wg2b-0607",
+      "ray": {
+        "id": "wg2b-0607",
+        "first": "W4B_LongLaneCanopy_2",
+        "opaque": "W4B_LongLaneCanopy_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0607.png"
+  },
+  {
+    "id": "wg2b-0157",
+    "owner": "B",
+    "original": {
+      "name": "街边共享单车停车点标识线",
+      "scene": "街角空坪地面",
+      "appearance": "地面白线框出停车区，内喷编号与方向箭头；线边磨损失色；区内停少量单车。",
+      "interaction": "车辆可查看；标识线不可擦除。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_004.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0157",
+      "at": [
+        2.55,
+        0.067,
+        10.385
+      ],
+      "stand": [
+        2.55,
+        11.24
+      ],
+      "eye": [
+        2.57,
+        0.88,
+        11.13
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0157",
+      "at": [
+        2.55,
+        0.067,
+        10.385
+      ],
+      "stand": [
+        2.55,
+        11.24
+      ],
+      "eye": [
+        2.57,
+        0.88,
+        11.13
+      ],
+      "node": "W4B_SharedMarks",
+      "evidence": "共享车位原设计白线编号与方向箭头；真实少量共享车停在框内"
+    },
+    "realBrowser": {
+      "id": "wg2b-0157",
+      "ray": {
+        "id": "wg2b-0157",
+        "first": "W4B_SharedMarks",
+        "opaque": "W4B_SharedMarks",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0157.png"
+  },
+  {
+    "id": "wg2b-0756",
+    "owner": "B",
+    "original": {
+      "name": "非机动车停放区遮阳布",
+      "scene": "自行车停放区上方",
+      "appearance": "停放区上方拉遮阳布棚，布面褪色；支架固定；布下留车位。",
+      "interaction": "布棚下停靠；布体固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_016.md"
+      }
+    },
+    "V15status": "legacy-mapped-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0756",
+      "at": [
+        9.41,
+        2.2,
+        10.395
+      ],
+      "stand": [
+        9.41,
+        11.15
+      ],
+      "eye": [
+        9.45,
+        2.44,
+        11.74
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0756",
+      "at": [
+        9.41,
+        2.2,
+        10.395
+      ],
+      "stand": [
+        9.41,
+        11.15
+      ],
+      "eye": [
+        9.45,
+        2.44,
+        11.74
+      ],
+      "node": "W4B_ClothCanopy",
+      "evidence": "另建有实际弧形垂布褪色支架和挂绳的布棚，下面真实车位"
+    },
+    "realBrowser": {
+      "id": "wg2b-0756",
+      "ray": {
+        "id": "wg2b-0756",
+        "first": "W4B_ClothCanopy_3",
+        "opaque": "W4B_ClothCanopy_3",
+        "material": "Transit_Enamel"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0756.png"
+  },
+  {
+    "id": "wg2b-0801",
+    "owner": "B",
+    "original": {
+      "name": "公交站非机动车停放铁架",
+      "scene": "站牌旁空地",
+      "appearance": "斜插式铁架供自行车 / 助力车停靠上锁，铁架锈点；架间留车位；地面标线。",
+      "interaction": "可靠车落锁（候选）；铁架固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_017.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0801",
+      "at": [
+        7.68,
+        0.555,
+        9.77
+      ],
+      "stand": [
+        7.1,
+        10.79
+      ],
+      "eye": [
+        7.13,
+        0.84,
+        10.38
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0801",
+      "at": [
+        7.68,
+        0.555,
+        9.77
+      ],
+      "stand": [
+        7.1,
+        10.79
+      ],
+      "eye": [
+        7.13,
+        0.84,
+        10.38
+      ],
+      "node": "W4B_StationIronRack",
+      "evidence": "不同于U架的实际斜插式前/后轮铁架，锈色，车轮进入架距，真实可查看锁"
+    },
+    "realBrowser": {
+      "id": "wg2b-0801",
+      "ray": {
+        "id": "wg2b-0801",
+        "first": "W4B_StationIronRack_2",
+        "opaque": "W4B_StationIronRack_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0801.png"
+  },
+  {
+    "id": "wg2b-0356",
+    "owner": "B",
+    "original": {
+      "name": "助力车头盔挂扣",
+      "scene": "电动车把 / 车后挂扣",
+      "appearance": "车把挂钩挂头盔 / 雨衣；头盔挂扣系带；车筐朝前。",
+      "interaction": "可查看头盔；不可取走。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_008.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0356",
+      "at": [
+        9.65,
+        0.895,
+        10.1
+      ],
+      "stand": [
+        9.92,
+        11.1
+      ],
+      "eye": [
+        9.72,
+        1.12,
+        10.76
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0356",
+      "at": [
+        9.65,
+        0.895,
+        10.1
+      ],
+      "stand": [
+        9.92,
+        11.1
+      ],
+      "eye": [
+        9.72,
+        1.12,
+        10.76
+      ],
+      "node": "W4B_HelmetHook",
+      "evidence": "助力车把独立小挂钩、立体头盔、带扣与系带，不能取走"
+    },
+    "realBrowser": {
+      "id": "wg2b-0356",
+      "ray": {
+        "id": "wg2b-0356",
+        "first": "W4B_HelmetHook_2",
+        "opaque": "W4B_HelmetHook_2",
+        "material": "Transit_Enamel"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0356.png"
+  },
+  {
+    "id": "wg2b-0406",
+    "owner": "B",
+    "original": {
+      "name": "街边车筐杂物",
+      "scene": "停放车辆车筐内",
+      "appearance": "车筐放塑料袋 / 雨衣 / 水瓶；筐网孔可见；杂物随车主不同。",
+      "interaction": "可查看筐内物；不可取走。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_009.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0406",
+      "at": [
+        4.106,
+        1.039,
+        10.221
+      ],
+      "stand": [
+        4.02,
+        11.14
+      ],
+      "eye": [
+        4.21,
+        1.27,
+        10.77
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0406",
+      "at": [
+        4.106,
+        1.039,
+        10.221
+      ],
+      "stand": [
+        4.02,
+        11.14
+      ],
+      "eye": [
+        4.21,
+        1.27,
+        10.77
+      ],
+      "node": "W4B_BasketLooseGoods",
+      "evidence": "真实中空车筐与内部塑料包、瓶、折叠纸，静态可看不取"
+    },
+    "realBrowser": {
+      "id": "wg2b-0406",
+      "ray": {
+        "id": "wg2b-0406",
+        "first": "W4B_BasketLooseGoods_2",
+        "opaque": "W4B_BasketLooseGoods_2",
+        "material": "Transit_Enamel"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0406.png"
+  },
+  {
+    "id": "wg2b-0656",
+    "owner": "B",
+    "original": {
+      "name": "非机动车停车区地桩",
+      "scene": "自行车停车区地面",
+      "appearance": "短地桩间隔排列供锁车；桩头磨亮；桩间留停车位；地面标线。",
+      "interaction": "桩体固定；车辆停靠上锁（候选）。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_014.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0656",
+      "at": [
+        12.3,
+        0.479,
+        9.63
+      ],
+      "stand": [
+        12.2,
+        10.43
+      ],
+      "eye": [
+        12.23,
+        0.94,
+        10.25
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0656",
+      "at": [
+        12.3,
+        0.479,
+        9.63
+      ],
+      "stand": [
+        12.2,
+        10.43
+      ],
+      "eye": [
+        12.23,
+        0.94,
+        10.25
+      ],
+      "node": "W4B_LockPosts",
+      "evidence": "非自行车架的短锁车地桩、金属锁环、底部真实固定及空位线"
+    },
+    "realBrowser": {
+      "id": "wg2b-0656",
+      "ray": {
+        "id": "wg2b-0656",
+        "first": "W4B_LockPosts_2",
+        "opaque": "W4B_LockPosts_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0656.png"
+  },
+  {
+    "id": "wg2b-0053",
+    "owner": "B",
+    "original": {
+      "name": "候车亭带盖垃圾桶与分类投放口",
+      "scene": "候车亭一端，靠墙角。",
+      "appearance": "双桶分类垃圾桶约 0.6m 高，金属桶身 + 塑料投放口，桶盖微翘；桶身套可更换垃圾袋，口沿露纸团；表面贴分类标识贴纸。",
+      "interaction": "投放口可开合（候选）；桶体固定不可移动；满溢程度随时段变化。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_002.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0053",
+      "at": [
+        -9.1,
+        0.35,
+        -2.595
+      ],
+      "stand": [
+        -9.15,
+        -1.73
+      ],
+      "eye": [
+        -9.12,
+        0.65,
+        -1.92
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0053",
+      "at": [
+        -9.1,
+        0.35,
+        -2.595
+      ],
+      "stand": [
+        -9.15,
+        -1.73
+      ],
+      "eye": [
+        -9.12,
+        0.65,
+        -1.92
+      ],
+      "node": "W4B_DualBinBody",
+      "evidence": "实体双分类金属桶，空心内壁垃圾袋、四周螺丝、原分类标贴，可由不同实际盖/踏板控制，填充量随时段"
+    },
+    "realBrowser": {
+      "id": "wg2b-0053",
+      "ray": {
+        "id": "wg2b-0053",
+        "first": "W4B_DualBinBody_3",
+        "opaque": "W4B_DualBinBody_3",
+        "material": "Transit_Print"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0053.png"
+  },
+  {
+    "id": "wg2b-0455",
+    "owner": "B",
+    "original": {
+      "name": "候车亭垃圾桶盖",
+      "scene": "亭内分类垃圾桶",
+      "appearance": "带盖双桶，投放口翻盖；桶身金属；盖面磨亮。",
+      "interaction": "翻盖可开合；桶固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_010.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0455",
+      "at": [
+        -8.64,
+        0.622,
+        -2.7
+      ],
+      "stand": [
+        -8.68,
+        -1.7
+      ],
+      "eye": [
+        -8.65,
+        0.94,
+        -2.11
+      ],
+      "action": "掀开投放口"
+    },
+    "evidence": {
+      "id": "wg2b-0455",
+      "at": [
+        -8.64,
+        0.622,
+        -2.7
+      ],
+      "stand": [
+        -8.68,
+        -1.7
+      ],
+      "eye": [
+        -8.65,
+        0.94,
+        -2.11
+      ],
+      "node": "W4B_BinManualLid",
+      "evidence": "独立手动翻盖及金属铰链，真正GLB开/合clip",
+      "action": "掀开投放口"
+    },
+    "realBrowser": {
+      "id": "wg2b-0455",
+      "ray": {
+        "id": "wg2b-0455",
+        "first": "W4B_BinManualLid_2",
+        "opaque": "W4B_BinManualLid_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": "手掀垃圾桶盖；桶体保持固定。"
+    },
+    "proofFile": "proof/webgl/wg2b-0455.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W4B_BinManualLid",
+      "clip": "W4B_ManualBinOpen",
+      "closeAction": "合上投放口",
+      "openedNote": "手掀垃圾桶盖；桶体保持固定。",
+      "closedNote": "手动投放口已合上。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-0506",
+    "owner": "B",
+    "original": {
+      "name": "候车垃圾桶脚踏开盖",
+      "scene": "候车亭垃圾桶",
+      "appearance": "带脚踏翻盖垃圾桶，踏板金属；桶身分类色；盖内留灰。",
+      "interaction": "踏板可踩开盖；桶固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_011.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0506",
+      "at": [
+        -9.1,
+        0.128,
+        -2.44
+      ],
+      "stand": [
+        -9.28,
+        -1.67
+      ],
+      "eye": [
+        -9.12,
+        0.63,
+        -1.84
+      ],
+      "action": "踩踏板开盖"
+    },
+    "evidence": {
+      "id": "wg2b-0506",
+      "at": [
+        -9.1,
+        0.128,
+        -2.44
+      ],
+      "stand": [
+        -9.28,
+        -1.67
+      ],
+      "eye": [
+        -9.12,
+        0.63,
+        -1.84
+      ],
+      "node": "W4B_BinPedal",
+      "evidence": "真正独立脚踏，GLB clip联动另一边独立盖，非重复手开盖",
+      "action": "踩踏板开盖"
+    },
+    "realBrowser": {
+      "id": "wg2b-0506",
+      "ray": {
+        "id": "wg2b-0506",
+        "first": "W4B_BinPedal_1",
+        "opaque": "W4B_BinPedal_1",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": "踏板压下，另一侧桶盖经铰链升起。"
+    },
+    "proofFile": "proof/webgl/wg2b-0506.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W4B_BinFootLid",
+      "clip": "W4B_PedalBinOpen",
+      "closeAction": "松开踏板合盖",
+      "openedNote": "踏板压下，另一侧桶盖经铰链升起。",
+      "closedNote": "踏板和桶盖已复位。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-0255",
+    "owner": "B",
+    "original": {
+      "name": "候车亭垃圾桶旁积水",
+      "scene": "亭内垃圾桶脚边",
+      "appearance": "桶脚边一小摊积水，混废纸屑；地面地砖湿痕；桶身滴水。",
+      "interaction": "雨天状态触发积水；桶固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_006.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0255",
+      "at": [
+        -8.52,
+        0.069,
+        -2.41
+      ],
+      "stand": [
+        -8.86,
+        -1.38
+      ],
+      "eye": [
+        -8.52,
+        0.74,
+        -1.79
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0255",
+      "at": [
+        -8.52,
+        0.069,
+        -2.41
+      ],
+      "stand": [
+        -8.86,
+        -1.38
+      ],
+      "eye": [
+        -8.52,
+        0.74,
+        -1.79
+      ],
+      "node": "W4B_BinPuddle",
+      "evidence": "实际垃圾桶脚边纸屑和真实雨天积水，雨时透明反光、非文字模拟"
+    },
+    "realBrowser": {
+      "id": "wg2b-0255",
+      "ray": {
+        "id": "wg2b-0255",
+        "first": "W4B_BinPuddle",
+        "opaque": "RoadAndPlatform_2",
+        "material": "Transit_Puddle"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0255.png"
+  },
+  {
+    "id": "wg2b-1752",
+    "owner": "B",
+    "original": {
+      "name": "候车亭顶檐导水槽",
+      "scene": "候车亭顶棚檐口",
+      "appearance": "檐口修长导水槽，槽面旧化；缝缝积泥；落水口置角。",
+      "interaction": "水槽固定；檐水落入。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_036.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1752",
+      "at": [
+        -1.17,
+        2.817,
+        -0.487
+      ],
+      "stand": [
+        -1.17,
+        0.37
+      ],
+      "eye": [
+        -1.16,
+        3.07,
+        0.13
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1752",
+      "at": [
+        -1.17,
+        2.817,
+        -0.487
+      ],
+      "stand": [
+        -1.17,
+        0.37
+      ],
+      "eye": [
+        -1.16,
+        3.07,
+        0.13
+      ],
+      "node": "W4B_EastGutter",
+      "evidence": "独立东段真实导水槽、积泥及落水孔，和既有西旧雨棚件不同"
+    },
+    "realBrowser": {
+      "id": "wg2b-1752",
+      "ray": {
+        "id": "wg2b-1752",
+        "first": "W4B_EastGutter_2",
+        "opaque": "W4B_EastGutter_2",
+        "material": "Transit_Enamel"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1752.png"
+  },
+  {
+    "id": "wg2b-0057",
+    "owner": "B",
+    "original": {
+      "name": "公交站防雨等候区檐口排水",
+      "scene": "候车亭顶棚檐口与立柱。",
+      "appearance": "顶棚前沿设排水槽，立柱根部接落水管；雨天檐口成串滴水，立柱脚边留水渍与反光盘；顶棚 PC 板内侧挂少量雨滴。",
+      "interaction": "雨天状态触发檐口滴水；等候区檐下 NPC 避雨；不可攀爬顶棚。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_002.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0057",
+      "at": [
+        -0.755,
+        2.688,
+        -0.563
+      ],
+      "stand": [
+        -0.72,
+        0.39
+      ],
+      "eye": [
+        -0.7,
+        2.38,
+        0.07
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0057",
+      "at": [
+        -0.755,
+        2.688,
+        -0.563
+      ],
+      "stand": [
+        -0.72,
+        0.39
+      ],
+      "eye": [
+        -0.7,
+        2.38,
+        0.07
+      ],
+      "node": "W4B_EastGutter",
+      "evidence": "原东端立面实际排水连接、雨滴下落及脚边水渍动画",
+      "partial": "原NPC檐下避雨未改变既有角色系统；真实雨滴/水渍实现，附证据。"
+    },
+    "realBrowser": {
+      "id": "wg2b-0057",
+      "ray": {
+        "id": "wg2b-0057",
+        "first": "W4B_EastGutter_1",
+        "opaque": "W4B_EastGutter_1",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0057.png"
+  },
+  {
+    "id": "wg2b-0305",
+    "owner": "B",
+    "original": {
+      "name": "公交始末站调度亭",
+      "scene": "始末站路边小亭",
+      "appearance": "简易调度亭约 2m 见方，窗内贴班次表；门半开；亭外停待发车辆。",
+      "interaction": "可查看班次表；亭门固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_007.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0305",
+      "at": [
+        0.525,
+        1.43,
+        -6.826
+      ],
+      "stand": [
+        0.6,
+        -5.79
+      ],
+      "eye": [
+        0.57,
+        1.45,
+        -6.12
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0305",
+      "at": [
+        0.525,
+        1.43,
+        -6.826
+      ],
+      "stand": [
+        0.6,
+        -5.79
+      ],
+      "eye": [
+        0.57,
+        1.45,
+        -6.12
+      ],
+      "node": "W4B_DispatchBooth",
+      "evidence": "始站真实二米调度亭，半开侧门、玻璃窗和台内文件电话/时刻表，固定不可进入私人亭"
+    },
+    "realBrowser": {
+      "id": "wg2b-0305",
+      "ray": {
+        "id": "wg2b-0305",
+        "first": "W4B_DispatchBooth_2",
+        "opaque": "W4B_DispatchBooth_2",
+        "material": "Transit_Enamel"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0305.png"
+  },
+  {
+    "id": "wg2b-0606",
+    "owner": "B",
+    "original": {
+      "name": "始末站信息宣传栏",
+      "scene": "始末站调度亭旁",
+      "appearance": "宣传栏贴线路说明与乘车须知；玻璃框内页起皱；框边贴旧通知残胶。",
+      "interaction": "可阅读须知；框体固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_013.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0606",
+      "at": [
+        1.56,
+        1.44,
+        -6.99
+      ],
+      "stand": [
+        1.05,
+        -5.99
+      ],
+      "eye": [
+        1.56,
+        1.46,
+        -6.31
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0606",
+      "at": [
+        1.56,
+        1.44,
+        -6.99
+      ],
+      "stand": [
+        1.05,
+        -5.99
+      ],
+      "eye": [
+        1.56,
+        1.46,
+        -6.31
+      ],
+      "node": "W4B_TerminalInfo",
+      "evidence": "亭外独立乘车须知玻璃宣传栏，旧画卷边"
+    },
+    "realBrowser": {
+      "id": "wg2b-0606",
+      "ray": {
+        "id": "wg2b-0606",
+        "first": "W4B_TerminalInfo_5",
+        "opaque": "W4B_TerminalInfo_4",
+        "material": "Transit_Glass"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0606.png"
+  },
+  {
+    "id": "wg2b-0755",
+    "owner": "B",
+    "original": {
+      "name": "始末站发车时刻表",
+      "scene": "始末站候车棚墙面",
+      "appearance": "墙面张贴首末班与间隔时刻表，塑封；表边旧化；图钉固定。",
+      "interaction": "可查看时刻；塑封固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_016.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0755",
+      "at": [
+        3.17,
+        1.37,
+        -8.026
+      ],
+      "stand": [
+        2.79,
+        -6.38
+      ],
+      "eye": [
+        3.12,
+        1.48,
+        -7.03
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0755",
+      "at": [
+        3.17,
+        1.37,
+        -8.026
+      ],
+      "stand": [
+        2.79,
+        -6.38
+      ],
+      "eye": [
+        3.12,
+        1.48,
+        -7.03
+      ],
+      "node": "W4B_DepartureBoard",
+      "evidence": "驾驶休息棚墙上独立原路线首末班/间隔实际覆膜表"
+    },
+    "realBrowser": {
+      "id": "wg2b-0755",
+      "ray": {
+        "id": "wg2b-0755",
+        "first": "W4B_DepartureBoard_3",
+        "opaque": "W4B_DepartureBoard_3",
+        "material": "Transit_Laminate"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0755.png"
+  },
+  {
+    "id": "wg2b-0651",
+    "owner": "B",
+    "original": {
+      "name": "始末站司机休息棚",
+      "scene": "始末站调度亭旁",
+      "appearance": "小棚内设长凳与茶桶，供司机中途休息；棚顶旧化；墙边挂工作服。",
+      "interaction": "棚下可歇息；棚体固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_014.md"
+      }
+    },
+    "V15status": "legacy-mapped-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0651",
+      "at": [
+        3.17,
+        0.509,
+        -7.6
+      ],
+      "stand": [
+        3.09,
+        -6.62
+      ],
+      "eye": [
+        3.21,
+        1.13,
+        -6.49
+      ],
+      "seat": [
+        3.17,
+        0.509,
+        -7.6
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0651",
+      "at": [
+        3.17,
+        0.509,
+        -7.6
+      ],
+      "stand": [
+        3.09,
+        -6.62
+      ],
+      "eye": [
+        3.21,
+        1.13,
+        -6.49
+      ],
+      "node": "W4B_DriverRestBench",
+      "evidence": "真的始站司机棚、旧连排木凳可歇息、实物茶桶带水嘴和低位挂衣",
+      "seat": [
+        3.17,
+        0.509,
+        -7.6
+      ]
+    },
+    "realBrowser": {
+      "id": "wg2b-0651",
+      "ray": {
+        "id": "wg2b-0651",
+        "first": "W4B_DriverRestBench_3",
+        "opaque": "W4B_DriverRestBench_3",
+        "material": "Transit_SeatPolish"
+      },
+      "note": "实际座位"
+    },
+    "proofFile": "proof/webgl/wg2b-0651.png"
+  },
+  {
+    "id": "wg2b-1453",
+    "owner": "B",
+    "original": {
+      "name": "换乘通道立柱编号牌",
+      "scene": "公交换乘连廊立柱",
+      "appearance": "立柱侧贴换乘编号牌，牌面褪色；螺丝固定；牌角磨白。",
+      "interaction": "可查看编号；牌固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_030.md"
+      }
+    },
+    "V15status": "legacy-mapped-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1453",
+      "at": [
+        1.6,
+        1.52,
+        -3.61
+      ],
+      "stand": [
+        2.32,
+        -3.75
+      ],
+      "eye": [
+        2.14,
+        1.54,
+        -3.61
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1453",
+      "at": [
+        1.6,
+        1.52,
+        -3.61
+      ],
+      "stand": [
+        2.32,
+        -3.75
+      ],
+      "eye": [
+        2.14,
+        1.54,
+        -3.61
+      ],
+      "node": "W4B_TransferCorridor",
+      "evidence": "新真实短换乘通道杆/顶棚，独立10编号牌与螺丝、旧边"
+    },
+    "realBrowser": {
+      "id": "wg2b-1453",
+      "ray": {
+        "id": "wg2b-1453",
+        "first": "W4B_TransferCorridor_3",
+        "opaque": "W4B_TransferCorridor_3",
+        "material": "Transit_Enamel"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1453.png"
+  },
+  {
+    "id": "wg2b-0106",
+    "owner": "B",
+    "original": {
+      "name": "非机动车道与隔离护栏",
+      "scene": "主路一侧自行车 / 电动车道。",
+      "appearance": "路面画非机动车道标线与隔离桩 / 护栏，车道与车行道分隔；护栏镀锌钢管，间隔排列；地面有轮胎磨痕。",
+      "interaction": "车道可行走；护栏固定；非机动车 NPC 沿道通行。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_003.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0106",
+      "at": [
+        2.1,
+        0.58,
+        6.92
+      ],
+      "stand": [
+        2.1,
+        5.99
+      ],
+      "eye": [
+        2.11,
+        1.12,
+        6.13
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0106",
+      "at": [
+        2.1,
+        0.58,
+        6.92
+      ],
+      "stand": [
+        2.1,
+        5.99
+      ],
+      "eye": [
+        2.11,
+        1.12,
+        6.13
+      ],
+      "node": "W4B_LaneRail",
+      "evidence": "物理自行车道/隔离护栏、真实可行走，保留原车行道",
+      "partial": "未实现NPC沿道驾驶。本ID只作为实际静态候选，不能算完整原设计行为。"
+    },
+    "realBrowser": {
+      "id": "wg2b-0106",
+      "ray": {
+        "id": "wg2b-0106",
+        "first": "W4B_LaneRail_2",
+        "opaque": "W4B_LaneRail_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0106.png"
+  },
+  {
+    "id": "wg2b-0706",
+    "owner": "B",
+    "original": {
+      "name": "非机动车道护栏柱",
+      "scene": "车道隔离护栏",
+      "appearance": "护栏立柱间隔排列，柱顶反光帽；柱面锈点；柱间穿横杆。",
+      "interaction": "护栏固定；车辆沿道通行。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_015.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0706",
+      "at": [
+        8.7,
+        0.4,
+        6.92
+      ],
+      "stand": [
+        8.7,
+        6.18
+      ],
+      "eye": [
+        8.71,
+        0.91,
+        6.3
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0706",
+      "at": [
+        8.7,
+        0.4,
+        6.92
+      ],
+      "stand": [
+        8.7,
+        6.18
+      ],
+      "eye": [
+        8.71,
+        0.91,
+        6.3
+      ],
+      "node": "W4B_LaneRail",
+      "evidence": "独立实际护栏立柱金属顶帽/固定水泥座；非车辆行为",
+      "partial": "原NPC沿道通行待做。"
+    },
+    "realBrowser": {
+      "id": "wg2b-0706",
+      "ray": {
+        "id": "wg2b-0706",
+        "first": "W4B_LaneRail_2",
+        "opaque": "W4B_LaneRail_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0706.png"
+  },
+  {
+    "id": "wg2b-0156",
+    "owner": "B",
+    "original": {
+      "name": "路口护栏端头反光帽",
+      "scene": "0106 非机动车道隔离护栏两端",
+      "appearance": "镀锌钢管护栏端头套红白色反光帽，柱脚水泥固定；帽面反光片磨花。",
+      "interaction": "护栏固定；端头反光帽夜间反光；不可拆。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_004.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0156",
+      "at": [
+        0,
+        0.688,
+        6.974
+      ],
+      "stand": [
+        -0.1,
+        7.54
+      ],
+      "eye": [
+        -0.07,
+        1.08,
+        7.42
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0156",
+      "at": [
+        0.0,
+        0.688,
+        6.974
+      ],
+      "stand": [
+        -0.1,
+        7.54
+      ],
+      "eye": [
+        -0.07,
+        1.08,
+        7.42
+      ],
+      "node": "W4B_RailReflector",
+      "evidence": "实体红白护栏端帽、金属反光片磨损；不是自发光占位",
+      "partial": "真实PBR反光面，光源实机夜间效果待复核。"
+    },
+    "realBrowser": {
+      "id": "wg2b-0156",
+      "ray": {
+        "id": "wg2b-0156",
+        "first": "W4B_RailReflector_2",
+        "opaque": "W4B_RailReflector_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0156.png"
+  },
+  {
+    "id": "wg2b-0404",
+    "owner": "B",
+    "original": {
+      "name": "路口非机动车道标线",
+      "scene": "车行道旁自行车道",
+      "appearance": "地面画非机动车道线与自行车标识，涂料磨损；道边留轮胎痕。",
+      "interaction": "车辆 NPC 沿道通行；标线固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_009.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0404",
+      "at": [
+        3.78,
+        0.014,
+        7.771
+      ],
+      "stand": [
+        4,
+        7.95
+      ],
+      "eye": [
+        3.85,
+        0.78,
+        8.47
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0404",
+      "at": [
+        3.78,
+        0.014,
+        7.771
+      ],
+      "stand": [
+        4.0,
+        7.95
+      ],
+      "eye": [
+        3.85,
+        0.78,
+        8.47
+      ],
+      "node": "W4B_CycleLaneMark",
+      "evidence": "实体自行车圆轮车架涂绘标志、分隔线磨损",
+      "partial": "缺NPC沿道实际通行。"
+    },
+    "realBrowser": {
+      "id": "wg2b-0404",
+      "ray": {
+        "id": "wg2b-0404",
+        "first": "W4B_CycleLaneMark",
+        "opaque": "W4B_CycleLaneMark",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0404.png"
+  },
+  {
+    "id": "wg2b-0504",
+    "owner": "B",
+    "original": {
+      "name": "路口自行车道隔离墩",
+      "scene": "非机动车道与车行道之间",
+      "appearance": "短隔离墩间隔排列，黄灰相间；墩底固定路面；漆面磨损。",
+      "interaction": "墩体固定；车辆 NPC 沿道通行。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_011.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0504",
+      "at": [
+        12.21,
+        0.153,
+        7.01
+      ],
+      "stand": [
+        12.22,
+        7.81
+      ],
+      "eye": [
+        12.18,
+        0.83,
+        7.56
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0504",
+      "at": [
+        12.21,
+        0.153,
+        7.01
+      ],
+      "stand": [
+        12.22,
+        7.81
+      ],
+      "eye": [
+        12.18,
+        0.83,
+        7.56
+      ],
+      "node": "W4B_LaneBlocks",
+      "evidence": "真实黄灰短分隔墩及固定足迹，区别护栏",
+      "partial": "NPC沿道行为待做。"
+    },
+    "realBrowser": {
+      "id": "wg2b-0504",
+      "ray": {
+        "id": "wg2b-0504",
+        "first": "W4B_LaneBlocks_1",
+        "opaque": "W4B_LaneBlocks_1",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0504.png"
+  },
+  {
+    "id": "wg2b-0302",
+    "owner": "B",
+    "original": {
+      "name": "车内刷卡提示贴",
+      "scene": "前门刷卡器旁立柱",
+      "appearance": "塑封提示贴写刷卡 / 投币说明；图标简洁；边角起翘。",
+      "interaction": "可阅读提示；贴位固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_007.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0302",
+      "at": [
+        2.858,
+        1.567,
+        1.785
+      ],
+      "stand": [
+        2.31,
+        0.85
+      ],
+      "eye": [
+        2.79,
+        1.55,
+        1.24
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0302",
+      "at": [
+        2.858,
+        1.567,
+        1.785
+      ],
+      "stand": [
+        2.31,
+        0.85
+      ],
+      "eye": [
+        2.79,
+        1.55,
+        1.24
+      ],
+      "node": "W4B_FareSticker",
+      "evidence": "实际独立刷卡/投币塑封提示与边角"
+    },
+    "realBrowser": {
+      "id": "wg2b-0302",
+      "ray": {
+        "id": "wg2b-0302",
+        "first": "W4B_FareSticker_3",
+        "opaque": "W4B_FareSticker_3",
+        "material": "Transit_Laminate"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0302.png"
+  },
+  {
+    "id": "wg2b-0858",
+    "owner": "B",
+    "original": {
+      "name": "上车刷卡感应区",
+      "scene": "车门刷卡器旁",
+      "appearance": "刷卡器前地面标感应区与排队站位；磨损标线；刷卡提示贴贴杆。",
+      "interaction": "可刷卡（候选）；标识固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_018.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new real floor stand with existing card-state action, no double counted card behavior",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0858",
+      "at": [
+        2.48,
+        0.376,
+        2.2
+      ],
+      "stand": [
+        3.04,
+        2.58
+      ],
+      "eye": [
+        2.66,
+        0.92,
+        2.52
+      ],
+      "action": "刷交通卡"
+    },
+    "evidence": {
+      "id": "wg2b-0858",
+      "at": [
+        2.48,
+        0.376,
+        2.2
+      ],
+      "stand": [
+        3.04,
+        2.58
+      ],
+      "eye": [
+        2.66,
+        0.92,
+        2.52
+      ],
+      "node": "W4B_BrushStand",
+      "evidence": "刷卡前实际地面感应/排队位，行动复用既有原刷卡器",
+      "action": "刷交通卡"
+    },
+    "realBrowser": {
+      "id": "wg2b-0858",
+      "ray": {
+        "id": "wg2b-0858",
+        "first": "W4B_BrushStand",
+        "opaque": "W4B_BrushStand",
+        "material": "Transit_Stone"
+      },
+      "note": "体验卡 · 余额 4.00"
+    },
+    "proofFile": "proof/webgl/wg2b-0858.png"
+  }
+]

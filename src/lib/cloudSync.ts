@@ -1,10 +1,8 @@
-import { readJsonStorage, removeStorageValue, writeJsonStorage } from './browserStorage';
-import { idbGet, idbRemove, idbSet } from './idbStorage';
+import { readJsonStorage, removeStorageValue, writeJsonStorage } from './browserStorage.ts';
+import { idbGet, idbRemove, idbSet } from './idbStorage.ts';
 
 // Local-first cloud-sync abstraction for comments / likes / reading progress.
-// Today it persists locally (localStorage + IndexedDB mirror) and exposes a
-// CloudAdapter seam; when a backend exists, implement push/pull without
-// changing callers.
+// The optional remote adapter is installed by the conversation sync bridge.
 export interface CloudAdapter {
   push(key: string, value: unknown): Promise<void>;
   pull(key: string): Promise<unknown | null>;
@@ -15,16 +13,21 @@ export function setCloudAdapter(next: CloudAdapter | null): void {
   adapter = next;
 }
 
-async function writeBoth(key: string, value: unknown): Promise<void> {
+async function cacheLocally(key: string, value: unknown): Promise<void> {
   writeJsonStorage(key, value, 'local');
   try {
     await idbSet(key, JSON.stringify(value));
   } catch {
     /* local-only is fine */
   }
-  if (adapter) {
+}
+
+async function writeBoth(key: string, value: unknown): Promise<void> {
+  const target = adapter;
+  await cacheLocally(key, value);
+  if (target && target === adapter) {
     try {
-      await adapter.push(key, value);
+      await target.push(key, value);
     } catch {
       /* offline: keep local copy */
     }
@@ -34,9 +37,11 @@ async function writeBoth(key: string, value: unknown): Promise<void> {
 async function readMerged<T>(key: string, fallback: T): Promise<T> {
   if (adapter) {
     try {
-      const remote = await adapter.pull(key);
-      if (remote !== null && remote !== undefined) {
-        await writeBoth(key, remote as T);
+      const source = adapter;
+      const remote = await source.pull(key);
+      if (source === adapter && remote !== null && remote !== undefined) {
+        // Reading never echoes the fetched snapshot back over a newer edit.
+        await cacheLocally(key, remote as T);
         return remote as T;
       }
     } catch {

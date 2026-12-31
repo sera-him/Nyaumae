@@ -1,0 +1,22 @@
+{
+  "port": [
+    "port-8df6a767cd0bea6876ad.json",
+    142
+  ],
+  "transit": [
+    "transit-53da2d264978683a1f7d.json",
+    174
+  ],
+  "shops": [
+    "shops-5b08fd905e02f9ae6260.json",
+    17
+  ],
+  "residence": [
+    "residence-c6602e5010117e322733.json",
+    97
+  ],
+  "campus": [
+    "campus-1868760e8f991f5bbcc4.json",
+    47
+  ]
+}

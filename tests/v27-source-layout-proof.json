@@ -1,0 +1,163 @@
+{
+  "oldTargets": {
+    "residence": {
+      "file": "targets/residence-a5842dd50bf7ec7576cb.json",
+      "sha256": "a5842dd50bf7ec7576cb3f2e2e0e7b5f18255b4dd52fd367fc38506735a9bc6a"
+    },
+    "market": {
+      "file": "targets/market-d2c3280f368c601354db.json",
+      "sha256": "d2c3280f368c601354dbec7faa53242c489dece68e119ab447b72945721b5447"
+    },
+    "shops": {
+      "file": "targets/shops-5b08fd905e02f9ae6260.json",
+      "sha256": "5b08fd905e02f9ae626006921eb618ad85a6c3e19d6fdce1c5b347bf88ffa53c"
+    },
+    "shopsb": {
+      "file": "targets/shopsb-35ea8817953fb05592dc.json",
+      "sha256": "35ea8817953fb05592dc38d8f59779a77112c750846a6eae56982409bd2e2d33"
+    },
+    "shopsc": {
+      "file": "targets/shopsc-191daa99c95f2789df5e.json",
+      "sha256": "191daa99c95f2789df5e5e16ecab75446c63991cd7716fb436634c559659896f"
+    },
+    "transit": {
+      "file": "targets/transit-ee5b624fba54c78245b4.json",
+      "sha256": "ee5b624fba54c78245b416a75a692ee0a947b6e41bb2af91969790186e05c3ef"
+    },
+    "port": {
+      "file": "targets/port-b0dd283ff5658b501178.json",
+      "sha256": "b0dd283ff5658b501178306ba79fdedb27b807db2607a5b7dc432dddf26ad2ad"
+    },
+    "ferry": {
+      "file": "targets/ferry-d532f62efdd2506b49d0.json",
+      "sha256": "d532f62efdd2506b49d01b54e1fa8c42a8379e64e389dc86c6fa86d4412a2ec4"
+    },
+    "campus": {
+      "file": "targets/campus-8c24e27ff5da3a3b4500.json",
+      "sha256": "8c24e27ff5da3a3b4500c83760ee628750988eca76a329d22287efc987ef9e93"
+    },
+    "community": {
+      "file": "targets/community-9d5382cb1c83c103b7c5.json",
+      "sha256": "9d5382cb1c83c103b7c5bad52caf9055e2e817afdc39dc62f40f44661d1af8f0"
+    },
+    "street": {
+      "file": "targets/street-f5c70bf8dbae0923676d.json",
+      "sha256": "f5c70bf8dbae0923676d5e818f3cbc36c7b2d31e0608aa262470a5513c7e3cf0"
+    },
+    "parking": {
+      "file": "targets/parking-22424db44e6a4eb39d1f.json",
+      "sha256": "22424db44e6a4eb39d1fa0141bcf146ae456991907d67580a0e07bebaa69f3fb"
+    },
+    "bridge": {
+      "file": "targets/bridge-31cb42cfade33440b32c.json",
+      "sha256": "31cb42cfade33440b32c4367a32128d3d3fb981006a8b7f957d08abf6901e0d8"
+    }
+  },
+  "oldNamesSHA": "c7efedfed2f699c73e4bea985892f25346f27c6bbd57a0f5eefc60d6f80e10fd",
+  "sourceLayoutSHA": "a5ba2e77fbb96da4bd01e15a506d9f935934c03c9af5d420c8c529596a47ce74",
+  "active": {
+    "assets": [
+      {
+        "file": "bridge-observation.glb",
+        "sha256": "f86840ff6a3c08dbf11f20aaa64f175eeb5324c2e2c355233dea72f036ebd2f2",
+        "bytes": 941264,
+        "path": "/local-scene/donghai/bridge-observation.glb?rev=f86840ff6a3c08dbf11f",
+        "active": true
+      },
+      {
+        "file": "campus-combined-v20.glb",
+        "sha256": "aa308e08fdc83ebadac203ce80601c7091fd6a11d6166766bf7d6d7e921fe3a8",
+        "bytes": 15125104,
+        "path": "/local-scene/donghai/campus-combined-v20.glb?rev=aa308e08fdc83ebadac2",
+        "active": true
+      },
+      {
+        "file": "community-wave5-v23.glb",
+        "sha256": "3ea9f30fb7ee30fab19b2d0f9e65625de97a9a345ebbb54162cf111fd226f6d0",
+        "bytes": 4359040,
+        "path": "/local-scene/donghai/community-wave5-v23.glb?rev=3ea9f30fb7ee30fab19b",
+        "active": true
+      },
+      {
+        "file": "ferry-original-v24.glb",
+        "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+        "bytes": 2403808,
+        "path": "/local-scene/donghai/ferry-original-v24.glb?rev=b5b1a19f0f37cb373db1",
+        "active": true
+      },
+      {
+        "file": "market.glb",
+        "sha256": "02fd78405524771ce8c7d34a2cdd04bac6bef74e0e929068d1d52ad1b54d4d1b",
+        "bytes": 14806972,
+        "path": "/local-scene/donghai/market.glb?rev=02fd78405524771ce8c7",
+        "active": true
+      },
+      {
+        "file": "shops.glb",
+        "sha256": "f7c66008a22625c6b032c63ab96f695f56f49405b06ff952b89d1bd072df5438",
+        "bytes": 13014536,
+        "path": "/local-scene/donghai/shops.glb?rev=f7c66008a22625c6b032",
+        "active": false
+      },
+      {
+        "file": "parking-repair-v23.glb",
+        "sha256": "4847f65c40d40a5b0eaafa704112e6622b740167f904e97938403492abb7d729",
+        "bytes": 1475440,
+        "path": "/local-scene/donghai/parking-repair-v23.glb?rev=4847f65c40d40a5b0eaa",
+        "active": true
+      },
+      {
+        "file": "port.glb",
+        "sha256": "0a856f8a092751c9ed71174849d76d55e8a6b47ae5c2699f40485d6ef0a114c1",
+        "bytes": 24935228,
+        "path": "/local-scene/donghai/port.glb?rev=0a856f8a092751c9ed71",
+        "active": true
+      },
+      {
+        "file": "residence-combined-v17.glb",
+        "sha256": "24b4a45e6627e1e4d5d198b5cf7eca67faaca8d37cef2cd8ab4b3e7543ed1760",
+        "bytes": 13933652,
+        "path": "/local-scene/donghai/residence-combined-v17.glb?rev=24b4a45e6627e1e4d5d1",
+        "active": true
+      },
+      {
+        "file": "transit.glb",
+        "sha256": "e50db7ed912da3df05b4651e4227e4e43f9190ea7d8a895fe9acf7e613275467",
+        "bytes": 15995500,
+        "path": "/local-scene/donghai/transit.glb?rev=e50db7ed912da3df05b4",
+        "active": true
+      },
+      {
+        "file": "market-regions.nmpack.bin",
+        "sha256": "de58351b56611b656772edb7624393824fe4a37df10b2e7db91a6a9a66d15f22",
+        "bytes": 7118794,
+        "path": "/local-scene/donghai/market-regions.nmpack.bin?rev=de58351b56611b656772",
+        "active": true
+      },
+      {
+        "file": "street-original-v26.glb",
+        "bytes": 2898740,
+        "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+        "active": true
+      }
+    ],
+    "activePhysical": 11,
+    "logicalAssets": 13,
+    "activeBytes": 103993542,
+    "originalNative": 804,
+    "previousNative": 776,
+    "newTargets": 28,
+    "previousNamesExact": true,
+    "previousAssetSHAExact": true,
+    "sourceDependencyExact": true
+  },
+  "layoutHashes": {
+    "residence": "818d19fba79ed7beba5a5172e832d232f1d5f7ae7115742193c9f988f24b8119",
+    "market": "c697cff7e1a9ffddaa4397869fedd51a612c6964fc7ef4436e1378843f2a3e00",
+    "transit": "eef2841a5c4b654e7568586f184993189f5a8a43d47072a9a682ffa80666d424",
+    "port": "f77b96bbc6dbc4529e8645203dbd5249a1ba23ab36614f5f7700ce8ef6948f27",
+    "campus": "45c2540de71721089ca61fcf222f811e650eaba107036c79f0de5264a9f21786",
+    "shopsb": "aec83b94ad184f78b8f3685c5933def1c2d5d2de9e8bee76144ec4e7ef0a1f31",
+    "shopsc": "9733abf5a0288e08066cf6e6aa4627baabb9385d2fd34b42091da4363d3a10d9"
+  }
+}

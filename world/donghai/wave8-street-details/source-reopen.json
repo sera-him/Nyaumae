@@ -1,0 +1,165 @@
+{
+  "version": "4.3.2",
+  "editableMeshes": {
+    "W28S_ACDripDetail_0154": {
+      "verts": 110,
+      "polys": 66,
+      "materialNames": [
+        "W28S_Chipped_enamel",
+        "W28S_Tide"
+      ]
+    },
+    "W28S_ACProtection_0305": {
+      "verts": 196,
+      "polys": 142,
+      "materialNames": [
+        "W28S_Patinated_steel"
+      ]
+    },
+    "W28S_AlleyClingingVine_0353": {
+      "verts": 608,
+      "polys": 356,
+      "materialNames": [
+        "W28S_Uncoated_surfaces"
+      ]
+    },
+    "W28S_AlleyDoorCurtain_0359": {
+      "verts": 386,
+      "polys": 262,
+      "materialNames": [
+        "W28S_Patinated_steel",
+        "W28S_Sailcloth"
+      ]
+    },
+    "W28S_AlleyGutterCovers_0254": {
+      "verts": 481,
+      "polys": 344,
+      "materialNames": [
+        "W28S_Salt_worn_cement",
+        "W28S_Patinated_steel"
+      ]
+    },
+    "W28S_AlleyManhole_0310": {
+      "verts": 100,
+      "polys": 76,
+      "materialNames": [
+        "W28S_Patinated_steel"
+      ]
+    },
+    "W28S_AlleyMoss_0304": {
+      "verts": 234,
+      "polys": 45,
+      "materialNames": [
+        "W28S_Uncoated_surfaces"
+      ]
+    },
+    "W28S_AlleyRearStep_0259": {
+      "verts": 89,
+      "polys": 53,
+      "materialNames": [
+        "W28S_Salt_worn_cement"
+      ]
+    },
+    "W28S_BasketStack_0705": {
+      "verts": 833,
+      "polys": 736,
+      "materialNames": [
+        "W28S_Oiled_fir",
+        "W28S_Sailcloth"
+      ]
+    },
+    "W28S_BrickStack_0602": {
+      "verts": 360,
+      "polys": 280,
+      "materialNames": [
+        "W28S_Oiled_fir",
+        "W28S_Salt_worn_cement"
+      ]
+    },
+    "W28S_CinderHeap_0510": {
+      "verts": 458,
+      "polys": 576,
+      "materialNames": [
+        "W28S_Oiled_fir",
+        "W28S_Uncoated_surfaces"
+      ]
+    },
+    "W28S_EntryLineBox_0109": {
+      "verts": 233,
+      "polys": 177,
+      "materialNames": [
+        "W28S_Chipped_enamel",
+        "W28S_Patinated_steel",
+        "W28S_Uncoated_surfaces"
+      ]
+    },
+    "W28S_ExposedBrickEfflorescence_0552": {
+      "verts": 552,
+      "polys": 98,
+      "materialNames": [
+        "W28S_Salt_worn_cement"
+      ]
+    },
+    "W28S_InterceptDrain_0502": {
+      "verts": 110,
+      "polys": 70,
+      "materialNames": [
+        "W28S_Salt_worn_cement",
+        "W28S_Patinated_steel"
+      ]
+    },
+    "W28S_PoleGuyAnchor_0261": {
+      "verts": 138,
+      "polys": 101,
+      "materialNames": [
+        "W28S_Salt_worn_cement",
+        "W28S_Patinated_steel"
+      ]
+    },
+    "W28S_RainpipeClamps_0354": {
+      "verts": 370,
+      "polys": 299,
+      "materialNames": [
+        "W28S_Chipped_enamel",
+        "W28S_Patinated_steel"
+      ]
+    },
+    "W28S_RainpipeElbow_0404": {
+      "verts": 115,
+      "polys": 88,
+      "materialNames": [
+        "W28S_Chipped_enamel",
+        "W28S_Patinated_steel"
+      ]
+    },
+    "W28S_RepairSlab_0155": {
+      "verts": 96,
+      "polys": 32,
+      "materialNames": [
+        "W28S_Salt_worn_cement"
+      ]
+    },
+    "W28S_StreetHydrant_0555": {
+      "verts": 391,
+      "polys": 322,
+      "materialNames": [
+        "W28S_Chipped_enamel",
+        "W28S_Patinated_steel"
+      ]
+    },
+    "W28S_WallPorcelain_0505": {
+      "verts": 372,
+      "polys": 324,
+      "materialNames": [
+        "W28S_Chipped_enamel",
+        "W28S_Patinated_steel"
+      ]
+    }
+  },
+  "packedImages": [
+    "Chipped enamel",
+    "Oiled fir",
+    "Sailcloth",
+    "Salt worn cement"
+  ]
+}

@@ -1,0 +1,1157 @@
+{
+ "sourceFile": "residence-lived-in-d.glb",
+ "sourceSHA": "608e102f65efa0788950b3b2fcc15659a8eead5049976ebb4154227c151b7fcb",
+ "sourceBINPrefixSHA": "1ef38519aefa91dc8f8d6e49e16227bc722928c1e19a1d2f56667890c8bd5414",
+ "sourceBINBytes": 1448280,
+ "outputFile": "residence-lived-in-d-index-only.glb",
+ "outputSHA": "2b9db3ab94ad682df7d08682a80788d06792250ad8204cf6dd735e2cba865d68",
+ "outputBytes": 1541276,
+ "sourceTriangles": 46959,
+ "removedTriangles": 122,
+ "remainingTriangles": 46837,
+ "indexOnly": true,
+ "originalBINPrefixPreserved": true,
+ "originalNodeMaterialImageAnimationAccessorAndViewTablesUnchanged": true,
+ "modified": [
+  {
+   "mesh": "D_BedroomSill",
+   "meshIndex": 11,
+   "primitive": 0,
+   "material": "matte",
+   "oldAccessor": 162,
+   "newAccessor": 253,
+   "oldTriangles": 1632,
+   "newTriangles": 1524,
+   "zeroArea": 108,
+   "repeatedExactOpaque": 0,
+   "removed": [
+    {
+     "face": 288,
+     "reason": "exactZeroCross",
+     "indices": [
+      268,
+      269,
+      273
+     ]
+    },
+    {
+     "face": 290,
+     "reason": "exactZeroCross",
+     "indices": [
+      269,
+      270,
+      274
+     ]
+    },
+    {
+     "face": 292,
+     "reason": "exactZeroCross",
+     "indices": [
+      270,
+      271,
+      275
+     ]
+    },
+    {
+     "face": 337,
+     "reason": "exactZeroCross",
+     "indices": [
+      304,
+      309,
+      308
+     ]
+    },
+    {
+     "face": 339,
+     "reason": "exactZeroCross",
+     "indices": [
+      305,
+      310,
+      309
+     ]
+    },
+    {
+     "face": 341,
+     "reason": "exactZeroCross",
+     "indices": [
+      306,
+      311,
+      310
+     ]
+    },
+    {
+     "face": 342,
+     "reason": "exactZeroCross",
+     "indices": [
+      312,
+      313,
+      317
+     ]
+    },
+    {
+     "face": 344,
+     "reason": "exactZeroCross",
+     "indices": [
+      313,
+      314,
+      318
+     ]
+    },
+    {
+     "face": 346,
+     "reason": "exactZeroCross",
+     "indices": [
+      314,
+      315,
+      319
+     ]
+    },
+    {
+     "face": 391,
+     "reason": "exactZeroCross",
+     "indices": [
+      344,
+      349,
+      348
+     ]
+    },
+    {
+     "face": 393,
+     "reason": "exactZeroCross",
+     "indices": [
+      345,
+      350,
+      349
+     ]
+    },
+    {
+     "face": 395,
+     "reason": "exactZeroCross",
+     "indices": [
+      346,
+      351,
+      350
+     ]
+    },
+    {
+     "face": 396,
+     "reason": "exactZeroCross",
+     "indices": [
+      352,
+      353,
+      357
+     ]
+    },
+    {
+     "face": 398,
+     "reason": "exactZeroCross",
+     "indices": [
+      353,
+      354,
+      358
+     ]
+    },
+    {
+     "face": 400,
+     "reason": "exactZeroCross",
+     "indices": [
+      354,
+      355,
+      359
+     ]
+    },
+    {
+     "face": 445,
+     "reason": "exactZeroCross",
+     "indices": [
+      385,
+      393,
+      392
+     ]
+    },
+    {
+     "face": 447,
+     "reason": "exactZeroCross",
+     "indices": [
+      387,
+      394,
+      393
+     ]
+    },
+    {
+     "face": 449,
+     "reason": "exactZeroCross",
+     "indices": [
+      389,
+      395,
+      394
+     ]
+    },
+    {
+     "face": 450,
+     "reason": "exactZeroCross",
+     "indices": [
+      396,
+      397,
+      401
+     ]
+    },
+    {
+     "face": 452,
+     "reason": "exactZeroCross",
+     "indices": [
+      397,
+      398,
+      402
+     ]
+    },
+    {
+     "face": 454,
+     "reason": "exactZeroCross",
+     "indices": [
+      398,
+      399,
+      403
+     ]
+    },
+    {
+     "face": 499,
+     "reason": "exactZeroCross",
+     "indices": [
+      432,
+      437,
+      436
+     ]
+    },
+    {
+     "face": 501,
+     "reason": "exactZeroCross",
+     "indices": [
+      433,
+      438,
+      437
+     ]
+    },
+    {
+     "face": 503,
+     "reason": "exactZeroCross",
+     "indices": [
+      434,
+      439,
+      438
+     ]
+    },
+    {
+     "face": 504,
+     "reason": "exactZeroCross",
+     "indices": [
+      440,
+      441,
+      445
+     ]
+    },
+    {
+     "face": 506,
+     "reason": "exactZeroCross",
+     "indices": [
+      441,
+      442,
+      446
+     ]
+    },
+    {
+     "face": 508,
+     "reason": "exactZeroCross",
+     "indices": [
+      442,
+      443,
+      447
+     ]
+    },
+    {
+     "face": 553,
+     "reason": "exactZeroCross",
+     "indices": [
+      476,
+      481,
+      480
+     ]
+    },
+    {
+     "face": 555,
+     "reason": "exactZeroCross",
+     "indices": [
+      477,
+      482,
+      481
+     ]
+    },
+    {
+     "face": 557,
+     "reason": "exactZeroCross",
+     "indices": [
+      478,
+      483,
+      482
+     ]
+    },
+    {
+     "face": 558,
+     "reason": "exactZeroCross",
+     "indices": [
+      484,
+      485,
+      489
+     ]
+    },
+    {
+     "face": 560,
+     "reason": "exactZeroCross",
+     "indices": [
+      485,
+      486,
+      490
+     ]
+    },
+    {
+     "face": 562,
+     "reason": "exactZeroCross",
+     "indices": [
+      486,
+      487,
+      491
+     ]
+    },
+    {
+     "face": 607,
+     "reason": "exactZeroCross",
+     "indices": [
+      520,
+      525,
+      524
+     ]
+    },
+    {
+     "face": 609,
+     "reason": "exactZeroCross",
+     "indices": [
+      521,
+      526,
+      525
+     ]
+    },
+    {
+     "face": 611,
+     "reason": "exactZeroCross",
+     "indices": [
+      522,
+      527,
+      526
+     ]
+    },
+    {
+     "face": 612,
+     "reason": "exactZeroCross",
+     "indices": [
+      528,
+      529,
+      534
+     ]
+    },
+    {
+     "face": 614,
+     "reason": "exactZeroCross",
+     "indices": [
+      529,
+      530,
+      536
+     ]
+    },
+    {
+     "face": 616,
+     "reason": "exactZeroCross",
+     "indices": [
+      530,
+      531,
+      538
+     ]
+    },
+    {
+     "face": 661,
+     "reason": "exactZeroCross",
+     "indices": [
+      564,
+      569,
+      568
+     ]
+    },
+    {
+     "face": 663,
+     "reason": "exactZeroCross",
+     "indices": [
+      565,
+      570,
+      569
+     ]
+    },
+    {
+     "face": 665,
+     "reason": "exactZeroCross",
+     "indices": [
+      566,
+      571,
+      570
+     ]
+    },
+    {
+     "face": 666,
+     "reason": "exactZeroCross",
+     "indices": [
+      572,
+      573,
+      577
+     ]
+    },
+    {
+     "face": 668,
+     "reason": "exactZeroCross",
+     "indices": [
+      573,
+      574,
+      578
+     ]
+    },
+    {
+     "face": 670,
+     "reason": "exactZeroCross",
+     "indices": [
+      574,
+      575,
+      579
+     ]
+    },
+    {
+     "face": 715,
+     "reason": "exactZeroCross",
+     "indices": [
+      608,
+      613,
+      612
+     ]
+    },
+    {
+     "face": 717,
+     "reason": "exactZeroCross",
+     "indices": [
+      609,
+      614,
+      613
+     ]
+    },
+    {
+     "face": 719,
+     "reason": "exactZeroCross",
+     "indices": [
+      610,
+      615,
+      614
+     ]
+    },
+    {
+     "face": 720,
+     "reason": "exactZeroCross",
+     "indices": [
+      616,
+      617,
+      621
+     ]
+    },
+    {
+     "face": 722,
+     "reason": "exactZeroCross",
+     "indices": [
+      617,
+      618,
+      622
+     ]
+    },
+    {
+     "face": 724,
+     "reason": "exactZeroCross",
+     "indices": [
+      618,
+      619,
+      623
+     ]
+    },
+    {
+     "face": 769,
+     "reason": "exactZeroCross",
+     "indices": [
+      652,
+      657,
+      656
+     ]
+    },
+    {
+     "face": 771,
+     "reason": "exactZeroCross",
+     "indices": [
+      653,
+      658,
+      657
+     ]
+    },
+    {
+     "face": 773,
+     "reason": "exactZeroCross",
+     "indices": [
+      654,
+      659,
+      658
+     ]
+    },
+    {
+     "face": 774,
+     "reason": "exactZeroCross",
+     "indices": [
+      660,
+      661,
+      665
+     ]
+    },
+    {
+     "face": 776,
+     "reason": "exactZeroCross",
+     "indices": [
+      661,
+      662,
+      666
+     ]
+    },
+    {
+     "face": 778,
+     "reason": "exactZeroCross",
+     "indices": [
+      662,
+      663,
+      667
+     ]
+    },
+    {
+     "face": 823,
+     "reason": "exactZeroCross",
+     "indices": [
+      696,
+      701,
+      700
+     ]
+    },
+    {
+     "face": 825,
+     "reason": "exactZeroCross",
+     "indices": [
+      697,
+      702,
+      701
+     ]
+    },
+    {
+     "face": 827,
+     "reason": "exactZeroCross",
+     "indices": [
+      698,
+      703,
+      702
+     ]
+    },
+    {
+     "face": 828,
+     "reason": "exactZeroCross",
+     "indices": [
+      704,
+      705,
+      709
+     ]
+    },
+    {
+     "face": 830,
+     "reason": "exactZeroCross",
+     "indices": [
+      705,
+      706,
+      710
+     ]
+    },
+    {
+     "face": 832,
+     "reason": "exactZeroCross",
+     "indices": [
+      706,
+      707,
+      711
+     ]
+    },
+    {
+     "face": 877,
+     "reason": "exactZeroCross",
+     "indices": [
+      740,
+      745,
+      744
+     ]
+    },
+    {
+     "face": 879,
+     "reason": "exactZeroCross",
+     "indices": [
+      741,
+      746,
+      745
+     ]
+    },
+    {
+     "face": 881,
+     "reason": "exactZeroCross",
+     "indices": [
+      742,
+      747,
+      746
+     ]
+    },
+    {
+     "face": 882,
+     "reason": "exactZeroCross",
+     "indices": [
+      748,
+      749,
+      753
+     ]
+    },
+    {
+     "face": 884,
+     "reason": "exactZeroCross",
+     "indices": [
+      749,
+      750,
+      754
+     ]
+    },
+    {
+     "face": 886,
+     "reason": "exactZeroCross",
+     "indices": [
+      750,
+      751,
+      755
+     ]
+    },
+    {
+     "face": 931,
+     "reason": "exactZeroCross",
+     "indices": [
+      784,
+      789,
+      788
+     ]
+    },
+    {
+     "face": 933,
+     "reason": "exactZeroCross",
+     "indices": [
+      785,
+      790,
+      789
+     ]
+    },
+    {
+     "face": 935,
+     "reason": "exactZeroCross",
+     "indices": [
+      786,
+      791,
+      790
+     ]
+    },
+    {
+     "face": 936,
+     "reason": "exactZeroCross",
+     "indices": [
+      792,
+      793,
+      797
+     ]
+    },
+    {
+     "face": 938,
+     "reason": "exactZeroCross",
+     "indices": [
+      793,
+      794,
+      798
+     ]
+    },
+    {
+     "face": 940,
+     "reason": "exactZeroCross",
+     "indices": [
+      794,
+      795,
+      799
+     ]
+    },
+    {
+     "face": 985,
+     "reason": "exactZeroCross",
+     "indices": [
+      828,
+      833,
+      832
+     ]
+    },
+    {
+     "face": 987,
+     "reason": "exactZeroCross",
+     "indices": [
+      829,
+      834,
+      833
+     ]
+    },
+    {
+     "face": 989,
+     "reason": "exactZeroCross",
+     "indices": [
+      830,
+      835,
+      834
+     ]
+    },
+    {
+     "face": 990,
+     "reason": "exactZeroCross",
+     "indices": [
+      836,
+      837,
+      841
+     ]
+    },
+    {
+     "face": 992,
+     "reason": "exactZeroCross",
+     "indices": [
+      837,
+      838,
+      842
+     ]
+    },
+    {
+     "face": 994,
+     "reason": "exactZeroCross",
+     "indices": [
+      838,
+      839,
+      843
+     ]
+    },
+    {
+     "face": 1039,
+     "reason": "exactZeroCross",
+     "indices": [
+      868,
+      873,
+      872
+     ]
+    },
+    {
+     "face": 1041,
+     "reason": "exactZeroCross",
+     "indices": [
+      869,
+      874,
+      873
+     ]
+    },
+    {
+     "face": 1043,
+     "reason": "exactZeroCross",
+     "indices": [
+      870,
+      875,
+      874
+     ]
+    },
+    {
+     "face": 1044,
+     "reason": "exactZeroCross",
+     "indices": [
+      876,
+      877,
+      881
+     ]
+    },
+    {
+     "face": 1046,
+     "reason": "exactZeroCross",
+     "indices": [
+      877,
+      878,
+      882
+     ]
+    },
+    {
+     "face": 1048,
+     "reason": "exactZeroCross",
+     "indices": [
+      878,
+      879,
+      883
+     ]
+    },
+    {
+     "face": 1093,
+     "reason": "exactZeroCross",
+     "indices": [
+      912,
+      917,
+      916
+     ]
+    },
+    {
+     "face": 1095,
+     "reason": "exactZeroCross",
+     "indices": [
+      913,
+      918,
+      917
+     ]
+    },
+    {
+     "face": 1097,
+     "reason": "exactZeroCross",
+     "indices": [
+      914,
+      919,
+      918
+     ]
+    },
+    {
+     "face": 1098,
+     "reason": "exactZeroCross",
+     "indices": [
+      920,
+      921,
+      925
+     ]
+    },
+    {
+     "face": 1100,
+     "reason": "exactZeroCross",
+     "indices": [
+      921,
+      922,
+      926
+     ]
+    },
+    {
+     "face": 1102,
+     "reason": "exactZeroCross",
+     "indices": [
+      922,
+      923,
+      927
+     ]
+    },
+    {
+     "face": 1147,
+     "reason": "exactZeroCross",
+     "indices": [
+      956,
+      961,
+      960
+     ]
+    },
+    {
+     "face": 1149,
+     "reason": "exactZeroCross",
+     "indices": [
+      957,
+      962,
+      961
+     ]
+    },
+    {
+     "face": 1151,
+     "reason": "exactZeroCross",
+     "indices": [
+      958,
+      963,
+      962
+     ]
+    },
+    {
+     "face": 1152,
+     "reason": "exactZeroCross",
+     "indices": [
+      964,
+      965,
+      969
+     ]
+    },
+    {
+     "face": 1154,
+     "reason": "exactZeroCross",
+     "indices": [
+      965,
+      966,
+      970
+     ]
+    },
+    {
+     "face": 1156,
+     "reason": "exactZeroCross",
+     "indices": [
+      966,
+      967,
+      971
+     ]
+    },
+    {
+     "face": 1201,
+     "reason": "exactZeroCross",
+     "indices": [
+      996,
+      1001,
+      1000
+     ]
+    },
+    {
+     "face": 1203,
+     "reason": "exactZeroCross",
+     "indices": [
+      997,
+      1002,
+      1001
+     ]
+    },
+    {
+     "face": 1205,
+     "reason": "exactZeroCross",
+     "indices": [
+      998,
+      1003,
+      1002
+     ]
+    },
+    {
+     "face": 1206,
+     "reason": "exactZeroCross",
+     "indices": [
+      1004,
+      1005,
+      1009
+     ]
+    },
+    {
+     "face": 1208,
+     "reason": "exactZeroCross",
+     "indices": [
+      1005,
+      1006,
+      1010
+     ]
+    },
+    {
+     "face": 1210,
+     "reason": "exactZeroCross",
+     "indices": [
+      1006,
+      1007,
+      1011
+     ]
+    },
+    {
+     "face": 1255,
+     "reason": "exactZeroCross",
+     "indices": [
+      1040,
+      1045,
+      1044
+     ]
+    },
+    {
+     "face": 1257,
+     "reason": "exactZeroCross",
+     "indices": [
+      1041,
+      1046,
+      1045
+     ]
+    },
+    {
+     "face": 1259,
+     "reason": "exactZeroCross",
+     "indices": [
+      1042,
+      1047,
+      1046
+     ]
+    }
+   ]
+  },
+  {
+   "mesh": "D_BookCartons",
+   "meshIndex": 12,
+   "primitive": 3,
+   "material": "fabric",
+   "oldAccessor": 197,
+   "newAccessor": 254,
+   "oldTriangles": 1562,
+   "newTriangles": 1548,
+   "zeroArea": 0,
+   "repeatedExactOpaque": 14,
+   "removed": [
+    {
+     "face": 620,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      837,
+      836,
+      835
+     ],
+     "equivalentFace": 600
+    },
+    {
+     "face": 621,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      837,
+      835,
+      834
+     ],
+     "equivalentFace": 601
+    },
+    {
+     "face": 640,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      869,
+      868,
+      867
+     ],
+     "equivalentFace": 600
+    },
+    {
+     "face": 641,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      869,
+      867,
+      866
+     ],
+     "equivalentFace": 601
+    },
+    {
+     "face": 660,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      901,
+      900,
+      899
+     ],
+     "equivalentFace": 600
+    },
+    {
+     "face": 661,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      901,
+      899,
+      898
+     ],
+     "equivalentFace": 601
+    },
+    {
+     "face": 680,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      933,
+      932,
+      931
+     ],
+     "equivalentFace": 600
+    },
+    {
+     "face": 681,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      933,
+      931,
+      930
+     ],
+     "equivalentFace": 601
+    },
+    {
+     "face": 700,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      965,
+      964,
+      963
+     ],
+     "equivalentFace": 600
+    },
+    {
+     "face": 701,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      965,
+      963,
+      962
+     ],
+     "equivalentFace": 601
+    },
+    {
+     "face": 720,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      997,
+      996,
+      995
+     ],
+     "equivalentFace": 600
+    },
+    {
+     "face": 721,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      997,
+      995,
+      994
+     ],
+     "equivalentFace": 601
+    },
+    {
+     "face": 740,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      1029,
+      1028,
+      1027
+     ],
+     "equivalentFace": 600
+    },
+    {
+     "face": 741,
+     "reason": "sameOpaqueTriangleAllAttributesSameCyclicWinding",
+     "indices": [
+      1029,
+      1027,
+      1026
+     ],
+     "equivalentFace": 601
+    }
+   ]
+  }
+ ]
+}

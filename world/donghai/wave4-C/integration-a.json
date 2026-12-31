@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "district": "market-annex-a",
+  "parentDistrict": "market",
+  "requiresIndependentRegion": true,
+  "originalMarketUnchanged": {
+    "glbSHA": "02fd78405524771ce8c7d34a2cdd04bac6bef74e0e929068d1d52ad1b54d4d1b",
+    "targetSHA": "18aded0500c37c1410a71451493406d787e7eefd3b54c80a5bc08d84189584e2",
+    "controllerSHA": "c62ada8c7b93bb3607707d15be98518b0bbfba03d1835335d8e8beb3badf3b0e",
+    "targetCount": 71
+  },
+  "asset": {
+    "file": "generated/market-annex-a.glb",
+    "sha256": "f7c66008a22625c6b032c63ab96f695f56f49405b06ff952b89d1bd072df5438",
+    "nodes": 36,
+    "draws": 96,
+    "triangles": 131345,
+    "bytes": 13014536,
+    "atlas": [
+      2048,
+      2450
+    ],
+    "tileCount": 72
+  },
+  "blend": {
+    "file": "generated/market-annex-a.blend",
+    "sha256": "969f737ba3b52ad5337ae61490523ffe9f5a86273217af8163ddc27aded299ef"
+  },
+  "targetPayload": {
+    "file": "generated/targets-a.json",
+    "sha256": "460854446a31bec9e3f5833521700162e46f30a03eb448251e5a60972b4780c1",
+    "count": 17
+  },
+  "controller": {
+    "file": "src/annex-controller.mjs",
+    "sha256": "6e8cd63aae31ad8e2b1d8055ceafec8a162e39eeca684529fc48cd430983a00f",
+    "export": "mountAnnex"
+  },
+  "spawn": [
+    0,
+    5.12,
+    0
+  ],
+  "returnStand": [
+    0,
+    5.42
+  ],
+  "returnApproachFacing": "+Z",
+  "returnPhysicalExit": "front curb/road at z5.84/6.0, integration chooses bidirectional world gateway; no additional original ID counted",
+  "bounds": {
+    "x": 7.48,
+    "zMin": -6.08,
+    "zMax": 5.67
+  },
+  "bodyRadius": 0.27,
+  "wallAndStaticBlocks": [
+    [
+      -5.78,
+      -1.76,
+      0.18,
+      9.1
+    ],
+    [
+      5.78,
+      -1.76,
+      0.18,
+      9.1
+    ],
+    [
+      0,
+      -6.3,
+      11.72,
+      0.18
+    ],
+    [
+      -3.41,
+      2.85,
+      4.62,
+      0.22
+    ],
+    [
+      3.41,
+      2.85,
+      4.62,
+      0.22
+    ],
+    [
+      -4.86,
+      -0.04,
+      0.56,
+      2.44
+    ],
+    [
+      -0.92,
+      -0.82,
+      0.7,
+      2.44
+    ],
+    [
+      4.83,
+      -0.25,
+      0.82,
+      2.11
+    ],
+    [
+      0.6,
+      1.18,
+      0.4,
+      0.31
+    ],
+    [
+      -4.86,
+      -3.52,
+      0.56,
+      2.46
+    ],
+    [
+      -3.57,
+      -5.48,
+      2.08,
+      0.67
+    ],
+    [
+      -1.33,
+      -5.29,
+      1.75,
+      0.84
+    ],
+    [
+      0.5,
+      -5.31,
+      1.51,
+      0.8
+    ],
+    [
+      3.47,
+      -5.1,
+      2.89,
+      1.04
+    ],
+    [
+      3.57,
+      1.84,
+      1.87,
+      0.7
+    ],
+    [
+      -2.73,
+      1.82,
+      0.67,
+      0.47
+    ],
+    [
+      -4.55,
+      3.14,
+      1.64,
+      0.46
+    ],
+    [
+      4.46,
+      3.64,
+      1.36,
+      0.74
+    ],
+    [
+      5.42,
+      3.57,
+      0.32,
+      0.32
+    ],
+    [
+      5.39,
+      4.0,
+      0.4,
+      0.32
+    ]
+  ],
+  "door": {
+    "nodes": [
+      "W4C_A_DoorLeft",
+      "W4C_A_DoorRight"
+    ],
+    "closedCentersX": [
+      -0.465,
+      0.465
+    ],
+    "z": 2.938,
+    "eachWidth": 0.93,
+    "eachHeight": 2.064,
+    "openDisplacementX": [
+      -0.94,
+      0.94
+    ],
+    "sweepAABB_XZ": [
+      [
+        -1.871,
+        2.9,
+        0.0,
+        3.011
+      ],
+      [
+        0.0,
+        2.9,
+        1.871,
+        3.011
+      ]
+    ],
+    "safeApproach": [
+      0,
+      4.14
+    ],
+    "condition": "near abs(x)<1.65 and abs(z-2.88)<1.78; store candidate schedule 6:30–22:30, exit allowed after hours",
+    "physics": "current geometry positions every update; same frame blocked() checks moving panels radius + full depth"
+  },
+  "fridge": {
+    "nodes": [
+      "W4C_A_FridgeLeft",
+      "W4C_A_FridgeRight"
+    ],
+    "safeStand": [
+      3.18,
+      -0.13
+    ],
+    "hingePositionsXZ": [
+      [
+        4.431,
+        -1.258
+      ],
+      [
+        4.431,
+        0.758
+      ]
+    ],
+    "yawRadians": [
+      -1.21,
+      1.21
+    ],
+    "doorLength": 0.955,
+    "blocking": "continuous sampled sweep check before opening/closing; per-frame nearest segment collision. Unsafe player requested step back."
+  },
+  "mode": "candidate, no transactions/no inventory; standalone physical scene verified, formal E integration pending"
+}

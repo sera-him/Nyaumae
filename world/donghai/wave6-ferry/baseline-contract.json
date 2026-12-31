@@ -1,0 +1,72 @@
+{
+  "scope": "Original existing 4600 design sources only; no new city extension proposal/canon, no private sync or other owner source",
+  "formalNative": 748,
+  "sourceRows": 42,
+  "oldPortModelSHA": "0a856f8a092751c9ed71174849d76d55e8a6b47ae5c2699f40485d6ef0a114c1",
+  "oldPortActiveTargets": 164,
+  "originalQichaoTransferUnchanged": true,
+  "originalPortPhysicalEntrance": {
+    "row": {
+      "id": "local-port-ferry",
+      "at": [
+        0,
+        0.003999999810010195,
+        13.3
+      ],
+      "stand": [
+        0,
+        12.450000000000001
+      ],
+      "reach": 1.45
+    },
+    "ground": "Jetty_0281_0231_0240_3",
+    "groundY": -0.004000000189989805,
+    "oldAimChanges": [],
+    "walkClear": true
+  },
+  "globalActivePhysicalBytes": 111705530,
+  "strict112MiBActiveModelHeadroom": 5734982,
+  "maximumCandidateBytes": 2411724,
+  "maximumCandidateTriangles": 50000,
+  "maximumCandidatePrimitives": 130,
+  "newArea": "ferry",
+  "spawn": [
+    0,
+    -11.8,
+    3.141592653589793
+  ],
+  "returnRouteNorth": {
+    "control": "local-ferry-port",
+    "at": [
+      0,
+      0.008,
+      -13.3
+    ],
+    "stand": [
+      0,
+      -12.45
+    ],
+    "reach": 1.45,
+    "arrivalAtOldPort": [
+      0,
+      12.45,
+      0
+    ]
+  },
+  "seaEast": true,
+  "platform": "original 20m×8m concrete waiting platform along north-south, x approximately -4..4, z -10..10; safe approach north, water east, old stable physical port path connects from southern boundary; exact geometry/blocks/floor may vary if physically proven",
+  "files": {
+    "src/game/openWorld/localScene/donghai/travel.ts": {
+      "sha256": "3fbefe4d3a8544a9716bb7648b8e54f89dda81500b076ccb5ffa9a38ad3e7ac2",
+      "bytes": 2882
+    },
+    "src/game/openWorld/localScene/donghai/targetData.ts": {
+      "sha256": "4ca63e611a3756f979f2f4d00711c920e3d23dafba01ceb4fb74c40e3524da67",
+      "bytes": 6190
+    },
+    "src/game/openWorld/localScene/donghai/types.ts": {
+      "sha256": "d70c21fd67b2cb56ae0bed8a52f7b1c77098f3aed48096cadc869ea877907a82",
+      "bytes": 4033
+    }
+  }
+}

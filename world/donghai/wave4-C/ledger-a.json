@@ -1,0 +1,550 @@
+{
+  "sourceFile": "public/local-scene/details/world__world-city-donghai-shop.json",
+  "sourceSHA": "a50e28c239a3215e85229a3203cf102df23c496a0192b4d22481f41d0a36729f",
+  "rows": [
+    {
+      "id": "wg2a-0016",
+      "name": "便利店外立面与感应自动门",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "真实2.1m铝框玻璃双扇、独立可滑支点和传感器；靠近渐开、离开渐闭、实体门碰撞与短提示声（遵从静音），门头/蓝白棚保留。",
+      "physicalRay": {
+        "id": "wg2a-0016",
+        "physicalHit": {
+          "object": "W4C_A_DoorFrame_3",
+          "parentNames": [
+            "W4C_A_DoorFrame_3",
+            "W4C_A_DoorFrame",
+            ""
+          ],
+          "face": 11,
+          "distanceError": -0.00456,
+          "point": [
+            0,
+            2.1612718968682327,
+            3.05049991607666
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0016",
+        "verified": true
+      },
+      "canon": "既有可回溯"
+    },
+    {
+      "id": "wg2a-0017",
+      "name": "食品金属货架",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "4层带价签钢货架，不同泡面、饭团、瓶水包装，实际独立样品包装可提到眼前并放回，无库存。",
+      "physicalRay": {
+        "id": "wg2a-0017",
+        "physicalHit": {
+          "object": "W4C_A_FoodPick",
+          "parentNames": [
+            "W4C_A_FoodPick",
+            ""
+          ],
+          "face": 26,
+          "distanceError": 0.01141,
+          "point": [
+            -4.654900000244379,
+            1.2546602692853923,
+            -0.16944949493715258
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0017",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0018",
+      "name": "关东煮不锈钢格锅",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "不锈钢格锅实际汤面、格挡、萝卜鱼丸蛋串、插签筒；独立半透明蒸汽在营业时间流动，非食物取用。",
+      "physicalRay": {
+        "id": "wg2a-0018",
+        "physicalHit": {
+          "object": "W4C_A_Oden_1",
+          "parentNames": [
+            "W4C_A_Oden_1",
+            "W4C_A_Oden",
+            ""
+          ],
+          "face": 275,
+          "distanceError": -0.02279,
+          "point": [
+            2.429672413530021,
+            1.2485793204471982,
+            -4.690999984741211
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0018",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0019",
+      "name": "收银台与扫码设备",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "实际台面设备收银屏、扫描枪、按键、零钱盘、打印机；演示扫码灯和小票纸真实伸出，不消费不支付。",
+      "physicalRay": {
+        "id": "wg2a-0019",
+        "physicalHit": {
+          "object": "W4C_A_Checkout_1",
+          "parentNames": [
+            "W4C_A_Checkout_1",
+            "W4C_A_Checkout",
+            ""
+          ],
+          "face": 102,
+          "distanceError": 0,
+          "point": [
+            3.549999998441955,
+            1.31000002492872,
+            -4.948999881744385
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0019",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0020",
+      "name": "饮料冷藏玻璃门柜",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "实体竖双玻璃门冰柜、独立铰链，陈列多类瓶水茶汽水、背光层板、凝水珠；开门短雾，关门恢复，物理门碰撞。",
+      "physicalRay": {
+        "id": "wg2a-0020",
+        "physicalHit": {
+          "object": "W4C_A_FridgeRight_2",
+          "parentNames": [
+            "W4C_A_FridgeRight_2",
+            "W4C_A_FridgeRight",
+            ""
+          ],
+          "face": 187,
+          "distanceError": -0.0335,
+          "point": [
+            4.332500001549721,
+            1.3225458712951852,
+            -0.1359633024679412
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0020",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0026",
+      "name": "价签条与黄色促销牌",
+      "sourceStatusV15": "legacy-mapped-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "约A5+/候选优惠立牌与灰白钢货架价签条；真实贴图字可读，不生成商店正式售价。",
+      "physicalRay": {
+        "id": "wg2a-0026",
+        "physicalHit": {
+          "object": "W4C_A_Promotion_2",
+          "parentNames": [
+            "W4C_A_Promotion_2",
+            "W4C_A_Promotion",
+            ""
+          ],
+          "face": 44,
+          "distanceError": 0.00213,
+          "point": [
+            0.6,
+            1.193267727010832,
+            1.2200000286102295
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0026",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0027",
+      "name": "袋装面包 / 瓶装水 / 本地零食",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "另处真实密封甜面包袋、海苔/小鱼干味零食和瓶水；此样品独立提回，不将食品钢架重复计为同一物件。",
+      "physicalRay": {
+        "id": "wg2a-0027",
+        "physicalHit": {
+          "object": "W4C_A_BreadPick",
+          "parentNames": [
+            "W4C_A_BreadPick",
+            ""
+          ],
+          "face": 26,
+          "distanceError": 0.01436,
+          "point": [
+            -0.6712900012731552,
+            0.7907080935471653,
+            -1.070599567634886
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0027",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0029",
+      "name": "橱窗营业时间与招聘告示",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "玻璃面磨砂营业段与A4候选招夜班告示，纸件和四角胶带有厚度；候选营业时间可读。",
+      "physicalRay": {
+        "id": "wg2a-0029",
+        "physicalHit": {
+          "object": "W4C_A_HoursNotice_1",
+          "parentNames": [
+            "W4C_A_HoursNotice_1",
+            "W4C_A_HoursNotice",
+            ""
+          ],
+          "face": 2,
+          "distanceError": 0.00205,
+          "point": [
+            2.3901137990937973,
+            1.3645590285115359,
+            2.8949999809265137
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0029",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0030",
+      "name": "外卖取餐口与餐袋",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "西侧独立窗口悬纸餐袋、订单单条和取餐号、路边明确停靠位；不可取餐袋，骑手NPC仅预留不认领。",
+      "physicalRay": {
+        "id": "wg2a-0030",
+        "physicalHit": {
+          "object": "W4C_A_Takeout_2",
+          "parentNames": [
+            "W4C_A_Takeout_2",
+            "W4C_A_Takeout",
+            ""
+          ],
+          "face": 48,
+          "distanceError": 0.00107,
+          "point": [
+            -4.66001795147223,
+            1.139623019083184,
+            3.242000102996826
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0030",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0077",
+      "name": "临街冷饮冰柜",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "独立卧式冷饮柜，玻璃盖实际滑开／合上，内冰棍实物、价目和短期凉雾；不占有货物。",
+      "physicalRay": {
+        "id": "wg2a-0077",
+        "physicalHit": {
+          "object": "W4C_A_ChestLid_2",
+          "parentNames": [
+            "W4C_A_ChestLid_2",
+            "W4C_A_ChestLid",
+            ""
+          ],
+          "face": 187,
+          "distanceError": -0.00062,
+          "point": [
+            4.1450900527461725,
+            1.0283533498230768,
+            4.007500007152558
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0077",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0078",
+      "name": "粮油副食货架",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "杂粮/袋米、食用油、瓶酱油及调料分层，旧金属货架和候选价签，区别主食品架。",
+      "physicalRay": {
+        "id": "wg2a-0078",
+        "physicalHit": {
+          "object": "W4C_A_GrainShelf_4",
+          "parentNames": [
+            "W4C_A_GrainShelf_4",
+            "W4C_A_GrainShelf",
+            ""
+          ],
+          "face": 3628,
+          "distanceError": 0.00173,
+          "point": [
+            -4.683578915997121,
+            0.9603029785392461,
+            -3.440049965696111
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0078",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0116",
+      "name": "米桶与面袋",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "三只实心开口散粮米桶，颗粒纹理、散米、袋米、各桶标签及有深度的金属小瓢。",
+      "physicalRay": {
+        "id": "wg2a-0116",
+        "physicalHit": {
+          "object": "W4C_A_RiceTubs_2",
+          "parentNames": [
+            "W4C_A_RiceTubs_2",
+            "W4C_A_RiceTubs",
+            ""
+          ],
+          "face": 6477,
+          "distanceError": 0.00371,
+          "point": [
+            -3.570460247205391,
+            0.9200000166893006,
+            -5.483096208472631
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0116",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0117",
+      "name": "散称糖果罐",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "六透明罐内真实稀疏硬糖、软糖、瓜子，盖与品名贴签，独立可辨货位。",
+      "physicalRay": {
+        "id": "wg2a-0117",
+        "physicalHit": {
+          "object": "W4C_A_CandyJars_4",
+          "parentNames": [
+            "W4C_A_CandyJars_4",
+            "W4C_A_CandyJars",
+            ""
+          ],
+          "face": 1010,
+          "distanceError": 0.00214,
+          "point": [
+            4.535073612064719,
+            1.2292428473343233,
+            -5.123000144958496
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0117",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0073",
+      "name": "散装称重台与纸袋",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "真实电子秤秤盘/候选数值、计算器键盘、三种散装干货和叠纸袋，台面真实尺寸。",
+      "physicalRay": {
+        "id": "wg2a-0073",
+        "physicalHit": {
+          "object": "W4C_A_WeighCounter_1",
+          "parentNames": [
+            "W4C_A_WeighCounter_1",
+            "W4C_A_WeighCounter",
+            ""
+          ],
+          "face": 56,
+          "distanceError": 0.00118,
+          "point": [
+            -1.489980390960095,
+            1.0213764325310204,
+            -4.861000061035156
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0073",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0075",
+      "name": "捆扎绳与打包台",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "独立打包桌、绳卷、纸袋、实物十字捆包与纸箱，非称重台复算。",
+      "physicalRay": {
+        "id": "wg2a-0075",
+        "physicalHit": {
+          "object": "W4C_A_Packing_4",
+          "parentNames": [
+            "W4C_A_Packing_4",
+            "W4C_A_Packing",
+            ""
+          ],
+          "face": 573,
+          "distanceError": -0.01101,
+          "point": [
+            0.9288832781568284,
+            1.1723552151883696,
+            -5.219949503411455
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0075",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0079",
+      "name": "玻璃柜台内小件",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "带真玻璃柜面和五个分格，纽扣/发圈/针线/小玩具/糖果均有原生几何，柜后小镜。",
+      "physicalRay": {
+        "id": "wg2a-0079",
+        "physicalHit": {
+          "object": "W4C_A_Trinkets_4",
+          "parentNames": [
+            "W4C_A_Trinkets_4",
+            "W4C_A_Trinkets",
+            ""
+          ],
+          "face": 45,
+          "distanceError": 0.00105,
+          "point": [
+            3.5701086996949236,
+            0.9796956408542136,
+            1.5110000371932983
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0079",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    },
+    {
+      "id": "wg2a-0126",
+      "name": "扫货篮与筐",
+      "sourceStatusV15": "preview-record-only",
+      "status": "STAGED-VERIFIED",
+      "placedInE": false,
+      "candidateScene": "market-annex-a",
+      "proof": "四个真有孔套叠篮及独立顶部篮、提手/小票/标签，真实提篮与放回、不入库存。",
+      "physicalRay": {
+        "id": "wg2a-0126",
+        "physicalHit": {
+          "object": "W4C_A_BasketLift_1",
+          "parentNames": [
+            "W4C_A_BasketLift_1",
+            "W4C_A_BasketLift",
+            ""
+          ],
+          "face": 120,
+          "distanceError": -0.01347,
+          "point": [
+            -2.730259726221629,
+            0.7103890488651484,
+            1.6014290346862525
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0126",
+        "verified": true
+      },
+      "canon": "候选·待 canon 复核"
+    }
+  ],
+  "verifiedDistinct": 17,
+  "installed": 0
+}

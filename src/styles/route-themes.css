@@ -762,12 +762,25 @@
   color: var(--site-theme-text-secondary);
 }
 
+.site-theme-shell .aurora-footer-quote:lang(en) {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
 .site-theme-shell .aurora-footer-quotes {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  align-items: start;
+  max-width: 48rem;
+}
+
+@media (min-width: 68rem) {
+  .site-theme-shell .aurora-footer-quotes:lang(zh) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 100%;
+  }
 }
 
 .site-theme-shell .aurora-footer-quote-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
   min-width: 0;
 }
 

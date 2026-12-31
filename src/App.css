@@ -40,3 +40,17 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Editorial IA: world action is separate from the five navigation hubs. */
+.aurora-world-enter{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;padding:.55rem .75rem;border-radius:.75rem;border:1px solid rgba(102,233,218,.50);background:rgba(102,233,218,.13);color:var(--nc-cyan,#66e9da);font-weight:600;font-size:.81rem}
+.aurora-world-enter svg{width:1rem;height:1rem;flex-shrink:0}
+.aurora-world-enter:hover,.aurora-world-enter:focus-visible{background:rgba(102,233,218,.25)}
+.ia-breadcrumbs{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;width:min(100% - 2rem,1100px);margin:0 auto;padding:.6rem 0 0;font-size:.8rem;color:var(--nc-text-secondary,#bac8d0)}
+.ia-breadcrumbs a:hover,.ia-breadcrumbs a:focus-visible{text-decoration:underline}
+@media(max-width:600px){.aurora-world-enter{padding:.52rem}.aurora-world-enter span{display:none}.aurora-world-enter svg{width:1.15rem;height:1.15rem}}
+
+/* A concrete literary hash must lay out before one-shot anchor scrolling. */
+.miia-poems-section:target,.miia-poems-section:has(:target),.aurora-legacy-content:has(.miia-poems-section:target),.aurora-legacy-content:has(.miia-poems-section :target){content-visibility:visible}
+.full-search-result:disabled,.site-search-result:disabled{cursor:default}
+
+.miia-poems-section:target,.miia-poems-section :target{scroll-margin-top:16px}

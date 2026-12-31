@@ -200,6 +200,20 @@ function FsiiiTab() {
           </div>
         </motion.div>
 
+        <figure className="mb-10 rounded-2xl overflow-hidden liquid-glass-subtle border border-white/[0.06]" data-fsiii-banner>
+          <img
+            src="/fsiii-banner.jpg"
+            alt={_en ? 'FSIII early concept banner' : 'FSIII 早期概念横幅'}
+            loading="lazy"
+            className="w-full aspect-[1344/708] object-cover"
+          />
+          <figcaption className="px-4 py-3 text-xs text-nc-text-muted leading-relaxed">
+            {_en
+              ? 'Archived concept banner. Its old wording (Full-Stack Individual Intelligence Index) and rendered letters differ from the current Full Scale Intrinsic Intelligence Index definition above.'
+              : '早期概念横幅存档：图中旧英文展开（Full-Stack Individual Intelligence Index）与字母拼写为早期生图字形，现行名称与定义以上方 Full Scale Intrinsic Intelligence Index 和公式为准。'}
+          </figcaption>
+        </figure>
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}

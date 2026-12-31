@@ -45,13 +45,15 @@ export const CONTENT_COLLECTIONS: readonly ContentCollection[] = [
   { kind: 'game', label: '游戏目录', sourceZh: 'src/content/games.ts', sourceEn: 'src/content/games.ts', defaultCanonStatus: 'canon' },
 ];
 
-/** 按 id 取英文镜像；没有 id 的旧数据按数组下标对齐（与开放世界原来的 pick 规则一致）。 */
-function pickEn<T extends { id?: string }>(en: T[], index: number, id: string | undefined): T | undefined {
-  if (id !== undefined) {
-    const byId = en.find((item) => item.id === id);
-    if (byId) return byId;
-  }
-  return en[index];
+/**
+ * 按 id 取英文镜像；英文未命中直接报错，不再按数组下标对齐。
+ * 泛型保持 `id?: string`，因为 TimelineEvent 的 id 在类型上仍是可选的；
+ * 调用方（timelineRecords）已先做存在性校验，这里只负责「找不到就报错」。
+ */
+function pickEn<T extends { id?: string }>(en: T[], id: string): T {
+  const byId = en.find((item) => item.id === id);
+  if (!byId) throw new Error(`英文镜像缺少 id=${id} 的条目`);
+  return byId;
 }
 
 function compact(text: string, limit = 80): string {
@@ -60,8 +62,8 @@ function compact(text: string, limit = 80): string {
 }
 
 function characterRecords(zh: Character[], en: Character[], source: string, locale: ContentLocale): ContentRecord[] {
-  return zh.map((character, index) => {
-    const other = pickEn(en, index, character.id) ?? character;
+  return zh.map((character) => {
+    const other = pickEn(en, character.id);
     const active = locale === 'zh' ? character : other;
     return {
       id: contentId('character', character.id),
@@ -79,8 +81,8 @@ function characterRecords(zh: Character[], en: Character[], source: string, loca
 }
 
 function extraCharacterRecords(zh: ExtraChar[], en: ExtraChar[], takenIds: ReadonlySet<string>, source: string, locale: ContentLocale): ContentRecord[] {
-  return zh.map((character, index) => {
-    const other = pickEn(en, index, character.id) ?? character;
+  return zh.map((character) => {
+    const other = pickEn(en, character.id);
     const active = locale === 'zh' ? character : other;
     // 额外角色里有一条与主角组同 id 的「零」（extraCharacters.ts 的 id: 'zero'）。
     // 为免同一语言下 id 冲突，这条记录使用带 extra: 前缀的独立 id。
@@ -101,8 +103,8 @@ function extraCharacterRecords(zh: ExtraChar[], en: ExtraChar[], takenIds: Reado
 }
 
 function storyRecords(zh: Story[], en: Story[], source: string, locale: ContentLocale): ContentRecord[] {
-  return zh.map((story, index) => {
-    const other = pickEn(en, index, story.id) ?? story;
+  return zh.map((story) => {
+    const other = pickEn(en, story.id);
     const active = locale === 'zh' ? story : other;
     const chapterTitles = active.chapters.map((chapter) => chapter.title).join(' / ');
     // 正文体量很大（近 1MB），注册表只收章节标题；全文在对应页面或 contentSource 文件里。
@@ -123,9 +125,10 @@ function storyRecords(zh: Story[], en: Story[], source: string, locale: ContentL
 }
 
 function timelineRecords(zh: TimelineEvent[], en: TimelineEvent[], source: string, locale: ContentLocale): ContentRecord[] {
-  return zh.map((event, index) => {
-    const id = event.id ?? `index-${index}`;
-    const other = pickEn(en, index, event.id) ?? event;
+  return zh.map((event) => {
+    if (!event.id) throw new Error(`timeline 事件缺少稳定 id: ${event.title}`);
+    const id = event.id;
+    const other = pickEn(en, event.id);
     const active = locale === 'zh' ? event : other;
     return {
       id: contentId('timeline', id),
@@ -143,8 +146,8 @@ function timelineRecords(zh: TimelineEvent[], en: TimelineEvent[], source: strin
 }
 
 function organizationRecords(zh: Organization[], en: Organization[], source: string, locale: ContentLocale): ContentRecord[] {
-  return zh.map((org, index) => {
-    const other = pickEn(en, index, org.id) ?? org;
+  return zh.map((org) => {
+    const other = pickEn(en, org.id);
     const active = locale === 'zh' ? org : other;
     return {
       id: contentId('organization', org.id),
@@ -162,8 +165,8 @@ function organizationRecords(zh: Organization[], en: Organization[], source: str
 }
 
 function miiaTextRecords(zh: MiiaText[], en: MiiaText[], source: string, locale: ContentLocale): ContentRecord[] {
-  return zh.map((text, index) => {
-    const other = pickEn(en, index, text.id) ?? text;
+  return zh.map((text) => {
+    const other = pickEn(en, text.id);
     const active = locale === 'zh' ? text : other;
     return {
       id: contentId('miia-text', text.id),

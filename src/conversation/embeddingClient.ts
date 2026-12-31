@@ -48,7 +48,11 @@ export async function fetchEmbeddings(
   if (config.apiKey?.trim()) headers.Authorization = `Bearer ${config.apiKey.trim()}`;
 
   const controller = new AbortController();
-  const timer = globalThis.setTimeout(() => controller.abort('timeout'), Math.max(5_000, config.timeoutMs));
+  let didTimeout = false;
+  const timer = globalThis.setTimeout(() => {
+    didTimeout = true;
+    controller.abort();
+  }, Math.max(5_000, config.timeoutMs));
   const forwardAbort = () => controller.abort();
   signal?.addEventListener('abort', forwardAbort, { once: true });
   try {
@@ -87,7 +91,7 @@ export async function fetchEmbeddings(
   } catch (error) {
     if (error instanceof EmbeddingError) throw error;
     if (signal?.aborted) throw new EmbeddingError('network', '已取消。');
-    if (error instanceof DOMException && error.name === 'AbortError') {
+    if (didTimeout || (error instanceof DOMException && error.name === 'AbortError')) {
       throw new EmbeddingError('network', '嵌入请求超时。');
     }
     throw new EmbeddingError('network', safeErrorMessage(error));

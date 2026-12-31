@@ -144,10 +144,16 @@ test('sacrifice accepts both Z and IZ and clears their poison keys', () => {
   assert.equal(zResult.sacrificeCount.white, 1);
   assert.equal(zResult.poison['white_Z_5_6'], undefined);
 
-  const izState = { ...state, currentPlayer: 'white' };
+  // A sacrifice is local to the witch, for both Z and IZ.
+  assert.equal(executeMove(state, {
+    from: { row: 5, col: 5 }, to: { row: 5, col: 5 },
+    isWitchSkill: 'sacrifice', witchSkillTarget: { row: 5, col: 8 },
+  }), state, 'a distant skeleton cannot be sacrificed');
+  const izState = structuredClone(state);
+  izState.board[5][7] = piece('W');
   const izResult = executeMove(izState, {
-    from: { row: 5, col: 5 },
-    to: { row: 5, col: 5 },
+    from: { row: 5, col: 7 },
+    to: { row: 5, col: 7 },
     isWitchSkill: 'sacrifice',
     witchSkillTarget: { row: 5, col: 8 },
   });

@@ -148,8 +148,8 @@ test('getMoves/getCaptures delegate to getRawMoves instead of re-switching', () 
   assert.match(getCaptures, /m\.isCapture/);
 
   // 注释里提到自身的名字不算消费方，所以正文引用必须来自实现语句。
-  // 两者都在死代码登记表的「仍需接线」一节里，引用数门槛为 1（仅定义）。
-  for (const symbol of ['getMoves', 'getCaptures']) {
+  // getMoves 仍仅定义；getCaptures 已由实际棋子活动与炮估值逻辑消费。
+  for (const symbol of ['getMoves']) {
     const re = new RegExp(`\\b${symbol}\\b`, 'g');
     let comments = 0;
     for (const file of SOURCE_FILES) {
@@ -163,12 +163,18 @@ test('getMoves/getCaptures delegate to getRawMoves instead of re-switching', () 
     }
     const total = countReferences(symbol);
     assert.ok(
-      total - comments <= 1,
+      total - comments === 1,
       `"${symbol}" has ${total - comments} non-comment reference(s); it should have exactly 1 ` +
       '(its definition). It is listed as unresolved-but-annotated in ' +
       'docs/dead-code-registry.md — do not add callers without also switching it to "wired up".',
     );
   }
+
+  const activity = readFileSync('src/game/chess/activity.ts', 'utf-8');
+  const evaluation = readFileSync('src/game/chess/evaluation.ts', 'utf-8');
+  assert.match(activity, /immediateOnly\s*\?\s*getCaptures\(state\.board, pos, piece, poison\)/);
+  assert.match(evaluation, /const shots = getCaptures\(state\.board, pos, piece, poison\)/);
+  assert.match(readFileSync('docs/dead-code-registry.md', 'utf-8'), /`getCaptures` 已接通/);
 
   // 平行 switch 必须已经消失：这两段里不允许再出现 24 种棋子的 case。
   const body = moves.slice(moves.indexOf('export function getMoves'), moves.indexOf('export function getCaptures') + 900);

@@ -627,3 +627,12 @@
 /* Home hero ambient video: quiet loop behind the HTML title. */
 .portal-hero-video{position:absolute;z-index:-4;inset:0;pointer-events:none;opacity:.72;mix-blend-mode:screen;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 42%,#000 100%)}.portal-hero-video-media{object-position:center right}
 @media(max-width:767px){.portal-hero-video{opacity:.5;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.35) 70%,transparent 100%)}}
+
+/* Homepage editorial summary uses one column of concise information. The
+   original image, video and archived illustrations remain available. */
+.portal-hero{min-height:min(760px,88svh)}
+.portal-hero-grid{min-height:min(760px,88svh);grid-template-columns:minmax(0,760px);grid-template-rows:1fr;padding-top:72px;padding-bottom:48px}
+.portal-hero-copy{padding-top:0}
+.portal-activity-section{padding-top:55px;padding-bottom:72px}
+.portal-command-console{--pa-line:rgba(255,255,255,.12);--pa-muted:#aaa0b9}
+@media(max-width:620px){.portal-hero,.portal-hero-grid{min-height:0}.portal-hero-grid{padding-top:110px;padding-bottom:48px}.portal-hero-copy h1{font-size:clamp(47px,12vw,70px)}.portal-activity-section{padding-top:35px;padding-bottom:44px}}

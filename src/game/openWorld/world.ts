@@ -189,6 +189,17 @@ export class OpenWorldScene {
     return texture;
   }
 
+  // Three shares the default sprite quad across renderers. Its dispose listeners
+  // would retain every previous WebGL context after navigating away.
+  private spriteQuad?: THREE.BufferGeometry;
+
+  private makeSprite(material: THREE.SpriteMaterial): THREE.Sprite {
+    const sprite = new THREE.Sprite(material);
+    this.spriteQuad ??= this.trackGeometry(sprite.geometry.clone());
+    sprite.geometry = this.spriteQuad;
+    return sprite;
+  }
+
   private makeGlow(color: number, scale: number, opacity = 0.65): THREE.Sprite {
     const material = this.trackMaterial(new THREE.SpriteMaterial({
       map: this.glowTexture,
@@ -198,7 +209,7 @@ export class OpenWorldScene {
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     }));
-    const sprite = new THREE.Sprite(material);
+    const sprite = this.makeSprite(material);
     sprite.scale.setScalar(scale);
     return sprite;
   }
@@ -224,7 +235,7 @@ export class OpenWorldScene {
     texture.minFilter = THREE.LinearFilter;
     this.textures.add(texture);
     const material = this.trackMaterial(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false }));
-    const sprite = new THREE.Sprite(material);
+    const sprite = this.makeSprite(material);
     sprite.scale.set(15, 3.75, 1);
     return sprite;
   }
@@ -562,7 +573,7 @@ export class OpenWorldScene {
         texture.needsUpdate = true;
       };
       draw();
-      const sprite = new THREE.Sprite(this.trackMaterial(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false })));
+      const sprite = this.makeSprite(this.trackMaterial(new THREE.SpriteMaterial({ map: texture, transparent: true, depthWrite: false })));
       sprite.scale.set(1.25, 1.25, 1);
       sprite.position.set(entity.x, 3.05, entity.z);
       this.scene.add(sprite);

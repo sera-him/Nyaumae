@@ -1,0 +1,10 @@
+{
+  "format": "explicit-region-pack-gzip-members",
+  "originalContainerFile": "market-regions.nmpack",
+  "runtimeStaticPath": "market-regions.nmpack.bin",
+  "sha256": "de58351b56611b656772edb7624393824fe4a37df10b2e7db91a6a9a66d15f22",
+  "bytes": 7118794,
+  "expectedHostMIME": "application/octet-stream",
+  "verifiedResponseMIME": "application/vnd.nyaumae.region-pack",
+  "reason": "Actual Vite preview returned blank MIME for .nmpack; use standard binary suffix, maintain strict exact URL/revision/full SHA/length and nonempty MIME checks. Not a fake GLB. Original container bytes unchanged."
+}

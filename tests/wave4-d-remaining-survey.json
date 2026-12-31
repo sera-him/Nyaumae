@@ -1,0 +1,177 @@
+[
+  {
+    "id": "wg2a-0393",
+    "node": "BedDrawer",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-0844",
+    "node": "BedDrawer",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-0447",
+    "node": "W4D_ChairN2",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-0697",
+    "node": "QuiltedBed",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-0947",
+    "node": "QuiltedBed",
+    "partial": false,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-1347",
+    "node": "QuiltedBed",
+    "partial": false,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-1647",
+    "node": "QuiltedBed",
+    "partial": false,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-1697",
+    "node": "QuiltedBed",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-0895",
+    "node": "D_SideCabinet",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-1695",
+    "node": "D_SideCabinet",
+    "partial": false,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-1245",
+    "node": "D_SideCabinet",
+    "partial": false,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-1244",
+    "node": "W4D_DiningTable",
+    "partial": false,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-1344",
+    "node": "D_TablePatina",
+    "partial": false,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-1494",
+    "node": "LivingRoom",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-0348",
+    "node": "D_EntryShoeBench",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-0650",
+    "node": "W4D_StorageBookRope",
+    "partial": false,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-2300",
+    "node": "W4D_DiningTable",
+    "partial": true,
+    "group": "D4.2",
+    "geometry": "reuse"
+  },
+  {
+    "id": "wg2a-0097",
+    "node": "W4D_E_ShoeCabinet",
+    "partial": true,
+    "group": "D4.3",
+    "geometry": "new"
+  },
+  {
+    "id": "wg2a-0198",
+    "node": "W4D_E_ShoeCabinet",
+    "partial": true,
+    "group": "D4.3",
+    "geometry": "new"
+  },
+  {
+    "id": "wg2a-0249",
+    "node": "W4D_E_DoorHooksBagsApron",
+    "partial": true,
+    "group": "D4.3",
+    "geometry": "new"
+  },
+  {
+    "id": "wg2a-0150",
+    "node": "W4D_E_Mirror",
+    "partial": true,
+    "group": "D4.3",
+    "geometry": "new"
+  },
+  {
+    "id": "wg2a-0298",
+    "node": "W4D_E_WetUmbrellaTray",
+    "partial": true,
+    "group": "D4.3",
+    "geometry": "new"
+  },
+  {
+    "id": "wg2a-0799",
+    "node": "W4D_E_IronUmbrellaRack",
+    "partial": true,
+    "group": "D4.3",
+    "geometry": "new"
+  },
+  {
+    "id": "wg2a-0849",
+    "node": "W4D_E_KeyBasketSlip",
+    "partial": true,
+    "group": "D4.3",
+    "geometry": "new"
+  },
+  {
+    "id": "wg2a-2746",
+    "node": "W4D_E_WoodenShoeBox",
+    "partial": true,
+    "group": "D4.3",
+    "geometry": "new"
+  }
+]

@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "candidate": "W26S-original-street",
+  "phase": "isolated-candidate-not-installed",
+  "sourceScope": "Original forty existing 4600 Xingfu-lane street rows only; no new city plan",
+  "originalInput": {
+    "path": "source/selected-original-records.json",
+    "sha256": "77f9e871af5bfb322b6dd598db0cea967679600a6e6b8678a214a3477d1720c0",
+    "bytes": 48960
+  },
+  "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+  "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+  "formalNativeAtAssignment": 776,
+  "counts": {
+    "native-candidate": 28,
+    "alias-source-same-entity": 1,
+    "held-component-action-or-host": 11
+  },
+  "assets": {
+    "glb": {
+      "path": "asset/street.glb",
+      "sha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+      "bytes": 2898740
+    },
+    "blend": {
+      "path": "asset/street.blend",
+      "sha256": "69a41f16977b2615764c496138db2b15948b85b32457586bdc0fbd963bdc186f",
+      "bytes": 888557
+    },
+    "generator": {
+      "path": "source/build_street.py",
+      "sha256": "637aa684f09a4cc8dc7bebe4b8ee7ceda2a2f66ce40e7ba39d5c0d294d52249d",
+      "bytes": 24863
+    },
+    "controller": {
+      "path": "runtime/streetController.ts",
+      "sha256": "fc87e9075c189f5e1f1292fab712b826995887dc4137016d20b6b8712f156e69",
+      "bytes": 3669
+    },
+    "targetFile": {
+      "path": "patch/street-897e54094341c3da1dba.json",
+      "sha256": "897e54094341c3da1dba56aefdd3734412e5a4b6ed0554e4d72bd4a721e80cda",
+      "bytes": 2714
+    },
+    "upstreamPortMeshHelperSHA256": "9688f4f1eb90149ccb18f764277bfdf0a63f84e27dec8b225892663e7cf632a0",
+    "controllerGzipSourceBytes": 1828,
+    "productionCompiledBudgetPending": true,
+    "nodes": 36,
+    "meshes": 36,
+    "textures": 3,
+    "triangles": 38221,
+    "primitives": 80,
+    "hardGLBMaxBytes": 3000000,
+    "spareGLBBytes": 101260
+  },
+  "proofBaseContract": {
+    "travel.ts": {
+      "sha256": "3fbefe4d3a8544a9716bb7648b8e54f89dda81500b076ccb5ffa9a38ad3e7ac2",
+      "bytes": 2882,
+      "scope": "exact V23 input preserved from approved W24F; compare against actual V26 before shipment"
+    },
+    "types.ts": {
+      "sha256": "d70c21fd67b2cb56ae0bed8a52f7b1c77098f3aed48096cadc869ea877907a82",
+      "bytes": 4033,
+      "scope": "exact V23 input preserved from approved W24F; compare against actual V26 before shipment"
+    },
+    "targetData.ts": {
+      "sha256": "4ca63e611a3756f979f2f4d00711c920e3d23dafba01ceb4fb74c40e3524da67",
+      "bytes": 6190,
+      "scope": "exact V23 input preserved from approved W24F; compare against actual V26 before shipment"
+    }
+  },
+  "streetProps": "patch/runtime-props.json",
+  "returnPhysical": {
+    "focus": {
+      "id": "local-street-community",
+      "name": "沿幸福巷步道返回旧住宅区",
+      "at": [
+        0,
+        0.008,
+        -13.3
+      ],
+      "stand": [
+        0,
+        -12.45
+      ],
+      "reach": 1.45
+    },
+    "aim": {
+      "id": "local-street-community",
+      "pitch": -1.0751116108959309
+    },
+    "hit": {
+      "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+      "point": [
+        0,
+        0.008,
+        -13.3
+      ],
+      "dist": 0,
+      "face": 64,
+      "mat": "W26S_Salt_worn_cement"
+    }
+  },
+  "oldCommunityArrivalPendingIntegrator": true,
+  "regionalTargets": "patch/original-id-ledger.json",
+  "validation": {
+    "focusCount": 28,
+    "actualFirstRays": 112,
+    "walkGrid": 16893,
+    "routes": {
+      "crossing": {
+        "points": [
+          [
+            0,
+            -12.45
+          ],
+          [
+            0,
+            -8.8
+          ],
+          [
+            4.35,
+            -8.8
+          ],
+          [
+            0,
+            -8.8
+          ],
+          [
+            0,
+            -12.45
+          ]
+        ],
+        "count": 406,
+        "maxFloorError": 0.005,
+        "touched": [
+          "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+          "W26S_Crosswalk_0014",
+          "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+          "W26S_Paving_0002_1/W26S_Paving_0002"
+        ]
+      },
+      "alley": {
+        "points": [
+          [
+            0,
+            -12.45
+          ],
+          [
+            0,
+            2.09
+          ],
+          [
+            -5.1,
+            2.09
+          ],
+          [
+            -9.5,
+            2.09
+          ],
+          [
+            -5.1,
+            2.09
+          ],
+          [
+            0,
+            2.09
+          ],
+          [
+            0,
+            -12.45
+          ]
+        ],
+        "count": 1210,
+        "maxFloorError": 0.016,
+        "touched": [
+          "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+          "W26S_Crosswalk_0014",
+          "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+          "W26S_Paving_0002_1/W26S_Paving_0002",
+          "W26S_Threshold_0156_1/W26S_Threshold_0156",
+          "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+          "W26S_Lightwell_0204_5/W26S_Lightwell_0204"
+        ]
+      },
+      "shopSteps": {
+        "points": [
+          [
+            0,
+            -12.45
+          ],
+          [
+            0,
+            -5.73
+          ],
+          [
+            4.52,
+            -5.73
+          ],
+          [
+            5.39,
+            -5.73
+          ],
+          [
+            4.52,
+            -5.73
+          ],
+          [
+            0,
+            -5.73
+          ],
+          [
+            0,
+            -12.45
+          ]
+        ],
+        "count": 612,
+        "maxFloorError": 0.016,
+        "touched": [
+          "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+          "W26S_Crosswalk_0014",
+          "W26S_Paving_0002_1/W26S_Paving_0002",
+          "W26S_StoreStep_0207"
+        ]
+      }
+    },
+    "routeTotalSamples": 2228,
+    "physicalSeat": {
+      "seat": [
+        -3.47,
+        0.12,
+        -1.6
+      ],
+      "seatHit": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0.15,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "yaw": -1.5707963267948966
+    },
+    "rainWindMaterial": [
+      {
+        "name": "clear-day",
+        "wet": false,
+        "ripple": false,
+        "wetRay": {
+          "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+          "point": [
+            -2.57,
+            0.004,
+            1.13
+          ],
+          "dist": 0,
+          "face": 7,
+          "mat": "W26S_Salt_worn_cement"
+        },
+        "roadRoughness": 0.92,
+        "leafOffset": 0.012944585734740879,
+        "rippleScale": [
+          1.2200000000000006,
+          1,
+          1.2200000000000006
+        ]
+      },
+      {
+        "name": "rain-day",
+        "wet": true,
+        "ripple": true,
+        "wetRay": {
+          "node": "W26S_PuddleWet_0161",
+          "point": [
+            -2.57,
+            0.0095,
+            1.13
+          ],
+          "dist": 0.0055,
+          "face": 11,
+          "mat": "W26S_Tide"
+        },
+        "roadRoughness": 0.37,
+        "leafOffset": 0.08392471636342921,
+        "rippleScale": [
+          0.7859999999999974,
+          1,
+          0.7859999999999974
+        ]
+      },
+      {
+        "name": "rain-night",
+        "wet": true,
+        "ripple": true,
+        "wetRay": {
+          "node": "W26S_RainRipple_0161",
+          "point": [
+            -2.57,
+            0.01611,
+            1.13
+          ],
+          "dist": 0.01211,
+          "face": 92,
+          "mat": "W26S_Tide"
+        },
+        "roadRoughness": 0.37,
+        "leafOffset": 0.0271904503087732,
+        "rippleScale": [
+          1.033999999999994,
+          1,
+          1.033999999999994
+        ]
+      },
+      {
+        "name": "after-rain-dry",
+        "wet": false,
+        "ripple": false,
+        "wetRay": {
+          "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+          "point": [
+            -2.57,
+            0.004,
+            1.13
+          ],
+          "dist": 0,
+          "face": 7,
+          "mat": "W26S_Salt_worn_cement"
+        },
+        "roadRoughness": 0.92,
+        "leafOffset": 0.025835109953575568,
+        "rippleScale": [
+          1.1993333333330463,
+          1,
+          1.1993333333330463
+        ]
+      }
+    ],
+    "physicalBinAction": [
+      {
+        "state": "closed",
+        "ray": {
+          "node": "W26S_BinLidGreen_0010",
+          "point": [
+            -5.42,
+            0.9855,
+            -8.04
+          ],
+          "dist": 0.7055,
+          "face": 11,
+          "mat": "W26S_Chipped_enamel"
+        },
+        "angle": 0,
+        "label": "打开绿色垃圾桶盖"
+      },
+      {
+        "state": "opened",
+        "ray": {
+          "node": "W26S_WasteBins_0010_3/W26S_WasteBins_0010",
+          "point": [
+            -5.42,
+            0.32,
+            -8.04
+          ],
+          "dist": 0.04,
+          "face": 3,
+          "mat": "W26S_Uncoated_surfaces"
+        },
+        "angle": 1.413716694115407,
+        "label": "合上绿色垃圾桶盖"
+      },
+      {
+        "state": "closed-again",
+        "ray": {
+          "node": "W26S_BinLidGreen_0010",
+          "point": [
+            -5.42,
+            0.9855,
+            -8.04
+          ],
+          "dist": 0.7055,
+          "face": 11,
+          "mat": "W26S_Chipped_enamel"
+        },
+        "angle": 0,
+        "label": "打开绿色垃圾桶盖"
+      }
+    ],
+    "physicalPetalAction": [
+      {
+        "state": "present",
+        "visible": true,
+        "ray": {
+          "node": "W26S_PetalPickup_0006",
+          "point": [
+            4.88,
+            0.13906,
+            -3.79
+          ],
+          "dist": 0.03906,
+          "face": 2,
+          "mat": "W26S_Uncoated_surfaces"
+        }
+      },
+      {
+        "state": "picked",
+        "visible": false,
+        "ray": {
+          "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+          "point": [
+            4.88,
+            0.135,
+            -3.79
+          ],
+          "dist": 0.035,
+          "face": 4980,
+          "mat": "W26S_Salt_worn_cement"
+        },
+        "remainingFocus": {
+          "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+          "point": [
+            4.69084,
+            0.124,
+            -3.92463
+          ],
+          "dist": 0,
+          "face": 3497,
+          "mat": "W26S_Uncoated_surfaces"
+        }
+      }
+    ],
+    "southernPhysicalClosure": [
+      {
+        "x": -5,
+        "y": 0.74,
+        "blocked": true,
+        "hit": {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            -5,
+            0.74,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 5,
+          "mat": "W26S_Chipped_enamel"
+        }
+      },
+      {
+        "x": -2.6,
+        "y": 0.62,
+        "blocked": true,
+        "hit": {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            -2.6,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 28,
+          "mat": "W26S_Chipped_enamel"
+        }
+      },
+      {
+        "x": 0,
+        "y": 0.62,
+        "blocked": true,
+        "hit": {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            0,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 41,
+          "mat": "W26S_Chipped_enamel"
+        }
+      },
+      {
+        "x": 2.6,
+        "y": 0.62,
+        "blocked": true,
+        "hit": {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            2.6,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 65,
+          "mat": "W26S_Chipped_enamel"
+        }
+      },
+      {
+        "x": 5,
+        "y": 0.74,
+        "blocked": true,
+        "hit": {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            5,
+            0.74,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 88,
+          "mat": "W26S_Chipped_enamel"
+        }
+      }
+    ],
+    "restore": {
+      "lidClosed": true,
+      "petalVisible": true,
+      "wetHidden": true,
+      "rippleHidden": true,
+      "leafOrigin": true,
+      "materialOriginal": true
+    },
+    "actualBlenderReopenImages": 9,
+    "chromium": {
+      "attempts": 1,
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/chromium: 9: [: 5225697280: unexpected operator\n/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\n",
+      "available": false,
+      "fullSiteVerified": false
+    },
+    "nativeBrowserSitePending": true
+  }
+}

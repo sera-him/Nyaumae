@@ -1,0 +1,2057 @@
+[
+  {
+    "id": "wg2b-1104",
+    "owner": "B",
+    "original": {
+      "name": "车内座椅后背置物布袋",
+      "scene": "前排座椅靠背网袋",
+      "appearance": "椅背缝一只布网袋，袋面旧化；袋内插票袋；袋口松脱一线。",
+      "interaction": "网袋可插物（候选）；座椅固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_023.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1104",
+      "at": [
+        8.8915,
+        1.3293,
+        3.3556
+      ],
+      "stand": [
+        8.4,
+        2.61
+      ],
+      "eye": [
+        8.37,
+        1.45,
+        2.94
+      ],
+      "action": "取出网袋票袋"
+    },
+    "evidence": {
+      "id": "wg2b-1104",
+      "at": [
+        8.8915,
+        1.3293,
+        3.3556
+      ],
+      "stand": [
+        8.4,
+        2.61
+      ],
+      "eye": [
+        8.37,
+        1.45,
+        2.94
+      ],
+      "node": "W5B_BackPocket",
+      "evidence": "实际独立于轮椅区旧网兜，缝合网袋与独立票袋，抽出/插回真实clip",
+      "action": "取出网袋票袋"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1104",
+      "ray": {
+        "id": "wg2b-1104",
+        "first": "W5B_BackPocket",
+        "opaque": "W5B_BackPocket",
+        "material": "Transit_Stone"
+      },
+      "note": "票袋已沿网兜开口真实抽出。",
+      "actualClipMovement": 0.1790248539687375,
+      "returnedPoseDelta": 0.0
+    },
+    "proofFile": "proof/webgl/wg2b-1104.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W5B_PocketTicket",
+      "clip": "W5B_TicketSlide",
+      "closeAction": "将票袋插回",
+      "openedNote": "票袋已沿网兜开口真实抽出。",
+      "closedNote": "票袋已插回网兜。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-1404",
+    "owner": "B",
+    "original": {
+      "name": "座椅侧扶手固定扣",
+      "scene": "车厢后排座椅侧",
+      "appearance": "座椅侧扶手装固定扣，扣面磨白；扶手可小幅翻折；座椅固定。",
+      "interaction": "扶手可翻折（候选）；扣固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_029.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1404",
+      "at": [
+        10.6823,
+        1.1832,
+        2.8105
+      ],
+      "stand": [
+        10.04,
+        2.59
+      ],
+      "eye": [
+        10.31,
+        1.31,
+        2.6
+      ],
+      "action": "翻折座椅侧扶手"
+    },
+    "evidence": {
+      "id": "wg2b-1404",
+      "at": [
+        10.6823,
+        1.1832,
+        2.8105
+      ],
+      "stand": [
+        10.04,
+        2.59
+      ],
+      "eye": [
+        10.31,
+        1.31,
+        2.6
+      ],
+      "node": "W5B_FoldingArm",
+      "evidence": "后排真实带铰链扶手，可上翻复位",
+      "action": "翻折座椅侧扶手"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1404",
+      "ray": {
+        "id": "wg2b-1404",
+        "first": "W5B_FoldingArm_2",
+        "opaque": "W5B_FoldingArm_2",
+        "material": "Transit_Stone"
+      },
+      "note": "扶手沿实际侧边铰链上翻。",
+      "actualClipMovement": 0.5623150574633105,
+      "returnedPoseDelta": 0.0
+    },
+    "proofFile": "proof/webgl/wg2b-1404.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W5B_FoldingArm",
+      "clip": "W5B_FoldArm",
+      "closeAction": "放下侧扶手",
+      "openedNote": "扶手沿实际侧边铰链上翻。",
+      "closedNote": "扶手已放回原位。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-1501",
+    "owner": "B",
+    "original": {
+      "name": "车厢中段立柱扶手握套",
+      "scene": "车厢中段立柱",
+      "appearance": "立柱中段套防滑握套，套面磨亮；旧布缠绕；上下分段。",
+      "interaction": "握套可握持；立柱固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_031.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1501",
+      "at": [
+        5.3016,
+        1.4787,
+        2.2108
+      ],
+      "stand": [
+        5.08,
+        2.64
+      ],
+      "eye": [
+        5.16,
+        1.49,
+        2.56
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1501",
+      "at": [
+        5.3016,
+        1.4787,
+        2.2108
+      ],
+      "stand": [
+        5.08,
+        2.64
+      ],
+      "eye": [
+        5.16,
+        1.49,
+        2.56
+      ],
+      "node": "W5B_GripWrap",
+      "evidence": "原立柱独立实体防滑握套旧布纹，固定握持处",
+      "partial": "手部实际握持姿态暂未实现；固定实体可观察。"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1501",
+      "ray": {
+        "id": "wg2b-1501",
+        "first": "W5B_GripWrap_1",
+        "opaque": "W5B_GripWrap_1",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1501.png"
+  },
+  {
+    "id": "wg2b-1505",
+    "owner": "B",
+    "original": {
+      "name": "车厢票价表边角撕损",
+      "scene": "车厢侧壁票价表",
+      "appearance": "壁贴票价表边角撕损，纸边起毛；数字褪色；胶带贴边。",
+      "interaction": "可查看票价表；固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_031.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1505",
+      "at": [
+        4.2802,
+        2.3049,
+        3.641
+      ],
+      "stand": [
+        4.22,
+        2.62
+      ],
+      "eye": [
+        4.22,
+        2.09,
+        3.01
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1505",
+      "at": [
+        4.2802,
+        2.3049,
+        3.641
+      ],
+      "stand": [
+        4.22,
+        2.62
+      ],
+      "eye": [
+        4.22,
+        2.09,
+        3.01
+      ],
+      "node": "W5B_FareTear",
+      "evidence": "上侧壁独立票价页，保留原图集字样、破边与旧胶带"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1505",
+      "ray": {
+        "id": "wg2b-1505",
+        "first": "W5B_FareTear_1",
+        "opaque": "W5B_FareTear_1",
+        "material": "Transit_Print"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1505.png"
+  },
+  {
+    "id": "wg2b-1555",
+    "owner": "B",
+    "original": {
+      "name": "车厢后门拉手带环",
+      "scene": "车厢后门立柱",
+      "appearance": "后门立柱垂布拉手带，带圈磨亮；布面旧化；垂于扶手下。",
+      "interaction": "拉手带可握持；固定垂挂。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_032.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1555",
+      "at": [
+        8.4455,
+        1.7357,
+        1.9635
+      ],
+      "stand": [
+        8.38,
+        2.57
+      ],
+      "eye": [
+        8.3864,
+        1.8557,
+        2.5103
+      ],
+      "action": "握住后门拉手带"
+    },
+    "evidence": {
+      "id": "wg2b-1555",
+      "at": [
+        8.4455,
+        1.7357,
+        1.9635
+      ],
+      "stand": [
+        8.38,
+        2.57
+      ],
+      "eye": [
+        8.3864,
+        1.8557,
+        2.5103
+      ],
+      "node": "W5B_RearPullBelt",
+      "evidence": "后门立柱独立布环真实摇摆复位",
+      "action": "握住后门拉手带"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1555",
+      "ray": {
+        "id": "wg2b-1555",
+        "first": "W5B_RearPullBelt_2",
+        "opaque": "W5B_RearPullBelt_2",
+        "material": "Transit_Stone"
+      },
+      "note": "布带拉手短幅摆动后复位。",
+      "actualClipMovement": 0.040997605386211756,
+      "pulseReturned": 0.0
+    },
+    "proofFile": "proof/webgl/wg2b-1555.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W5B_RearPullBelt",
+      "clip": "W5B_RearBeltGripPulse",
+      "closeAction": "握住后门拉手带",
+      "openedNote": "布带拉手短幅摆动后复位。",
+      "closedNote": "拉手带已复位。",
+      "mode": "pulse"
+    }
+  },
+  {
+    "id": "wg2b-1601",
+    "owner": "B",
+    "original": {
+      "name": "车厢顶棚悬挂布幅",
+      "scene": "车厢顶棚横梁下",
+      "appearance": "顶棚横梁挂布幅广告，布面旧化；绳角系扎；垂于吊环上方。",
+      "interaction": "布幅固定；可远观。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_033.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1601",
+      "at": [
+        7.3809,
+        2.2625,
+        3.4368
+      ],
+      "stand": [
+        7.27,
+        2.6
+      ],
+      "eye": [
+        7.31,
+        2.05,
+        2.96
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1601",
+      "at": [
+        7.3809,
+        2.2625,
+        3.4368
+      ],
+      "stand": [
+        7.27,
+        2.6
+      ],
+      "eye": [
+        7.31,
+        2.05,
+        2.96
+      ],
+      "node": "W5B_ClothBanner",
+      "evidence": "独立布幅有系绳、下摆与弯曲布面，位于座位上方"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1601",
+      "ray": {
+        "id": "wg2b-1601",
+        "first": "W5B_ClothBanner_3",
+        "opaque": "W5B_ClothBanner_3",
+        "material": "Transit_Print"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1601.png"
+  },
+  {
+    "id": "wg2b-1705",
+    "owner": "B",
+    "original": {
+      "name": "车厢内壁广告贴纸",
+      "scene": "车厢内壁侧壁",
+      "appearance": "壁贴广告贴纸，纸边起泡；色面褪色；贴于座椅上方。",
+      "interaction": "贴纸固定；不可撕除。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_035.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1705",
+      "at": [
+        9.1501,
+        2.2824,
+        3.6372
+      ],
+      "stand": [
+        9.18,
+        2.6
+      ],
+      "eye": [
+        9.05,
+        2.12,
+        3
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1705",
+      "at": [
+        9.1501,
+        2.2824,
+        3.6372
+      ],
+      "stand": [
+        9.18,
+        2.6
+      ],
+      "eye": [
+        9.05,
+        2.12,
+        3
+      ],
+      "node": "W5B_WallAd",
+      "evidence": "内壁独立实物贴纸、卷边鼓泡衰色，非旧图同物"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1705",
+      "ray": {
+        "id": "wg2b-1705",
+        "first": "W5B_WallAd_1",
+        "opaque": "W5B_WallAd_1",
+        "material": "Transit_Print"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1705.png"
+  },
+  {
+    "id": "wg2b-0752",
+    "owner": "B",
+    "original": {
+      "name": "车内顶棚出风口罩",
+      "scene": "车厢顶棚出风口",
+      "appearance": "出风口带格栅口罩，叶片可调；罩面积薄灰；边缘磨白。",
+      "interaction": "格栅叶片可调（候选）；顶棚固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_016.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0752",
+      "at": [
+        6.5229,
+        2.2935,
+        1.5785
+      ],
+      "stand": [
+        6.48,
+        2.6
+      ],
+      "eye": [
+        6.51,
+        2.03,
+        1.99
+      ],
+      "action": "拨动另一组出风口叶片"
+    },
+    "evidence": {
+      "id": "wg2b-0752",
+      "at": [
+        6.5229,
+        2.2935,
+        1.5785
+      ],
+      "stand": [
+        6.48,
+        2.6
+      ],
+      "eye": [
+        6.51,
+        2.03,
+        1.99
+      ],
+      "node": "W5B_VentSlat2",
+      "evidence": "独立于0552的车厢另一实体风口4叶可调",
+      "action": "拨动另一组出风口叶片"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0752",
+      "ray": {
+        "id": "wg2b-0752",
+        "first": "W5B_VentSlat2_1",
+        "opaque": "W5B_VentSlat2_1",
+        "material": "Transit_Enamel"
+      },
+      "note": "四叶格栅同步真实拨开。",
+      "actualClipMovement": 0.3186364703122801,
+      "returnedPoseDelta": 0.0
+    },
+    "proofFile": "proof/webgl/wg2b-0752.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W5B_VentSlat0",
+      "clip": "W5B_VentAngle",
+      "closeAction": "合上出风口格栅",
+      "openedNote": "四叶格栅同步真实拨开。",
+      "closedNote": "四叶格栅已复位。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-0307",
+    "owner": "B",
+    "original": {
+      "name": "站牌背风面积灰",
+      "scene": "站牌立柱背面与背风侧",
+      "appearance": "背风面积一层灰与絮状物，漆色发暗；立柱脚边蛛网细痕。",
+      "interaction": "可查看积灰；不可擦拭。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_007.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0307",
+      "at": [
+        0.6174,
+        0.768,
+        -0.4447
+      ],
+      "stand": [
+        0.54,
+        -1.22
+      ],
+      "eye": [
+        0.53,
+        0.9,
+        -0.88
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0307",
+      "at": [
+        0.6174,
+        0.768,
+        -0.4447
+      ],
+      "stand": [
+        0.54,
+        -1.22
+      ],
+      "eye": [
+        0.53,
+        0.9,
+        -0.88
+      ],
+      "node": "W5B_MastDust",
+      "evidence": "原杆背风侧实物灰絮、细蛛丝，非文字占位"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0307",
+      "ray": {
+        "id": "wg2b-0307",
+        "first": "W5B_MastDust_1",
+        "opaque": "W5B_MastDust_1",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0307.png"
+  },
+  {
+    "id": "wg2b-0357",
+    "owner": "B",
+    "original": {
+      "name": "站牌背面广告残胶",
+      "scene": "站牌立柱背面",
+      "appearance": "旧广告撕除后留黄胶痕与纸屑；钉孔零星；漆面发暗。",
+      "interaction": "可查看残胶；不可擦除。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_008.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0357",
+      "at": [
+        0.51,
+        2.651,
+        -0.524
+      ],
+      "stand": [
+        0.43,
+        -1.32
+      ],
+      "eye": [
+        0.42,
+        2.48,
+        -0.97
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0357",
+      "at": [
+        0.51,
+        2.651,
+        -0.524
+      ],
+      "stand": [
+        0.43,
+        -1.32
+      ],
+      "eye": [
+        0.42,
+        2.48,
+        -0.97
+      ],
+      "node": "W5B_AdGlue",
+      "evidence": "旧广告背板另有黄胶/起皮纸屑和孔痕"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0357",
+      "ray": {
+        "id": "wg2b-0357",
+        "first": "W5B_AdGlue_1",
+        "opaque": "W5B_AdGlue_1",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0357.png"
+  },
+  {
+    "id": "wg2b-0407",
+    "owner": "B",
+    "original": {
+      "name": "站牌灯箱检修盖",
+      "scene": "灯箱底部小盖",
+      "appearance": "灯箱底盖螺丝固定，内藏灯条；盖面编号；漆面锈点。",
+      "interaction": "检修盖固定（候选接口）；可查看编号。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_009.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0407",
+      "at": [
+        0.6197,
+        1.737,
+        -0.2445
+      ],
+      "stand": [
+        0.65,
+        0.47
+      ],
+      "eye": [
+        0.643,
+        2.017,
+        0.305
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0407",
+      "at": [
+        0.6197,
+        1.737,
+        -0.2445
+      ],
+      "stand": [
+        0.65,
+        0.47
+      ],
+      "eye": [
+        0.643,
+        2.017,
+        0.305
+      ],
+      "node": "W5B_LightInspectionCap",
+      "evidence": "真实底检修盖实体06号几何笔画与螺丝、既有灯箱保持不变"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0407",
+      "ray": {
+        "id": "wg2b-0407",
+        "first": "W5B_LightInspectionCap_2",
+        "opaque": "W5B_LightInspectionCap_2",
+        "material": "Transit_Enamel"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0407.png"
+  },
+  {
+    "id": "wg2b-0451",
+    "owner": "B",
+    "original": {
+      "name": "站牌线路牌背夹",
+      "scene": "站牌牌面背面夹袋",
+      "appearance": "背面塑料夹袋插线路页，边角起翘；袋面压两条铆钉。",
+      "interaction": "可查看线路页；夹袋固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_010.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0451",
+      "at": [
+        0.7194,
+        1.0709,
+        -0.468
+      ],
+      "stand": [
+        0.98,
+        -1.12
+      ],
+      "eye": [
+        0.91,
+        1.12,
+        -0.86
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0451",
+      "at": [
+        0.7194,
+        1.0709,
+        -0.468
+      ],
+      "stand": [
+        0.98,
+        -1.12
+      ],
+      "eye": [
+        0.91,
+        1.12,
+        -0.86
+      ],
+      "node": "W5B_BackClipPocket",
+      "evidence": "杆背侧独立路线页袋、铆钉、半透明塑料"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0451",
+      "ray": {
+        "id": "wg2b-0451",
+        "first": "W5B_BackClipPocket_4",
+        "opaque": "W5B_BackClipPocket_2",
+        "material": "Transit_Glass"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0451.png"
+  },
+  {
+    "id": "wg2b-1202",
+    "owner": "B",
+    "original": {
+      "name": "站牌立柱边角防护包角",
+      "scene": "站牌立柱直角边",
+      "appearance": "立柱直角边包软质护角，角面旧化；护角磨亮；底座相邻。",
+      "interaction": "护角固定；不可触碰。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_025.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1202",
+      "at": [
+        0.5225,
+        1.3465,
+        -0.3865
+      ],
+      "stand": [
+        -0.055,
+        -0.65
+      ],
+      "eye": [
+        0.0221,
+        1.4665,
+        -0.6148
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1202",
+      "at": [
+        0.5225,
+        1.3465,
+        -0.3865
+      ],
+      "stand": [
+        -0.055,
+        -0.65
+      ],
+      "eye": [
+        0.0221,
+        1.4665,
+        -0.6148
+      ],
+      "node": "W5B_CornerWrap",
+      "evidence": "原立柱上段真实包角护套、螺钉磨亮"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1202",
+      "ray": {
+        "id": "wg2b-1202",
+        "first": "W5B_CornerWrap_1",
+        "opaque": "W5B_CornerWrap_1",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1202.png"
+  },
+  {
+    "id": "wg2b-1252",
+    "owner": "B",
+    "original": {
+      "name": "站牌脚柱地面防滑垫",
+      "scene": "站牌立柱根脚地面",
+      "appearance": "立柱根脚铺旧防滑橡胶垫，垫面磨平；垫边卷边；砖面相邻。",
+      "interaction": "地垫固定；不可移动。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_026.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1252",
+      "at": [
+        0.9688,
+        0.08,
+        -0.3731
+      ],
+      "stand": [
+        1.44,
+        0.04
+      ],
+      "eye": [
+        1.2,
+        0.42,
+        -0.28
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1252",
+      "at": [
+        0.9688,
+        0.08,
+        -0.3731
+      ],
+      "stand": [
+        1.44,
+        0.04
+      ],
+      "eye": [
+        1.2,
+        0.42,
+        -0.28
+      ],
+      "node": "W5B_RubberMat",
+      "evidence": "原柱地脚外独立三厘米以下胶垫、卷边防滑条，旧混凝土底座未覆盖"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1252",
+      "ray": {
+        "id": "wg2b-1252",
+        "first": "W5B_RubberMat",
+        "opaque": "W5B_RubberMat",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1252.png"
+  },
+  {
+    "id": "wg2b-1302",
+    "owner": "B",
+    "original": {
+      "name": "站牌立柱地面圈线",
+      "scene": "站牌立柱周边地面",
+      "appearance": "地面画圈线标示立柱范围，标线磨淡；砖面磨亮；与停放框相邻。",
+      "interaction": "圈线固定；不可涂抹。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_027.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1302",
+      "at": [
+        0.62,
+        0.0648,
+        0.1119
+      ],
+      "stand": [
+        0.72,
+        0.64
+      ],
+      "eye": [
+        0.73,
+        0.49,
+        0.46
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1302",
+      "at": [
+        0.62,
+        0.0648,
+        0.1119
+      ],
+      "stand": [
+        0.72,
+        0.64
+      ],
+      "eye": [
+        0.73,
+        0.49,
+        0.46
+      ],
+      "node": "W5B_FootCircle",
+      "evidence": "原杆脚之外真实褪色环线，保持可踏"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1302",
+      "ray": {
+        "id": "wg2b-1302",
+        "first": "W5B_FootCircle",
+        "opaque": "W5B_FootCircle",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1302.png"
+  },
+  {
+    "id": "wg2b-1454",
+    "owner": "B",
+    "original": {
+      "name": "夜间站名牌荧光边",
+      "scene": "站牌立面夜间",
+      "appearance": "站名牌边缘贴荧光条，暗光泛绿；条面磨损；贴于牌框。",
+      "interaction": "荧光条固定；夜间自发光。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_030.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1454",
+      "at": [
+        0.9459,
+        2.3658,
+        -0.215
+      ],
+      "stand": [
+        1.01,
+        0.69
+      ],
+      "eye": [
+        1.06,
+        2.19,
+        0.2
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1454",
+      "at": [
+        0.9459,
+        2.3658,
+        -0.215
+      ],
+      "stand": [
+        1.01,
+        0.69
+      ],
+      "eye": [
+        1.06,
+        2.19,
+        0.2
+      ],
+      "node": "W5B_PhosphorEdge",
+      "evidence": "真实独立边缘荧光条，夜晚材质实际发光而原灯不变"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1454",
+      "ray": {
+        "id": "wg2b-1454",
+        "first": "W5B_PhosphorEdge_1",
+        "opaque": "W5B_PhosphorEdge_1",
+        "material": "Transit_W5B_Phosphor"
+      },
+      "note": "",
+      "nightMaterialIntensity": [
+        0.018,
+        0.498
+      ]
+    },
+    "proofFile": "proof/webgl/wg2b-1454.png",
+    "nightMaterial": "only new translucent phosphorescent strip changes on actual night state"
+  },
+  {
+    "id": "wg2b-1503",
+    "owner": "B",
+    "original": {
+      "name": "站牌背面钢架支撑架",
+      "scene": "站牌立柱后侧",
+      "appearance": "牌背焊三角钢架支撑架，铁面生锈；螺栓固定；斜撑接地。",
+      "interaction": "支架固定；不可拆。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_031.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1503",
+      "at": [
+        0.7419,
+        0.6213,
+        -0.5172
+      ],
+      "stand": [
+        1.19,
+        -1.17
+      ],
+      "eye": [
+        1,
+        0.8,
+        -0.9
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1503",
+      "at": [
+        0.7419,
+        0.6213,
+        -0.5172
+      ],
+      "stand": [
+        1.19,
+        -1.17
+      ],
+      "eye": [
+        1,
+        0.8,
+        -0.9
+      ],
+      "node": "W5B_TriBrace",
+      "evidence": "实物三角焊架与接原底座斜撑，保持通行"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1503",
+      "ray": {
+        "id": "wg2b-1503",
+        "first": "W5B_TriBrace_1",
+        "opaque": "W5B_TriBrace_1",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1503.png"
+  },
+  {
+    "id": "wg2b-1603",
+    "owner": "B",
+    "original": {
+      "name": "站牌背面线路草图",
+      "scene": "站牌立柱后侧",
+      "appearance": "牌背贴手绘线路草图，纸边卷旧；铅笔线淡；胶带固定。",
+      "interaction": "可查看草图；固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_033.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1603",
+      "at": [
+        -3,
+        1.5397,
+        10.77
+      ],
+      "stand": [
+        -3,
+        11.54
+      ],
+      "eye": [
+        -3.01,
+        1.54,
+        11.18
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1603",
+      "at": [
+        -3,
+        1.5397,
+        10.77
+      ],
+      "stand": [
+        -3,
+        11.54
+      ],
+      "eye": [
+        -3.01,
+        1.54,
+        11.18
+      ],
+      "node": "W5B_HandMap",
+      "evidence": "实际反向站牌背面手绘纸路线与褪色胶，原文候选"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1603",
+      "ray": {
+        "id": "wg2b-1603",
+        "first": "W5B_HandMap_1",
+        "opaque": "W5B_HandMap_1",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1603.png"
+  },
+  {
+    "id": "wg2b-1703",
+    "owner": "B",
+    "original": {
+      "name": "站牌立柱雨披挂钩",
+      "scene": "站牌立柱侧",
+      "appearance": "立柱侧挂铁挂钩，钩面氧化；可挂雨披；杆身固定。",
+      "interaction": "挂钩可挂物（候选）；钩固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_035.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1703",
+      "at": [
+        0.4015,
+        1.5179,
+        -0.4013
+      ],
+      "stand": [
+        -0.3,
+        -0.47
+      ],
+      "eye": [
+        -0.1459,
+        1.6379,
+        -0.4549
+      ],
+      "action": "取下折叠雨披"
+    },
+    "evidence": {
+      "id": "wg2b-1703",
+      "at": [
+        0.4015,
+        1.5179,
+        -0.4013
+      ],
+      "stand": [
+        -0.3,
+        -0.47
+      ],
+      "eye": [
+        -0.1459,
+        1.6379,
+        -0.4549
+      ],
+      "node": "W5B_Raincoat",
+      "evidence": "侧杆实物氧化钩与折叠雨披，可抽出重挂",
+      "action": "取下折叠雨披"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1703",
+      "ray": {
+        "id": "wg2b-1703",
+        "first": "W5B_Raincoat_2",
+        "opaque": "W5B_Raincoat_2",
+        "material": "Transit_Stone"
+      },
+      "note": "折叠雨披沿挂钩移开。",
+      "actualClipMovement": 0.1282263216836832,
+      "returnedPoseDelta": 0.0
+    },
+    "proofFile": "proof/webgl/wg2b-1703.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W5B_Raincoat",
+      "clip": "W5B_RaincoatMove",
+      "closeAction": "将雨披挂回",
+      "openedNote": "折叠雨披沿挂钩移开。",
+      "closedNote": "雨披已挂回。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-0906",
+    "owner": "B",
+    "original": {
+      "name": "候车亭背面布告栏",
+      "scene": "候车亭背板",
+      "appearance": "背板挂布告栏贴便民信息，图钉固定；纸角卷起；栏边残胶。",
+      "interaction": "可阅读布告；不可取下。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_019.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0906",
+      "at": [
+        -5.7501,
+        1.7206,
+        -3.095
+      ],
+      "stand": [
+        -5.74,
+        -4.08
+      ],
+      "eye": [
+        -5.7,
+        1.68,
+        -3.61
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0906",
+      "at": [
+        -5.7501,
+        1.7206,
+        -3.095
+      ],
+      "stand": [
+        -5.74,
+        -4.08
+      ],
+      "eye": [
+        -5.7,
+        1.68,
+        -3.61
+      ],
+      "node": "W5B_NoticeCabinet",
+      "evidence": "真实背面独立便民布告栏、纸页与玻璃门，区别既有磁板/路线牌"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0906",
+      "ray": {
+        "id": "wg2b-0906",
+        "first": "W5B_NoticeGlassDoor_2",
+        "opaque": "W5B_NoticeCabinet_3",
+        "material": "Transit_Glass"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0906.png"
+  },
+  {
+    "id": "wg2b-1255",
+    "owner": "B",
+    "original": {
+      "name": "告示栏玻璃合页转轴",
+      "scene": "候车亭背面公告栏",
+      "appearance": "公告栏玻璃门侧装合页转轴，金属磨亮；螺钉固定；缝隙留灰。",
+      "interaction": "门随合页开合；固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_026.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1255",
+      "at": [
+        -6.0221,
+        1.9395,
+        -3.1444
+      ],
+      "stand": [
+        -6.07,
+        -4.02
+      ],
+      "eye": [
+        -6.07,
+        1.88,
+        -3.62
+      ],
+      "action": "打开告示栏玻璃门"
+    },
+    "evidence": {
+      "id": "wg2b-1255",
+      "at": [
+        -6.0221,
+        1.9395,
+        -3.1444
+      ],
+      "stand": [
+        -6.07,
+        -4.02
+      ],
+      "eye": [
+        -6.07,
+        1.88,
+        -3.62
+      ],
+      "node": "W5B_NoticeHingeBar",
+      "evidence": "玻璃门真实合页铰链/螺丝，转轴作用于门框",
+      "action": "打开告示栏玻璃门"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1255",
+      "ray": {
+        "id": "wg2b-1255",
+        "first": "W5B_NoticeHingeBar",
+        "opaque": "W5B_NoticeHingeBar",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": "玻璃门绕真实合页转轴打开。",
+      "actualClipMovement": 0.6148771500227409,
+      "returnedPoseDelta": 0.0
+    },
+    "proofFile": "proof/webgl/wg2b-1255.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W5B_NoticeGlassDoor",
+      "clip": "W5B_NoticeDoor",
+      "closeAction": "合上玻璃门",
+      "openedNote": "玻璃门绕真实合页转轴打开。",
+      "closedNote": "玻璃门关闭。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-0854",
+    "owner": "B",
+    "original": {
+      "name": "站牌时刻表塑封边",
+      "scene": "站牌时刻表",
+      "appearance": "时刻表塑封页边角起翘，塑膜留划痕；背面胶条贴杆。",
+      "interaction": "可查看时刻；塑封固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_018.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0854",
+      "at": [
+        -1.9099,
+        1.2173,
+        -2.6408
+      ],
+      "stand": [
+        -1.92,
+        -1.23
+      ],
+      "eye": [
+        -1.87,
+        1.33,
+        -1.9
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0854",
+      "at": [
+        -1.9099,
+        1.2173,
+        -2.6408
+      ],
+      "stand": [
+        -1.92,
+        -1.23
+      ],
+      "eye": [
+        -1.87,
+        1.33,
+        -1.9
+      ],
+      "node": "W5B_CurlLaminate",
+      "evidence": "原固定时刻表下角独立塑封卷边与擦痕，不替代旧可弹塑封页"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0854",
+      "ray": {
+        "id": "wg2b-0854",
+        "first": "W5B_CurlLaminate_1",
+        "opaque": "W5B_CurlLaminate_1",
+        "material": "Transit_Print"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0854.png"
+  },
+  {
+    "id": "wg2b-1553",
+    "owner": "B",
+    "original": {
+      "name": "站牌时刻表插卡槽",
+      "scene": "站牌牌面卡槽",
+      "appearance": "牌面开竖插卡槽，插时刻表页；槽边磨白；纸页可换。",
+      "interaction": "时刻表可插换（候选）；槽固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_032.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1553",
+      "at": [
+        -3,
+        1.58,
+        10.568
+      ],
+      "stand": [
+        -2.95,
+        9.84
+      ],
+      "eye": [
+        -2.98,
+        1.58,
+        10.08
+      ],
+      "action": "换入备用时刻表页"
+    },
+    "evidence": {
+      "id": "wg2b-1553",
+      "at": [
+        -3,
+        1.58,
+        10.568
+      ],
+      "stand": [
+        -2.95,
+        9.84
+      ],
+      "eye": [
+        -2.98,
+        1.58,
+        10.08
+      ],
+      "node": "W5B_ScheduleCard",
+      "evidence": "反向站独立竖插卡槽、两张实体同线时刻页与备用夹，可真实抽换",
+      "action": "换入备用时刻表页"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1553",
+      "ray": {
+        "id": "wg2b-1553",
+        "first": "W5B_ScheduleCard_2",
+        "opaque": "W5B_ScheduleCard_2",
+        "material": "Transit_Print"
+      },
+      "note": "原页真实抽出并收入侧夹，备用同线路时刻页同步插入。",
+      "actualClipMovement": 0.28395409612000877,
+      "returnedPoseDelta": 0.0
+    },
+    "proofFile": "proof/webgl/wg2b-1553.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W5B_ScheduleCard",
+      "clip": "W5B_ScheduleSlide",
+      "closeAction": "换回原时刻页",
+      "openedNote": "原页真实抽出并收入侧夹，备用同线路时刻页同步插入。",
+      "closedNote": "两张实体时刻页已恢复原位。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-1602",
+    "owner": "B",
+    "original": {
+      "name": "候车亭立柱广告挂框",
+      "scene": "候车亭立柱侧面",
+      "appearance": "立柱侧挂广告框，框面褪色；玻璃罩旧化；螺丝固定。",
+      "interaction": "框固定；可查看。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_033.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1602",
+      "at": [
+        -8.161,
+        1.3643,
+        -2.5903
+      ],
+      "stand": [
+        -8.95,
+        -2.08
+      ],
+      "eye": [
+        -8.77,
+        1.45,
+        -2.29
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1602",
+      "at": [
+        -8.161,
+        1.3643,
+        -2.5903
+      ],
+      "stand": [
+        -8.95,
+        -2.08
+      ],
+      "eye": [
+        -8.77,
+        1.45,
+        -2.29
+      ],
+      "node": "W5B_HungAd",
+      "evidence": "真实悬挂广告框与玻璃指印/旧化，固定不撕"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1602",
+      "ray": {
+        "id": "wg2b-1602",
+        "first": "W5B_HungAd_4",
+        "opaque": "W5B_HungAd_3",
+        "material": "Transit_Glass"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1602.png"
+  },
+  {
+    "id": "wg2b-0657",
+    "owner": "B",
+    "original": {
+      "name": "站台移动式遮阳伞",
+      "scene": "候车亭外站台边",
+      "appearance": "大遮阳伞插在伞座上，伞面褪色；伞杆可收放；伞下留小凳。",
+      "interaction": "伞下可避晒；伞固定可收（候选）。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_014.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0657",
+      "at": [
+        8.1784,
+        1.4963,
+        -3.0103
+      ],
+      "stand": [
+        6.75,
+        -3.02
+      ],
+      "eye": [
+        7.69,
+        1.6,
+        -3.03
+      ],
+      "action": "展开遮阳伞"
+    },
+    "evidence": {
+      "id": "wg2b-0657",
+      "at": [
+        8.1784,
+        1.4963,
+        -3.0103
+      ],
+      "stand": [
+        6.75,
+        -3.02
+      ],
+      "eye": [
+        7.69,
+        1.6,
+        -3.03
+      ],
+      "node": "W5B_UmbrellaBase",
+      "evidence": "真实落地伞座、八瓣有铰链遮阳伞实际开合，开合物理状态驱动原生sheltered判定；实际小凳",
+      "action": "展开遮阳伞"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0657",
+      "ray": {
+        "id": "wg2b-0657",
+        "first": "W5B_UmbrellaBase_3",
+        "opaque": "W5B_UmbrellaBase_3",
+        "material": "Transit_Enamel"
+      },
+      "note": "八瓣伞面和骨架同步从伞杆展开。",
+      "actualClipMovement": 0.5141611253896446,
+      "returnedPoseDelta": 0.0
+    },
+    "proofFile": "proof/webgl/wg2b-0657.png",
+    "behavior": {
+      "kind": "clip-toggle",
+      "node": "W5B_UmbrellaPanel0",
+      "clip": "W5B_OpenUmbrella",
+      "closeAction": "收拢遮阳伞",
+      "openedNote": "八瓣伞面和骨架同步从伞杆展开。",
+      "closedNote": "遮阳伞回到收拢停放位。",
+      "mode": "toggle"
+    }
+  },
+  {
+    "id": "wg2b-0056",
+    "owner": "B",
+    "original": {
+      "name": "路口无障碍坡道与扶手",
+      "scene": "0008 路口人行横道两端，连接人行道与路缘石。",
+      "appearance": "路缘石切出缓坡，坡面铺防滑砖；坡道旁设双层金属扶手（高 0.85m / 0.65m）；盲道砖沿坡道接入人行横道。",
+      "interaction": "坡道可行走；扶手可扶握；固定不可拆除。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选（现实城市无障碍设施为既有现实背景）。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_002.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "reuse original real ramp floor, new dual-height physical rail and tactile strip (no reuse-only count)",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0056",
+      "at": [
+        -11.9368,
+        0.8675,
+        0.4804
+      ],
+      "stand": [
+        -11.35,
+        0.5
+      ],
+      "eye": [
+        -11.48,
+        1.02,
+        0.53
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0056",
+      "at": [
+        -11.9368,
+        0.8675,
+        0.4804
+      ],
+      "stand": [
+        -11.35,
+        0.5
+      ],
+      "eye": [
+        -11.48,
+        1.02,
+        0.53
+      ],
+      "node": "W5B_RampRail_N11_95_0_53",
+      "evidence": "复用原真实无障碍缓坡，新增两端双层金属栏与防滑点导向，完整可行走",
+      "partial": "两端缓坡实地可通行；扶手实体完整，手部扶握姿态暂未实现。"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0056",
+      "ray": {
+        "id": "wg2b-0056",
+        "first": "W5B_RampRail_N11_95_0_53_2",
+        "opaque": "W5B_RampRail_N11_95_0_53_2",
+        "material": "Transit_BrushedZinc"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0056.png"
+  },
+  {
+    "id": "wg2b-0254",
+    "owner": "B",
+    "original": {
+      "name": "路口停止线磨损",
+      "scene": "路口斑马线前车道线",
+      "appearance": "白色停止线中段磨浅，轮胎痕迹叠加；涂料龟裂；边缘残留。",
+      "interaction": "标线固定；车辆 NPC 在线后停下。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_006.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "partial",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0254",
+      "at": [
+        -12.5302,
+        0.0072,
+        2.6801
+      ],
+      "stand": [
+        -12.07,
+        2.57
+      ],
+      "eye": [
+        -12.09,
+        0.76,
+        2.67
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0254",
+      "at": [
+        -12.5302,
+        0.0072,
+        2.6801
+      ],
+      "stand": [
+        -12.07,
+        2.57
+      ],
+      "eye": [
+        -12.09,
+        0.76,
+        2.67
+      ],
+      "node": "W5B_StopLine",
+      "evidence": "斑马线车道前独立停止线轮胎磨痕",
+      "partial": "车辆NPC停车尚未实现；只建真实墨迹。"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0254",
+      "ray": {
+        "id": "wg2b-0254",
+        "first": "W5B_StopLine_1",
+        "opaque": "W5B_StopLine_1",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0254.png"
+  },
+  {
+    "id": "wg2b-0807",
+    "owner": "B",
+    "original": {
+      "name": "末班车线路标识贴",
+      "scene": "站牌立柱下部",
+      "appearance": "黄底贴标注末班车时间与方向；贴纸卷边；角部磨损。",
+      "interaction": "可查看末班车标识；贴纸固定。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_017.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-0807",
+      "at": [
+        -3,
+        1.3001,
+        10.6519
+      ],
+      "stand": [
+        -3,
+        9.84
+      ],
+      "eye": [
+        -3.02,
+        1.34,
+        10.2
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-0807",
+      "at": [
+        -3,
+        1.3001,
+        10.6519
+      ],
+      "stand": [
+        -3,
+        9.84
+      ],
+      "eye": [
+        -3.02,
+        1.34,
+        10.2
+      ],
+      "node": "W5B_LastBusSticker",
+      "evidence": "真实反向站牌低杆末班贴，来自原时刻图集"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-0807",
+      "ray": {
+        "id": "wg2b-0807",
+        "first": "W5B_LastBusSticker_4",
+        "opaque": "W5B_LastBusSticker_4",
+        "material": "Transit_Print"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-0807.png"
+  },
+  {
+    "id": "wg2b-1702",
+    "owner": "B",
+    "original": {
+      "name": "候车亭立柱脚边花池",
+      "scene": "候车亭立柱根部",
+      "appearance": "立柱根围浅花池，池内土干；沿边磨钝；零星杂草。",
+      "interaction": "花池固定；不可踩踏。",
+      "canon": "候选·待 canon 复核",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_035.md"
+      }
+    },
+    "V15status": "preview-record-only",
+    "method": "new distinct physical geometry",
+    "status": "verified-candidate-main-pending",
+    "newNativeCandidate": true,
+    "target": {
+      "id": "wg2b-1702",
+      "at": [
+        -6.5107,
+        0.274,
+        11.5979
+      ],
+      "stand": [
+        -6.52,
+        12.23
+      ],
+      "eye": [
+        -6.48,
+        0.83,
+        11.92
+      ]
+    },
+    "evidence": {
+      "id": "wg2b-1702",
+      "at": [
+        -6.5107,
+        0.274,
+        11.5979
+      ],
+      "stand": [
+        -6.52,
+        12.23
+      ],
+      "eye": [
+        -6.48,
+        0.83,
+        11.92
+      ],
+      "node": "W5B_ColumnPlanter",
+      "evidence": "真实浅围花池土壤、磨钝边缘和草株，围原支柱"
+    },
+    "realChromiumCombined": {
+      "id": "wg2b-1702",
+      "ray": {
+        "id": "wg2b-1702",
+        "first": "W5B_ColumnPlanter",
+        "opaque": "W5B_ColumnPlanter",
+        "material": "Transit_Stone"
+      },
+      "note": ""
+    },
+    "proofFile": "proof/webgl/wg2b-1702.png"
+  }
+]

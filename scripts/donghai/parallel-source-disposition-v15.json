@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "physical": {
+    "wg2b-0059": {
+      "group": "E3",
+      "owner": "E",
+      "candidateOnly": true,
+      "explicitSource": "E3-0059 reading host and exact E2-0111/E2-1258 derivation",
+      "partial": false
+    },
+    "wg2b-0111": {
+      "group": "E3",
+      "owner": "E",
+      "candidateOnly": true,
+      "explicitSource": "E3-0059 reading host and exact E2-0111/E2-1258 derivation",
+      "partial": false
+    },
+    "wg2b-0762": {
+      "group": "E3",
+      "owner": "E",
+      "candidateOnly": true,
+      "explicitSource": "E3-0059 reading host and exact E2-0111/E2-1258 derivation",
+      "partial": false
+    },
+    "wg2b-1258": {
+      "group": "E3",
+      "owner": "E",
+      "candidateOnly": true,
+      "explicitSource": "E3-0059 reading host and exact E2-0111/E2-1258 derivation",
+      "partial": false
+    }
+  },
+  "sourceNotes": {
+    "reusedFromWave2Unplaced": [
+      "wg2b-0111",
+      "wg2b-0762",
+      "wg2b-1258"
+    ],
+    "newOriginalHostId": "wg2b-0059",
+    "sourceCountNotClaimOfNewDesign": true,
+    "syntheticNativeControlsNotOriginalIds": true,
+    "readingPracticeNotCanonText": true
+  }
+}

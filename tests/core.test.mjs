@@ -1,3 +1,4 @@
+import './website-ia.test.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -22,6 +23,8 @@ import {
   ROUTE_DIRECTORY_GROUPS,
 } from '../src/lib/routeManifest.ts';
 import { hybridSearch } from '../src/lib/hybridSearch.ts';
+import { fullSearchIndex, fullSearchIndexEn, fullTextSearch } from '../src/data/fullSearchIndex.ts';
+import { examples, lessons } from '../src/game/chess/theater.ts';
 import {
   getShowOriginalImages,
   setShowOriginalImages,
@@ -29,7 +32,7 @@ import {
 } from '../src/lib/imagePreference.ts';
 
 test('routeManifest resolves legacy aliases to canonical paths', () => {
-  assert.equal(resolveAlias('/world'), '/world/settings');
+  assert.equal(resolveAlias('/world'), '/world/overview');
   assert.equal(resolveAlias('/miia'), '/miia/world');
   assert.equal(resolveAlias('/math'), '/math/fsiii');
   assert.equal(resolveAlias('/settings'), '/settings/ai');
@@ -111,11 +114,39 @@ test('routeManifest directory groups only contain canonicalised routes', () => {
       assert.ok(group.items.some((item) => item.to === group.landing), `group landing ${group.landing} (${group.id}) is listed in the group`);
     }
   }
-  // 世界设定 is the first entry under /world, so every way into the space has to
-  // open there instead of /world/overview.
+  // The archive now starts with its overview; detailed settings are preserved.
   const world = NAVIGATION_GROUPS.find((group) => group.id === 'world');
-  assert.equal(world?.landing, '/world/settings', 'world space opens on 世界设定');
-  assert.equal(world?.items[0]?.to, '/world/settings', '世界设定 is the first world entry');
+  assert.equal(world?.landing, '/world/overview', 'world archive opens on overview');
+  assert.equal(world?.items[0]?.to, '/world/overview', 'world overview is the first archive entry');
+});
+
+test('chess lessons and replays index every visible caption once in each language', () => {
+  const captions = [...lessons, ...examples].flatMap(scene => [
+    scene.title, scene.cue, ...(scene.guide ? [scene.guide.hint] : []), ...scene.notes,
+  ]);
+  const id = 'corpus_game/chess/theater.ts';
+  for (const [language, locale, index] of [[0, 'zh-CN', fullSearchIndex], [1, 'en', fullSearchIndexEn]]) {
+    const docs = index.filter(item => item.id === id);
+    assert.equal(docs.length, 1);
+    const [doc] = docs;
+    const expected = [...new Set(captions.map(pair => pair[language].replace(/\s+/gu, ' ').trim()))];
+    assert.deepEqual(doc.frequencySegments, expected);
+    assert.equal(doc.content, expected.join(' '));
+    assert.equal(doc.href, '/playground/games/compound-chess');
+    assert.ok(fullTextSearch(examples[0].title[language], locale).some(hit => hit.item.id === id));
+    const viewer = index.find(item => item.id === 'corpus_sections/ChessTheater.tsx');
+    assert.equal(viewer?.href, doc.href);
+    assert.ok(viewer.frequencySegments.includes(language ? 'Ready to watch' : '等待播放'));
+  }
+});
+
+test('game text excludes SVG paths, CSS, canvas font declarations and event names', () => {
+  const views = fullSearchIndexEn.filter(item =>
+    /^corpus_(?:sections\/Chess(Theater|Diagram|GameBoard)|pages\/NeuralClash)\.tsx$/.test(item.id));
+  assert.ok(views.some(item => item.content.includes('FINAL SYNAPSE REPORT')));
+  for (const item of views) {
+    assert.doesNotMatch(item.content, /nc-game-session-state|chess-stage-head|chess-move-name|M0 \d|ring-inset|100cqw|nc-watch-|11px monospace/);
+  }
 });
 
 test('hybridSearch returns known story hits for a Chinese query on the real index', () => {

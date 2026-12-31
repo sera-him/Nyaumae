@@ -1,0 +1,307 @@
+{
+  "version": "4.3.2",
+  "meshes": {
+    "W26S_AbandonedCycle_0158": {
+      "verts": 566,
+      "polygons": 458,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_ACArray_0055": {
+      "verts": 957,
+      "polygons": 711,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_Asphalt_0001": {
+      "verts": 406,
+      "polygons": 152,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_BinLidGray": {
+      "verts": 24,
+      "polygons": 18,
+      "materials": [
+        "W26S_Chipped_enamel"
+      ]
+    },
+    "W26S_BinLidGreen_0010": {
+      "verts": 48,
+      "polygons": 36,
+      "materials": [
+        "W26S_Chipped_enamel"
+      ]
+    },
+    "W26S_ConstructionFence_0058": {
+      "verts": 686,
+      "polygons": 492,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Salt_worn_cement",
+        "W26S_Patinated_steel",
+        "W26S_Sailcloth",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_ConvexMirror_0060": {
+      "verts": 357,
+      "polygons": 346,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Patinated_steel"
+      ]
+    },
+    "W26S_Crosswalk_0014": {
+      "verts": 136,
+      "polygons": 34,
+      "materials": [
+        "W26S_Salt_worn_cement"
+      ]
+    },
+    "W26S_CurbRamp_0164": {
+      "verts": 136,
+      "polygons": 104,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_DrainGrate_0210": {
+      "verts": 124,
+      "polygons": 90,
+      "materials": [
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_GrassPavers_0202": {
+      "verts": 756,
+      "polygons": 288,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_Lightwell_0204": {
+      "verts": 268,
+      "polygons": 222,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Salt_worn_cement",
+        "W26S_Patinated_steel",
+        "W26S_Sailcloth",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_LooseLeaves_0011": {
+      "verts": 48,
+      "polygons": 24,
+      "materials": [
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_Manhole_0003": {
+      "verts": 415,
+      "polygons": 326,
+      "materials": [
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_OldResidentialBackdrop": {
+      "verts": 3206,
+      "polygons": 2300,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Salt_worn_cement",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_OldWallTraces_0206": {
+      "verts": 144,
+      "polygons": 36,
+      "materials": [
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_Paving_0002": {
+      "verts": 6248,
+      "polygons": 2323,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_PetalPickup_0006": {
+      "verts": 5,
+      "polygons": 1,
+      "materials": [
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_PlaneTrees_0005": {
+      "verts": 5746,
+      "polygons": 2560,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_PoleCables_0012": {
+      "verts": 1134,
+      "polygons": 998,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Salt_worn_cement",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_PoleTransformer_0201": {
+      "verts": 128,
+      "polygons": 97,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_PuddleResidue_0161": {
+      "verts": 42,
+      "polygons": 11,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_PuddleWet_0161": {
+      "verts": 14,
+      "polygons": 1,
+      "materials": [
+        "W26S_Tide"
+      ]
+    },
+    "W26S_RainRipple_0161": {
+      "verts": 51,
+      "polygons": 48,
+      "materials": [
+        "W26S_Tide"
+      ]
+    },
+    "W26S_SharedCycles_0057": {
+      "verts": 2684,
+      "polygons": 2196,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_SignPoleBase_0051": {
+      "verts": 83,
+      "polygons": 55,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Salt_worn_cement",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_SophoraPetals_0006": {
+      "verts": 3837,
+      "polygons": 2340,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_StoreStep_0207": {
+      "verts": 88,
+      "polygons": 66,
+      "materials": [
+        "W26S_Salt_worn_cement"
+      ]
+    },
+    "W26S_StreetContinuation": {
+      "verts": 752,
+      "polygons": 364,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_Threshold_0156": {
+      "verts": 54,
+      "polygons": 24,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_TreeGrate_0052": {
+      "verts": 224,
+      "polygons": 168,
+      "materials": [
+        "W26S_Patinated_steel"
+      ]
+    },
+    "W26S_UtilityCover_0160": {
+      "verts": 96,
+      "polygons": 72,
+      "materials": [
+        "W26S_Patinated_steel"
+      ]
+    },
+    "W26S_UtilityMarker_0211": {
+      "verts": 59,
+      "polygons": 29,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Salt_worn_cement",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_WallLeafPile_0011": {
+      "verts": 600,
+      "polygons": 300,
+      "materials": [
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_WallVine_0215": {
+      "verts": 792,
+      "polygons": 439,
+      "materials": [
+        "W26S_Salt_worn_cement",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    },
+    "W26S_WasteBins_0010": {
+      "verts": 640,
+      "polygons": 504,
+      "materials": [
+        "W26S_Chipped_enamel",
+        "W26S_Patinated_steel",
+        "W26S_Uncoated_surfaces"
+      ]
+    }
+  },
+  "packedImages": [
+    "Chipped enamel",
+    "Oiled fir",
+    "Sailcloth",
+    "Salt worn cement"
+  ]
+}

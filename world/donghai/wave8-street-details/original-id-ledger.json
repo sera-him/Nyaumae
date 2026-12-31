@@ -1,0 +1,1280 @@
+[
+  {
+    "id": "wg2a-0107",
+    "sourceName": "雨棚落水口",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "held-no-distinct-host-or-insufficient",
+    "newFocusCountIfIntegrated": 0,
+    "relatedId": null,
+    "reason": "现有街段没有0080店招雨棚独立宿主；不临时造店招雨棚，不用墙立管冒充雨棚落水口。",
+    "limits": "保留原设计，未声称落地或同物关闭。"
+  },
+  {
+    "id": "wg2a-0109",
+    "sourceName": "巷弄电线入户盒",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "W26夹巷实际北侧墙，独立微开铁皮接线盒、固定线端、铰件、入户线与线卡",
+    "limits": "固定半开观察，无真实电源、拆卸或开箱；非旧杆上变压箱",
+    "focus": {
+      "id": "wg2a-0109",
+      "at": [
+        -6.70739,
+        1.62225,
+        1.15077
+      ],
+      "stand": [
+        -6.65,
+        1.94
+      ],
+      "eye": [
+        -6.61,
+        1.74,
+        1.62
+      ]
+    },
+    "targetNode": "W28S_EntryLineBox_0109",
+    "actualFirstHit": {
+      "node": "W28S_EntryLineBox_0109_1/W28S_EntryLineBox_0109/W28S_DetailRoot",
+      "point": [
+        -6.70739,
+        1.62225,
+        1.15077
+      ],
+      "dist": 0.06391,
+      "face": 74,
+      "mat": "W28S_Chipped_enamel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -6.65,
+        0.118,
+        1.94
+      ],
+      "dist": 0.318,
+      "face": 63,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0109",
+    "pathSamples": 539,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0154",
+    "sourceName": "空调外机滴水与水渍",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": {
+      "id": "wg2a-0154",
+      "reason": "实际外机管与墙面水渍已建同组；无真实外机滴水持续动作或晴时渐退，不独立闭账。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0055"
+    },
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原0055实际空调管口新弯嘴与静态实体挂水珠、下方湿渍/青苔；新与旧管连续",
+    "limits": "静态水珠与湿渍，未模拟真正连续滴水或晴时渐浅；旧空调不动",
+    "focus": {
+      "id": "wg2a-0154",
+      "at": [
+        5.63401,
+        0.2414,
+        7.65344
+      ],
+      "stand": [
+        5.06,
+        7.87
+      ],
+      "eye": [
+        5.11,
+        0.61,
+        7.77
+      ]
+    },
+    "targetNode": "W28S_ACDripDetail_0154",
+    "actualFirstHit": {
+      "node": "W28S_ACDripDetail_0154_2/W28S_ACDripDetail_0154/W28S_DetailRoot",
+      "point": [
+        5.63401,
+        0.2414,
+        7.65344
+      ],
+      "dist": 0.00247,
+      "face": 28,
+      "mat": "W28S_Tide"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+      "point": [
+        5.06,
+        0.12,
+        7.87
+      ],
+      "dist": 0.32,
+      "face": 3475,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0154",
+    "pathSamples": 645,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0155",
+    "sourceName": "地砖翘曲与修补块",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": {
+      "id": "wg2a-0155",
+      "reason": "独立抬高方砖及色差修补是同铺装组成；翘砖微晃未实现，不另增点。；限制：保留原源，不关闭，不新增原ID挂点。",
+      "relatedId": "wg2a-0002"
+    },
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "独立北段新砂浆修补局部、真实1–2cm斜翘砖、色差/砂缝裂纹；有别于旧0002一般铺装",
+    "limits": "无踩踏摇晃或踏步音；保旧足点",
+    "focus": {
+      "id": "wg2a-0155",
+      "at": [
+        -4.86,
+        0.13,
+        -9.45
+      ],
+      "stand": [
+        -4.2,
+        -9.41
+      ],
+      "eye": [
+        -4.32,
+        0.68,
+        -9.48
+      ]
+    },
+    "targetNode": "W28S_RepairSlab_0155",
+    "actualFirstHit": {
+      "node": "W28S_RepairSlab_0155/W28S_DetailRoot",
+      "point": [
+        -4.86,
+        0.13,
+        -9.45
+      ],
+      "dist": 0,
+      "face": 9,
+      "mat": "W28S_Salt_worn_cement"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+      "point": [
+        -4.2,
+        0.12,
+        -9.41
+      ],
+      "dist": 0.32,
+      "face": 182,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0155",
+    "pathSamples": 216,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0251",
+    "sourceName": "路灯杆检修门盖板",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "held-no-distinct-host-or-insufficient",
+    "newFocusCountIfIntegrated": 0,
+    "relatedId": null,
+    "reason": "现有两根真实杆为0012电杆，不是0059路灯；未凭空做路灯或把电杆检修盒冒充灯杆门。",
+    "limits": "保留原设计，未声称落地或同物关闭。"
+  },
+  {
+    "id": "wg2a-0254",
+    "sourceName": "巷弄沟槽盖板",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "既有0204纵向沟槽上真实七段镂空条形铁盖与裸露缝隙，非旧沟的一项重复挂点",
+    "limits": "保旧沟基面，并非工程水力排水；中心步道保持可通",
+    "focus": {
+      "id": "wg2a-0254",
+      "at": [
+        -7.55022,
+        0.13829,
+        0.9952
+      ],
+      "stand": [
+        -7.43,
+        1.7
+      ],
+      "eye": [
+        -7.41,
+        0.63,
+        1.5
+      ]
+    },
+    "targetNode": "W28S_AlleyGutterCovers_0254",
+    "actualFirstHit": {
+      "node": "W28S_AlleyGutterCovers_0254_2/W28S_AlleyGutterCovers_0254/W28S_DetailRoot",
+      "point": [
+        -7.55022,
+        0.13829,
+        0.9952
+      ],
+      "dist": 0.0501,
+      "face": 435,
+      "mat": "W28S_Patinated_steel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -7.43,
+        0.118,
+        1.7
+      ],
+      "dist": 0.318,
+      "face": 63,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0254",
+    "pathSamples": 565,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0259",
+    "sourceName": "巷弄入户台阶",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原夹巷封闭服务门前真实两级磨边水泥台阶、新独立几何及可达观察位",
+    "limits": "实体台阶安全guard，保旧floor不新增踩踏/上下；不可进入住宅",
+    "focus": {
+      "id": "wg2a-0259",
+      "at": [
+        -9.98805,
+        0.236,
+        2.10969
+      ],
+      "stand": [
+        -9.35,
+        2.1
+      ],
+      "eye": [
+        -9.42,
+        0.82,
+        2.02
+      ]
+    },
+    "targetNode": "W28S_AlleyRearStep_0259",
+    "actualFirstHit": {
+      "node": "W28S_AlleyRearStep_0259/W28S_DetailRoot",
+      "point": [
+        -9.98805,
+        0.236,
+        2.10969
+      ],
+      "dist": 0.00281,
+      "face": 11,
+      "mat": "W28S_Salt_worn_cement"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -9.35,
+        0.118,
+        2.1
+      ],
+      "dist": 0.318,
+      "face": 62,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0259",
+    "pathSamples": 604,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0261",
+    "sourceName": "电线杆拉线与地锚",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原北端0012真实电杆的斜拉钢线、小型绝缘套、实混凝土地锚和铁环",
+    "limits": "固定观察，无真实张力/维修；新guard真实阻挡",
+    "focus": {
+      "id": "wg2a-0261",
+      "at": [
+        -5.42416,
+        0.28573,
+        -12.61338
+      ],
+      "stand": [
+        -4.5,
+        -12.45
+      ],
+      "eye": [
+        -4.68,
+        0.64,
+        -12.52
+      ]
+    },
+    "targetNode": "W28S_PoleGuyAnchor_0261",
+    "actualFirstHit": {
+      "node": "W28S_PoleGuyAnchor_0261_2/W28S_PoleGuyAnchor_0261/W28S_DetailRoot",
+      "point": [
+        -5.42416,
+        0.28573,
+        -12.61338
+      ],
+      "dist": 0.03215,
+      "face": 33,
+      "mat": "W28S_Patinated_steel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+      "point": [
+        -4.5,
+        0.12,
+        -12.45
+      ],
+      "dist": 0.32,
+      "face": 44,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0261",
+    "pathSamples": 116,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0262",
+    "sourceName": "人行道缓坡段",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "held-no-distinct-host-or-insufficient",
+    "newFocusCountIfIntegrated": 0,
+    "relatedId": "wg2a-0164",
+    "reason": "已有0164是真实路缘石缺口；原0262专门人行道连续缓坡宿主/高差不确。不能重复同坡或改旧floor，保留未闭账。",
+    "limits": "保留原设计，未声称落地或同物关闭。"
+  },
+  {
+    "id": "wg2a-0304",
+    "sourceName": "巷弄地面青苔",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原夹巷背阴墙根真实局部斑驳青苔面片和落叶，独立位置与新墙藤不同",
+    "limits": "不模拟滑倒、湿滑摩擦",
+    "focus": {
+      "id": "wg2a-0304",
+      "at": [
+        -8.04043,
+        0.1235,
+        1.28283
+      ],
+      "stand": [
+        -8.05,
+        1.82
+      ],
+      "eye": [
+        -7.92,
+        0.58,
+        1.64
+      ]
+    },
+    "targetNode": "W28S_AlleyMoss_0304",
+    "actualFirstHit": {
+      "node": "W28S_AlleyMoss_0304/W28S_DetailRoot",
+      "point": [
+        -8.04043,
+        0.1235,
+        1.28283
+      ],
+      "dist": 0.01686,
+      "face": 60,
+      "mat": "W28S_Uncoated_surfaces"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -8.05,
+        0.118,
+        1.82
+      ],
+      "dist": 0.318,
+      "face": 63,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0304",
+    "pathSamples": 577,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0305",
+    "sourceName": "外机保护罩",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原0055同阵列上方机的真实金属保护罩框、侧百叶与散热空隙",
+    "limits": "不打开罩、不模拟冷却；旧0055主机及0203别名原射线逐点不变",
+    "focus": {
+      "id": "wg2a-0305",
+      "at": [
+        5.15343,
+        5.2345,
+        6.83129
+      ],
+      "stand": [
+        4.23,
+        5.93
+      ],
+      "eye": [
+        4.8,
+        5.37,
+        6.82
+      ]
+    },
+    "targetNode": "W28S_ACProtection_0305",
+    "actualFirstHit": {
+      "node": "W28S_ACProtection_0305/W28S_DetailRoot",
+      "point": [
+        5.15343,
+        5.2345,
+        6.83129
+      ],
+      "dist": 0.04332,
+      "face": 226,
+      "mat": "W28S_Patinated_steel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+      "point": [
+        4.23,
+        0.12,
+        5.93
+      ],
+      "dist": 0.32,
+      "face": 3403,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0305",
+    "pathSamples": 571,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0310",
+    "sourceName": "巷弄窨井",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原夹巷内新独立方窨井盖、锈色、防滑纹/边缝，非街上0003/0160",
+    "limits": "不改变原地板/挖井或模拟雨水流；固定观察",
+    "focus": {
+      "id": "wg2a-0310",
+      "at": [
+        -7.53,
+        0.134,
+        2.72
+      ],
+      "stand": [
+        -7.5,
+        2.03
+      ],
+      "eye": [
+        -7.5,
+        0.65,
+        2.17
+      ]
+    },
+    "targetNode": "W28S_AlleyManhole_0310",
+    "actualFirstHit": {
+      "node": "W28S_AlleyManhole_0310/W28S_DetailRoot",
+      "point": [
+        -7.53,
+        0.134,
+        2.72
+      ],
+      "dist": 0,
+      "face": 11,
+      "mat": "W28S_Patinated_steel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_5/W26S_Lightwell_0204",
+      "point": [
+        -7.5,
+        0.12107,
+        2.03
+      ],
+      "dist": 0.32107,
+      "face": 19,
+      "mat": "W26S_Uncoated_surfaces"
+    },
+    "aim": "wg2a-0310",
+    "pathSamples": 559,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0353",
+    "sourceName": "巷弄墙面爬藤",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原夹巷背阴南墙直接附着真藤茎/叶片，根部贴实际旧勒脚；非外街0215爬藤架",
+    "limits": "不模拟生长、攀爬",
+    "focus": {
+      "id": "wg2a-0353",
+      "at": [
+        -9.40086,
+        1.82061,
+        3.27571
+      ],
+      "stand": [
+        -9.5,
+        2.38
+      ],
+      "eye": [
+        -9.47,
+        1.87,
+        2.69
+      ]
+    },
+    "targetNode": "W28S_AlleyClingingVine_0353",
+    "actualFirstHit": {
+      "node": "W28S_AlleyClingingVine_0353/W28S_DetailRoot",
+      "point": [
+        -9.40086,
+        1.82061,
+        3.27571
+      ],
+      "dist": 0.00736,
+      "face": 585,
+      "mat": "W28S_Uncoated_surfaces"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -9.5,
+        0.118,
+        2.38
+      ],
+      "dist": 0.318,
+      "face": 62,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0353",
+    "pathSamples": 614,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0354",
+    "sourceName": "雨水管卡箍",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "在既有临街墙面附设实际排水管与4处物理卡箍、固定片及锈色；与0404同宿主但首射线为不同卡箍",
+    "limits": "未制作流水/开拆，不宣称新建筑",
+    "focus": {
+      "id": "wg2a-0354",
+      "at": [
+        -5.64025,
+        1.88381,
+        -0.3688
+      ],
+      "stand": [
+        -4.81,
+        -0.41
+      ],
+      "eye": [
+        -4.95,
+        1.95,
+        -0.4
+      ]
+    },
+    "targetNode": "W28S_RainpipeClamps_0354",
+    "actualFirstHit": {
+      "node": "W28S_RainpipeClamps_0354_2/W28S_RainpipeClamps_0354/W28S_DetailRoot",
+      "point": [
+        -5.64025,
+        1.88381,
+        -0.3688
+      ],
+      "dist": 0.03997,
+      "face": 112,
+      "mat": "W28S_Patinated_steel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+      "point": [
+        -4.81,
+        0.12,
+        -0.41
+      ],
+      "dist": 0.32,
+      "face": 574,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0354",
+    "pathSamples": 424,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0359",
+    "sourceName": "巷弄入户门帘",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原夹巷封闭后门前真实独立垂挂条帘、缺条开缝及固定吊杆",
+    "limits": "真实固定姿态；未做掀帘clip，无门后室内或新店业务",
+    "focus": {
+      "id": "wg2a-0359",
+      "at": [
+        -10.20938,
+        1.29906,
+        1.80207
+      ],
+      "stand": [
+        -9.31,
+        2.08
+      ],
+      "eye": [
+        -9.47,
+        1.65,
+        1.75
+      ]
+    },
+    "targetNode": "W28S_AlleyDoorCurtain_0359",
+    "actualFirstHit": {
+      "node": "W28S_AlleyDoorCurtain_0359_2/W28S_AlleyDoorCurtain_0359/W28S_DetailRoot",
+      "point": [
+        -10.20938,
+        1.29906,
+        1.80207
+      ],
+      "dist": 0.03259,
+      "face": 135,
+      "mat": "W28S_Sailcloth"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -9.31,
+        0.118,
+        2.08
+      ],
+      "dist": 0.318,
+      "face": 62,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0359",
+    "pathSamples": 603,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0404",
+    "sourceName": "外墙雨水管弯头",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "同0354实际管线底部独立90°弯管、开口暗部及地面湿渍，真实不同构件",
+    "limits": "没有实际渗漏/供排水动态",
+    "focus": {
+      "id": "wg2a-0404",
+      "at": [
+        -5.448,
+        0.18561,
+        -0.38048
+      ],
+      "stand": [
+        -4.76,
+        -0.35
+      ],
+      "eye": [
+        -4.94,
+        0.71,
+        -0.36
+      ]
+    },
+    "targetNode": "W28S_RainpipeElbow_0404",
+    "actualFirstHit": {
+      "node": "W28S_RainpipeElbow_0404_2/W28S_RainpipeElbow_0404/W28S_DetailRoot",
+      "point": [
+        -5.448,
+        0.18561,
+        -0.38048
+      ],
+      "dist": 0.01725,
+      "face": 103,
+      "mat": "W28S_Patinated_steel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+      "point": [
+        -4.76,
+        0.12,
+        -0.35
+      ],
+      "dist": 0.32,
+      "face": 574,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0404",
+    "pathSamples": 424,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0409",
+    "sourceName": "巷弄木门",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "held-no-distinct-host-or-insufficient",
+    "newFocusCountIfIntegrated": 0,
+    "relatedId": null,
+    "reason": "原夹巷后门是封闭服务门，不是双开木门；不在实墙贴假门或创建新通道。",
+    "limits": "保留原设计，未声称落地或同物关闭。"
+  },
+  {
+    "id": "wg2a-0459",
+    "sourceName": "巷弄铁门",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "held-no-distinct-host-or-insufficient",
+    "newFocusCountIfIntegrated": 0,
+    "relatedId": null,
+    "reason": "当前独立街段没有实际院落铁栅入口；不添加无宿主封门或冒称可开合。",
+    "limits": "保留原设计，未声称落地或同物关闭。"
+  },
+  {
+    "id": "wg2a-0502",
+    "sourceName": "巷弄排水沟截水条",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原夹巷已有沟槽末侧真实小横向截水沟、低矮凸边与部分实盖/露叶暗槽，未挖去旧地面",
+    "limits": "非全尺寸地下沟、无水力模拟；局部实体观察",
+    "focus": {
+      "id": "wg2a-0502",
+      "at": [
+        -9.78958,
+        0.15341,
+        1.33536
+      ],
+      "stand": [
+        -9.4,
+        1.66
+      ],
+      "eye": [
+        -9.37,
+        0.64,
+        1.49
+      ]
+    },
+    "targetNode": "W28S_InterceptDrain_0502",
+    "actualFirstHit": {
+      "node": "W28S_InterceptDrain_0502_2/W28S_InterceptDrain_0502/W28S_DetailRoot",
+      "point": [
+        -9.78958,
+        0.15341,
+        1.33536
+      ],
+      "dist": 0.01981,
+      "face": 38,
+      "mat": "W28S_Patinated_steel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -9.4,
+        0.118,
+        1.66
+      ],
+      "dist": 0.318,
+      "face": 62,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0502",
+    "pathSamples": 615,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0505",
+    "sourceName": "架空入户线瓷瓶绝缘子",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "实际巷北墙瓷瓶支架、三组瓷环及绕缆，连接同一0109盒，独立壁装构件而非旧电线杆瓷瓶",
+    "limits": "固定观察，未接通真实电力",
+    "focus": {
+      "id": "wg2a-0505",
+      "at": [
+        -6.66613,
+        2.8091,
+        1.04568
+      ],
+      "stand": [
+        -6.68,
+        2.05
+      ],
+      "eye": [
+        -6.7,
+        2.96,
+        1.6
+      ]
+    },
+    "targetNode": "W28S_WallPorcelain_0505",
+    "actualFirstHit": {
+      "node": "W28S_WallPorcelain_0505_1/W28S_WallPorcelain_0505/W28S_DetailRoot",
+      "point": [
+        -6.66613,
+        2.8091,
+        1.04568
+      ],
+      "dist": 0.01486,
+      "face": 210,
+      "mat": "W28S_Chipped_enamel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -6.68,
+        0.118,
+        2.05
+      ],
+      "dist": 0.318,
+      "face": 63,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0505",
+    "pathSamples": 538,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0510",
+    "sourceName": "巷弄墙根旧煤渣堆",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "独立墙角旧煤渣堆、颗粒块与旧板支承，非砖堆/筐堆",
+    "limits": "不可取，无垃圾处理机制",
+    "focus": {
+      "id": "wg2a-0510",
+      "at": [
+        -6.75555,
+        0.21249,
+        3.00018
+      ],
+      "stand": [
+        -6.76,
+        2.28
+      ],
+      "eye": [
+        -6.7,
+        0.69,
+        2.51
+      ]
+    },
+    "targetNode": "W28S_CinderHeap_0510",
+    "actualFirstHit": {
+      "node": "W28S_CinderHeap_0510_2/W28S_CinderHeap_0510/W28S_DetailRoot",
+      "point": [
+        -6.75555,
+        0.21249,
+        3.00018
+      ],
+      "dist": 0.01796,
+      "face": 549,
+      "mat": "W28S_Uncoated_surfaces"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -6.76,
+        0.118,
+        2.28
+      ],
+      "dist": 0.318,
+      "face": 63,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0510",
+    "pathSamples": 543,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0552",
+    "sourceName": "巷弄红砖墙面碱痕",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "原南侧墙下部真实局部红砖暴露与白色盐碱细片，已对着既有突出勒脚前面修正遮挡，非整墙替换",
+    "limits": "仅原墙局部贴面露砖候选；无水汽变化或新墙体",
+    "focus": {
+      "id": "wg2a-0552",
+      "at": [
+        -7.84918,
+        0.65362,
+        3.279
+      ],
+      "stand": [
+        -7.85,
+        2.24
+      ],
+      "eye": [
+        -7.9,
+        1.05,
+        2.72
+      ]
+    },
+    "targetNode": "W28S_ExposedBrickEfflorescence_0552",
+    "actualFirstHit": {
+      "node": "W28S_ExposedBrickEfflorescence_0552/W28S_DetailRoot",
+      "point": [
+        -7.84918,
+        0.65362,
+        3.279
+      ],
+      "dist": 0.01106,
+      "face": 279,
+      "mat": "W28S_Salt_worn_cement"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -7.85,
+        0.118,
+        2.24
+      ],
+      "dist": 0.318,
+      "face": 63,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0552",
+    "pathSamples": 569,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0555",
+    "sourceName": "街边消防栓箱体",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "真实独立红漆铸铁消防栓、旧接口盖、实体脚座和褪色标色；非配电箱/灯杆",
+    "limits": "不可开、无消防水网或实际标识服务",
+    "focus": {
+      "id": "wg2a-0555",
+      "at": [
+        4.912,
+        0.47297,
+        -10.75016
+      ],
+      "stand": [
+        4.27,
+        -10.73
+      ],
+      "eye": [
+        4.53,
+        0.86,
+        -10.72
+      ]
+    },
+    "targetNode": "W28S_StreetHydrant_0555",
+    "actualFirstHit": {
+      "node": "W28S_StreetHydrant_0555_2/W28S_StreetHydrant_0555/W28S_DetailRoot",
+      "point": [
+        4.912,
+        0.47297,
+        -10.75016
+      ],
+      "dist": 0.00285,
+      "face": 410,
+      "mat": "W28S_Patinated_steel"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+      "point": [
+        4.27,
+        0.12,
+        -10.73
+      ],
+      "dist": 0.32,
+      "face": 2662,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0555",
+    "pathSamples": 152,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0602",
+    "sourceName": "巷弄墙根旧砖堆",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "独立侧墙旧砖堆，实体不同层砖块、旧木垫和白化崩边，非煤渣",
+    "limits": "不可取，不添加同一宿主的另一个木堆",
+    "focus": {
+      "id": "wg2a-0602",
+      "at": [
+        -8.72074,
+        0.24017,
+        1.28966
+      ],
+      "stand": [
+        -8.72,
+        2.02
+      ],
+      "eye": [
+        -8.7,
+        0.6,
+        1.86
+      ]
+    },
+    "targetNode": "W28S_BrickStack_0602",
+    "actualFirstHit": {
+      "node": "W28S_BrickStack_0602_2/W28S_BrickStack_0602/W28S_DetailRoot",
+      "point": [
+        -8.72074,
+        0.24017,
+        1.28966
+      ],
+      "dist": 0.02406,
+      "face": 340,
+      "mat": "W28S_Salt_worn_cement"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -8.72,
+        0.118,
+        2.02
+      ],
+      "dist": 0.318,
+      "face": 62,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0602",
+    "pathSamples": 589,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0705",
+    "sourceName": "巷弄墙根旧筐堆",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "native-candidate-physical-observation",
+    "newFocusCountIfIntegrated": 1,
+    "implemented": "独立两只旧筐实际中空条网、真实叠放、上筐旧布，非煤渣/砖堆",
+    "limits": "不可取，无储物/交易行为",
+    "focus": {
+      "id": "wg2a-0705",
+      "at": [
+        -9.16334,
+        0.65259,
+        3.20638
+      ],
+      "stand": [
+        -8.95,
+        2.28
+      ],
+      "eye": [
+        -9.05,
+        0.98,
+        2.51
+      ]
+    },
+    "targetNode": "W28S_BasketStack_0705",
+    "actualFirstHit": {
+      "node": "W28S_BasketStack_0705_1/W28S_BasketStack_0705/W28S_DetailRoot",
+      "point": [
+        -9.16334,
+        0.65259,
+        3.20638
+      ],
+      "dist": 0.16015,
+      "face": 1198,
+      "mat": "W28S_Oiled_fir"
+    },
+    "walk": true,
+    "floorSupport": {
+      "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+      "point": [
+        -8.95,
+        0.118,
+        2.28
+      ],
+      "dist": 0.318,
+      "face": 62,
+      "mat": "W26S_Salt_worn_cement"
+    },
+    "aim": "wg2a-0705",
+    "pathSamples": 598,
+    "runtimeAction": null,
+    "proof": "evidence/old-new-regression.json and evidence/new-physical-approaches.json"
+  },
+  {
+    "id": "wg2a-0755",
+    "sourceName": "巷弄墙根旧木堆",
+    "originalSourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+    "originalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+    "statusV26": "preview-record-only",
+    "previousDisposition": null,
+    "canon": "候选·待 canon 复核",
+    "formalInstalled": false,
+    "disposition": "held-no-distinct-host-or-insufficient",
+    "newFocusCountIfIntegrated": 0,
+    "relatedId": "wg2a-0510",
+    "reason": "0510/0602堆下确有实体旧板，仅支承属附属件；没有独立旧木堆宿主，避免在同一窄巷堆同类对象。",
+    "limits": "保留原设计，未声称落地或同物关闭。"
+  }
+]

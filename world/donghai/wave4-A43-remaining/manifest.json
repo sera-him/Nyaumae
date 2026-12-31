@@ -1,0 +1,1424 @@
+{
+  "schema": 1,
+  "group": "A",
+  "area": "port",
+  "batch": "A4.3",
+  "status": "cloud-tested-observation-candidates-not-installed",
+  "base": {
+    "version": "V15",
+    "modelSha256": "351860f44e1315e5a1fd3d368dcbaa529cd24bbfca16527b80ef48f63224ed39",
+    "modelBytes": 21795160,
+    "triangles": 335049,
+    "draws": 230,
+    "targetPayloadSha256": "7eeca2f9a2eaa8cbec8ae514b14fa687ba77243c43d4c1d841d13d82bc6b583a",
+    "portTsSha256": "4f3a8c4c310fa9a8185d2ca33eede616ce0e2d95e54359aad68f2493a6e54f02",
+    "authorSha256": "587a7ec4e38dd80b85cd155abab3219185540c22678e1ebefd7c4bd10c254c6b",
+    "resourcesSha256": "9352ae8ebe6cd8e8c8670eeb8a58ed6aeed8a77d0a2266994d0461340d8b563f",
+    "originalDesignSourceSha256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+    "originalStatusSha256": "e854df6344cc123d72e2120c49c2c84745d6dded7e37bcb96496243869737563",
+    "targetCount": 130
+  },
+  "additionalModelBytes": 0,
+  "additionalTriangles": 0,
+  "additionalModelDraws": 0,
+  "additionalTextureCopies": 0,
+  "additionalBlocks": [],
+  "additionalRuntimeCode": "none; author data only; independent A43 patch guards exact V15 author",
+  "targets": [
+    {
+      "id": "wg2a-0337",
+      "name": "堆场通道反光标",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "physical-observation-partial",
+      "implemented": "旧FreightApron已有4根真实黄色/黑色实体通道标柱、黄边线；本挂点是东南标柱的真实黄条面。",
+      "stillMissingOrCaveat": "无真实车辆灯光逆反射逻辑或专门反光膜，不能宣称夜间灯照反射已实现。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0337",
+        "at": [
+          -1.23548,
+          0.44018,
+          -2.10674
+        ],
+        "stand": [
+          -0.6,
+          -2
+        ],
+        "eye": [
+          -0.63,
+          1,
+          -1.67
+        ]
+      },
+      "proof": {
+        "id": "wg2a-0337",
+        "expected": "FreightApron_0187_0287_0487",
+        "aim": "wg2a-0337",
+        "comboAim": "wg2a-0337",
+        "walk": true,
+        "pitch": -1.0562545986154173,
+        "hits": [
+          {
+            "time": 0,
+            "base": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 0.6,
+            "base": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 1.8,
+            "base": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 3.2,
+            "base": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 8.7,
+            "base": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "FreightApron_0187_0287_0487_3/FreightApron_0187_0287_0487",
+              "at": [
+                -1.23548,
+                0.44018,
+                -2.10674
+              ],
+              "dist": 0,
+              "face": 1201,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0337.jpg",
+      "source": {
+        "id": "wg2a-0337",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 货运",
+        "name": "堆场通道反光标",
+        "scene": "堆场通道立柱与地面。",
+        "interaction": "查看。",
+        "source": "候选（堆场常规反光标识）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_007",
+        "appearance": "立柱贴反光黄黑标，地面划通道边线；反光膜局部磨脱；标面沾灰，夜间车灯下反光；通道两侧对齐布置。",
+        "purpose": "堆场行车安全标识；磨脱反光膜呈现露天长期使用。",
+        "implementation": "反光标贴片；通道标线；磨损遮罩；与 0187 地面标识、0287 碎石路面配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_007.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-2540",
+      "name": "航标旧灯箱檐角片",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "physical-observation-partial",
+      "implemented": "真实高岸航标的锈蚀旧灯檐，首中实际帽缘涂漆面，和2340旧灯罩玻璃观察点区别。",
+      "stillMissingOrCaveat": "未确认原几何有海鸟粪独立材质，不能声称所有外观细枝完成。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-2540",
+        "at": [
+          1.70371,
+          3.17601,
+          -5.74988
+        ],
+        "stand": [
+          0.8,
+          -5.79
+        ],
+        "eye": [
+          0.96,
+          3.2,
+          -5.45
+        ]
+      },
+      "proof": {
+        "id": "wg2a-2540",
+        "expected": "Beacon2340",
+        "aim": "wg2a-2540",
+        "comboAim": "wg2a-2540",
+        "walk": true,
+        "pitch": 1.0551551005361952,
+        "hits": [
+          {
+            "time": 0,
+            "base": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 0.6,
+            "base": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 1.8,
+            "base": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 3.2,
+            "base": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 8.7,
+            "base": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2340_1/Beacon2340",
+              "at": [
+                1.70371,
+                3.17601,
+                -5.74988
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-2540.jpg",
+      "source": {
+        "id": "wg2a-2540",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 航标",
+        "name": "航标旧灯箱檐角片",
+        "scene": "旧航标灯箱檐角片。",
+        "interaction": "查看。",
+        "source": "候选（航标常规灯箱檐角）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_051",
+        "appearance": "檐板锈褐，角铁固定灯身，檐下积海鸟粪；灯箱玻璃蒙灰，檐角磕凹，灯座沾海盐白霜。",
+        "purpose": "灯箱檐角片；旧檐角呈现航标灯箱顶部构件状态。",
+        "implementation": "檐角模块；锈褐檐板；与 2490 灯座玻璃罩片配组。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_051.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-2740",
+      "name": "航标旧灯柱顶片",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "core-geometry-observation",
+      "implemented": "另一座低灯桩真实上部旧红帽、磨蚀/锈斑和罩座；和2490玻璃罩观察点不同，并非重建灯。",
+      "stillMissingOrCaveat": "观察为原有顶帽部件，非额外机械可拆操作。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-2740",
+        "at": [
+          1.98259,
+          2.49744,
+          8.36505
+        ],
+        "stand": [
+          1.25,
+          8.05
+        ],
+        "eye": [
+          1.35,
+          2.9,
+          8.02
+        ]
+      },
+      "proof": {
+        "id": "wg2a-2740",
+        "expected": "Beacon2490",
+        "aim": "wg2a-2740",
+        "comboAim": "wg2a-2740",
+        "walk": true,
+        "pitch": 0.8552467667647944,
+        "hits": [
+          {
+            "time": 0,
+            "base": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 0.6,
+            "base": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 1.8,
+            "base": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 3.2,
+            "base": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 8.7,
+            "base": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "Beacon2490_1/Beacon2490",
+              "at": [
+                1.98259,
+                2.49744,
+                8.36505
+              ],
+              "dist": 0,
+              "face": 766,
+              "mat": "Quay • Chipped enamel"
+            }
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-2740.jpg",
+      "source": {
+        "id": "wg2a-2740",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 航标",
+        "name": "航标旧灯柱顶片",
+        "scene": "灯桩旧灯柱顶片。",
+        "interaction": "查看。",
+        "source": "候选（航标常规灯柱顶座）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_055",
+        "appearance": "旧灯柱顶座立在灯桩顶端，顶座锈褐，座沿磨平；座内扣旧灯罩，座旁长旧锈斑，顶座落灰。",
+        "purpose": "灯柱顶片；旧灯柱顶座呈现航标灯桩顶部承托构件状态。",
+        "implementation": "灯柱顶模块；锈褐顶座；与 2690 灯柱玻璃片、2640 灯柱玻璃片配组。",
+        "blueprint": "lamp",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_055.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0883",
+      "name": "堆场空箱柜门",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "core-geometry-observation",
+      "implemented": "旧A2 EmptyStack真实半开两门，中心留缝可亲眼看实际空柜底板，和旧0733总体挂点、A41 0286内衬点区别。",
+      "stillMissingOrCaveat": "此是端部柜门，不冒称其他0833所指另一侧门；不开放门。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0883",
+        "at": [
+          -11.57061,
+          1.29917,
+          5.97892
+        ],
+        "stand": [
+          -11.75,
+          7.55
+        ],
+        "eye": [
+          -11.3,
+          1.45,
+          6.6
+        ]
+      },
+      "proof": {
+        "id": "wg2a-0883",
+        "expected": "PortA2_EmptyStack_0733",
+        "aim": "wg2a-0883",
+        "comboAim": "wg2a-0883",
+        "walk": true,
+        "pitch": -0.17576310331844686,
+        "hits": [
+          {
+            "time": 0,
+            "base": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 0.6,
+            "base": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 1.8,
+            "base": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 3.2,
+            "base": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            }
+          },
+          {
+            "time": 8.7,
+            "base": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            },
+            "combined": {
+              "obj": "PortA2_EmptyStack_0733_1/PortA2_EmptyStack_0733",
+              "at": [
+                -11.57061,
+                1.29917,
+                5.97893
+              ],
+              "dist": 1e-05,
+              "face": 2890,
+              "mat": "Quay • Chipped enamel"
+            }
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0883.jpg",
+      "source": {
+        "id": "wg2a-0883",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 货运",
+        "name": "堆场空箱柜门",
+        "scene": "堆场边角空箱柜门。",
+        "interaction": "查看；不开门。",
+        "source": "候选（堆场常规空箱柜门）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_018",
+        "appearance": "候选旧空集装箱柜门留缝，门板锈褐沾泥；角件紧固，箱下垫木方；门缝夹沙，箱门编号候选。",
+        "purpose": "堆场空箱门；锈箱泥渍呈现货运周转状态。",
+        "implementation": "柜门模块；锈泥；与 0833 侧门、0787 垫木板配组。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_018.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0938",
+      "name": "码头候工棚旧柱根",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "physical-observation-partial",
+      "implemented": "旧A2候工棚真实锈红色柱、独立水泥地脚；观察柱脚不同于旧0633棚顶和0485长凳。",
+      "stillMissingOrCaveat": "原未明确指定柱脚黑痕裂缝和青苔，未新增几何。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0938",
+        "at": [
+          -6.34077,
+          0.102,
+          11.21777
+        ],
+        "stand": [
+          -6.75,
+          12.15
+        ],
+        "eye": [
+          -6.82,
+          0.79,
+          11.92
+        ]
+      },
+      "proof": {
+        "id": "wg2a-0938",
+        "expected": "PortA2_WaitingCanopy_0633",
+        "aim": "wg2a-0938",
+        "comboAim": "wg2a-0938",
+        "walk": true,
+        "pitch": -0.9676034341990822,
+        "hits": [
+          {
+            "time": 0,
+            "base": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            },
+            "combined": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            }
+          },
+          {
+            "time": 0.6,
+            "base": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            },
+            "combined": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            }
+          },
+          {
+            "time": 1.8,
+            "base": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            },
+            "combined": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            }
+          },
+          {
+            "time": 3.2,
+            "base": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            },
+            "combined": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            }
+          },
+          {
+            "time": 8.7,
+            "base": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            },
+            "combined": {
+              "obj": "PortA2_WaitingCanopy_0633_1/PortA2_WaitingCanopy_0633",
+              "at": [
+                -6.34077,
+                0.102,
+                11.21777
+              ],
+              "dist": 0,
+              "face": 54,
+              "mat": "Quay • Salt worn cement"
+            }
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0938.jpg",
+      "source": {
+        "id": "wg2a-0938",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 配套",
+        "name": "码头候工棚旧柱根",
+        "scene": "候工棚旧柱根。",
+        "interaction": "查看；凳可坐。",
+        "source": "候选（码头候工棚常规柱根）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_019",
+        "appearance": "旧立柱根留黑渍，柱脚开裂；棚内长凳靠墙，旁置旧水壶；柱根青苔，接步道旧门槛。",
+        "purpose": "候工棚柱根；裂缝黑渍呈现码头临时搭建状态。",
+        "implementation": "柱根模块；开裂灰渍；与 0888 墙根、0838 墙板缝配组。",
+        "blueprint": "bench",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_019.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0681",
+      "name": "港口装卸吊索",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "physical-observation-partial",
+      "implemented": "真实原龙门吊的垂挂钢索与吊具横梁，近看钢索实体相交；另有全吊机景。摄像机仰角在现QA walker限内。",
+      "stillMissingOrCaveat": "原吊索是集装箱spread吊具，不是挂钩/卸扣/垫块，未实现动态吊装。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0681",
+        "at": [
+          -9.65643,
+          10.91013,
+          -8.84999
+        ],
+        "stand": [
+          -9.6,
+          -5.07
+        ],
+        "eye": [
+          -9,
+          10.6,
+          -6.4
+        ],
+        "reach": 4.13
+      },
+      "proof": {
+        "id": "wg2a-0681",
+        "expected": "RailGantry_0037_0238",
+        "aim": "wg2a-0681",
+        "comboAim": "wg2a-0681",
+        "walk": true,
+        "pitch": 1.1858297437061769,
+        "hits": [
+          {
+            "time": 0,
+            "base": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 0.6,
+            "base": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 1.8,
+            "base": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 3.2,
+            "base": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 8.7,
+            "base": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "RailGantry_0037_0238_6/RailGantry_0037_0238",
+              "at": [
+                -9.65643,
+                10.91013,
+                -8.84999
+              ],
+              "dist": 0,
+              "face": 3545,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0681.jpg",
+      "source": {
+        "id": "wg2a-0681",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 装卸",
+        "name": "港口装卸吊索",
+        "scene": "装卸场地吊索具。",
+        "interaction": "查看；吊索不可取。",
+        "source": "候选（港口常规装卸吊索）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_014",
+        "appearance": "候选钢丝绳/吊链挂吊钩，索体磨白发毛；钩体锈褐磨亮，旁置卸扣与垫块；地面留油污与轮辙。",
+        "purpose": "港口装卸吊索具；磨白索体提示长期吊装受力。",
+        "implementation": "索具模块；磨亮锈斑；与 0634 挽具、0588 工具车配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_014.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0288",
+      "name": "码头缆绳卷",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "physical-observation-partial",
+      "implemented": "旧模型QuayTackleShop沿外缘三处真实备用绳卷中的左侧独立卷；原2781旧绳股点在中间另一区，实拍和坐标区分。",
+      "stillMissingOrCaveat": "原实际旧网在下，非要求帆布；粗卷与旁卷线径未严格达到0.5m及较细副卷。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0288",
+        "at": [
+          -3.60199,
+          0.0725,
+          7.56169
+        ],
+        "stand": [
+          -2.45,
+          7.5
+        ],
+        "eye": [
+          -2.77,
+          0.65,
+          7.64
+        ]
+      },
+      "proof": {
+        "id": "wg2a-0288",
+        "expected": "QuayTackleShop_2781",
+        "aim": "wg2a-0288",
+        "comboAim": "wg2a-0288",
+        "walk": true,
+        "pitch": -0.9175954771214911,
+        "hits": [
+          {
+            "time": 0,
+            "base": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 0.6,
+            "base": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 1.8,
+            "base": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 3.2,
+            "base": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          },
+          {
+            "time": 8.7,
+            "base": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            },
+            "combined": {
+              "obj": "QuayTackleShop_2781_7/QuayTackleShop_2781",
+              "at": [
+                -3.60199,
+                0.0725,
+                7.56169
+              ],
+              "dist": 1e-05,
+              "face": 2466,
+              "mat": "Quay • Uncoated surfaces"
+            }
+          }
+        ]
+      },
+      "screenshot": "evidence/by-id/wg2a-0288.jpg",
+      "source": {
+        "id": "wg2a-0288",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 系泊",
+        "name": "码头缆绳卷",
+        "scene": "泊位平台边角备用。",
+        "interaction": "查看；不可取。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "备用尼龙缆绳盘成大卷，直径约 0.5 m；绳面磨毛沾盐沙，绳头打结；旁置较细副绳卷；卷下压旧帆布。",
+        "purpose": "备用系缆储备；绳卷磨毛呈现长期露天存放。",
+        "implementation": "绳卷样条 + 结小件；磨毛盐沙；与 0085/0183 绳卷区分（泊位备用粗缆）。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      }
+    }
+  ],
+  "payload": {
+    "file": "patch/port-f4d013eed612bfe3289f.json",
+    "sha256": "f4d013eed612bfe3289f206010bf2b037609007d342f677cc4a805e53b6f1765",
+    "count": 137
+  },
+  "proof": {
+    "newActualObservations": 7,
+    "coreGeometryObservations": 2,
+    "partialPhysicalObservations": 5,
+    "oldExactRays": 650,
+    "newExactBothStandaloneAndComboRays": 35,
+    "combinedAllTargetAimAndReachCount": 164,
+    "transferStandReachable": true,
+    "hingeRepresentative": {
+      "obj": "PortA2_SalvagePlate_1983_2/PortA2_SalvagePlate_1983",
+      "at": [
+        -10.62516,
+        0.07771,
+        6.53139
+      ],
+      "dist": 0,
+      "face": 123,
+      "mat": "Quay • Patinated steel"
+    },
+    "fullSiteTest": false
+  },
+  "optionalCombined": {
+    "dependsOnA41AndA42Packs": true,
+    "exactCandidateMergedGLBSha256": "0a856f8a092751c9ed71174849d76d55e8a6b47ae5c2699f40485d6ef0a114c1",
+    "mergedModelBytes": 24935228,
+    "triangles": 385625,
+    "draws": 316,
+    "remainingTo24MiB": 230596,
+    "targetPayload": "optional-combined/port-b0dd283ff5658b501178.json",
+    "targetPayloadSha256": "b0dd283ff5658b501178306ba79fdedb27b807db2607a5b7dc432dddf26ad2ad",
+    "count": 164,
+    "stagingHelper": "optional-combined/prepare_port_all_a4.py",
+    "notDefault": "No formal GPU admission, no upload repeated combined asset. Use only independently approved candidate combination.",
+    "actualCombinedChromiumProof": {
+      "file": "optional-combined/evidence/chromium.json",
+      "34RealViewsWithScreenshotSHA": true,
+      "threeSeatViews": 3,
+      "cleanup": [
+        [
+          5.9,
+          4
+        ],
+        [
+          6.3,
+          3
+        ],
+        [
+          7.2,
+          0
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          13,
+          4
+        ]
+      ],
+      "geometryRelease": 0,
+      "textureRelease": 0,
+      "noConsoleOrResourceErrors": true,
+      "sharedResourcesRestoredV12": true,
+      "fullSite": false
+    }
+  },
+  "audit": {
+    "formalCounts": {
+      "legacy-harbor-runtime-loaded": 24,
+      "native-registered": 107,
+      "preview-record-only": 413,
+      "legacy-mapped-only": 16
+    },
+    "newIndependentCandidateCounts": {
+      "A4.1": 12,
+      "A4.2": 15,
+      "A4.3": 7
+    },
+    "unresolvedUncovered": 395,
+    "exactAppearancePairs": 9,
+    "exactAppearanceSourceIds": 18,
+    "noStatusMutation": true,
+    "familyCounts": {
+      "yard-dunnage": 28,
+      "ship-repair-support": 27,
+      "quay-rope-coils": 5,
+      "quay-bollard-ears-bases": 49,
+      "empty-container-hinges": 5,
+      "empty-container-seals": 16,
+      "empty-container-door-body": 5,
+      "harbor-hoist": 18,
+      "boat-small-storage": 19,
+      "shore-shell-algae": 27,
+      "waiting-shelter-poles": 17,
+      "waiting-shelter-enclosure": 11,
+      "beacons": 10,
+      "weather-canvas": 21,
+      "harbor-benches": 6
+    }
+  },
+  "limits": [
+    "No geometry/texture/source replacement or model build in A43; exact existing V15 object observations.",
+    "Five observations are honest partial criteria, not fully accepted original behavior; native observation proposals only.",
+    "Source family audit not official status changes or exact alias acceptance. Exact same appearance does not prove same physical identity.",
+    "B harbor ferry 42 source IDs are outside A original 560 and not counted.",
+    "No runtime full-site or actual hardware performance test; actual Chromium restored V12 shared resources and formal V15 port.ts; A43 author patch only.",
+    "No C/E writes/deployment."
+  ]
+}

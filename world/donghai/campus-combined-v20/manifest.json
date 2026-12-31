@@ -1,0 +1,33 @@
+{
+  "output": "campus-combined-v20.glb",
+  "sha256": "aa308e08fdc83ebadac203ce80601c7091fd6a11d6166766bf7d6d7e921fe3a8",
+  "bytes": 15125104,
+  "triangles": 283729,
+  "addedExistingTriangles": 122,
+  "base": {
+    "file": "public/local-scene/donghai/campus-combined-v19.glb",
+    "sha256": "81e51bf4864feb6ae9adc1a413bcc33c06f421dd4256ff1fd03d851c2813dc1c",
+    "binSHA256": "0bee5b762cbea456a463973bd322676de343e977e668262a5ce7d1290d8350ba",
+    "binBytes": 14511876
+  },
+  "source": {
+    "file": "world/donghai/campus-e2/unplaced/E2-0309.glb",
+    "sha256": "8670bff772b62d1da5e8a28aa7a7a61b130a04379e5676bd127dae14d573afa7",
+    "binSHA256": "dd0df9135f128003530666d505baac33aa39fe93ad80f3830cd4413da1551938",
+    "binBytes": 35364,
+    "originalId": "wg2b-0309"
+  },
+  "wrapper": "CampusQuietCorridor",
+  "placement": [
+    -6.9,
+    0.6,
+    0.145
+  ],
+  "yaw": 0,
+  "materialOverlap": [
+    "cream",
+    "oak_edge"
+  ],
+  "appendHelperSHA256": "a4aa88ac3c1c196177ce7ff99d2e75ab56626081bfde75f450bc2ee4a9d4eff3",
+  "oldSourceRetained": true
+}

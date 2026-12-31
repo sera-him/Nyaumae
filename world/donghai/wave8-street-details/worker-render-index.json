@@ -1,0 +1,98 @@
+{
+  "exactCombinedSHA": "01fd2626ac7cca0dd677cd48e2e6cadaf7f4500b95dfd0fec26e32ce6d1a6fb2",
+  "actualRenderedImages": 13,
+  "selectedFullFrames": 9,
+  "images": [
+    {
+      "name": "actual-AC-water-bead.jpg",
+      "sha256": "ed9fc671bbfc26436f8cfe52ae293e1f157e0ed44fb2b85da428b240b8a6c707",
+      "bytes": 121322,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "actual-hydrant.jpg",
+      "sha256": "b5e82da1e3add1b96fb8b7f3bbee7df4883ba00de8b910b3b4d49b7a96b5e06f",
+      "bytes": 117017,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "actual-wall-pipe-and-elbow.jpg",
+      "sha256": "17d382547d9fbf39d686fa584758609028c55f9f3bb93734359aa347599e74a5",
+      "bytes": 118130,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "alley-existing-host.jpg",
+      "sha256": "ef582fd6250314afa781cef07d8a66633e7d5bd3d0aebed4e2092da871612c68",
+      "bytes": 129114,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "brick-salt-efflorescence.jpg",
+      "sha256": "f7adabc080bf7f0b9a9f57d2301ea5e6adf1d815342dd4b038e00de2bd58fff5",
+      "bytes": 163366,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "guy-anchor-and-steel-line.jpg",
+      "sha256": "7edd069f3db133310746337e1859f0e9e3aab7d94126f3dd57ea87abfbbee54b",
+      "bytes": 83502,
+      "fullImageInPackage": false,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "inside-alley-open-passage.jpg",
+      "sha256": "326d05641dc949e6f6bd761ecc1d6fcbfc7ed2aa69d85f7c0a6f6eb0599feaa3",
+      "bytes": 138444,
+      "fullImageInPackage": false,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "old-gutter-bricks-moss.jpg",
+      "sha256": "dbe98ffbb7ecb3fb5314c93a9f486c0ba02ab251a679474c64fe6e1fe300435d",
+      "bytes": 139517,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "protective-cage-existing-AC.jpg",
+      "sha256": "6cd5f5aee01224ac1b8d8df0e50fc285a9e94ce8ce8acb313bb1750362604c58",
+      "bytes": 120883,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "real-intake-box-ceramic.jpg",
+      "sha256": "1a3496d8d4a58c51ef091701cf848f3745c8f9bdfed7298da4ea8fe727030961",
+      "bytes": 113265,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "rear-curtain-and-steps.jpg",
+      "sha256": "5e5b9d6b8933fdc562f52e9e63986d170a8d1ed6c92546f6172a0b65e8035729",
+      "bytes": 132607,
+      "fullImageInPackage": true,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "repair-slab.jpg",
+      "sha256": "407c17e3fe7daf1b668d22fb2af52fcebdb71ccd67fd2f2561c5c12e8bf0c113",
+      "bytes": 146465,
+      "fullImageInPackage": false,
+      "includedInContactSheet": true
+    },
+    {
+      "name": "vine-basket-brick-salts.jpg",
+      "sha256": "aaf4e9f0bbcfb367fcfab9dd72696e0c75718769e8176514aebfb98eb283a32e",
+      "bytes": 144478,
+      "fullImageInPackage": false,
+      "includedInContactSheet": true
+    }
+  ]
+}

@@ -23,7 +23,7 @@ import CollapsibleCard from '@/components/CollapsibleCard';
 import HyperCommunication from '@/sections/HyperCommunication';
 import { Radio } from 'lucide-react';
 
-function ClassTable() {
+export function ClassTable() {
   const _en = getLocale() === 'en';
   const zhihuaClasses = _en ? zhihuaClassesEn : zhihuaClassesZh;
   const undergradTotal = zhihuaClasses.reduce(

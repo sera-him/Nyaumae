@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { getLocale } from '@/lib/i18n';
 import { L } from '@/lib/translations/manual';
 
 import { motion } from 'framer-motion';
@@ -10,6 +11,11 @@ import { fullColorizeMultiline, pieceTierColorMap } from '@/lib/highlightUtils';
 import { semanticHighlight } from '@/lib/semanticHighlight';
 
 import type { TabKey } from './chessRulesModel';
+import { ChessTheater } from './ChessTheater';
+import type { PieceType } from '@/game/chess/types';
+import { ChessExchange } from './ChessExchange';
+import { ChessPieceIcon } from './ChessPieceIcon';
+import { ChessDisplay, readDisplay } from './chessDisplay';
 import { ChessGameBoard } from './ChessGameBoard';
 import { poisonData, cheeseData, tabs } from './chessRulesModel';
 import {
@@ -25,6 +31,12 @@ import {
 
 export default function ChessRules() {
   const { ref, isVisible } = useScrollReveal();
+  const tabLabels: Record<TabKey, string> = {
+    board: 'Play', lessons: 'Animated lessons', examples: 'AI games', pieces: 'Pieces',
+    tiers: 'Piece tiers', rules: 'Special rules', poison: 'Poison',
+  };
+  const en = getLocale() === 'en';
+  const [display, setDisplay] = useState(readDisplay);
   const [activeTab, setActiveTab] = useState<TabKey>('board');
 
   return (
@@ -58,6 +70,8 @@ export default function ChessRules() {
           {tabs.map((tab) => (
             <button
               key={tab.key}
+              type="button"
+              aria-pressed={activeTab === tab.key}
               onClick={() => setActiveTab(tab.key)}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                 activeTab === tab.key
@@ -66,7 +80,7 @@ export default function ChessRules() {
               }`}
             >
               <tab.icon className="w-4 h-4" />
-              {tab.label}
+              {en ? tabLabels[tab.key] : tab.label}
             </button>
           ))}
         </motion.div>
@@ -78,6 +92,7 @@ export default function ChessRules() {
             animate={{ opacity: 1, y: 0 }}
             className="bg-nc-bg-secondary border border-nc-violet/10 rounded-xl overflow-hidden"
           >
+            <ChessExchange en={en} />
             {/* 开局阵容：按布局实际统计，每方 N 枚 */}
             <p className="px-3 sm:px-4 py-3 text-xs text-nc-text-secondary border-b border-nc-violet/10">
               <span className="font-semibold text-nc-text">{L("每方开局")} {chessStartingTotal} {L("枚")}：</span>
@@ -112,9 +127,12 @@ export default function ChessRules() {
                       }`}
                     >
                       <td className="px-3 sm:px-4 py-3">
-                        <span className={`inline-block w-8 h-8 rounded-lg bg-nc-bg border border-nc-violet/20 flex items-center justify-center font-mono font-bold ${pieceTierColorMap[piece.letter] || 'text-nc-text'}`}>
-                          {piece.letter}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className={`w-8 h-8 rounded-lg bg-nc-bg border border-nc-violet/20 flex items-center justify-center font-mono font-bold ${pieceTierColorMap[piece.letter] || 'text-nc-text'}`}>
+                            {piece.letter}
+                          </span>
+                          <ChessPieceIcon type={piece.letter as PieceType} size={35} side="white" />
+                        </div>
                       </td>
                       <td className={`px-3 sm:px-4 py-3 font-medium ${pieceTierColorMap[piece.name] || 'text-nc-text'}`}>{piece.name}</td>
                       <td className="px-3 sm:px-4 py-3 text-xs whitespace-nowrap">
@@ -198,6 +216,7 @@ export default function ChessRules() {
                       <span className={`inline-block w-8 h-8 rounded-lg bg-nc-bg border border-nc-violet/20 flex items-center justify-center font-mono font-bold text-sm ${pieceTierColorMap[piece.letter] || 'text-nc-text'}`}>
                         {piece.letter}
                       </span>
+                      <ChessPieceIcon type={piece.letter as PieceType} size={36} side="white" />
                       <span className={`text-lg ${colorClass}`}>{icon}</span>
                     </div>
                     <p className={`text-sm font-medium ${pieceTierColorMap[piece.name] || 'text-nc-text'}`}>{piece.name}</p>
@@ -213,9 +232,12 @@ export default function ChessRules() {
         )}
 
         {/* Board Layout - Interactive Game */}
-        {activeTab === 'board' && (
-          <ChessGameBoard />
-        )}
+        <ChessDisplay.Provider value={display}>
+          <ChessGameBoard active={activeTab === 'board'} onDisplay={setDisplay} />
+          {(activeTab === 'lessons' || activeTab === 'examples') && (
+            <ChessTheater key={activeTab} mode={activeTab} onPlay={() => setActiveTab('board')} />
+          )}
+        </ChessDisplay.Provider>
 
         {/* Special Rules */}
         {activeTab === 'rules' && (

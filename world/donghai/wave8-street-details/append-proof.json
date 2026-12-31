@@ -1,0 +1,35 @@
+{
+  "exactOldGLBSha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+  "exactOldGLBBytes": 2898740,
+  "oldRawBINBytes": 2823612,
+  "oldRawBINSha256": "63d3fdf025da2aab49ecff658c4488bdd0f20dd6f202c85c4d7eb2b191a1377b",
+  "oldBinPrefixUnchanged": true,
+  "allOldArrayPrefixesUnchanged": true,
+  "oldSceneRootPrefixUnchanged": true,
+  "base": {
+    "nodes": 36,
+    "meshes": 36,
+    "draws": 80,
+    "triangles": 38221
+  },
+  "appendGLBSha256": "c1ff1414fc7a38ec68bbf0e25cbae7c3993b1ae60f9d4024ff16e4e936ae9809",
+  "appendGLBBytes": 699320,
+  "appendRawBINBytes": 665480,
+  "appendRawBINSha256": "535b80076926a4f4726bc62bebdbc696f374137975f1b9de5738c2deb03bfe32",
+  "append": {
+    "nodes": 20,
+    "meshes": 20,
+    "draws": 34,
+    "triangles": 9198
+  },
+  "combinedGLBSha256": "01fd2626ac7cca0dd677cd48e2e6cadaf7f4500b95dfd0fec26e32ce6d1a6fb2",
+  "combinedGLBBytes": 3598196,
+  "combined": {
+    "nodes": 57,
+    "meshes": 56,
+    "draws": 114,
+    "triangles": 47419
+  },
+  "combinedSingleBuffer": true,
+  "noNewCacheIdentityRequired": true
+}

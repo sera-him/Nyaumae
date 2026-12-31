@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const root = process.cwd();
-const git = 'C:\\Users\\Administrator\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe';
+const git = process.env.GIT_BIN || 'git';
 const history = [
   { sha: '0fdb258', label: '版本 1 · 初始题库', date: '2026-07-28 15:46' },
   { sha: '97ee4f7', label: '版本 2 · 接入更新', date: '2026-07-28 17:39' },

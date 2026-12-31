@@ -1,0 +1,380 @@
+{
+  "physical": {
+    "wg2b-0007": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "20m×8m水泥平台、盐渍、链栏、石凳、候船告示、白船及真实微动缆绳、北端实体步道；限制：候选未定为正史；原文即为船仅可见不可登乘，未建真实航线",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_Platform_0007"
+    },
+    "wg2b-0058": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "入口双长石凳、真实坐姿、木桩链栏及排队通道；限制：无NPC按班次排队，无真实候船运营状态",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_StoneBenchRow_0058"
+    },
+    "wg2b-0104": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "物理受潮木框实体牌，实际晴/雨/雾三态CanvasTexture；限制：海况/风力、停航及台风事件待核，不据此判断启航",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_BoardFace_0104"
+    },
+    "wg2b-0155": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "绳栏木柱、绳圈、磨损股、物理标线和可达排队通道；固定障碍；限制：未提供绳子可拉动作，固定符合原文",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_QueueRope_0155"
+    },
+    "wg2b-0203": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "磨白木凳、三条靠背、地脚；实际坐面和朝向；限制：无独立倚靠动画",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_WoodBenchSeat_0203"
+    },
+    "wg2b-0253": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "木框班次纸牌、受潮与边框，原地查看；限制：航线/班次待核定；未实现班次天气业务联动",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_BoardFace_0253"
+    },
+    "wg2b-0303": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "金属横杆、磨亮握位、可达观察；限制：未实现手部抓握动作",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_QueueMetalGrip_0303"
+    },
+    "wg2b-0353": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "棚下遮雨、檐口12雨滴和积水随雨显隐、地面湿痕；限制：未模拟完整水循环",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_StaticRainTraces"
+    },
+    "wg2b-0503": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "半透明PC板、金属压条、实际棚下顶面雨遮和可走地面；限制：不承诺屋面完整积灰或每片独立交互",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_ShelterPC_0503"
+    },
+    "wg2b-0558": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "短桩、旧缆圈、动态连接船端的绳体；限制：仅系船状态观察，无解缆操船",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_MooringPost_0558"
+    },
+    "wg2b-0605": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实链环弧线、金属杆/石柱、外围防越界；限制：无NPC凭栏",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_OuterChainRail_0605"
+    },
+    "wg2b-0654": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实防滑阶级、磨损苔痕、两侧扶手；限制：安全阻挡，不能走阶或上下船",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_StoneSteps_0654"
+    },
+    "wg2b-0658": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "真实告示牌，方向/时段占位文字；限制：不编实际停航/调整日期",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_BoardFace_0658"
+    },
+    "wg2b-0703": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立两只矮石墩实际坐面和磨边；限制：竹篮位未单列交互",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_StonePlinthSeats_0703"
+    },
+    "wg2b-0708": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际饮水台、纸杯、龙头旋转和水流开关归位；限制：没有取水容器、饮用动作、库存/口渴",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_DrinkBasin_0708"
+    },
+    "wg2b-0805": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "海边独立磨亮横杆，固定真实几何；限制：未实现人手可靠握姿态",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_RailHandgrip_0805"
+    },
+    "wg2b-0853": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立旧布垫石墩、实际布坐面；限制：旁竹篮未另建，附近棚角篮属于0857",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_PaddedStoneSeat_0853"
+    },
+    "wg2b-0857": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "棚角两条带间隙石凳及真实编织篮、实际坐面；限制：无需重复登记同一组凳",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_ShelterStoneRow_0857"
+    },
+    "wg2b-0907": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "坡面及檐沟构件、真实檐滴/遮雨；限制：未模拟集水面逐滴汇流",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_RoofGutter_0907"
+    },
+    "wg2b-0953": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "台阶侧向扶手、支点、防滑阶面；限制：未实际抓握及踩踏台阶",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_StepsSideRail_0953"
+    },
+    "wg2b-1004": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际金属挂钩、安装底板及螺钉；限制：未实现挂包或库存",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_RopeHook_1004"
+    },
+    "wg2b-1053": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "圆盘铸铁底座、四螺栓及磨损；限制：部件观察，不虚构倚靠动作",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_QueueIronFoot_1053"
+    },
+    "wg2b-1153": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "入口两端磨圆石望柱、铁链端位及开口；限制：未实现倚靠动作",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_TerminalStonePost_1153"
+    },
+    "wg2b-1203": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "岸船窄木跳板，船端跟随连接且岸端固定；限制：不可跨板或上下船，无真实航线",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_Gangplank_1203"
+    },
+    "wg2b-1253": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "台阶侧墙真实固定扶手、独立构件可观察；限制：未实现抓握及登船通行",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_StepWallGrip_1253"
+    },
+    "wg2b-1303": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "实际突出防滑条纹/缝，实射线；限制：未模拟鞋底摩擦或开放阶级步行",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_StepGripTreads_1303"
+    },
+    "wg2b-1504": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "独立备用石桩、缆绳套圈和尾端，非0558动态桩；限制：未提供解绳或系新船操作",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_OldMoorStone_1504"
+    },
+    "wg2b-1604": {
+      "geometry": "new",
+      "partial": true,
+      "reason": "磨损编织地垫及实际脚底高程可通行；限制：未模拟软体或脱线动态",
+      "model": "ferry-original-v24.glb",
+      "sha256": "b5b1a19f0f37cb373db10017d24653a8e8b29c4d98037926363eddd93f8bb631",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "node": "W24F_EntryMat_1604"
+    }
+  },
+  "aliases": [
+    {
+      "sourceId": "wg2b-0453",
+      "primaryId": "wg2b-0155",
+      "reason": "同一排队尼龙绳另外一跨；实射线同网格；限制：无扶握",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2"
+    },
+    {
+      "sourceId": "wg2b-0753",
+      "primaryId": "wg2b-0155",
+      "reason": "同一绳栏不同跨度；实射线；限制：无候船NPC",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2"
+    },
+    {
+      "sourceId": "wg2b-0758",
+      "primaryId": "wg2b-0857",
+      "reason": "同棚角双石凳组包含实际可坐矮凳、磨边及编织篮；限制：共享0857真实座面，不额外建凳",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2"
+    },
+    {
+      "sourceId": "wg2b-0957",
+      "primaryId": "wg2b-0857",
+      "reason": "原scene、appearance、interaction同位同物；同一双石凳组；限制：使用0857座位",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2"
+    },
+    {
+      "sourceId": "wg2b-1554",
+      "primaryId": "wg2b-1203",
+      "reason": "同一候选渡口岸船木跳板真实实体；限制：源要求走过未实现；船体材料不据原木船描述认定",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2"
+    },
+    {
+      "sourceId": "wg2b-1704",
+      "primaryId": "wg2b-0058",
+      "reason": "同一木柱之间旧铁链固定实体；额外真实钢链首射线face616；限制：固定观察，不提供攀拉",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2"
+    },
+    {
+      "sourceId": "wg2b-1754",
+      "primaryId": "wg2b-0703",
+      "reason": "同一沿平台西南侧栏两只磨圆边石墩，真实座面；限制：不另登记第三组石墩",
+      "partial": true,
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2"
+    }
+  ],
+  "held": [
+    {
+      "id": "wg2b-0403",
+      "reason": "真实木凳三条靠背（实射线），附属部件不独立计点；独立倚靠姿态未实现。",
+      "relatedId": "wg2b-0203"
+    },
+    {
+      "id": "wg2b-0903",
+      "reason": "真实外围石柱与链栏/横杆共存（实射线），独立石柱握姿不足。",
+      "relatedId": "wg2b-0605"
+    },
+    {
+      "id": "wg2b-1103",
+      "reason": "真实侧石墩（实射线），仍在不可登船侧，未实现可靠傍。",
+      "relatedId": "wg2b-0654"
+    },
+    {
+      "id": "wg2b-1353",
+      "reason": "真实木柱圆顶球（实射线）是部件；源要求铁链侧系，而主体尼龙绳，不能称落实。",
+      "relatedId": "wg2b-0155"
+    },
+    {
+      "id": "wg2b-1403",
+      "reason": "真实石础/螺栓（实射线），源提铁链关系不足，不能单列。",
+      "relatedId": "wg2b-0155"
+    },
+    {
+      "id": "wg2b-1455",
+      "reason": "真实座椅钢地脚/销钉（实射线），同一凳；防滑力学未实现。",
+      "relatedId": "wg2b-0203"
+    },
+    {
+      "id": "wg2b-1654",
+      "reason": "旧木柱/绳圈属同组排队栏；原横穿木杆及石础关系尚不完整，无独立首射线，不闭账。",
+      "relatedId": "wg2b-0155"
+    }
+  ],
+  "sourceNotes": "Original 42 B-to-port source ferry platform candidate, 28 independent physical sources, 7 same actual hosts and 7 held components/actions; visibly moored ferry is not a new sailing route or proposed new city, actual selected weather not actual ferry service status."
+}

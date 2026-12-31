@@ -1,0 +1,38 @@
+{
+  "residence": {
+    "file": "targets/residence-bc8dfd469c41f68bfceb.json",
+    "count": 122
+  },
+  "market": {
+    "file": "targets/market-18aded0500c37c1410a7.json",
+    "count": 71
+  },
+  "shops": {
+    "file": "targets/shops-5b08fd905e02f9ae6260.json",
+    "count": 17
+  },
+  "transit": {
+    "file": "targets/transit-4f8eb758111d24ea4acc.json",
+    "count": 203
+  },
+  "port": {
+    "file": "targets/port-b0dd283ff5658b501178.json",
+    "count": 164
+  },
+  "campus": {
+    "file": "targets/campus-592bbb25d4e59e694167.json",
+    "count": 85
+  },
+  "community": {
+    "file": "targets/community-dc4b94898e563157f9ee.json",
+    "count": 6
+  },
+  "parking": {
+    "file": "targets/parking-af313bb9193a181971d0.json",
+    "count": 1
+  },
+  "bridge": {
+    "file": "targets/bridge-31cb42cfade33440b32c.json",
+    "count": 1
+  }
+}

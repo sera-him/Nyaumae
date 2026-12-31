@@ -1,0 +1,604 @@
+{
+  "schema": 1,
+  "base": "V15 exact (independent of A/B)",
+  "installed": false,
+  "originalSourceSHA": "a50e28c239a3215e85229a3203cf102df23c496a0192b4d22481f41d0a36729f",
+  "rows": [
+    {
+      "id": "wg2a-0022",
+      "sourceName": "摞叠竹蒸笼与白汽",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "两组真实多层竹蒸笼高约1.4m，两层锅、编底/竹圈屉布、待蒸面团盆、独立持续白汽；非原市场三只小包。",
+      "nodes": [
+        "W4C_C_ActiveSteamTower"
+      ],
+      "proof": {
+        "id": "wg2a-0022",
+        "physicalHit": {
+          "object": "W4C_C_ActiveSteamTower_2",
+          "parentNames": [
+            "W4C_C_ActiveSteamTower_2",
+            "W4C_C_ActiveSteamTower",
+            ""
+          ],
+          "face": 4390,
+          "distanceError": -0.00594,
+          "point": [
+            -5.368673325521128,
+            1.4205675337416146,
+            9.029489048011618
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0022",
+        "verified": true
+      },
+      "nativeAction": "thermal steam drift/visible operating period"
+    },
+    {
+      "id": "wg2a-0024",
+      "sourceName": "长铝夹与蒸笼边抹布",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；工具不可取用（后厨陈设）。",
+      "sourceCanon": "既有可回溯",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真实长铝夹齿、半搭旧布、面渍与纸袋盆，独立于蒸笼。",
+      "nodes": [
+        "W4C_C_SteamTools"
+      ],
+      "proof": {
+        "id": "wg2a-0024",
+        "physicalHit": {
+          "object": "W4C_C_SteamTools_1",
+          "parentNames": [
+            "W4C_C_SteamTools_1",
+            "W4C_C_SteamTools",
+            ""
+          ],
+          "face": 270,
+          "distanceError": 0.04078,
+          "point": [
+            -5.4018181848526,
+            0.9399999976158142,
+            6.945050505532159
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0024",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0179",
+      "sourceName": "叠放蒸笼屉",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真实五层空竹屉无白汽，空编底可见、独立备用盖，与0022在用蒸笼区分。",
+      "nodes": [
+        "W4C_C_SpareTrays"
+      ],
+      "proof": {
+        "id": "wg2a-0179",
+        "physicalHit": {
+          "object": "W4C_C_SpareTrays",
+          "parentNames": [
+            "W4C_C_SpareTrays",
+            ""
+          ],
+          "face": 4470,
+          "distanceError": -0.00697,
+          "point": [
+            -5.3030422594918925,
+            1.0746427001413716,
+            5.6684247981663205
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0179",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0025",
+      "sourceName": "豆浆油条推车",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；凳可坐。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真实钢架移动售卖推车、保温桶带龙头、竹筐油条、瓷碗摞、2矮凳和热汽；凳可坐。",
+      "nodes": [
+        "W4C_C_SoyCart"
+      ],
+      "proof": {
+        "id": "wg2a-0025",
+        "physicalHit": {
+          "object": "W4C_C_SoyCart_2",
+          "parentNames": [
+            "W4C_C_SoyCart_2",
+            "W4C_C_SoyCart",
+            ""
+          ],
+          "face": 672,
+          "distanceError": 0,
+          "point": [
+            -5.334000110626221,
+            1.2899999738190957,
+            4.08000000142805
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0025",
+        "verified": true
+      },
+      "nativeAction": "seat/stand + thermal steam",
+      "notImplemented": "Source describes background shopkeeper, not created or promised."
+    },
+    {
+      "id": "wg2a-0167",
+      "sourceName": "烧饼炉与炉盖",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；炉口高温不靠近。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "实际中空圆桶烤炉、半开盖、可见内壁贴饼坯与焦黑内衬、炉旁擀杖、芝麻罐、烤盘；独立炉热排除域，不能碰炉。",
+      "nodes": [
+        "W4C_C_FlatbreadOven"
+      ],
+      "proof": {
+        "id": "wg2a-0167",
+        "physicalHit": {
+          "object": "W4C_C_FlatbreadOven_1",
+          "parentNames": [
+            "W4C_C_FlatbreadOven_1",
+            "W4C_C_FlatbreadOven",
+            ""
+          ],
+          "face": 404,
+          "distanceError": -0.02467,
+          "point": [
+            -5.1801845052627185,
+            0.9546008908590495,
+            1.4883611244954127
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0167",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0174",
+      "sourceName": "油桶与油缸",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；油品不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "三尺寸独立油桶/缸，提梁、小龙头、量油杯、候选标签和落地油滴；不可取。",
+      "nodes": [
+        "W4C_C_OilDrums"
+      ],
+      "proof": {
+        "id": "wg2a-0174",
+        "physicalHit": {
+          "object": "W4C_C_OilDrums_1",
+          "parentNames": [
+            "W4C_C_OilDrums_1",
+            "W4C_C_OilDrums",
+            ""
+          ],
+          "face": 48,
+          "distanceError": 0,
+          "point": [
+            -5.269999981712036,
+            0.485000025262186,
+            -0.2500000049594475
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0174",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0216",
+      "sourceName": "馄饨饺子店灶台",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；不出餐交互。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "两个真实水锅、锅中馄饨饺子/沸泡、案板上成排饺子、漏勺/筷/瓷碗，持续热汽；不出餐。",
+      "nodes": [
+        "W4C_C_WontonStove"
+      ],
+      "proof": {
+        "id": "wg2a-0216",
+        "physicalHit": {
+          "object": "W4C_C_WontonStove_4",
+          "parentNames": [
+            "W4C_C_WontonStove_4",
+            "W4C_C_WontonStove",
+            ""
+          ],
+          "face": 59,
+          "distanceError": -0.01823,
+          "point": [
+            -5.49552996635437,
+            1.2380000352859497,
+            -2.401404857635498
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0216",
+        "verified": true
+      },
+      "nativeAction": "thermal steam drift + actual boiling bubbles"
+    },
+    {
+      "id": "wg2a-0166",
+      "sourceName": "面馆灶台出餐口",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；不出餐交互。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "实际大汤锅/小锅、独立面碗中的成圈面条、调料罐与出餐案板，热汽；不同0216。",
+      "nodes": [
+        "W4C_C_NoodleCounter"
+      ],
+      "proof": {
+        "id": "wg2a-0166",
+        "physicalHit": {
+          "object": "W4C_C_NoodleCounter_1",
+          "parentNames": [
+            "W4C_C_NoodleCounter_1",
+            "W4C_C_NoodleCounter",
+            ""
+          ],
+          "face": 1668,
+          "distanceError": -0.01094,
+          "point": [
+            -5.530881593676721,
+            1.2858451322585118,
+            -5.751558701935603
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0166",
+        "verified": true
+      },
+      "nativeAction": "thermal steam drift"
+    },
+    {
+      "id": "wg2a-0219",
+      "sourceName": "豆腐坊豆腐板",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；豆腐不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "4层压豆腐木板、真实27块以上白嫩豆腐、布包/压石、卤水盆和两泡豆桶，独立可查看。",
+      "nodes": [
+        "W4C_C_TofuPress"
+      ],
+      "proof": {
+        "id": "wg2a-0219",
+        "physicalHit": {
+          "object": "W4C_C_TofuPress_2",
+          "parentNames": [
+            "W4C_C_TofuPress_2",
+            "W4C_C_TofuPress",
+            ""
+          ],
+          "face": 230,
+          "distanceError": -0.01093,
+          "point": [
+            -5.21999979019165,
+            1.231739208884861,
+            -9.112360297967188
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0219",
+        "verified": true
+      },
+      "nativeAction": "thermal steam drift"
+    },
+    {
+      "id": "wg2a-0124",
+      "sourceName": "玻璃糕点柜",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；糕点不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真弧形玻璃柜、两层至少24独立新造糕点/面包和馅饼、托纸盘、标牌、纸袋与食夹。",
+      "nodes": [
+        "W4C_C_PastryArcCase"
+      ],
+      "proof": {
+        "id": "wg2a-0124",
+        "physicalHit": {
+          "object": "W4C_C_PastryArcCase_4",
+          "parentNames": [
+            "W4C_C_PastryArcCase_4",
+            "W4C_C_PastryArcCase",
+            ""
+          ],
+          "face": 11,
+          "distanceError": -0.06722,
+          "point": [
+            5.19330157839983,
+            1.255909000346774,
+            8.603779894773345
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0124",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0327",
+      "sourceName": "糕点铺饼盘",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；糕点不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "独立金属饼盘6块糕点、油纸、糖渍碎屑、独立食品夹纸袋，不以0124柜复算。",
+      "nodes": [
+        "W4C_C_SeparatePastryTray"
+      ],
+      "proof": {
+        "id": "wg2a-0327",
+        "physicalHit": {
+          "object": "W4C_C_SeparatePastryTray_4",
+          "parentNames": [
+            "W4C_C_SeparatePastryTray_4",
+            "W4C_C_SeparatePastryTray",
+            ""
+          ],
+          "face": 415,
+          "distanceError": -0.03377,
+          "point": [
+            5.391689362387055,
+            1.0529999732971191,
+            6.383844654490646
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0327",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0220",
+      "sourceName": "干果炒货柜",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；炒货不可取（占位）。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "四个玻木格盛瓜子/花生/核桃/干货，多种独立坚果网格，实际大竹筛、台秤与候选品名；只看。",
+      "nodes": [
+        "W4C_C_RoastedNuts"
+      ],
+      "proof": {
+        "id": "wg2a-0220",
+        "physicalHit": {
+          "object": "W4C_C_RoastedNuts_1",
+          "parentNames": [
+            "W4C_C_RoastedNuts_1",
+            "W4C_C_RoastedNuts",
+            ""
+          ],
+          "face": 5053,
+          "distanceError": -0.01908,
+          "point": [
+            5.195000171661377,
+            1.1146109782324898,
+            4.377962986275001
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0220",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0125",
+      "sourceName": "熟食店柜台与秤",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；熟食不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "实际不锈钢/玻璃熟食柜，卤味/腌货/豆制品各一盘，工作尺度电子秤、夹/刀、暖柜灯和候选价目。",
+      "nodes": [
+        "W4C_C_CookedFoodCase"
+      ],
+      "proof": {
+        "id": "wg2a-0125",
+        "physicalHit": {
+          "object": "W4C_C_CookedFoodCase_1",
+          "parentNames": [
+            "W4C_C_CookedFoodCase_1",
+            "W4C_C_CookedFoodCase",
+            ""
+          ],
+          "face": 1319,
+          "distanceError": -0.00831,
+          "point": [
+            5.104000091552734,
+            1.1757463911889305,
+            1.4801690115055568
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0125",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0267",
+      "sourceName": "卤味档吊挂",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；卤味不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "独立金属吊轨/挂钩、两只普通熟鸭形体/串蛋、实际防尘玻璃、底部油盘；不交易，不与0125复算。",
+      "nodes": [
+        "W4C_C_BraisedHanging"
+      ],
+      "proof": {
+        "id": "wg2a-0267",
+        "physicalHit": {
+          "object": "W4C_C_BraisedHanging_5",
+          "parentNames": [
+            "W4C_C_BraisedHanging_5",
+            "W4C_C_BraisedHanging",
+            ""
+          ],
+          "face": 11,
+          "distanceError": -0.00889,
+          "point": [
+            5.23199987411499,
+            1.5636706459942988,
+            -0.7987764513352338
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0267",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0266",
+      "sourceName": "凉菜拌菜柜台",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；凉菜不可取。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "四实物凉菜托盘，绿色拌菜、豆粒、海带丝与候选小菜，独立调料盆勺和防尘玻璃；不取。",
+      "nodes": [
+        "W4C_C_ColdDishCase"
+      ],
+      "proof": {
+        "id": "wg2a-0266",
+        "physicalHit": {
+          "object": "W4C_C_ColdDishCase_4",
+          "parentNames": [
+            "W4C_C_ColdDishCase_4",
+            "W4C_C_ColdDishCase",
+            ""
+          ],
+          "face": 46,
+          "distanceError": 0.01575,
+          "point": [
+            5.130099773406982,
+            1.1179405690662896,
+            -3.540753714433357
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0266",
+        "verified": true
+      },
+      "nativeAction": "observe-only (as source)"
+    },
+    {
+      "id": "wg2a-0330",
+      "sourceName": "早点铺折叠凳",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；凳可坐。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "实际交叉铁管折叠凳三撑开一折起、座面汤圈磨痕；可在指定座面坐，时段自动收放仍预留。",
+      "nodes": [
+        "W4C_C_BreakfastFoldingSeats"
+      ],
+      "proof": {
+        "id": "wg2a-0330",
+        "physicalHit": {
+          "object": "W4C_C_BreakfastFoldingSeats_1",
+          "parentNames": [
+            "W4C_C_BreakfastFoldingSeats_1",
+            "W4C_C_BreakfastFoldingSeats",
+            ""
+          ],
+          "face": 51,
+          "distanceError": 0.00117,
+          "point": [
+            4.5006136270002886,
+            0.5590000152587891,
+            -5.900034090388905
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0330",
+        "verified": true
+      },
+      "nativeAction": "seat/stand",
+      "notImplemented": "Source reserves time-of-day folding schedule. Three physically unfolded and one folded model, actual seat/stand; no automated relocation or user-reserved period assumed."
+    },
+    {
+      "id": "wg2a-0277",
+      "sourceName": "小饭馆堂座餐桌",
+      "oldStatus": "preview-record-only",
+      "sourceInteraction": "查看；桌凳可坐。",
+      "sourceCanon": "候选·待 canon 复核",
+      "state": "independent-geometry-and-ray-reach-verified-uninstalled",
+      "implemented": "真实四张方木餐桌、四条长凳四矮凳、茶杯/筷筒、桌面汤圈和候选菜单；可在指定座实际坐。",
+      "nodes": [
+        "W4C_C_DiningRoom"
+      ],
+      "proof": {
+        "id": "wg2a-0277",
+        "physicalHit": {
+          "object": "W4C_C_DiningRoom_2",
+          "parentNames": [
+            "W4C_C_DiningRoom_2",
+            "W4C_C_DiningRoom",
+            ""
+          ],
+          "face": 978,
+          "distanceError": -0.00239,
+          "point": [
+            3.018136382985384,
+            0.5705000162124634,
+            -10.1
+          ]
+        },
+        "validSource": true,
+        "reachable": true,
+        "selected": "wg2a-0277",
+        "verified": true
+      },
+      "nativeAction": "seat/stand"
+    }
+  ]
+}

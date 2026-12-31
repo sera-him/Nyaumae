@@ -9,19 +9,16 @@ import { renderStoryContent, renderStoryContentEn } from '@/lib/renderStoryConte
 import ReadingProgress from '@/components/ReadingProgress';
 import { emitRouteReady } from '@/lib/deepLinkCoordinator';
 import { getStoryConfig } from '@/lib/storyThemeConfig';
-import type { Story, StoryChapter } from '@/data/stories';
+import type { Story } from '@/data/stories';
+import { parseTextStory, type TextStoryPart } from '@/content/textStory';
 import SmartImage from '@/components/SmartImage';
 import { READER_IMAGE_WIDTHS } from '@/components/ResponsiveImage';
 import { useReadingPreferences } from '@/hooks/useReadingPreferences';
 import { useKeepActiveEntryVisible } from '@/hooks/useKeepActiveEntryVisible';
 import { useLocale } from '@/hooks/useLocale';
+import { setLocale } from '@/lib/i18n';
 import { recordReadingProgress } from '@/lib/readingState';
 import { RelatedContentLinks, StoryReaderGuide } from '@/components/StoryGuide';
-
-interface TextStoryPart {
-  title: string;
-  chapters: StoryChapter[];
-}
 
 interface LoadedTextStory {
   source: string;
@@ -31,11 +28,6 @@ interface LoadedTextStory {
 
 const textStoryCache = new Map<string, TextStoryPart[]>();
 const textStoryRequests = new Map<string, Promise<TextStoryPart[]>>();
-
-function isStoryFormattingArtifact(line: string): boolean {
-  const trimmed = line.trim();
-  return /^-+$/.test(trimmed) || /^=+$/.test(trimmed) || /^<a id="[^"]+"><\/a>$/.test(trimmed);
-}
 
 const partImages: Partial<Record<number, string>> = {
   0: '/story-giant-part-1.png',
@@ -47,52 +39,6 @@ const partImages: Partial<Record<number, string>> = {
   6: '/story-giant-part-7.png',
   7: '/story-giant-part-8.png',
 };
-
-function parseTextStory(source: string): TextStoryPart[] {
-  const parts: TextStoryPart[] = [];
-  let currentPart: TextStoryPart | null = null;
-  let currentChapter: { title: string; lines: string[] } | null = null;
-
-  const commitChapter = () => {
-    if (!currentPart || !currentChapter) return;
-    currentPart.chapters.push({
-      title: currentChapter.title,
-      content: currentChapter.lines.join('\n').trim(),
-    });
-    currentChapter = null;
-  };
-
-  for (const line of source.replace(/^\uFEFF/, '').split(/\r?\n/)) {
-    if (isStoryFormattingArtifact(line)) continue;
-
-    if (!line.startsWith('## ')) {
-      if (currentChapter) currentChapter.lines.push(line);
-      continue;
-    }
-
-    commitChapter();
-    const title = line.slice(3).trim();
-
-    // 中文文件：`## 第一篇 …` / `## 第二卷 …` / `## 第一章：…` / `## 尾声 …`
-    // 英文文件：`## Part 1: …` / `## Part Six: …` / `## Chapter 1: …` / `## Epilogue: …`
-    const isPartHeading = /^第.+[篇卷]/.test(title) || /^Part\b/i.test(title);
-    const isChapterHeading = /^(第.+章|尾声)/.test(title) || /^(Chapter|Epilogue)\b/i.test(title);
-
-    if (isPartHeading) {
-      currentPart = { title, chapters: [] };
-      parts.push(currentPart);
-    } else if (isChapterHeading) {
-      if (!currentPart) {
-        currentPart = { title: '正文', chapters: [] };
-        parts.push(currentPart);
-      }
-      currentChapter = { title, lines: [] };
-    }
-  }
-
-  commitChapter();
-  return parts.filter((part) => part.chapters.length > 0);
-}
 
 function loadTextStory(sourceUrl: string): Promise<TextStoryPart[]> {
   const cached = textStoryCache.get(sourceUrl);
@@ -207,6 +153,11 @@ export default function TextStoryReader({ story }: TextStoryReaderProps) {
   }));
   const { preferences, updatePreferences } = useReadingPreferences();
   const englishReader = locale === 'en';
+  const partialGiantEnglish = englishReader && story.id === 'little-girl-in-giant-country' && story.subtitle?.startsWith('Volume 1 ·');
+  const openChineseOriginal = (preserveAddress: boolean) => {
+    setLocale('zh-CN');
+    if (!preserveAddress) navigate(`/stories/${story.id}/parts/1/chapters/1`);
+  }; 
   const parts = loadedStory.source === activeSourceUrl
     ? loadedStory.parts
     : textStoryCache.get(activeSourceUrl) ?? [];
@@ -375,9 +326,10 @@ export default function TextStoryReader({ story }: TextStoryReaderProps) {
         <div className="aurora-container aurora-generic-inner story-reader-shell">
           <PageState
             kind="empty"
-            title={L("未找到该章节")}
-            description="章节地址可能已更新，可以从第一章重新开始。"
+            title={partialGiantEnglish ? "This chapter is not in the English edition" : L("未找到该章节")}
+            description={partialGiantEnglish ? "The published English text covers Volume One. Volumes Two and Three are available in the Chinese original. You can open the same chapter address in Chinese." : "章节地址可能已更新，可以从第一章重新开始。"}
             actions={<>
+              {englishReader && story.id === 'little-girl-in-giant-country' && <button type="button" data-action="read-original" className="aurora-button aurora-button-primary" onClick={() => openChineseOriginal(true)}>Read the Chinese original at this address</button>}
               <Link to={`/stories/${story.id}/parts/1/chapters/1`} className="aurora-button aurora-button-primary">{L("返回第一章")}</Link>
               <Link to="/stories" className="aurora-button">{L("故事列表")}</Link>
             </>}
@@ -415,6 +367,13 @@ export default function TextStoryReader({ story }: TextStoryReaderProps) {
           <h1>{story.title}</h1>
           {story.subtitle && <p>{story.subtitle}</p>}
         </motion.div>
+
+        {partialGiantEnglish && (
+          <aside data-translation-coverage className="story-reader-tools" data-no-translate>
+            <span>English edition: Volume One only. Volumes Two and Three are available in the Chinese original.</span>
+            <button type="button" data-action="read-original" className="aurora-button" onClick={() => openChineseOriginal(false)}>Read the Chinese original</button>
+          </aside>
+        )}
 
         {!englishReader && <StoryReaderGuide storyId={story.id} defaultOpen={validPartIndex === 0 && validChapterIndex === 0} />}
 

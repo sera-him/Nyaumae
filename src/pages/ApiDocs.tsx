@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocale } from '@/hooks/useLocale';
 import { L } from '@/lib/translations/manual';
 
 import { motion } from 'framer-motion';
@@ -283,12 +284,53 @@ function generateRateLimit(): string {
   return 'Provider-defined';
 }
 
+const providerDirectory = generateProviders();
+
+/** Keep the provider list and filtering inside the world dialog. */
+export function WorldApiDirectory() {
+  const en = useLocale() === 'en';
+  const [filter, setFilter] = useState('');
+  const query = filter.trim().toLowerCase();
+  const visible = providerDirectory.filter(p =>
+    [p.id, p.name, p.baseUrl, ...p.models, ...p.endpoints.map(e => e.path)]
+      .some(value => value.toLowerCase().includes(query)),
+  );
+  return (
+    <div className="ow-providers">
+      <p>{en ? 'Explore example endpoints and model names. Check current availability with each provider.'
+        : '按服务商、模型名或接口路径查找示例。实际可用的模型和接口请以服务商文档为准。'}</p>
+      <label className="ow-provider-filter">
+        <input type="search" value={filter} onChange={event => setFilter(event.target.value)}
+          aria-label={en ? 'Filter providers' : '筛选服务商'}
+          placeholder={en ? 'Provider, model or endpoint' : '搜索服务商、模型或接口'} />
+        <span role="status">{visible.length} / {providerDirectory.length}</span>
+      </label>
+      {!visible.length && <p>{en ? 'Try a shorter name or a different endpoint.' : '没有匹配项，试试更短的名称或其他接口路径。'}</p>}
+      {visible.map(provider => (
+        <details key={provider.id} data-provider={provider.id}>
+          <summary>
+            <strong>{provider.name}</strong>
+            <span>{provider.models.length} {en ? 'models' : '个模型'} · {provider.endpoints.length} {en ? 'endpoints' : '个接口'}</span>
+          </summary>
+          <code>{provider.baseUrl}</code>
+          <ul className="ow-provider-tags">{provider.models.map(name => <li key={name}>{name}</li>)}</ul>
+          <ul>{provider.endpoints.map(endpoint => (
+            <li key={endpoint.method + endpoint.path}>
+              <code>{endpoint.method} {endpoint.path}</code> <span>{endpoint.desc}</span>
+            </li>
+          ))}</ul>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 export default function ApiDocs() {
   const { provider: paramProvider } = useParams<{ provider: string }>();
   const { ref, isVisible } = useScrollReveal();
   const { playTrack, currentTrack } = useMusic();
 
-  const providers = generateProviders();
+  const providers = providerDirectory;
 
   const selectedProvider = paramProvider
     ? providers.find(p => p.id === paramProvider)

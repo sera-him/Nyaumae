@@ -564,7 +564,7 @@ function starshipMovesSep(board: Board, pos: Position, player: Player): Separate
       if (!target) {
         moves.push(to);
       } else if (target.owner !== player) {
-        if (target.type !== 'K' && target.type !== 'G') {
+        if (!CRITICAL_PIECES.includes(target.type)) {
           captures.push(to);
         }
       }
@@ -744,19 +744,13 @@ function mergeSep(sep: SeparatedMoves): { to: Position; isCapture: boolean }[] {
 
 // ---- 主分发函数 ----
 
-/** 获取棋子的原始走法（含走子和吃子，用 isCapture 区分） */
-export function getRawMoves(
-  board: Board,
-  pos: Position,
-  piece: Piece,
-  poisonCount: number = 0,
-): { to: Position; isCapture: boolean }[] {
+function generateSeparated(board: Board, pos: Position, piece: Piece, poisonCount: number): SeparatedMoves {
   const { type, owner: player } = piece;
 
   // 不可移动的棋子（火箭 X）在此按表短路。
   // IMMOBILE_PIECES 此前只有定义、无人引用，「X 不能动」这条规则实际只靠
   // rocketMovesSep() 返回空数组隐式成立——表与实现可以各走各的。
-  if (IMMOBILE_PIECES.includes(type)) return [];
+  if (IMMOBILE_PIECES.includes(type)) return { moves: [], captures: [] };
 
   let sep: SeparatedMoves = { moves: [], captures: [] };
 
@@ -788,6 +782,17 @@ export function getRawMoves(
     case 'G': sep = catgirlMovesSep(board, pos, player, poisonCount); break;
   }
 
+  return sep;
+}
+
+/** 获取棋子的原始走法（含走子和吃子，用 isCapture 区分） */
+export function getRawMoves(
+  board: Board,
+  pos: Position,
+  piece: Piece,
+  poisonCount: number = 0,
+): { to: Position; isCapture: boolean }[] {
+  const sep = generateSeparated(board, pos, piece, poisonCount);
   return filterMovesByPoison(board, pos, piece, poisonCount, mergeSep(sep));
 }
 
@@ -799,7 +804,7 @@ export function getRawMoves(
  * 中毒的 Q/R/B/N 会拿到完整射程，规则直接被绕过。24 种棋子的分支还各自
  * 写着 `case 'X': return []` 之类的字面量，与规则表脱钩。
  *
- * 现改为按 getRawMoves 的结果过滤，走子/吃子只差一个 isCapture 标志。
+ * 无毒时可直接使用同一分发器分开的走法和吃法。带毒仍须经过完整的中毒过滤。
  * 保留导出是为了不破坏潜在的外部引用，同时让它们重新与真实规则一致。
  */
 export function getMoves(
@@ -808,6 +813,7 @@ export function getMoves(
   piece: Piece,
   poisonCount: number = 0,
 ): Position[] {
+  if (!poisonCount) return generateSeparated(board, pos, piece, poisonCount).moves;
   return getRawMoves(board, pos, piece, poisonCount)
     .filter(m => !m.isCapture)
     .map(m => m.to);
@@ -822,6 +828,7 @@ export function getCaptures(
   piece: Piece,
   poisonCount: number = 0,
 ): Position[] {
+  if (!poisonCount) return generateSeparated(board, pos, piece, poisonCount).captures;
   return getRawMoves(board, pos, piece, poisonCount)
     .filter(m => m.isCapture)
     .map(m => m.to);

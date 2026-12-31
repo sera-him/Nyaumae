@@ -1,0 +1,6007 @@
+{
+  "modelProof": {
+    "exactOldGLBSha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+    "exactOldGLBBytes": 2898740,
+    "oldRawBINBytes": 2823612,
+    "oldRawBINSha256": "63d3fdf025da2aab49ecff658c4488bdd0f20dd6f202c85c4d7eb2b191a1377b",
+    "oldBinPrefixUnchanged": true,
+    "allOldArrayPrefixesUnchanged": true,
+    "oldSceneRootPrefixUnchanged": true,
+    "base": {
+      "nodes": 36,
+      "meshes": 36,
+      "draws": 80,
+      "triangles": 38221
+    },
+    "appendGLBSha256": "c1ff1414fc7a38ec68bbf0e25cbae7c3993b1ae60f9d4024ff16e4e936ae9809",
+    "appendGLBBytes": 699320,
+    "appendRawBINBytes": 665480,
+    "appendRawBINSha256": "535b80076926a4f4726bc62bebdbc696f374137975f1b9de5738c2deb03bfe32",
+    "append": {
+      "nodes": 20,
+      "meshes": 20,
+      "draws": 34,
+      "triangles": 9198
+    },
+    "combinedGLBSha256": "01fd2626ac7cca0dd677cd48e2e6cadaf7f4500b95dfd0fec26e32ce6d1a6fb2",
+    "combinedGLBBytes": 3598196,
+    "combined": {
+      "nodes": 57,
+      "meshes": 56,
+      "draws": 114,
+      "triangles": 47419
+    },
+    "combinedSingleBuffer": true,
+    "noNewCacheIdentityRequired": true
+  },
+  "targetProof": {
+    "oldExactTargetSHA": "f5c70bf8dbae0923676d5e818f3cbc36c7b2d31e0608aa262470a5513c7e3cf0",
+    "oldExactTargetBytes": 2715,
+    "oldRawPrefixBytesUnchanged": 2712,
+    "oldTargetObjectsUnchanged": 28,
+    "newTargetObjects": 20,
+    "combinedTargetSHA": "864916642a5e25e0d46055205d4fdf1571c716e4a533e7af0ff65427c86dcffc",
+    "combinedTargetBytes": 4600,
+    "combinedTargetCount": 48
+  },
+  "oldCount": 28,
+  "newCount": 20,
+  "oldExactFirstRays": 112,
+  "oldExactStandSupports": 112,
+  "newFirstRays": 80,
+  "oldAims": [
+    {
+      "id": "wg2a-0001",
+      "old": {
+        "id": "wg2a-0001",
+        "pitch": -0.9416238176733616
+      },
+      "combined": {
+        "id": "wg2a-0001",
+        "pitch": -0.9416238176733616
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0002",
+      "old": {
+        "id": "wg2a-0002",
+        "pitch": -1.1016842913096028
+      },
+      "combined": {
+        "id": "wg2a-0002",
+        "pitch": -1.1016842913096028
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0003",
+      "old": {
+        "id": "wg2a-0003",
+        "pitch": -0.9984484036032448
+      },
+      "combined": {
+        "id": "wg2a-0003",
+        "pitch": -0.9984484036032448
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0005",
+      "old": {
+        "id": "wg2a-0005",
+        "pitch": 0.4073228667943856
+      },
+      "combined": {
+        "id": "wg2a-0005",
+        "pitch": 0.4073228667943856
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0006",
+      "old": {
+        "id": "wg2a-0006",
+        "pitch": -1.3353092145385905
+      },
+      "combined": {
+        "id": "wg2a-0006",
+        "pitch": -1.3353092145385905
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0010",
+      "old": {
+        "id": "wg2a-0010",
+        "pitch": -0.8823353399834798
+      },
+      "combined": {
+        "id": "wg2a-0010",
+        "pitch": -0.8823353399834798
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0011",
+      "old": {
+        "id": "wg2a-0011",
+        "pitch": -1.1617842589105731
+      },
+      "combined": {
+        "id": "wg2a-0011",
+        "pitch": -1.1617842589105731
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0012",
+      "old": {
+        "id": "wg2a-0012",
+        "pitch": 0.4581273154489446
+      },
+      "combined": {
+        "id": "wg2a-0012",
+        "pitch": 0.4581273154489446
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0014",
+      "old": {
+        "id": "wg2a-0014",
+        "pitch": -1.274976558255899
+      },
+      "combined": {
+        "id": "wg2a-0014",
+        "pitch": -1.274976558255899
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0051",
+      "old": {
+        "id": "wg2a-0051",
+        "pitch": -1.1797607938253942
+      },
+      "combined": {
+        "id": "wg2a-0051",
+        "pitch": -1.1797607938253942
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0052",
+      "old": {
+        "id": "wg2a-0052",
+        "pitch": -1.0720065540438148
+      },
+      "combined": {
+        "id": "wg2a-0052",
+        "pitch": -1.0720065540438148
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0055",
+      "old": {
+        "id": "wg2a-0055",
+        "pitch": 1.066003690262476
+      },
+      "combined": {
+        "id": "wg2a-0055",
+        "pitch": 1.066003690262476
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0057",
+      "old": {
+        "id": "wg2a-0057",
+        "pitch": -0.6855219345632418
+      },
+      "combined": {
+        "id": "wg2a-0057",
+        "pitch": -0.6855219345632418
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0058",
+      "old": {
+        "id": "wg2a-0058",
+        "pitch": -0.5084879713140841
+      },
+      "combined": {
+        "id": "wg2a-0058",
+        "pitch": -0.5084879713140841
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0060",
+      "old": {
+        "id": "wg2a-0060",
+        "pitch": 0.6714819771940758
+      },
+      "combined": {
+        "id": "wg2a-0060",
+        "pitch": 0.6714819771940758
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0156",
+      "old": {
+        "id": "wg2a-0156",
+        "pitch": -1.0405129316218318
+      },
+      "combined": {
+        "id": "wg2a-0156",
+        "pitch": -1.0405129316218318
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0158",
+      "old": {
+        "id": "wg2a-0158",
+        "pitch": -0.848026406908905
+      },
+      "combined": {
+        "id": "wg2a-0158",
+        "pitch": -0.848026406908905
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0160",
+      "old": {
+        "id": "wg2a-0160",
+        "pitch": -0.9852927260854322
+      },
+      "combined": {
+        "id": "wg2a-0160",
+        "pitch": -0.9852927260854322
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0161",
+      "old": {
+        "id": "wg2a-0161",
+        "pitch": -1.0611060384075321
+      },
+      "combined": {
+        "id": "wg2a-0161",
+        "pitch": -1.0611060384075321
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0164",
+      "old": {
+        "id": "wg2a-0164",
+        "pitch": -1.0578158578670156
+      },
+      "combined": {
+        "id": "wg2a-0164",
+        "pitch": -1.0578158578670156
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0201",
+      "old": {
+        "id": "wg2a-0201",
+        "pitch": 1.3548466475773973
+      },
+      "combined": {
+        "id": "wg2a-0201",
+        "pitch": 1.3548466475773973
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0202",
+      "old": {
+        "id": "wg2a-0202",
+        "pitch": -1.0327725164233255
+      },
+      "combined": {
+        "id": "wg2a-0202",
+        "pitch": -1.0327725164233255
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0204",
+      "old": {
+        "id": "wg2a-0204",
+        "pitch": 0.23663730864407845
+      },
+      "combined": {
+        "id": "wg2a-0204",
+        "pitch": 0.23663730864407845
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0206",
+      "old": {
+        "id": "wg2a-0206",
+        "pitch": -0.20788084244610056
+      },
+      "combined": {
+        "id": "wg2a-0206",
+        "pitch": -0.20788084244610056
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0207",
+      "old": {
+        "id": "wg2a-0207",
+        "pitch": -1.1475167480202388
+      },
+      "combined": {
+        "id": "wg2a-0207",
+        "pitch": -1.1475167480202388
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0210",
+      "old": {
+        "id": "wg2a-0210",
+        "pitch": -1.1957508613440195
+      },
+      "combined": {
+        "id": "wg2a-0210",
+        "pitch": -1.1957508613440195
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0211",
+      "old": {
+        "id": "wg2a-0211",
+        "pitch": -1.1228596710987828
+      },
+      "combined": {
+        "id": "wg2a-0211",
+        "pitch": -1.1228596710987828
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0215",
+      "old": {
+        "id": "wg2a-0215",
+        "pitch": -0.07890436139426524
+      },
+      "combined": {
+        "id": "wg2a-0215",
+        "pitch": -0.07890436139426524
+      },
+      "reachable": true
+    }
+  ],
+  "newAims": [
+    {
+      "id": "wg2a-0109",
+      "aim": {
+        "id": "wg2a-0109",
+        "pitch": -0.09543606800400617
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0154",
+      "aim": {
+        "id": "wg2a-0154",
+        "pitch": -1.172649289784875
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0155",
+      "aim": {
+        "id": "wg2a-0155",
+        "pitch": -1.1721881971768926
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0254",
+      "aim": {
+        "id": "wg2a-0254",
+        "pitch": -1.1409744111200644
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0259",
+      "aim": {
+        "id": "wg2a-0259",
+        "pitch": -1.1592481878645935
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0261",
+      "aim": {
+        "id": "wg2a-0261",
+        "pitch": -0.9849290872980534
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0304",
+      "aim": {
+        "id": "wg2a-0304",
+        "pitch": -1.2419621698574432
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0305",
+      "aim": {
+        "id": "wg2a-0305",
+        "pitch": 1.220752975796024
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0310",
+      "aim": {
+        "id": "wg2a-0310",
+        "pitch": -1.154955396802173
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0353",
+      "aim": {
+        "id": "wg2a-0353",
+        "pitch": 0.1352246709819178
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0354",
+      "aim": {
+        "id": "wg2a-0354",
+        "pitch": 0.21761745337781366
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0359",
+      "aim": {
+        "id": "wg2a-0359",
+        "pitch": -0.40085217720516
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0404",
+      "aim": {
+        "id": "wg2a-0404",
+        "pitch": -1.1439960518919499
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0502",
+      "aim": {
+        "id": "wg2a-0502",
+        "pitch": -1.2535684413568997
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0505",
+      "aim": {
+        "id": "wg2a-0505",
+        "pitch": 0.8357848974311101
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0510",
+      "aim": {
+        "id": "wg2a-0510",
+        "pitch": -1.119372408791021
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0552",
+      "aim": {
+        "id": "wg2a-0552",
+        "pitch": -0.7879803440978123
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0555",
+      "aim": {
+        "id": "wg2a-0555",
+        "pitch": -1.08854753579648
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0602",
+      "aim": {
+        "id": "wg2a-0602",
+        "pitch": -1.1063668338353616
+      },
+      "reachable": true
+    },
+    {
+      "id": "wg2a-0705",
+      "aim": {
+        "id": "wg2a-0705",
+        "pitch": -0.8328475160962702
+      },
+      "reachable": true
+    }
+  ],
+  "oldRayRows": [
+    {
+      "id": "wg2a-0001",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0,
+          -2.8
+        ],
+        "dist": 0,
+        "face": 3,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0,
+          -2.8
+        ],
+        "dist": 0,
+        "face": 3,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0002",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0003",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_Manhole_0003_1/W26S_Manhole_0003",
+        "point": [
+          -0.83109,
+          0.026,
+          -2.10122
+        ],
+        "dist": 0,
+        "face": 219,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_Manhole_0003_1/W26S_Manhole_0003",
+        "point": [
+          -0.83109,
+          0.026,
+          -2.10122
+        ],
+        "dist": 0,
+        "face": 219,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0005",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_PlaneTrees_0005_1/W26S_PlaneTrees_0005",
+        "point": [
+          -3.97459,
+          1.99647,
+          -5.67729
+        ],
+        "dist": 0,
+        "face": 190,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PlaneTrees_0005_1/W26S_PlaneTrees_0005",
+        "point": [
+          -3.97459,
+          1.99647,
+          -5.67729
+        ],
+        "dist": 0,
+        "face": 190,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0006",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+        "point": [
+          4.69084,
+          0.124,
+          -3.92463
+        ],
+        "dist": 0,
+        "face": 3497,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+        "point": [
+          4.69084,
+          0.124,
+          -3.92463
+        ],
+        "dist": 0,
+        "face": 3497,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0010",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_WasteBins_0010_1/W26S_WasteBins_0010",
+        "point": [
+          -5.1795,
+          0.57019,
+          -8.04003
+        ],
+        "dist": 0,
+        "face": 199,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_WasteBins_0010_1/W26S_WasteBins_0010",
+        "point": [
+          -5.1795,
+          0.57019,
+          -8.04003
+        ],
+        "dist": 0,
+        "face": 199,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0011",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_WallLeafPile_0011",
+        "point": [
+          -5.39509,
+          0.13615,
+          -3.44876
+        ],
+        "dist": 0,
+        "face": 192,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_WallLeafPile_0011",
+        "point": [
+          -5.39509,
+          0.13615,
+          -3.44876
+        ],
+        "dist": 0,
+        "face": 192,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0012",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_PoleCables_0012_2/W26S_PoleCables_0012",
+        "point": [
+          -3.8243,
+          1.99634,
+          6.80009
+        ],
+        "dist": 0,
+        "face": 0,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PoleCables_0012_2/W26S_PoleCables_0012",
+        "point": [
+          -3.8243,
+          1.99634,
+          6.80009
+        ],
+        "dist": 0,
+        "face": 0,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0014",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_Crosswalk_0014",
+        "point": [
+          0.4,
+          0.005,
+          -8.06
+        ],
+        "dist": 0,
+        "face": 41,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Crosswalk_0014",
+        "point": [
+          0.4,
+          0.005,
+          -8.06
+        ],
+        "dist": 0,
+        "face": 41,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0051",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_SignPoleBase_0051_2/W26S_SignPoleBase_0051",
+        "point": [
+          -3.93838,
+          0.272,
+          -10.64012
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_SignPoleBase_0051_2/W26S_SignPoleBase_0051",
+        "point": [
+          -3.93838,
+          0.272,
+          -10.64012
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0052",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_TreeGrate_0052",
+        "point": [
+          -3.81651,
+          0.13502,
+          -5.64884
+        ],
+        "dist": 0.00001,
+        "face": 180,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_TreeGrate_0052",
+        "point": [
+          -3.81651,
+          0.13502,
+          -5.64884
+        ],
+        "dist": 0.00001,
+        "face": 180,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0055",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+        "point": [
+          5.26139,
+          3.02222,
+          7.16867
+        ],
+        "dist": 0,
+        "face": 132,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+        "point": [
+          5.26139,
+          3.02222,
+          7.16867
+        ],
+        "dist": 0,
+        "face": 132,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0057",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_SharedCycles_0057_2/W26S_SharedCycles_0057",
+        "point": [
+          5.28583,
+          0.85602,
+          -1.38821
+        ],
+        "dist": 0,
+        "face": 364,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_SharedCycles_0057_2/W26S_SharedCycles_0057",
+        "point": [
+          5.28583,
+          0.85602,
+          -1.38821
+        ],
+        "dist": 0,
+        "face": 364,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0058",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_ConstructionFence_0058_1/W26S_ConstructionFence_0058",
+        "point": [
+          -5.481,
+          1.11953,
+          8.97009
+        ],
+        "dist": 0,
+        "face": 167,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_ConstructionFence_0058_1/W26S_ConstructionFence_0058",
+        "point": [
+          -5.481,
+          1.11953,
+          8.97009
+        ],
+        "dist": 0,
+        "face": 167,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0060",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_ConvexMirror_0060_2/W26S_ConvexMirror_0060",
+        "point": [
+          5.10333,
+          2.14,
+          -7.08005
+        ],
+        "dist": 0,
+        "face": 348,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_ConvexMirror_0060_2/W26S_ConvexMirror_0060",
+        "point": [
+          5.10333,
+          2.14,
+          -7.08005
+        ],
+        "dist": 0,
+        "face": 348,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0156",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "point": [
+          -5.94,
+          0.182,
+          2.09
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "point": [
+          -5.94,
+          0.182,
+          2.09
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0158",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_AbandonedCycle_0158_3/W26S_AbandonedCycle_0158",
+        "point": [
+          -5.32568,
+          0.72378,
+          4.21435
+        ],
+        "dist": 0.00001,
+        "face": 147,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_AbandonedCycle_0158_3/W26S_AbandonedCycle_0158",
+        "point": [
+          -5.32568,
+          0.72378,
+          4.21435
+        ],
+        "dist": 0.00001,
+        "face": 147,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0160",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_UtilityCover_0160",
+        "point": [
+          3.98972,
+          0.14736,
+          5.04
+        ],
+        "dist": 0.00001,
+        "face": 80,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_UtilityCover_0160",
+        "point": [
+          3.98972,
+          0.14736,
+          5.04
+        ],
+        "dist": 0.00001,
+        "face": 80,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0161",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+        "point": [
+          -2.57,
+          0.004,
+          1.13
+        ],
+        "dist": 0,
+        "face": 7,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+        "point": [
+          -2.57,
+          0.004,
+          1.13
+        ],
+        "dist": 0,
+        "face": 7,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0164",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "point": [
+          3.49184,
+          0.06771,
+          -8.80039
+        ],
+        "dist": 0,
+        "face": 5,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "point": [
+          3.49184,
+          0.06771,
+          -8.80039
+        ],
+        "dist": 0,
+        "face": 5,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0201",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_PoleTransformer_0201_2/W26S_PoleTransformer_0201",
+        "point": [
+          -3.387,
+          5.34988,
+          6.79976
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_PoleTransformer_0201_2/W26S_PoleTransformer_0201",
+        "point": [
+          -3.387,
+          5.34988,
+          6.79976
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0202",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_GrassPavers_0202_1/W26S_GrassPavers_0202",
+        "point": [
+          3.87299,
+          0.117,
+          9.71064
+        ],
+        "dist": 0,
+        "face": 211,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_GrassPavers_0202_1/W26S_GrassPavers_0202",
+        "point": [
+          3.87299,
+          0.117,
+          9.71064
+        ],
+        "dist": 0,
+        "face": 211,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0204",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.19937,
+          1.99984,
+          0.885
+        ],
+        "dist": 0,
+        "face": 8,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.19937,
+          1.99984,
+          0.885
+        ],
+        "dist": 0,
+        "face": 8,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0206",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_OldWallTraces_0206",
+        "point": [
+          -5.796,
+          1.50247,
+          -1.77
+        ],
+        "dist": 0,
+        "face": 63,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_OldWallTraces_0206",
+        "point": [
+          -5.796,
+          1.50247,
+          -1.77
+        ],
+        "dist": 0,
+        "face": 63,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0207",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_StoreStep_0207",
+        "point": [
+          5.18,
+          0.235,
+          -5.73
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_StoreStep_0207",
+        "point": [
+          5.18,
+          0.235,
+          -5.73
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0210",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_DrainGrate_0210_1/W26S_DrainGrate_0210",
+        "point": [
+          -5.53827,
+          0.12949,
+          -0.04293
+        ],
+        "dist": 0.00001,
+        "face": 51,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_DrainGrate_0210_1/W26S_DrainGrate_0210",
+        "point": [
+          -5.53827,
+          0.12949,
+          -0.04293
+        ],
+        "dist": 0.00001,
+        "face": 51,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0211",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_UtilityMarker_0211_1/W26S_UtilityMarker_0211",
+        "point": [
+          5.388,
+          0.30963,
+          5.111
+        ],
+        "dist": 0,
+        "face": 6,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_UtilityMarker_0211_1/W26S_UtilityMarker_0211",
+        "point": [
+          5.388,
+          0.30963,
+          5.111
+        ],
+        "dist": 0,
+        "face": 6,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0215",
+      "phase": "clear-day",
+      "old": {
+        "node": "W26S_WallVine_0215_3/W26S_WallVine_0215",
+        "point": [
+          5.53917,
+          1.64629,
+          10.7619
+        ],
+        "dist": 0.00001,
+        "face": 475,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_WallVine_0215_3/W26S_WallVine_0215",
+        "point": [
+          5.53917,
+          1.64629,
+          10.7619
+        ],
+        "dist": 0.00001,
+        "face": 475,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0001",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0,
+          -2.8
+        ],
+        "dist": 0,
+        "face": 3,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0,
+          -2.8
+        ],
+        "dist": 0,
+        "face": 3,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0002",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0003",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_Manhole_0003_1/W26S_Manhole_0003",
+        "point": [
+          -0.83109,
+          0.026,
+          -2.10122
+        ],
+        "dist": 0,
+        "face": 219,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_Manhole_0003_1/W26S_Manhole_0003",
+        "point": [
+          -0.83109,
+          0.026,
+          -2.10122
+        ],
+        "dist": 0,
+        "face": 219,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0005",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_PlaneTrees_0005_1/W26S_PlaneTrees_0005",
+        "point": [
+          -3.97459,
+          1.99647,
+          -5.67729
+        ],
+        "dist": 0,
+        "face": 190,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PlaneTrees_0005_1/W26S_PlaneTrees_0005",
+        "point": [
+          -3.97459,
+          1.99647,
+          -5.67729
+        ],
+        "dist": 0,
+        "face": 190,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0006",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+        "point": [
+          4.69084,
+          0.124,
+          -3.92463
+        ],
+        "dist": 0,
+        "face": 3497,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+        "point": [
+          4.69084,
+          0.124,
+          -3.92463
+        ],
+        "dist": 0,
+        "face": 3497,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0010",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_WasteBins_0010_1/W26S_WasteBins_0010",
+        "point": [
+          -5.1795,
+          0.57019,
+          -8.04003
+        ],
+        "dist": 0,
+        "face": 199,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_WasteBins_0010_1/W26S_WasteBins_0010",
+        "point": [
+          -5.1795,
+          0.57019,
+          -8.04003
+        ],
+        "dist": 0,
+        "face": 199,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0011",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_WallLeafPile_0011",
+        "point": [
+          -5.39509,
+          0.13615,
+          -3.44876
+        ],
+        "dist": 0,
+        "face": 192,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_WallLeafPile_0011",
+        "point": [
+          -5.39509,
+          0.13615,
+          -3.44876
+        ],
+        "dist": 0,
+        "face": 192,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0012",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_PoleCables_0012_2/W26S_PoleCables_0012",
+        "point": [
+          -3.8243,
+          1.99634,
+          6.80009
+        ],
+        "dist": 0,
+        "face": 0,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PoleCables_0012_2/W26S_PoleCables_0012",
+        "point": [
+          -3.8243,
+          1.99634,
+          6.80009
+        ],
+        "dist": 0,
+        "face": 0,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0014",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_Crosswalk_0014",
+        "point": [
+          0.4,
+          0.005,
+          -8.06
+        ],
+        "dist": 0,
+        "face": 41,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Crosswalk_0014",
+        "point": [
+          0.4,
+          0.005,
+          -8.06
+        ],
+        "dist": 0,
+        "face": 41,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0051",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_SignPoleBase_0051_2/W26S_SignPoleBase_0051",
+        "point": [
+          -3.93838,
+          0.272,
+          -10.64012
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_SignPoleBase_0051_2/W26S_SignPoleBase_0051",
+        "point": [
+          -3.93838,
+          0.272,
+          -10.64012
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0052",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_TreeGrate_0052",
+        "point": [
+          -3.81651,
+          0.13502,
+          -5.64884
+        ],
+        "dist": 0.00001,
+        "face": 180,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_TreeGrate_0052",
+        "point": [
+          -3.81651,
+          0.13502,
+          -5.64884
+        ],
+        "dist": 0.00001,
+        "face": 180,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0055",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+        "point": [
+          5.26139,
+          3.02222,
+          7.16867
+        ],
+        "dist": 0,
+        "face": 132,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+        "point": [
+          5.26139,
+          3.02222,
+          7.16867
+        ],
+        "dist": 0,
+        "face": 132,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0057",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_SharedCycles_0057_2/W26S_SharedCycles_0057",
+        "point": [
+          5.28583,
+          0.85602,
+          -1.38821
+        ],
+        "dist": 0,
+        "face": 364,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_SharedCycles_0057_2/W26S_SharedCycles_0057",
+        "point": [
+          5.28583,
+          0.85602,
+          -1.38821
+        ],
+        "dist": 0,
+        "face": 364,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0058",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_ConstructionFence_0058_1/W26S_ConstructionFence_0058",
+        "point": [
+          -5.481,
+          1.11953,
+          8.97009
+        ],
+        "dist": 0,
+        "face": 167,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_ConstructionFence_0058_1/W26S_ConstructionFence_0058",
+        "point": [
+          -5.481,
+          1.11953,
+          8.97009
+        ],
+        "dist": 0,
+        "face": 167,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0060",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_ConvexMirror_0060_2/W26S_ConvexMirror_0060",
+        "point": [
+          5.10333,
+          2.14,
+          -7.08005
+        ],
+        "dist": 0,
+        "face": 348,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_ConvexMirror_0060_2/W26S_ConvexMirror_0060",
+        "point": [
+          5.10333,
+          2.14,
+          -7.08005
+        ],
+        "dist": 0,
+        "face": 348,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0156",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "point": [
+          -5.94,
+          0.182,
+          2.09
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "point": [
+          -5.94,
+          0.182,
+          2.09
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0158",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_AbandonedCycle_0158_3/W26S_AbandonedCycle_0158",
+        "point": [
+          -5.32568,
+          0.72378,
+          4.21435
+        ],
+        "dist": 0.00001,
+        "face": 147,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_AbandonedCycle_0158_3/W26S_AbandonedCycle_0158",
+        "point": [
+          -5.32568,
+          0.72378,
+          4.21435
+        ],
+        "dist": 0.00001,
+        "face": 147,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0160",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_UtilityCover_0160",
+        "point": [
+          3.98972,
+          0.14736,
+          5.04
+        ],
+        "dist": 0.00001,
+        "face": 80,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_UtilityCover_0160",
+        "point": [
+          3.98972,
+          0.14736,
+          5.04
+        ],
+        "dist": 0.00001,
+        "face": 80,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0161",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_PuddleWet_0161",
+        "point": [
+          -2.56898,
+          0.0095,
+          1.12665
+        ],
+        "dist": 0.00652,
+        "face": 11,
+        "mat": "W26S_Tide"
+      },
+      "combined": {
+        "node": "W26S_PuddleWet_0161",
+        "point": [
+          -2.56898,
+          0.0095,
+          1.12665
+        ],
+        "dist": 0.00652,
+        "face": 11,
+        "mat": "W26S_Tide"
+      }
+    },
+    {
+      "id": "wg2a-0164",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "point": [
+          3.49184,
+          0.06771,
+          -8.80039
+        ],
+        "dist": 0,
+        "face": 5,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "point": [
+          3.49184,
+          0.06771,
+          -8.80039
+        ],
+        "dist": 0,
+        "face": 5,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0201",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_PoleTransformer_0201_2/W26S_PoleTransformer_0201",
+        "point": [
+          -3.387,
+          5.34988,
+          6.79976
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_PoleTransformer_0201_2/W26S_PoleTransformer_0201",
+        "point": [
+          -3.387,
+          5.34988,
+          6.79976
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0202",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_GrassPavers_0202_1/W26S_GrassPavers_0202",
+        "point": [
+          3.87299,
+          0.117,
+          9.71064
+        ],
+        "dist": 0,
+        "face": 211,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_GrassPavers_0202_1/W26S_GrassPavers_0202",
+        "point": [
+          3.87299,
+          0.117,
+          9.71064
+        ],
+        "dist": 0,
+        "face": 211,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0204",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.19937,
+          1.99984,
+          0.885
+        ],
+        "dist": 0,
+        "face": 8,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.19937,
+          1.99984,
+          0.885
+        ],
+        "dist": 0,
+        "face": 8,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0206",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_OldWallTraces_0206",
+        "point": [
+          -5.796,
+          1.50247,
+          -1.77
+        ],
+        "dist": 0,
+        "face": 63,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_OldWallTraces_0206",
+        "point": [
+          -5.796,
+          1.50247,
+          -1.77
+        ],
+        "dist": 0,
+        "face": 63,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0207",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_StoreStep_0207",
+        "point": [
+          5.18,
+          0.235,
+          -5.73
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_StoreStep_0207",
+        "point": [
+          5.18,
+          0.235,
+          -5.73
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0210",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_DrainGrate_0210_1/W26S_DrainGrate_0210",
+        "point": [
+          -5.53827,
+          0.12949,
+          -0.04293
+        ],
+        "dist": 0.00001,
+        "face": 51,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_DrainGrate_0210_1/W26S_DrainGrate_0210",
+        "point": [
+          -5.53827,
+          0.12949,
+          -0.04293
+        ],
+        "dist": 0.00001,
+        "face": 51,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0211",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_UtilityMarker_0211_1/W26S_UtilityMarker_0211",
+        "point": [
+          5.388,
+          0.30963,
+          5.111
+        ],
+        "dist": 0,
+        "face": 6,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_UtilityMarker_0211_1/W26S_UtilityMarker_0211",
+        "point": [
+          5.388,
+          0.30963,
+          5.111
+        ],
+        "dist": 0,
+        "face": 6,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0215",
+      "phase": "rain-day",
+      "old": {
+        "node": "W26S_WallVine_0215_3/W26S_WallVine_0215",
+        "point": [
+          5.53917,
+          1.64629,
+          10.7619
+        ],
+        "dist": 0.00001,
+        "face": 475,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_WallVine_0215_3/W26S_WallVine_0215",
+        "point": [
+          5.53917,
+          1.64629,
+          10.7619
+        ],
+        "dist": 0.00001,
+        "face": 475,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0001",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0,
+          -2.8
+        ],
+        "dist": 0,
+        "face": 3,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0,
+          -2.8
+        ],
+        "dist": 0,
+        "face": 3,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0002",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0003",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_Manhole_0003_1/W26S_Manhole_0003",
+        "point": [
+          -0.83109,
+          0.026,
+          -2.10122
+        ],
+        "dist": 0,
+        "face": 219,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_Manhole_0003_1/W26S_Manhole_0003",
+        "point": [
+          -0.83109,
+          0.026,
+          -2.10122
+        ],
+        "dist": 0,
+        "face": 219,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0005",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_PlaneTrees_0005_1/W26S_PlaneTrees_0005",
+        "point": [
+          -3.97459,
+          1.99647,
+          -5.67729
+        ],
+        "dist": 0,
+        "face": 190,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PlaneTrees_0005_1/W26S_PlaneTrees_0005",
+        "point": [
+          -3.97459,
+          1.99647,
+          -5.67729
+        ],
+        "dist": 0,
+        "face": 190,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0006",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+        "point": [
+          4.69084,
+          0.124,
+          -3.92463
+        ],
+        "dist": 0,
+        "face": 3497,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+        "point": [
+          4.69084,
+          0.124,
+          -3.92463
+        ],
+        "dist": 0,
+        "face": 3497,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0010",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_WasteBins_0010_1/W26S_WasteBins_0010",
+        "point": [
+          -5.1795,
+          0.57019,
+          -8.04003
+        ],
+        "dist": 0,
+        "face": 199,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_WasteBins_0010_1/W26S_WasteBins_0010",
+        "point": [
+          -5.1795,
+          0.57019,
+          -8.04003
+        ],
+        "dist": 0,
+        "face": 199,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0011",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_WallLeafPile_0011",
+        "point": [
+          -5.39509,
+          0.13615,
+          -3.44876
+        ],
+        "dist": 0,
+        "face": 192,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_WallLeafPile_0011",
+        "point": [
+          -5.39509,
+          0.13615,
+          -3.44876
+        ],
+        "dist": 0,
+        "face": 192,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0012",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_PoleCables_0012_2/W26S_PoleCables_0012",
+        "point": [
+          -3.8243,
+          1.99634,
+          6.80009
+        ],
+        "dist": 0,
+        "face": 0,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PoleCables_0012_2/W26S_PoleCables_0012",
+        "point": [
+          -3.8243,
+          1.99634,
+          6.80009
+        ],
+        "dist": 0,
+        "face": 0,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0014",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_Crosswalk_0014",
+        "point": [
+          0.4,
+          0.005,
+          -8.06
+        ],
+        "dist": 0,
+        "face": 41,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Crosswalk_0014",
+        "point": [
+          0.4,
+          0.005,
+          -8.06
+        ],
+        "dist": 0,
+        "face": 41,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0051",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_SignPoleBase_0051_2/W26S_SignPoleBase_0051",
+        "point": [
+          -3.93838,
+          0.272,
+          -10.64012
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_SignPoleBase_0051_2/W26S_SignPoleBase_0051",
+        "point": [
+          -3.93838,
+          0.272,
+          -10.64012
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0052",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_TreeGrate_0052",
+        "point": [
+          -3.81651,
+          0.13502,
+          -5.64884
+        ],
+        "dist": 0.00001,
+        "face": 180,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_TreeGrate_0052",
+        "point": [
+          -3.81651,
+          0.13502,
+          -5.64884
+        ],
+        "dist": 0.00001,
+        "face": 180,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0055",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+        "point": [
+          5.26139,
+          3.02222,
+          7.16867
+        ],
+        "dist": 0,
+        "face": 132,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+        "point": [
+          5.26139,
+          3.02222,
+          7.16867
+        ],
+        "dist": 0,
+        "face": 132,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0057",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_SharedCycles_0057_2/W26S_SharedCycles_0057",
+        "point": [
+          5.28583,
+          0.85602,
+          -1.38821
+        ],
+        "dist": 0,
+        "face": 364,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_SharedCycles_0057_2/W26S_SharedCycles_0057",
+        "point": [
+          5.28583,
+          0.85602,
+          -1.38821
+        ],
+        "dist": 0,
+        "face": 364,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0058",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_ConstructionFence_0058_1/W26S_ConstructionFence_0058",
+        "point": [
+          -5.481,
+          1.11953,
+          8.97009
+        ],
+        "dist": 0,
+        "face": 167,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_ConstructionFence_0058_1/W26S_ConstructionFence_0058",
+        "point": [
+          -5.481,
+          1.11953,
+          8.97009
+        ],
+        "dist": 0,
+        "face": 167,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0060",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_ConvexMirror_0060_2/W26S_ConvexMirror_0060",
+        "point": [
+          5.10333,
+          2.14,
+          -7.08005
+        ],
+        "dist": 0,
+        "face": 348,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_ConvexMirror_0060_2/W26S_ConvexMirror_0060",
+        "point": [
+          5.10333,
+          2.14,
+          -7.08005
+        ],
+        "dist": 0,
+        "face": 348,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0156",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "point": [
+          -5.94,
+          0.182,
+          2.09
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "point": [
+          -5.94,
+          0.182,
+          2.09
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0158",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_AbandonedCycle_0158_3/W26S_AbandonedCycle_0158",
+        "point": [
+          -5.32568,
+          0.72378,
+          4.21435
+        ],
+        "dist": 0.00001,
+        "face": 147,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_AbandonedCycle_0158_3/W26S_AbandonedCycle_0158",
+        "point": [
+          -5.32568,
+          0.72378,
+          4.21435
+        ],
+        "dist": 0.00001,
+        "face": 147,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0160",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_UtilityCover_0160",
+        "point": [
+          3.98972,
+          0.14736,
+          5.04
+        ],
+        "dist": 0.00001,
+        "face": 80,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_UtilityCover_0160",
+        "point": [
+          3.98972,
+          0.14736,
+          5.04
+        ],
+        "dist": 0.00001,
+        "face": 80,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0161",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_RainRipple_0161",
+        "point": [
+          -2.56756,
+          0.01718,
+          1.12198
+        ],
+        "dist": 0.01562,
+        "face": 87,
+        "mat": "W26S_Tide"
+      },
+      "combined": {
+        "node": "W26S_RainRipple_0161",
+        "point": [
+          -2.56756,
+          0.01718,
+          1.12198
+        ],
+        "dist": 0.01562,
+        "face": 87,
+        "mat": "W26S_Tide"
+      }
+    },
+    {
+      "id": "wg2a-0164",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "point": [
+          3.49184,
+          0.06771,
+          -8.80039
+        ],
+        "dist": 0,
+        "face": 5,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "point": [
+          3.49184,
+          0.06771,
+          -8.80039
+        ],
+        "dist": 0,
+        "face": 5,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0201",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_PoleTransformer_0201_2/W26S_PoleTransformer_0201",
+        "point": [
+          -3.387,
+          5.34988,
+          6.79976
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_PoleTransformer_0201_2/W26S_PoleTransformer_0201",
+        "point": [
+          -3.387,
+          5.34988,
+          6.79976
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0202",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_GrassPavers_0202_1/W26S_GrassPavers_0202",
+        "point": [
+          3.87299,
+          0.117,
+          9.71064
+        ],
+        "dist": 0,
+        "face": 211,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_GrassPavers_0202_1/W26S_GrassPavers_0202",
+        "point": [
+          3.87299,
+          0.117,
+          9.71064
+        ],
+        "dist": 0,
+        "face": 211,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0204",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.19937,
+          1.99984,
+          0.885
+        ],
+        "dist": 0,
+        "face": 8,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.19937,
+          1.99984,
+          0.885
+        ],
+        "dist": 0,
+        "face": 8,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0206",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_OldWallTraces_0206",
+        "point": [
+          -5.796,
+          1.50247,
+          -1.77
+        ],
+        "dist": 0,
+        "face": 63,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_OldWallTraces_0206",
+        "point": [
+          -5.796,
+          1.50247,
+          -1.77
+        ],
+        "dist": 0,
+        "face": 63,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0207",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_StoreStep_0207",
+        "point": [
+          5.18,
+          0.235,
+          -5.73
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_StoreStep_0207",
+        "point": [
+          5.18,
+          0.235,
+          -5.73
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0210",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_DrainGrate_0210_1/W26S_DrainGrate_0210",
+        "point": [
+          -5.53827,
+          0.12949,
+          -0.04293
+        ],
+        "dist": 0.00001,
+        "face": 51,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_DrainGrate_0210_1/W26S_DrainGrate_0210",
+        "point": [
+          -5.53827,
+          0.12949,
+          -0.04293
+        ],
+        "dist": 0.00001,
+        "face": 51,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0211",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_UtilityMarker_0211_1/W26S_UtilityMarker_0211",
+        "point": [
+          5.388,
+          0.30963,
+          5.111
+        ],
+        "dist": 0,
+        "face": 6,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_UtilityMarker_0211_1/W26S_UtilityMarker_0211",
+        "point": [
+          5.388,
+          0.30963,
+          5.111
+        ],
+        "dist": 0,
+        "face": 6,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0215",
+      "phase": "rain-night",
+      "old": {
+        "node": "W26S_WallVine_0215_3/W26S_WallVine_0215",
+        "point": [
+          5.53917,
+          1.64629,
+          10.7619
+        ],
+        "dist": 0.00001,
+        "face": 475,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_WallVine_0215_3/W26S_WallVine_0215",
+        "point": [
+          5.53917,
+          1.64629,
+          10.7619
+        ],
+        "dist": 0.00001,
+        "face": 475,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0001",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0,
+          -2.8
+        ],
+        "dist": 0,
+        "face": 3,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0,
+          -2.8
+        ],
+        "dist": 0,
+        "face": 3,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0002",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0003",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_Manhole_0003_1/W26S_Manhole_0003",
+        "point": [
+          -0.83109,
+          0.026,
+          -2.10122
+        ],
+        "dist": 0,
+        "face": 219,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_Manhole_0003_1/W26S_Manhole_0003",
+        "point": [
+          -0.83109,
+          0.026,
+          -2.10122
+        ],
+        "dist": 0,
+        "face": 219,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0005",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_PlaneTrees_0005_1/W26S_PlaneTrees_0005",
+        "point": [
+          -3.97459,
+          1.99647,
+          -5.67729
+        ],
+        "dist": 0,
+        "face": 190,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PlaneTrees_0005_1/W26S_PlaneTrees_0005",
+        "point": [
+          -3.97459,
+          1.99647,
+          -5.67729
+        ],
+        "dist": 0,
+        "face": 190,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0006",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+        "point": [
+          4.69084,
+          0.124,
+          -3.92463
+        ],
+        "dist": 0,
+        "face": 3497,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+        "point": [
+          4.69084,
+          0.124,
+          -3.92463
+        ],
+        "dist": 0,
+        "face": 3497,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0010",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_WasteBins_0010_1/W26S_WasteBins_0010",
+        "point": [
+          -5.1795,
+          0.57019,
+          -8.04003
+        ],
+        "dist": 0,
+        "face": 199,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_WasteBins_0010_1/W26S_WasteBins_0010",
+        "point": [
+          -5.1795,
+          0.57019,
+          -8.04003
+        ],
+        "dist": 0,
+        "face": 199,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0011",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_WallLeafPile_0011",
+        "point": [
+          -5.39509,
+          0.13615,
+          -3.44876
+        ],
+        "dist": 0,
+        "face": 192,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_WallLeafPile_0011",
+        "point": [
+          -5.39509,
+          0.13615,
+          -3.44876
+        ],
+        "dist": 0,
+        "face": 192,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0012",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_PoleCables_0012_2/W26S_PoleCables_0012",
+        "point": [
+          -3.8243,
+          1.99634,
+          6.80009
+        ],
+        "dist": 0,
+        "face": 0,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PoleCables_0012_2/W26S_PoleCables_0012",
+        "point": [
+          -3.8243,
+          1.99634,
+          6.80009
+        ],
+        "dist": 0,
+        "face": 0,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0014",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_Crosswalk_0014",
+        "point": [
+          0.4,
+          0.005,
+          -8.06
+        ],
+        "dist": 0,
+        "face": 41,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Crosswalk_0014",
+        "point": [
+          0.4,
+          0.005,
+          -8.06
+        ],
+        "dist": 0,
+        "face": 41,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0051",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_SignPoleBase_0051_2/W26S_SignPoleBase_0051",
+        "point": [
+          -3.93838,
+          0.272,
+          -10.64012
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_SignPoleBase_0051_2/W26S_SignPoleBase_0051",
+        "point": [
+          -3.93838,
+          0.272,
+          -10.64012
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0052",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_TreeGrate_0052",
+        "point": [
+          -3.81651,
+          0.13502,
+          -5.64884
+        ],
+        "dist": 0.00001,
+        "face": 180,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_TreeGrate_0052",
+        "point": [
+          -3.81651,
+          0.13502,
+          -5.64884
+        ],
+        "dist": 0.00001,
+        "face": 180,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0055",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+        "point": [
+          5.26139,
+          3.02222,
+          7.16867
+        ],
+        "dist": 0,
+        "face": 132,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+        "point": [
+          5.26139,
+          3.02222,
+          7.16867
+        ],
+        "dist": 0,
+        "face": 132,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0057",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_SharedCycles_0057_2/W26S_SharedCycles_0057",
+        "point": [
+          5.28583,
+          0.85602,
+          -1.38821
+        ],
+        "dist": 0,
+        "face": 364,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_SharedCycles_0057_2/W26S_SharedCycles_0057",
+        "point": [
+          5.28583,
+          0.85602,
+          -1.38821
+        ],
+        "dist": 0,
+        "face": 364,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0058",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_ConstructionFence_0058_1/W26S_ConstructionFence_0058",
+        "point": [
+          -5.481,
+          1.11953,
+          8.97009
+        ],
+        "dist": 0,
+        "face": 167,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_ConstructionFence_0058_1/W26S_ConstructionFence_0058",
+        "point": [
+          -5.481,
+          1.11953,
+          8.97009
+        ],
+        "dist": 0,
+        "face": 167,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0060",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_ConvexMirror_0060_2/W26S_ConvexMirror_0060",
+        "point": [
+          5.10333,
+          2.14,
+          -7.08005
+        ],
+        "dist": 0,
+        "face": 348,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_ConvexMirror_0060_2/W26S_ConvexMirror_0060",
+        "point": [
+          5.10333,
+          2.14,
+          -7.08005
+        ],
+        "dist": 0,
+        "face": 348,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0156",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "point": [
+          -5.94,
+          0.182,
+          2.09
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "point": [
+          -5.94,
+          0.182,
+          2.09
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0158",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_AbandonedCycle_0158_3/W26S_AbandonedCycle_0158",
+        "point": [
+          -5.32568,
+          0.72378,
+          4.21435
+        ],
+        "dist": 0.00001,
+        "face": 147,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_AbandonedCycle_0158_3/W26S_AbandonedCycle_0158",
+        "point": [
+          -5.32568,
+          0.72378,
+          4.21435
+        ],
+        "dist": 0.00001,
+        "face": 147,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0160",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_UtilityCover_0160",
+        "point": [
+          3.98972,
+          0.14736,
+          5.04
+        ],
+        "dist": 0.00001,
+        "face": 80,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_UtilityCover_0160",
+        "point": [
+          3.98972,
+          0.14736,
+          5.04
+        ],
+        "dist": 0.00001,
+        "face": 80,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0161",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+        "point": [
+          -2.57,
+          0.004,
+          1.13
+        ],
+        "dist": 0,
+        "face": 7,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+        "point": [
+          -2.57,
+          0.004,
+          1.13
+        ],
+        "dist": 0,
+        "face": 7,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0164",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "point": [
+          3.49184,
+          0.06771,
+          -8.80039
+        ],
+        "dist": 0,
+        "face": 5,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "point": [
+          3.49184,
+          0.06771,
+          -8.80039
+        ],
+        "dist": 0,
+        "face": 5,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0201",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_PoleTransformer_0201_2/W26S_PoleTransformer_0201",
+        "point": [
+          -3.387,
+          5.34988,
+          6.79976
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_PoleTransformer_0201_2/W26S_PoleTransformer_0201",
+        "point": [
+          -3.387,
+          5.34988,
+          6.79976
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0202",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_GrassPavers_0202_1/W26S_GrassPavers_0202",
+        "point": [
+          3.87299,
+          0.117,
+          9.71064
+        ],
+        "dist": 0,
+        "face": 211,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_GrassPavers_0202_1/W26S_GrassPavers_0202",
+        "point": [
+          3.87299,
+          0.117,
+          9.71064
+        ],
+        "dist": 0,
+        "face": 211,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0204",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.19937,
+          1.99984,
+          0.885
+        ],
+        "dist": 0,
+        "face": 8,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.19937,
+          1.99984,
+          0.885
+        ],
+        "dist": 0,
+        "face": 8,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0206",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_OldWallTraces_0206",
+        "point": [
+          -5.796,
+          1.50247,
+          -1.77
+        ],
+        "dist": 0,
+        "face": 63,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_OldWallTraces_0206",
+        "point": [
+          -5.796,
+          1.50247,
+          -1.77
+        ],
+        "dist": 0,
+        "face": 63,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0207",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_StoreStep_0207",
+        "point": [
+          5.18,
+          0.235,
+          -5.73
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      "combined": {
+        "node": "W26S_StoreStep_0207",
+        "point": [
+          5.18,
+          0.235,
+          -5.73
+        ],
+        "dist": 0,
+        "face": 10,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0210",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_DrainGrate_0210_1/W26S_DrainGrate_0210",
+        "point": [
+          -5.53827,
+          0.12949,
+          -0.04293
+        ],
+        "dist": 0.00001,
+        "face": 51,
+        "mat": "W26S_Patinated_steel"
+      },
+      "combined": {
+        "node": "W26S_DrainGrate_0210_1/W26S_DrainGrate_0210",
+        "point": [
+          -5.53827,
+          0.12949,
+          -0.04293
+        ],
+        "dist": 0.00001,
+        "face": 51,
+        "mat": "W26S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0211",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_UtilityMarker_0211_1/W26S_UtilityMarker_0211",
+        "point": [
+          5.388,
+          0.30963,
+          5.111
+        ],
+        "dist": 0,
+        "face": 6,
+        "mat": "W26S_Chipped_enamel"
+      },
+      "combined": {
+        "node": "W26S_UtilityMarker_0211_1/W26S_UtilityMarker_0211",
+        "point": [
+          5.388,
+          0.30963,
+          5.111
+        ],
+        "dist": 0,
+        "face": 6,
+        "mat": "W26S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0215",
+      "phase": "after-rain-dry",
+      "old": {
+        "node": "W26S_WallVine_0215_3/W26S_WallVine_0215",
+        "point": [
+          5.53917,
+          1.64629,
+          10.7619
+        ],
+        "dist": 0.00001,
+        "face": 475,
+        "mat": "W26S_Uncoated_surfaces"
+      },
+      "combined": {
+        "node": "W26S_WallVine_0215_3/W26S_WallVine_0215",
+        "point": [
+          5.53917,
+          1.64629,
+          10.7619
+        ],
+        "dist": 0.00001,
+        "face": 475,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    }
+  ],
+  "newRayRows": [
+    {
+      "id": "wg2a-0109",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_EntryLineBox_0109_1/W28S_EntryLineBox_0109/W28S_DetailRoot",
+        "point": [
+          -6.70739,
+          1.62225,
+          1.15076
+        ],
+        "dist": 0.00001,
+        "face": 74,
+        "mat": "W28S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0154",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_ACDripDetail_0154_2/W28S_ACDripDetail_0154/W28S_DetailRoot",
+        "point": [
+          5.63401,
+          0.2414,
+          7.65344
+        ],
+        "dist": 0,
+        "face": 28,
+        "mat": "W28S_Tide"
+      }
+    },
+    {
+      "id": "wg2a-0155",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_RepairSlab_0155/W28S_DetailRoot",
+        "point": [
+          -4.86,
+          0.13,
+          -9.45
+        ],
+        "dist": 0,
+        "face": 9,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0254",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_AlleyGutterCovers_0254_2/W28S_AlleyGutterCovers_0254/W28S_DetailRoot",
+        "point": [
+          -7.55022,
+          0.13828,
+          0.99519
+        ],
+        "dist": 0.00001,
+        "face": 435,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0259",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_AlleyRearStep_0259/W28S_DetailRoot",
+        "point": [
+          -9.98805,
+          0.236,
+          2.10969
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0261",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_PoleGuyAnchor_0261_2/W28S_PoleGuyAnchor_0261/W28S_DetailRoot",
+        "point": [
+          -5.42416,
+          0.28573,
+          -12.61338
+        ],
+        "dist": 0,
+        "face": 33,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0304",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_AlleyMoss_0304/W28S_DetailRoot",
+        "point": [
+          -8.04043,
+          0.1235,
+          1.28283
+        ],
+        "dist": 0,
+        "face": 60,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0305",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_ACProtection_0305/W28S_DetailRoot",
+        "point": [
+          5.15343,
+          5.2345,
+          6.83129
+        ],
+        "dist": 0,
+        "face": 226,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0310",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_AlleyManhole_0310/W28S_DetailRoot",
+        "point": [
+          -7.53,
+          0.134,
+          2.72
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0353",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_AlleyClingingVine_0353/W28S_DetailRoot",
+        "point": [
+          -9.40086,
+          1.82061,
+          3.27571
+        ],
+        "dist": 0,
+        "face": 585,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0354",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_RainpipeClamps_0354_2/W28S_RainpipeClamps_0354/W28S_DetailRoot",
+        "point": [
+          -5.64025,
+          1.88381,
+          -0.3688
+        ],
+        "dist": 0,
+        "face": 112,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0359",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_AlleyDoorCurtain_0359_2/W28S_AlleyDoorCurtain_0359/W28S_DetailRoot",
+        "point": [
+          -10.20938,
+          1.29906,
+          1.80207
+        ],
+        "dist": 0,
+        "face": 135,
+        "mat": "W28S_Sailcloth"
+      }
+    },
+    {
+      "id": "wg2a-0404",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_RainpipeElbow_0404_2/W28S_RainpipeElbow_0404/W28S_DetailRoot",
+        "point": [
+          -5.448,
+          0.18561,
+          -0.38048
+        ],
+        "dist": 0,
+        "face": 103,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0502",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_InterceptDrain_0502_2/W28S_InterceptDrain_0502/W28S_DetailRoot",
+        "point": [
+          -9.78957,
+          0.15342,
+          1.33536
+        ],
+        "dist": 0.00002,
+        "face": 38,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0505",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_WallPorcelain_0505_1/W28S_WallPorcelain_0505/W28S_DetailRoot",
+        "point": [
+          -6.66613,
+          2.8091,
+          1.04569
+        ],
+        "dist": 0.00001,
+        "face": 210,
+        "mat": "W28S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0510",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_CinderHeap_0510_2/W28S_CinderHeap_0510/W28S_DetailRoot",
+        "point": [
+          -6.75555,
+          0.21248,
+          3.00019
+        ],
+        "dist": 0.00001,
+        "face": 549,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0552",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_ExposedBrickEfflorescence_0552/W28S_DetailRoot",
+        "point": [
+          -7.84918,
+          0.65362,
+          3.279
+        ],
+        "dist": 0,
+        "face": 279,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0555",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_StreetHydrant_0555_2/W28S_StreetHydrant_0555/W28S_DetailRoot",
+        "point": [
+          4.912,
+          0.47297,
+          -10.75016
+        ],
+        "dist": 0,
+        "face": 410,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0602",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_BrickStack_0602_2/W28S_BrickStack_0602/W28S_DetailRoot",
+        "point": [
+          -8.72074,
+          0.24017,
+          1.28966
+        ],
+        "dist": 0,
+        "face": 340,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0705",
+      "phase": "clear-day",
+      "hit": {
+        "node": "W28S_BasketStack_0705_1/W28S_BasketStack_0705/W28S_DetailRoot",
+        "point": [
+          -9.16334,
+          0.65259,
+          3.20639
+        ],
+        "dist": 0.00001,
+        "face": 1198,
+        "mat": "W28S_Oiled_fir"
+      }
+    },
+    {
+      "id": "wg2a-0109",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_EntryLineBox_0109_1/W28S_EntryLineBox_0109/W28S_DetailRoot",
+        "point": [
+          -6.70739,
+          1.62225,
+          1.15076
+        ],
+        "dist": 0.00001,
+        "face": 74,
+        "mat": "W28S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0154",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_ACDripDetail_0154_2/W28S_ACDripDetail_0154/W28S_DetailRoot",
+        "point": [
+          5.63401,
+          0.2414,
+          7.65344
+        ],
+        "dist": 0,
+        "face": 28,
+        "mat": "W28S_Tide"
+      }
+    },
+    {
+      "id": "wg2a-0155",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_RepairSlab_0155/W28S_DetailRoot",
+        "point": [
+          -4.86,
+          0.13,
+          -9.45
+        ],
+        "dist": 0,
+        "face": 9,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0254",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_AlleyGutterCovers_0254_2/W28S_AlleyGutterCovers_0254/W28S_DetailRoot",
+        "point": [
+          -7.55022,
+          0.13828,
+          0.99519
+        ],
+        "dist": 0.00001,
+        "face": 435,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0259",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_AlleyRearStep_0259/W28S_DetailRoot",
+        "point": [
+          -9.98805,
+          0.236,
+          2.10969
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0261",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_PoleGuyAnchor_0261_2/W28S_PoleGuyAnchor_0261/W28S_DetailRoot",
+        "point": [
+          -5.42416,
+          0.28573,
+          -12.61338
+        ],
+        "dist": 0,
+        "face": 33,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0304",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_AlleyMoss_0304/W28S_DetailRoot",
+        "point": [
+          -8.04043,
+          0.1235,
+          1.28283
+        ],
+        "dist": 0,
+        "face": 60,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0305",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_ACProtection_0305/W28S_DetailRoot",
+        "point": [
+          5.15343,
+          5.2345,
+          6.83129
+        ],
+        "dist": 0,
+        "face": 226,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0310",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_AlleyManhole_0310/W28S_DetailRoot",
+        "point": [
+          -7.53,
+          0.134,
+          2.72
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0353",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_AlleyClingingVine_0353/W28S_DetailRoot",
+        "point": [
+          -9.40086,
+          1.82061,
+          3.27571
+        ],
+        "dist": 0,
+        "face": 585,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0354",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_RainpipeClamps_0354_2/W28S_RainpipeClamps_0354/W28S_DetailRoot",
+        "point": [
+          -5.64025,
+          1.88381,
+          -0.3688
+        ],
+        "dist": 0,
+        "face": 112,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0359",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_AlleyDoorCurtain_0359_2/W28S_AlleyDoorCurtain_0359/W28S_DetailRoot",
+        "point": [
+          -10.20938,
+          1.29906,
+          1.80207
+        ],
+        "dist": 0,
+        "face": 135,
+        "mat": "W28S_Sailcloth"
+      }
+    },
+    {
+      "id": "wg2a-0404",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_RainpipeElbow_0404_2/W28S_RainpipeElbow_0404/W28S_DetailRoot",
+        "point": [
+          -5.448,
+          0.18561,
+          -0.38048
+        ],
+        "dist": 0,
+        "face": 103,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0502",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_InterceptDrain_0502_2/W28S_InterceptDrain_0502/W28S_DetailRoot",
+        "point": [
+          -9.78957,
+          0.15342,
+          1.33536
+        ],
+        "dist": 0.00002,
+        "face": 38,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0505",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_WallPorcelain_0505_1/W28S_WallPorcelain_0505/W28S_DetailRoot",
+        "point": [
+          -6.66613,
+          2.8091,
+          1.04569
+        ],
+        "dist": 0.00001,
+        "face": 210,
+        "mat": "W28S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0510",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_CinderHeap_0510_2/W28S_CinderHeap_0510/W28S_DetailRoot",
+        "point": [
+          -6.75555,
+          0.21248,
+          3.00019
+        ],
+        "dist": 0.00001,
+        "face": 549,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0552",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_ExposedBrickEfflorescence_0552/W28S_DetailRoot",
+        "point": [
+          -7.84918,
+          0.65362,
+          3.279
+        ],
+        "dist": 0,
+        "face": 279,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0555",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_StreetHydrant_0555_2/W28S_StreetHydrant_0555/W28S_DetailRoot",
+        "point": [
+          4.912,
+          0.47297,
+          -10.75016
+        ],
+        "dist": 0,
+        "face": 410,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0602",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_BrickStack_0602_2/W28S_BrickStack_0602/W28S_DetailRoot",
+        "point": [
+          -8.72074,
+          0.24017,
+          1.28966
+        ],
+        "dist": 0,
+        "face": 340,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0705",
+      "phase": "rain-day",
+      "hit": {
+        "node": "W28S_BasketStack_0705_1/W28S_BasketStack_0705/W28S_DetailRoot",
+        "point": [
+          -9.16334,
+          0.65259,
+          3.20639
+        ],
+        "dist": 0.00001,
+        "face": 1198,
+        "mat": "W28S_Oiled_fir"
+      }
+    },
+    {
+      "id": "wg2a-0109",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_EntryLineBox_0109_1/W28S_EntryLineBox_0109/W28S_DetailRoot",
+        "point": [
+          -6.70739,
+          1.62225,
+          1.15076
+        ],
+        "dist": 0.00001,
+        "face": 74,
+        "mat": "W28S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0154",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_ACDripDetail_0154_2/W28S_ACDripDetail_0154/W28S_DetailRoot",
+        "point": [
+          5.63401,
+          0.2414,
+          7.65344
+        ],
+        "dist": 0,
+        "face": 28,
+        "mat": "W28S_Tide"
+      }
+    },
+    {
+      "id": "wg2a-0155",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_RepairSlab_0155/W28S_DetailRoot",
+        "point": [
+          -4.86,
+          0.13,
+          -9.45
+        ],
+        "dist": 0,
+        "face": 9,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0254",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_AlleyGutterCovers_0254_2/W28S_AlleyGutterCovers_0254/W28S_DetailRoot",
+        "point": [
+          -7.55022,
+          0.13828,
+          0.99519
+        ],
+        "dist": 0.00001,
+        "face": 435,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0259",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_AlleyRearStep_0259/W28S_DetailRoot",
+        "point": [
+          -9.98805,
+          0.236,
+          2.10969
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0261",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_PoleGuyAnchor_0261_2/W28S_PoleGuyAnchor_0261/W28S_DetailRoot",
+        "point": [
+          -5.42416,
+          0.28573,
+          -12.61338
+        ],
+        "dist": 0,
+        "face": 33,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0304",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_AlleyMoss_0304/W28S_DetailRoot",
+        "point": [
+          -8.04043,
+          0.1235,
+          1.28283
+        ],
+        "dist": 0,
+        "face": 60,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0305",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_ACProtection_0305/W28S_DetailRoot",
+        "point": [
+          5.15343,
+          5.2345,
+          6.83129
+        ],
+        "dist": 0,
+        "face": 226,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0310",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_AlleyManhole_0310/W28S_DetailRoot",
+        "point": [
+          -7.53,
+          0.134,
+          2.72
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0353",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_AlleyClingingVine_0353/W28S_DetailRoot",
+        "point": [
+          -9.40086,
+          1.82061,
+          3.27571
+        ],
+        "dist": 0,
+        "face": 585,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0354",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_RainpipeClamps_0354_2/W28S_RainpipeClamps_0354/W28S_DetailRoot",
+        "point": [
+          -5.64025,
+          1.88381,
+          -0.3688
+        ],
+        "dist": 0,
+        "face": 112,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0359",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_AlleyDoorCurtain_0359_2/W28S_AlleyDoorCurtain_0359/W28S_DetailRoot",
+        "point": [
+          -10.20938,
+          1.29906,
+          1.80207
+        ],
+        "dist": 0,
+        "face": 135,
+        "mat": "W28S_Sailcloth"
+      }
+    },
+    {
+      "id": "wg2a-0404",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_RainpipeElbow_0404_2/W28S_RainpipeElbow_0404/W28S_DetailRoot",
+        "point": [
+          -5.448,
+          0.18561,
+          -0.38048
+        ],
+        "dist": 0,
+        "face": 103,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0502",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_InterceptDrain_0502_2/W28S_InterceptDrain_0502/W28S_DetailRoot",
+        "point": [
+          -9.78957,
+          0.15342,
+          1.33536
+        ],
+        "dist": 0.00002,
+        "face": 38,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0505",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_WallPorcelain_0505_1/W28S_WallPorcelain_0505/W28S_DetailRoot",
+        "point": [
+          -6.66613,
+          2.8091,
+          1.04569
+        ],
+        "dist": 0.00001,
+        "face": 210,
+        "mat": "W28S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0510",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_CinderHeap_0510_2/W28S_CinderHeap_0510/W28S_DetailRoot",
+        "point": [
+          -6.75555,
+          0.21248,
+          3.00019
+        ],
+        "dist": 0.00001,
+        "face": 549,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0552",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_ExposedBrickEfflorescence_0552/W28S_DetailRoot",
+        "point": [
+          -7.84918,
+          0.65362,
+          3.279
+        ],
+        "dist": 0,
+        "face": 279,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0555",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_StreetHydrant_0555_2/W28S_StreetHydrant_0555/W28S_DetailRoot",
+        "point": [
+          4.912,
+          0.47297,
+          -10.75016
+        ],
+        "dist": 0,
+        "face": 410,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0602",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_BrickStack_0602_2/W28S_BrickStack_0602/W28S_DetailRoot",
+        "point": [
+          -8.72074,
+          0.24017,
+          1.28966
+        ],
+        "dist": 0,
+        "face": 340,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0705",
+      "phase": "rain-night",
+      "hit": {
+        "node": "W28S_BasketStack_0705_1/W28S_BasketStack_0705/W28S_DetailRoot",
+        "point": [
+          -9.16334,
+          0.65259,
+          3.20639
+        ],
+        "dist": 0.00001,
+        "face": 1198,
+        "mat": "W28S_Oiled_fir"
+      }
+    },
+    {
+      "id": "wg2a-0109",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_EntryLineBox_0109_1/W28S_EntryLineBox_0109/W28S_DetailRoot",
+        "point": [
+          -6.70739,
+          1.62225,
+          1.15076
+        ],
+        "dist": 0.00001,
+        "face": 74,
+        "mat": "W28S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0154",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_ACDripDetail_0154_2/W28S_ACDripDetail_0154/W28S_DetailRoot",
+        "point": [
+          5.63401,
+          0.2414,
+          7.65344
+        ],
+        "dist": 0,
+        "face": 28,
+        "mat": "W28S_Tide"
+      }
+    },
+    {
+      "id": "wg2a-0155",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_RepairSlab_0155/W28S_DetailRoot",
+        "point": [
+          -4.86,
+          0.13,
+          -9.45
+        ],
+        "dist": 0,
+        "face": 9,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0254",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_AlleyGutterCovers_0254_2/W28S_AlleyGutterCovers_0254/W28S_DetailRoot",
+        "point": [
+          -7.55022,
+          0.13828,
+          0.99519
+        ],
+        "dist": 0.00001,
+        "face": 435,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0259",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_AlleyRearStep_0259/W28S_DetailRoot",
+        "point": [
+          -9.98805,
+          0.236,
+          2.10969
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0261",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_PoleGuyAnchor_0261_2/W28S_PoleGuyAnchor_0261/W28S_DetailRoot",
+        "point": [
+          -5.42416,
+          0.28573,
+          -12.61338
+        ],
+        "dist": 0,
+        "face": 33,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0304",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_AlleyMoss_0304/W28S_DetailRoot",
+        "point": [
+          -8.04043,
+          0.1235,
+          1.28283
+        ],
+        "dist": 0,
+        "face": 60,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0305",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_ACProtection_0305/W28S_DetailRoot",
+        "point": [
+          5.15343,
+          5.2345,
+          6.83129
+        ],
+        "dist": 0,
+        "face": 226,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0310",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_AlleyManhole_0310/W28S_DetailRoot",
+        "point": [
+          -7.53,
+          0.134,
+          2.72
+        ],
+        "dist": 0,
+        "face": 11,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0353",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_AlleyClingingVine_0353/W28S_DetailRoot",
+        "point": [
+          -9.40086,
+          1.82061,
+          3.27571
+        ],
+        "dist": 0,
+        "face": 585,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0354",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_RainpipeClamps_0354_2/W28S_RainpipeClamps_0354/W28S_DetailRoot",
+        "point": [
+          -5.64025,
+          1.88381,
+          -0.3688
+        ],
+        "dist": 0,
+        "face": 112,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0359",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_AlleyDoorCurtain_0359_2/W28S_AlleyDoorCurtain_0359/W28S_DetailRoot",
+        "point": [
+          -10.20938,
+          1.29906,
+          1.80207
+        ],
+        "dist": 0,
+        "face": 135,
+        "mat": "W28S_Sailcloth"
+      }
+    },
+    {
+      "id": "wg2a-0404",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_RainpipeElbow_0404_2/W28S_RainpipeElbow_0404/W28S_DetailRoot",
+        "point": [
+          -5.448,
+          0.18561,
+          -0.38048
+        ],
+        "dist": 0,
+        "face": 103,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0502",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_InterceptDrain_0502_2/W28S_InterceptDrain_0502/W28S_DetailRoot",
+        "point": [
+          -9.78957,
+          0.15342,
+          1.33536
+        ],
+        "dist": 0.00002,
+        "face": 38,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0505",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_WallPorcelain_0505_1/W28S_WallPorcelain_0505/W28S_DetailRoot",
+        "point": [
+          -6.66613,
+          2.8091,
+          1.04569
+        ],
+        "dist": 0.00001,
+        "face": 210,
+        "mat": "W28S_Chipped_enamel"
+      }
+    },
+    {
+      "id": "wg2a-0510",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_CinderHeap_0510_2/W28S_CinderHeap_0510/W28S_DetailRoot",
+        "point": [
+          -6.75555,
+          0.21248,
+          3.00019
+        ],
+        "dist": 0.00001,
+        "face": 549,
+        "mat": "W28S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0552",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_ExposedBrickEfflorescence_0552/W28S_DetailRoot",
+        "point": [
+          -7.84918,
+          0.65362,
+          3.279
+        ],
+        "dist": 0,
+        "face": 279,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0555",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_StreetHydrant_0555_2/W28S_StreetHydrant_0555/W28S_DetailRoot",
+        "point": [
+          4.912,
+          0.47297,
+          -10.75016
+        ],
+        "dist": 0,
+        "face": 410,
+        "mat": "W28S_Patinated_steel"
+      }
+    },
+    {
+      "id": "wg2a-0602",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_BrickStack_0602_2/W28S_BrickStack_0602/W28S_DetailRoot",
+        "point": [
+          -8.72074,
+          0.24017,
+          1.28966
+        ],
+        "dist": 0,
+        "face": 340,
+        "mat": "W28S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0705",
+      "phase": "after-rain-dry",
+      "hit": {
+        "node": "W28S_BasketStack_0705_1/W28S_BasketStack_0705/W28S_DetailRoot",
+        "point": [
+          -9.16334,
+          0.65259,
+          3.20639
+        ],
+        "dist": 0.00001,
+        "face": 1198,
+        "mat": "W28S_Oiled_fir"
+      }
+    }
+  ],
+  "newSupports": [
+    {
+      "id": "wg2a-0109",
+      "stand": [
+        -6.65,
+        1.94
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -6.65,
+          0.118,
+          1.94
+        ],
+        "dist": 0.298,
+        "face": 63,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0154",
+      "stand": [
+        5.06,
+        7.87
+      ],
+      "floor": 0.12,
+      "hit": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          5.06,
+          0.12,
+          7.87
+        ],
+        "dist": 0.3,
+        "face": 3475,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0155",
+      "stand": [
+        -4.2,
+        -9.41
+      ],
+      "floor": 0.12,
+      "hit": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -4.2,
+          0.12,
+          -9.41
+        ],
+        "dist": 0.3,
+        "face": 182,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0254",
+      "stand": [
+        -7.43,
+        1.7
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -7.43,
+          0.118,
+          1.7
+        ],
+        "dist": 0.298,
+        "face": 63,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0259",
+      "stand": [
+        -9.35,
+        2.1
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -9.35,
+          0.118,
+          2.1
+        ],
+        "dist": 0.298,
+        "face": 62,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0261",
+      "stand": [
+        -4.5,
+        -12.45
+      ],
+      "floor": 0.12,
+      "hit": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -4.5,
+          0.12,
+          -12.45
+        ],
+        "dist": 0.3,
+        "face": 44,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0304",
+      "stand": [
+        -8.05,
+        1.82
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.05,
+          0.118,
+          1.82
+        ],
+        "dist": 0.298,
+        "face": 63,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0305",
+      "stand": [
+        4.23,
+        5.93
+      ],
+      "floor": 0.12,
+      "hit": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          4.23,
+          0.12,
+          5.93
+        ],
+        "dist": 0.3,
+        "face": 3403,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0310",
+      "stand": [
+        -7.5,
+        2.03
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_5/W26S_Lightwell_0204",
+        "point": [
+          -7.5,
+          0.12107,
+          2.03
+        ],
+        "dist": 0.30107,
+        "face": 19,
+        "mat": "W26S_Uncoated_surfaces"
+      }
+    },
+    {
+      "id": "wg2a-0353",
+      "stand": [
+        -9.5,
+        2.38
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -9.5,
+          0.118,
+          2.38
+        ],
+        "dist": 0.298,
+        "face": 62,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0354",
+      "stand": [
+        -4.81,
+        -0.41
+      ],
+      "floor": 0.12,
+      "hit": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -4.81,
+          0.12,
+          -0.41
+        ],
+        "dist": 0.3,
+        "face": 574,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0359",
+      "stand": [
+        -9.31,
+        2.08
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -9.31,
+          0.118,
+          2.08
+        ],
+        "dist": 0.298,
+        "face": 62,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0404",
+      "stand": [
+        -4.76,
+        -0.35
+      ],
+      "floor": 0.12,
+      "hit": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -4.76,
+          0.12,
+          -0.35
+        ],
+        "dist": 0.3,
+        "face": 574,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0502",
+      "stand": [
+        -9.4,
+        1.66
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -9.4,
+          0.118,
+          1.66
+        ],
+        "dist": 0.298,
+        "face": 62,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0505",
+      "stand": [
+        -6.68,
+        2.05
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -6.68,
+          0.118,
+          2.05
+        ],
+        "dist": 0.298,
+        "face": 63,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0510",
+      "stand": [
+        -6.76,
+        2.28
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -6.76,
+          0.118,
+          2.28
+        ],
+        "dist": 0.298,
+        "face": 63,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0552",
+      "stand": [
+        -7.85,
+        2.24
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -7.85,
+          0.118,
+          2.24
+        ],
+        "dist": 0.298,
+        "face": 63,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0555",
+      "stand": [
+        4.27,
+        -10.73
+      ],
+      "floor": 0.12,
+      "hit": {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          4.27,
+          0.12,
+          -10.73
+        ],
+        "dist": 0.3,
+        "face": 2662,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0602",
+      "stand": [
+        -8.72,
+        2.02
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.72,
+          0.118,
+          2.02
+        ],
+        "dist": 0.298,
+        "face": 62,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    },
+    {
+      "id": "wg2a-0705",
+      "stand": [
+        -8.95,
+        2.28
+      ],
+      "floor": 0.118,
+      "hit": {
+        "node": "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "point": [
+          -8.95,
+          0.118,
+          2.28
+        ],
+        "dist": 0.298,
+        "face": 62,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    }
+  ],
+  "walkGrid": 16554,
+  "routes": {
+    "crossing": {
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          -8.8
+        ],
+        [
+          4.35,
+          -8.8
+        ],
+        [
+          0,
+          -8.8
+        ],
+        [
+          0,
+          -12.45
+        ]
+      ],
+      "count": 406,
+      "maxFloorError": 0.005,
+      "changedCount": 0,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_CurbRamp_0164_1/W26S_CurbRamp_0164",
+        "W26S_Paving_0002_1/W26S_Paving_0002"
+      ]
+    },
+    "alley": {
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          -9.5,
+          2.09
+        ],
+        [
+          -5.1,
+          2.09
+        ],
+        [
+          0,
+          2.09
+        ],
+        [
+          0,
+          -12.45
+        ]
+      ],
+      "count": 1210,
+      "maxFloorError": 0.016,
+      "changedCount": 0,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Asphalt_0001_2/W26S_Asphalt_0001",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_Threshold_0156_1/W26S_Threshold_0156",
+        "W26S_Lightwell_0204_2/W26S_Lightwell_0204",
+        "W26S_Lightwell_0204_5/W26S_Lightwell_0204"
+      ]
+    },
+    "shopSteps": {
+      "points": [
+        [
+          0,
+          -12.45
+        ],
+        [
+          0,
+          -5.73
+        ],
+        [
+          4.52,
+          -5.73
+        ],
+        [
+          5.39,
+          -5.73
+        ],
+        [
+          4.52,
+          -5.73
+        ],
+        [
+          0,
+          -5.73
+        ],
+        [
+          0,
+          -12.45
+        ]
+      ],
+      "count": 612,
+      "maxFloorError": 0.016,
+      "changedCount": 0,
+      "touched": [
+        "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "W26S_Crosswalk_0014",
+        "W26S_Paving_0002_1/W26S_Paving_0002",
+        "W26S_StoreStep_0207"
+      ]
+    }
+  },
+  "routeTotal": 2228,
+  "return": {
+    "returnRay": [
+      {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0.008,
+          -13.3
+        ],
+        "dist": 0,
+        "face": 64,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      {
+        "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+        "point": [
+          0,
+          0.008,
+          -13.3
+        ],
+        "dist": 0,
+        "face": 64,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    ],
+    "returnAim": [
+      {
+        "id": "local-street-community",
+        "pitch": -1.0751116108959309
+      },
+      {
+        "id": "local-street-community",
+        "pitch": -1.0751116108959309
+      }
+    ],
+    "reachable": true
+  },
+  "seat": {
+    "seat": [
+      -3.47,
+      0.12,
+      -1.6
+    ],
+    "seatHits": [
+      {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0.15,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      },
+      {
+        "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+        "point": [
+          -3.47,
+          0.12,
+          -1.6
+        ],
+        "dist": 0.15,
+        "face": 1791,
+        "mat": "W26S_Salt_worn_cement"
+      }
+    ],
+    "seatYaw": [
+      -1.5707963267948966,
+      -1.5707963267948966
+    ]
+  },
+  "phaseProof": [
+    {
+      "name": "clear-day",
+      "old": {
+        "wet": false,
+        "ripple": false,
+        "rough": 0.92,
+        "leaf": [
+          -5.112182645696421,
+          0.1289999932050705,
+          -3.489682390743313
+        ],
+        "rippleScale": [
+          1.2200000000000006,
+          1,
+          1.2200000000000006
+        ],
+        "waterRay": {
+          "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+          "point": [
+            -2.57,
+            0.004,
+            1.13
+          ],
+          "dist": 0,
+          "face": 7,
+          "mat": "W26S_Salt_worn_cement"
+        }
+      },
+      "combined": {
+        "wet": false,
+        "ripple": false,
+        "rough": 0.92,
+        "leaf": [
+          -5.112182645696421,
+          0.1289999932050705,
+          -3.489682390743313
+        ],
+        "rippleScale": [
+          1.2200000000000006,
+          1,
+          1.2200000000000006
+        ],
+        "waterRay": {
+          "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+          "point": [
+            -2.57,
+            0.004,
+            1.13
+          ],
+          "dist": 0,
+          "face": 7,
+          "mat": "W26S_Salt_worn_cement"
+        }
+      }
+    },
+    {
+      "name": "rain-day",
+      "old": {
+        "wet": true,
+        "ripple": true,
+        "rough": 0.37,
+        "leaf": [
+          -5.043739710882357,
+          0.1289999932050705,
+          -3.4649608251387476
+        ],
+        "rippleScale": [
+          0.7859999999999974,
+          1,
+          0.7859999999999974
+        ],
+        "waterRay": {
+          "node": "W26S_PuddleWet_0161",
+          "point": [
+            -2.57,
+            0.0095,
+            1.13
+          ],
+          "dist": 0.0055,
+          "face": 11,
+          "mat": "W26S_Tide"
+        }
+      },
+      "combined": {
+        "wet": true,
+        "ripple": true,
+        "rough": 0.37,
+        "leaf": [
+          -5.043739710882357,
+          0.1289999932050705,
+          -3.4649608251387476
+        ],
+        "rippleScale": [
+          0.7859999999999974,
+          1,
+          0.7859999999999974
+        ],
+        "waterRay": {
+          "node": "W26S_PuddleWet_0161",
+          "point": [
+            -2.57,
+            0.0095,
+            1.13
+          ],
+          "dist": 0.0055,
+          "face": 11,
+          "mat": "W26S_Tide"
+        }
+      }
+    },
+    {
+      "name": "rain-night",
+      "old": {
+        "wet": true,
+        "ripple": true,
+        "rough": 0.37,
+        "leaf": [
+          -5.093025736858219,
+          0.1289999932050705,
+          -3.503422848208376
+        ],
+        "rippleScale": [
+          1.033999999999994,
+          1,
+          1.033999999999994
+        ],
+        "waterRay": {
+          "node": "W26S_RainRipple_0161",
+          "point": [
+            -2.57,
+            0.01611,
+            1.13
+          ],
+          "dist": 0.01211,
+          "face": 92,
+          "mat": "W26S_Tide"
+        }
+      },
+      "combined": {
+        "wet": true,
+        "ripple": true,
+        "rough": 0.37,
+        "leaf": [
+          -5.093025736858219,
+          0.1289999932050705,
+          -3.503422848208376
+        ],
+        "rippleScale": [
+          1.033999999999994,
+          1,
+          1.033999999999994
+        ],
+        "waterRay": {
+          "node": "W26S_RainRipple_0161",
+          "point": [
+            -2.57,
+            0.01611,
+            1.13
+          ],
+          "dist": 0.01211,
+          "face": 92,
+          "mat": "W26S_Tide"
+        }
+      }
+    },
+    {
+      "name": "after-rain-dry",
+      "old": {
+        "wet": false,
+        "ripple": false,
+        "rough": 0.92,
+        "leaf": [
+          -5.100766975437413,
+          0.1289999932050705,
+          -3.4827504181336146
+        ],
+        "rippleScale": [
+          1.1993333333330463,
+          1,
+          1.1993333333330463
+        ],
+        "waterRay": {
+          "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+          "point": [
+            -2.57,
+            0.004,
+            1.13
+          ],
+          "dist": 0,
+          "face": 7,
+          "mat": "W26S_Salt_worn_cement"
+        }
+      },
+      "combined": {
+        "wet": false,
+        "ripple": false,
+        "rough": 0.92,
+        "leaf": [
+          -5.100766975437413,
+          0.1289999932050705,
+          -3.4827504181336146
+        ],
+        "rippleScale": [
+          1.1993333333330463,
+          1,
+          1.1993333333330463
+        ],
+        "waterRay": {
+          "node": "W26S_PuddleResidue_0161_1/W26S_PuddleResidue_0161",
+          "point": [
+            -2.57,
+            0.004,
+            1.13
+          ],
+          "dist": 0,
+          "face": 7,
+          "mat": "W26S_Salt_worn_cement"
+        }
+      }
+    }
+  ],
+  "binProof": [
+    {
+      "stage": "closed",
+      "values": [
+        {
+          "label": "打开绿色垃圾桶盖",
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ray": {
+            "node": "W26S_BinLidGreen_0010",
+            "point": [
+              -5.42,
+              0.9855,
+              -8.04
+            ],
+            "dist": 0.7055,
+            "face": 11,
+            "mat": "W26S_Chipped_enamel"
+          }
+        },
+        {
+          "label": "打开绿色垃圾桶盖",
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ray": {
+            "node": "W26S_BinLidGreen_0010",
+            "point": [
+              -5.42,
+              0.9855,
+              -8.04
+            ],
+            "dist": 0.7055,
+            "face": 11,
+            "mat": "W26S_Chipped_enamel"
+          }
+        }
+      ]
+    },
+    {
+      "stage": "open",
+      "values": [
+        {
+          "label": "合上绿色垃圾桶盖",
+          "q": [
+            0,
+            0,
+            0.6494480483301837,
+            0.7604059656000309
+          ],
+          "ray": {
+            "node": "W26S_WasteBins_0010_3/W26S_WasteBins_0010",
+            "point": [
+              -5.42,
+              0.32,
+              -8.04
+            ],
+            "dist": 0.04,
+            "face": 3,
+            "mat": "W26S_Uncoated_surfaces"
+          }
+        },
+        {
+          "label": "合上绿色垃圾桶盖",
+          "q": [
+            0,
+            0,
+            0.6494480483301837,
+            0.7604059656000309
+          ],
+          "ray": {
+            "node": "W26S_WasteBins_0010_3/W26S_WasteBins_0010",
+            "point": [
+              -5.42,
+              0.32,
+              -8.04
+            ],
+            "dist": 0.04,
+            "face": 3,
+            "mat": "W26S_Uncoated_surfaces"
+          }
+        }
+      ]
+    },
+    {
+      "stage": "closed-again",
+      "values": [
+        {
+          "label": "打开绿色垃圾桶盖",
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ray": {
+            "node": "W26S_BinLidGreen_0010",
+            "point": [
+              -5.42,
+              0.9855,
+              -8.04
+            ],
+            "dist": 0.7055,
+            "face": 11,
+            "mat": "W26S_Chipped_enamel"
+          }
+        },
+        {
+          "label": "打开绿色垃圾桶盖",
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "ray": {
+            "node": "W26S_BinLidGreen_0010",
+            "point": [
+              -5.42,
+              0.9855,
+              -8.04
+            ],
+            "dist": 0.7055,
+            "face": 11,
+            "mat": "W26S_Chipped_enamel"
+          }
+        }
+      ]
+    }
+  ],
+  "petalProof": [
+    {
+      "stage": "present",
+      "values": [
+        {
+          "visible": true,
+          "ray": {
+            "node": "W26S_PetalPickup_0006",
+            "point": [
+              4.88,
+              0.13906,
+              -3.79
+            ],
+            "dist": 0.03906,
+            "face": 2,
+            "mat": "W26S_Uncoated_surfaces"
+          },
+          "remaining": {
+            "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+            "point": [
+              4.69084,
+              0.124,
+              -3.92463
+            ],
+            "dist": 0,
+            "face": 3497,
+            "mat": "W26S_Uncoated_surfaces"
+          }
+        },
+        {
+          "visible": true,
+          "ray": {
+            "node": "W26S_PetalPickup_0006",
+            "point": [
+              4.88,
+              0.13906,
+              -3.79
+            ],
+            "dist": 0.03906,
+            "face": 2,
+            "mat": "W26S_Uncoated_surfaces"
+          },
+          "remaining": {
+            "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+            "point": [
+              4.69084,
+              0.124,
+              -3.92463
+            ],
+            "dist": 0,
+            "face": 3497,
+            "mat": "W26S_Uncoated_surfaces"
+          }
+        }
+      ]
+    },
+    {
+      "stage": "picked",
+      "values": [
+        {
+          "visible": false,
+          "label": "查看其余落瓣",
+          "ray": {
+            "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+            "point": [
+              4.88,
+              0.135,
+              -3.79
+            ],
+            "dist": 0.035,
+            "face": 4980,
+            "mat": "W26S_Salt_worn_cement"
+          },
+          "remaining": {
+            "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+            "point": [
+              4.69084,
+              0.124,
+              -3.92463
+            ],
+            "dist": 0,
+            "face": 3497,
+            "mat": "W26S_Uncoated_surfaces"
+          }
+        },
+        {
+          "visible": false,
+          "label": "查看其余落瓣",
+          "ray": {
+            "node": "W26S_Paving_0002_1/W26S_Paving_0002",
+            "point": [
+              4.88,
+              0.135,
+              -3.79
+            ],
+            "dist": 0.035,
+            "face": 4980,
+            "mat": "W26S_Salt_worn_cement"
+          },
+          "remaining": {
+            "node": "W26S_SophoraPetals_0006_2/W26S_SophoraPetals_0006",
+            "point": [
+              4.69084,
+              0.124,
+              -3.92463
+            ],
+            "dist": 0,
+            "face": 3497,
+            "mat": "W26S_Uncoated_surfaces"
+          }
+        }
+      ]
+    }
+  ],
+  "acAlias": [
+    {
+      "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+      "point": [
+        5.26139,
+        5.04967,
+        7.16996
+      ],
+      "dist": 0.00051,
+      "face": 528,
+      "mat": "W26S_Patinated_steel"
+    },
+    {
+      "node": "W26S_ACArray_0055_2/W26S_ACArray_0055",
+      "point": [
+        5.26139,
+        5.04967,
+        7.16996
+      ],
+      "dist": 0.00051,
+      "face": 528,
+      "mat": "W26S_Patinated_steel"
+    }
+  ],
+  "closure": [
+    {
+      "x": -5,
+      "h": [
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            -5,
+            0.74,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 5,
+          "mat": "W26S_Chipped_enamel"
+        },
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            -5,
+            0.74,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 5,
+          "mat": "W26S_Chipped_enamel"
+        }
+      ],
+      "oldBlocked": true,
+      "newBlocked": true
+    },
+    {
+      "x": -2.6,
+      "h": [
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            -2.6,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 28,
+          "mat": "W26S_Chipped_enamel"
+        },
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            -2.6,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 28,
+          "mat": "W26S_Chipped_enamel"
+        }
+      ],
+      "oldBlocked": true,
+      "newBlocked": true
+    },
+    {
+      "x": 0,
+      "h": [
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            0,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 41,
+          "mat": "W26S_Chipped_enamel"
+        },
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            0,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 41,
+          "mat": "W26S_Chipped_enamel"
+        }
+      ],
+      "oldBlocked": true,
+      "newBlocked": true
+    },
+    {
+      "x": 2.6,
+      "h": [
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            2.6,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 65,
+          "mat": "W26S_Chipped_enamel"
+        },
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            2.6,
+            0.62,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 65,
+          "mat": "W26S_Chipped_enamel"
+        }
+      ],
+      "oldBlocked": true,
+      "newBlocked": true
+    },
+    {
+      "x": 5,
+      "h": [
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            5,
+            0.74,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 88,
+          "mat": "W26S_Chipped_enamel"
+        },
+        {
+          "node": "W26S_StreetContinuation_1/W26S_StreetContinuation",
+          "point": [
+            5,
+            0.74,
+            12.2
+          ],
+          "dist": 0.06,
+          "face": 88,
+          "mat": "W26S_Chipped_enamel"
+        }
+      ],
+      "oldBlocked": true,
+      "newBlocked": true
+    }
+  ],
+  "blockedNew": [
+    {
+      "index": 0,
+      "box": [
+        -6.66,
+        1.03,
+        0.42,
+        0.46
+      ],
+      "centerBlocked": true
+    },
+    {
+      "index": 1,
+      "box": [
+        -5.35,
+        -12.58,
+        0.65,
+        0.73
+      ],
+      "centerBlocked": true
+    },
+    {
+      "index": 2,
+      "box": [
+        -5.58,
+        -0.38,
+        0.4,
+        0.3
+      ],
+      "centerBlocked": true
+    },
+    {
+      "index": 3,
+      "box": [
+        -10.11,
+        2.1,
+        0.52,
+        1.25
+      ],
+      "centerBlocked": true
+    },
+    {
+      "index": 4,
+      "box": [
+        -6.77,
+        3.02,
+        0.72,
+        0.48
+      ],
+      "centerBlocked": true
+    },
+    {
+      "index": 5,
+      "box": [
+        -8.72,
+        1.31,
+        0.68,
+        0.36
+      ],
+      "centerBlocked": true
+    },
+    {
+      "index": 6,
+      "box": [
+        -9.1,
+        3.05,
+        0.47,
+        0.47
+      ],
+      "centerBlocked": true
+    },
+    {
+      "index": 7,
+      "box": [
+        5.12,
+        -10.75,
+        0.58,
+        0.34
+      ],
+      "centerBlocked": true
+    }
+  ],
+  "dispose": [
+    {
+      "lid": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "petal": true,
+      "wet": false,
+      "ripple": false,
+      "leaf": [
+        -5.119999885559082,
+        0.1289999932050705,
+        -3.5
+      ]
+    },
+    {
+      "lid": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "petal": true,
+      "wet": false,
+      "ripple": false,
+      "leaf": [
+        -5.119999885559082,
+        0.1289999932050705,
+        -3.5
+      ]
+    }
+  ],
+  "fail": [],
+  "fullSiteBrowser": false,
+  "referenceControllerSource": "unchanged previous W26 controller + verified old V23 walk/parser reference; production formal browser pending sole integrator"
+}

@@ -20,7 +20,7 @@ import {
   superintelligenceSocietyNote, veilSuperintelligenceDecisionNote,
   regulationNote, concentricCirclesNote,
   godOrSuperintelligenceNote, sixDistrictsNote, welfareDoubleStandardTestNote, taxRateMechanismV1Note,
-  androidFirstPurchaseRightNote, regulationSupplementNote, nyaumaeLawNote,
+  androidFirstPurchaseRightNote, regulationSupplementNote, nyaumaeLawNote, spendOthersMoneyNote,
 } from '@/data/worldSettings';
 import {
   citizenLevelSystemEn, teacherVotingRuleEn, workplaceBlindnessRuleEn, specialChildrenNotesEn, autismFeaturesEn,
@@ -35,13 +35,14 @@ import {
   superintelligenceSocietyNoteEn, veilSuperintelligenceDecisionNoteEn,
   regulationNoteEn, concentricCirclesNoteEn,
   godOrSuperintelligenceNoteEn, sixDistrictsNoteEn, welfareDoubleStandardTestNoteEn, taxRateMechanismV1NoteEn,
-  androidFirstPurchaseRightNoteEn, regulationSupplementNoteEn, nyaumaeLawNoteEn,
+  androidFirstPurchaseRightNoteEn, regulationSupplementNoteEn, nyaumaeLawNoteEn, spendOthersMoneyNoteEn,
 } from '@/data/worldSettings.en';
 import {
   p2rDefinition,
 } from '@/data/fragments';
 import { OverloadCanvas, OverloadToggle, GlitchText } from '@/components/OverloadEffects';
 import CollapsibleCard from '@/components/CollapsibleCard';
+import EasterEggProvenanceArchive from '@/components/EasterEggProvenanceArchive';
 import VeilDecisionCalculator from '@/components/VeilDecisionCalculator';
 import WorldRuleCalculator from '@/components/WorldRuleCalculator';
 import WorldRuleCalculatorDirectory from '@/components/WorldRuleCalculatorDirectory';
@@ -368,6 +369,7 @@ export default function WorldSettings() {
   const androidFirstPurchaseRightText = _en ? androidFirstPurchaseRightNoteEn : androidFirstPurchaseRightNote;
   const regulationSupplementText = _en ? regulationSupplementNoteEn : regulationSupplementNote;
   const nyaumaeLawText = _en ? nyaumaeLawNoteEn : nyaumaeLawNote;
+  const spendOthersMoneyText = _en ? spendOthersMoneyNoteEn : spendOthersMoneyNote;
   return (
     <section id="world-settings" className="py-24 px-4 sm:px-6 relative">
       <div className="max-w-[1100px] mx-auto">
@@ -1489,10 +1491,10 @@ export default function WorldSettings() {
           <div className="flex flex-wrap items-baseline gap-3 border-b border-[#8B5CF6]/20 pb-3">
             <span className="font-mono text-[10px] tracking-[0.3em] text-[var(--aurora-brand-violet)]">PART 06</span>
             <h3 className="text-lg sm:text-xl font-bold tracking-wide text-nc-text">{_en ? 'Law & Punishment' : '法律与惩罚'}</h3>
-            <span className="text-xs text-nc-text-muted">{_en ? '11 entries' : '11 条'}</span>
+            <span className="text-xs text-nc-text-muted">{_en ? '12 entries' : '12 条'}</span>
           </div>
           <p className="mt-2 text-xs leading-relaxed text-nc-text-muted">
-            {_en ? 'Sentencing, ranges, fairness rules, hate metrics, victim-capped penalties, jurisdiction, child liability layers, the Regulations and its supplement, the capped concentric circles, Nyaumae\'s Law.' : '量刑、量刑区间、公平十条、恨度量、受害封顶、管辖权四规则、儿童责任三层、《规定》与补充三条、封顶的同心圆、Nyaumae\u2019s Law。'}
+            {_en ? 'Sentencing, ranges, fairness rules, hate metrics, victim-capped penalties, generosity at others\' expense, jurisdiction, child liability layers, the Regulations and its supplement, the capped concentric circles, Nyaumae\'s Law.' : '量刑、量刑区间、公平十条、恨度量、受害封顶、慷他人之慨判定、管辖权四规则、儿童责任三层、《规定》与补充三条、封顶的同心圆、Nyaumae\u2019s Law。'}
           </p>
         </div>
 
@@ -1574,6 +1576,20 @@ export default function WorldSettings() {
           <div className="p-6">
             <WorldRuleCalculator calculatorId="victimCap" en={_en} />
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(victimCappedPenaltyText)}</pre>
+          </div>
+        </CollapsibleCard>
+
+        {/* 慷他人之慨判定规则 */}
+        <CollapsibleCard
+          id="setting-spend-others-money"
+          title={semanticHighlight("慷他人之慨判定规则")}
+          summary={semanticHighlight("目标拥有的钱低于其户口所在地「一年全部劳动收入 × 200 ÷ 总人口」→ 直接违法、可抓走；不低于则不算违法，但目标仍可拒绝。")}
+          icon={<Scale className="w-5 h-5 text-emerald-400" />}
+          titleColor="text-nc-text"
+          borderColor="border-[#34D399]/15"
+        >
+          <div className="p-6">
+            <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(spendOthersMoneyText)}</pre>
           </div>
         </CollapsibleCard>
 
@@ -2045,6 +2061,8 @@ export default function WorldSettings() {
             <pre className="text-sm sm:text-base text-nc-text-secondary leading-[1.9] whitespace-pre-wrap font-serif">{semanticHighlightProse(reverseTeacherDreamText)}</pre>
           </div>
         </CollapsibleCard>
+
+        <EasterEggProvenanceArchive />
       </div>
     </section>
   );

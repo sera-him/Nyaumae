@@ -20,6 +20,7 @@ const GAME_COMPONENTS: Record<string, AnyGame> = {
   'cat-mouse': lazy(() => import('@/pages/CatMouseGame')),
   'giant-catch': lazy(() => import('@/sections/GiantCatch')),
   'reach-finish': lazy(() => import('@/sections/ReachFinishGame')),
+  'femme-library': lazy(() => import('@/sections/FemmeLibrary')),
 };
 
 export default function GamePanel({ gameId }: { gameId: string }) {
@@ -33,7 +34,8 @@ export default function GamePanel({ gameId }: { gameId: string }) {
     <div className="ow-game">
       {meta && (
         <p className="ow-game-meta">
-          <span style={{ color: meta.color }}>{meta.icon}</span>
+          {meta.cover ? <img width="80" height="45" className="rounded" src={meta.cover} alt="" /> :
+            <span style={{ color: meta.color }}>{meta.icon}</span>}
           {meta.desc[en ? 'en' : 'zh']}
         </p>
       )}

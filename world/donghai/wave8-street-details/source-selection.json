@@ -1,0 +1,672 @@
+{
+  "scope": "Only selected original 3D street source rows; no other project/source. Existing W26 28 unchanged; no new city or independent area.",
+  "sourceFile": "public/local-scene/details/world__world-city-donghai-street.json",
+  "sourceSHA": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+  "rows": [
+    {
+      "sourceEntry": {
+        "id": "wg2a-0107",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "雨棚落水口",
+        "scene": "店招雨棚前缘与后沿。",
+        "interaction": "查看。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_003",
+        "appearance": "篷面前缘凹槽/落水管口，雨后沿口滴水；管口积灰、挂水垢，下方地面留一滩湿渍与细沙；篷架固定螺丝锈迹。",
+        "purpose": "雨棚排水细节；滴水与湿渍把天气变化落到建筑构件上。",
+        "implementation": "落水口小件 + 滴水粒子（可选）；湿渍贴片；与 0080 雨棚配组。",
+        "blueprint": "canopy",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_003.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0109",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "巷弄电线入户盒",
+        "scene": "巷弄墙面半高，架空线入地处。",
+        "interaction": "查看；不开盒。",
+        "source": "既有设定（小说巷弄、架空环境）；候选：入户盒结构。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_003",
+        "appearance": "铁皮/塑料小盒约 0.3×0.25 m，盒门微开，内见接线与缠胶带；盒外挂入户线缆沿墙垂下；盒面锈点、积灰，旁钉旧线卡。",
+        "purpose": "巷弄入户管线细节；小盒与垂挂线缆呈现老旧住宅的架空线路肌理。",
+        "implementation": "盒体模块 + 线缆样条；锈点贴片；与 0012 架空线体系衔接。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_003.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0154",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "空调外机滴水与水渍",
+        "scene": "临街空调外机下方墙面与地面。",
+        "interaction": "查看。",
+        "source": "候选（住宅外机常规滴水）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "墙面纵向水渍带，深灰渗痕，墙根留一滩湿渍；地面砖缝长苔；外机滴水管口挂水珠；晴天水渍逐渐变浅（时段参数）。",
+        "purpose": "外机使用痕迹落地；滴水水渍把空调运转与墙面潮湿联系起来。",
+        "implementation": "水渍贴片纵向；滴水粒子可选；与 0055 外机对位。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": {
+        "id": "wg2a-0154",
+        "reason": "实际外机管与墙面水渍已建同组；无真实外机滴水持续动作或晴时渐退，不独立闭账。；限制：保留原源，不关闭，不新增原ID挂点。",
+        "relatedId": "wg2a-0055"
+      }
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0155",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 人行道",
+        "name": "地砖翘曲与修补块",
+        "scene": "人行道局部，树池周边与路口多见。",
+        "interaction": "查看。",
+        "source": "候选（人行道常规老化修补）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "个别方砖翘起 1~3 cm，缝内沙土拱起；周边一块新铺水泥/方砖补丁，色差较新；砖面裂纹延伸；翘砖边踩下微晃（视觉占位）。",
+        "purpose": "铺装老化细节；翘砖与补丁呈现人行道反复修补的状态。",
+        "implementation": "翘砖单独抬高模块；补丁色差贴片；沙土缝内填充；与 0002 人行道共用砖型。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": {
+        "id": "wg2a-0155",
+        "reason": "独立抬高方砖及色差修补是同铺装组成；翘砖微晃未实现，不另增点。；限制：保留原源，不关闭，不新增原ID挂点。",
+        "relatedId": "wg2a-0002"
+      }
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0251",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "路灯杆检修门盖板",
+        "scene": "路灯杆根部约 0.5 m 高处。",
+        "interaction": "查看；不开门。",
+        "source": "候选（灯杆常规检修口）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "小矩形检修门约 0.25×0.15 m，与杆体同色，铰链侧开；门体漆面发黄，锁孔旧锈；门周留细微焊缝。",
+        "purpose": "灯杆电气维护开口；旧门与锈孔呈现市政设施的日常检修状态。",
+        "implementation": "检修门贴片/小件；黄漆锈孔；与 0059 灯杆、0112 配电箱配套。",
+        "blueprint": "switch",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0254",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄沟槽盖板",
+        "scene": "夹巷地面纵向排水沟槽。",
+        "interaction": "查看；可跨过。",
+        "source": "候选（老城夹巷常规排水沟）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "长条沟槽嵌入巷面，上覆水泥/铸铁盖板；盖板缝夹泥沙，局部破损；沟内可见暗色积水痕迹；巷面整体高于沟沿。",
+        "purpose": "夹巷排水通道；盖板破损与沟痕呈现窄巷常年渗水状态。",
+        "implementation": "沟槽+盖板模块；破损单件；积水泥沙；与 0204 采光井巷段配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0259",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄入户台阶",
+        "scene": "巷内各单元门口，高出巷面。",
+        "interaction": "查看；可踏上下。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "1~2 级水泥/石台阶，踏面磨平、边角掉渣；台阶缝长草，近门处留擦脚垫压痕；巷内光线偏暗，台阶靠门灯照明。",
+        "purpose": "巷内入户过渡；旧台阶与擦脚垫呈现窄巷住户日常出入。",
+        "implementation": "台阶模块；掉渣长草；脚垫压痕；与 0156 门槛石、0207 磨边配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0261",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "电线杆拉线与地锚",
+        "scene": "电线杆杆体斜拉固定处。",
+        "interaction": "查看。",
+        "source": "候选（电杆常规拉线）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "钢绞线从杆上部斜拉至地面地锚，线身锈褐；地锚为混凝土块/铁环，埋入土中；拉线中段挂绝缘子；杆根留拉线沟痕。",
+        "purpose": "高杆抗风固定构件；拉线地锚补充老城架空线设施细节。",
+        "implementation": "拉线样条 + 地锚小件；锈斑贴片；与 0012 杆体、0201 变压器配套。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0262",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 人行道",
+        "name": "人行道缓坡段",
+        "scene": "人行道高差或出入口衔接段。",
+        "interaction": "查看；可推行。",
+        "source": "候选（人行道常规缓坡）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "方砖铺成缓坡替代台阶，坡度平缓；砖面磨白，两侧留边石；坡顶坡底对接平整，缝嵌泥沙。",
+        "purpose": "无障碍高差衔接；缓坡铺装提示推车与轮椅通行考虑。",
+        "implementation": "缓坡铺装模块；磨白边石；与 0164 缘石缺口、0053 盲道配套。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0304",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄地面青苔",
+        "scene": "夹巷背阴地面与砖缝。",
+        "interaction": "查看。",
+        "source": "候选（背阴巷弄常见现象）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_007",
+        "appearance": "巷面潮湿处长深绿青苔，连片斑驳；砖缝苔厚，近墙根发黑；青苔处湿滑，留零星落叶。",
+        "purpose": "背阴巷弄潮湿氛围；青苔连片强化夹巷日照不足的微气候。",
+        "implementation": "青苔贴片；湿滑反光；落叶小片；与 0212 墙根苔痕、0254 沟槽配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_007.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0305",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "外机保护罩",
+        "scene": "临街空调外机外侧加装。",
+        "interaction": "查看。",
+        "source": "候选（住宅常规外机罩）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_007",
+        "appearance": "金属/塑料百叶罩包住外机，罩面旧色积灰；百叶缝可见机壳；罩体固定支架锈点，与外墙留散热缝。",
+        "purpose": "外机防护与统一外立面；旧罩积灰呈现后加构件的使用状态。",
+        "implementation": "罩体模块；百叶缝；锈点；与 0055/0203 外机配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_007.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0310",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄窨井",
+        "scene": "夹巷地面低洼处。",
+        "interaction": "查看。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_007",
+        "appearance": "方形/圆形窨井盖约 0.5 m，铸铁锈褐、压纹磨平；井周地砖沉降开裂，缝内塞泥沙；雨后井周先积水。",
+        "purpose": "巷弄地下管线节点；井盖沉降提示窄巷基础年久变形。",
+        "implementation": "井盖模块；沉降裂纹；与 0258 井盖沉降、0160 管线井配套。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_007.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0353",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄墙面爬藤",
+        "scene": "夹巷背阴墙面。",
+        "interaction": "查看。",
+        "source": "候选（背阴巷弄常见爬藤）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_008",
+        "appearance": "藤蔓沿墙缝攀援，叶色深绿偏暗；墙面留吸盘痕，藤叶局部枯黄；墙根长杂草，巷内光线偏弱。",
+        "purpose": "窄巷垂直绿化；暗绿爬藤强化夹巷背阴氛围。",
+        "implementation": "藤蔓面片实例；吸盘痕；枯黄贴片；与 0215 墙面爬藤架、0313 杂草带配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_008.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0354",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "雨水管卡箍",
+        "scene": "外墙落水管固定夹。",
+        "interaction": "查看。",
+        "source": "候选（建筑常规管卡）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_008",
+        "appearance": "铁/塑料卡箍间隔 1 m 固定立管，卡箍锈褐；管壁旧色，卡箍与墙间垫木片；管身接口渗水留痕。",
+        "purpose": "立管固定构件；锈卡箍补充外墙排水设施细节。",
+        "implementation": "卡箍小件阵列；锈斑渗水；与 0256 落水管、0264 水痕配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_008.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0359",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄入户门帘",
+        "scene": "单元门或小店门口布/塑料门帘。",
+        "interaction": "查看；帘可掀动（占位）。",
+        "source": "候选（临街门口常规门帘）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_008",
+        "appearance": "条帘垂挂门楣下，帘条旧色、缺条；帘下摆沾灰，掀动处留缝；门内光线暗，帘边贴旧告示。",
+        "purpose": "入户隔温帘子；旧帘缺条呈现小店/住户日常使用状态。",
+        "implementation": "门帘面片；缺条灰渍；掀动动画占位；与 0224 裁缝铺、0373 茶馆门帘互补。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_008.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0404",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "外墙雨水管弯头",
+        "scene": "落水管底部接地处。",
+        "interaction": "查看。",
+        "source": "候选（建筑常规管弯头）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_009",
+        "appearance": "立管底部 90° 弯头接出墙面，弯头锈褐；管口距地面留缝，墙根地面湿圈；管身接口渗水留痕。",
+        "purpose": "排水立管收口构件；锈弯头与湿圈补充外墙排水细节。",
+        "implementation": "弯头小件；锈斑湿圈；与 0256 落水管、0354 卡箍配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_009.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0409",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄木门",
+        "scene": "单元或院落入口旧木门。",
+        "interaction": "查看；门可开合（占位）。",
+        "source": "候选（老城常见木门）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_009",
+        "appearance": "双开木门旧色，漆面剥落露木纹；门钉/铁件锈褐，门槛石磨圆；门楣挂旧布帘；门缝留光，门板局部变形。",
+        "purpose": "老城院落入口；旧木门与铁件呈现巷弄入户年代感。",
+        "implementation": "门模块 + 铁件；掉漆锈斑；与 0358 门柱、0359 门帘配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_009.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0459",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄铁门",
+        "scene": "院落入口铁栅门。",
+        "interaction": "查看；门可开合（占位）。",
+        "source": "候选（老城常见铁门）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_010",
+        "appearance": "铁栅门旧绿漆，漆面剥落露锈；门轴下垂，门槛石磨圆；门楣挂旧牌，门缝留光，门闩铁件锈褐。",
+        "purpose": "老城院落铁栅入口；锈漆门轴呈现巷弄入户年代感。",
+        "implementation": "门模块 + 铁件；掉漆锈斑；与 0409 木门、0358 门柱配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_010.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0502",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄排水沟截水条",
+        "scene": "夹巷墙根横向截水沟。",
+        "interaction": "查看。",
+        "source": "候选（巷弄常规截水沟）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_011",
+        "appearance": "墙根留窄横沟截流屋面水，沟内嵌沙、塞落叶；沟壁青苔，出口接边沟；沟盖板局部缺一块。",
+        "purpose": "窄巷截排水构造；积沙缺板呈现少维护状态。",
+        "implementation": "截水沟贴片；青苔落叶；与 0453 渗水、0460 沉沙槽配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_011.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0505",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "架空入户线瓷瓶绝缘子",
+        "scene": "墙根/立杆入户线固定处。",
+        "interaction": "查看。",
+        "source": "候选（老城常规架空线绝缘件）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_011",
+        "appearance": "白色瓷瓶卡入铁架，电线绕瓶固定；瓷瓶局部发黄，铁架锈点；多根入户线成束沿墙走。",
+        "purpose": "架空线绝缘固定构件；旧瓷瓶呈现老城线路年代感。",
+        "implementation": "瓷瓶小件阵列；发黄锈架；与 0106 入户盒、0327 拉线地锚配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_011.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0510",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄墙根旧煤渣堆",
+        "scene": "夹巷死角积物。",
+        "interaction": "查看；不可取。",
+        "source": "候选（老城巷弄遗留煤渣）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_011",
+        "appearance": "墙根留一小堆旧煤渣/碎砖，灰黑色；渣面落灰夹落叶，旁靠旧木板；无人清理，地面留黑渍。",
+        "purpose": "巷弄遗留杂物堆；黑渣碎砖强化老城背阴角落质感。",
+        "implementation": "渣堆实例；黑渍木板；与 0115 墙根杂物、0462 废藤椅区分。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_011.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0552",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄红砖墙面碱痕",
+        "scene": "夹巷红砖墙下部。",
+        "interaction": "查看。",
+        "source": "候选（老城砖墙常见碱痕）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_012",
+        "appearance": "砖墙下部泛白碱霜，砖缝返潮；墙皮起泡剥落，地面湿圈夹青苔；背阴处碱痕上延约半人高。",
+        "purpose": "墙面返潮碱蚀细节；白霜砖痕强化窄巷潮湿氛围。",
+        "implementation": "碱痕贴片；湿圈青苔；与 0515 返潮白霜、0453 渗水配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_012.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0555",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 设施",
+        "name": "街边消防栓箱体",
+        "scene": "人行道边消防栓。",
+        "interaction": "查看；栓不可开。",
+        "source": "候选（街道常规消防栓）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_012",
+        "appearance": "铸铁消防栓立地，栓身旧漆斑驳；接口盖锈褐，栓根嵌沙；栓面贴褪色提示标，旁留水迹。",
+        "purpose": "街边消防设施；旧漆锈栓呈现市政设施长期露天。",
+        "implementation": "栓模块；锈斑嵌沙；与既有配电箱、0101 灯杆区分。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_012.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0602",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄墙根旧砖堆",
+        "scene": "夹巷死角砖堆。",
+        "interaction": "查看；不可取。",
+        "source": "候选（老城巷弄常见旧砖堆）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_013",
+        "appearance": "旧砖零碎堆墙根，砖面风化发白；堆下垫旧板，缝内积灰长细草；地面留黑渍，无人清理。",
+        "purpose": "巷弄遗留建材堆；风化砖堆强化老城背阴角落质感。",
+        "implementation": "砖堆实例；白灰草；与 0510 煤渣堆、0115 墙根杂物区分。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_013.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0705",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄墙根旧筐堆",
+        "scene": "夹巷死角筐堆。",
+        "interaction": "查看；不可取。",
+        "source": "候选（老城巷弄常见筐堆）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_015",
+        "appearance": "旧塑料/竹筐 2~3 只摞堆墙根，筐壁磨毛；筐内塞旧布，缝内积灰；地面留黑渍，无人清理。",
+        "purpose": "巷弄遗留筐堆；旧筐黑渍强化老城背阴角落质感。",
+        "implementation": "筐堆实例；磨毛灰；与 0602 砖堆、0655 瓦堆配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_015.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    },
+    {
+      "sourceEntry": {
+        "id": "wg2a-0755",
+        "zone": "world",
+        "subarea": "world:city-donghai-street",
+        "theme": "城市街道 · 巷弄",
+        "name": "巷弄墙根旧木堆",
+        "scene": "夹巷旧木堆。",
+        "interaction": "查看；不可取。",
+        "source": "候选（老城巷弄常见旧木堆）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_016",
+        "appearance": "旧木板/木条零散堆墙根，木面风化发白；混旧砖碎块，缝内积灰；地面留黑渍，旁靠旧筐。",
+        "purpose": "巷弄遗留木料堆；风化木堆强化老城背阴角落质感。",
+        "implementation": "木堆实例；白灰；与 0705 筐堆、0655 瓦堆配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_016.md"
+        },
+        "batch1": false
+      },
+      "statusV26": "preview-record-only",
+      "currentDisposition": null
+    }
+  ],
+  "oldV26StreetTarget": {
+    "file": "street-f5c70bf8dbae0923676d.json",
+    "sha256": "f5c70bf8dbae0923676d5e818f3cbc36c7b2d31e0608aa262470a5513c7e3cf0",
+    "base64Exact": "eyJ2ZXJzaW9uIjoxLCJkaXN0cmljdCI6InN0cmVldCIsInRhcmdldHMiOlt7ImlkIjoid2cyYS0wMDAxIiwiYXQiOlswLDAsLTIuOF0sInN0YW5kIjpbMCwtMy45NV0sImV5ZSI6WzAuMywwLjcyLC0zLjJdfSx7ImlkIjoid2cyYS0wMDAyIiwiYXQiOlstMy40NywwLjEyLC0xLjZdLCJzdGFuZCI6Wy0yLjczLC0xLjZdLCJleWUiOlstMi44OSwwLjc3LC0xLjZdLCJzZWF0IjpbLTMuNDcsMC4xMiwtMS42XX0seyJpZCI6IndnMmEtMDAwMyIsImF0IjpbLTAuODMxMDksMC4wMjYsLTIuMTAxMjJdLCJzdGFuZCI6Wy0wLjgzLC0xLjFdLCJleWUiOlstMC40OSwwLjY1LC0xLjcyXX0seyJpZCI6IndnMmEtMDAwNSIsImF0IjpbLTMuOTc0NTksMS45OTY0NywtNS42NzcyOV0sInN0YW5kIjpbLTMuMDUsLTUuNF0sImV5ZSI6Wy0zLjAyLDIuNDEsLTUuNl19LHsiaWQiOiJ3ZzJhLTAwMDYiLCJhdCI6WzQuNjkwODQsMC4xMjQsLTMuOTI0NjNdLCJzdGFuZCI6WzQuOTUsLTQuMl0sImV5ZSI6WzQuOSwwLjY1LC00LjE0XSwiYWN0aW9uIjoi5ou+6LW35LiA54mH6JC955OjIn0seyJpZCI6IndnMmEtMDAxMCIsImF0IjpbLTUuMTc5NSwwLjU3MDE5LC04LjA0MDAzXSwic3RhbmQiOlstNC4yNSwtOC4wNV0sImV5ZSI6Wy00LjUzLDAuODIsLTguMDhdLCJhY3Rpb24iOiLmiZPlvIDnu7/oibLlnoPlnL7mobbnm5YifSx7ImlkIjoid2cyYS0wMDExIiwiYXQiOlstNS4zOTUwOSwwLjEzNjE1LC0zLjQ0ODc2XSwic3RhbmQiOlstNC43MiwtMy41MV0sImV5ZSI6Wy00LjY5LDAuNjcsLTMuNjJdfSx7ImlkIjoid2cyYS0wMDEyIiwiYXQiOlstMy44MjQzLDEuOTk2MzQsNi44MDAwOV0sInN0YW5kIjpbLTIuOTgsNi44XSwiZXllIjpbLTMuMTMsMi40LDYuNzldfSx7ImlkIjoid2cyYS0wMDE0IiwiYXQiOlswLjQsMC4wMDUsLTguMDZdLCJzdGFuZCI6WzAuNCwtNy41OF0sImV5ZSI6WzAuMywwLjc1LC03LjU4XX0seyJpZCI6IndnMmEtMDA1MSIsImF0IjpbLTMuOTM4MzgsMC4yNzIsLTEwLjY0MDEyXSwic3RhbmQiOlstMy4zNSwtMTAuNjZdLCJleWUiOlstMy41MiwwLjc5LC0xMC42N119LHsiaWQiOiJ3ZzJhLTAwNTIiLCJhdCI6Wy0zLjgxNjUxLDAuMTM1MDIsLTUuNjQ4ODRdLCJzdGFuZCI6Wy0zLjAzLC01LjY4XSwiZXllIjpbLTMuMjgsMC42NiwtNS42Ml19LHsiaWQiOiJ3ZzJhLTAwNTUiLCJhdCI6WzUuMjYxMzksMy4wMjIyMiw3LjE2ODY3XSwic3RhbmQiOls1LjEzLDYuNDVdLCJleWUiOls0Ljk3LDMuMjcsNy4wMl19LHsiaWQiOiJ3ZzJhLTAwNTciLCJhdCI6WzUuMjg1ODMsMC44NTYwMiwtMS4zODgyMV0sInN0YW5kIjpbNC4yNywtMS41N10sImV5ZSI6WzQuNjIsMS4yLC0xLjddfSx7ImlkIjoid2cyYS0wMDU4IiwiYXQiOlstNS40ODEsMS4xMTk1Myw4Ljk3MDA5XSwic3RhbmQiOlstNC40NCw4Ljk0XSwiZXllIjpbLTQuNzQsMS40Nyw4LjldfSx7ImlkIjoid2cyYS0wMDYwIiwiYXQiOls1LjEwMzMzLDIuMTQsLTcuMDgwMDVdLCJzdGFuZCI6WzQuNTUsLTcuMV0sImV5ZSI6WzQuNDUsMi4xNCwtNy4wN119LHsiaWQiOiJ3ZzJhLTAxNTYiLCJhdCI6Wy01Ljk0LDAuMTgyLDIuMDldLCJzdGFuZCI6Wy01LjA1LDIuMDldLCJleWUiOlstNS40LDAuNzgsMi4wOV19LHsiaWQiOiJ3ZzJhLTAxNTgiLCJhdCI6Wy01LjMyNTY5LDAuNzIzNzgsNC4yMTQzNV0sInN0YW5kIjpbLTQuNTEsNC40OV0sImV5ZSI6Wy00LjY1LDAuOTYsNC4zN119LHsiaWQiOiJ3ZzJhLTAxNjAiLCJhdCI6WzMuOTg5NzIsMC4xNDczNiw1LjA0XSwic3RhbmQiOlszLjA0LDUuMDJdLCJleWUiOlszLjQ5LDAuNzEsNS4wNF19LHsiaWQiOiJ3ZzJhLTAxNjEiLCJhdCI6Wy0yLjU3LDAuMDA0LDEuMTNdLCJzdGFuZCI6Wy0yLjUzLDAuMjVdLCJleWUiOlstMi40MywwLjc2LDAuNjddfSx7ImlkIjoid2cyYS0wMTY0IiwiYXQiOlszLjQ5MTg0LDAuMDY3NzEsLTguODAwMzldLCJzdGFuZCI6WzIuNjQsLTguOF0sImV5ZSI6WzIuOTIsMC43OCwtOC42OF19LHsiaWQiOiJ3ZzJhLTAyMDEiLCJhdCI6Wy0zLjM4Nyw1LjM0OTg4LDYuNzk5NzZdLCJzdGFuZCI6Wy0yLjU2LDYuOF0sImV5ZSI6Wy0yLjgsNS4zNiw2LjgyXX0seyJpZCI6IndnMmEtMDIwMiIsImF0IjpbMy44NzI5OSwwLjExNyw5LjcxMDY0XSwic3RhbmQiOlszLDkuNzJdLCJleWUiOlszLjQsMC43NSw5LjYxXX0seyJpZCI6IndnMmEtMDIwNCIsImF0IjpbLTguMTk5MzcsMS45OTk4NCwwLjg4NV0sInN0YW5kIjpbLTguNSwyLjFdLCJleWUiOlstNy44LDEuOSwyLjhdfSx7ImlkIjoid2cyYS0wMjA2IiwiYXQiOlstNS43OTYsMS41MDI0NywtMS43N10sInN0YW5kIjpbLTQuODYsLTEuOF0sImV5ZSI6Wy00Ljk1LDEuNiwtMS43N119LHsiaWQiOiJ3ZzJhLTAyMDciLCJhdCI6WzUuMTgsMC4yMzUsLTUuNzNdLCJzdGFuZCI6WzQuNTIsLTUuNzNdLCJleWUiOls0LjY3LDAuODIsLTUuNjhdfSx7ImlkIjoid2cyYS0wMjEwIiwiYXQiOlstNS41MzgyNywwLjEyOTQ5LC0wLjA0MjkzXSwic3RhbmQiOlstNC45MiwtMC4wNF0sImV5ZSI6Wy01LjAyLDAuNzIsLTAuMTJdfSx7ImlkIjoid2cyYS0wMjExIiwiYXQiOls1LjM4OCwwLjMwOTYzLDUuMTExXSwic3RhbmQiOls0LjcyLDUuMV0sImV5ZSI6WzQuOTksMC42NSw1LjEyXX0seyJpZCI6IndnMmEtMDIxNSIsImF0IjpbNS41MzkxOCwxLjY0NjI5LDEwLjc2MTldLCJzdGFuZCI6WzQuODYsMTAuNzVdLCJleWUiOls0LjgsMS43MiwxMC42OF19XX0K",
+    "bytes": 2715
+  },
+  "modelV26SHA": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7"
+}

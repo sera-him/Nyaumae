@@ -7,7 +7,45 @@ import { worldviewStatsEn, worldviewInfoEn, regionFsiiiStatsEn } from '@/data/wo
 import { getLocale } from '@/lib/i18n';
 import { semanticHighlight } from '@/lib/semanticHighlight';
 import SmartImage from '@/components/SmartImage';
+import ResponsiveImage, { CARD_IMAGE_WIDTHS, PORTAL_IMAGE_WIDTHS } from '@/components/ResponsiveImage';
 import { Calendar, BrainCircuit } from 'lucide-react';
+
+const slidesZh = [
+  { src: '/1.jpg', alt: '气球与糖果屋', title: '气球与糖果屋' },
+  { src: '/1-generated.png', alt: '数学世界', title: '数学世界' },
+  { src: '/2.jpg', alt: '公式与主页的庭院', title: '公式与主页的庭院' },
+  { src: '/2-time-nodes.png', alt: '星界馆的五位角色', title: '星界馆的五位角色' },
+  { src: '/3.jpg', alt: '云朵落进玉桂狗的房间', title: '云朵落进玉桂狗的房间' },
+  { src: '/3-generated.png', alt: '六个世界入口', title: '六个世界入口' },
+];
+
+const slidesEn = [
+  { src: '/1.jpg', alt: 'Balloons and the Candy House', title: 'Balloons and the Candy House' },
+  { src: '/1-generated.png', alt: 'Math World', title: 'Math World' },
+  { src: '/2.jpg', alt: 'The Courtyard of Formulas and the Home Page', title: 'The Courtyard of Formulas and the Home Page' },
+  { src: '/2-time-nodes.png', alt: 'Five Characters in Star Hall', title: 'Five Characters in Star Hall' },
+  { src: '/3.jpg', alt: 'Clouds Drift into Cinnamoroll’s Room', title: 'Clouds Drift into Cinnamoroll’s Room' },
+  { src: '/3-generated.png', alt: 'Six World Entrances', title: 'Six World Entrances' },
+];
+
+
+const slideMetadataZh = [
+  { location: '星界馆 · 环形图书馆', time: '午后', region: '宇宙总览' },
+  { location: '意识深处', time: '永恒', region: '认知空间' },
+  { location: '哲华校园', time: '午后', region: '现实世界' },
+  { location: '时间轴', time: '交错', region: '编年史' },
+  { location: '星界馆 · 休息室', time: '傍晚', region: '日常' },
+  { location: '宇宙交汇处', time: '黄昏', region: '入口' },
+];
+
+const slideMetadataEn = [
+  { location: 'Star Hall · Ring Library', time: 'Afternoon', region: 'Universe Overview' },
+  { location: 'Deep in the Mind', time: 'Eternal', region: 'Cognitive Space' },
+  { location: 'Zhehua Campus', time: 'Afternoon', region: 'The Real World' },
+  { location: 'Timeline', time: 'Interwoven', region: 'Chronicle' },
+  { location: 'Star Hall · Lounge', time: 'Evening', region: 'Everyday' },
+  { location: 'Cosmic Junction', time: 'Dusk', region: 'Entrance' },
+];
 
 export default function WorldOverview() {
   const { ref, isVisible } = useScrollReveal();
@@ -33,6 +71,14 @@ export default function WorldOverview() {
               : semanticHighlight('Neural Connection 是一个存在 12 亿人口的平行数字宇宙。哲华学校科照真学院与德澜思拓公司构成双核心驱动力，AGI 与意识的边界在此模糊。从冯·诺伊曼班的精英选拔到心界 VR 的沉浸式体验，每个意识体都在这个宇宙中寻找自己的神经频率。')}
           </p>
         </motion.div>
+
+        <details className="my-8 rounded-xl border border-white/10 p-4">
+          <summary className="cursor-pointer font-semibold text-nc-text">{_en ? 'Visual archive — six original illustrations' : '世界图鉴 · 六幅原有插画'}</summary>
+          <div className="mt-4"><ResponsiveImage src="/2-generated.png" alt={_en ? "Five figures reading and sharing in the ring library beneath the sunset and stars" : "夕阳与星空下的星界馆，五个身影在环形图书馆中阅读、学习与交流"} widths={PORTAL_IMAGE_WIDTHS} sizes="(max-width: 640px) 90vw, 1000px" loading="lazy" className="w-full rounded-lg"/></div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4">
+            {(_en ? slidesEn : slidesZh).map((image,index) => <figure key={image.src}><ResponsiveImage src={image.src} alt={image.alt} loading="lazy" decoding="async" widths={CARD_IMAGE_WIDTHS} sizes="(max-width: 640px) 90vw, 320px" className="w-full rounded-lg"/><figcaption className="text-sm text-nc-text-secondary mt-2">{image.title}<br/><small>{(_en ? slideMetadataEn : slideMetadataZh)[index].location} · {(_en ? slideMetadataEn : slideMetadataZh)[index].time} · {(_en ? slideMetadataEn : slideMetadataZh)[index].region}</small></figcaption></figure>)}
+          </div>
+        </details>
 
         {/* Overview Images */}
         <div className="world-overview-visuals grid grid-cols-1 sm:grid-cols-2 gap-4 mb-12">

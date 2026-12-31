@@ -1,0 +1,1281 @@
+#femme-atelier {
+  --p: light-dark(#fcf8ed, #222522);
+  --ink: light-dark(#232e2c, #f3e9d5);
+  --muted: light-dark(#635f53, #c1baa9);
+  --teal: light-dark(#14574e, #90daca);
+  --copper: light-dark(#923c23, #f7ae8f);
+  --line: light-dark(#dcd4c0, #4e4d40);
+  --well: light-dark(#f3eddd, #2e322e);
+  --shine: light-dark(#fffcf5, #1a201e);
+  --sel: light-dark(#164e46, #9ed5c5);
+  --on: light-dark(#fff6df, #152a25);
+  --serif: 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+  font:
+    14px/1.65 'Microsoft YaHei',
+    'PingFang SC',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--p);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  isolation: isolate;
+  overflow: hidden;
+  container: femme / inline-size;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+#femme-atelier * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+#femme-atelier button,
+#femme-atelier input,
+#femme-atelier textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+#femme-atelier button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+}
+#femme-atelier [hidden] {
+  display: none !important;
+}
+#femme-atelier button:focus-visible,
+#femme-atelier summary:focus-visible,
+#femme-atelier input:focus-visible,
+#femme-atelier textarea:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+#femme-atelier .hall {
+  height: 147px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(102deg, #122f2d, #204442 58%, #1b3634);
+  padding: 0 22px;
+  color: #fff0d1;
+}
+#femme-atelier .wall {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  opacity: 0.82;
+}
+#femme-atelier .portrait {
+  position: absolute;
+  width: 270px;
+  height: 164px;
+  left: 58%;
+  transform: translateX(-50%);
+  bottom: -2px;
+}
+#femme-atelier .hall:before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(93deg, #102e2bf5 0%, #102e2bd9 23%, transparent 51% 80%, #17362e7a);
+}
+#femme-atelier .headcopy {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 2px;
+}
+#femme-atelier .eyebrow {
+  color: #eac489;
+  letter-spacing: 0.24em;
+  font:
+    600 11px/1.4 Georgia,
+    serif;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#femme-atelier .eyebrow:before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: #d3ac71;
+}
+#femme-atelier .hall-title {
+  font: 700 clamp(19px, 4.1cqw, 31px) / 1.4 var(--serif);
+  color: #fff3d8;
+  margin: 7px 0 5px;
+  letter-spacing: 0.02em;
+}
+#femme-atelier .headcopy small {
+  font-size: 12px;
+  color: #e4d6b5;
+  letter-spacing: 0.09em;
+}
+#femme-atelier .board {
+  background: #112a27fa;
+  box-shadow:
+    0 0 0 3px #142e2b,
+    0 0 0 4px #b68b52;
+  border: 1px solid #8e744b;
+  border-radius: 4px;
+  padding: 6px 12px 7px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 13px;
+  text-align: center;
+  font:
+    600 11px/1.32 Georgia,
+    serif;
+  letter-spacing: 0.04em;
+  color: #e4c493;
+}
+#femme-atelier .board .lamps {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin: 1px 0 6px;
+}
+#femme-atelier .lamps i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #bc9f6d;
+  background: #375148;
+  border-radius: 50%;
+}
+#femme-atelier .board b {
+  color: #fff2d0;
+  font:
+    normal 23px/1.15 Georgia,
+    serif;
+  border-bottom: 1px solid #c8ab76;
+  margin-bottom: 2px;
+}
+#femme-atelier .board em {
+  font:
+    16px/1.2 Georgia,
+    serif;
+  color: #f5dab4;
+}
+#femme-atelier .bar {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+#femme-atelier .bar button {
+  font-weight: 600;
+  position: relative;
+  color: var(--muted);
+  padding: 12px 0 11px;
+}
+#femme-atelier .bar button[aria-pressed='true'] {
+  color: var(--teal);
+}
+#femme-atelier .bar button[aria-pressed='true']:after {
+  position: absolute;
+  height: 3px;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  content: '';
+  border-radius: 3px 3px 0 0;
+  background: currentColor;
+}
+#femme-atelier .bar button span {
+  margin-left: 5px;
+  font:
+    500 12px Georgia,
+    serif;
+}
+#femme-atelier .counter {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+#femme-atelier .picker {
+  display: grid;
+  grid-template-columns: repeat(18, 1fr);
+  gap: 4px;
+  padding: 14px 19px 4px;
+}
+#femme-atelier .picker button {
+  font:
+    500 15px/1 Georgia,
+    serif;
+  border-radius: 5px;
+  background: var(--well);
+  height: 33px;
+  position: relative;
+  border: 1px solid transparent;
+}
+#femme-atelier .picker button:nth-child(n + 13) {
+  color: var(--copper);
+  background: color-mix(in srgb, var(--copper) 7%, var(--p));
+}
+#femme-atelier .picker button:hover {
+  border-color: var(--teal);
+}
+#femme-atelier .picker button[aria-pressed='true'] {
+  background: var(--sel);
+  color: var(--on);
+  font-weight: bold;
+  border-color: var(--sel);
+}
+#femme-atelier .picker button[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+}
+#femme-atelier .folio {
+  padding: 0 21px 5px;
+  overflow-wrap: anywhere;
+}
+#femme-atelier .floorhead {
+  display: flex;
+  align-items: baseline;
+  gap: 7px 12px;
+  flex-wrap: wrap;
+  margin: 14px 0 1px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--teal);
+}
+#femme-atelier h2 {
+  font: 700 20px/1.35 var(--serif);
+  color: var(--teal);
+  margin: 0;
+}
+#femme-atelier .summary {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+#femme-atelier .paper {
+  padding: 13px 0;
+}
+#femme-atelier .paper + .paper {
+  border-top: 1px solid var(--line);
+}
+#femme-atelier .meta,
+#femme-atelier .fline,
+#femme-atelier .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+#femme-atelier .ribbon {
+  font-size: 12px;
+  color: var(--teal);
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  border-radius: 3px;
+  line-height: 1.5;
+  padding: 0 6px;
+  letter-spacing: 0.05em;
+}
+#femme-atelier .ribbon.r1 {
+  color: light-dark(#775215, #f1c58d);
+}
+#femme-atelier .ribbon.r2 {
+  color: var(--copper);
+}
+#femme-atelier h3 {
+  font: 700 16px/1.55 var(--serif);
+  margin: 0;
+}
+#femme-atelier .risk {
+  font-size: 12px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: var(--muted);
+  margin-left: auto;
+  line-height: 1.55;
+}
+#femme-atelier .risk strong {
+  color: var(--copper);
+  font-weight: 500;
+}
+#femme-atelier .risk b {
+  font-weight: 600;
+}
+#femme-atelier .questionrow {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 6px;
+}
+#femme-atelier .q {
+  flex: 1 1 auto;
+  line-height: 1.8;
+  font-size: 15px;
+}
+#femme-atelier .q strong,
+#femme-atelier .answer strong {
+  color: var(--teal);
+}
+#femme-atelier .actions {
+  flex: 0 0 auto;
+  gap: 7px;
+}
+#femme-atelier .actions button,
+#femme-atelier .check {
+  padding: 5px 12px;
+  line-height: 1.6;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--teal);
+  background: var(--shine);
+}
+#femme-atelier .check,
+#femme-atelier .actions .trial {
+  color: var(--on);
+  background: var(--sel);
+  border-color: var(--sel);
+}
+#femme-atelier .actions button:hover,
+#femme-atelier .check:hover {
+  filter: brightness(0.93);
+}
+#femme-atelier .answer,
+#femme-atelier .work {
+  background: var(--well);
+  border-radius: 8px;
+  padding: 11px 13px;
+  margin-top: 10px;
+}
+#femme-atelier .answer {
+  line-height: 1.8;
+}
+#femme-atelier .anskey {
+  display: block;
+  color: var(--teal);
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: pre-wrap;
+}
+#femme-atelier .format {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+#femme-atelier input,
+#femme-atelier textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--shine);
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+#femme-atelier textarea {
+  resize: vertical;
+  font:
+    14px/1.7 Consolas,
+    monospace;
+  display: block;
+}
+#femme-atelier .field {
+  flex: 1 1 125px;
+}
+#femme-atelier .result {
+  font-size: 13px;
+  color: var(--teal);
+  margin-top: 6px;
+}
+#femme-atelier .result:empty {
+  margin: 0;
+}
+#femme-atelier .bad {
+  color: var(--copper);
+}
+#femme-atelier .tagged {
+  color: var(--teal);
+  font-size: 12px;
+}
+#femme-atelier summary {
+  color: var(--teal);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+}
+#femme-atelier details {
+  margin: 7px 0 3px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+#femme-atelier details div {
+  padding: 6px 0 4px;
+}
+#femme-atelier .rulebox {
+  background: var(--well);
+  padding: 6px 12px 7px;
+  border-radius: 6px;
+  margin-top: 11px;
+}
+#femme-atelier .rulebox[open] {
+  margin-bottom: 6px;
+}
+#femme-atelier .code {
+  font:
+    14px/1.7 Consolas,
+    'Microsoft YaHei',
+    monospace;
+  display: block;
+  white-space: pre-wrap;
+  color: var(--teal);
+  margin: 5px 0;
+}
+#femme-atelier .formula {
+  display: block;
+  text-align: center;
+  font:
+    normal 17px/1.85 Cambria,
+    'Times New Roman',
+    var(--serif);
+  padding: 3px 0;
+  color: var(--teal);
+}
+#femme-atelier .notes {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  background: var(--well);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  padding: 9px 20px;
+}
+#femme-atelier .notes strong {
+  font-weight: 500;
+  color: var(--teal);
+}
+#femme-atelier .q sup,
+#femme-atelier .q sub,
+#femme-atelier .answer sub,
+#femme-atelier .answer sup,
+#femme-atelier details sup,
+#femme-atelier details sub {
+  font-size: 0.78em;
+  line-height: 0;
+}
+@container femme (max-width:660px) {
+  #femme-atelier .picker {
+    grid-template-columns: repeat(9, 1fr);
+    padding: 12px 15px 2px;
+  }
+  #femme-atelier .folio {
+    padding: 0 16px 5px;
+  }
+  #femme-atelier .bar {
+    padding: 0 16px;
+  }
+  #femme-atelier .hall {
+    padding: 0 16px;
+    height: 135px;
+  }
+  #femme-atelier .portrait {
+    left: 56%;
+    width: 230px;
+    height: 145px;
+  }
+  #femme-atelier .board {
+    padding: 6px 8px;
+    column-gap: 8px;
+  }
+  #femme-atelier .questionrow {
+    display: block;
+  }
+  #femme-atelier .actions {
+    margin-top: 8px;
+  }
+  #femme-atelier .hall:before {
+    background: linear-gradient(93deg, #102e2bfa 0%, #102e2be8 24%, transparent 53%);
+  }
+}
+@container femme (max-width:470px) {
+  #femme-atelier .hall {
+    height: 127px;
+    padding: 0 12px;
+  }
+  #femme-atelier .hall-title {
+    font-size: 21px;
+    width: 5.5em;
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+  #femme-atelier .portrait {
+    left: 55%;
+    width: 200px;
+    height: 125px;
+  }
+  #femme-atelier .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    gap: 5px;
+  }
+  #femme-atelier .eyebrow:before {
+    width: 9px;
+  }
+  #femme-atelier .headcopy small {
+    font-size: 11px;
+    letter-spacing: 0.03em;
+  }
+  #femme-atelier .headcopy small span {
+    display: none;
+  }
+  #femme-atelier .board {
+    padding: 5px 4px;
+    font-size: 9px;
+    column-gap: 6px;
+  }
+  #femme-atelier .board b {
+    font-size: 19px;
+  }
+  #femme-atelier .board em {
+    font-size: 13px;
+  }
+  #femme-atelier .bar {
+    padding: 0 12px;
+    gap: 14px;
+  }
+  #femme-atelier .bar button {
+    font-size: 13px;
+  }
+  #femme-atelier .counter {
+    font-size: 11px;
+  }
+  #femme-atelier .folio {
+    padding: 0 12px 4px;
+  }
+  #femme-atelier .picker {
+    padding: 10px 11px 2px;
+  }
+  #femme-atelier .risk {
+    gap: 6px;
+    font-size: 11px;
+  }
+  #femme-atelier .meta {
+    gap: 5px 7px;
+  }
+  #femme-atelier h2 {
+    font-size: 18px;
+  }
+  #femme-atelier h3 {
+    font-size: 15px;
+  }
+  #femme-atelier .notes {
+    padding: 9px 12px;
+  }
+  #femme-atelier .work,
+  #femme-atelier .answer {
+    padding: 10px;
+  }
+}
+@container femme (max-width:355px) {
+  #femme-atelier .portrait {
+    left: 50%;
+    width: 176px;
+    height: 109px;
+  }
+  #femme-atelier .board {
+    font-size: 8.5px;
+    column-gap: 4px;
+    padding: 6px 4px;
+  }
+  #femme-atelier .board .lamps {
+    gap: 6px;
+  }
+  #femme-atelier .hall-title {
+    font-size: 20px;
+  }
+  #femme-atelier .risk {
+    margin-left: 0;
+  }
+}
+@media (pointer: coarse) {
+  #femme-atelier .picker {
+    grid-template-columns: repeat(9, 1fr);
+  }
+  #femme-atelier .picker button,
+  #femme-atelier .actions button,
+  #femme-atelier .check {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  #femme-atelier summary {
+    padding: 9px 0;
+  }
+  #femme-atelier input,
+  #femme-atelier textarea {
+    font-size: 16px;
+  }
+  @container femme (max-width:460px) {
+    #femme-atelier .picker {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+  @container femme (max-width:315px) {
+    #femme-atelier .picker {
+      gap: 3px 2px;
+      padding: 9px 5px 2px;
+    }
+  }
+}
+#femme-atelier .hall {
+  height: clamp(140px, 26cqw, 198px);
+}
+#femme-atelier .portrait {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  left: 56%;
+}
+#femme-atelier .headcopy {
+  align-self: flex-end;
+  margin-bottom: 25px;
+}
+#femme-atelier .headcopy .hall-title {
+  font-size: clamp(20px, 3.7cqw, 28px);
+}
+#femme-atelier .board {
+  align-self: flex-start;
+  margin-top: 22px;
+}
+#femme-atelier .board .lit {
+  background: #ffcd58;
+  border-color: #ffedb8;
+  box-shadow: 0 0 8px #eca22a;
+}
+#femme-atelier button:disabled {
+  opacity: 0.53;
+  cursor: default;
+}
+#femme-atelier .bar {
+  gap: 18px;
+}
+#femme-atelier .roundtop,
+#femme-atelier .playrow {
+  display: flex;
+  align-items: center;
+  gap: 9px 14px;
+  flex-wrap: wrap;
+}
+#femme-atelier .roundtop {
+  padding: 14px 0 8px;
+  justify-content: space-between;
+}
+#femme-atelier .roundtop select {
+  font: inherit;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  background: var(--shine);
+  color: var(--ink);
+  border-radius: 7px;
+  padding: 6px 10px;
+  max-width: 100%;
+  min-height: 35px;
+}
+#femme-atelier .coin {
+  color: var(--copper);
+  font-size: 13px;
+}
+#femme-atelier .coin:before {
+  content: '✧';
+  margin-right: 5px;
+}
+#femme-atelier .desk {
+  background: radial-gradient(ellipse at 50% 30%, #2d6053, #1e453e 80%);
+  color: #ffefd0;
+  box-shadow:
+    inset 0 0 0 4px #1f3e37,
+    inset 0 0 0 5px #ad9059;
+  border-radius: 12px;
+  margin: 6px 0 12px;
+  padding: 15px 17px 18px;
+}
+#femme-atelier .deskTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #e4d1a6;
+}
+#femme-atelier .dealgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 2.2cqw, 18px);
+  margin: 13px auto 0;
+  max-width: 618px;
+}
+#femme-atelier .sheet {
+  display: flex;
+  position: relative;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 125px;
+  gap: 6px;
+  line-height: 1.45;
+  color: #4d3923;
+  background: linear-gradient(115deg, #f4e8c8, #fff6de 55%, #efdbac);
+  border-radius: 5px;
+  box-shadow:
+    0 3px #ba9b69,
+    0 7px 12px #102b2470,
+    inset 0 0 0 5px #f4e6c4,
+    inset 0 0 0 6px #b29b6f;
+  padding: 13px 4px;
+}
+#femme-atelier .sheet[data-tier='1'] {
+  color: #804325;
+}
+#femme-atelier .sheet[data-tier='2'] {
+  color: #882a2a;
+}
+#femme-atelier .sheet strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: inherit;
+}
+#femme-atelier .sheet small {
+  font-size: 12px;
+  line-height: 1.45;
+}
+#femme-atelier .sheet .loss {
+  font:
+    700 27px/1.1 Georgia,
+    serif;
+  color: inherit;
+}
+#femme-atelier .sheet.blind {
+  background: linear-gradient(35deg, #724233, #a25a35 60%, #7e3c26);
+  color: #ffedca;
+  box-shadow:
+    0 3px #42261b,
+    0 6px 9px #152d2875,
+    inset 0 0 0 5px #874225,
+    inset 0 0 0 6px #cb995c;
+}
+#femme-atelier .blind .seal {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: #732f27;
+  border: 1px solid #d6a264;
+  box-shadow:
+    inset 0 0 0 2px #732f27,
+    inset 0 0 0 3px #cb8e57;
+  border-radius: 50%;
+  font:
+    normal 24px/1 Georgia,
+    serif;
+}
+#femme-atelier button.sheet:not(:disabled):hover {
+  transform: translateY(-3px);
+}
+#femme-atelier .sheet:focus-visible {
+  outline-color: #ffecb6;
+}
+#femme-atelier .shuffling .sheet {
+  animation: fml-cut 0.5s cubic-bezier(0.35, 0.02, 0.45, 1) both;
+}
+#femme-atelier .shuffling .sheet:first-child {
+  --move: 108%;
+  --tilt: -5deg;
+}
+#femme-atelier .shuffling .sheet:last-child {
+  --move: -108%;
+  --tilt: 5deg;
+}
+#femme-atelier .shuffling .sheet > * {
+  animation: fml-stamp 0.5s ease both;
+}
+@keyframes fml-cut {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  36%,
+  62% {
+    transform: translateX(var(--move, 0)) rotate(var(--tilt, 0)) scale(0.94);
+  }
+}
+@keyframes fml-stamp {
+  0%,
+  85% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+#femme-atelier .turnText {
+  color: var(--ink);
+  margin: 2px 0 5px;
+  line-height: 1.7;
+}
+#femme-atelier .playrow {
+  margin: 10px 0;
+  justify-content: flex-end;
+}
+#femme-atelier .playrow .left {
+  margin-right: auto;
+}
+#femme-atelier .go,
+#femme-atelier .sub {
+  border-radius: 7px;
+  min-height: 38px;
+  padding: 7px 15px;
+  border: 1px solid var(--line);
+  background: var(--shine);
+  color: var(--teal);
+  font-size: 14px;
+}
+#femme-atelier .go {
+  color: var(--on);
+  background: var(--sel);
+  border-color: var(--sel);
+  font-weight: 500;
+}
+#femme-atelier .alert {
+  color: var(--copper);
+  font-size: 13px;
+}
+#femme-atelier .holdings {
+  border-top: 1px solid var(--line);
+  padding: 11px 0 8px;
+}
+#femme-atelier .cardsline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 7px 0;
+}
+#femme-atelier .handitem {
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--well);
+  padding: 6px 10px;
+  color: var(--teal);
+  font-weight: 500;
+}
+#femme-atelier .handitem.sin {
+  color: var(--copper);
+}
+#femme-atelier .handitem[aria-pressed='true'] {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+#femme-atelier .handitem small {
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+#femme-atelier .handinfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 0;
+}
+#femme-atelier .handinfo span {
+  flex: 1 1 190px;
+}
+#femme-atelier .stephead {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  align-items: center;
+  padding: 6px 0 14px;
+  margin-bottom: 4px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+#femme-atelier .stephead strong {
+  font-weight: 700;
+  color: var(--teal);
+}
+#femme-atelier .cardList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px 0;
+}
+#femme-atelier .ability {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 12px;
+  padding: 13px;
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+#femme-atelier .ability .art {
+  font: 22px/1.3 var(--serif);
+  color: #ffe4a3;
+  background: linear-gradient(140deg, #335b51, #12312f);
+  display: grid;
+  place-items: center;
+  align-self: start;
+  height: 72px;
+  box-shadow:
+    inset 0 0 0 4px #24453a,
+    inset 0 0 0 5px #ad915b;
+  border-radius: 5px;
+}
+#femme-atelier .ability.sin .art {
+  background: linear-gradient(140deg, #984527, #4c2632);
+  box-shadow:
+    inset 0 0 0 4px #652f2d,
+    inset 0 0 0 5px #c39766;
+}
+#femme-atelier .ability h3 {
+  margin-bottom: 4px;
+}
+#femme-atelier .ability div.line {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+#femme-atelier .ability div.line.current {
+  color: var(--teal);
+  font-weight: bold;
+}
+#femme-atelier .outcomes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+#femme-atelier .out {
+  background: var(--well);
+  border-radius: 9px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+}
+#femme-atelier .out strong {
+  font:
+    600 22px/1 Georgia,
+    serif;
+  color: var(--teal);
+  padding-left: 10px;
+}
+#femme-atelier .out strong.plus {
+  color: var(--copper);
+}
+#femme-atelier .out div {
+  font-size: 13px;
+}
+#femme-atelier .desc {
+  font-size: 13px;
+  padding: 6px 0;
+  color: var(--muted);
+}
+#femme-atelier .inplay {
+  padding: 12px 0;
+}
+#femme-atelier .inplay + .inplay {
+  border-top: 1px solid var(--line);
+}
+#femme-atelier .inplay .q {
+  margin: 8px 0;
+}
+#femme-atelier .qinfo {
+  display: flex;
+  gap: 5px 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#femme-atelier .pageTitle {
+  font: 700 18px/1.45 var(--serif);
+  color: var(--teal);
+}
+#femme-atelier .partial {
+  color: var(--muted);
+  font-size: 12px;
+}
+#femme-atelier .activeinfo {
+  color: var(--teal);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#femme-atelier .formerr {
+  color: var(--copper);
+  font-size: 13px;
+}
+#femme-atelier .explain {
+  margin-bottom: 10px;
+}
+#femme-atelier .notes {
+  display: block;
+}
+@container femme (max-width:595px) {
+  #femme-atelier .cardList {
+    grid-template-columns: 1fr;
+  }
+  #femme-atelier .portrait {
+    height: 136px;
+    left: 55%;
+  }
+  #femme-atelier .headcopy {
+    margin-bottom: 18px;
+  }
+  #femme-atelier .board {
+    margin-top: 20px;
+  }
+  #femme-atelier .sheet strong {
+    font-size: 15px;
+  }
+  #femme-atelier .sheet .loss {
+    font-size: 22px;
+  }
+  #femme-atelier .bar {
+    gap: 12px;
+  }
+}
+@container femme (max-width:430px) {
+  #femme-atelier .desk {
+    padding: 12px 10px 15px;
+  }
+  #femme-atelier .sheet {
+    min-height: 111px;
+    gap: 6px;
+  }
+  #femme-atelier .sheet small {
+    font-size: 11px;
+  }
+  #femme-atelier .sheet strong {
+    font-size: 14px;
+  }
+  #femme-atelier .stephead {
+    font-size: 12px;
+  }
+  #femme-atelier .bar {
+    gap: 11px;
+  }
+  #femme-atelier .bar button span {
+    display: none;
+  }
+  #femme-atelier .playrow {
+    gap: 8px;
+  }
+  #femme-atelier .go,
+  #femme-atelier .sub {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  #femme-atelier .out {
+    padding: 10px;
+  }
+  #femme-atelier .out strong {
+    font-size: 18px;
+  }
+  #femme-atelier .roundtop select {
+    max-width: 73%;
+  }
+  #femme-atelier .deskTop {
+    font-size: 11px;
+  }
+  #femme-atelier .headcopy small {
+    letter-spacing: 0;
+  }
+  #femme-atelier .portrait {
+    left: 52%;
+    height: 120px;
+  }
+}
+@container femme (max-width:355px) {
+  #femme-atelier .portrait {
+    height: 110px;
+    left: 50%;
+  }
+  #femme-atelier .bar {
+    gap: 9px;
+  }
+  #femme-atelier .bar button {
+    font-size: 12px;
+  }
+  #femme-atelier .stephead {
+    font-size: 11px;
+  }
+  #femme-atelier .deskTop {
+    gap: 4px;
+  }
+  #femme-atelier .sheet small {
+    font-size: 10.5px;
+  }
+}
+@media (pointer: coarse) {
+  #femme-atelier .go,
+  #femme-atelier .sub,
+  #femme-atelier .handitem,
+  #femme-atelier .bar button {
+    min-height: 44px;
+  }
+  #femme-atelier .roundtop select {
+    font-size: 16px;
+  }
+}
+
+#femme-atelier {
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  color-scheme: light dark;
+}
+#femme-atelier .hall-title {
+  color: #fff3d8;
+  font-family: var(--serif);
+}
+#femme-atelier .board {
+  font-variant-numeric: tabular-nums;
+}
+#femme-atelier .bar button[aria-pressed='true']:after {
+  transform: none;
+}
+#femme-atelier .formerr {
+  margin-right: auto;
+}
+#femme-atelier .q {
+  text-wrap: pretty;
+}
+#femme-atelier .q .formula {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#femme-atelier .q + .actions {
+  margin-top: 8px;
+}
+#femme-atelier .entry {
+  display: grid;
+  gap: 8px;
+}
+#femme-atelier .duel-rules {
+  padding: 0 20px 10px;
+}
+#femme-atelier .duel-rules p {
+  margin: 5px 0;
+}
+#femme-atelier details[open] > summary {
+  margin-bottom: 6px;
+}
+#femme-atelier .stage-number {
+  font-variant-numeric: tabular-nums;
+}
+#femme-atelier .answer .anskey {
+  overflow-wrap: anywhere;
+}
+#femme-atelier .attempt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+}
+#femme-atelier .handitem[aria-pressed='true'] {
+  border-color: currentColor;
+}
+#femme-atelier .keep {
+  font-size: 12px;
+  color: var(--teal);
+}
+#femme-atelier .archive-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#femme-atelier .icon-chip {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+@container femme (min-width:800px) {
+  #femme-atelier .portrait {
+    height: 225px;
+  }
+  #femme-atelier .hall {
+    height: 210px;
+  }
+  #femme-atelier .sheet {
+    min-height: 145px;
+  }
+  #femme-atelier .desk {
+    padding: 18px 26px 26px;
+  }
+  #femme-atelier .dealgrid {
+    max-width: 740px;
+  }
+  #femme-atelier .folio {
+    padding: 0 26px 12px;
+  }
+}
+@container femme (max-width:370px) {
+  #femme-atelier .headcopy .hall-title {
+    font-size: 18px;
+  }
+  #femme-atelier .headcopy .eyebrow {
+    letter-spacing: 0;
+    font-size: 8px;
+  }
+  #femme-atelier .roundtop select {
+    max-width: 100%;
+  }
+  #femme-atelier .roundtop {
+    gap: 4px;
+  }
+  #femme-atelier .bar {
+    padding: 0 8px;
+    gap: 8px;
+  }
+  #femme-atelier .deskTop {
+    justify-content: center;
+  }
+}
+@container femme (max-width:290px) {
+  #femme-atelier .picker {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #femme-atelier .hall {
+    padding: 0 8px;
+  }
+  #femme-atelier .board {
+    font-size: 8px;
+    column-gap: 3px;
+  }
+  #femme-atelier .portrait {
+    height: 95px;
+    left: 51%;
+  }
+  #femme-atelier .headcopy .hall-title {
+    font-size: 17px;
+  }
+}

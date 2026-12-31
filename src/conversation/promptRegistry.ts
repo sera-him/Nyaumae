@@ -1,5 +1,5 @@
 import type { PromptDefinition, PromptTestCase, PromptType } from './types.ts';
-import { conversationRepository } from './storage.ts';
+import { conversationRepository, UNCHANGED_AT } from './storage.ts';
 import { nowIso } from './utils.ts';
 
 type BuiltinPromptInput = Pick<
@@ -8,7 +8,8 @@ type BuiltinPromptInput = Pick<
 > & Partial<Pick<PromptDefinition, 'applicableModels' | 'applicableCharacters' | 'applicablePages'>>;
 
 function definePrompt(input: BuiltinPromptInput): PromptDefinition {
-  const timestamp = nowIso();
+  // Installing built-ins on a new device is not a user edit.
+  const timestamp = UNCHANGED_AT;
   return {
     ...input,
     applicableModels: input.applicableModels ?? [],

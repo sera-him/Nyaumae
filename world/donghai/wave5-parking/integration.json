@@ -1,0 +1,118 @@
+{
+  "schema": "W23P-Parking-Repair-V22-Candidate",
+  "candidateOnly": true,
+  "sourceIDs": [
+    "wg2b-0006",
+    "wg2b-0029"
+  ],
+  "baseFormalNative": 726,
+  "originalParkingTargets": 1,
+  "candidateParkingTargets": 3,
+  "baseOriginalSourceSHA": "6557d7dafc6d9b2e44dda77f0192f4393c06fb69f1e1f085413eebc500e157c6",
+  "additionGLBSHA": "59efc1ec218d74eb42485a22e686f81093dc31d2ccbce6bfe217ef72d88513a9",
+  "combinedGLBSHA": "4847f65c40d40a5b0eaafa704112e6622b740167f904e97938403492abb7d729",
+  "assetBytes": 607384,
+  "combinedBytes": 1475440,
+  "addedTriangles": 14990,
+  "addedPrimitives": 48,
+  "addedTextureRecords": 0,
+  "addedRawStorageDelta": 607380,
+  "newBlocks": [
+    [
+      4.2,
+      -3.2,
+      1.34,
+      2.7
+    ],
+    [
+      5.25,
+      -3.775,
+      0.96,
+      1.2
+    ]
+  ],
+  "newTargets": [
+    {
+      "id": "wg2b-0006",
+      "at": [
+        4.346775,
+        0.926,
+        -3.556761
+      ],
+      "stand": [
+        3.4,
+        -4.8
+      ],
+      "eye": [
+        3.665097,
+        1.41488,
+        -4.451893
+      ]
+    },
+    {
+      "id": "wg2b-0029",
+      "at": [
+        5.163463,
+        1.284805,
+        -3.935248
+      ],
+      "stand": [
+        4.95,
+        -5.05
+      ],
+      "eye": [
+        4.979885,
+        1.560173,
+        -4.893935
+      ],
+      "action": "搭话"
+    }
+  ],
+  "controller": {
+    "file": "src/parkingRepairController.mjs",
+    "export": "mountParkingRepair",
+    "clip": "W23P_RepairRoutine",
+    "duration": 10,
+    "tracks": 32,
+    "owner": "W23P_CandidateParkingRepair",
+    "autonomousLoop": true,
+    "noGenericClipBehavior": true,
+    "preserveOldAct": true,
+    "newOnlyAction": "wg2b-0029"
+  },
+  "sourceDispositions": [
+    {
+      "id": "wg2b-0006",
+      "sourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "sourceFileSHA": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "status": "verified candidate, physical key attributes and view only; no driving/collection by design",
+      "partial": false
+    },
+    {
+      "id": "wg2b-0029",
+      "sourceFile": "public/local-scene/details/characters__characters-daily-behavior.json",
+      "sourceFileSHA": "a2167cef06e1e7f0af616c35695767ba696b9d184c3f1683180cb308b34561e6",
+      "status": "verified candidate with real repair/tool cycle; partial source detail",
+      "missing": [
+        "wipe gesture",
+        "hour-dependent workpiece replacement",
+        "no mechanical physical repair solver"
+      ],
+      "canon": "anonymous candidate, no canonical identity",
+      "partial": true
+    }
+  ],
+  "proof": {
+    "numeric": "evidence/final-numeric-proof.json",
+    "rayChecks": 484,
+    "oldRayChecks": 242,
+    "oldPathExact": true,
+    "maxWorkerMotionDistance": 0.16172337156520947,
+    "actualAnimationTracks": 32,
+    "contactMaxMetres": 0.021074836740540174,
+    "fullSweepVertexChecks": 1858197,
+    "fullSweepOutside": 0,
+    "blenderEditableMeshes": 345,
+    "browser": "NOT RUN: Chromium executable missing, cloud install ECONNRESET; independent harness included; production gate pending integrator"
+  }
+}

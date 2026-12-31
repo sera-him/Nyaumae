@@ -1,3 +1,4 @@
+import { emptyClub, restoreClub } from './boardClub';
 import { ENTITY_BY_ID } from './atlas';
 import { ACHIEVEMENT_BY_ID } from './achievements';
 import { SHARD_BY_ID } from './collectibles';
@@ -33,6 +34,7 @@ export function defaultSave(): SaveData {
     peakFlow: 0,
     airSeconds: 0,
     trialRecords: {},
+    boardClub: emptyClub(),
     achievements: [],
   };
 }
@@ -106,6 +108,7 @@ export function validateSave(value: unknown): SaveData | null {
     peakFlow: finite(raw.peakFlow, 0, 0, 100),
     airSeconds: finite(raw.airSeconds, 0, 0, 9999),
     trialRecords: knownTrialRecords(raw.trialRecords),
+    boardClub: restoreClub(raw.boardClub,knownIds(raw.visited,ENTITY_BY_ID)),
     achievements: knownStrings(raw.achievements, ACHIEVEMENT_IDS),
   };
 }

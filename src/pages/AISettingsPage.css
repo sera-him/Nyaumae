@@ -1116,6 +1116,29 @@
   gap: .6rem;
 }
 
+.ai-sync-card .ai-switch-row {
+  margin-block: .9rem;
+}
+
+.ai-sync-card .ai-step-heading p,
+.ai-sync-card .ai-switch-row small,
+.ai-sync-card .ai-capability-note {
+  font-size: .8rem;
+  line-height: 1.55;
+}
+
+.ai-sync-card .ai-step-heading p,
+.ai-sync-card .ai-switch-row small {
+  color: rgba(225, 221, 245, .8);
+}
+
+@media (max-width: 520px) {
+  .ai-sync-card .ai-settings-actions .ai-button {
+    flex: 1 1 auto;
+    white-space: normal;
+  }
+}
+
 .ai-import-box {
   min-height: 8rem;
   margin: .75rem 0 .6rem;

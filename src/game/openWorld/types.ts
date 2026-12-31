@@ -1,4 +1,5 @@
 import type { AchievementStats } from './achievements';
+import type { LocalSceneEntry, LocalSceneSnapshot } from './localScene/types';
 
 export type Quality = 'high' | 'low';
 export type WorldPhase = 'title' | 'playing' | 'paused';
@@ -27,6 +28,11 @@ export interface TrialRecord {
 
 /** Section/page components that can be mounted directly inside the world overlay. */
 export type PageId =
+  | 'world-classes'
+  | 'world-calculators'
+  | 'world-hyper'
+  | 'world-land'
+  | 'math-nyaumae8'
   | 'world-settings'
   | 'world-overview'
   | 'world-qet'
@@ -43,6 +49,8 @@ export type PageId =
   | 'math-nctb'
   | 'characters-network'
   | 'ai-settings'
+  | 'other-ocr'
+  | 'other-api-docs'
   | 'other-codex'
   | 'other-analytics'
   | 'other-okcomputer'
@@ -175,6 +183,7 @@ export interface MeteorState {
 }
 
 export interface WorldSnapshot {
+  boardClub: import('./boardClub').ClubView;
   phase: WorldPhase;
   zone: ZoneId;
   targetId: string | null;
@@ -188,6 +197,7 @@ export interface WorldSnapshot {
   muted: boolean;
   quality: Quality;
   mapOpen: boolean;
+  mapVisited: readonly string[] | null;
   hasSave: boolean;
   panelId: string | null;
   zones: Record<ZoneId, ZoneProgress>;
@@ -232,9 +242,12 @@ export interface WorldSnapshot {
   stats: AchievementStats;
   /** Achievement unlocked most recently, shown as a banner until dismissed. */
   achievementBanner: string | null;
+  /** Optional local scene preview (URL `?localScene`); null when the mode is off. */
+  localScene: LocalSceneSnapshot | null;
 }
 
 export interface SaveData {
+  boardClub: import('./boardClub').ClubState;
   version: 5;
   playerX: number;
   playerZ: number;
@@ -266,4 +279,9 @@ export interface OpenWorldCallbacks {
   /** High-frequency name labels; the host writes them straight to the DOM. */
   onLabels: (labels: ProjectedLabel[]) => void;
   onOpenEntity: (entityId: string) => void;
+  /**
+   * 本地场景预览（可选模式）里打开了一个候选细节。
+   * 走独立通道：不进 `ENTITY_BY_ID`、不点亮、不写存档。
+   */
+  onOpenLocalScene?: (entry: LocalSceneEntry) => void;
 }

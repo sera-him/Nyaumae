@@ -102,8 +102,8 @@ export const storyEditorial: Record<string, StoryEditorialEntry> = {
   },
   'little-girl-in-giant-country': {
     storyId: 'little-girl-in-giant-country',
-    summary: '小满、小谷、喵呜等人物在大人国展开多线经历。两卷合订，适合希望持续跟随人物关系与成长的读者。',
-    lengthLabel: '85 章 · 两卷长篇',
+    summary: '小满、小谷、小禾、喵呜等人物在大人国展开多线经历。三卷合订，适合希望持续跟随人物关系与成长的读者。',
+    lengthLabel: '120 章 · 三卷长篇',
     layer: 'long-form',
     layerLabel: '大人国篇 · 长篇',
     prerequisite: '可直接阅读；出场人物较多，可配合角色档案查找。',

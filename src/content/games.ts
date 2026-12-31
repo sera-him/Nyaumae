@@ -177,6 +177,16 @@ export const GAME_CATALOG: GameCatalogEntry[] = [
     },
   },
 
+  {
+    id: 'femme-library', category: 'games', icon: '📚', color: '#58cbb2',
+    name: { zh: '卷王女神的图书馆', en: 'The Library of the Study Goddess' },
+    desc: {
+      zh: '坐到卷王对面，挑战十八层数学题。先看扣分，再盲选试卷。答对不扣分，答错重扣。卷王点亮三盏灯后，下轮加试。',
+      en: 'Face a study goddess across 18 floors of math. Check the stakes, pick a sealed paper and play your cards. Correct answers cost nothing. Questions are in Chinese.',
+    },
+    sessionNote: { zh: '当前局仅在本页保留', en: 'This session stays on this page' },
+  },
+
   /* ─── Scratch 作品 ─── */
 
   {

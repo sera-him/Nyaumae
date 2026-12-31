@@ -1,12 +1,20 @@
 ﻿import { useEffect, useRef, useState } from 'react';
 import { Languages } from 'lucide-react';
-import { getLocale, setLocale, type Locale } from '@/lib/i18n';
+import { getLocale, setLocale, LOCALE_EVENT, type Locale } from '@/lib/i18n';
 
 /** Skip link + working page translation + global keyboard: `/` searches, `Esc` blurs. */
 export default function SiteAids() {
   const [locale, setActiveLocale] = useState<Locale>(() => getLocale());
   const [hint, setHint] = useState<string | null>(null);
   const hintTimer = useRef<number | null>(null);
+
+  // A reader may explicitly open an original-language text. Keep the global
+  // language button consistent with any route-local locale change.
+  useEffect(() => {
+    const sync = () => setActiveLocale(getLocale());
+    window.addEventListener(LOCALE_EVENT, sync);
+    return () => window.removeEventListener(LOCALE_EVENT, sync);
+  }, []);
 
   useEffect(() => () => {
     if (hintTimer.current !== null) window.clearTimeout(hintTimer.current);
@@ -43,7 +51,7 @@ export default function SiteAids() {
     // Switching back to zh-CN is a pure restore: no banner, because the
     // Chinese experience must stay exactly as authored.
     if (next === 'en') {
-      showHint('Site copy is now in English. Novels and poems keep their original Chinese.');
+      showHint('Site copy is now in English. The reader shows the available edition.');
     }
   };
 

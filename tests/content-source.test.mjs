@@ -93,6 +93,26 @@ test('开放世界数据接口：实体 id 唯一、双语齐全、面板引用�
   assert.equal(entityIds.size, new Set(ENTITIES.map((entity) => entity.id)).size, '布局后实体 id 出现重复');
 });
 
+test('开放世界数据接口：角色面板不张冠李戴（撞 id 的额外角色用 extra: 前缀）', () => {
+  const dataset = buildOpenWorldDataset();
+  const seeds = Object.values(dataset.seeds).flat();
+  const extraZero = seeds.find((seed) => seed.id === 'characters:extra:zero');
+  assert.ok(extraZero, '缺少额外角色「零」的世界实体');
+  // 回归护栏：曾经这里传的是裸 id 'zero'，面板会静默显示主角组的零，
+  // 而注册表里真正的额外角色记录 character:extra:zero 成了没有落点的孤儿。
+  assert.equal(extraZero.panel.type, 'character');
+  assert.equal(extraZero.panel.id, 'extra:zero');
+
+  // 通用护栏：不允许两个不同的角色实体指向同一条内容记录。
+  const seen = new Map();
+  for (const seed of seeds) {
+    if (seed.panel.type !== 'character') continue;
+    const key = seed.panel.id;
+    assert.ok(!seen.has(key), `实体 ${seen.get(key)} 与 ${seed.id} 指向同一条角色记录 ${key}`);
+    seen.set(key, seed.id);
+  }
+});
+
 test('开放世界渲染层只消费数据接口：布局与区域完整', () => {
   assert.equal(ZONES.length, 9);
   assert.equal(TOTAL_ENTITIES, ENTITIES.length);

@@ -1,3 +1,4 @@
+import { getLocale } from '@/lib/i18n';
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import type { PageId } from '@/game/openWorld/types';
 
@@ -6,6 +7,11 @@ type AnyPanel = LazyExoticComponent<ComponentType<Record<string, unknown>>>;
 const MathModelsEmbedded = lazy(() => import('@/pages/MathModelsPage'));
 
 const PAGES: Partial<Record<PageId, AnyPanel>> = {
+  'world-classes': lazy(() => import('@/sections/Organizations').then(m => ({ default: m.ClassTable }))),
+  'world-calculators': lazy(() => import('./RuleLab')),
+  'world-hyper': lazy(() => import('@/sections/HyperCommunication')),
+  'world-land': lazy(() => import('@/sections/LandAllocationPolicy')),
+  'math-nyaumae8': lazy(() => import('@/sections/MiiaMathNotes').then(m => ({ default: () => <m.Nyaumae8Page en={getLocale() === 'en'} /> }))),
   'world-settings': lazy(() => import('@/sections/WorldSettings')),
   'world-overview': lazy(() => import('@/sections/WorldOverview')),
   'world-qet': lazy(() => import('@/sections/QETSection')),
@@ -21,6 +27,8 @@ const PAGES: Partial<Record<PageId, AnyPanel>> = {
   'math-nctb': lazy(() => import('@/pages/NctbPage')),
   'characters-network': lazy(() => import('@/sections/CharacterNetwork')),
   'ai-settings': lazy(() => import('@/pages/AISettingsPage')),
+  'other-ocr': lazy(() => import('@/pages/HandwritingOcrPage')),
+  'other-api-docs': lazy(() => import('@/pages/ApiDocs').then(m => ({ default: m.WorldApiDirectory }))),
   'other-codex': lazy(() => import('@/pages/CodexPage')),
   'other-analytics': lazy(() => import('@/pages/DataStatsPage')),
   'other-okcomputer': lazy(() => import('@/pages/OKComputer')),

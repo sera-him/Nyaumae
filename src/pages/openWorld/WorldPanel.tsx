@@ -3,6 +3,8 @@ import { Link } from 'react-router';
 import { ExternalLink, X } from 'lucide-react';
 import type { WorldEntity } from '@/game/openWorld/types';
 import { useLocale } from '@/hooks/useLocale';
+import type { ClubAction, ClubView } from '@/game/openWorld/boardClub';
+import BoardClub from './panels/BoardClub';
 import DirectoryPanel from './panels/DirectoryPanel';
 import TextPanel from './panels/TextPanel';
 import StoryPanel from './panels/StoryPanel';
@@ -21,6 +23,8 @@ import '@/pages/AuroraChat.css';
 
 interface WorldPanelProps {
   entity: WorldEntity;
+  club?: ClubView;
+  onClub?: (action:ClubAction)=>boolean;
   onClose: () => void;
   onOpen: (id: string) => void;
   onTravel: (id: string) => void;
@@ -58,7 +62,7 @@ function PanelBody({ entity, onOpen, onTravel }: Omit<WorldPanelProps, 'onClose'
   }
 }
 
-export default function WorldPanel({ entity, onClose, onOpen, onTravel }: WorldPanelProps) {
+export default function WorldPanel({ entity, onClose, onOpen, onTravel, club, onClub }: WorldPanelProps) {
   const en = useLocale() === 'en';
 
   useEffect(() => {
@@ -74,7 +78,7 @@ export default function WorldPanel({ entity, onClose, onOpen, onTravel }: WorldP
   }, [onClose]);
 
   const wide = WIDE_PANELS.has(entity.panel.type)
-    || (entity.panel.type === 'page' && ['math-nctb', 'other-codex', 'other-analytics', 'ai-settings', 'math-fsiii'].includes(entity.panel.page));
+    || (entity.panel.type === 'page' && ['math-nctb', 'other-ocr', 'other-codex', 'other-analytics', 'ai-settings', 'math-fsiii'].includes(entity.panel.page));
 
   return (
     <div className="ow-panel-backdrop" onMouseDown={onClose}>
@@ -101,7 +105,11 @@ export default function WorldPanel({ entity, onClose, onOpen, onTravel }: WorldP
         </header>
         <div className="ow-panel-body">
           <Suspense fallback={<div className="ow-panel-loading"><span>{en ? 'Opening…' : '正在打开…'}</span></div>}>
-            <PanelBody entity={entity} onOpen={onOpen} onTravel={onTravel} />
+            {club && onClub ? (
+              <BoardClub key={entity.id} entity={entity.id} view={club} onAction={onClub} onTravel={onTravel}>
+                <PanelBody entity={entity} onOpen={onOpen} onTravel={onTravel} />
+              </BoardClub>
+            ) : <PanelBody entity={entity} onOpen={onOpen} onTravel={onTravel} />}
           </Suspense>
         </div>
       </section>

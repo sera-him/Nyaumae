@@ -1,0 +1,1427 @@
+{
+  "candidateOnly": true,
+  "base": {
+    "v15TargetSHA256": "d60d7342100356fe034d76159a797bc61e384e6d6d8e96cbd5bc67461f327c5a",
+    "v15CampusTS": "a53500f65b43d39c523227af35711b954929b9dcc4ff955a9c0654371f54d8f2",
+    "v15AuthorTS": "90da5b97af6b5eddb3379351b4b1c626380b9fff4613f91bafa789787978c181",
+    "campusGLB": "fad0c46e4ccfe43890c0ed5288e8e169244858193a9996896d0f056aeabe0a81",
+    "v15ReadingGLB": "be37bdf04a03b882d8f192d3dbe18a2f5213b7955dc1c9172469888d0f86b83e",
+    "v15InputZIP": "e101a6ff3edb8b3c56c02f716d5ad11a264cf4c5587d043bb32418aab2b59760",
+    "v15SupplementZIP": "211af9ee1ad1aabe7c46d63b082b8194216315a5e3c8212bbf23b81c22790165",
+    "travelUsedSHA256": "5539e409403ebb47989fe1a3f83585472cb962d0572bf30884927aab7b21e833",
+    "travelV15ReportedSHA256": "7cd1bc70112f4b0f8c1b61d103a9f0a6431c3a1ff9c1254894e6664b8f3fca7c"
+  },
+  "priorE4": "2c88eacb12b0a9607fe7eabcb2eaa41203326afe6eb0ad5d666a521c722fe3f1",
+  "newAsset": "E4b-Campus-Micro-Additive.glb",
+  "newAssetSHA256": "5eb9f44e6a6a9d2205a449e801895e04d65a2867ee250adc967a714fd44fe0a2",
+  "position": [
+    0,
+    0,
+    0
+  ],
+  "targets": [
+    {
+      "id": "wg2b-0014",
+      "at": [
+        -1.1839879295811397,
+        1.4249999423821766,
+        -0.1802546260836169
+      ],
+      "stand": [
+        -1.15,
+        -0.9
+      ],
+      "eye": [
+        -1.15,
+        1.58,
+        -0.9
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID0014_StudyWall",
+      "inspect": "W4E2_StudyBoard",
+      "firstRay": {
+        "names": [
+          "W4E2_StudyBoard_4",
+          "W4E2_StudyBoard",
+          "W4E2_ID0014_StudyWall",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -1.1839879295811397,
+          1.4249999423821764,
+          -0.18025462608361745
+        ],
+        "distance": 0.7370302575151
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-0108",
+      "at": [
+        -8.19390841837253,
+        1.6825533190487125,
+        0.16699999943375576
+      ],
+      "stand": [
+        -8.25,
+        0.96
+      ],
+      "eye": [
+        -8.25,
+        1.58,
+        0.96
+      ],
+      "reach": 0.9849812994200142,
+      "node": "W4E2_ID0108_ArtGallery",
+      "inspect": "W4E2_GalleryArt1",
+      "firstRay": {
+        "names": [
+          "W4E2_GalleryArt1_Print",
+          "W4E2_GalleryFrame1",
+          "W4E2_ID0108_ArtGallery",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -8.19390841837253,
+          1.6825533190487125,
+          0.16699999943375587
+        ],
+        "distance": 0.8015687429506333
+      },
+      "kind": "new-micro",
+      "strictInspect": false,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-0660",
+      "at": [
+        -3.2013000746568046,
+        1.5361453592777252,
+        0.16439999888340628
+      ],
+      "stand": [
+        -3.13,
+        1.04
+      ],
+      "eye": [
+        -3.13,
+        1.58,
+        1.04
+      ],
+      "reach": 1.0684981858839804,
+      "node": "W4E2_ID0660_SmallRecessBoard",
+      "inspect": "W4E2_SmallBoard",
+      "firstRay": {
+        "names": [
+          "W4E2_SmallBoard_2",
+          "W4E2_SmallBoard",
+          "W4E2_ID0660_SmallRecessBoard",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -3.2013000746568046,
+          1.5361453592777252,
+          0.16439999888340628
+        ],
+        "distance": 0.879592116900965
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-0259",
+      "at": [
+        -5.193033250048757,
+        1.083219977716605,
+        0.2654999941587448
+      ],
+      "stand": [
+        -5.18,
+        0.94
+      ],
+      "eye": [
+        -5.18,
+        1.58,
+        0.94
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID0259_CorridorHooks",
+      "inspect": "W4E2_HallMetalHooks",
+      "firstRay": {
+        "names": [
+          "W4E2_HallMetalHooks_4",
+          "W4E2_HallMetalHooks",
+          "W4E2_ID0259_CorridorHooks",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -5.193033250048757,
+          1.083219977716605,
+          0.2654999941587447
+        ],
+        "distance": 0.8378009990603816
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-1706",
+      "at": [
+        -0.5865000063344515,
+        1.3332199777166047,
+        -0.7586333372213392
+      ],
+      "stand": [
+        -1.17,
+        -0.65
+      ],
+      "eye": [
+        -1.17,
+        1.58,
+        -0.65
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1706_CoatHooks",
+      "inspect": "W4E2_ClassroomCoatHooks",
+      "firstRay": {
+        "names": [
+          "W4E2_ClassroomCoatHooks_4",
+          "W4E2_ClassroomCoatHooks",
+          "W4E2_ID1706_CoatHooks",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -0.5865000063344517,
+          1.3332199777166045,
+          -0.7586333372213392
+        ],
+        "distance": 0.6427859861273675
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-1106",
+      "at": [
+        -3.076000067944668,
+        1.2761700103680294,
+        -0.17712772478820238
+      ],
+      "stand": [
+        -3.3,
+        -0.5800000000000001
+      ],
+      "eye": [
+        -3.3,
+        1.58,
+        -0.5800000000000001
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1106_InnerScheduleSleeve",
+      "inspect": "W4E2_SchedulePocket",
+      "firstRay": {
+        "names": [
+          "W4E2_SchedulePocket_4",
+          "W4E2_SchedulePocket",
+          "W4E2_ID1106_InnerScheduleSleeve",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -3.0760000679446686,
+          1.2761700103680294,
+          -0.17712772478820227
+        ],
+        "distance": 0.552082151762659
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-0409",
+      "at": [
+        -9.791873027880987,
+        1.2981255313303943,
+        2.2748200744390488
+      ],
+      "stand": [
+        -9.78,
+        3.03
+      ],
+      "eye": [
+        -9.78,
+        1.58,
+        3.03
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID0409_AnnouncementClip",
+      "inspect": "W4E2_AnnouncementPage",
+      "firstRay": {
+        "names": [
+          "W4E2_AnnouncementPage",
+          "W4E2_AnnouncementPagePivot",
+          "W4E2_ID0409_AnnouncementClip",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -9.791873027880987,
+          1.2981255313303943,
+          2.2748200744390488
+        ],
+        "distance": 0.8061581140502337
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "翻看公告夹页",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_AnnouncementPagePivot",
+        "clip": "W4E2_ClipPage",
+        "closeAction": "翻回夹页",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "wg2b-0258",
+      "at": [
+        -3.2241698491076627,
+        2.17638206978639,
+        -5.704333477964004
+      ],
+      "stand": [
+        -3.28,
+        -4.82
+      ],
+      "eye": [
+        -3.28,
+        1.58,
+        -4.82
+      ],
+      "reach": 1.0760940728819774,
+      "node": "W4E2_ID0258_ClassWallClock",
+      "inspect": "W4E2_ClockHousing",
+      "firstRay": {
+        "names": [
+          "W4E2_ClockHousing_2",
+          "W4E2_ClockHousing",
+          "W4E2_ID0258_ClassWallClock",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -3.2241698491076627,
+          2.17638206978639,
+          -5.704333477964004
+        ],
+        "distance": 1.068098440762489
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "观察候选走时",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_ClockMinuteHand",
+        "clip": "W4E2_ClockPulse",
+        "closeAction": "停止示例",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "pulse"
+      },
+      "clockSimulation": {
+        "hourNode": "W4E2_ClockHourHand",
+        "minuteNode": "W4E2_ClockMinuteHand",
+        "secondNode": "W4E2_ClockSecondHand",
+        "localAxis": "Z",
+        "requiresActualCampusHour": true,
+        "note": "accelerated GLB pulse is only demonstration"
+      }
+    },
+    {
+      "id": "wg2b-1007",
+      "at": [
+        -6.76949988802274,
+        0.7493066477278869,
+        -4.756166494141023
+      ],
+      "stand": [
+        -6.18,
+        -4.59
+      ],
+      "eye": [
+        -6.18,
+        1.58,
+        -4.59
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1007_LecternChalkSlot",
+      "inspect": "W4E2_ActualLecternTrough",
+      "firstRay": {
+        "names": [
+          "W4E2_ActualLecternTrough_1",
+          "W4E2_ActualLecternTrough",
+          "W4E2_ID1007_LecternChalkSlot",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -6.76949988802274,
+          0.749306647727887,
+          -4.756166494141023
+        ],
+        "distance": 1.0320721230917023
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-1056",
+      "at": [
+        -6.405666609605153,
+        0.9073466567012166,
+        -5.575833094616732
+      ],
+      "stand": [
+        -6.26,
+        -5.03
+      ],
+      "eye": [
+        -6.26,
+        1.58,
+        -5.03
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1056_ChalkDustBox",
+      "inspect": "W4E2_SteelDustReceptacle",
+      "firstRay": {
+        "names": [
+          "W4E2_SteelDustReceptacle_1",
+          "W4E2_SteelDustReceptacle",
+          "W4E2_ID1056_ChalkDustBox",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -6.405666609605153,
+          0.9073466567012168,
+          -5.575833094616732
+        ],
+        "distance": 0.8784162160296036
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-0063",
+      "at": [
+        -10.123426628609499,
+        0.796779712041219,
+        0.6294133265813191
+      ],
+      "stand": [
+        -10.07,
+        1
+      ],
+      "eye": [
+        -10.07,
+        1.58,
+        1
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID0063_HallWaterDispenser",
+      "inspect": "W4E2_WaterDispenserCabinet",
+      "firstRay": {
+        "names": [
+          "W4E2_WaterDispenserCabinet_4",
+          "W4E2_WaterDispenserCabinet",
+          "W4E2_ID0063_HallWaterDispenser",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -10.123426628609499,
+          0.7967797120412192,
+          0.6294133265813191
+        ],
+        "distance": 0.8681145699908105
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "试用饮水机",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_WaterFlowPulse",
+        "clip": "W4E2_WaterPulse",
+        "closeAction": "关闭水流",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "pulse"
+      }
+    },
+    {
+      "id": "wg2b-0359",
+      "at": [
+        -10.28756175438563,
+        0.9659999907016755,
+        0.36000001430511486
+      ],
+      "stand": [
+        -10.33,
+        1.04
+      ],
+      "eye": [
+        -10.33,
+        1.58,
+        1.04
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID0359_HallPaperCups",
+      "inspect": "W4E2_CupRackAndStack",
+      "firstRay": {
+        "names": [
+          "W4E2_CupRackAndStack_1",
+          "W4E2_CupRackAndStack",
+          "W4E2_ID0359_HallPaperCups",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -10.28756175438563,
+          0.9659999907016755,
+          0.36000001430511486
+        ],
+        "distance": 0.9171679217320078
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "放置纸杯样件",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_PaperCupDemo",
+        "clip": "W4E2_PaperCup",
+        "closeAction": "放回纸杯",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "wg2b-1058",
+      "at": [
+        -7.951029812233659,
+        0.6799408247073491,
+        -8.306550044237325
+      ],
+      "stand": [
+        -7.720000000000001,
+        -9.06
+      ],
+      "eye": [
+        -7.720000000000001,
+        1.58,
+        -9.06
+      ],
+      "reach": 0.9780746220882244,
+      "node": "W4E2_ID1058_CatalogDrawer",
+      "inspect": "W4E2_ActualIndexDrawer",
+      "firstRay": {
+        "names": [
+          "W4E2_ActualIndexDrawer_2",
+          "W4E2_ActualIndexDrawer",
+          "W4E2_CatalogDrawerSlide",
+          "W4E2_ID1058_CatalogDrawer",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -7.951029812233659,
+          0.6799408247073481,
+          -8.306550044237325
+        ],
+        "distance": 1.196314393881474
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "拉开索引抽屉",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_CatalogDrawerSlide",
+        "clip": "W4E2_IndexDrawer",
+        "closeAction": "推回抽屉",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "wg2b-1759",
+      "at": [
+        -7.6921664786772785,
+        0.5783066693693404,
+        -8.328500233229901
+      ],
+      "stand": [
+        -7.300000000000001,
+        -8.87
+      ],
+      "eye": [
+        -7.300000000000001,
+        1.58,
+        -8.87
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1759_DrawerPull",
+      "inspect": "W4E2_CopperRingHandle",
+      "firstRay": {
+        "names": [
+          "W4E2_CopperRingHandle_1",
+          "W4E2_CopperRingHandle",
+          "W4E2_ID1759_DrawerPull",
+          "W4E2_CatalogDrawerSlide",
+          "W4E2_ID1058_CatalogDrawer",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -7.692166446483414,
+          0.5783067516006908,
+          -8.328500277682883
+        ],
+        "distance": 1.2043279598621552
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "linkedActionId": "wg2b-1058"
+    },
+    {
+      "id": "wg2b-0362",
+      "at": [
+        -8.140500034306095,
+        0.9908066590627035,
+        -8.19833324191528
+      ],
+      "stand": [
+        -8,
+        -8.98
+      ],
+      "eye": [
+        -8,
+        1.58,
+        -8.98
+      ],
+      "reach": 0.984193414940397,
+      "node": "W4E2_ID0362_CardCatalogBox",
+      "inspect": "W4E2_WoodCatalogCase",
+      "firstRay": {
+        "names": [
+          "W4E2_WoodCatalogCase_2",
+          "W4E2_WoodCatalogCase",
+          "W4E2_ID0362_CardCatalogBox",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -8.140500034306095,
+          0.9908066590627036,
+          -8.19833324191528
+        ],
+        "distance": 0.9888842062342504
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "翻看书目卡样张",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_CatalogCardLift",
+        "clip": "W4E2_CatalogCard",
+        "closeAction": "放回书目卡",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "wg2b-1559",
+      "at": [
+        -7.336149789926381,
+        1.1913135945796967,
+        -8.104509706824178
+      ],
+      "stand": [
+        -7.260000000000001,
+        -8.73
+      ],
+      "eye": [
+        -7.260000000000001,
+        1.58,
+        -8.73
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1559_CatalogueTerminal",
+      "inspect": "W4E2_CatalogueMachine",
+      "firstRay": {
+        "names": [
+          "W4E2_CatalogueMachine_4",
+          "W4E2_CatalogueMachine",
+          "W4E2_ID1559_CatalogueTerminal",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -7.336149789926381,
+          1.1913135945796967,
+          -8.104509706824178
+        ],
+        "distance": 0.7403472287525583
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "查看检索样例",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_SearchResultLayer",
+        "clip": "W4E2_SearchSample",
+        "closeAction": "返回示例初页",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "wg2b-1208",
+      "at": [
+        -7.557766700381397,
+        0.4557290772596998,
+        -8.695839747942477
+      ],
+      "stand": [
+        -7.370000000000001,
+        -8.97
+      ],
+      "eye": [
+        -7.370000000000001,
+        1.58,
+        -8.97
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1208_CatalogueLowSeat",
+      "inspect": "W4E2_RealLowStool",
+      "firstRay": {
+        "names": [
+          "W4E2_RealLowStool_3",
+          "W4E2_RealLowStool",
+          "W4E2_ID1208_CatalogueLowSeat",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -7.557766700381398,
+          0.45572907725969936,
+          -8.695839747942477
+        ],
+        "distance": 1.1723503253292864
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "seat": [
+        -7.73,
+        0.46,
+        -8.53
+      ],
+      "seatStand": [
+        -7.25,
+        -8.91
+      ],
+      "seatYaw": 0
+    },
+    {
+      "id": "wg2b-0512",
+      "at": [
+        -8.160333775708073,
+        1.1478066444396977,
+        -10.675666259372074
+      ],
+      "stand": [
+        -7.77,
+        -10.67
+      ],
+      "eye": [
+        -7.77,
+        1.58,
+        -10.67
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID0512_PeriodicalRack",
+      "inspect": "W4E2_PeriodicalRackFrame",
+      "firstRay": {
+        "names": [
+          "W4E2_PeriodicalRackFrame_4",
+          "W4E2_PeriodicalRackFrame",
+          "W4E2_ID0512_PeriodicalRack",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -8.160333775708073,
+          1.1478066444396982,
+          -10.675666259372074
+        ],
+        "distance": 0.5823947626346458
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-0662",
+      "at": [
+        -8.160333775708073,
+        1.1478066444396973,
+        -9.695666717135746
+      ],
+      "stand": [
+        -7.77,
+        -9.71
+      ],
+      "eye": [
+        -7.77,
+        1.58,
+        -9.71
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID0662_NewspaperRack",
+      "inspect": "W4E2_NewspaperRackFrame",
+      "firstRay": {
+        "names": [
+          "W4E2_NewspaperRackFrame_5",
+          "W4E2_NewspaperRackFrame",
+          "W4E2_ID0662_NewspaperRack",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -8.160333775708073,
+          1.147806644439697,
+          -9.695666717135746
+        ],
+        "distance": 0.5825435572098131
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-1010",
+      "at": [
+        -8.120166774912258,
+        1.0824999883770943,
+        -10.89416696775307
+      ],
+      "stand": [
+        -7.77,
+        -10.870000000000001
+      ],
+      "eye": [
+        -7.77,
+        1.58,
+        -10.870000000000001
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1010_NewIssueCard",
+      "inspect": "W4E2_RecommendationHolder",
+      "firstRay": {
+        "names": [
+          "W4E2_RecommendationHolder_1",
+          "W4E2_RecommendationHolder",
+          "W4E2_ID1010_NewIssueCard",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -8.120166774912258,
+          1.0824999883770943,
+          -10.89416696775307
+        ],
+        "distance": 0.608857186988559
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-0412",
+      "at": [
+        -6.97050001937896,
+        1.0676533430814743,
+        -12.16833311971277
+      ],
+      "stand": [
+        -6.95,
+        -11.72
+      ],
+      "eye": [
+        -6.95,
+        1.58,
+        -11.72
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID0412_SpineBookmarks",
+      "inspect": "W4E2_PaperSpineRibbons",
+      "firstRay": {
+        "names": [
+          "W4E2_PaperSpineRibbons_3",
+          "W4E2_PaperSpineRibbons",
+          "W4E2_ID0412_SpineBookmarks",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -6.97050001937896,
+          1.0676533430814743,
+          -12.16833311971277
+        ],
+        "distance": 0.6811181497226027
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-1108",
+      "at": [
+        -6.229989044368267,
+        0.24776084472735715,
+        -9.95001981034875
+      ],
+      "stand": [
+        -6.18,
+        -8.67
+      ],
+      "eye": [
+        -6.18,
+        1.58,
+        -8.67
+      ],
+      "reach": 1.470995557932228,
+      "node": "W4E2_ID1108_ReadingDeskFootRail",
+      "inspect": "W4E2_FootRailWithSeats",
+      "firstRay": {
+        "names": [
+          "W4E2_FootRailWithSeats_3",
+          "W4E2_FootRailWithSeats",
+          "W4E2_ID1108_ReadingDeskFootRail",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -6.229989044368267,
+          0.24776084472735715,
+          -9.95001981034875
+        ],
+        "distance": 1.8481912201619226
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false
+    },
+    {
+      "id": "wg2b-1609",
+      "at": [
+        -3.902169890720039,
+        0.737813616792361,
+        -9.775823297533988
+      ],
+      "stand": [
+        -4.42,
+        -9.790000000000001
+      ],
+      "eye": [
+        -4.42,
+        1.58,
+        -9.790000000000001
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1609_BorrowCardSleeves",
+      "inspect": "W4E2_ThreeCardSleeveHolder",
+      "firstRay": {
+        "names": [
+          "W4E2_ThreeCardSleeveHolder_2",
+          "W4E2_ThreeCardSleeveHolder",
+          "W4E2_ID1609_BorrowCardSleeves",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -3.902169890720039,
+          0.737813616792361,
+          -9.775823297533988
+        ],
+        "distance": 0.9887501732136699
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "抽出借阅证套样件",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_BorrowCardSlide",
+        "clip": "W4E2_BorrowCard",
+        "closeAction": "插回卡套",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "wg2b-1709",
+      "at": [
+        -3.741437857349714,
+        0.8350000067924461,
+        -9.406999923288822
+      ],
+      "stand": [
+        -4.42,
+        -9.52
+      ],
+      "eye": [
+        -4.42,
+        1.58,
+        -9.52
+      ],
+      "reach": 0.95,
+      "node": "W4E2_ID1709_BookReturnMat",
+      "inspect": "W4E2_RolledSoftMat",
+      "firstRay": {
+        "names": [
+          "W4E2_RolledSoftMat_1",
+          "W4E2_RolledSoftMat",
+          "W4E2_ID1709_BookReturnMat",
+          "W4E2_CampusMicroAdditive",
+          "Scene"
+        ],
+        "point": [
+          -3.741437857349714,
+          0.8350000067924461,
+          -9.406999923288822
+        ],
+        "distance": 1.0140219862774857
+      },
+      "kind": "new-micro",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "action": "放书到软垫",
+      "dynamic": {
+        "kind": "clip-toggle",
+        "node": "W4E2_ReturnMatBook",
+        "clip": "W4E2_MatBook",
+        "closeAction": "放回样书",
+        "openedNote": "候选物件状态展开",
+        "closedNote": "候选物件状态复位",
+        "mode": "toggle"
+      }
+    },
+    {
+      "id": "wg2b-0013",
+      "at": [
+        -10.734366833666959,
+        1.6955000162124634,
+        2.2399999986588957
+      ],
+      "stand": [
+        -10.7,
+        3.12
+      ],
+      "eye": [
+        -10.7,
+        1.58,
+        3.12
+      ],
+      "reach": 1.070670813423856,
+      "node": "Bulletin",
+      "inspect": "BulletinFrame",
+      "firstRay": {
+        "names": [
+          "BulletinFrame_8",
+          "BulletinFrame",
+          "Bulletin",
+          "Scene"
+        ],
+        "point": [
+          -10.734366833666959,
+          1.6955000162124634,
+          2.2399999986588957
+        ],
+        "distance": 0.8882124381935175
+      },
+      "kind": "reuse-original",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "reuseOriginalFile": "E2-0013.glb",
+      "reuseOriginalSHA256": "13c9873e37c4049b64ad54b31076d0beb0eaf14b7870f16a059add8ed5b16cae",
+      "sourceAliases": []
+    },
+    {
+      "id": "wg2b-0761",
+      "at": [
+        1.5475000000000005,
+        1.167306661605835,
+        -3.1916666626930237
+      ],
+      "stand": [
+        2.02,
+        -2.34
+      ],
+      "eye": [
+        2.02,
+        1.58,
+        -2.34
+      ],
+      "reach": 1.1639570598043183,
+      "node": "ChangingBench",
+      "inspect": "EntryShoeBench",
+      "firstRay": {
+        "names": [
+          "EntryShoeBench_7",
+          "EntryShoeBench",
+          "ChangingBench",
+          "Scene"
+        ],
+        "point": [
+          1.5475000000000005,
+          1.167306661605835,
+          -3.1916666626930237
+        ],
+        "distance": 1.057784546066724
+      },
+      "kind": "reuse-original",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "seat": [
+        1.33,
+        0.461,
+        -2.33
+      ],
+      "seatStand": [
+        2.02,
+        -2.34
+      ],
+      "seatYaw": -1.5707963267948966,
+      "reuseOriginalFile": "E2-0761.glb",
+      "reuseOriginalSHA256": "d5a60cc87018b0a45044e9196217a8b6544deb08be551e4269260ea1c6f23f11",
+      "sourceAliases": [
+        "wg2b-0861",
+        "wg2b-0961"
+      ]
+    },
+    {
+      "id": "wg2b-0064",
+      "at": [
+        -12.133833328088125,
+        0.7408466537793469,
+        -11.019333326816561
+      ],
+      "stand": [
+        -11.28,
+        -10.96
+      ],
+      "eye": [
+        -11.28,
+        1.58,
+        -10.96
+      ],
+      "reach": 1.0458923973404397,
+      "node": "BikeShelter",
+      "inspect": "ParkedBikes",
+      "firstRay": {
+        "names": [
+          "ParkedBikes_9",
+          "ParkedBikes",
+          "BikeShelter",
+          "Scene"
+        ],
+        "point": [
+          -12.133833328088128,
+          0.7408466537793439,
+          -11.019333326816563
+        ],
+        "distance": 1.198636781639241
+      },
+      "kind": "reuse-original",
+      "strictInspect": true,
+      "productionInstalled": false,
+      "reuseOriginalFile": "E2-0064.glb",
+      "reuseOriginalSHA256": "3fed090520158869a8e8a799accd2b40b4a50bcdab15375329901df1e9aebfbe",
+      "sourceAliases": [
+        "wg2b-0211",
+        "wg2b-0866",
+        "wg2b-0966"
+      ]
+    }
+  ],
+  "newWorldBlocks": [
+    [
+      -5.113,
+      0.23,
+      0.49,
+      0.23
+    ],
+    [
+      -0.5,
+      -0.65,
+      0.24,
+      0.62
+    ],
+    [
+      -10.04,
+      0.35,
+      0.455,
+      0.38
+    ],
+    [
+      -10.36,
+      0.36,
+      0.2,
+      0.2
+    ],
+    [
+      -9.717,
+      0.37,
+      0.27,
+      0.27
+    ],
+    [
+      -10.37,
+      0.375,
+      0.23,
+      0.23
+    ],
+    [
+      -7.720000000000001,
+      -8.08,
+      1.02,
+      0.425
+    ],
+    [
+      -7.73,
+      -8.530000000000001,
+      0.38,
+      0.36
+    ],
+    [
+      -8.27,
+      -10.690000000000001,
+      0.255,
+      0.67
+    ],
+    [
+      -8.27,
+      -9.71,
+      0.255,
+      0.67
+    ]
+  ],
+  "reuseOriginals": [
+    {
+      "id": "wg2b-0013",
+      "file": "E2-0013.glb",
+      "sha256": "13c9873e37c4049b64ad54b31076d0beb0eaf14b7870f16a059add8ed5b16cae",
+      "at": [
+        -10.7,
+        0,
+        2.18
+      ],
+      "yaw": 0,
+      "blocks": [
+        [
+          -10.7,
+          2.18,
+          2.115,
+          0.42
+        ]
+      ],
+      "sourceAliases": [],
+      "triangles": 1610,
+      "bytes": 231304
+    },
+    {
+      "id": "wg2b-0761",
+      "file": "E2-0761.glb",
+      "sha256": "d5a60cc87018b0a45044e9196217a8b6544deb08be551e4269260ea1c6f23f11",
+      "at": [
+        1.36,
+        0,
+        -2.75
+      ],
+      "yaw": 1.5707963267948966,
+      "blocks": [
+        [
+          1.36,
+          -2.7,
+          0.5,
+          2.39
+        ]
+      ],
+      "sourceAliases": [
+        "wg2b-0861",
+        "wg2b-0961"
+      ],
+      "triangles": 4216,
+      "bytes": 208020
+    },
+    {
+      "id": "wg2b-0064",
+      "file": "E2-0064.glb",
+      "sha256": "3fed090520158869a8e8a799accd2b40b4a50bcdab15375329901df1e9aebfbe",
+      "at": [
+        -12.52,
+        0,
+        -10.15
+      ],
+      "yaw": 1.5707963267948966,
+      "blocks": [
+        [
+          -13.4,
+          -8.17,
+          0.22,
+          0.22
+        ],
+        [
+          -11.639999999999999,
+          -8.17,
+          0.22,
+          0.22
+        ],
+        [
+          -13.4,
+          -10.15,
+          0.22,
+          0.22
+        ],
+        [
+          -11.639999999999999,
+          -10.15,
+          0.22,
+          0.22
+        ],
+        [
+          -13.4,
+          -12.13,
+          0.22,
+          0.22
+        ],
+        [
+          -11.639999999999999,
+          -12.13,
+          0.22,
+          0.22
+        ],
+        [
+          -12.07,
+          -8.870000000000001,
+          0.44,
+          1.6
+        ],
+        [
+          -12.75,
+          -10.18,
+          0.44,
+          1.6
+        ],
+        [
+          -12.2,
+          -11.450000000000001,
+          0.44,
+          1.6
+        ],
+        [
+          -12.52,
+          -8.370000000000001,
+          0.77,
+          0.13
+        ],
+        [
+          -12.52,
+          -8.95,
+          0.77,
+          0.13
+        ],
+        [
+          -12.52,
+          -9.530000000000001,
+          0.77,
+          0.13
+        ],
+        [
+          -12.52,
+          -10.11,
+          0.77,
+          0.13
+        ],
+        [
+          -12.52,
+          -10.69,
+          0.77,
+          0.13
+        ],
+        [
+          -12.52,
+          -11.27,
+          0.77,
+          0.13
+        ],
+        [
+          -12.52,
+          -11.85,
+          0.77,
+          0.13
+        ],
+        [
+          -13.54,
+          -12.21,
+          0.15,
+          0.15
+        ]
+      ],
+      "sourceAliases": [
+        "wg2b-0211",
+        "wg2b-0866",
+        "wg2b-0966"
+      ],
+      "triangles": 21122,
+      "bytes": 1112224
+    }
+  ],
+  "sharedSourcePolicy": "three reused physical assets, aliases are source links only and are excluded from 27 principal points. 1759 pull handle is distinct geometry, shares 1058 action, not double-counted as action.",
+  "cachePolicy": "merge into same campus region or append new meshes in existing regional asset using preserved prior BINs, not four additional model-cache entries",
+  "currentEstimateTriangles": 261151,
+  "sourceCount": {
+    "newMicroSourcePoints": 24,
+    "reusedPhysicalAssets": 3,
+    "relatedAliasesNotCounted": 5,
+    "nativeInstalled": 0
+  }
+}

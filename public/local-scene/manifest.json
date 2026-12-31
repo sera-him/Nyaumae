@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "generatedBy": "wg7 build_local_scene.py",
+  "disclaimer": "全部落位为候选；source / canon 标记原样保留，未入正史。",
+  "counts": {
+    "details": 4600,
+    "detailChunks": 11,
+    "placements": 519,
+    "placementChunks": 9,
+    "undetermined": 140,
+    "batch1": 24
+  },
+  "batch1": {
+    "chunk": "world__world-city-donghai-port",
+    "ids": [
+      "wg2a-0031",
+      "wg2a-0033",
+      "wg2a-0034",
+      "wg2a-0035",
+      "wg2a-0036",
+      "wg2a-0039",
+      "wg2a-0086",
+      "wg2a-0087",
+      "wg2a-0088",
+      "wg2a-0090",
+      "wg2a-0133",
+      "wg2a-0139",
+      "wg2a-0237",
+      "wg2a-0285",
+      "wg2a-0390",
+      "wg2a-0537",
+      "wg2a-0731",
+      "wg2a-1232",
+      "wg2a-1236",
+      "wg2a-1282",
+      "wg2a-1286",
+      "wg2a-2138",
+      "wg2a-2284",
+      "wg2a-2583"
+    ]
+  },
+  "chunks": [
+    {
+      "id": "characters__characters-daily-behavior",
+      "zone": "characters",
+      "subarea": "characters:daily-behavior",
+      "file": "details/characters__characters-daily-behavior.json",
+      "entries": 181,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 0.0,
+        "arc": 5.403539,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "undetermined__pending",
+      "zone": "undetermined",
+      "subarea": "—",
+      "file": "details/undetermined__pending.json",
+      "entries": 140,
+      "batch1": 0,
+      "instantiable": false,
+      "sector": null
+    },
+    {
+      "id": "world__world-city-donghai-culture",
+      "zone": "world",
+      "subarea": "world:city-donghai-culture",
+      "file": "details/world__world-city-donghai-culture.json",
+      "entries": 159,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 0.0,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "world__world-city-donghai-home",
+      "zone": "world",
+      "subarea": "world:city-donghai-home",
+      "file": "details/world__world-city-donghai-home.json",
+      "entries": 700,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 0.698132,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "world__world-city-donghai-port",
+      "zone": "world",
+      "subarea": "world:city-donghai-port",
+      "file": "details/world__world-city-donghai-port.json",
+      "entries": 560,
+      "batch1": 24,
+      "instantiable": true,
+      "sector": {
+        "angle": 1.396263,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "world__world-city-donghai-shop",
+      "zone": "world",
+      "subarea": "world:city-donghai-shop",
+      "file": "details/world__world-city-donghai-shop.json",
+      "entries": 840,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 2.094395,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "world__world-city-donghai-signage",
+      "zone": "world",
+      "subarea": "world:city-donghai-signage",
+      "file": "details/world__world-city-donghai-signage.json",
+      "entries": 359,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 2.792527,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "world__world-city-donghai-street",
+      "zone": "world",
+      "subarea": "world:city-donghai-street",
+      "file": "details/world__world-city-donghai-street.json",
+      "entries": 840,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 3.490659,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "world__world-city-donghai-transit",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "file": "details/world__world-city-donghai-transit.json",
+      "entries": 231,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 4.18879,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "world__world-city-donghai-weather",
+      "zone": "world",
+      "subarea": "world:city-donghai-weather",
+      "file": "details/world__world-city-donghai-weather.json",
+      "entries": 360,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 4.886922,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    },
+    {
+      "id": "world__world-zhehua-campus",
+      "zone": "world",
+      "subarea": "world:zhehua-campus",
+      "file": "details/world__world-zhehua-campus.json",
+      "entries": 230,
+      "batch1": 0,
+      "instantiable": true,
+      "sector": {
+        "angle": 5.585054,
+        "arc": 0.600393,
+        "inner": 0.38,
+        "outer": 0.9
+      }
+    }
+  ],
+  "placements": [
+    {
+      "zone": "ai",
+      "file": "placements/ai.json",
+      "entries": 1,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    },
+    {
+      "zone": "characters",
+      "file": "placements/characters.json",
+      "entries": 48,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    },
+    {
+      "zone": "math",
+      "file": "placements/math.json",
+      "entries": 16,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    },
+    {
+      "zone": "miia",
+      "file": "placements/miia.json",
+      "entries": 11,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    },
+    {
+      "zone": "other",
+      "file": "placements/other.json",
+      "entries": 7,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    },
+    {
+      "zone": "playground",
+      "file": "placements/playground.json",
+      "entries": 27,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    },
+    {
+      "zone": "stories",
+      "file": "placements/stories.json",
+      "entries": 45,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    },
+    {
+      "zone": "world",
+      "file": "placements/world.json",
+      "entries": 363,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    },
+    {
+      "zone": "—",
+      "file": "placements/unassigned.json",
+      "entries": 1,
+      "instantiable": false,
+      "note": "落点映射仅作可追溯数据，不实例化几何、不提供目录式入口"
+    }
+  ],
+  "excluded": {
+    "placements": [
+      {
+        "content_id": "collection:cms-drafts",
+        "name": "world/_cms 设定草稿（65 篇 Markdown + 模板）",
+        "category": "cms-draft",
+        "reason": "私有草稿 / 未接线草稿，按要求排除"
+      }
+    ],
+    "reason": "私有草稿 / 未接线草稿；内部绝对路径已在文本字段中脱敏"
+  }
+}

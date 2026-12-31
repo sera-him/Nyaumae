@@ -1,0 +1,82 @@
+[
+  {
+    "id": "wg2a-0191",
+    "node": "D_ThermosTeaService"
+  },
+  {
+    "id": "wg2a-0241",
+    "node": "D_SideCabinet"
+  },
+  {
+    "id": "wg2a-0200",
+    "node": "D_TablePatina"
+  },
+  {
+    "id": "wg2a-2499",
+    "node": "D_BedsideLevelShim"
+  },
+  {
+    "id": "wg2a-2393",
+    "node": "D_PillowPills"
+  },
+  {
+    "id": "wg2a-0199",
+    "node": "D_BedroomSill"
+  },
+  {
+    "id": "wg2b-1347",
+    "node": "D_TwinEaveHooks"
+  },
+  {
+    "id": "wg2b-1447",
+    "node": "D_TwinEaveHooks"
+  },
+  {
+    "id": "wg2a-0349",
+    "node": "D_HallRocker"
+  },
+  {
+    "id": "wg2a-0449",
+    "node": "D_BedRocker"
+  },
+  {
+    "id": "wg2a-0248",
+    "node": "D_EntryShoeBench"
+  },
+  {
+    "id": "wg2a-0596",
+    "node": "D_UnderBedLinen"
+  },
+  {
+    "id": "wg2a-0791",
+    "node": "D_UnderBedLinen"
+  },
+  {
+    "id": "wg2a-2342",
+    "node": "D_BookCartons"
+  },
+  {
+    "id": "wg2a-2392",
+    "node": "D_BookCartons"
+  },
+  {
+    "id": "wg2a-2542",
+    "node": "D_BookCartons"
+  },
+  {
+    "id": "wg2a-2442",
+    "node": "D_WovenLinenChest"
+  },
+  {
+    "id": "wg2a-2692",
+    "node": "D_WovenLinenChest"
+  },
+  {
+    "id": "wg2a-2492",
+    "node": "D_SlattedLinenChest"
+  },
+  {
+    "id": "wg2a-2642",
+    "node": "D_SlattedLinenChest"
+  }
+]

@@ -1,0 +1,47 @@
+{
+ "actions": {
+  "wg2a-0094": {
+   "kind": "clip-toggle",
+   "node": "W4D_TapFlow",
+   "clip": "W4D_FaucetToggle",
+   "closeAction": "关闭水龙头",
+   "openedNote": "清水流出。",
+   "closedNote": "水龙头已关闭。",
+   "mode": "toggle"
+  }
+ },
+ "ambientClips": [
+  {
+   "clip": "W4D_ClothesBreeze",
+   "nodes": [
+    "W4D_LineOldShirt",
+    "W4D_LineBlueApron",
+    "W4D_LinePillowCloth"
+   ],
+   "loop": true,
+   "periodSeconds": 2.0,
+   "requireLoop": true
+  }
+ ],
+ "seat": {
+  "id": "wg2a-0141",
+  "node": "W4D_ChairS",
+  "coord": [
+   3.56,
+   0.467,
+   -1.94
+  ]
+ },
+ "fixedDiningLight": {
+  "at": [
+   3.56,
+   2.05,
+   -2.49
+  ],
+  "color": "0xffdeb2",
+  "intensity": 1.4,
+  "distance": 5,
+  "decay": 1.7
+ },
+ "collisionChangesDynamic": []
+}

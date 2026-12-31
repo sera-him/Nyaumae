@@ -1,0 +1,102 @@
+{
+  "physical": {
+    "wg2a-0303": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "真实原 B2_Countdown_0 屏幕在原按键0008之外，有真实分段红/绿请求相位和动态倒数；旧按键仍是唯一请求动作，本源只独立查看真实屏幕，不新增按钮。指定数码管外壳接线与所有四屏单独倒计时尚未证明。",
+      "model": "transit.glb",
+      "sha256": "e50db7ed912da3df05b4651e4227e4e43f9190ea7d8a895fe9acf7e613275467",
+      "mesh": "B2_Countdown_0",
+      "face": 0,
+      "labelMaterial": "Transit_B2Signal"
+    },
+    "wg2b-0075": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "现有Notice第三真实印刷面确实使用原图集“失物招领/钥匙/院内石凳旁/门卫室/登记03”；另计其独立纸面而非旧框/钉眼。并非所有原要求的物品列表和归还回执，未实现取物。",
+      "model": "residence-combined-v17.glb",
+      "sha256": "24b4a45e6627e1e4d5d198b5cf7eca67faaca8d37cef2cd8ab4b3e7543ed1760",
+      "mesh": "Notice_3",
+      "face": 14,
+      "labelMaterial": "print"
+    },
+    "wg2b-0171": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "实际外侧D2_OuterNoticeGlass内与旧2355玻璃片远隔1.255m的真实独立通知纸面，不增加模型；指定物业内容、停水电和可读全部正文未证。",
+      "model": "residence-combined-v17.glb",
+      "sha256": "24b4a45e6627e1e4d5d198b5cf7eca67faaca8d37cef2cd8ab4b3e7543ed1760",
+      "mesh": "D2_OuterNoticeGlass_5",
+      "face": 209,
+      "labelMaterial": "paper"
+    }
+  },
+  "aliases": [
+    {
+      "sourceId": "wg2b-0072",
+      "primaryId": "wg2b-0096",
+      "reason": "原0096/0195源的scene明确直接指0072信箱排，当前真实四个翻盖/搭扣属于同一信箱组，另有0495/0470。奶箱、牛奶瓶未另建，不重复计信箱。",
+      "partial": true,
+      "relatedPhysicalIds": [
+        "wg2b-0195",
+        "wg2b-0495",
+        "wg2b-0470"
+      ]
+    },
+    {
+      "sourceId": "wg2b-0073",
+      "primaryId": "wg2a-2605",
+      "reason": "现有楼道木框Notice、原2705钉痕、新0075实印失物招领是同一个真实公告板的不同可观察部分；未完整生成通知分类及事件轮换，不建同物第二块板。",
+      "partial": true,
+      "relatedPhysicalIds": [
+        "wg2a-2705",
+        "wg2b-0075"
+      ]
+    },
+    {
+      "sourceId": "wg2b-1462",
+      "primaryId": "wg2a-2355",
+      "reason": "原2355本来是同一围墙玻璃宣传栏，真实纸面/玻璃框、0171另一通知面互补；新旧海报精确遮压及全部尘污细节未独立还原。",
+      "partial": true,
+      "relatedPhysicalIds": [
+        "wg2a-2455",
+        "wg2b-0171"
+      ]
+    },
+    {
+      "sourceId": "wg2a-0906",
+      "primaryId": "wg2a-1256",
+      "reason": "源描述与1006逐字相同，原路口真实C_WorksBoard铁皮施工牌作为同一物件；三角支架/残广告细部未逐证，不重复造。",
+      "partial": true
+    },
+    {
+      "sourceId": "wg2a-1006",
+      "primaryId": "wg2a-1256",
+      "reason": "源描述与0906逐字相同，真实独立施工牌已有1256查看，不重复计。",
+      "partial": true
+    },
+    {
+      "sourceId": "wg2b-0685",
+      "primaryId": "wg2b-1079",
+      "reason": "同一原真实夜间候车亭，0052/0701实长凳，1079实际风动纸页，真实23.5时灯亮度降低；未新增夜归NPC和单独的第二个亭。",
+      "partial": true,
+      "relatedPhysicalIds": [
+        "wg2b-0052",
+        "wg2b-0701",
+        "wg2b-1129"
+      ]
+    },
+    {
+      "sourceId": "wg2b-1279",
+      "primaryId": "wg2b-1079",
+      "reason": "同一候车亭真实23.5时残光/风动纸页及旧实凳，未宣称真实单独月射光或夜街全NPC状态。",
+      "partial": true,
+      "relatedPhysicalIds": [
+        "wg2b-0052",
+        "wg2b-0701",
+        "wg2b-1129"
+      ]
+    }
+  ],
+  "sourceNotes": "3 independent exact existing source observations, seven explicit same-object or parent source relationships; no new geometry or actions, all described incomplete details preserved."
+}

@@ -1,0 +1,109 @@
+{
+  "physical": {
+    "wg2b-0718": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "实际配钥匙·修表字牌与工作台，独立可读面，未实现灯箱发光和指定橱窗旧表细节。",
+      "source": "world/donghai/wave4-C-b/source.glb",
+      "sourceSHA256": "b119b9b21bdfd6a7855ea7f0a42041ec0e8ba4a698d72a9b38f2789e94db2e6f",
+      "model": "market-regions.nmpack.bin",
+      "rawMember": "shopsb",
+      "mesh": "W4C_B_KeyBench_2",
+      "face": 884,
+      "label": "配钥匙 · 修表"
+    },
+    "wg2b-0669": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "既有五金修配招牌，实际可读独立面；是门面固定招牌而非源描述的独立立牌。",
+      "source": "world/donghai/wave4-C-b/source.glb",
+      "sourceSHA256": "b119b9b21bdfd6a7855ea7f0a42041ec0e8ba4a698d72a9b38f2789e94db2e6f",
+      "model": "market-regions.nmpack.bin",
+      "rawMember": "shopsb",
+      "mesh": "W4C_B_ShopSigns_1",
+      "face": 136,
+      "label": "五金修配"
+    },
+    "wg2b-0318": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "已存在水果摊红苹果独立卡面，实际可读；不声称应季换写或商品价位、手写木牌完全对应。",
+      "source": "world/donghai/wave4-C-b/source.glb",
+      "sourceSHA256": "b119b9b21bdfd6a7855ea7f0a42041ec0e8ba4a698d72a9b38f2789e94db2e6f",
+      "model": "market-regions.nmpack.bin",
+      "rawMember": "shopsb",
+      "mesh": "W4C_B_FruitMain_2",
+      "face": 2116,
+      "label": "红苹果"
+    },
+    "wg2b-1512": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "已存在独立自行车修理店面字牌；实际横牌，缺源竖木牌及小旗细节。",
+      "source": "world/donghai/wave4-C-b/source.glb",
+      "sourceSHA256": "b119b9b21bdfd6a7855ea7f0a42041ec0e8ba4a698d72a9b38f2789e94db2e6f",
+      "model": "market-regions.nmpack.bin",
+      "rawMember": "shopsb",
+      "mesh": "W4C_B_ShopSigns_1",
+      "face": 228,
+      "label": "自行车修理"
+    },
+    "wg2b-0467": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "实际炒货·干果横招牌，与既有炒货摊实物同场，独立可读；指定旧木磨损及麻袋细节未单独证明。",
+      "source": "world/donghai/wave4-C-c/source.glb",
+      "sourceSHA256": "354eb8d6c6556d4b42ad23e149ae4108ad7335c21d6e9cd814f7ada7b49e1078",
+      "model": "market-regions.nmpack.bin",
+      "rawMember": "shopsc",
+      "mesh": "W4C_C_FoodSigns_1",
+      "face": 366,
+      "label": "炒货 · 干果"
+    },
+    "wg2b-0218": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "实际小饭馆·堂座店面字牌。是独立真实招牌，不虚称暖光灯箱或夜间独立发光。",
+      "source": "world/donghai/wave4-C-c/source.glb",
+      "sourceSHA256": "354eb8d6c6556d4b42ad23e149ae4108ad7335c21d6e9cd814f7ada7b49e1078",
+      "model": "market-regions.nmpack.bin",
+      "rawMember": "shopsc",
+      "mesh": "W4C_C_FoodSigns_1",
+      "face": 505,
+      "label": "小饭馆 · 堂座"
+    },
+    "wg2b-0465": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "实际蒸点·早点字牌，独立于既有食物/蒸笼观察点；缺源灯箱夜间照明和蒸笼图标。不是老街阿芳包子铺。",
+      "source": "world/donghai/wave4-C-c/source.glb",
+      "sourceSHA256": "354eb8d6c6556d4b42ad23e149ae4108ad7335c21d6e9cd814f7ada7b49e1078",
+      "model": "market-regions.nmpack.bin",
+      "rawMember": "shopsc",
+      "mesh": "W4C_C_FoodSigns_1",
+      "face": 44,
+      "label": "蒸点 · 早点"
+    }
+  },
+  "aliases": [
+    {
+      "sourceId": "wg2b-0868",
+      "primaryId": "wg2b-0718",
+      "reason": "两原设计同一修表招牌/原位置与行为，实际配钥匙·修表字牌只计一次；夜间灯箱与旧表细节仍部分，不增加几何和动作。",
+      "partial": true
+    },
+    {
+      "sourceId": "wg2b-0769",
+      "primaryId": "wg2b-0467",
+      "reason": "两原设计均炒货干果门楣木招牌、固定查看；同一实际炒货·干果独立字牌只计一次。",
+      "partial": true
+    },
+    {
+      "sourceId": "wg2b-0018",
+      "primaryId": "wg2a-0021",
+      "reason": "源明指老街阿芳包子铺式及既有阿芳/奶黄包场景；真实旧0021红灯箱已有实际浏览器夜间/查看证据。仅归同核心招牌，橱窗海报与掀门帘未声称已实现。",
+      "partial": true
+    }
+  ],
+  "sourceNotes": "7 verified independent physical painted surfaces using exact frozen original C-B/C-C member GLBs; 3 legacy sources refer to existing identical intended sign and are not additional anchors. Zero new GLB, texture, behavior, or GPU memory resource. All original omissions explicit."
+}

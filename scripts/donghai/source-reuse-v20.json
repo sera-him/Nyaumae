@@ -1,0 +1,24 @@
+{
+  "physical": {
+    "wg2b-1245": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "TransferLegend 原实物查看06线路两个方向，不声称多线路；覆膜1395同物不重复，1345拨片保留。",
+      "model": "transit.glb"
+    },
+    "wg2a-0172": {
+      "geometry": "reuse",
+      "partial": true,
+      "reason": "合法门口实见BarberCounter独立镜台椅，不声称可到镜前；2502转灯原实物不重复。",
+      "model": "market.glb"
+    },
+    "wg2b-0309": {
+      "geometry": "existing-unplaced-source",
+      "partial": true,
+      "reason": "原E2-0309实际标语牌置真实走廊墙面，文字可读；原两侧简笔图细节未宣称实现。",
+      "source": "world/donghai/campus-e2/unplaced/E2-0309.glb",
+      "model": "campus-combined-v20.glb"
+    }
+  },
+  "sourceNotes": "Only existing geometry/previously unplaced actual source. Zero new geometry modeled. 3 native original observations, no duplicate aliases, no claim incomplete original details or behaviors fully complete."
+}

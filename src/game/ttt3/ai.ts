@@ -3,15 +3,17 @@
 // ============================================================
 
 import type { TTT3GameState, TTT3Player, CellValue, Skill } from './types';
-import { Skill as SkillEnum, Profession as ProfessionEnum } from './types';
+import { Skill as SkillEnum, Profession as ProfessionEnum, WIN_PATTERNS } from './types';
 import {
-  computeFinalProb, placePiece, endTurn, deepCloneState,
+  computeFinalProb, getSkillCost,
   canUseSkill, getProfCost, getRodCost,
 } from './engine';
+import { perceivedState, searchPlacements } from './planner';
 import { randMod } from './probGen';
 
 export interface AIAction {
-  type: 'move' | 'skill' | 'buy_prof';
+  type: 'move' | 'skill' | 'buy_prof' | 'key' | 'pass';
+  key?: number;
   move?: number;
   skill?: Skill;
   params?: Record<string, unknown>;
@@ -25,7 +27,6 @@ function fallbackAction(state: TTT3GameState, player: TTT3Player, level: number,
     return { type: 'move', move: aiChooseMove(state, player, level) };
   }
   const openers: Skill[] = [
-    SkillEnum.GRID_REWRITE,
     SkillEnum.ROLLING_THUNDER,
     SkillEnum.SP_SIPHON,
     SkillEnum.SKIP_PROTOCOL,
@@ -36,15 +37,27 @@ function fallbackAction(state: TTT3GameState, player: TTT3Player, level: number,
       return { type: 'skill', skill: sk };
     }
   }
-  return { type: 'move', move: -1 };
+  return { type: 'pass' };
 }
 
 /** AI 决定本回合动作 */
 export function aiDecideAction(state: TTT3GameState, player: TTT3Player, level: number): AIAction {
+  if (state.gridRewriteActive[player]) {
+    // 未使用的键才可按；不能从隐藏映射倒推出想走的物理格。
+    const key = state.gridRewriteKeysUsed[player].indexOf(false);
+    if ((key < 0 || level >= 4) && canUseSkill(state, SkillEnum.GRID_REWRITE, player).ok) {
+      return { type: 'skill', skill: SkillEnum.GRID_REWRITE };
+    }
+    if (key >= 0) return { type: 'key', key };
+    return fallbackAction(state, player, level, []);
+  }
+  state = perceivedState(state, player);
   const moves = getLegalMoves(state, player);
   if (moves.length === 0) {
     return fallbackAction(state, player, level, moves);
   }
+
+  if (level >= 3) return plannedAction(state, player, level, moves);
 
   // 如果恐惧中，只能落子
   if (state.fear[player]) {
@@ -95,19 +108,7 @@ export function aiDecideAction(state: TTT3GameState, player: TTT3Player, level: 
     if (profAction) return profAction;
   }
 
-  // 根据等级选择技能策略
-  let action: AIAction;
-  if (level === 1) {
-    action = aiLv1SkillOrMove(state, player, moves);
-  } else if (level === 2) {
-    action = aiLv2SkillOrMove(state, player, moves);
-  } else {
-    action = aiLv3SkillOrMove(state, player, moves);
-    // Lv4/Lv5 沿用成熟的技能决策，但落子换成更深、更稳定的模拟。
-    if (level >= 4 && action.type === 'move' && action.move !== undefined) {
-      action = { type: 'move', move: aiLv4MonteCarlo(state, player, moves, level) };
-    }
-  }
+  const action = level === 1 ? aiLv1SkillOrMove(state, player, moves) : aiLv2SkillOrMove(state, player, moves);
 
   // 安全网：选中的技能若已不可用（费用/次数/透支上限等），回退到落子或 opener，
   // 避免反复选中失效技能导致回合空转（P0-1）。
@@ -241,88 +242,53 @@ function aiLv2SkillOrMove(state: TTT3GameState, player: TTT3Player, moves: numbe
   return { type: 'move', move: aiLv2Greedy(state, player, moves) };
 }
 
-/** Lv3: 更积极的技能策略 */
-function aiLv3SkillOrMove(state: TTT3GameState, player: TTT3Player, moves: number[]): AIAction {
-  const sp = state.sp[player];
-  const opp = 1 - player as TTT3Player;
-
-  // 更积极地使用 surge + venture
-  if (canUseSkill(state, SkillEnum.PROB_SURGE, player).ok && !state.probSurge[player]) {
-    return { type: 'skill', skill: SkillEnum.PROB_SURGE };
+// 先比较落子、加成与封印的期望结果。每次只返回一个动作，技能结算后再读真实局面。
+function plannedAction(s: TTT3GameState, player: TTT3Player, level: number, moves: number[]): AIAction {
+  const best = searchPlacements(s, player, moves, level, true)[0];
+  const move: AIAction = { type: 'move', move: best.move };
+  if (s.fear[player]) return move;
+  const skillReady = (skill: Skill) => canUseSkill(s, skill, player).ok;
+  const enemy = (1 - player) as TTT3Player;
+  const sp = s.sp[player];
+  // 末局只剩极低概率的格子时，优先永久重掷，避免双方长期反复落空。
+  if (level >= 4 && moves.length <= 2 && !s.wheelHidden[best.move] && !s.infoOverload[player] &&
+      computeFinalProb(s, player, best.move) < 17 && skillReady(SkillEnum.RENEW)) {
+    return { type: 'skill', skill: SkillEnum.RENEW, params: { pos: best.move } };
   }
-
-  if (canUseSkill(state, SkillEnum.VENTURE, player).ok && !state.venture[player]) {
-    const maxProb = Math.max(...moves.map(m => computeFinalProb(state, player, m)));
-    if (maxProb >= 40) {
-      return { type: 'skill', skill: SkillEnum.VENTURE };
+  if (level >= 4 && s.overdraft[player] && sp >= 15 && skillReady(SkillEnum.DEBT) &&
+      !s.skillUsedTurn[player][SkillEnum.OVERDRAFT]) {
+    return { type: 'skill', skill: SkillEnum.DEBT };
+  }
+  // 两条直线同时受威胁时，低成功率的孤注一掷通常不如清场。
+  if (!best.win && best.score < -.48 && skillReady(SkillEnum.ROLLING_THUNDER) &&
+      s.board.filter(c => c === enemy + 1).length >= 2) {
+    return { type: 'skill', skill: SkillEnum.ROLLING_THUNDER };
+  }
+  if (best.skill) {
+    return { type: 'skill', skill: best.skill,
+      params: best.target === undefined ? undefined : { pos: best.target } };
+  }
+  if (level >= 4 && (best.win || best.block) && best.probability < .8) {
+    // 仅在关键一步、只差一次透支且没有涨价/惩罚时考虑借款。
+    const gap = getSkillCost(s, SkillEnum.PROB_SURGE, player) - sp;
+    if (gap > 0 && gap <= 3 && !s.venture[player] && !s.probSurge[player] &&
+        !s.skillUsedTurn[player][SkillEnum.PROB_SURGE] && !s.tyrantActive[player] &&
+        !s.skipPunishTurns[player] && skillReady(SkillEnum.OVERDRAFT)) {
+      return { type: 'skill', skill: SkillEnum.OVERDRAFT };
+    }
+    if (best.probability < .25 && skillReady(SkillEnum.RENEW)) {
+      return { type: 'skill', skill: SkillEnum.RENEW, params: { pos: best.move } };
     }
   }
-
-  // INFO_OVERLOAD: 干扰对手
-  if (canUseSkill(state, SkillEnum.INFO_OVERLOAD, player).ok && !state.infoOverload[opp]) {
-    return { type: 'skill', skill: SkillEnum.INFO_OVERLOAD };
+  if (level >= 4 && !best.win && !best.block && sp >= 18 && moves.length >= 5) {
+    const prof = aiConsiderBuyProf(s, player, level);
+    if (prof) return prof;
   }
-
-  // ROLLING_THUNDER: 对手棋子多且空位少
-  if (canUseSkill(state, SkillEnum.ROLLING_THUNDER, player).ok) {
-    const oppPieces = state.board.filter(v => v === (opp + 1)).length;
-    if (oppPieces >= 2 && moves.length <= 5) {
-      return { type: 'skill', skill: SkillEnum.ROLLING_THUNDER };
-    }
+  if (level >= 5 && !best.win && !best.block && !s.mindMaze[enemy] &&
+      best.score < -.15 && moves.length >= 3 && skillReady(SkillEnum.MIND_MAZE)) {
+    return { type: 'skill', skill: SkillEnum.MIND_MAZE };
   }
-
-  // COLLAPSE: 更激进地使用
-  if (canUseSkill(state, SkillEnum.COLLAPSE, player).ok) {
-    const avgProb = moves.reduce((acc, m) => acc + state.trueR[m], 0) / moves.length;
-    if (avgProb < 45) {
-      return { type: 'skill', skill: SkillEnum.COLLAPSE };
-    }
-  }
-
-  // DECOY: 设陷阱
-  const decoyTarget = findDecoyTarget(state, player, moves);
-  if (decoyTarget !== null && canUseSkill(state, SkillEnum.DECOY, player).ok) {
-    return { type: 'skill', skill: SkillEnum.DECOY, params: { pos: decoyTarget } };
-  }
-
-  // SPATIAL_SEAL
-  const sealTarget = findOpponentThreat(state, player);
-  if (sealTarget !== null && canUseSkill(state, SkillEnum.SPATIAL_SEAL, player).ok) {
-    return { type: 'skill', skill: SkillEnum.SPATIAL_SEAL, params: { pos: sealTarget } };
-  }
-
-  // MIND_MAZE
-  if (canUseSkill(state, SkillEnum.MIND_MAZE, player).ok && state.mindMaze[opp] === 0) {
-    const oppMoves = getLegalMoves(state, opp);
-    if (oppMoves.length >= 3) {
-      return { type: 'skill', skill: SkillEnum.MIND_MAZE };
-    }
-  }
-
-  // WHEEL: 对低概率格子赌运气
-  const wheelTarget = findWheelTarget(state, player, moves);
-  if (wheelTarget !== null && canUseSkill(state, SkillEnum.WHEEL, player).ok) {
-    return { type: 'skill', skill: SkillEnum.WHEEL, params: { pos: wheelTarget } };
-  }
-
-  // RENEW
-  const renewTarget = findRenewTarget(state, player, moves);
-  if (renewTarget !== null && canUseSkill(state, SkillEnum.RENEW, player).ok) {
-    return { type: 'skill', skill: SkillEnum.RENEW, params: { pos: renewTarget } };
-  }
-
-  // OVERDRAFT
-  if (sp < 15 && canUseSkill(state, SkillEnum.OVERDRAFT, player).ok) {
-    return { type: 'skill', skill: SkillEnum.OVERDRAFT };
-  }
-
-  // GRID_REWRITE: 偶尔使用
-  if (canUseSkill(state, SkillEnum.GRID_REWRITE, player).ok && randMod(100) < 15) {
-    return { type: 'skill', skill: SkillEnum.GRID_REWRITE };
-  }
-
-  // 落子
-  return { type: 'move', move: aiLv3MonteCarlo(state, player, moves) };
+  return move;
 }
 
 // ============================================================
@@ -451,23 +417,16 @@ export function aiChooseMove(state: TTT3GameState, player: TTT3Player, level: nu
   const moves = getLegalMoves(state, player);
   if (moves.length === 0) return -1;
 
-  switch (level) {
-    case 1:
-      return aiLv1Random(moves);
-    case 2:
-      return aiLv2Greedy(state, player, moves);
-    case 3:
-      return aiLv3MonteCarlo(state, player, moves);
-    case 4:
-    case 5:
-      return aiLv4MonteCarlo(state, player, moves, level);
-    default:
-      return moves[0];
-  }
+  const view = perceivedState(state, player);
+  if (level <= 1) return aiLv1Random(moves);
+  if (level === 2) return aiLv2Greedy(view, player, moves);
+  return searchPlacements(view, player, moves, level, false)[0].move;
 }
 
 /** 获取合法格子（物理位置 0-8） */
 export function getLegalMoves(state: TTT3GameState, player: TTT3Player): number[] {
+  // 封锁期间只能按数字键，不能指定物理格，即使它已经翻开。
+  if (state.gridRewriteActive[player]) return [];
   const moves: number[] = [];
   for (let i = 0; i < 9; i++) {
     if (state.board[i] !== 0) continue;
@@ -476,8 +435,6 @@ export function getLegalMoves(state: TTT3GameState, player: TTT3Player): number[
       const allowed = state.mazeAllowed[player];
       if (allowed && !allowed.includes(i)) continue;
     }
-    // Grid Rewrite 封锁期间，只有已解锁的格子可以落子
-    if (state.gridRewriteActive[player] && !state.gridRewriteUnlocked[player][i]) continue;
     moves.push(i);
   }
   return moves;
@@ -523,129 +480,6 @@ function aiLv2Greedy(state: TTT3GameState, player: TTT3Player, moves: number[]):
   return bestMove;
 }
 
-function aiLv3MonteCarlo(state: TTT3GameState, player: TTT3Player, moves: number[]): number {
-  return aiMonteCarlo(state, player, moves, 200);
-}
-
-/**
- * Lv4/5：更多模拟次数 + 同分时用位置价值破平。
- * 仍使用随机 rollout，保证不会读取隐藏概率之外的信息。
- */
-function aiLv4MonteCarlo(state: TTT3GameState, player: TTT3Player, moves: number[], level: number): number {
-  return aiMonteCarlo(state, player, moves, level >= 5 ? 420 : 300);
-}
-
-function aiMonteCarlo(state: TTT3GameState, player: TTT3Player, moves: number[], simulations: number): number {
-  let bestMove = moves[0];
-  let bestWinRate = -1;
-  let bestTiebreak = -Infinity;
-  const posWeight = [3, 2, 3, 2, 4, 2, 3, 2, 3];
-
-  for (const m of moves) {
-    let wins = 0;
-    for (let s = 0; s < simulations; s++) {
-      if (simulateOnce(state, player, m)) wins++;
-    }
-    const winRate = wins / simulations;
-    const tiebreak = posWeight[m] + computeFinalProb(state, player, m) / 100;
-    if (winRate > bestWinRate || (winRate === bestWinRate && tiebreak > bestTiebreak)) {
-      bestWinRate = winRate;
-      bestTiebreak = tiebreak;
-      bestMove = m;
-    }
-  }
-
-  return bestMove;
-}
-
-function simulateOnce(initialState: TTT3GameState, player: TTT3Player, firstMove: number): boolean {
-  let sim = deepCloneState(initialState);
-  const firstResult = placePiece(sim, player, firstMove);
-  sim = firstResult.state;
-
-  if (firstResult.success) {
-    const { winner } = checkWinnerQuick(sim.board);
-    if (winner === player) return true;
-    if (winner === (1 - player as TTT3Player)) return false;
-    if (isBoardFull(sim.board)) return false;
-  }
-
-  sim = endTurn(sim);
-
-  let steps = 0;
-  const maxSteps = 20;
-
-  while (steps < maxSteps) {
-    const cp = sim.currentPlayer;
-    const legal = getLegalMoves(sim, cp);
-    if (legal.length === 0) break;
-
-    const move = legal[randMod(legal.length)];
-    const result = placePiece(sim, cp, move);
-    sim = result.state;
-
-    if (result.success) {
-      const { winner } = checkWinnerQuick(sim.board);
-      if (winner !== null) {
-        return winner === player;
-      }
-      if (isBoardFull(sim.board)) {
-        return false;
-      }
-    }
-
-    sim = endTurn(sim);
-    steps++;
-  }
-
-  return evaluateBoard(sim.board, player) > 0;
-}
-
-function checkWinnerQuick(board: CellValue[]): { winner: TTT3Player | null } {
-  const lines: [number, number, number][] = [
-    [0, 1, 2], [3, 4, 5], [6, 7, 8],
-    [0, 3, 6], [1, 4, 7], [2, 5, 8],
-    [0, 4, 8], [2, 4, 6],
-  ];
-  for (const [a, b, c] of lines) {
-    if (board[a] !== 0 && board[a] === board[b] && board[a] === board[c]) {
-      return { winner: (board[a] - 1) as TTT3Player };
-    }
-  }
-  return { winner: null };
-}
-
-function isBoardFull(board: CellValue[]): boolean {
-  return board.every(c => c !== 0);
-}
-
 function checkLine(board: CellValue[], player: TTT3Player): boolean {
-  const val = (player + 1) as CellValue;
-  const lines: [number, number, number][] = [
-    [0, 1, 2], [3, 4, 5], [6, 7, 8],
-    [0, 3, 6], [1, 4, 7], [2, 5, 8],
-    [0, 4, 8], [2, 4, 6],
-  ];
-  return lines.some(([a, b, c]) => board[a] === val && board[b] === val && board[c] === val);
-}
-
-function evaluateBoard(board: CellValue[], player: TTT3Player): number {
-  const val = (player + 1) as CellValue;
-  const oppVal = (2 - player) as CellValue;
-  let score = 0;
-  const lines: [number, number, number][] = [
-    [0, 1, 2], [3, 4, 5], [6, 7, 8],
-    [0, 3, 6], [1, 4, 7], [2, 5, 8],
-    [0, 4, 8], [2, 4, 6],
-  ];
-  for (const [a, b, c] of lines) {
-    const cells = [board[a], board[b], board[c]];
-    const myCount = cells.filter(v => v === val).length;
-    const oppCount = cells.filter(v => v === oppVal).length;
-    const emptyCount = cells.filter(v => v === 0).length;
-    if (myCount === 2 && emptyCount === 1) score += 10;
-    if (oppCount === 2 && emptyCount === 1) score -= 8;
-    if (myCount === 1 && emptyCount === 2) score += 1;
-  }
-  return score;
+  return WIN_PATTERNS.some(line => line.every(i => board[i] === player + 1));
 }

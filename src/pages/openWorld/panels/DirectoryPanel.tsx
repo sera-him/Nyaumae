@@ -22,6 +22,11 @@ export default function DirectoryPanel({ scope, onOpen, onTravel }: DirectoryPan
 
   return (
     <div className="ow-directory">
+      {scope === 'site' && (
+        <video className="mb-4 h-32 w-full rounded-xl object-cover" muted loop playsInline controls preload="none"
+          src="/media/home/portal-ambient.mp4" poster="/media/home/portal-ambient-poster.webp"
+          aria-label={en ? 'View from the central hub' : '星界馆风景'} />
+      )}
       <div className="ow-map-search">
         <Search size={15} />
         <input

@@ -160,7 +160,7 @@ function NoteParagraph({
 }
 
 /** Nyaumae-8 — P.2 of the notebook. Mirrors the P.1 paper/grid styling. */
-function Nyaumae8Page({ en }: { en: boolean }) {
+export function Nyaumae8Page({ en }: { en: boolean }) {
   const classes = en ? nyaumae8ClassesEn : nyaumae8Classes;
   const capacity = en ? nyaumae8CapacityEn : nyaumae8Capacity;
   const clusters = en ? nyaumae8EmojiEn : nyaumae8Emoji;

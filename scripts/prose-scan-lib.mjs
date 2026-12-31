@@ -2,7 +2,7 @@
 // Used by BOTH scripts/generate-frequency-corpus.mjs (producer) and
 // scripts/verify-corpus-coverage.mjs (coverage gate) so the two can never
 // drift apart: whatever the producer scans, the gate checks.
-import { readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
@@ -31,6 +31,7 @@ export const SCAN_DIRS = [
 // fullSearchIndex imports and registers them directly (replacing the old
 // hand-written condensed shadow entries).
 export const EXTRA_SCAN_FILES = [
+  'data/characterLegacyImages.ts',
   'content/games.ts',
   'data/miiaMathNotes.en.ts',
   'nctb/review/formal-a.v1.ts',
@@ -45,6 +46,9 @@ export const EXTRA_SCAN_FILES = [
   'conversation/embeddingClient.ts',
   'conversation/canonGuard.ts',
   'conversation/privacy.ts',
+  'conversation/syncBridge.ts',
+  'conversation/syncSnapshots.ts',
+  'conversation/storage.ts',
   'conversation/stickers.ts',
   'conversation/contextBuilder.ts',
   'conversation/modelDownload.ts',
@@ -61,6 +65,11 @@ export const EXTRA_SCAN_FILES = [
   'lib/remoteCloudAdapter.ts',
   'lib/corpusExport.ts',
   'game/ttt3/engine.ts',
+  'game/femmeLibrary/engine.ts',
+  'game/femmeLibrary/questions.ts',
+  'game/femmeLibrary/ReadingRoom.tsx',
+  'game/boxDuel/format.ts',
+  'game/chess/problems.ts',
   'game/ttt3/types.ts',
   'game/ai/difficulty.ts',
   'game/neuralEcho/engine.ts',
@@ -73,17 +82,26 @@ export const EXTRA_SCAN_FILES = [
   'stores/ttt3Store.ts',
   'game/chess/clockPresets.ts',
   'game/chess/rules.ts',
+  'game/chess/theater.ts',
   'game/cityBuilder/engine.ts',
   'routes.tsx',
 ];
 
-// Optional href override for EXTRA_SCAN_FILES entries. Files here are scanned
-// as corpus docs (href '#') by default; this map gives the in-game docs the
-// same deep-link targets the old hand-written index entries had.
-// Keys must exist in EXTRA_SCAN_FILES.
+// Optional links for files collected via either SCAN_DIRS or EXTRA_SCAN_FILES.
 export const EXTRA_HREF = {
+  'conversation/syncBridge.ts': '/settings/ai',
+  'conversation/syncSnapshots.ts': '/settings/ai',
+  'conversation/storage.ts': '/settings/ai',
+  'lib/remoteCloudAdapter.ts': '/settings/ai',
+  'data/characterLegacyImages.ts': '/characters',
   'content/games.ts': '/playground/games',
   'game/ttt3/engine.ts': '/playground/games/skill-tic-tac-toe',
+  'game/femmeLibrary/engine.ts': '/playground/games/femme-library',
+  'game/femmeLibrary/questions.ts': '/playground/games/femme-library',
+  'game/femmeLibrary/ReadingRoom.tsx': '/playground/games/femme-library',
+  'game/boxDuel/format.ts': '/playground/games/box-battle',
+  'game/chess/problems.ts': '/playground/games/compound-chess',
+  'sections/FemmeLibrary.tsx': '/playground/games/femme-library',
   'game/ttt3/types.ts': '/playground/games/skill-tic-tac-toe',
   'game/neuralClash/engine.ts': '/playground/games/neural-clash',
   'game/recursiveEcho/engine.ts': '/playground/games/fractal-echo',
@@ -94,6 +112,12 @@ export const EXTRA_HREF = {
   'stores/ttt3Store.ts': '/playground/games/skill-tic-tac-toe',
   'game/chess/clockPresets.ts': '/playground/games/compound-chess',
   'game/chess/rules.ts': '/playground/games/compound-chess',
+  'game/chess/theater.ts': '/playground/games/compound-chess',
+  'sections/ChessTheater.tsx': '/playground/games/compound-chess',
+  'sections/ChessDiagram.tsx': '/playground/games/compound-chess',
+  'sections/ChessGameBoard.tsx': '/playground/games/compound-chess',
+  'sections/chessRulesModel.ts': '/playground/games/compound-chess',
+  'pages/NeuralClash.tsx': '/playground/games/neural-clash',
   'game/cityBuilder/engine.ts': '/playground/games/city-builder',
   'data/okcomputerObservations.ts': '/okcomputer',
 };
@@ -148,10 +172,13 @@ export function* walk(dir) {
 // NoSubstitutionTemplateLiteral and TemplateExpression nodes.
 export function extractLiterals(source, fileName) {
   const out = [];
+  const gameView = /[\\/](?:sections[\\/](?:Chess(?:Theater|Diagram|GameBoard)|FemmeLibrary)|game[\\/]femmeLibrary[\\/]ReadingRoom|pages[\\/]NeuralClash)\.tsx$/.test(fileName);
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true,
     fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 
   const push = (text) => {
+    // CSS values and canvas font declarations stored outside JSX attributes.
+    if (gameView && /^(?:text-nc-|bg-[a-z]+-\d+|min\(calc\(|(?:bold )?\d+px\s)/.test(text)) return;
     // Template heads/middles/tails: substitute a space for each hole so the
     // surrounding prose stays separated instead of being glued together.
     const value = text.replace(/\$\{[^{}]*\}/gu, ' ');
@@ -159,9 +186,17 @@ export function extractLiterals(source, fileName) {
   };
 
   const visit = (node) => {
+    // SVG coordinates, CSS classes and event names can pass the English word test.
+    if (gameView && ts.isJsxAttribute(node)
+        && ['className', 'd', 'style', 'id', 'aria-describedby'].includes(node.name.getText(sf))) return;
+    if (gameView && ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression)
+        && ['addEventListener', 'removeEventListener'].includes(node.expression.name.text)) return;
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       // Skip import/export module specifiers — they are paths, not prose.
       const parent = node.parent;
+      // Legacy art notes record internal matching evidence. Only captions appear in the gallery.
+      if (fileName.endsWith('characterLegacyImages.ts') && ts.isPropertyAssignment(parent)
+          && parent.name.getText(sf) === 'note') return;
       const isModuleSpecifier = (ts.isImportDeclaration(parent) || ts.isExportDeclaration(parent))
         && parent.moduleSpecifier === node;
       const isImportTypeSpecifier = ts.isImportTypeNode(parent) || ts.isExternalModuleReference(parent);
@@ -184,4 +219,44 @@ export function extractLiterals(source, fileName) {
 
 export function clean(s) {
   return s.replace(/\s+/g, ' ').trim();
+}
+
+// The replay viewer renders [zh, en] captions. Short titles such as "Ladder
+// mate" are prose here, while move notation and replay errors are not.
+function chessCaptions(source, file) {
+  const zh = [], en = [];
+  const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest);
+  function visit(node) {
+    if (ts.isPropertyAssignment(node) && ts.isIdentifier(node.name)
+        && ['title', 'cue', 'hint', 'notes', 'route', 'explanation'].includes(node.name.text)) {
+      const pairs = node.name.text === 'notes' && ts.isArrayLiteralExpression(node.initializer)
+        ? node.initializer.elements : [node.initializer];
+      for (const pair of pairs) {
+        if (!ts.isArrayLiteralExpression(pair) || pair.elements.length !== 2
+            || !pair.elements.every(ts.isStringLiteralLike)) {
+          throw new Error(`Expected a bilingual chess caption in ${file} at ${pair.pos}`);
+        }
+        zh.push(clean(pair.elements[0].text));
+        en.push(clean(pair.elements[1].text));
+      }
+      return;
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(sf);
+  return { zh, en };
+}
+
+export function readProse(file) {
+  const source = readFileSync(file, 'utf8');
+  // The searchable library contains public headings only. Don't index sealed
+  // papers, answer keys, reserve variants or post-submission explanations.
+  if (file === join(SRC, 'game/femmeLibrary/questions.ts')) {
+    const papers = JSON.parse(readFileSync(join(SRC, 'game/femmeLibrary/papers.json'), 'utf8'));
+    const titles = papers.filter(paper => !paper.reserve).map(paper => paper.title);
+    return { zh: titles, en: [] };
+  }
+  if (file === join(SRC, 'game/chess/theater.ts') || file === join(SRC, 'game/chess/problems.ts')) return chessCaptions(source, file);
+  const literals = extractLiterals(source, file).map(clean).filter(Boolean);
+  return { zh: literals.filter(s => CJK.test(s)), en: literals.filter(isEnProseLiteral) };
 }

@@ -1,0 +1,1218 @@
+[
+  {
+    "source": {
+      "id": "wg2b-0007",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "海堤渡口候船栏",
+      "scene": "东海市海堤 / 港湾边，通往沿岸小岛或对岸（候选支线）。",
+      "interaction": "可查看渡船时刻表与班次牌；可坐石凳；渡轮可见不可登乘（候选支线接口）。",
+      "source": "既有沿海城市背景（`characters.ts` 东海市）；渡口、渡轮、班次为候选；西太平洋诸岛国属境外背景，不混入本渡口（`pacificIslands.zh.ts`）。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_001",
+      "appearance": "候船区为水泥平台约 20m×8m，外围铁链护栏高 1.0m；一排长条石凳；栏边一块旧时刻表牌（约 1.0m×0.6m）；泊位水面停小型渡轮，船身白漆、吃水线一圈深色，缆绳系在系船柱上。",
+      "purpose": "点明城市临海、居民可乘船往返沿岸；候船的等待感与海风潮湿感是城区 inland 场景的补充。",
+      "implementation": "水泥平台留海浪溅痕与盐渍发白；铁链与系船柱做海风锈色；时刻表牌木板褪色；渡船随水况轻微上下浮动；远景可接 0039 海雾能见度状态。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_001.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0058",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口长凳与候船排队隔离桩",
+      "scene": "0007 海堤渡口候船平台。",
+      "interaction": "可坐长凳；隔离桩固定；排队通道 NPC 按候船状态站位。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_002",
+      "appearance": "石质长凳沿平台内侧排列；木桩隔离桩连成候船排队通道，桩间系铁链；桩面磨损发毛，地面有脚印盐渍。",
+      "purpose": "渡口等候秩序的空间布置，与街公交站形成水面通勤对照。",
+      "implementation": "石凳表面光滑坐面；木桩铁链锈蚀；地面盐渍发白；隔离桩间距容一人通行；海雾状态（0039）时远景桩影朦胧。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_002.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "bench",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0104",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口天气公告牌",
+      "scene": "0007 候船平台入口旁。",
+      "interaction": "可查看天气 / 班次状态；天气状态与海雾、台风状态机联动；不可涂改。",
+      "source": "候选。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_003",
+      "appearance": "木框公告牌（1.0m×0.7m），写当日海况、风力、班次是否正常；牌面受潮褪色，边角钉风讯通知。",
+      "purpose": "海上通勤受天气影响的告知点，衔接海雾、台风季设定。",
+      "implementation": "公告内容分正常 / 延误 / 停航三态；木板盐渍发白；与 0039 海雾、0038 台风联动；不虚构预警等级。",
+      "blueprint": "sign",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_003.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "sign",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0155",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船围栏与排队绳",
+      "scene": "0007 候船平台入口通道",
+      "interaction": "可沿通道站立；围栏固定；绳不可拉扯断裂。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_004",
+      "appearance": "木柱 + 尼龙绳连成排队栏，柱高 0.9m；地面排队标线；绳面褪色起毛。",
+      "purpose": "渡口排队秩序空间，与公交候车队列区分。",
+      "implementation": "立柱间距容一人；绳结系牢；标线涂料磨损；NPC 候船按队列站位。",
+      "blueprint": "gangway",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_004.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0203",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船长椅磨损",
+      "scene": "候船平台内侧长凳",
+      "interaction": "可落座；长凳固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_005",
+      "appearance": "木质长凳坐面磨白发亮，凳腿水泥墩固定；缝内积灰与盐渍。",
+      "purpose": "候船坐歇设施磨损细节。",
+      "implementation": "坐面磨亮两段；凳腿锈斑；盐渍发白；与 0058 隔离桩配套。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_005.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "bench",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0253",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船班次告示牌",
+      "scene": "候船平台入口公告板",
+      "interaction": "可查看班次；天气状态联动。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_006",
+      "appearance": "木框班次表，写渡船时刻与天气提示；纸张受潮褪色；边角钉风讯条。",
+      "purpose": "渡口时刻信息牌，衔接 0104 天气公告牌。",
+      "implementation": "班次表三态；木板盐渍；风讯条；与候船围栏 0155 配套。",
+      "blueprint": "sign",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_006.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "sign",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0303",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船排队扶手",
+      "scene": "候船通道两侧",
+      "interaction": "可扶握；通道固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_007",
+      "appearance": "金属扶手沿排队栏设置，高约 0.9m；握位磨亮；立柱固定。",
+      "purpose": "候船排队扶持设施，衔接 0155 围栏。",
+      "implementation": "扶手高度；握位磨亮；立柱间距；NPC 候船站位。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_007.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0353",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船顶棚滴雨",
+      "scene": "候船棚檐口",
+      "interaction": "雨天触发檐口滴水；檐下避雨。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_008",
+      "appearance": "雨天棚檐成串滴水，立柱脚边积水；顶棚板挂雨滴；地面湿痕。",
+      "purpose": "渡口遮蔽排水，衔接 0157 雨棚。",
+      "implementation": "檐口滴水线；积水；板挂雨滴；晴天留干灰线。",
+      "blueprint": "canopy",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_008.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0403",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船长凳靠背",
+      "scene": "候船平台长凳",
+      "interaction": "可落座倚靠；固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_009",
+      "appearance": "长凳靠背木条三根，海风盐渍发白；凳腿水泥墩；缝内积灰。",
+      "purpose": "候船座椅靠背，衔接 0203 候船长椅。",
+      "implementation": "木条分组；盐渍发白；墩腿；与排队栏配套。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_009.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0453",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船栏缆绳",
+      "scene": "候船排队栏柱间",
+      "interaction": "可扶握缆绳；栏固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_010",
+      "appearance": "柱间系尼龙缆绳，绳股起毛；立柱木 / 金属；地面盐渍。",
+      "purpose": "候船栏索具，衔接 0403 候船长凳。",
+      "implementation": "缆绳系结；起毛；立柱间距；盐渍发白。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_010.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0503",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船棚顶透光板",
+      "scene": "候船棚顶棚",
+      "interaction": "棚下可等候；顶板固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_011",
+      "appearance": "半透明 PC 板顶，日光透入；板面积灰与雨痕；边框金属压条。",
+      "purpose": "候船棚采光顶面细节。",
+      "implementation": "透光板半透明；积灰雨痕；压条；雨天檐口滴水。",
+      "blueprint": "canopy",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_011.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "canopy",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0558",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口系船缆绳桩头",
+      "scene": "渡口泊位边",
+      "interaction": "桩体固定；缆绳随船身微动。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_012",
+      "appearance": "泊位边短系缆桩，桩头磨亮；桩上绕旧缆绳圈；桩底湿痕。",
+      "purpose": "泊位系船设施细节，衔接缆绳。",
+      "implementation": "桩头磨亮；缆绳圈；湿痕；船靠泊时系缆动作。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_012.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0605",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船栏杆铁链",
+      "scene": "候船平台围栏",
+      "interaction": "围栏固定；候船 NPC 凭栏。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_013",
+      "appearance": "立柱之间穿铁链作围栏，链环磨亮；链段垂成弧线；立柱底湿痕。",
+      "purpose": "渡口围栏隔离设施，衔接排队绳。",
+      "implementation": "铁链分组；垂弧；磨亮；与扶手互补。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_013.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0654",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船石台阶",
+      "scene": "候船平台下船处",
+      "interaction": "可登阶上下船；台阶固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_014",
+      "appearance": "石台阶下到船面，阶面磨圆；阶缝长青苔；台阶两侧扶手。",
+      "purpose": "渡口登船台阶构造，衔接系缆桩头。",
+      "implementation": "台阶分层；磨圆青苔；扶手；雨天湿滑。",
+      "blueprint": "gangway",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_014.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0658",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "轮渡班次调整告示牌",
+      "scene": "渡口候船棚告示处",
+      "interaction": "可查看告示；牌面固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_014",
+      "appearance": "小牌贴班次调整 / 停航告知方向与时段占位；纸质；胶带固定；边角卷皱。",
+      "purpose": "渡口班次变动公示，衔接候船班次告示牌。",
+      "implementation": "调整方向；时段占位；卷皱；与天气公告牌相邻。",
+      "blueprint": "sign",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_014.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0703",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船石礅座",
+      "scene": "候船平台边角",
+      "interaction": "可落座；石礅固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_015",
+      "appearance": "石礅矮座供人等候坐歇，礅面磨圆；礅边磨白；旁放竹篮位。",
+      "purpose": "渡口等候坐歇设施，衔接候船长凳。",
+      "implementation": "石礅磨圆；磨白；边角；与长凳互补。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_015.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0708",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "轮渡候船饮水点",
+      "scene": "候船棚角落",
+      "interaction": "龙头可接水（候选）；固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_015",
+      "appearance": "角落设小饮水龙头与接水台，旁置纸杯架；台边留水痕。",
+      "purpose": "渡口等候饮水设施，衔接走廊饮水处纸杯。",
+      "implementation": "龙头接水台；纸杯；水痕；候船时段使用。",
+      "blueprint": "canopy",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_015.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0753",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船牵绳栏",
+      "scene": "候船平台排队区",
+      "interaction": "栏体固定；候船 NPC 排队。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_016",
+      "appearance": "立柱间穿牵绳作排队栏，绳段垂弧；绳环磨亮；立柱底湿痕。",
+      "purpose": "渡口排队牵绳隔离，衔接候船排队扶手。",
+      "implementation": "牵绳分组；垂弧；磨亮；与围栏互补。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_016.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0758",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船棚角休息石凳",
+      "scene": "候船棚角落",
+      "interaction": "可落座；石凳固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_016",
+      "appearance": "棚角石凳矮座，石面磨圆；凳边磨白；旁放竹篮位。",
+      "purpose": "棚角候船坐歇，衔接候船石礅座。",
+      "implementation": "石凳磨圆；磨白；角落位置；与长凳互补。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_016.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0805",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船栏扶手横杆",
+      "scene": "候船平台围栏",
+      "interaction": "可靠握扶手；固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_017",
+      "appearance": "围栏立柱上横贯扶手横杆，杆面磨亮；两端固定立柱；高度适配凭栏。",
+      "purpose": "渡口围栏扶持设施，衔接候船排队扶手。",
+      "implementation": "横杆磨亮；立柱固定；凭栏高度。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_017.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0853",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船石礅靠垫",
+      "scene": "候船平台石礅",
+      "interaction": "可落座；石礅固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_018",
+      "appearance": "石礅上垫旧布靠垫，垫面磨旧；礅面磨圆；旁放竹篮。",
+      "purpose": "候船礅座软垫细节，衔接候船石礅座。",
+      "implementation": "布垫；磨圆；竹篮；候船时段使用。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_018.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0857",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船棚角石凳排",
+      "scene": "候船棚角落",
+      "interaction": "可落座；石凳固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_018",
+      "appearance": "棚角石凳排坐歇，凳面磨圆；凳间留缝；靠墙放竹筐。",
+      "purpose": "棚角候船坐歇排，衔接石凳排。",
+      "implementation": "石凳分组；磨圆；竹筐；候船时段使用。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_018.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0903",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船扶手石柱",
+      "scene": "候船平台围栏",
+      "interaction": "可靠握扶手；固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_019",
+      "appearance": "围栏石柱间隔穿横杆，石柱磨圆；柱脚湿痕；横杆磨亮。",
+      "purpose": "渡口围栏石柱构件，衔接候船栏扶手横杆。",
+      "implementation": "石柱分组；磨圆；横杆；候船凭栏。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_019.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0907",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船棚顶集水板",
+      "scene": "候船棚顶棚",
+      "interaction": "棚下候船；顶板固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_019",
+      "appearance": "棚顶半透明集水板，雨天向檐沟汇水；板面积灰；边框压条。",
+      "purpose": "候船棚排水顶面，衔接透光板。",
+      "implementation": "集水板；积灰；压条；雨天檐沟滴水。",
+      "blueprint": "canopy",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_019.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "canopy",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0953",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船台阶扶手",
+      "scene": "候船平台下船台阶",
+      "interaction": "可靠握扶手；固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_020",
+      "appearance": "台阶两侧竖向扶手，杆面磨亮；下端包胶；台阶防滑条纹。",
+      "purpose": "渡口登船台阶扶持，衔接登台阶扶手。",
+      "implementation": "竖杆磨亮；包胶；台阶；上下船联动。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_020.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-0957",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候棚角石凳排",
+      "scene": "候船棚角落",
+      "interaction": "可落座；石凳固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_020",
+      "appearance": "棚角石凳排坐歇，凳面磨圆；凳间留缝；靠墙放竹筐。",
+      "purpose": "棚角候船坐歇排，衔接石凳排。",
+      "implementation": "石凳分组；磨圆竹筐；候船时段使用。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_020.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1004",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船绳栏间隔挂钩",
+      "scene": "渡口候船排队绳栏",
+      "interaction": "挂钩可临时挂物（候选）；立柱固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_021",
+      "appearance": "绳栏立柱侧装小挂钩，可挂包袋；钩面磨亮；绳段系挂。",
+      "purpose": "候船随身物挂点，衔接绳栏。",
+      "implementation": "小挂钩；磨亮；绳系；排队区布置。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_021.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1053",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船栏立柱铸铁底座",
+      "scene": "渡口候船栏杆立柱",
+      "interaction": "底座固定；倚靠栏身。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_022",
+      "appearance": "栏杆立柱下铸铁圆盘底座，漆面剥落；底座螺栓固定；边缘磨亮。",
+      "purpose": "候船栏落地结构，衔接栏杆铁链。",
+      "implementation": "铸铁盘座；漆剥落；螺栓；磨亮边。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_022.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1103",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船台阶侧傍石墩",
+      "scene": "渡口候船台阶两侧",
+      "interaction": "石墩固定；可靠傍。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_023",
+      "appearance": "台阶侧傍一对矮石墩挡边，石面磨圆；墩侧留绳痕；与台阶相邻。",
+      "purpose": "台阶挡边石墩，衔接石礅座。",
+      "implementation": "矮石墩；磨圆；绳痕；台阶两侧。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_023.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1153",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船栏端首石望柱",
+      "scene": "渡口候船栏两端",
+      "interaction": "望柱固定；可靠傍。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_024",
+      "appearance": "候船栏两端立石望柱，柱头磨圆；柱身粗糙；铁链系于柱侧。",
+      "purpose": "候船栏端头石柱，衔接石栏扶手。",
+      "implementation": "石望柱；磨圆柱头；铁链；栏端布置。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_024.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1203",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口登船窄跳板",
+      "scene": "渡口泊位与船舷间",
+      "interaction": "跳板固定；上下船踩踏（候选）。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_025",
+      "appearance": "窄跳板搭于岸船之间，板面旧木板磨滑；两侧无栏；踏脚板缝旧化。",
+      "purpose": "渡口登船过渡板，衔接候船台阶。",
+      "implementation": "窄跳板；磨滑；板缝；岸船搭接。",
+      "blueprint": "gangway",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_025.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "gangway",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1253",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船台阶侧墙扶手",
+      "scene": "渡口台阶侧墙",
+      "interaction": "扶手可抓握；固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_026",
+      "appearance": "侧墙装竖向扶手，杆面磨亮；墙座固定；与台阶相邻。",
+      "purpose": "台阶侧墙扶持，衔接石阶扶手。",
+      "implementation": "竖扶手；磨亮；墙座；台阶旁。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_026.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1303",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船石级防滑齿纹",
+      "scene": "渡口候船石阶面",
+      "interaction": "踏步防滑；石阶固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_027",
+      "appearance": "石级面铸防滑齿纹，齿条磨平；缝间积沙；与扶手相邻。",
+      "purpose": "石阶防滑面，衔接台阶防滑棱。",
+      "implementation": "防滑齿；磨平；积沙；石级面。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_027.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1353",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船绳栏立柱顶球",
+      "scene": "渡口候船绳栏立柱",
+      "interaction": "顶球固定；可靠傍。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_028",
+      "appearance": "绳栏立柱顶装圆顶球，球面磨圆；柱身粗糙；铁链系侧。",
+      "purpose": "绳栏端头装饰柱件，衔接石望柱。",
+      "implementation": "圆顶球；磨圆；粗糙柱；栏端布置。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_028.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1403",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "候船绳栏石础座",
+      "scene": "渡口候船栏立柱底",
+      "interaction": "础座固定；可靠傍。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_029",
+      "appearance": "绳栏立柱下嵌石础座，石面粗糙；螺栓固定；与铁链相邻。",
+      "purpose": "绳栏立柱基础石件，衔接铸铁底座。",
+      "implementation": "石础座；粗糙；螺栓；栏柱根部。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_029.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1455",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船长条座椅脚钉",
+      "scene": "渡口候船长椅底",
+      "interaction": "座椅可坐；脚钉固定。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_030",
+      "appearance": "长椅底脚装防滑钉，钉面磨钝；脚踏地；椅面旧化。",
+      "purpose": "候船椅防滑脚件，衔接座椅椅脚。",
+      "implementation": "防滑钉；磨钝；接地；椅底布置。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_030.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1504",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口系缆旧绳桩",
+      "scene": "渡口岸边石桩",
+      "interaction": "绳桩固定；系缆备用。",
+      "source": "既有设定（东海市现代沿海小城与既有城市生活背景，见 characters.ts、大人国的小女孩故事）；候选：本批新增物件与布置。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_031",
+      "appearance": "岸边石桩绕旧缆绳圈，桩面磨圆；绳头打结；桩根长苔。",
+      "purpose": "渡口系缆桩件，衔接渡口候船栏立柱。",
+      "implementation": "石桩；磨圆；绳圈打结；根部长苔。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_031.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1554",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口木船登船跳板",
+      "scene": "渡口岸边船舷",
+      "interaction": "跳板固定；通行踏过。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_032",
+      "appearance": "岸与船间搭木跳板，板面磨滑；两端搭靠；板缝沥水。",
+      "purpose": "渡口登船跳板，衔接渡口系缆桩。",
+      "implementation": "木跳板；磨滑；搭两端；沥水缝。",
+      "blueprint": "gangway",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_032.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "legacy-mapped-only",
+    "existingLegacy": {
+      "type": "generic",
+      "blueprint": "gangway",
+      "resource": null,
+      "fallbackResource": null
+    },
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1604",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船入口地垫",
+      "scene": "渡口候船入口",
+      "interaction": "地垫固定；踏过。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_033",
+      "appearance": "入口铺旧地垫，垫面磨秃；边条脱线；踩于入口。",
+      "purpose": "渡口入口脚垫，衔接渡口登船跳板。",
+      "implementation": "旧地垫；磨秃；脱线；入口铺。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_033.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1654",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船绳栏木杆",
+      "scene": "渡口候船栏",
+      "interaction": "木杆固定；可靠傍。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_034",
+      "appearance": "绳栏穿旧木杆，杆面磨钝；绳圈系扎；两端石础。",
+      "purpose": "候船栏木杆件，衔接候船绳栏石础座。",
+      "implementation": "木杆；磨钝；系绳圈；石础两端。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_034.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1704",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船栏穿铁链",
+      "scene": "渡口候船栏",
+      "interaction": "铁链固定；不可攀拉。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_035",
+      "appearance": "栏间穿旧铁链，链环锈蚀；两端系木杆；垂于栏间。",
+      "purpose": "候船栏铁链件，衔接候船绳栏木杆。",
+      "implementation": "旧铁链；锈蚀；系木杆；栏间垂。",
+      "blueprint": "vessel",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_035.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  },
+  {
+    "source": {
+      "id": "wg2b-1754",
+      "zone": "world",
+      "subarea": "world:city-donghai-transit",
+      "theme": "公共交通",
+      "name": "渡口候船石墩坐凳",
+      "scene": "渡口候船场地",
+      "interaction": "石墩可坐；固定接地。",
+      "source": "候选：本批新增，未接入正史，待 canon 复核。",
+      "canon": "候选·待 canon 复核",
+      "batch": "wg2b_batch_036",
+      "appearance": "场地置石墩坐凳，石面磨圆；边角磨钝；沿栏排列。",
+      "purpose": "候船石墩坐具，衔接渡口候船地垫。",
+      "implementation": "石墩；磨圆；磨钝；沿栏排。",
+      "blueprint": "bench",
+      "trace": {
+        "registry": "wg2b",
+        "batchFile": "wg2b_batch_036.md"
+      },
+      "batch1": false
+    },
+    "file": "public/local-scene/details/world__world-city-donghai-transit.json",
+    "sha256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+    "formalStatus": "preview-record-only",
+    "existingLegacy": null,
+    "provenance": null
+  }
+]

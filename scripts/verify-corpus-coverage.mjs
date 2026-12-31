@@ -24,9 +24,8 @@
 //     add()'d, only that the module feeds the index. (Transitive-only members
 //     like nctb/questionBank.ts aggregate banks without registering their text;
 //     those files are covered by channel B instead.)
-//   - Prose volume is measured with the SAME acceptance filters the corpus
-//     generator uses (CJK test for zh; EN_PROSE + >=3 words for en), so URLs,
-//     class names and storage keys do not count as prose.
+//   - Prose volume uses the same extractor as the generator, including
+//     structured bilingual captions with short English titles.
 //   - Files below the prose threshold are not flagged (isolated UI labels).
 //
 // Usage: node scripts/verify-corpus-coverage.mjs   (exit 1 on violation)
@@ -37,10 +36,7 @@ import {
   SCAN_DIRS,
   EXTRA_SCAN_FILES,
   SKIP_PATH,
-  CJK,
-  isEnProseLiteral,
-  extractLiterals,
-  clean,
+  readProse,
 } from './prose-scan-lib.mjs';
 
 const FSI = join(SRC, 'data/fullSearchIndex.ts');
@@ -163,9 +159,9 @@ let ignored = 0;
 for (const file of walkAll(SRC)) {
   scanned += 1;
   const rel = relative(SRC, file).replace(/\\/g, '/');
-  const lits = extractLiterals(readFileSync(file, 'utf8'), file).map(clean).filter(Boolean);
-  const zhChars = lits.filter((s) => CJK.test(s)).reduce((a, s) => a + zhCharCount(s), 0);
-  const enWords = lits.filter(isEnProseLiteral).reduce((a, s) => a + enWordCount(s), 0);
+  const { zh, en } = readProse(file);
+  const zhChars = zh.reduce((a, s) => a + zhCharCount(s), 0);
+  const enWords = en.reduce((a, s) => a + enWordCount(s), 0);
 
   const inCorpus = inScanDirs(rel) || extraSet.has(rel);
   // fullSearchIndex.ts itself is the registration file — its literals ARE the
@@ -191,8 +187,8 @@ const staleExtra = [];
 for (const rel of EXTRA_SCAN_FILES) {
   const file = join(SRC, rel);
   if (!existsSync(file)) { staleExtra.push(`${rel} (missing on disk)`); continue; }
-  const lits = extractLiterals(readFileSync(file, 'utf8'), file).map(clean).filter(Boolean);
-  const hasProse = lits.some((s) => CJK.test(s) || isEnProseLiteral(s));
+  const { zh, en } = readProse(file);
+  const hasProse = zh.length || en.length;
   if (!hasProse) staleExtra.push(`${rel} (no prose literals left)`);
 }
 

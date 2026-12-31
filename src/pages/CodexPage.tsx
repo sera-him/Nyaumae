@@ -63,7 +63,7 @@ import './CodexPage.css';
 
 type SearchIndexModule = Awaited<ReturnType<typeof loadSearchData>>;
 type SearchResult = { item: FullSearchItem; score: number };
-type ContentGroupKey = 'all' | 'stories' | 'characters' | 'world' | 'games' | 'other';
+type ContentGroupKey = 'all' | 'miia' | 'stories' | 'characters' | 'world' | 'games' | 'ai' | 'lab' | 'other';
 type ConcreteContentGroupKey = Exclude<ContentGroupKey, 'all'>;
 
 interface ContentGroup {
@@ -80,19 +80,25 @@ const EN_CATEGORY_LABELS: Record<string, string> = {
 };
 
 const contentGroups: ContentGroup[] = [
-  { key: 'stories', label: '故事', description: '章节与叙事内容', icon: BookOpen, categories: ['故事'] },
+  { key: 'miia', label: '咪呀', description: '个人文本、数学与诗文档案', icon: Sparkles, categories: [] },
+  { key: 'world', label: '世界', description: '设定、词典与档案', icon: Globe2, categories: ['设定', '词典'] },
   { key: 'characters', label: '角色', description: '人物与关系资料', icon: User, categories: ['角色'] },
-  { key: 'world', label: '世界观', description: '设定、词典与档案', icon: Globe2, categories: ['设定', '词典'] },
+  { key: 'stories', label: '阅读', description: '章节与叙事内容', icon: BookOpen, categories: ['故事'] },
   { key: 'games', label: '游戏', description: '游戏、规则与棋子', icon: Gamepad2, categories: ['游戏', '棋子'] },
-  { key: 'other', label: '其他', description: '技能与页面索引', icon: Sparkles, categories: ['技能', '页面'] },
+  { key: 'ai', label: 'AI', description: '模型和对话', icon: Sparkles, categories: ['技能'] },
+  { key: 'lab', label: '实验室', description: '数学、认知及工具', icon: Sparkles, categories: ['测评'] },
+  { key: 'other', label: '站点工具', description: '工具与页面索引', icon: Sparkles, categories: ['页面'] },
 ];
 
 const EN_CONTENT_GROUPS: Record<ContentGroup['key'], { label: string; description: string }> = {
-  stories: { label: 'Stories', description: 'Chapters & narrative' },
-  characters: { label: 'Characters', description: 'People & relationships' },
+  miia: { label: 'Miia', description: 'Personal texts, mathematics & literary archive' },
   world: { label: 'World', description: 'Lore, dictionary & archives' },
+  characters: { label: 'Characters', description: 'People & relationships' },
+  stories: { label: 'Read', description: 'Chapters & narrative' },
   games: { label: 'Games', description: 'Games, rules & pieces' },
-  other: { label: 'Other', description: 'Skills & page index' },
+  ai: { label: 'AI', description: 'Models & conversations' },
+  lab: { label: 'Lab', description: 'Math, cognition & tools' },
+  other: { label: 'Site tools', description: 'Utilities & page index' },
 };
 
 const categoryIcons: Record<string, LucideIcon> = {
@@ -135,7 +141,7 @@ const EN_SEARCH_EXAMPLES = [
 const anchorRoutes: Record<string, string> = {
   hero: '/',
   footer: '/',
-  worldview: '/world/settings',
+  worldview: '/world/overview',
   characters: '/characters',
   'extra-characters': '/characters?group=other',
   'character-network': '/characters',
@@ -163,7 +169,7 @@ function resolveRoute(item: FullSearchItem): string {
   const { id, href } = item;
 
   if (id.startsWith('char_')) return `/characters/${id.slice('char_'.length)}`;
-  if (id.startsWith('extra_char_')) return '/characters';
+  if (id.startsWith('extra_char_')) return id === 'extra_char_zero' ? '/characters/extra-zero' : '/characters/' + id.slice('extra_char_'.length);
   if (id.startsWith('story_')) return `/stories/${id.slice('story_'.length)}`;
   if (id.startsWith('fsiii_')) return '/math/fsiii';
   if (id.startsWith('miia_')) return '/miia/world';
@@ -230,13 +236,21 @@ function discoveryOrder(id: string, seed: number): number {
   return value >>> 0;
 }
 
-function getContentGroup(category: string): ContentGroup | undefined {
-  return contentGroups.find((group) => group.categories.includes(category));
+function getContentGroup(category: string, item?: FullSearchItem): ContentGroup | undefined {
+  const route = item ? resolveRoute(item) : '';
+  const key = /^\/miia(\/|\?|$)/.test(route) ? 'miia'
+    : /^\/(lab|math|nctb|ocr|okcomputer|codex)(\/|\?|$)/.test(route) ? 'lab'
+    : /^\/(chat|settings|api)(\/|\?|$)/.test(route) ? 'ai'
+    : route.startsWith('/characters') ? 'characters'
+    : /^\/stories(\/|\?|$)/.test(route) ? 'stories'
+    : /^\/world(\/|\?|$)/.test(route) ? 'world'
+    : /^\/(playground|cat-mouse)(\/|\?|$)/.test(route) ? 'games' : undefined;
+  return contentGroups.find(group => group.key === key) ?? contentGroups.find(group => group.categories.includes(category));
 }
 
 function isInGroup(item: FullSearchItem, groupKey: ContentGroupKey): boolean {
   if (groupKey === 'all') return true;
-  return getContentGroup(item.category)?.key === groupKey;
+  return getContentGroup(item.category, item)?.key === groupKey;
 }
 
 function formatSearchTime(timestamp: number, locale: Locale): string {
@@ -457,7 +471,7 @@ export default function CodexPage() {
     const counts = new Map<ContentGroupKey, number>(contentGroups.map((group) => [group.key, 0]));
     const corpus = corpusFor(searchIndex, locale);
     for (const item of corpus) {
-      const group = getContentGroup(item.category);
+      const group = getContentGroup(item.category, item);
       if (group) counts.set(group.key, (counts.get(group.key) ?? 0) + 1);
     }
     return counts;
@@ -466,7 +480,7 @@ export default function CodexPage() {
   const resultGroupSummary = useMemo(() => {
     const counts = new Map<ContentGroupKey, number>(contentGroups.map((group) => [group.key, 0]));
     results.forEach(({ item }) => {
-      const group = getContentGroup(item.category);
+      const group = getContentGroup(item.category, item);
       if (group) counts.set(group.key, (counts.get(group.key) ?? 0) + 1);
     });
     return contentGroups.filter((group) => (counts.get(group.key) ?? 0) > 0).map((group) => ({
@@ -585,6 +599,7 @@ export default function CodexPage() {
   }, [activeResultIndex]);
 
   const openResult = useCallback((item: FullSearchItem) => {
+    if (item.href === '#') return; // Reference-only corpus record, not a fictional page.
     if (item.href.startsWith('http')) {
       window.open(item.href, '_blank', 'noopener,noreferrer');
       return;
@@ -645,6 +660,8 @@ export default function CodexPage() {
           id={resultId}
           role="option"
           aria-selected={activeResultIndex === index}
+          disabled={item.href === '#'}
+          aria-disabled={item.href === '#' || undefined}
           key={`${item.id}-${index}`}
           ref={(node) => { resultButtonRefs.current[index] = node; }}
           onMouseEnter={() => setActiveResultIndex(index)}
@@ -653,10 +670,10 @@ export default function CodexPage() {
         >
           <span className={`full-search-result-icon category-${item.category}`}><Icon size={18} /></span>
           <span className="full-search-result-copy">
-            <span className="full-search-result-heading"><strong><HighlightText text={item.title} query={query} /></strong><small>{isEn ? (EN_CATEGORY_LABELS[item.category] ?? item.category) : item.category} · {score ? getScoreLabel(score, locale) : (isEn ? 'browsing' : '内容浏览')}</small></span>
+            <span className="full-search-result-heading"><strong><HighlightText text={item.title + (item.id === 'char_zero' ? (locale === 'en' ? ' (main archive)' : '（主档案）') : item.id === 'extra_char_zero' ? (locale === 'en' ? ' (supplementary archive)' : '（补充档案）') : '')} query={query} /></strong><small>{isEn ? (EN_CATEGORY_LABELS[item.category] ?? item.category) : item.category} · {item.href === '#' ? (isEn ? 'Reference only · no page' : '资料记录 · 无独立页面') : score ? getScoreLabel(score, locale) : (isEn ? 'browsing' : '内容浏览')}</small></span>
             <span className="full-search-result-snippet"><HighlightText text={getSnippet(item.content, query)} query={query} /></span>
           </span>
-          <ArrowUpRight className="full-search-result-open" size={17} aria-hidden="true" />
+          {item.href !== '#' && <ArrowUpRight className="full-search-result-open" size={17} aria-hidden="true" />}
         </button>;
       })}
     </div>
@@ -852,7 +869,7 @@ export default function CodexPage() {
               <div className="full-search-random-list">
                 {randomDiscoveries.map((item) => <button type="button" className="full-search-random-item" key={item.id} onClick={() => openResult(item)}>
                   <span className={`full-search-random-dot category-${item.category}`} />
-                  <span><strong>{item.title}</strong><small>{getContentGroup(item.category) ? groupLabel(getContentGroup(item.category)!.key) : item.category}</small></span>
+                  <span><strong>{item.title}</strong><small>{getContentGroup(item.category, item) ? groupLabel(getContentGroup(item.category, item)!.key) : item.category}</small></span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </button>)}
               </div>

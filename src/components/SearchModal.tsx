@@ -90,7 +90,7 @@ function resolveRoute(item: FullSearchItem): string {
   const href = item.href;
 
   if (id.startsWith('char_')) return '/characters/' + id.replace('char_', '');
-  if (id.startsWith('extra_char_')) return '/characters';
+  if (id.startsWith('extra_char_')) return id === 'extra_char_zero' ? '/characters/extra-zero' : '/characters/' + id.slice('extra_char_'.length);
   if (id.startsWith('story_')) return '/stories/' + id.replace('story_', '');
   if (id.startsWith('fsiii_')) return '/math/fsiii';
   if (id.startsWith('miia_')) return '/miia/world';
@@ -98,7 +98,7 @@ function resolveRoute(item: FullSearchItem): string {
   if (id.startsWith('page_') || id.startsWith('nav_')) {
     const target = href.replace('#', '');
     const pageMap: Record<string, string> = {
-      'hero': '/', 'footer': '/', 'worldview': '/world/settings',
+      'hero': '/', 'footer': '/', 'worldview': '/world/overview',
       'characters': '/characters', 'extra-characters': '/characters?group=other', 'character-network': '/characters',
       'stories': '/stories', 'extra-stories': '/miia/poems', 'miia-world': '/miia/world',
       'miia-math-notes': '/miia/math', 'organizations': '/world/organizations',
@@ -114,7 +114,7 @@ function resolveRoute(item: FullSearchItem): string {
 
   const anchor = href.replace('#', '');
   const anchorMap: Record<string, string> = {
-    'hero': '/', 'footer': '/', 'worldview': '/world/settings',
+    'hero': '/', 'footer': '/', 'worldview': '/world/overview',
     'characters': '/characters', 'extra-characters': '/characters?group=other', 'character-network': '/characters',
     'stories': '/stories', 'extra-stories': '/miia/poems', 'miia-world': '/miia/world',
     'miia-math-notes': '/miia/math', 'organizations': '/world/organizations',
@@ -140,10 +140,13 @@ function resolveRoute(item: FullSearchItem): string {
 
 const QUICK_GROUP_LABELS: Record<QuickSearchGroup, { zh: string; en: string }> = {
   all: { zh: '全部', en: 'All' },
-  stories: { zh: '故事', en: 'Stories' },
+  miia: { zh: '咪呀', en: 'Miia' },
+  world: { zh: '世界', en: 'World' },
   characters: { zh: '角色', en: 'Characters' },
-  world: { zh: '世界观', en: 'World' },
+  stories: { zh: '阅读', en: 'Read' },
   games: { zh: '游戏', en: 'Games' },
+  ai: { zh: 'AI', en: 'AI' },
+  lab: { zh: '实验室', en: 'Lab' },
 };
 
 const SEARCH_FEATURES = [
@@ -163,11 +166,22 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [searchedQuery, setSearchedQuery] = useState('');
   const [searchLoadError, setSearchLoadError] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
+  // WG6-O04：结果列表的键盘导航高亮位（-1 = 未选中，键盘焦点仍在输入框）。
+  const [selection, setSelection] = useState<{ results: typeof results; group: QuickSearchGroup; query: string; index: number } | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const navigate = useNavigate();
   const trimmedQuery = query.trim();
+  const activeIndex = selection?.results === results && selection.group === activeGroup && selection.query === trimmedQuery ? selection.index : -1;
+  // Discard the old selection, including a quick change back to the same query.
+  if (selection && activeIndex < 0) setSelection(null);
+  const setActiveIndex = useCallback((update: (previous: number) => number) => {
+    setSelection(previous => {
+      const previousIndex = previous?.results === results && previous.group === activeGroup && previous.query === trimmedQuery ? previous.index : -1;
+      return { results, group: activeGroup, query: trimmedQuery, index: update(previousIndex) };
+    });
+  }, [results, activeGroup, trimmedQuery]);
   const isIndexLoading = isOpen && !isIndexReady && !searchLoadError;
   const isSearchLoading = Boolean(trimmedQuery && trimmedQuery !== searchedQuery);
 
@@ -343,6 +357,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   }, [isOpen, onClose]);
 
   const handleClick = useCallback((item: FullSearchItem) => {
+    if (item.href === '#') return; // Reference-only corpus record, not a fictional page.
     onClose();
     if (item.href.startsWith('http')) {
       window.open(item.href, '_blank', 'noopener,noreferrer');
@@ -352,6 +367,49 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     navigate(route);
   }, [onClose, navigate]);
 
+  /* ─── WG6-O04：结果列表键盘导航 ────────────────────────────────────────────
+   * 之前弹窗只处理 Escape 与 Tab 焦点陷阱，键盘用户无法在结果间移动、也无法用
+   * 回车打开结果，只能靠鼠标。这里补上 ↑/↓ 循环高亮 + Enter 打开，并给输入框挂
+   * aria-activedescendant，让读屏软件能播报当前高亮项。
+   *
+   * 两条约束：
+   *  - 输入法组词期间（isComposing / keyCode 229）的方向键与回车属于候选窗操作，不拦截。
+   *  - 回车只在焦点位于输入框时生效；焦点在筛选按钮/结果按钮上时，浏览器自己的
+   *    click 才是用户期望的行为，不能被这里的导航顶掉。 */
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.isComposing || event.keyCode === 229) return;
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'Enter') return;
+      const active = document.activeElement;
+      if (!panelRef.current?.contains(active)) return;
+      const visible = results.filter(({ item }) => matchesQuickSearchGroup(item.category, activeGroup, resolveRoute(item)));
+      if (visible.length === 0) return;
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setActiveIndex((prev) => (prev + 1) % visible.length);
+        return;
+      }
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        setActiveIndex((prev) => (prev <= 0 ? visible.length - 1 : prev - 1));
+        return;
+      }
+      if (active !== inputRef.current) return;
+      if (activeIndex < 0 || activeIndex >= visible.length) return;
+      event.preventDefault();
+      handleClick(visible[activeIndex].item);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [isOpen, results, activeGroup, activeIndex, setActiveIndex, handleClick]);
+
+  // 高亮项滚进可视区（结果区是 max-h-[60vh] 的滚动容器）。
+  useEffect(() => {
+    if (activeIndex < 0) return;
+    document.getElementById(`site-search-option-${activeIndex}`)?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
+
   const openFullSearch = useCallback(() => {
     const params = new URLSearchParams();
     if (trimmedQuery) params.set('q', query);
@@ -360,9 +418,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   }, [navigate, onClose, query, trimmedQuery]);
 
   const getScoreLabel = (score: number): string => ui.scoreLabel(score);
-  const displayedResults = results.filter(({ item }) => matchesQuickSearchGroup(item.category, activeGroup));
+  const displayedResults = results.filter(({ item }) => matchesQuickSearchGroup(item.category, activeGroup, resolveRoute(item)));
   const groupOptions = (Object.keys(QUICK_GROUP_LABELS) as QuickSearchGroup[])
-    .filter((group) => group === 'all' || results.some(({ item }) => matchesQuickSearchGroup(item.category, group)));
+    .filter((group) => group === 'all' || results.some(({ item }) => matchesQuickSearchGroup(item.category, group, resolveRoute(item))));
 
   return (
     <AnimatePresence>
@@ -395,6 +453,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={ui.placeholder}
                 aria-label={ui.ariaSearch}
+                role="combobox"
+                aria-expanded={displayedResults.length > 0}
+                aria-autocomplete="list"
+                aria-activedescendant={activeIndex >= 0 ? `site-search-option-${activeIndex}` : undefined}
                 aria-controls="site-search-results"
                 aria-busy={isIndexLoading || isSearchLoading}
                 autoComplete="off"
@@ -454,7 +516,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   })()}
                   {groupOptions.length > 1 && <div className="site-search-group-filters" role="group" aria-label={ui.filterAria}>
                     {groupOptions.map((group) => {
-                      const count = group === 'all' ? results.length : results.filter(({ item }) => matchesQuickSearchGroup(item.category, group)).length;
+                      const count = group === 'all' ? results.length : results.filter(({ item }) => matchesQuickSearchGroup(item.category, group, resolveRoute(item))).length;
                       return <button key={group} type="button" aria-pressed={activeGroup === group} onClick={() => setActiveGroup(group)}>
                         {isEn ? QUICK_GROUP_LABELS[group].en : QUICK_GROUP_LABELS[group].zh}<span>{count}</span>
                       </button>;
@@ -468,14 +530,20 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       </p>
                     );
                   })()}
+                  <div role="listbox" id="site-search-result-list" aria-label={ui.ariaSearch}>
                   {displayedResults.map(({ item, score }, idx) => {
                     const Icon = categoryIcons[item.category] || Search;
                     const snippet = getSnippet(item.content, query);
                     return (
                       <button
                         key={item.id + idx}
+                        id={`site-search-option-${idx}`}
+                        role="option"
+                        aria-selected={idx === activeIndex}
+                        disabled={item.href === '#'}
+                        aria-disabled={item.href === '#' || undefined}
                         onClick={() => handleClick(item)}
-                        className="site-search-result w-full text-left px-4 py-2.5 hover:bg-nc-bg-tertiary/50 transition-colors flex items-start gap-3 group"
+                        className={`site-search-result w-full text-left px-4 py-2.5 hover:bg-nc-bg-tertiary/50 transition-colors flex items-start gap-3 group${idx === activeIndex ? ' bg-nc-bg-tertiary/70' : ''}`}
                       >
                         <span className={`mt-0.5 px-1.5 py-0.5 rounded text-[11px] font-medium shrink-0 ${categoryColors[item.category] || 'bg-nc-bg-tertiary text-nc-text-muted'}`}>
                           {isEn ? (EN_CATEGORY_LABELS[item.category] ?? item.category) : item.category}
@@ -483,10 +551,10 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <p className="text-sm text-nc-text truncate">
-                              <HighlightText text={item.title} query={query} />
+                              <HighlightText text={item.title + (item.id === 'char_zero' ? (locale === 'en' ? ' (main archive)' : '（主档案）') : item.id === 'extra_char_zero' ? (locale === 'en' ? ' (supplementary archive)' : '（补充档案）') : '')} query={query} />
                             </p>
                             <span className="text-[11px] text-nc-text-muted shrink-0">
-                              {getScoreLabel(score)}
+                              {item.href === '#' ? (isEn ? 'Reference only · no page' : '资料记录 · 无独立页面') : getScoreLabel(score)}
                             </span>
                           </div>
                           <p className="text-xs text-nc-text-muted truncate leading-relaxed">
@@ -497,6 +565,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       </button>
                     );
                   })}
+                  </div>
                 </div>
               ) : query.trim() ? (
                 <div>

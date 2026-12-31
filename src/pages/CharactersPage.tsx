@@ -6,8 +6,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useMusic } from '@/contexts/MusicContext';
 import { useLocation, useNavigate } from 'react-router';
-import { characters } from '@/data/characters';
-import { charactersEn } from '@/data/characters.en';
+import { characters, zeroChar, type Character } from '@/data/characters';
+import { charactersEn, zeroCharEn } from '@/data/characters.en';
 import { extraCharacters } from '@/data/extraCharacters';
 import { extraCharactersEn } from '@/data/extraCharacters.en';
 import { getCharacterCardImageLocal, getCharacterImageLocal, getCharacterImageSetLocal } from '@/data/characterImages';
@@ -145,7 +145,7 @@ export default function CharactersPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const _en = getLocale() === 'en';
-  const source = _en ? charactersEn : characters;
+  const source: Character[] = _en ? [...charactersEn, zeroCharEn] : [...characters, zeroChar];
   const extras = _en ? extraCharactersEn : extraCharacters;
   const filters = _en ? filtersEn : filtersZh;
   const filterParam = new URLSearchParams(location.search).get('group') ?? 'all';
@@ -281,7 +281,7 @@ export default function CharactersPage() {
                     <div className="character-aurora-card-copy">
                       <div className="flex items-center justify-between mb-1">
                         <h3 className="text-sm font-semibold text-nc-text truncate">
-                          {semanticHighlight(char.name)}
+                          {semanticHighlight(char.name)}{char.id === 'zero' && (_en ? ' (main archive)' : '（主档案）')}
                         </h3>
                         {char.fsiii ? (
                           <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${getTierStyle(char.fsiii).rankBadgeClass}`}>
@@ -317,7 +317,7 @@ export default function CharactersPage() {
                     transition={{ delay: i * 0.04 }}
                   >
                     <Link
-                      to={`/characters/${char.id}`}
+                      to={char.id === 'zero' ? '/characters/extra-zero' : `/characters/${char.id}`}
                       className="character-aurora-card motion-signal-card group"
                       data-motion-interactive="true"
                     >
@@ -337,7 +337,7 @@ export default function CharactersPage() {
                       </div>
                       <div className="character-aurora-card-copy">
                         <div className="flex items-center justify-between mb-1">
-                          <h3 className="text-sm font-semibold text-nc-text truncate">{char.name}</h3>
+                          <h3 className="text-sm font-semibold text-nc-text truncate">{char.name}{char.id === 'zero' && (_en ? ' (supplementary archive)' : '（补充档案）')}</h3>
                           {char.fsiii ? (
                             <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${getTierStyle(char.fsiii).rankBadgeClass}`}>
                               {char.fsiii}

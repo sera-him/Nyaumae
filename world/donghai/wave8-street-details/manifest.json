@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "candidate": "W28S-original-street-physical-detail-only",
+  "phase": "isolated-candidate-not-installed",
+  "scope": "原4600中幸福巷26条已授权原文；只在确实存在的W26场景追加，未新增城区/游乐园/新店或新城市canon",
+  "sourceSelection": {
+    "path": "source/selected-original-records.json",
+    "bytes": 32244,
+    "sha256": "cbc1295b4a691cdda1f0400b4aaf2aea8a2113a8efa1ab7ee7e9711ff30f966e"
+  },
+  "fullOriginalSourceSHA256": "a51988830b6a4874d7eec10f846c45cd8082c1875a0d87b6df1ab57508cb87ba",
+  "counts": {
+    "newPhysicalCandidateFocus": 20,
+    "held": 6,
+    "aliasClosed": 0
+  },
+  "baseModelAndAppend": {
+    "exactOldGLBSha256": "f7ba2ab0f1ebbc7acf90c3f51d9102dc58884705bdad61fdf7e72ca517a854d7",
+    "exactOldGLBBytes": 2898740,
+    "oldRawBINBytes": 2823612,
+    "oldRawBINSha256": "63d3fdf025da2aab49ecff658c4488bdd0f20dd6f202c85c4d7eb2b191a1377b",
+    "oldBinPrefixUnchanged": true,
+    "allOldArrayPrefixesUnchanged": true,
+    "oldSceneRootPrefixUnchanged": true,
+    "base": {
+      "nodes": 36,
+      "meshes": 36,
+      "draws": 80,
+      "triangles": 38221
+    },
+    "appendGLBSha256": "c1ff1414fc7a38ec68bbf0e25cbae7c3993b1ae60f9d4024ff16e4e936ae9809",
+    "appendGLBBytes": 699320,
+    "appendRawBINBytes": 665480,
+    "appendRawBINSha256": "535b80076926a4f4726bc62bebdbc696f374137975f1b9de5738c2deb03bfe32",
+    "append": {
+      "nodes": 20,
+      "meshes": 20,
+      "draws": 34,
+      "triangles": 9198
+    },
+    "combinedGLBSha256": "01fd2626ac7cca0dd677cd48e2e6cadaf7f4500b95dfd0fec26e32ce6d1a6fb2",
+    "combinedGLBBytes": 3598196,
+    "combined": {
+      "nodes": 57,
+      "meshes": 56,
+      "draws": 114,
+      "triangles": 47419
+    },
+    "combinedSingleBuffer": true,
+    "noNewCacheIdentityRequired": true
+  },
+  "baseTargetAndAppend": {
+    "oldExactTargetSHA": "f5c70bf8dbae0923676d5e818f3cbc36c7b2d31e0608aa262470a5513c7e3cf0",
+    "oldExactTargetBytes": 2715,
+    "oldRawPrefixBytesUnchanged": 2712,
+    "oldTargetObjectsUnchanged": 28,
+    "newTargetObjects": 20,
+    "combinedTargetSHA": "864916642a5e25e0d46055205d4fdf1571c716e4a533e7af0ff65427c86dcffc",
+    "combinedTargetBytes": 4600,
+    "combinedTargetCount": 48
+  },
+  "assets": {
+    "appendGLB": {
+      "path": "asset/street-detail.glb",
+      "bytes": 699320,
+      "sha256": "c1ff1414fc7a38ec68bbf0e25cbae7c3993b1ae60f9d4024ff16e4e936ae9809"
+    },
+    "editableBlend": {
+      "path": "asset/street-detail.blend",
+      "bytes": 309663,
+      "sha256": "19cf093a8eb58fcbd63335e9f63413fc9f43ebfc78b85c4e308662b002f2607a"
+    },
+    "generator": {
+      "path": "source/build_w28_detail.py",
+      "bytes": 12331,
+      "sha256": "e216b5ad9bf5c73bdb5fca5bb5b1d4823f76a3f334f27c1d77609598a56d33fb"
+    },
+    "exactPortMeshHelper": {
+      "path": "source/port_mesh.py",
+      "bytes": 19247,
+      "sha256": "9688f4f1eb90149ccb18f764277bfdf0a63f84e27dec8b225892663e7cf632a0"
+    },
+    "appendGLBTool": {
+      "path": "source/append_glb.py",
+      "bytes": 5107,
+      "sha256": "eacf75957c84fc58cc8957bb0a9aebdbfdd04c270981c9e6d56bb7ff86178248"
+    },
+    "appendTargetTool": {
+      "path": "source/append_targets.py",
+      "bytes": 1262,
+      "sha256": "6344bc9d228ba32b1a8712740e4d317004a26a7cd6e3984b318512538bd26bf9"
+    },
+    "oldOfficialTargetInput": {
+      "path": "input/street-v26-exact.json",
+      "bytes": 2715,
+      "sha256": "f5c70bf8dbae0923676d5e818f3cbc36c7b2d31e0608aa262470a5513c7e3cf0"
+    },
+    "newTargets": {
+      "path": "patch/new-targets.json",
+      "bytes": 1886,
+      "sha256": "0e1b968282a6d34bc82badf21f17a229485ffa4dc75a572fa27a05283e24d26f"
+    },
+    "exactCombinedTargets": {
+      "path": "patch/street-864916642a5e25e0d460.json",
+      "bytes": 4600,
+      "sha256": "864916642a5e25e0d46055205d4fdf1571c716e4a533e7af0ff65427c86dcffc"
+    },
+    "additionalBlocks": {
+      "path": "patch/additional-blocks.json",
+      "bytes": 216,
+      "sha256": "4f6e2587debe4c2d3ff1dfaef777a9c2bb56bf835342f57c13f253a5db5cbd63"
+    }
+  },
+  "referenceOldSourcesForTests": {
+    "travel.ts": {
+      "sha256": "3fbefe4d3a8544a9716bb7648b8e54f89dda81500b076ccb5ffa9a38ad3e7ac2",
+      "bytes": 2882,
+      "scope": "earlier verified V26 controller and V23 travel/target parser source; not a new patch"
+    },
+    "types.ts": {
+      "sha256": "d70c21fd67b2cb56ae0bed8a52f7b1c77098f3aed48096cadc869ea877907a82",
+      "bytes": 4033,
+      "scope": "earlier verified V26 controller and V23 travel/target parser source; not a new patch"
+    },
+    "targetData.ts": {
+      "sha256": "4ca63e611a3756f979f2f4d00711c920e3d23dafba01ceb4fb74c40e3524da67",
+      "bytes": 6190,
+      "scope": "earlier verified V26 controller and V23 travel/target parser source; not a new patch"
+    },
+    "streetController.ts": {
+      "sha256": "fc87e9075c189f5e1f1292fab712b826995887dc4137016d20b6b8712f156e69",
+      "bytes": 3669,
+      "scope": "earlier verified V26 controller and V23 travel/target parser source; not a new patch"
+    }
+  },
+  "singleDistrictModel": "Use exact W26 street.glb + new asset; deterministic output SHA in baseModelAndAppend; no old geometry/model/controller changes, no new independent resource identity",
+  "integration": {
+    "preserveOldController": true,
+    "newController": false,
+    "newActions": 0,
+    "newFocusPureObservation": 20,
+    "appendAdditionalBlockRows": 8,
+    "oldArrivalAndReturnUnchanged": true,
+    "originalSourceLedger": "patch/original-id-ledger.json"
+  },
+  "QA": {
+    "oldRaysByteEquivalentPointAndNode": 112,
+    "oldFootSupportIdentical": 112,
+    "newRays": 80,
+    "oldPathSamplesExactlyUnchanged": 2228,
+    "newPhysicalApproachSamples": 10061,
+    "newPaths": 20,
+    "oldActionsAndWeatherEqual": true,
+    "oldUpperACAliasEqual": true,
+    "newPhysicalGuardCount": 8,
+    "oldReturn": {
+      "returnRay": [
+        {
+          "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+          "point": [
+            0,
+            0.008,
+            -13.3
+          ],
+          "dist": 0,
+          "face": 64,
+          "mat": "W26S_Salt_worn_cement"
+        },
+        {
+          "node": "W26S_Asphalt_0001_1/W26S_Asphalt_0001",
+          "point": [
+            0,
+            0.008,
+            -13.3
+          ],
+          "dist": 0,
+          "face": 64,
+          "mat": "W26S_Salt_worn_cement"
+        }
+      ],
+      "returnAim": [
+        {
+          "id": "local-street-community",
+          "pitch": -1.0751116108959309
+        },
+        {
+          "id": "local-street-community",
+          "pitch": -1.0751116108959309
+        }
+      ],
+      "reachable": true
+    },
+    "editableSourceReopened": true,
+    "exactCombinedRenderedViews": 13,
+    "selectedFullFrames": 9,
+    "otherViewsInContactSheet": true,
+    "cloudChromium": {
+      "attempts": 1,
+      "exit": 127,
+      "stdout": "",
+      "stderr": "/usr/bin/chromium: 9: [: 5225697280: unexpected operator\n/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\n",
+      "available": false,
+      "fullSiteVerified": false
+    },
+    "realFormalBrowserPending": true,
+    "fullSiteBuildPendingSoleIntegrator": true,
+    "failCount": 0
+  }
+}

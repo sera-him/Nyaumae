@@ -1,0 +1,964 @@
+{
+  "schema": 1,
+  "physical": {
+    "wg2a-0188": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "西侧高约2m金属护栏以真实线段形成贯通网眼，有锈框、杂草和破告示，不假称光面实心网格。真实碰撞限制不可翻越。",
+      "partial": false
+    },
+    "wg2a-0331": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "真正绳尾绕结、独立毛边纤维和备用绳圈；原桩及原系缆未改，射线击中新增磨毛绳端。",
+      "partial": false
+    },
+    "wg2a-0336": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "实际五个有贯通空洞的备用铸钢角件有分层堆叠，旧扭锁与垫圈同托盘。",
+      "partial": false
+    },
+    "wg2a-0339": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "limited tidal drift",
+      "detail": "近水线深色湿木板、旧圆木/竹杆及藻条；独立枢轴随波作小幅移动，不重复原Flotsam。视觉压黑色，无完整潮汐模拟承诺。",
+      "partial": true
+    },
+    "wg2a-0389": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "limited tidal drift",
+      "detail": "近岸少量漂浮塑片、碎包材与木碎件，分离的实体，低幅位移；限水面场景，不宣称全堤台缝垃圾已补齐。",
+      "partial": true
+    },
+    "wg2a-0485": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "待船棚中的实际旧木铁腿长凳和水壶；用原坐下起身控制器，实测相机1.241m→1.58m，不上船。此座位与候工候船共享，保留0385、0583单独来源为待核。",
+      "partial": false
+    },
+    "wg2a-0486": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "独立散置开口旧角件三只、旧木垫及砂屑；修正后与旁边篷布卷不重叠。",
+      "partial": false
+    },
+    "wg2a-0531": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "给首轮真实分拣台添加带错缝、光缝和帆布垂边的候选顶棚；有实际钢支架和地脚，无遮挡106旧目标。",
+      "partial": false
+    },
+    "wg2a-0535": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "三只真实封口旧铁油桶、可辨油痕、标签残片、废布和承漏盘；仅视觉，不模拟危险泄漏。",
+      "partial": false
+    },
+    "wg2a-0584": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "与油桶旁分开的真实扫集螺丝铁屑与木屑，有可辨螺纹、旧木板和立置扫帚。",
+      "partial": false
+    },
+    "wg2a-0585": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "多层货垛及真实织物篷覆盖和绳扣，旁有独立篷卷；不可拆取。",
+      "partial": false
+    },
+    "wg2a-0633": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "独立候船棚顶、有真实可透缝的布、支架、地脚和垂边；候船站位可达，与分拣棚不同。",
+      "partial": false
+    },
+    "wg2a-0637": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "左前独立木方支垫，近地旧胎和楔块成组；与同货柜上其它楔、木板分开。",
+      "partial": false
+    },
+    "wg2a-0689": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "对齐实际岸面高程的搁浅旧木板，风化木条、碎贝壳和藻，保持静态。",
+      "partial": false
+    },
+    "wg2a-0733": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "两层真正空柜，底板、内壁、顶板、独立略张门及实际可见门缝，虚构编号、锈迹、角件；仍禁止开门和进入。",
+      "partial": false
+    },
+    "wg2a-0737": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "右前实际三角有厚度木楔，铁楔与废胎，与0637不是同一件。射线击中实体木面。",
+      "partial": false
+    },
+    "wg2a-0787": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "西侧一组长木板托垫，旁有木楔和轮胎；与前部两处支垫分离。",
+      "partial": false
+    },
+    "wg2a-1683": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "旧空箱边扭折角板，带卷边、真实缺口、独立近地链及盐沙。",
+      "partial": false
+    },
+    "wg2a-1733": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "独立旧锁扣残片，有弯折板、贯通U形铁扣和旁链，非1683。",
+      "partial": false
+    },
+    "wg2a-1983": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "独立损坏合页双叶片、手工销轴、铆头与旁链，非空柜上的在役合页。",
+      "partial": false
+    },
+    "wg2a-2186": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "根据原名及实现字段补充可透空的曲折草席（19经、13纬及散边），定位于实测滩面；原外观字段空，不擅补正史。",
+      "partial": false
+    },
+    "wg2a-2236": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "实际纤维残边、破麻布面及小壳，与2186织席显著不同；定位于岸面，不声称潮汐退水系统。",
+      "partial": false
+    },
+    "wg2a-2285": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate physical source",
+      "detail": "实际可辨旋锁机构、转臂和油污残片，独立观察，不虚构可拆卸。",
+      "partial": false
+    },
+    "wg2a-2336": {
+      "group": "A2",
+      "owner": "A",
+      "candidateOnly": true,
+      "originalDesignScope": "uses prior net-repair object generator in main harbour, legacy original remains separately retained",
+      "detail": "采用项目原port_shop.shuttle、ball生成器和旧编网工具，新建西侧实物补网台、旧木梭、线团、破网和浮子，非复制旧537坐标/旧地面网。若总集成后发现旧537在同一可游览主港已有完整同功能台，请标语义共用，保留一个而非重复建设。",
+      "partial": false
+    },
+    "wg2b-0008": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "attached-partial-or-shared",
+      "partial": true,
+      "detail": "有原7道斑马线上四个新柱、独立人形灯、请求倒计时及第0柱实际按压，所有灯同步切换；未有完整机动车交叉路口和四个可独立选择按钮，标为部分功能，不作为完整原设计交差。"
+    },
+    "wg2b-0154": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "独立查余额机、插卡槽、活动体验卡与实际Canvas屏；不扣费、不进行真实充值"
+    },
+    "wg2b-0507": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "候车方向台底沿真实端点色带图，原06站点一致"
+    },
+    "wg2b-0608": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "立柱正侧独立小牌，原乘车安全文案，边角起翘与系杆固定"
+    },
+    "wg2b-0806": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "独立背面宣传框，原公益画，真实玻璃及指印几何"
+    },
+    "wg2b-0908": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "立柱侧固定便民牌，原便民文案"
+    },
+    "wg2b-1002": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "后门叶实物窄框，框内透明观察面前有可验证穿透射线；仍为开放停车门展示"
+    },
+    "wg2b-1055": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "钥匙扣盒铰链、锁舌与盒内实物钥匙，动态打开"
+    },
+    "wg2b-1101": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "实际后门顶方向灯，沿既有站序到站亮灭（仍为驻车示范）"
+    },
+    "wg2b-1152": {
+      "group": "B2",
+      "owner": "B",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "广告空档扣板，压条、空白旧化、残胶与铆钉"
+    },
+    "wg2a-0007": {
+      "group": "B2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "对向新3.5m独立站亭/1.8m长凳，确实可坐（独立C转交ID）"
+    },
+    "wg2a-0008": {
+      "group": "B2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "原图集公园候选广告，实体玻璃、灯箱和共享昼夜背光"
+    },
+    "wg2a-0103": {
+      "group": "B2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "新对向金属褪色篷架、补钉、滴水线、照明及实际遮蔽位置"
+    },
+    "wg2a-0157": {
+      "group": "B2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "对向覆膜路线、端点及原06首末班图"
+    },
+    "wg2a-2353": {
+      "group": "B2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "attached-partial-or-shared",
+      "partial": true,
+      "detail": "新增磨亮木条原座板缝间可定位的烟蒂与落叶，原木条仍能由既有坐姿点落座。本ID本身是固定观察焦点，没有独立重复坐姿；按同物新细节记录，不作为新的座椅功能。"
+    },
+    "wg2a-2403": {
+      "group": "B2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "原灯箱真实附加两支脚，锈迹、底座与旧纸"
+    },
+    "wg2a-2453": {
+      "group": "B2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "attached-partial-or-shared",
+      "partial": true,
+      "detail": "与本批0008共用同一新广告镜框，确证独立框缘而非新增第二幅广告箱。C原所有权保留，实体不双计。"
+    },
+    "wg2a-2653": {
+      "group": "B2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "isolated-physical-verified-main-pending",
+      "partial": false,
+      "detail": "原棚伸出处独立铁皮排水槽/叶片、锈蚀和落水管"
+    },
+    "wg2a-0021": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "新街边早餐店候选，原有街口外墙正面营业窗口，与旧鱼档/理发店不同。红字灯箱、手画包子图、原网笼蒸包，昼夜亮度分开；200m原作路径仍待全世界位置复核。"
+    },
+    "wg2a-0023": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "蒸笼旁真实独立硬牌、木支架和三项候选价格，不卖货。"
+    },
+    "wg2a-0059": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "7.6米新道路灯杆、挑臂、罩和底检修盖；夜景实际灯芯、光照与白天熄灭。"
+    },
+    "wg2a-0062": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "独立搪瓷牌和两颗钉，候选编号；非正式巷名。"
+    },
+    "wg2a-0074": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "旧木悬挂招牌两根支撑与褪色杂货字样；雨材质单独变暗。"
+    },
+    "wg2a-0076": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "A字木支架和黑板旧擦痕、三行早点推荐。"
+    },
+    "wg2a-0080": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "真实铁架与布篷分片、落灰布幌，遮荫而不发光。"
+    },
+    "wg2a-0112": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "0.60×0.40×1.04米独立配电箱、锁、散热槽和锈蚀底脚；无打开权。"
+    },
+    "wg2a-0165": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "旧罩、安装线和暖白灯芯；夜间与日间照明。"
+    },
+    "wg2a-0309": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "入户箱三块表窗、候选刻线、入墙线导管和闭锁壳体。"
+    },
+    "wg2a-0475": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "菜摊脚五只实际叠摞透孔筐，黄叶。"
+    },
+    "wg2a-0858": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "独立杆根贴合的带螺钉小接线盖；非立柜。"
+    },
+    "wg2a-1055": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "铁/木框格旧货筐和板叠、碎砖分别摆放，非纸壳捆。"
+    },
+    "wg2a-1255": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "三个体积各异纸箱堆，封盖胶带、受潮底，非原捆扁纸壳。"
+    },
+    "wg2a-2119": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "另一个有青菜造型和叶片的塑筐，非空筐堆，附近老称。"
+    },
+    "wg2a-2203": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "真实14条半落卷帘、两根槽形导轨、轨缘螺钉；不提供强行启门。"
+    },
+    "wg2a-2314": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "实际墙面成组猫脸/菱形粉笔痕，实物粉笔头，不复用原旧通知标签。"
+    },
+    "wg2a-2352": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "理发铺原转灯旁新增木招牌，真实旧铁安装、木纹与斑驳字；不声称整个理发铺已通行。"
+    },
+    "wg2a-2364": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "门侧粉褐旧红纸双联，克制模糊褪色字、胶边。"
+    },
+    "wg2a-2464": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "门楣旧木匾、褪色字、厚木板与铁钉；候选无新增正式地名。"
+    },
+    "wg2a-2512": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "另一处门店磨边布篷、多片拼补、系绳及铁杆；非早餐棚重复。"
+    },
+    "wg2a-2659": {
+      "group": "C2",
+      "owner": "C",
+      "candidateOnly": true,
+      "originalDesignScope": "physical source candidate, overall world placement/canon remains unasserted",
+      "partial": false,
+      "detail": "12张成束折废纸与捆绳，位置与2313压扁纸壳分离。"
+    },
+    "wg2a-0100": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "三只实际标签纸箱、卷被及布包，靠候选储物间墙；“衣”“被”实体笔划可近看；分类为候选，不归属原著人物。"
+    },
+    "wg2a-0246": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "储物柜开放格真实木玩具箱、木车、小拼搭木块、布球，固定陈设，不可取。"
+    },
+    "wg2a-0396": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "同一柜四只旧鞋盒叠摞，36/32 尺码手工笔划、外翻盒盖和上方一双旧浅色布鞋。"
+    },
+    "wg2a-0443": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "候选储物衣柜的柜顶旧箱；箱口半开能看见叠织物，底部有独立固定绳和下方半开的柜门。"
+    },
+    "wg2a-0446": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "两摞纸箱真绳捆扎、两只顶压旧布包、标签与邻侧杂志纸页；这也是下列相似批次的物理基座。"
+    },
+    "wg2a-0700": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "同一左摞的旧标签与从上沿下落的绳/布，不重复生成储物纸箱。"
+    },
+    "wg2a-1000": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "左摞旧纸箱与黄化纸面、可见布包和地面旧杂志；观察同一物理组。"
+    },
+    "wg2a-1100": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "左摞布裹旧纸箱真实麻绳可见，按独立锚点看绳擦/旧纸色。"
+    },
+    "wg2a-1200": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "左摞顶上旧布包袱实体和旧杂志相邻，沿用原 1000 的组而非复制。"
+    },
+    "wg2a-1250": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "左摞整幅布巾下折、顶部袋和固定绳、旧标签；不拆包，旁旧袋。"
+    },
+    "wg2a-1300": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "同一左摞包覆的旧布面从顶延至前面，真实布褶和绳捆；近源归并。"
+    },
+    "wg2a-1350": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "左顶包袱与缠绳，交结、旧绳尾实体；不另造箱。"
+    },
+    "wg2a-1400": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "右摞固定束带、悬下的一片旧布，保留缠裹部分差异。"
+    },
+    "wg2a-1450": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "右摞靠束绳与绳头，旁布条/纸标签，来自同一盒组。"
+    },
+    "wg2a-1500": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "右摞旧布块覆盖顶面部分，实体布棱而非画贴。"
+    },
+    "wg2a-1550": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "右摞平展于箱前的织物条，固定捆扎及旁置旧袋；同物异处看。"
+    },
+    "wg2a-1600": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "右摞悬片/布条与绳束交叠，在顶包边与固定绳之间查看。"
+    },
+    "wg2a-1850": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "右摞旧物布裹、磨毛绳尾和贴纸标签；保留原始来源，不设拆捆动作。"
+    },
+    "wg2a-2150": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "木箱叠放在真实纸箱上，独立木板、裂缝线、木角磨痕、内叠布袋/织物；不同于 D1 落地客厅箱。"
+    },
+    "wg2a-2250": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "水软旧箱以真实布袋承托，其绳与褐色旧湿纸面；别于 D1 搬家书箱。"
+    },
+    "wg2a-2350": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "真实箱面铁眼、旧搭扣与紧固件；箱打开，可见布衣、不宣称能开锁。原需求为查看。"
+    },
+    "wg2a-2500": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "独立拆下板条盖斜放在箱沿，盖板缝有塞纸；箱内折衣、旁边实际麻袋。"
+    },
+    "wg2a-2592": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "两个真正布面的硬边收纳箱叠放，旧布覆盖顶盖、缝中夹纸片、有磨白扣带。"
+    },
+    "wg2a-2600": {
+      "group": "D2",
+      "owner": "D",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "半开纸箱，可见杂物和布片、板条托底、旧标签与边角。"
+    },
+    "wg2a-0551": {
+      "group": "D2",
+      "owner": "C-转介住宅，原owner仍为C",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "独立真实檐棚装在 v12 单元门，1.5m 挑出、波纹板缺角、锈支架/排水槽和落管。原有门牌与信箱保留；不宣称实测雨滴落水。"
+    },
+    "wg2a-2355": {
+      "group": "D2",
+      "owner": "C-转介住宅，原owner仍为C",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "另建候选围墙钢铁公告栏，真实玻璃、内纸页及卷角外残纸、灰痕；不宣称实时建筑镜面反射。"
+    },
+    "wg2a-2455": {
+      "group": "D2",
+      "owner": "C-转介住宅，原owner仍为C",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "与 2355 是同一个围墙钢铁栏，另看旧铁框、剥落处与内夹残纸；水泥脚座在实物中，不另建一栏。"
+    },
+    "wg2a-2505": {
+      "group": "D2",
+      "owner": "C-转介住宅，原owner仍为C",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "院落门厅候选取件角真实 12 格快递柜、号码纸、褪色门面、旧取件码形状贴片与门缝残纸，另有遮雨盖；不会取件，不假装真实可扫。"
+    },
+    "wg2a-2555": {
+      "group": "D2",
+      "owner": "C-转介住宅，原owner仍为C",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "独立候选车棚边 masonry 立柱上的旧插座盒，充电插头、绕线、发黄边框及“充电”实体字；只查看静态旧装置，不模拟带电或真实充电。"
+    },
+    "wg2a-2705": {
+      "group": "D2",
+      "owner": "C-转介住宅，原owner仍为C",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "在原 v12 Notice 木板边追加实钉点、旧通知夹角、木边裂痕；保留原公告栏和其原 ID。"
+    },
+    "wg2a-2756": {
+      "group": "D2",
+      "owner": "C-转介住宅，原owner仍为C",
+      "candidateOnly": true,
+      "originalDesignScope": "real static inspection; original interaction does not permit taking/opening",
+      "partial": false,
+      "detail": "实际车棚钢架、缺一片瓦的波纹棚顶、两辆带辐条/轮胎/三角车架的旧单车，旧布条、锈边柱；保留 2555 独立装置。"
+    },
+    "wg2b-0459": {
+      "group": "E2",
+      "owner": "E",
+      "candidateOnly": true,
+      "originalDesignScope": "directions only sample route from -9.96 wall to actual Grade Two entrance and gym; unapproved",
+      "partial": false,
+      "detail": "班牌方向牌",
+      "npcCandidate": false
+    },
+    "wg2b-1206": {
+      "group": "E2",
+      "owner": "E",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate adds fixture over existing FormTwo plate; intensity parameter, no replacement; actual night-linked lamp, no separately authored corridor switch",
+      "partial": true,
+      "detail": "班牌照明小灯",
+      "npcCandidate": false
+    },
+    "wg2b-0911": {
+      "group": "E2",
+      "owner": "E",
+      "candidateOnly": true,
+      "originalDesignScope": "proposed east wall, not original bleachers",
+      "partial": false,
+      "detail": "体育馆靠墙休息凳",
+      "npcCandidate": false
+    },
+    "wg2b-0913": {
+      "group": "E2",
+      "owner": "E",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate playable zone geometry reserved goal envelope; no soccer minigame",
+      "partial": false,
+      "detail": "足球练习门与松垂网",
+      "npcCandidate": false
+    },
+    "wg2b-0065": {
+      "group": "E2",
+      "owner": "E",
+      "candidateOnly": true,
+      "originalDesignScope": "candidate track boundary; three real benches and water stream, source water operation candidate; concrete separate actual seating plus independent water flow; no simulated consumption",
+      "partial": false,
+      "detail": "操场三凳和饮水台",
+      "npcCandidate": false
+    },
+    "wg2b-1672": {
+      "group": "E2",
+      "owner": "E-NPC",
+      "candidateOnly": true,
+      "originalDesignScope": "anonymous transferable prototype; no named character/canon or school times; local temporary chalk only, not modified authored board; anonymous visitor-triggered IK sequence only, not a full autonomous daily schedule",
+      "partial": true,
+      "detail": "匿名值日生黑板动作候选",
+      "npcCandidate": true
+    }
+  },
+  "unplaced": {
+    "wg2b-0013": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0013.glb",
+      "scope": "standalone; read individual five sample posters, time/place not authored",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0309": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0309.glb",
+      "scope": "standalone sample signage, no canon motto",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-1008": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-1008.glb",
+      "scope": "standalone; no hole cut in existing school; no safety certification",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0813": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0813.glb",
+      "scope": "standalone, laboratory absent; cannot take or open",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0214": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0214.glb",
+      "scope": "standalone direction sample; verify actual signed exit before mounting",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0761": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0761.glb",
+      "scope": "same recurring design family not 3 independent instances; gym entry space not assigned",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0861": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0761.glb",
+      "scope": "same recurring design family not 3 independent instances; gym entry space not assigned",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0961": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0761.glb",
+      "scope": "same recurring design family not 3 independent instances; gym entry space not assigned",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0064": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0064.glb",
+      "scope": "standalone; partly open, gutter and three bicycles, stationary numbered socket samples offline; no bike riding/charging",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0211": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0064.glb",
+      "scope": "standalone; partly open, gutter and three bicycles, stationary numbered socket samples offline; no bike riding/charging",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0866": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0064.glb",
+      "scope": "standalone; partly open, gutter and three bicycles, stationary numbered socket samples offline; no bike riding/charging",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0966": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0064.glb",
+      "scope": "standalone; partly open, gutter and three bicycles, stationary numbered socket samples offline; no bike riding/charging",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0111": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0111.glb",
+      "scope": "standalone; library absent; independent light switching and seat. No production reading functionality yet",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-0762": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-0111.glb",
+      "scope": "standalone; library absent; independent light switching and seat. No production reading functionality yet",
+      "assetOnly": true,
+      "notNative": true
+    },
+    "wg2b-1258": {
+      "group": "E2",
+      "owner": "E",
+      "file": "world/donghai/campus-e2/unplaced/E2-1258.glb",
+      "scope": "standalone articulated lamp head, return desk host absent",
+      "assetOnly": true,
+      "notNative": true
+    }
+  },
+  "sourceNotes": {
+    "crossReferralB_C": 8,
+    "crossReferralD_C": 7,
+    "newUnplacedCampusModules": 9,
+    "newUnplacedCampusSourceIds": 15,
+    "anonymousNpcOnly": 1,
+    "sourceCountNotClaimOfFullDesign": true
+  },
+  "sharedPhysicalGroups": [
+    {
+      "ids": [
+        "wg2a-0008",
+        "wg2a-2453"
+      ],
+      "reason": "one actual B2 reverse ad frame, separate surfaces; C source ownership retained"
+    },
+    {
+      "ids": [
+        "wg2a-2353"
+      ],
+      "reason": "new debris detail of existing original wood seat, no duplicate seating functionality"
+    }
+  ]
+}

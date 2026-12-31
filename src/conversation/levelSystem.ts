@@ -1,15 +1,9 @@
-import type { LevelEvent, LevelProfile, LevelRule } from './types.ts';
+import type { LevelEvent, LevelProfile } from './types.ts';
 import { conversationRepository, type ConversationRepository } from './storage.ts';
 import { createId, nowIso } from './utils.ts';
 
-export const LEVEL_RULES: LevelRule[] = [
-  { level: 1, name: 'Awake', requiredPoints: 0, unlocks: ['website-assistant'] },
-  { level: 2, name: 'Observer', requiredPoints: 20, unlocks: ['conversation-memory'] },
-  { level: 3, name: 'Wayfinder', requiredPoints: 60, unlocks: ['story-query'] },
-  { level: 4, name: 'Resonant', requiredPoints: 140, unlocks: ['character-mode'] },
-  { level: 5, name: 'Constellation Keeper', requiredPoints: 300, unlocks: ['relationship-memory'] },
-  { level: 6, name: 'Atlas Builder', requiredPoints: 600, unlocks: ['world-exploration'] },
-];
+import { addProgress, clampScore, createProfile, levelForPoints } from './levelProgress.ts';
+export { LEVEL_RULES } from './levelProgress.ts';
 
 const EVENT_POINTS: Record<LevelEvent['eventType'], number> = {
   'valid-interaction': 4,
@@ -22,28 +16,6 @@ const EVENT_POINTS: Record<LevelEvent['eventType'], number> = {
   'conflict-triggered': 5,
   'relationship-repaired': 18,
 };
-
-function createProfile(userId: string): LevelProfile {
-  return {
-    userId,
-    interactionPoints: 0,
-    aiLevel: 1,
-    relationshipLevels: {},
-    trust: {},
-    explorationProgress: {},
-    unlockedFeatures: ['website-assistant'],
-    unlockedStoryNodes: [],
-    updatedAt: nowIso(),
-  };
-}
-
-function levelForPoints(points: number): number {
-  return LEVEL_RULES.reduce((current, rule) => points >= rule.requiredPoints ? rule.level : current, 1);
-}
-
-function clampScore(value: number): number {
-  return Math.max(0, Math.min(100, value));
-}
 
 /** Idempotency key: one triggering message scores each event kind at most once. */
 function dedupKeyOf(triggeredBy: string | undefined, eventType: LevelEvent['eventType']): string | undefined {
@@ -58,7 +30,7 @@ export class LevelSystem {
   }
 
   getProfile(userId = 'local-user'): LevelProfile {
-    return this.persist.getLevelProfile(userId) ?? this.persist.saveLevelProfile(createProfile(userId));
+    return this.persist.getLevelProfile(userId) ?? createProfile(userId);
   }
 
   applyEvent(input: {
@@ -89,38 +61,7 @@ export class LevelSystem {
     const previousRelationshipLevel = input.relationshipCharacterId
       ? profile.relationshipLevels[input.relationshipCharacterId] ?? 0
       : undefined;
-    const nextPoints = profile.interactionPoints + points;
-    const newLevel = levelForPoints(nextPoints);
-    profile.interactionPoints = nextPoints;
-    profile.aiLevel = newLevel;
-    if (input.relationshipCharacterId && input.relationshipDelta) {
-      profile.relationshipLevels[input.relationshipCharacterId] = Math.max(
-        0,
-        Math.min(100, (profile.relationshipLevels[input.relationshipCharacterId] ?? 0) + input.relationshipDelta),
-      );
-    }
-    if (input.relationshipCharacterId && input.trustDelta) {
-      profile.trust[input.relationshipCharacterId] = Math.max(
-        0,
-        Math.min(100, (profile.trust[input.relationshipCharacterId] ?? 0) + input.trustDelta),
-      );
-    }
-    if (input.explorationId && input.explorationDelta) {
-      profile.explorationProgress[input.explorationId] = Math.max(
-        0,
-        Math.min(100, (profile.explorationProgress[input.explorationId] ?? 0) + input.explorationDelta),
-      );
-    }
-    if (input.storyNodeId && !profile.unlockedStoryNodes.includes(input.storyNodeId)) {
-      profile.unlockedStoryNodes.push(input.storyNodeId);
-    }
-    for (const rule of LEVEL_RULES) {
-      if (rule.level <= newLevel) {
-        for (const feature of rule.unlocks) {
-          if (!profile.unlockedFeatures.includes(feature)) profile.unlockedFeatures.push(feature);
-        }
-      }
-    }
+    const newLevel = addProgress(profile, points, input);
     profile.updatedAt = nowIso();
     this.persist.saveLevelProfile(profile);
     const event: LevelEvent = {

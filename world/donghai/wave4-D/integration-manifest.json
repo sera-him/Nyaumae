@@ -1,0 +1,74 @@
+{
+ "baseline": "V15 exact",
+ "requiredBase": [
+  {
+   "path": "public/local-scene/donghai/residence.glb",
+   "sha256": "1b24d5944057bea2e7c30127c06eea70b93fef193977ba1d69a1a1001a24d582"
+  },
+  {
+   "path": "public/local-scene/donghai/residence-lived-in-d.glb",
+   "sha256": "608e102f65efa0788950b3b2fcc15659a8eead5049976ebb4154227c151b7fcb"
+  },
+  {
+   "path": "public/local-scene/donghai/residence-storage-d2.glb",
+   "sha256": "384a34f038e91d7c9f509aef43f52bef7b053d65ef5f73a7e072c7b5795f7a4d"
+  },
+  {
+   "path": "src/game/openWorld/localScene/donghai/residence.ts",
+   "sha256": "aaa2757ea2ee0b02cb6882c15ea757403764e8c4e6a6c4d49a2b8ad98793d290"
+  },
+  {
+   "path": "src/game/openWorld/localScene/donghai/residenceTargetAuthoring.ts",
+   "sha256": "d03ed4b423403ddf185cf6bc4677f33e64dd7d0adf6e24f7efcf2e5123dcd61e"
+  },
+  {
+   "path": "public/local-scene/donghai/targets/residence-f6b259c8f2340b2fb307.json",
+   "sha256": "f6b259c8f2340b2fb307ade066d32fed3b4d77063610d8038d459d0230db3893"
+  }
+ ],
+ "newFiles": [
+  {
+   "from": "deliver/residence-everyday-d4.glb",
+   "to": "public/local-scene/donghai/residence-everyday-d4.glb",
+   "sha256": "80aa0efa89983158d312203f2bdd34eaf943e9246abf17fdb587dbaac9606801",
+   "bytes": 358376
+  },
+  {
+   "from": "deliver/residence-everyday-d4.blend",
+   "to": "world/donghai/residence-everyday-d4.blend",
+   "sha256": "d844afa93d785479b8e8c5e493655a93ee15be748eb1aa8ed802fd5c6b15fea1",
+   "bytes": 238859
+  },
+  {
+   "from": "src/residence_everyday_d4.py",
+   "to": "scripts/donghai/residence_everyday_d4.py",
+   "sha256": "8933ca38c381d559955c026827e6e8c15be28e69c0e627896e2e4db4de36f9a8",
+   "bytes": 19626
+  },
+  {
+   "from": "integrator/residenceD4TargetAuthoring.ts",
+   "to": "src/game/openWorld/localScene/donghai/residenceD4TargetAuthoring.ts",
+   "sha256": "98acf0b08d7a2860dc93ea38e606ba54cd867d83475f1b0c485e51e9930fb2da",
+   "bytes": 2416
+  },
+  {
+   "from": "integrator/w4d-maps.mjs",
+   "to": "src/game/openWorld/localScene/donghai/w4d-maps.mjs",
+   "sha256": "a4accb52a4f2c60c742e94cfe025d9a5842ff53779ee5fea185842bc2e8a3a6c",
+   "bytes": 533
+  },
+  {
+   "from": "integrator/w4d-maps.d.mts",
+   "to": "src/game/openWorld/localScene/donghai/w4d-maps.d.mts",
+   "sha256": "9b8793c6ce56d71a2f3f406902281ac4de29b4c0410d714eaacfd2ccaf6fecc1",
+   "bytes": 89
+  }
+ ],
+ "patch": "integrator/residence-v15-addition.patch",
+ "actionContract": "integrator/action-contract.json",
+ "oldIds": 73,
+ "newDistinctVerified": 24,
+ "trianglesAdded": 8093,
+ "trianglesCombined": 319984,
+ "formalDelta": 0
+}

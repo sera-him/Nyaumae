@@ -1,0 +1,2056 @@
+{
+  "schema": 1,
+  "group": "A",
+  "area": "port",
+  "batch": "A4.2",
+  "status": "cloud-tested-candidate-not-installed",
+  "base": {
+    "version": "V15",
+    "model": {
+      "file": "port.glb",
+      "sha256": "351860f44e1315e5a1fd3d368dcbaa529cd24bbfca16527b80ef48f63224ed39",
+      "bytes": 21795160,
+      "triangles": 335049,
+      "draws": 230,
+      "nodes": 94,
+      "meshes": 92,
+      "images": 4,
+      "materials": [
+        "Quay • Chipped enamel",
+        "Quay • Oiled fir",
+        "Quay • Salt worn cement",
+        "Quay • Patinated steel",
+        "Quay • Sailcloth",
+        "Quay • Fresnel lantern",
+        "Quay • Uncoated surfaces",
+        "Quay • Tide",
+        "Quay • Fogged glass"
+      ]
+    },
+    "targetPayloadSha256": "7eeca2f9a2eaa8cbec8ae514b14fa687ba77243c43d4c1d841d13d82bc6b583a",
+    "portTsSha256": "4f3a8c4c310fa9a8185d2ca33eede616ce0e2d95e54359aad68f2493a6e54f02",
+    "authorSha256": "587a7ec4e38dd80b85cd155abab3219185540c22678e1ebefd7c4bd10c254c6b",
+    "resourcesSha256": "9352ae8ebe6cd8e8c8670eeb8a58ed6aeed8a77d0a2266994d0461340d8b563f",
+    "oldCount": 130
+  },
+  "supplement": {
+    "file": "asset/port-a42-service.glb",
+    "sha256": "140a9db3a5bbf4be0ce904503754cd81d867f4930444a1f0d5124969f0d44c09",
+    "bytes": 2234596,
+    "triangles": 26521,
+    "draws": 53,
+    "nodes": 16,
+    "meshes": 16,
+    "images": 4,
+    "materials": "reuses exact named original V15 material in merged asset; original UV/color; no duplicate runtime textures",
+    "at": [
+      0,
+      0,
+      0
+    ],
+    "yaw": 0,
+    "editableBlendSha256": "41f0ca16ccab96fafb18d27f68b8c007f965288a2e18d7c14c747fc937de0880",
+    "mount": "no new module needed; source/prepare_a42.py adds only blocks and seatYaw to local port.ts"
+  },
+  "exactMergedResult": {
+    "file": "merged42-safe.glb",
+    "sha256": "2d57144c85c5b3671b0f0324ce507d17627b0f1dc13994401c8ffd701f82234c",
+    "bytes": 23706240,
+    "triangles": 361570,
+    "draws": 283,
+    "nodes": 110,
+    "meshes": 108,
+    "images": 4,
+    "materials": [
+      "Quay • Chipped enamel",
+      "Quay • Oiled fir",
+      "Quay • Salt worn cement",
+      "Quay • Patinated steel",
+      "Quay • Sailcloth",
+      "Quay • Fresnel lantern",
+      "Quay • Uncoated surfaces",
+      "Quay • Tide",
+      "Quay • Fogged glass"
+    ]
+  },
+  "optionalA41Compatibility": {
+    "file": "merged41-42-compatibility-only.glb",
+    "sha256": "0a856f8a092751c9ed71174849d76d55e8a6b47ae5c2699f40485d6ef0a114c1",
+    "bytes": 24935228,
+    "triangles": 385625,
+    "draws": 316,
+    "nodes": 128,
+    "meshes": 126,
+    "images": 4,
+    "materials": [
+      "Quay • Chipped enamel",
+      "Quay • Oiled fir",
+      "Quay • Salt worn cement",
+      "Quay • Patinated steel",
+      "Quay • Sailcloth",
+      "Quay • Fresnel lantern",
+      "Quay • Uncoated surfaces",
+      "Quay • Tide",
+      "Quay • Fogged glass"
+    ],
+    "candidateOnly": true,
+    "meaning": "A41 then A42 combined GLB capacity probe; remains not installed; production GPU frame-time gate required",
+    "baseA41Sha256": "641d7c989860378f0560745fd36a59a1d63b2a99d1e0750436d84b9d8c8c9170",
+    "proof": {
+      "checked": true,
+      "oldBothExact": 650,
+      "exact41": 60,
+      "freshBoth": 75,
+      "differences": [],
+      "transferReachable": true
+    },
+    "singleFileCapBytes": 25165824,
+    "remainingToCapBytes": 230596
+  },
+  "targets": [
+    {
+      "id": "wg2a-0335",
+      "name": "港口工具房",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "实际2.5×2m铁皮工具房，开口观察、波纹板墙/屋顶、工具挂板、工作台、真实扳手螺丝刀、旧绳和零件盒。不开门。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0335",
+        "at": [
+          -12.86508,
+          1.48081,
+          11.934
+        ],
+        "stand": [
+          -12.55,
+          9.62
+        ],
+        "eye": [
+          -12.53,
+          1.47,
+          10.01
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0335",
+        "expected": "W4A_ToolHouse_0335",
+        "reachable": true,
+        "aim": "wg2a-0335",
+        "hits": [
+          {
+            "obj": "W4A_ToolHouse_0335_4/W4A_ToolHouse_0335",
+            "at": [
+              -12.86508,
+              1.48081,
+              11.934
+            ],
+            "dist": 0,
+            "face": 606,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_ToolHouse_0335_4/W4A_ToolHouse_0335",
+            "at": [
+              -12.86508,
+              1.48081,
+              11.934
+            ],
+            "dist": 0,
+            "face": 606,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_ToolHouse_0335_4/W4A_ToolHouse_0335",
+            "at": [
+              -12.86508,
+              1.48081,
+              11.934
+            ],
+            "dist": 0,
+            "face": 606,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_ToolHouse_0335_4/W4A_ToolHouse_0335",
+            "at": [
+              -12.86508,
+              1.48081,
+              11.934
+            ],
+            "dist": 0,
+            "face": 606,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_ToolHouse_0335_4/W4A_ToolHouse_0335",
+            "at": [
+              -12.86508,
+              1.48081,
+              11.934
+            ],
+            "dist": 0,
+            "face": 606,
+            "mat": "Quay • Patinated steel"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0335.jpg",
+      "source": {
+        "id": "wg2a-0335",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 配套",
+        "name": "港口工具房",
+        "scene": "泊位后方独立小房。",
+        "interaction": "查看；不开门。",
+        "source": "候选（码头常规工具房）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_007",
+        "appearance": "铁皮工具房约 2.5×2 m，门内挂缆绳、工具与备件；墙面钉工具板，台面置零件盒；房顶积灰，地面留油污；与 0285 候工棚区分（工具存储）。",
+        "purpose": "港口工具备件存储点；挂板工具呈现码头就近维修保障。",
+        "implementation": "房模块 + 工具板/盒；油污贴片；与 0283 修补台、0274 渔需店配套。",
+        "blueprint": "switch",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_007.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0435",
+      "name": "港口工具柜",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "与工具房结构分开的独立铁柜，分层格架、扳手、备件盒、实心抽屉/把手；固定开放视图，不虚构开柜。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0435",
+        "at": [
+          -12.02091,
+          1.28109,
+          11.64
+        ],
+        "stand": [
+          -11.95,
+          9.62
+        ],
+        "eye": [
+          -12.12,
+          1.4,
+          10.01
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0435",
+        "expected": "W4A_ToolCabinet_0435",
+        "reachable": true,
+        "aim": "wg2a-0435",
+        "hits": [
+          {
+            "obj": "W4A_ToolCabinet_0435_3/W4A_ToolCabinet_0435",
+            "at": [
+              -12.02091,
+              1.28109,
+              11.64
+            ],
+            "dist": 0,
+            "face": 246,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_ToolCabinet_0435_3/W4A_ToolCabinet_0435",
+            "at": [
+              -12.02091,
+              1.28109,
+              11.64
+            ],
+            "dist": 0,
+            "face": 246,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_ToolCabinet_0435_3/W4A_ToolCabinet_0435",
+            "at": [
+              -12.02091,
+              1.28109,
+              11.64
+            ],
+            "dist": 0,
+            "face": 246,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_ToolCabinet_0435_3/W4A_ToolCabinet_0435",
+            "at": [
+              -12.02091,
+              1.28109,
+              11.64
+            ],
+            "dist": 0,
+            "face": 246,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_ToolCabinet_0435_3/W4A_ToolCabinet_0435",
+            "at": [
+              -12.02091,
+              1.28109,
+              11.64
+            ],
+            "dist": 0,
+            "face": 246,
+            "mat": "Quay • Patinated steel"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0435.jpg",
+      "source": {
+        "id": "wg2a-0435",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 配套",
+        "name": "港口工具柜",
+        "scene": "泊位后方工具房内。",
+        "interaction": "查看；不开柜。",
+        "source": "候选（码头常规工具柜）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_009",
+        "appearance": "铁皮工具柜分格挂扳手、缆绳夹与备件；柜面锈点，抽屉内零件盒；柜顶落灰，地面留油污。",
+        "purpose": "港口备件工具存储；旧柜分格呈现码头就近维修保障。",
+        "implementation": "柜模块 + 工具板；油污贴片；与 0335 工具房、0283 修补台配组。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_009.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-2533",
+      "name": "港务旧岗亭记事黑板片",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "真实值班岗亭及可读候选时刻黑板07:30、12:45、17:10，粉笔槽、粉笔和擦布；非真实班次。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-2533",
+        "at": [
+          -10.00059,
+          1.60926,
+          12.8095
+        ],
+        "stand": [
+          -9.81,
+          11.31
+        ],
+        "eye": [
+          -9.92,
+          1.71,
+          11.52
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-2533",
+        "expected": "W4A_DutyBoard_2533",
+        "reachable": true,
+        "aim": "wg2a-2533",
+        "hits": [
+          {
+            "obj": "W4A_DutyBoard_2533_3/W4A_DutyBoard_2533",
+            "at": [
+              -10.00059,
+              1.60926,
+              12.8095
+            ],
+            "dist": 0,
+            "face": 18,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_DutyBoard_2533_3/W4A_DutyBoard_2533",
+            "at": [
+              -10.00059,
+              1.60926,
+              12.8095
+            ],
+            "dist": 0,
+            "face": 18,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_DutyBoard_2533_3/W4A_DutyBoard_2533",
+            "at": [
+              -10.00059,
+              1.60926,
+              12.8095
+            ],
+            "dist": 0,
+            "face": 18,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_DutyBoard_2533_3/W4A_DutyBoard_2533",
+            "at": [
+              -10.00059,
+              1.60926,
+              12.8095
+            ],
+            "dist": 0,
+            "face": 18,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_DutyBoard_2533_3/W4A_DutyBoard_2533",
+            "at": [
+              -10.00059,
+              1.60926,
+              12.8095
+            ],
+            "dist": 0,
+            "face": 18,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-2533.jpg",
+      "source": {
+        "id": "wg2a-2533",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 安全",
+        "name": "港务旧岗亭记事黑板片",
+        "scene": "港务岗亭旧记事黑板片。",
+        "interaction": "查看。",
+        "source": "候选（港务岗亭常规记事黑板，船期虚构）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_051",
+        "appearance": "板面写旧船期（虚构），黑板框磨花，粉笔槽搁旧粉笔；板边角磕木，擦布搭框上，板面留旧粉笔痕。",
+        "purpose": "记事黑板片；旧黑板呈现港务值班室调度记事状态。",
+        "implementation": "黑板模块；旧粉笔痕；与 2433 岗亭玻璃风窗片配组。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_051.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-2733",
+      "name": "港务旧值班长条椅片",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "独立值班木长椅、实际值班簿、实体座位，朝北走出岗亭开口。",
+      "behavior": "seat",
+      "focus": {
+        "id": "wg2a-2733",
+        "at": [
+          -9.99974,
+          0.4445,
+          12.16064
+        ],
+        "stand": [
+          -10.48,
+          11.36
+        ],
+        "eye": [
+          -10.28,
+          0.98,
+          11.48
+        ],
+        "seat": [
+          -10,
+          0.4445,
+          12.16
+        ]
+      },
+      "seatYaw": 0,
+      "proof": {
+        "id": "wg2a-2733",
+        "expected": "W4A_DutyBench_2733",
+        "reachable": true,
+        "aim": "wg2a-2733",
+        "hits": [
+          {
+            "obj": "W4A_DutyBench_2733_1/W4A_DutyBench_2733",
+            "at": [
+              -9.99974,
+              0.4445,
+              12.16064
+            ],
+            "dist": 0,
+            "face": 231,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_DutyBench_2733_1/W4A_DutyBench_2733",
+            "at": [
+              -9.99974,
+              0.4445,
+              12.16064
+            ],
+            "dist": 0,
+            "face": 231,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_DutyBench_2733_1/W4A_DutyBench_2733",
+            "at": [
+              -9.99974,
+              0.4445,
+              12.16064
+            ],
+            "dist": 0,
+            "face": 231,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_DutyBench_2733_1/W4A_DutyBench_2733",
+            "at": [
+              -9.99974,
+              0.4445,
+              12.16064
+            ],
+            "dist": 0,
+            "face": 231,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_DutyBench_2733_1/W4A_DutyBench_2733",
+            "at": [
+              -9.99974,
+              0.4445,
+              12.16064
+            ],
+            "dist": 0,
+            "face": 231,
+            "mat": "Quay • Oiled fir"
+          }
+        ],
+        "seat": {
+          "seat": [
+            -10,
+            0.4445,
+            12.16
+          ],
+          "eye": [
+            -10,
+            1.2245,
+            12.16
+          ],
+          "yaw": 0,
+          "direction": [
+            0,
+            -0.10977830083717481,
+            -0.9939560979566968
+          ],
+          "surface": {
+            "obj": "W4A_DutyBench_2733_1/W4A_DutyBench_2733",
+            "at": [
+              -10,
+              0.4445,
+              12.16
+            ],
+            "dist": 0.01,
+            "face": 231,
+            "mat": "Quay • Oiled fir"
+          },
+          "front": {
+            "obj": "Jetty_0281_0231_0240_3/Jetty_0281_0231_0240",
+            "at": [
+              -10,
+              0,
+              1.07312
+            ],
+            "dist": 10.1543,
+            "face": 195,
+            "mat": "Quay • Salt worn cement"
+          },
+          "routeToStand": true
+        }
+      },
+      "screenshot": "evidence/by-id/wg2a-2733.jpg",
+      "source": {
+        "id": "wg2a-2733",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 安全",
+        "name": "港务旧值班长条椅片",
+        "scene": "值班室旧长条椅片。",
+        "interaction": "查看/可坐。",
+        "source": "候选（港务值班室常规长条椅）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_055",
+        "appearance": "旧木长条椅靠值班室墙边，椅面磨白发亮，椅腿磨毛；椅旁搁旧值班簿，椅面落薄灰，椅角磕裂。",
+        "purpose": "值班长条椅片；旧长椅呈现港务值班室值守休息落座构件状态。",
+        "implementation": "长条椅模块；磨白椅面；与 2683 值班木凳片、2633 值班室木长椅片配组。",
+        "blueprint": "bench",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_055.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-2735",
+      "name": "冰库旧储冰木箱片",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "背店单独有顶冰储角，受潮木箱、实木内缝、残碎冰和霜；不是旧分拣台冰砖筐。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-2735",
+        "at": [
+          -8.6132,
+          0.13147,
+          4.64765
+        ],
+        "stand": [
+          -9.44,
+          4.73
+        ],
+        "eye": [
+          -9.27,
+          0.99,
+          4.84
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-2735",
+        "expected": "W4A_IceBox_2735",
+        "reachable": true,
+        "aim": "wg2a-2735",
+        "hits": [
+          {
+            "obj": "W4A_IceBox_2735_4/W4A_IceBox_2735",
+            "at": [
+              -8.6132,
+              0.13147,
+              4.64765
+            ],
+            "dist": 1e-05,
+            "face": 181,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "W4A_IceBox_2735_4/W4A_IceBox_2735",
+            "at": [
+              -8.6132,
+              0.13147,
+              4.64765
+            ],
+            "dist": 1e-05,
+            "face": 181,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "W4A_IceBox_2735_4/W4A_IceBox_2735",
+            "at": [
+              -8.6132,
+              0.13147,
+              4.64765
+            ],
+            "dist": 1e-05,
+            "face": 181,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "W4A_IceBox_2735_4/W4A_IceBox_2735",
+            "at": [
+              -8.6132,
+              0.13147,
+              4.64765
+            ],
+            "dist": 1e-05,
+            "face": 181,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "W4A_IceBox_2735_4/W4A_IceBox_2735",
+            "at": [
+              -8.6132,
+              0.13147,
+              4.64765
+            ],
+            "dist": 1e-05,
+            "face": 181,
+            "mat": "Quay • Fogged glass"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-2735.jpg",
+      "source": {
+        "id": "wg2a-2735",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 冷库",
+        "name": "冰库旧储冰木箱片",
+        "scene": "储冰库旧储冰木箱片。",
+        "interaction": "查看。",
+        "source": "候选（冰库常规储冰木箱）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_055",
+        "appearance": "旧木箱搁冰库角落，箱面受潮发黑，箱缝结薄霜；箱内垫旧碎冰残屑，箱角磕裂，箱身沾冰水渍。",
+        "purpose": "储冰木箱片；旧木箱呈现冰库冰块盛放周转盛具状态。",
+        "implementation": "储冰木箱模块；受潮结霜；与 2685 堆冰木架片、2635 冰砖垛片配组。",
+        "blueprint": "crate",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_055.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0685",
+      "name": "渔港冰池边筐",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "真实水泥冰池、开孔叠筐、独立空筐、实物冰铲和融水痕，单独于储冰箱。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0685",
+        "at": [
+          -8.54787,
+          0.27874,
+          6.16693
+        ],
+        "stand": [
+          -9.44,
+          6.04
+        ],
+        "eye": [
+          -9.24,
+          1.34,
+          6.19
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0685",
+        "expected": "W4A_IcePool_0685",
+        "reachable": true,
+        "aim": "wg2a-0685",
+        "hits": [
+          {
+            "obj": "W4A_IcePool_0685_5/W4A_IcePool_0685",
+            "at": [
+              -8.54787,
+              0.27874,
+              6.16693
+            ],
+            "dist": 0,
+            "face": 163,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "W4A_IcePool_0685_5/W4A_IcePool_0685",
+            "at": [
+              -8.54787,
+              0.27874,
+              6.16693
+            ],
+            "dist": 0,
+            "face": 163,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "W4A_IcePool_0685_5/W4A_IcePool_0685",
+            "at": [
+              -8.54787,
+              0.27874,
+              6.16693
+            ],
+            "dist": 0,
+            "face": 163,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "W4A_IcePool_0685_5/W4A_IcePool_0685",
+            "at": [
+              -8.54787,
+              0.27874,
+              6.16693
+            ],
+            "dist": 0,
+            "face": 163,
+            "mat": "Quay • Fogged glass"
+          },
+          {
+            "obj": "W4A_IcePool_0685_5/W4A_IcePool_0685",
+            "at": [
+              -8.54787,
+              0.27874,
+              6.16693
+            ],
+            "dist": 0,
+            "face": 163,
+            "mat": "Quay • Fogged glass"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0685.jpg",
+      "source": {
+        "id": "wg2a-0685",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 渔获",
+        "name": "渔港冰池边筐",
+        "scene": "冰池旁周转筐。",
+        "interaction": "查看；不可取。",
+        "source": "候选（渔港常规冰池边筐）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_014",
+        "appearance": "候选筐叠冰池边，筐壁沾鱼鳞与水珠；旁置碎冰铲与空筐，台面融水成迹；筐角磨白，池边留冰屑。",
+        "purpose": "渔港冰藏周转筐；融水白边呈现靠泊分拣低温状态。",
+        "implementation": "筐模块 + 冰；融水；与 0586 冰砖筐、0675 碎冰筐配组。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_014.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0384",
+      "name": "渔获冰盘",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "不同的浅钢冰盘、鱼、碎冰和凝水，架于独立工作台，不冒领旧0284/0434渔筐。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0384",
+        "at": [
+          -8.58525,
+          0.91486,
+          3.53696
+        ],
+        "stand": [
+          -9.42,
+          3.46
+        ],
+        "eye": [
+          -9.22,
+          1.36,
+          3.48
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0384",
+        "expected": "W4A_IceTray_0384",
+        "reachable": true,
+        "aim": "wg2a-0384",
+        "hits": [
+          {
+            "obj": "W4A_IceTray_0384_4/W4A_IceTray_0384",
+            "at": [
+              -8.58525,
+              0.91486,
+              3.53696
+            ],
+            "dist": 0,
+            "face": 101,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_IceTray_0384_4/W4A_IceTray_0384",
+            "at": [
+              -8.58525,
+              0.91486,
+              3.53696
+            ],
+            "dist": 0,
+            "face": 101,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_IceTray_0384_4/W4A_IceTray_0384",
+            "at": [
+              -8.58525,
+              0.91486,
+              3.53696
+            ],
+            "dist": 0,
+            "face": 101,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_IceTray_0384_4/W4A_IceTray_0384",
+            "at": [
+              -8.58525,
+              0.91486,
+              3.53696
+            ],
+            "dist": 0,
+            "face": 101,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_IceTray_0384_4/W4A_IceTray_0384",
+            "at": [
+              -8.58525,
+              0.91486,
+              3.53696
+            ],
+            "dist": 0,
+            "face": 101,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0384.jpg",
+      "source": {
+        "id": "wg2a-0384",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 渔获",
+        "name": "渔获冰盘",
+        "scene": "分拣台台面浅盘。",
+        "interaction": "查看；不可取。",
+        "source": "候选（渔港常规冰藏）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_008",
+        "appearance": "浅盘铺碎冰，渔获埋于冰中；盘边凝水珠，融水顺台边滴落；盘内鱼鳞混杂，台面留冰水迹。",
+        "purpose": "渔获保鲜摆盘；融冰水迹呈现靠泊分拣时的低温状态。",
+        "implementation": "盘模块 + 碎冰实例；融水贴片；与 0284 冰模、0334 分拣台配组。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_008.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0385",
+      "name": "港口休息长凳",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "独立户外休息石木长凳与旧水桶，实景发现旧位置靠轨道后已移动至安全围栏前空区，三条磨木座面实际可坐，朝东。",
+      "behavior": "seat",
+      "focus": {
+        "id": "wg2a-0385",
+        "at": [
+          -13.35,
+          0.477,
+          8.6
+        ],
+        "stand": [
+          -12.6,
+          8.61
+        ],
+        "eye": [
+          -12.7,
+          1.08,
+          8.77
+        ],
+        "seat": [
+          -13.35,
+          0.477,
+          8.6
+        ]
+      },
+      "seatYaw": -1.5707963267948966,
+      "proof": {
+        "id": "wg2a-0385",
+        "expected": "W4A_Bench_0385",
+        "reachable": true,
+        "aim": "wg2a-0385",
+        "hits": [
+          {
+            "obj": "W4A_Bench_0385_1/W4A_Bench_0385",
+            "at": [
+              -13.35,
+              0.477,
+              8.6
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_Bench_0385_1/W4A_Bench_0385",
+            "at": [
+              -13.35,
+              0.477,
+              8.6
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_Bench_0385_1/W4A_Bench_0385",
+            "at": [
+              -13.35,
+              0.477,
+              8.6
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_Bench_0385_1/W4A_Bench_0385",
+            "at": [
+              -13.35,
+              0.477,
+              8.6
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_Bench_0385_1/W4A_Bench_0385",
+            "at": [
+              -13.35,
+              0.477,
+              8.6
+            ],
+            "dist": 0,
+            "face": 54,
+            "mat": "Quay • Oiled fir"
+          }
+        ],
+        "seat": {
+          "seat": [
+            -13.35,
+            0.477,
+            8.6
+          ],
+          "eye": [
+            -13.35,
+            1.2570000000000001,
+            8.6
+          ],
+          "yaw": -1.5707963267948966,
+          "direction": [
+            0.9939560979566969,
+            -0.1097783008371748,
+            0
+          ],
+          "surface": {
+            "obj": "W4A_Bench_0385_1/W4A_Bench_0385",
+            "at": [
+              -13.35,
+              0.477,
+              8.6
+            ],
+            "dist": 0.01,
+            "face": 54,
+            "mat": "Quay • Oiled fir"
+          },
+          "front": {
+            "obj": "PortA2_CappedOilDrums_0535_1/PortA2_CappedOilDrums_0535",
+            "at": [
+              -9.52668,
+              0.83473,
+              8.6
+            ],
+            "dist": 2.84657,
+            "face": 383,
+            "mat": "Quay • Chipped enamel"
+          },
+          "routeToStand": true
+        }
+      },
+      "screenshot": "evidence/by-id/wg2a-0385.jpg",
+      "source": {
+        "id": "wg2a-0385",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 配套",
+        "name": "港口休息长凳",
+        "scene": "泊位后方空地靠墙。",
+        "interaction": "查看；凳可坐。",
+        "source": "候选（码头常规休息凳）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_008",
+        "appearance": "木/水泥长凳约 1.8 m，木条磨白、铁腿锈点；凳面留压痕与烟头烫痕；凳旁置旧水桶；工人候工间歇落座（背景行为占位）。",
+        "purpose": "码头工人休息位；旧凳烫痕呈现劳动间隙使用痕迹。",
+        "implementation": "凳模块；磨白锈点；烫痕贴片；与 0285 候工棚配组。",
+        "blueprint": "bench",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_008.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0583",
+      "name": "装卸队休息长凳",
+      "statusBefore": "legacy-mapped-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "装卸堆场独立长凳，木板/铁腿/背板与旧水壶，朝南；与旧0485候工棚长凳和0385石木长凳不同实物。",
+      "behavior": "seat",
+      "focus": {
+        "id": "wg2a-0583",
+        "at": [
+          -4.22,
+          0.477,
+          -3.28
+        ],
+        "stand": [
+          -4.34,
+          -2.53
+        ],
+        "eye": [
+          -4.51,
+          1.03,
+          -2.61
+        ],
+        "seat": [
+          -4.22,
+          0.477,
+          -3.28
+        ]
+      },
+      "seatYaw": 3.141592653589793,
+      "proof": {
+        "id": "wg2a-0583",
+        "expected": "W4A_Bench_0583",
+        "reachable": true,
+        "aim": "wg2a-0583",
+        "hits": [
+          {
+            "obj": "W4A_Bench_0583_2/W4A_Bench_0583",
+            "at": [
+              -4.22,
+              0.477,
+              -3.28
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_Bench_0583_2/W4A_Bench_0583",
+            "at": [
+              -4.22,
+              0.477,
+              -3.28
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_Bench_0583_2/W4A_Bench_0583",
+            "at": [
+              -4.22,
+              0.477,
+              -3.28
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_Bench_0583_2/W4A_Bench_0583",
+            "at": [
+              -4.22,
+              0.477,
+              -3.28
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_Bench_0583_2/W4A_Bench_0583",
+            "at": [
+              -4.22,
+              0.477,
+              -3.28
+            ],
+            "dist": 0,
+            "face": 55,
+            "mat": "Quay • Oiled fir"
+          }
+        ],
+        "seat": {
+          "seat": [
+            -4.22,
+            0.477,
+            -3.28
+          ],
+          "eye": [
+            -4.22,
+            1.2570000000000001,
+            -3.28
+          ],
+          "yaw": 3.141592653589793,
+          "direction": [
+            -1.2172451538556623e-16,
+            -0.10977830083717481,
+            0.993956097956697
+          ],
+          "surface": {
+            "obj": "W4A_Bench_0583_2/W4A_Bench_0583",
+            "at": [
+              -4.22,
+              0.477,
+              -3.28
+            ],
+            "dist": 0.01,
+            "face": 55,
+            "mat": "Quay • Oiled fir"
+          },
+          "front": {
+            "obj": "QuayTackleShop_2781_1/QuayTackleShop_2781",
+            "at": [
+              -4.22,
+              0.80914,
+              0.775
+            ],
+            "dist": 3.07966,
+            "face": 60,
+            "mat": "Quay • Chipped enamel"
+          },
+          "routeToStand": true
+        }
+      },
+      "screenshot": "evidence/by-id/wg2a-0583.jpg",
+      "source": {
+        "id": "wg2a-0583",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 配套",
+        "name": "装卸队休息长凳",
+        "scene": "装卸场地长凳。",
+        "interaction": "查看；凳可坐。",
+        "source": "候选（码头常规休息长凳）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_012",
+        "appearance": "木板长凳配铁腿，凳面磨亮留旧衣压痕；铁架锈点，凳边置旧水壶；地面留凳腿磨痕，可坐。",
+        "purpose": "装卸工人歇脚家具；磨亮凳面呈现码头高频休息使用。",
+        "implementation": "凳模块；锈点磨痕；与 0485 候工长凳、0385 休息长凳配组。",
+        "blueprint": "bench",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_012.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0338",
+      "name": "码头旧轮胎堆",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "四个真实中空岸边废胎，胎面条、开裂纹、旧绳与帆布。独立于船舷碰垫及垫木轮胎；已避开旧0287站位。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0338",
+        "at": [
+          -6.29267,
+          0.33448,
+          -1.59794
+        ],
+        "stand": [
+          -6.23,
+          -0.74
+        ],
+        "eye": [
+          -6.2,
+          0.91,
+          -0.92
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0338",
+        "expected": "W4A_TirePile_0338",
+        "reachable": true,
+        "aim": "wg2a-0338",
+        "hits": [
+          {
+            "obj": "W4A_TirePile_0338_2/W4A_TirePile_0338",
+            "at": [
+              -6.29267,
+              0.33448,
+              -1.59793
+            ],
+            "dist": 1e-05,
+            "face": 1213,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_TirePile_0338_2/W4A_TirePile_0338",
+            "at": [
+              -6.29267,
+              0.33448,
+              -1.59793
+            ],
+            "dist": 1e-05,
+            "face": 1213,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_TirePile_0338_2/W4A_TirePile_0338",
+            "at": [
+              -6.29267,
+              0.33448,
+              -1.59793
+            ],
+            "dist": 1e-05,
+            "face": 1213,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_TirePile_0338_2/W4A_TirePile_0338",
+            "at": [
+              -6.29267,
+              0.33448,
+              -1.59793
+            ],
+            "dist": 1e-05,
+            "face": 1213,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_TirePile_0338_2/W4A_TirePile_0338",
+            "at": [
+              -6.29267,
+              0.33448,
+              -1.59793
+            ],
+            "dist": 1e-05,
+            "face": 1213,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0338.jpg",
+      "source": {
+        "id": "wg2a-0338",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 场地",
+        "name": "码头旧轮胎堆",
+        "scene": "泊位边角靠墙。",
+        "interaction": "查看；不可取。",
+        "source": "候选（码头常见废胎堆放）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_007",
+        "appearance": "旧轮胎堆叠成小堆，橡胶磨白开裂；胎内塞旧绳与碎布；胎面沾海藻盐沙；与 0083 船舷碰垫区分（岸边废胎堆）。",
+        "purpose": "港口废轮胎回收堆放；开裂胎面呈现露天老化状态。",
+        "implementation": "轮胎模块复用；开裂磨白；海藻盐沙；与 0190 绳头堆配组。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_007.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0136",
+      "name": "渔获筐称重台",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "真实机械称重站和模拟旧模拟秤盘，实体指针与刻度数字、秤台。只观察，不提供实际称重计算。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0136",
+        "at": [
+          0.84968,
+          1.15599,
+          0.73007
+        ],
+        "stand": [
+          1.57,
+          1.08
+        ],
+        "eye": [
+          0.87,
+          1.41,
+          1.36
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0136",
+        "expected": "W4A_CatchScale_0136",
+        "reachable": true,
+        "aim": "wg2a-0136",
+        "hits": [
+          {
+            "obj": "W4A_CatchScale_0136_4/W4A_CatchScale_0136",
+            "at": [
+              0.84968,
+              1.15599,
+              0.73007
+            ],
+            "dist": 0,
+            "face": 130,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_CatchScale_0136_4/W4A_CatchScale_0136",
+            "at": [
+              0.84968,
+              1.15599,
+              0.73007
+            ],
+            "dist": 0,
+            "face": 130,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_CatchScale_0136_4/W4A_CatchScale_0136",
+            "at": [
+              0.84968,
+              1.15599,
+              0.73007
+            ],
+            "dist": 0,
+            "face": 130,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_CatchScale_0136_4/W4A_CatchScale_0136",
+            "at": [
+              0.84968,
+              1.15599,
+              0.73007
+            ],
+            "dist": 0,
+            "face": 130,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_CatchScale_0136_4/W4A_CatchScale_0136",
+            "at": [
+              0.84968,
+              1.15599,
+              0.73007
+            ],
+            "dist": 0,
+            "face": 130,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0136.jpg",
+      "source": {
+        "id": "wg2a-0136",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 作业",
+        "name": "渔获筐称重台",
+        "scene": "泊位分拣区平台。",
+        "interaction": "查看；称重行为占位。",
+        "source": "候选（常规渔港称重台）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_003",
+        "appearance": "台面置大型台秤/杆秤，旁摞渔获筐；筐内铺碎冰与渔获，筐边渗血水；台面留鱼鳞与水渍，地面湿脚印；秤盘磨损发亮。",
+        "purpose": "渔获上岸计量环节；筐冰、血水与秤盘呈现分拣出货的忙碌秩序。",
+        "implementation": "称重台模块 + 筐/秤小件；鱼鳞血水贴片；湿脚印；与 0035 渔获区、0073 秤具共用体系。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_003.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0184",
+      "name": "海产干货摊",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "独立高木摊，两只真实浅竹篾筛、实物鱼干和海苔、台面碎屑；无虚构摊主NPC。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0184",
+        "at": [
+          -1.3813,
+          0.87827,
+          -0.79233
+        ],
+        "stand": [
+          -1.28,
+          0.09
+        ],
+        "eye": [
+          -1.42,
+          1.42,
+          -0.12
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0184",
+        "expected": "W4A_DryStall_0184",
+        "reachable": true,
+        "aim": "wg2a-0184",
+        "hits": [
+          {
+            "obj": "W4A_DryStall_0184_2/W4A_DryStall_0184",
+            "at": [
+              -1.3813,
+              0.87827,
+              -0.79233
+            ],
+            "dist": 1e-05,
+            "face": 359,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_DryStall_0184_2/W4A_DryStall_0184",
+            "at": [
+              -1.3813,
+              0.87827,
+              -0.79233
+            ],
+            "dist": 1e-05,
+            "face": 359,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_DryStall_0184_2/W4A_DryStall_0184",
+            "at": [
+              -1.3813,
+              0.87827,
+              -0.79233
+            ],
+            "dist": 1e-05,
+            "face": 359,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_DryStall_0184_2/W4A_DryStall_0184",
+            "at": [
+              -1.3813,
+              0.87827,
+              -0.79233
+            ],
+            "dist": 1e-05,
+            "face": 359,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_DryStall_0184_2/W4A_DryStall_0184",
+            "at": [
+              -1.3813,
+              0.87827,
+              -0.79233
+            ],
+            "dist": 1e-05,
+            "face": 359,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0184.jpg",
+      "source": {
+        "id": "wg2a-0184",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 小摊",
+        "name": "海产干货摊",
+        "scene": "渔港后侧空地或摊位段。",
+        "interaction": "查看；干货不可取（占位）。",
+        "source": "候选（沿海常见干货摊）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "竹筐/竹筛摊晒候选干货（小鱼干、海苔、虾干）；摊架高架防潮，旁置竹匾翻动；干货色泽深浅，地面落碎屑；摊主（背景 NPC）坐摊后。",
+        "purpose": "渔港副产品晾晒交易；竹筛干货呈现沿海城市的海产生活气息。",
+        "implementation": "摊架模块 + 筐/匾/干货实例；碎屑贴片；预留翻动行为占位。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0235",
+      "name": "干货晾晒竹匾",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "与0184摊位分开的独立晾晒架和三只实际竹匾，三类真实干货、实竹耙。不是同一篮子重复ID。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0235",
+        "at": [
+          0.52981,
+          0.69124,
+          -0.60876
+        ],
+        "stand": [
+          0.36,
+          0.06
+        ],
+        "eye": [
+          0.52,
+          1.26,
+          -0.04
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0235",
+        "expected": "W4A_DryingTrays_0235",
+        "reachable": true,
+        "aim": "wg2a-0235",
+        "hits": [
+          {
+            "obj": "W4A_DryingTrays_0235_1/W4A_DryingTrays_0235",
+            "at": [
+              0.52981,
+              0.69124,
+              -0.60876
+            ],
+            "dist": 0,
+            "face": 1685,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_DryingTrays_0235_1/W4A_DryingTrays_0235",
+            "at": [
+              0.52981,
+              0.69124,
+              -0.60876
+            ],
+            "dist": 0,
+            "face": 1685,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_DryingTrays_0235_1/W4A_DryingTrays_0235",
+            "at": [
+              0.52981,
+              0.69124,
+              -0.60876
+            ],
+            "dist": 0,
+            "face": 1685,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_DryingTrays_0235_1/W4A_DryingTrays_0235",
+            "at": [
+              0.52981,
+              0.69124,
+              -0.60876
+            ],
+            "dist": 0,
+            "face": 1685,
+            "mat": "Quay • Oiled fir"
+          },
+          {
+            "obj": "W4A_DryingTrays_0235_1/W4A_DryingTrays_0235",
+            "at": [
+              0.52981,
+              0.69124,
+              -0.60876
+            ],
+            "dist": 0,
+            "face": 1685,
+            "mat": "Quay • Oiled fir"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0235.jpg",
+      "source": {
+        "id": "wg2a-0235",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 加工",
+        "name": "干货晾晒竹匾",
+        "scene": "渔港后侧空地，架高晾晒。",
+        "interaction": "查看；干货不可取。",
+        "source": "候选（沿海干货晾晒常规做法）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_005",
+        "appearance": "竹匾 3~4 只架于木架，匾内摊晒候选海产干货；竹篾发黄，匾沿沾盐霜；干货色泽深浅不一；旁置翻动竹耙；地面落碎屑。",
+        "purpose": "渔获后续晾晒加工环节；竹匾与干货呈现渔港自产自晒的沿海生活。",
+        "implementation": "竹匾/架模块 + 干货实例；盐霜碎屑贴片；竹耙小件；与 0184 干货摊区分（晾晒加工位）。",
+        "blueprint": "marker",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_005.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0183",
+      "name": "渔绳结卷",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "new-geometry",
+      "implemented": "旧修补台空边新增独立细绳卷、实际连续交叉绳头（八字样候选）和修补针，非实际承重结验证。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0183",
+        "at": [
+          -1.78542,
+          0.79561,
+          10.98688
+        ],
+        "stand": [
+          -1.54,
+          11.61
+        ],
+        "eye": [
+          -1.7,
+          1.18,
+          11.43
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0183",
+        "expected": "W4A_KnotRoll_0183",
+        "reachable": true,
+        "aim": "wg2a-0183",
+        "hits": [
+          {
+            "obj": "W4A_KnotRoll_0183_2/W4A_KnotRoll_0183",
+            "at": [
+              -1.78542,
+              0.79561,
+              10.98688
+            ],
+            "dist": 1e-05,
+            "face": 439,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_KnotRoll_0183_2/W4A_KnotRoll_0183",
+            "at": [
+              -1.78542,
+              0.79561,
+              10.98688
+            ],
+            "dist": 1e-05,
+            "face": 439,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_KnotRoll_0183_2/W4A_KnotRoll_0183",
+            "at": [
+              -1.78542,
+              0.79561,
+              10.98688
+            ],
+            "dist": 1e-05,
+            "face": 439,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_KnotRoll_0183_2/W4A_KnotRoll_0183",
+            "at": [
+              -1.78542,
+              0.79561,
+              10.98688
+            ],
+            "dist": 1e-05,
+            "face": 439,
+            "mat": "Quay • Uncoated surfaces"
+          },
+          {
+            "obj": "W4A_KnotRoll_0183_2/W4A_KnotRoll_0183",
+            "at": [
+              -1.78542,
+              0.79561,
+              10.98688
+            ],
+            "dist": 1e-05,
+            "face": 439,
+            "mat": "Quay • Uncoated surfaces"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0183.jpg",
+      "source": {
+        "id": "wg2a-0183",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 渔具",
+        "name": "渔绳结卷",
+        "scene": "泊位边空地，与渔网堆相邻。",
+        "interaction": "查看。",
+        "source": "候选。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_004",
+        "appearance": "细绳卷成小卷，绳头打特定渔结（候选平结/八字结）；绳面褪色磨毛，沾盐霜；旁置修补针与线团；绳尾散落贴地。",
+        "purpose": "渔具修补绳结细节；绳卷与渔结是港口手作熟练度的小尺度体现。",
+        "implementation": "绳卷样条 + 结小件；磨毛盐霜贴片；与 0085 缆绳卷区分（细绳）。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_004.md"
+        },
+        "batch1": false
+      }
+    },
+    {
+      "id": "wg2a-0283",
+      "name": "渔具修补台",
+      "statusBefore": "preview-record-only",
+      "candidateAcceptance": "reused-object-refined",
+      "implemented": "真实复用既有A2 2336工作台/网/线轴/梭，新增独立实体剪刀至未遮挡台面。非重新建台，不虚构背景NPC。",
+      "behavior": "observe",
+      "focus": {
+        "id": "wg2a-0283",
+        "at": [
+          -2.08384,
+          0.79609,
+          10.97685
+        ],
+        "stand": [
+          -2.63,
+          11.63
+        ],
+        "eye": [
+          -2.13,
+          1.23,
+          11.48
+        ]
+      },
+      "seatYaw": null,
+      "proof": {
+        "id": "wg2a-0283",
+        "expected": "W4A_RepairScissors_0283",
+        "reachable": true,
+        "aim": "wg2a-0283",
+        "hits": [
+          {
+            "obj": "W4A_RepairScissors_0283",
+            "at": [
+              -2.08384,
+              0.79609,
+              10.97685
+            ],
+            "dist": 0,
+            "face": 333,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_RepairScissors_0283",
+            "at": [
+              -2.08384,
+              0.79609,
+              10.97685
+            ],
+            "dist": 0,
+            "face": 333,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_RepairScissors_0283",
+            "at": [
+              -2.08384,
+              0.79609,
+              10.97685
+            ],
+            "dist": 0,
+            "face": 333,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_RepairScissors_0283",
+            "at": [
+              -2.08384,
+              0.79609,
+              10.97685
+            ],
+            "dist": 0,
+            "face": 333,
+            "mat": "Quay • Patinated steel"
+          },
+          {
+            "obj": "W4A_RepairScissors_0283",
+            "at": [
+              -2.08384,
+              0.79609,
+              10.97685
+            ],
+            "dist": 0,
+            "face": 333,
+            "mat": "Quay • Patinated steel"
+          }
+        ],
+        "seat": null
+      },
+      "screenshot": "evidence/by-id/wg2a-0283.jpg",
+      "source": {
+        "id": "wg2a-0283",
+        "zone": "world",
+        "subarea": "world:city-donghai-port",
+        "theme": "港口 · 渔具",
+        "name": "渔具修补台",
+        "scene": "泊位边空地木台。",
+        "interaction": "查看；工具不可取。",
+        "source": "候选（渔港常规修补位）。",
+        "canon": "候选·待 canon 复核",
+        "batch": "wg2a_batch_006",
+        "appearance": "长条木台摆待补渔网、梭子、线轴与剪刀；台面留网线头与污渍；旁置旧筐盛补好网片；工人（背景 NPC）坐台后。",
+        "purpose": "渔具就近修补工位；旧网与梭子呈现渔港日常维护节奏。",
+        "implementation": "木台模块 + 网/梭/线轴小件；污渍线头贴片；与 0274 渔需店配套。",
+        "blueprint": "vessel",
+        "trace": {
+          "registry": "wg2a",
+          "batchFile": "wg2a_batch_006.md"
+        },
+        "batch1": false
+      }
+    }
+  ],
+  "blocks": [
+    [
+      -12.58,
+      11.1,
+      2.5,
+      2.04
+    ],
+    [
+      -10,
+      12.96,
+      2.04,
+      0.11
+    ],
+    [
+      -11,
+      12.37,
+      0.11,
+      1.13
+    ],
+    [
+      -9,
+      12.37,
+      0.11,
+      1.13
+    ],
+    [
+      -10,
+      12.16,
+      1.83,
+      0.51
+    ],
+    [
+      -8.59,
+      4.68,
+      0.95,
+      1.12
+    ],
+    [
+      -8.59,
+      6.12,
+      1.05,
+      1.65
+    ],
+    [
+      -8.59,
+      3.55,
+      0.79,
+      0.58
+    ],
+    [
+      -13.35,
+      8.6,
+      0.48,
+      1.77
+    ],
+    [
+      -13,
+      7.71,
+      0.3,
+      0.3
+    ],
+    [
+      -4.22,
+      -3.28,
+      1.77,
+      0.5
+    ],
+    [
+      -3.32,
+      -2.93,
+      0.29,
+      0.29
+    ],
+    [
+      -6.25,
+      -1.6,
+      1.07,
+      1.04
+    ],
+    [
+      0.85,
+      0.84,
+      0.56,
+      0.52
+    ],
+    [
+      -1.12,
+      -0.78,
+      1.37,
+      0.61
+    ],
+    [
+      0.47,
+      -0.83,
+      1.15,
+      0.8
+    ]
+  ],
+  "seatYaw": {
+    "wg2a-2733": 0,
+    "wg2a-0385": -1.5707963267948966,
+    "wg2a-0583": 3.141592653589793
+  },
+  "payload": {
+    "file": "patch/port-bc785e3f0966df7cc05f.json",
+    "sha256": "bc785e3f0966df7cc05f168129a778544b6abb7d8014316a1fe4a856594b9887",
+    "count": 145
+  },
+  "guards": {
+    "oldNodesUnchanged": 94,
+    "oldMeshesUnchanged": 92,
+    "fivePhaseOldRayExact": 650,
+    "uniqueNew": 15,
+    "newPhaseRays": 75,
+    "reachableAndAim": 15,
+    "threeSeatSurfaceAndYaw": 3,
+    "testedRealBrowserViews": 15,
+    "seatedCameraViews": 3,
+    "transferStandReachable": true,
+    "fullSiteTest": false,
+    "newTextureCopiesMerged": 0
+  },
+  "limits": [
+    "V15 formal Controller source exact before patch; actual Chromium using restored V12 shared resources/atmosphere, not full site.",
+    "No UI button simulation/production GPU hardware. Actual seat surfaces, correct yaw and camera pose tested.",
+    "No NPC/AI background workers, no fake tool/cup/door/scale interaction, no canon lock.",
+    "No deployment/E/C writes/shared loader changes.",
+    "Only A original source. B ferry transfer IDs not counted."
+  ]
+}

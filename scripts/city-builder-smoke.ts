@@ -27,8 +27,36 @@ import {
 
 const FIXED_STEP_MS = 250;
 const FIXED_STEP_SECONDS = FIXED_STEP_MS / 1_000;
+/**
+ * 6 分钟局。注意这已经是引擎允许的**最短**时长：
+ * `createCityBuilderGame` 把 durationSeconds 夹在 [6 分钟, 18 分钟]（engine.ts:164），
+ * 所以 WG6-O03 建议的「压缩步数」在时长维度上不可行 —— 唯一能压缩的是 seed 数量。
+ */
 const TEST_DURATION_SECONDS = 6 * 60;
 const EPSILON = 1e-6;
+
+/**
+ * WG6-O03：默认跑满 6 个 seed（全量约 276 秒）。
+ * 需要快速反馈时用 `CITY_SMOKE_SEEDS=2` 之类压缩 seed 数量。
+ *
+ * 压缩 seed 会削弱「十二色全覆盖 / 三级地标」这两条**跨 seed 聚合**的覆盖率断言
+ * （少量 seed 未必覆盖全部建筑色），因此缩减 seed 时这两条只打印、不判定；
+ * 其余规则性断言（固定步长、升级差值、退款、并列胜者、确定性、单局完整性）照常判定。
+ */
+const FULL_SEEDS = [1, 2, 3, 42, 2_026_081_6, 0xffff_ffff];
+const SMOKE_SEEDS = (() => {
+  const raw = process.env.CITY_SMOKE_SEEDS;
+  if (!raw) return FULL_SEEDS;
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed) || parsed < 1) {
+    throw new Error(`CITY_SMOKE_SEEDS 必须是 ≥ 1 的整数，收到 ${raw}`);
+  }
+  return FULL_SEEDS.slice(0, Math.min(parsed, FULL_SEEDS.length));
+})();
+const IS_REDUCED_SEED_SET = SMOKE_SEEDS.length < FULL_SEEDS.length;
+if (IS_REDUCED_SEED_SET) {
+  console.log(`[fast] CITY_SMOKE_SEEDS=${SMOKE_SEEDS.length}：只跑前 ${SMOKE_SEEDS.length} 个 seed，跨 seed 覆盖率断言只打印不判定。`);
+}
 
 interface SimulationSummary {
   seed: number;
@@ -439,8 +467,7 @@ const tests: TestCase[] = [
   }],
 
   ['multiple auto-driven games finish with valid AI construction, bounds, winners, and scores', () => {
-    const seeds = [1, 2, 3, 42, 2_026_081_6, 0xffff_ffff];
-    for (const seed of seeds) {
+    for (const seed of SMOKE_SEEDS) {
       const finalState = simulate(seed >>> 0);
       simulationSummaries.push(validateFinishedGame(finalState, seed >>> 0));
     }
@@ -448,6 +475,12 @@ const tests: TestCase[] = [
       assert.ok(summary.completedProjects > 0, `seed ${summary.seed}: cooperation never completed a project`);
       assert.ok(summary.successfulEventDefenses > 0, `seed ${summary.seed}: no city defended an event`);
       assert.ok(summary.failedEventDefenses > 0, `seed ${summary.seed}: events never created meaningful risk`);
+    }
+    if (IS_REDUCED_SEED_SET) {
+      // 少量 seed 未必覆盖全部建筑色，也未必完成三级地标；这两条是跨 seed 聚合的
+      // 覆盖率断言，缩减 seed 时只打印不断言（见文件头 WG6-O03 说明）。
+      console.log('[fast] 跳过跨 seed 覆盖率断言（十二色 / 三级地标）。');
+      return;
     }
     for (const [index, color] of ATTRIBUTE_IDS.entries()) {
       const builds = simulationSummaries.reduce((sum, summary) => sum + summary.buildsByColor[index], 0);

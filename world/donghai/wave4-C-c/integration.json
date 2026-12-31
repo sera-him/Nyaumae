@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "district": "market-food-c",
+  "parentDistrict": "market",
+  "requiresIndependentRegion": true,
+  "dependsOnC_A_or_B": false,
+  "installed": false,
+  "originalMarketUnchanged": {
+    "glbSHA": "02fd78405524771ce8c7d34a2cdd04bac6bef74e0e929068d1d52ad1b54d4d1b",
+    "targetSHA": "18aded0500c37c1410a71451493406d787e7eefd3b54c80a5bc08d84189584e2",
+    "controllerSHA": "c62ada8c7b93bb3607707d15be98518b0bbfba03d1835335d8e8beb3badf3b0e",
+    "authorSHA": "b3f1cb1ce94e8ee1e5566b9a98ae87f66c87dac54eda3710ba89419af4009c20",
+    "targetCount": 71
+  },
+  "asset": {
+    "file": "generated/market-food-c.glb",
+    "sha256": "354eb8d6c6556d4b42ad23e149ae4108ad7335c21d6e9cd814f7ada7b49e1078",
+    "nodes": 25,
+    "draws": 87,
+    "triangles": 113202,
+    "bytes": 12406432,
+    "atlas": [
+      2048,
+      2622
+    ],
+    "tileCount": 48
+  },
+  "blend": {
+    "file": "generated/market-food-c.blend",
+    "sha256": "6f3c1a2d7e20eca223333cb1d178fa177c85e7bb0fe8c69859aca4b499fa3b1e"
+  },
+  "targetPayload": {
+    "file": "generated/targets-c.json",
+    "sha256": "e1d1bf519d996d1515151cc2aafb27ba8c6d4603d287c2030324fa8d2706e6a5",
+    "count": 17
+  },
+  "controller": {
+    "file": "src/food-controller.mjs",
+    "sha256": "604eb0e258b1f5d1bd7c9c587e3b60b6e9780003ec9276b7734bbc4e27efee01",
+    "export": "mountFood",
+    "args": [
+      "regionRoot",
+      "staticBlocks"
+    ],
+    "lightCount": 8,
+    "thermalNodes": [
+      "W4C_C_TowerSteam",
+      "W4C_C_SoySteam",
+      "W4C_C_WontonSteam",
+      "W4C_C_NoodleSteam",
+      "W4C_C_TofuSteam",
+      "W4C_C_WontonBoil"
+    ],
+    "thermalPolicy": "candidate operating periods (not canon); all six hidden outside service hours, actual motion while active; reset and remove lamps upon dispose",
+    "seatPolicy": "host seat system sole owner if present; do not double-dispatch"
+  },
+  "spawn": [
+    0,
+    0.105,
+    10.75
+  ],
+  "returnStand": [
+    0,
+    11.12
+  ],
+  "returnPhysicalExit": [
+    0,
+    0.105,
+    11.82
+  ],
+  "returnApproachFacing": "+Z",
+  "bounds": {
+    "xMin": -7.17,
+    "xMax": 7.17,
+    "zMin": -11.82,
+    "zMax": 11.82,
+    "floor": 0.105
+  },
+  "bodyRadius": 0.27,
+  "wallAndStaticBlocks": [
+    [
+      -6.08,
+      11.38,
+      2.26,
+      0.18
+    ],
+    [
+      6.08,
+      11.38,
+      2.26,
+      0.18
+    ],
+    [
+      -5.56,
+      8.65,
+      0.91,
+      1.55
+    ],
+    [
+      -5.46,
+      6.87,
+      0.67,
+      0.92
+    ],
+    [
+      -5.43,
+      5.55,
+      0.7,
+      0.87
+    ],
+    [
+      -4.43,
+      4.13,
+      0.36,
+      0.36
+    ],
+    [
+      -4.43,
+      3.3,
+      0.36,
+      0.36
+    ],
+    [
+      -5.53,
+      3.75,
+      0.76,
+      1.3
+    ],
+    [
+      -5.52,
+      1.49,
+      1.3,
+      1.3
+    ],
+    [
+      -5.49,
+      0.63,
+      0.79,
+      0.72
+    ],
+    [
+      -5.51,
+      -0.65,
+      0.65,
+      1.24
+    ],
+    [
+      -5.62,
+      -3.05,
+      0.87,
+      2.11
+    ],
+    [
+      -5.61,
+      -6.24,
+      0.92,
+      2.07
+    ],
+    [
+      -5.59,
+      -9.5,
+      0.98,
+      1.85
+    ],
+    [
+      5.5,
+      8.6,
+      0.88,
+      2.02
+    ],
+    [
+      5.44,
+      6.46,
+      0.7,
+      0.95
+    ],
+    [
+      5.55,
+      4.12,
+      0.82,
+      2.16
+    ],
+    [
+      5.5,
+      1.59,
+      0.84,
+      2.26
+    ],
+    [
+      5.6,
+      -0.72,
+      0.86,
+      1.85
+    ],
+    [
+      5.51,
+      -3.54,
+      0.8,
+      2.25
+    ],
+    [
+      4.5,
+      -6.38,
+      0.34,
+      0.38
+    ],
+    [
+      4.5,
+      -5.9,
+      0.34,
+      0.38
+    ],
+    [
+      4.5,
+      -5.42,
+      0.34,
+      0.38
+    ],
+    [
+      5.05,
+      -5.35,
+      0.19,
+      0.37
+    ],
+    [
+      4.77,
+      -10.1,
+      0.35,
+      0.37
+    ],
+    [
+      6.07,
+      -10.1,
+      0.32,
+      0.66
+    ],
+    [
+      5.43,
+      -10.1,
+      0.81,
+      0.86
+    ],
+    [
+      3.02,
+      -10.1,
+      0.35,
+      0.37
+    ],
+    [
+      4.32,
+      -10.1,
+      0.32,
+      0.66
+    ],
+    [
+      3.68,
+      -10.1,
+      0.81,
+      0.86
+    ],
+    [
+      4.77,
+      -8.05,
+      0.35,
+      0.37
+    ],
+    [
+      6.07,
+      -8.05,
+      0.32,
+      0.66
+    ],
+    [
+      5.43,
+      -8.05,
+      0.81,
+      0.86
+    ],
+    [
+      3.02,
+      -8.05,
+      0.35,
+      0.37
+    ],
+    [
+      4.32,
+      -8.05,
+      0.32,
+      0.66
+    ],
+    [
+      3.68,
+      -8.05,
+      0.81,
+      0.86
+    ]
+  ],
+  "heatSafetyBlock": {
+    "id": "wg2a-0167",
+    "center": [
+      -5.52,
+      1.49
+    ],
+    "size": [
+      1.3,
+      1.3
+    ],
+    "expandedBodyRadius": 0.27
+  },
+  "seatSpecs": [
+    {
+      "id": "wg2a-0025",
+      "seat": [
+        -4.43,
+        0.5605,
+        4.13
+      ],
+      "stand": [
+        -3.76,
+        4.3
+      ],
+      "floor": 0.105
+    },
+    {
+      "id": "wg2a-0330",
+      "seat": [
+        4.5,
+        0.559,
+        -5.9
+      ],
+      "stand": [
+        3.75,
+        -5.9
+      ],
+      "floor": 0.105
+    },
+    {
+      "id": "wg2a-0277",
+      "seat": [
+        3.02,
+        0.5705,
+        -10.1
+      ],
+      "stand": [
+        2.28,
+        -10.1
+      ],
+      "floor": 0.105
+    }
+  ],
+  "sourceIds": [
+    "wg2a-0022",
+    "wg2a-0024",
+    "wg2a-0179",
+    "wg2a-0025",
+    "wg2a-0167",
+    "wg2a-0174",
+    "wg2a-0216",
+    "wg2a-0166",
+    "wg2a-0219",
+    "wg2a-0124",
+    "wg2a-0327",
+    "wg2a-0220",
+    "wg2a-0125",
+    "wg2a-0267",
+    "wg2a-0266",
+    "wg2a-0330",
+    "wg2a-0277"
+  ],
+  "qualityGate": "preserve V15 original market/71 targets and SHA. No append to original market, no shared source writes, cache slot or formal integrated status until sole integrator has tested actual route, budgets and fallback."
+}

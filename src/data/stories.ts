@@ -9,6 +9,9 @@ export interface Story {
   id: string;
   title: string;
   subtitle?: string;
+  themeClass?: string;
+  dotColor?: string;
+  portrait?: boolean;
   contentSource?: string;
   chapterCount?: number;
   chapters: StoryChapter[];
@@ -17,6 +20,8 @@ export interface Story {
 export const stories: Story[] = [
   {
     id: 'mia-world',
+    themeClass: 'story-card-mia',
+    dotColor: '#b9a0ff',
     title: "M/I/As' World",
     subtitle: '背景设定 · 2025.7',
     chapters: [
@@ -163,6 +168,9 @@ mia³ 捕捉到了咪呀那微小的闪避动作。她微微偏了下头，像�
   },
   {
     id: 'fox-penguin',
+    themeClass: 'story-card-ocean',
+    dotColor: '#56e8dc',
+    portrait: true,
     title: '狐狸与企鹅的彩虹泡泡海',
     subtitle: '9 章童话',
     chapters: [
@@ -183,6 +191,8 @@ mia³ 捕捉到了咪呀那微小的闪避动作。她微微偏了下头，像�
       {
         title: '第三章：温暖的安慰',
         image: '/fox-penguin-ch03.png',
+        // 早期水彩横幅：红狐狸与白企鹅结伴在海边彩虹路上奔跑，呼应两人成为好友后一起玩耍。
+        images: ['/fox-penguin.jpg'],
         content: `湿漉漉的红狐狸又冷又难过，它低着头说："呜呜…… 我平时最聪明了，今天怎么被骗了？真丢脸……"
 
 好心的企鹅轻轻拍拍狐狸的背，就像一个大大的拥抱，说："没关系的，我的朋友狐狸。每个人都会有意外的时候，重要的是你安全啦！" 狐狸听了，心里暖暖的。
@@ -245,6 +255,8 @@ mia³ 捕捉到了咪呀那微小的闪避动作。她微微偏了下头，像�
   },
   {
     id: 'zhenhai-refining',
+    themeClass: 'story-card-zhenhai',
+    dotColor: '#d59a55',
     title: '镇海炼化录',
     subtitle: '东海之滨的炼器宗门',
     chapters: [
@@ -352,6 +364,8 @@ Fill Ocean High School 校长吴博士耗费巨资购买了天学科技的高考
   },
   {
     id: 'agi-land',
+    themeClass: 'story-card-agi',
+    dotColor: '#e9bf72',
     title: 'AGI 应许之地',
     subtitle: '咪呀的愿景',
     chapters: [
@@ -430,10 +444,12 @@ tourist 依然在我之上，
   },
   {
     id: 'little-girl-in-giant-country',
+    themeClass: 'story-card-giant',
+    dotColor: '#93c9ff',
     title: '大人国的小女孩',
-    subtitle: '两卷合订 · 小满与小谷的三十天',
+    subtitle: '三卷合订 · 小满、小谷与小禾的三十天',
     contentSource: '/stories-content/little-girl-in-giant-country.txt',
-    chapterCount: 85,
+    chapterCount: 120,
     chapters: [],
   },
   {

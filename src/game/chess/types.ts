@@ -83,6 +83,8 @@ export interface Move {
   isQueenToOstrich?: boolean; // 后变鸵鸟
   isOstrichToQueen?: boolean; // 鸵鸟变回后（同时猫娘变回王）
   isSpacemanToStarship?: boolean; // 太空人合成星舰
+  /** AI 搜索把跳跃和可选的免费推子当作一手。实战仍分别记 MOV/CAP 和 THR。 */
+  throwAfterJump?: { from: Position; to: Position };
   isAntennaPush?: boolean; // 天线推子（免费附加行动，不消耗回合）
   antennaPos?: Position; // 推子的那枚天线位置（推子记录用）
   isEdit?: boolean; // 棋盘编辑（不消耗回合）

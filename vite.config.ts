@@ -2,6 +2,23 @@ import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin, type ViteDevServer } from "vite"
 import { spawn } from "child_process"
+import { qichaoSync } from "./scripts/qichao/watch"
+import * as extraStoriesText from "./src/data/extraStories"
+import * as extraStoriesEnText from "./src/data/extraStories.en"
+import * as worldSettingsText from "./src/data/worldSettings"
+import * as worldSettingsEnText from "./src/data/worldSettings.en"
+import * as storiesText from "./src/data/stories"
+import * as storiesEnText from "./src/data/stories.en"
+import * as charactersText from "./src/data/characters"
+import * as charactersEnText from "./src/data/characters.en"
+import * as dictionaryText from "./src/data/dictionary"
+import * as dictionaryEnText from "./src/data/dictionary.en"
+import * as landAllocationPolicyText from "./src/data/landAllocationPolicy"
+import * as landAllocationPolicyEnText from "./src/data/landAllocationPolicy.en"
+import * as siteDictionary from "./src/lib/translations/dictionary"
+import * as manualExtras from "./src/lib/translations/manualExtra"
+import { packedStaticModule } from "./scripts/pack-static-text.mjs"
+import { districtRuntimeCachePlugin } from "./scripts/district-runtime-index.mjs"
 
 function routeGuardDataPlugin(): Plugin {
   const generate = () => new Promise((resolve, reject) => {
@@ -26,18 +43,52 @@ function routeGuardDataPlugin(): Plugin {
   };
 }
 
+// Immutable text only. The hand-edited sources remain the input to search and indexing.
+const staticTexts = new Map<string, object>([
+  [path.join("..","lib","translations","dictionary.ts"), siteDictionary],
+  [path.join("..","lib","translations","manualExtra.ts"), manualExtras],
+  ["extraStories.ts", extraStoriesText],
+  ["extraStories.en.ts", extraStoriesEnText],
+  ["worldSettings.ts", worldSettingsText],
+  ["worldSettings.en.ts", worldSettingsEnText],
+  ["stories.ts", storiesText],
+  ["stories.en.ts", storiesEnText],
+  ["characters.ts", charactersText],
+  ["characters.en.ts", charactersEnText],
+  ["dictionary.ts", dictionaryText],
+  ["dictionary.en.ts", dictionaryEnText],
+  ["landAllocationPolicy.ts", landAllocationPolicyText],
+  ["landAllocationPolicy.en.ts", landAllocationPolicyEnText],
+])
+
 export default defineConfig({
   base: '/',
   plugins: [
+    {
+      name: "exact-offline-text-data",
+      apply: "build",
+      enforce: "pre",
+      transform(_code, id) {
+        const file = path.relative(path.resolve(__dirname, 'src/data'), id)
+        const source = staticTexts.get(file)
+        if (!source) return
+        const packed = packedStaticModule(source, 'fflate')
+        return { code: packed.source, map: null }
+      },
+    },
     react(),
     routeGuardDataPlugin(),
+    qichaoSync(),
+    districtRuntimeCachePlugin(),
     {
       name: 'generate-api-html',
-      closeBundle() {
+      apply: 'build',
+      writeBundle(options) {
         return new Promise((resolve, reject) => {
-          const proc = spawn(process.execPath, [path.resolve(__dirname, 'scripts/generate-api-html.mjs')], {
+          const proc = spawn(process.execPath, [path.resolve(__dirname, 'scripts/generate-api-html.mjs'), options.dir ?? 'dist'], {
             stdio: 'inherit',
           });
+          proc.once('error', reject);
           proc.on('exit', (code) => code === 0 ? resolve() : reject(new Error(`exit code ${code}`)));
         });
       },
@@ -61,6 +112,8 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Share the Three.js core while keeping GLTFLoader on the harbor's lazy path.
+          if (/node_modules[\\/]three[\\/]build[\\/]/.test(id)) return 'three-core';
           if (/node_modules[\\/]@mlc-ai[\\/]web-llm[\\/]/.test(id)) return 'web-llm';
           // Stable vendor chunks: these change far less often than app code,
           // so splitting them keeps deploys from invalidating the whole bundle.

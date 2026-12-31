@@ -18,8 +18,8 @@ import { generateProbabilities, generateCellProb, roundTo5, getCompensation, ran
 export function createInitialState(
   controllerO: number = 0,
   controllerX: number = 0,
+  trueR: number[] = generateProbabilities(),
 ): TTT3GameState {
-  const trueR = generateProbabilities();
   return {
     board: [0, 0, 0, 0, 0, 0, 0, 0, 0] as CellValue[],
     trueR: [...trueR],
@@ -227,7 +227,7 @@ export function applyAssassinBonus(state: TTT3GameState, player: TTT3Player): vo
     }
     let bonus = 33.0;
     for (let i = 0; i < 4 && bonus > 0; i++) {
-      const add = bonus < (randMod(10) + 5) ? bonus : (randMod(10) + 5);
+      const add = i === corners.length - 1 ? bonus : Math.min(bonus, randMod(10) + 5);
       state.assassinBonus[player][corners[i]] = add;
       bonus -= add;
     }
@@ -342,7 +342,8 @@ export function hasLegalCellMove(state: TTT3GameState, player: TTT3Player): bool
       const allowed = state.mazeAllowed[player];
       if (allowed && !allowed.includes(i)) continue;
     }
-    if (state.gridRewriteActive[player] && !state.gridRewriteUnlocked[player][i]) continue;
+    // 数字键会解锁并立即尝试落子。已经使用的键不能重复按。
+    if (state.gridRewriteActive[player] && state.gridRewriteUnlocked[player][i]) continue;
     return true;
   }
   return false;
@@ -356,17 +357,14 @@ export function hasLegalCellMove(state: TTT3GameState, player: TTT3Player): bool
 export function findStallReason(state: TTT3GameState): string | null {
   if (state.phase !== 'playing') return null;
   // 能改变/清空棋盘、或解除自身封锁的技能（跳回合类技能不改变棋盘，不计入“可推进局面”）
-  const boardOpeners: Skill[] = [
-    SkillEnum.ROLLING_THUNDER,
-    SkillEnum.GRID_REWRITE,
-  ];
+  const emptyCount = state.board.filter(c => c === 0).length;
+  // 临时封印会在对方的回合结束后解除。仅剩这个空格时仍然可以等它解封。
+  if (state.spatialSealPos >= 0 && state.board[state.spatialSealPos] === 0) return null;
   for (const p of [0, 1] as TTT3Player[]) {
     if (hasLegalCellMove(state, p)) return null;
-    for (const sk of boardOpeners) {
-      if (canUseSkill(state, sk, p).ok) return null;
-    }
+    if (canUseSkill(state, SkillEnum.ROLLING_THUNDER, p).ok) return null;
+    if (emptyCount && state.gridRewriteActive[p] && canUseSkill(state, SkillEnum.GRID_REWRITE, p).ok) return null;
   }
-  const emptyCount = state.board.filter(c => c === 0).length;
   if (emptyCount === 0) {
     return '棋盘已无空格，且双方 SP 都不足以施放 Rolling Thunder 清盘，当前局面没有可推进的合法行动（规则不自动判平）。请重新开始一局。';
   }
@@ -1220,6 +1218,11 @@ export function buyProfession(
   if (oppOwned && snatch) {
     newState.profs[opp] = newState.profs[opp].filter(p => p !== prof);
     newState.profCount[opp]--;
+    if (prof === ProfessionEnum.ASSASSIN) {
+      newState.assassinSaved[opp] = [...newState.assassinBonus[opp]];
+      newState.assassinSavedFlag[opp] = true;
+      newState.assassinBonus[opp].fill(0);
+    }
   }
 
   newState.profs[player].push(prof);
@@ -1283,7 +1286,9 @@ export function endTurn(state: TTT3GameState): TTT3GameState {
 
   // Mind Maze 改为落子消耗制（placePiece 中清除），回合结束不再自动清：
   // 对手用 Siphon/Skip/Capacitor 空过不再能躲掉限选，必须吃一次限选落子才消
-  void prevPlayer;
+  // Surge 和 Venture 只持续当前回合，空过或失败也不能带到下次行动。
+  newState.probSurge[prevPlayer] = false;
+  newState.venture[prevPlayer] = false;
 
   // Spatial Seal 清除（C++ prev_seal 机制）
   // 回合开始时有 seal，且该位置未被新 seal 覆盖，则在当前回合结束后清除

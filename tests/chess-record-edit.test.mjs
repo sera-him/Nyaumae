@@ -364,6 +364,8 @@ test('replay stops at the first illegal command and reports the line', () => {
 test('applyCommand validates turn, piece type and skills before touching the engine', () => {
   const state = blankState();
   state.board[5][5] = piece('P');
+  // L12 is the original king's square. Keep a critical piece on K12.
+  state.board[11][10] = piece('K');
   state.board[11][11] = piece('Q');
 
   assert.equal(applyCommand(state, { kind: 'move', move: { from: pos('L12'), to: pos('L12'), isQueenToOstrich: true } }).ok, true);

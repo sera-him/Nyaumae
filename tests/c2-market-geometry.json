@@ -1,0 +1,134 @@
+{
+  "wg2a-0021": {
+    "nodes": [
+      "C2_BunsSign"
+    ],
+    "physical": "新街边早餐店候选，原有街口外墙正面营业窗口，与旧鱼档/理发店不同。红字灯箱、手画包子图、原网笼蒸包，昼夜亮度分开；200m原作路径仍待全世界位置复核。"
+  },
+  "wg2a-0023": {
+    "nodes": [
+      "C2_BunsMenu"
+    ],
+    "physical": "蒸笼旁真实独立硬牌、木支架和三项候选价格，不卖货。"
+  },
+  "wg2a-0076": {
+    "nodes": [
+      "C2_BunsBoard"
+    ],
+    "physical": "A字木支架和黑板旧擦痕、三行早点推荐。"
+  },
+  "wg2a-0080": {
+    "nodes": [
+      "C2_BunsAwning"
+    ],
+    "physical": "真实铁架与布篷分片、落灰布幌，遮荫而不发光。"
+  },
+  "wg2a-0074": {
+    "nodes": [
+      "C2_DryWood"
+    ],
+    "physical": "旧木悬挂招牌两根支撑与褪色杂货字样；雨材质单独变暗。"
+  },
+  "wg2a-2352": {
+    "nodes": [
+      "C2_BarberWood"
+    ],
+    "physical": "理发铺原转灯旁新增木招牌，真实旧铁安装、木纹与斑驳字；不声称整个理发铺已通行。"
+  },
+  "wg2a-0062": {
+    "nodes": [
+      "C2_HouseNumber"
+    ],
+    "physical": "独立搪瓷牌和两颗钉，候选编号；非正式巷名。"
+  },
+  "wg2a-0165": {
+    "nodes": [
+      "C2_HouseLamp"
+    ],
+    "physical": "旧罩、安装线和暖白灯芯；夜间与日间照明。"
+  },
+  "wg2a-0309": {
+    "nodes": [
+      "C2_Meter"
+    ],
+    "physical": "入户箱三块表窗、候选刻线、入墙线导管和闭锁壳体。"
+  },
+  "wg2a-2203": {
+    "nodes": [
+      "C2_Shutter"
+    ],
+    "physical": "真实14条半落卷帘、两根槽形导轨、轨缘螺钉；不提供强行启门。"
+  },
+  "wg2a-2364": {
+    "nodes": [
+      "C2_Couplet"
+    ],
+    "physical": "门侧粉褐旧红纸双联，克制模糊褪色字、胶边。"
+  },
+  "wg2a-2464": {
+    "nodes": [
+      "C2_GatePlaque"
+    ],
+    "physical": "门楣旧木匾、褪色字、厚木板与铁钉；候选无新增正式地名。"
+  },
+  "wg2a-2314": {
+    "nodes": [
+      "C2_Chalk"
+    ],
+    "physical": "实际墙面成组猫脸/菱形粉笔痕，实物粉笔头，不复用原旧通知标签。"
+  },
+  "wg2a-2512": {
+    "nodes": [
+      "C2_ClothAwning"
+    ],
+    "physical": "另一处门店磨边布篷、多片拼补、系绳及铁杆；非早餐棚重复。"
+  },
+  "wg2a-0475": {
+    "nodes": [
+      "C2_EmptyVegStack"
+    ],
+    "physical": "菜摊脚五只实际叠摞透孔筐，黄叶。"
+  },
+  "wg2a-2119": {
+    "nodes": [
+      "C2_FullVegCrate"
+    ],
+    "physical": "另一个有青菜造型和叶片的塑筐，非空筐堆，附近老称。"
+  },
+  "wg2a-1055": {
+    "nodes": [
+      "C2_WoodBoxHeap"
+    ],
+    "physical": "铁/木框格旧货筐和板叠、碎砖分别摆放，非纸壳捆。"
+  },
+  "wg2a-1255": {
+    "nodes": [
+      "C2_CardboardBoxes"
+    ],
+    "physical": "三个体积各异纸箱堆，封盖胶带、受潮底，非原捆扁纸壳。"
+  },
+  "wg2a-2659": {
+    "nodes": [
+      "C2_WastePaper"
+    ],
+    "physical": "12张成束折废纸与捆绳，位置与2313压扁纸壳分离。"
+  },
+  "wg2a-0059": {
+    "nodes": [
+      "C2_StreetPole"
+    ],
+    "physical": "7.6米新道路灯杆、挑臂、罩和底检修盖；夜景实际灯芯、光照与白天熄灭。"
+  },
+  "wg2a-0112": {
+    "nodes": [
+      "C2_Distribution"
+    ],
+    "physical": "0.60×0.40×1.04米独立配电箱、锁、散热槽和锈蚀底脚；无打开权。"
+  },
+  "wg2a-0858": {
+    "nodes": [
+      "C2_PoleJunction"
+    ],
+    "physical": "独立杆根贴合的带螺钉小接线盖；非立柜。"
+  }
+}

@@ -1,0 +1,13 @@
+﻿source-id,original-name,before,candidate-class,actual-geometry,behavior,at,stand,eye,evidence
+wg2a-0340,避风锚地浮标,preview-record-only,new-geometry,两件独立红白区域锚地浮标，编号31/32；见原网格，波浪升降/摆动；不是旧系泊球。,wave,"[10.59842, -0.44356, 7.77619]","[7.13, 5.26]","[9.78, 0.18, 7.48]",evidence/by-id/wg2a-0340.jpg
+wg2a-0489,岸线漂浮杂物,preview-record-only,new-geometry,真实叶片/泡沫/塑料漂移和残留线；06–07四组逐步清理，下午复现。,timed-cleanup,"[3.63282, -1.03472, -10.1843]","[2.4, -9.97]","[3.44, -0.37, -9.89]",evidence/by-id/wg2a-0489.jpg
+wg2a-0490,堤顶标杆,legacy-mapped-only,new-geometry,三根真实间隔钢杆，红白纹、小编号板、锈根，三个碰撞块。,observe,"[2.80423, 0.83865, -3.50515]","[1.9, -3.45]","[2.55, 1.22, -3.26]",evidence/by-id/wg2a-0490.jpg
+wg2a-2288,岸线旧渔网晾架片,legacy-mapped-only,new-geometry,插泥木架、连续网眼、浮子、绳头；风中微摆。,wind,"[5.68278, -0.06123, 9.54775]","[2.41, 9.72]","[4.95, 0.3, 9.62]",evidence/by-id/wg2a-2288.jpg
+wg2a-2386,码头旧晾鱼干网架片,legacy-mapped-only,new-geometry,不同干鱼网架、实体双面鱼干(眼/脊纹/尾鳍)、竹筐；风中微摆。,wind,"[6.01969, 0.40024, 11.19994]","[2.4, 11.16]","[5.38, 0.89, 11.08]",evidence/by-id/wg2a-2386.jpg
+wg2a-2436,码头旧网片晾晒绳架片,legacy-mapped-only,new-geometry,独立木/绳架，三种实际网片、旧浮子、筐；网片风中微摆。,wind,"[6.48764, 0.10533, 13.48631]","[2.41, 13.45]","[5.76764, 0.52533, 13.58631]",evidence/by-id/wg2a-2436.jpg
+wg2a-0438,码头备用浮子,preview-record-only,new-geometry,独立帆布上13个实体有孔备用浮子，旧绳与磨损；不重复系泊球。,observe,"[1.03373, 0.11089, -2.9597]","[0.95, -1.9]","[0.78, 0.73, -2.3]",evidence/by-id/wg2a-0438.jpg
+wg2a-0081,船名船号与吃水线,preview-record-only,reused-object-refined,精确复用旧Trawler船舷及同号3207；新增牌/字面，随原船移动；近看旧白舷条遮住数字顶边，尚可辨识，完整船名不锁定。,boat-carried-observe,"[7.35298, -0.41966, 3.67571]","[6.86, 5.22]","[7.34, 0.12, 4.19]",evidence/by-id/wg2a-0081.jpg
+wg2a-0082,驾驶舱小窗与驾驶位,preview-record-only,reused-existing-geometry,精确旧Trawler真实驾驶舱窗、窗内座椅可见；不入舱；未宣称完整仪表功能。,boat-carried-observe,"[6.07006, 0.72034, 3.07056]","[6.08, 5.1]","[6.15, 1.15, 3.77]",evidence/by-id/wg2a-0082.jpg
+wg2a-0135,潮间带礁石,preview-record-only,reused-existing-geometry,精确旧 TideNet 潮间带礁石/贝壳/海藻独立观察；不攀爬，不宣称物理潮汐系统。,observe,"[4.61931, -0.57812, 8.36963]","[1.5, 8.94]","[4.3, 0.29, 8.2]",evidence/by-id/wg2a-0135.jpg
+wg2a-0334,渔获分拣台,preview-record-only,reused-object-refined,精确旧A1分拣台、鱼鳞篮及真实新增台边挂布；不重复建台。,observe,"[0.24, 0.8065, 2.86798]","[0.2, 3.66]","[0.24, 1.34, 3.3]",evidence/by-id/wg2a-0334.jpg
+wg2a-0286,集装箱内衬板,preview-record-only,reused-existing-geometry,精确旧A2集装箱透缝内衬板、灰底板，门不入；不另建箱。,observe,"[-12.5475, 1.2, 3.00612]","[-11.36, 7.45]","[-11.25, 1.2, 6.18]",evidence/by-id/wg2a-0286.jpg
