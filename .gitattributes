@@ -1,0 +1,21 @@
+# These runtime resources are SHA-addressed over exact bytes, not parsed values.
+# Git must preserve existing blobs on every platform (including autocrlf=true).
+public/local-scene/donghai/names.json -text
+public/local-scene/donghai/targets/*.json -text
+public/local-scene/donghai/view-index/*.json -text
+
+# The 3D catalog's generated identity tables must match byte-exact generator output.
+src/game/openWorld/localScene/donghai/targetFiles.generated.ts -text
+src/game/openWorld/localScene/donghai/resourceRevisions.generated.ts -text
+
+# Exact source evidence explicitly SHA-checked by the preserved W23-W28 proof tests.
+public/local-scene/details/*.json -text
+scripts/donghai/static-layouts-v27.json -text
+scripts/donghai/static-layouts-v28-street.json -text
+world/donghai/wave6-ferry/runtime-source.ts -text
+world/donghai/wave7-street/runtime-source.ts -text
+world/donghai/wave7-street/source-targets.json -text
+world/donghai/wave8-street-details/source-selection.json -text
+world/donghai/wave8-street-details/combined-targets-v1-exact.json -text
+src/game/openWorld/localScene/donghai/ferryController.ts -text
+src/game/openWorld/localScene/donghai/streetController.ts -text
