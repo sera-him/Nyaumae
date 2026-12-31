@@ -5033,7 +5033,7 @@ export const frequencyCorpusZh: CorpusDoc[] = [
   {
     "id": "corpus_pages/StoriesPage.tsx",
     "title": "pages/StoriesPage.tsx",
-    "content": "《免费自助餐的秘密》 火箭发射是假的 《App Store 今日推荐 · Nyau mæ》 阅读中心 部作品，等待神经连接 继续阅读 CONTINUE READING / 继续阅读 咪呀独立空间 咪呀的完整空间 故事目录 红狐狸与白企鹅并肩坐在海边，望着肥皂泡映出的彩虹 章节 读到： 读到 短篇与碎片 这里是短篇精选入口；短篇、童话、梦境与诗文完整原文统一收录在咪呀的专属档案。 最新收录 进入咪呀完整短篇与诗文档案 STORIES / 作品 CHAPTERS / 总章节 随机一章： 第 章 SERENDIPITY / 随机一章 章，随手翻开",
+    "content": "《免费自助餐的秘密》 火箭发射是假的 《App Store 今日推荐 · Nyau mæ》 阅读中心 部作品，等待神经连接 继续阅读 CONTINUE READING / 继续阅读 咪呀独立空间 咪呀的完整空间 新读者指南 第一次来？展开查看入门路线 故事目录 红狐狸与白企鹅并肩坐在海边，望着肥皂泡映出的彩虹 章节 读到： 读到 短篇与碎片 这里是短篇精选入口；短篇、童话、梦境与诗文完整原文统一收录在咪呀的专属档案。 最新收录 进入咪呀完整短篇与诗文档案 STORIES / 作品 CHAPTERS / 总章节 随机一章： 第 章 SERENDIPITY / 随机一章 章，随手翻开",
     "href": "#",
     "category": "组件文案",
     "segments": [
@@ -5046,6 +5046,8 @@ export const frequencyCorpusZh: CorpusDoc[] = [
       "CONTINUE READING / 继续阅读",
       "咪呀独立空间",
       "咪呀的完整空间",
+      "新读者指南",
+      "第一次来？展开查看入门路线",
       "故事目录",
       "红狐狸与白企鹅并肩坐在海边，望着肥皂泡映出的彩虹",
       "章节",
@@ -13723,7 +13725,7 @@ export const frequencyCorpusEn: CorpusDoc[] = [
   {
     "id": "corpus_pages/StoriesPage.tsx",
     "title": "pages/StoriesPage.tsx",
-    "content": "extra-free-buffet-secret extra-rocket-launch-hallucination extra-app-store-nyau-mae aurora-ui aurora-generic-page stories-aurora-page aurora-generic-inner aurora-simple-hero story-continue-card flex flex-wrap gap-3 mb-5 grid grid-cols-1 md:grid-cols-2 gap-6 story-aurora-card motion-signal-card group story-motion-cover relative overflow-hidden bg-nc-bg w-full h-full group-hover:scale-105 transition-transform duration-500 object-cover group-hover:scale-105 transition-transform duration-500 absolute inset-0 bg-gradient-to-t from-nc-bg via-nc-bg/40 to-transparent absolute bottom-4 left-4 right-4 text-xl font-bold text-nc-text mb-1 text-sm text-nc-text-secondary story-card-footer p-4 flex items-center justify-between gap-3 flex items-center text-xs text-nc-text-muted shrink-0 story-theme-dot story-card-progress story-card-arrow w-4 h-4 text-nc-text-muted group-hover:text-nc-cyan transition-all shrink-0 stories-fragments-title 04 / SHORT STORIES &amp; FRAGMENTS mb-8 flex flex-wrap items-center gap-3 rounded-full border border-rose-400/30 bg-rose-400/10 px-3 py-1 text-xs font-semibold tracking-wider text-rose-300 rounded-full border border-nc-violet/20 bg-nc-bg-secondary px-3 py-1 text-sm text-nc-text-secondary transition-colors hover:border-nc-cyan/40 hover:text-nc-text aurora-tab inline-flex items-center gap-2 Open the complete short works & literary archive stories-footer-band stories-footer-stat stories-random-card",
+    "content": "extra-free-buffet-secret extra-rocket-launch-hallucination extra-app-store-nyau-mae aurora-ui aurora-generic-page stories-aurora-page aurora-generic-inner aurora-simple-hero story-continue-card flex flex-wrap gap-3 mb-5 reading-start-guide grid grid-cols-1 md:grid-cols-2 gap-6 story-aurora-card motion-signal-card group story-motion-cover relative overflow-hidden bg-nc-bg w-full h-full group-hover:scale-105 transition-transform duration-500 object-cover group-hover:scale-105 transition-transform duration-500 absolute inset-0 bg-gradient-to-t from-nc-bg via-nc-bg/40 to-transparent absolute bottom-4 left-4 right-4 text-xl font-bold text-nc-text mb-1 text-sm text-nc-text-secondary story-card-footer p-4 flex items-center justify-between gap-3 flex items-center text-xs text-nc-text-muted shrink-0 story-theme-dot story-card-progress story-card-arrow w-4 h-4 text-nc-text-muted group-hover:text-nc-cyan transition-all shrink-0 stories-fragments-title 04 / SHORT STORIES &amp; FRAGMENTS mb-8 flex flex-wrap items-center gap-3 rounded-full border border-rose-400/30 bg-rose-400/10 px-3 py-1 text-xs font-semibold tracking-wider text-rose-300 rounded-full border border-nc-violet/20 bg-nc-bg-secondary px-3 py-1 text-sm text-nc-text-secondary transition-colors hover:border-nc-cyan/40 hover:text-nc-text aurora-tab inline-flex items-center gap-2 Open the complete short works & literary archive stories-footer-band stories-footer-stat stories-random-card",
     "href": "#",
     "category": "component copy",
     "segments": [
@@ -13735,6 +13737,7 @@ export const frequencyCorpusEn: CorpusDoc[] = [
       "aurora-simple-hero",
       "story-continue-card",
       "flex flex-wrap gap-3 mb-5",
+      "reading-start-guide",
       "grid grid-cols-1 md:grid-cols-2 gap-6",
       "story-aurora-card motion-signal-card group",
       "story-motion-cover relative overflow-hidden bg-nc-bg",

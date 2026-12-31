@@ -287,3 +287,143 @@
   .site-search-results { max-height: none; }
   .site-search-panel input { font-size: 16px; }
 }
+
+/* Independent editorial UI pass. Scoped to conventional site surfaces; the
+   immersive world, game boards, reading body and original artwork stay intact. */
+.aurora-app-shell {
+  --editorial-line: rgba(195,181,231,.19);
+  --editorial-surface: #141120;
+  --editorial-ink: #f3effa;
+  --editorial-muted: #c3bbd1;
+  --editorial-focus: #90f3e5;
+  --editorial-shadow: 0 12px 32px rgba(0,0,0,.24);
+}
+.aurora-site-navigation .aurora-nav-inner,
+.aurora-site-navigation.aurora-nav-scrolled .aurora-nav-inner {
+  width: min(1280px,calc(100% - 2rem));
+  height: 4.15rem;
+  padding-inline: .85rem;
+  gap: .75rem;
+  border: 1px solid var(--editorial-line);
+  border-radius: 1.15rem;
+  background: linear-gradient(115deg,rgba(30,24,44,.95),rgba(12,10,22,.95));
+  box-shadow: var(--editorial-shadow), inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter: blur(9px);
+}
+.aurora-site-navigation .aurora-nav-inner::before,
+.aurora-site-navigation .aurora-nav-inner::after,
+.aurora-menu-shell::before,.aurora-menu-shell::after { animation:none;opacity:.22; }
+.aurora-site-navigation .aurora-brand-copy strong {font-size:.77rem;letter-spacing:.085em;color:var(--editorial-ink)}
+.aurora-site-navigation .aurora-brand-copy small {font-size:.6rem;letter-spacing:.055em;color:var(--editorial-muted)}
+.aurora-site-navigation .aurora-primary-links {background:transparent;box-shadow:none;border:0;padding:.2rem;gap:.12rem;}
+.aurora-site-navigation .aurora-primary-links a {min-height:44px;padding:.55rem .65rem;font-size:.86rem;font-weight:550;border-radius:.72rem;color:var(--editorial-muted);}
+.aurora-site-navigation .aurora-primary-links a.is-active,.aurora-site-navigation .aurora-primary-links a:hover {background:rgba(166,133,255,.15);color:var(--editorial-ink);box-shadow:none;}
+.aurora-site-navigation .aurora-nav-actions > :is(a,button) {min-height:44px;min-width:44px;border-radius:.74rem;box-shadow:none;background:rgba(255,255,255,.035);border-color:var(--editorial-line);color:var(--editorial-muted);}
+.aurora-site-navigation .aurora-nav-actions .aurora-world-enter {background:rgba(102,233,218,.12);border-color:rgba(102,233,218,.45);color:#aff7ed;padding-inline:.75rem;font-size:.84rem;}
+.aurora-site-navigation .aurora-nav-actions > :is(a,button):hover {transform:none;color:var(--editorial-ink);background:rgba(166,133,255,.12);}
+.aurora-site-navigation .aurora-nav-actions .aurora-world-enter:hover {background:rgba(102,233,218,.2);color:#d3fff8;}
+.aurora-menu-overlay {background:rgba(5,4,11,.62);}
+.aurora-menu-overlay .aurora-menu-shell {min-height:0;width:min(1140px,100%);border-radius:1.4rem;border-color:var(--editorial-line);background:linear-gradient(150deg,#1d172bfa,#100d1cfa);box-shadow:0 24px 70px rgba(0,0,0,.42);backdrop-filter:blur(8px);}
+.aurora-menu-shell .aurora-menu-heading {padding-bottom:1.2rem;gap:1.1rem;}
+.aurora-menu-shell .aurora-menu-heading p {font-size:.88rem;color:var(--editorial-muted);}
+.aurora-menu-shell .aurora-menu-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;}
+.aurora-menu-shell .aurora-menu-group {border-color:var(--editorial-line);border-radius:1rem;background:rgba(255,255,255,.035);box-shadow:none;backdrop-filter:none;padding:.85rem;}
+.aurora-menu-shell .aurora-menu-group-copy strong {font-size:1.02rem;line-height:1.3;}
+.aurora-menu-shell .aurora-menu-group-copy em {font-size:.76rem;line-height:1.5;color:var(--editorial-muted);white-space:normal;overflow-wrap:anywhere;}
+.aurora-menu-shell .aurora-menu-links a {min-height:42px;font-size:.84rem;color:var(--editorial-muted);}
+.aurora-menu-shell .aurora-menu-links a:hover,.aurora-menu-shell .aurora-menu-links a.is-active {color:var(--editorial-ink);transform:none;}
+.aurora-site-navigation :is(a,button):focus-visible,.aurora-menu-shell :is(a,button):focus-visible,
+.portal-aurora :is(a,button):focus-visible,.miia-aurora-page .aurora-tab:focus-visible,.stories-aurora-page .story-aurora-card:focus-visible {outline:2px solid var(--editorial-focus);outline-offset:3px;}
+/* The hero stays a star-sea atmosphere with existing imagery and video. */
+.portal-aurora .portal-hero {min-height:clamp(540px,76svh,690px);}
+.portal-aurora .portal-hero-grid {min-height:clamp(540px,76svh,690px);grid-template-columns:minmax(0,760px);padding-top:96px;padding-bottom:52px;}
+.portal-aurora .portal-hero-copy h1 {font-size:clamp(60px,8.2vw,114px);line-height:.97;letter-spacing:-.055em;}
+.portal-aurora .portal-lead {font-size:clamp(20px,2.1vw,30px);line-height:1.45;}
+.portal-aurora .portal-kicker {font-size:11px;letter-spacing:.12em;}
+.portal-aurora .portal-hero-refraction {opacity:.24;}
+.portal-aurora .portal-primary-paths {width:min(720px,100%);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:27px;align-items:stretch;}
+.portal-aurora .portal-primary-path {min-height:106px;gap:12px;padding:15px 16px;border-radius:1rem;box-shadow:none;align-items:center;}
+.portal-aurora .portal-primary-path--miia {--path-accent:#ffafd2;background:linear-gradient(120deg,rgba(255,159,200,.17),rgba(166,133,255,.07));}
+.portal-aurora .portal-primary-path--open-world {--path-accent:#8ceee2;background:linear-gradient(120deg,rgba(102,233,218,.14),rgba(130,181,255,.07));}
+.portal-aurora .portal-primary-path small {font-size:10px;letter-spacing:.08em;white-space:normal;line-height:1.4;}
+.portal-aurora .portal-primary-path strong {font-size:18px;line-height:1.35;white-space:normal;}
+.portal-aurora .portal-primary-path em {font-size:13px;line-height:1.55;color:var(--editorial-muted);-webkit-line-clamp:unset;display:block;white-space:normal;overflow:visible;}
+.portal-aurora .portal-primary-path>svg:first-child {width:23px;height:23px;}
+.portal-aurora .portal-primary-path:hover,.portal-aurora .portal-activity-card:hover {transform:translateY(-2px);}
+.portal-aurora .portal-activity-section {padding-top:46px;padding-bottom:62px;}
+.portal-aurora .portal-activity-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
+.portal-aurora .portal-activity-card {min-height:156px;padding:20px 17px;border-radius:1rem;background:linear-gradient(145deg,rgba(166,133,255,.065),rgba(13,10,22,.84));border-color:var(--editorial-line);box-shadow:none;}
+.portal-aurora .portal-activity-card small {font-size:10px;line-height:1.4;color:var(--editorial-muted);}
+.portal-aurora .portal-activity-card strong {font-size:18px;line-height:1.35;}
+.portal-aurora .portal-activity-card em {font-size:13px;line-height:1.5;color:var(--editorial-muted);}
+/* Shared editorial headings and card rhythm; each area keeps its own accent. */
+:is(.stories-aurora-page,.miia-aurora-page,.playground-aurora-page,.world-aurora-page,.chat-select-page,.other-select-page) .aurora-title {line-height:1.12;font-size:clamp(2.2rem,4.7vw,3.9rem);letter-spacing:-.035em;}
+:is(.stories-aurora-page,.miia-aurora-page,.playground-aurora-page,.world-aurora-page,.chat-select-page,.other-select-page) .aurora-lead {font-size:clamp(1rem,1.5vw,1.13rem);line-height:1.72;color:var(--editorial-muted);}
+:is(.stories-aurora-page,.miia-aurora-page,.playground-aurora-page) .aurora-simple-hero {margin-bottom:clamp(1.7rem,3.2vw,2.7rem);}
+.aurora-app-shell :is(.stories-aurora-page .story-aurora-card,.playground-aurora-page .playground-category-card,.chat-select-page .chat-select-card,.other-select-page .other-select-card) {border:1px solid var(--editorial-line);border-radius:1.1rem;background:linear-gradient(145deg,rgba(28,22,44,.86),rgba(13,10,22,.93));box-shadow:0 9px 28px rgba(0,0,0,.22);}
+.aurora-app-shell :is(.stories-aurora-page .story-aurora-card,.playground-aurora-page .playground-category-card,.chat-select-page .chat-select-card,.other-select-page .other-select-card):hover {border-color:rgba(190,166,255,.45);transform:translateY(-2px);}
+.stories-aurora-page .story-motion-cover {aspect-ratio:16/10;}
+.stories-aurora-page .story-motion-cover[class*="aspect-[4/5]"] img {object-fit:contain;object-position:center;background:#100d1b;}
+.stories-aurora-page .story-card-footer {min-height:54px;padding-inline:1.1rem;}
+.stories-aurora-page a.aurora-tab {min-height:44px;display:inline-flex;align-items:center;line-height:1.4;}
+.miia-aurora-page .miia-floating-island {animation:none;border-radius:1.25rem;box-shadow:0 14px 36px rgba(45,22,40,.22),inset 0 1px rgba(255,235,242,.3);}
+.miia-aurora-page .miia-space-tab {min-height:44px;border-radius:.8rem;font-size:.88rem;line-height:1.4;}
+.miia-aurora-page .miia-space-tab[aria-selected="true"] {border-color:rgba(255,159,200,.58);background:rgba(255,159,200,.14);}
+.world-aurora-page .aurora-content-tabs .aurora-tab {min-height:44px;border-radius:.75rem;line-height:1.4;}
+.chat-select-page .chat-select-hero,.other-select-page .other-select-hero {text-align:left;margin-bottom:2rem;}
+.chat-select-page .chat-select-hero .aurora-lead,.other-select-page .other-select-hero .aurora-lead {margin-inline:0;}
+/* An ordinary header is a tool; compact screens should not sacrifice touch area. */
+@media (max-width:1100px) {
+  .aurora-site-navigation .aurora-primary-links a {font-size:.82rem;padding-inline:.48rem;}
+  .aurora-menu-shell .aurora-menu-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .portal-aurora .portal-activity-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (max-width:760px) {
+  .aurora-site-navigation .aurora-nav-inner,.aurora-site-navigation.aurora-nav-scrolled .aurora-nav-inner {height:3.75rem;width:calc(100% - 1rem);padding-inline:.38rem;gap:.3rem;border-radius:.95rem;}
+  .aurora-site-navigation .aurora-nav-actions {gap:.22rem;}
+  .aurora-site-navigation .aurora-nav-actions .aurora-world-enter {padding-inline:.55rem;}
+  .aurora-site-navigation .aurora-brand {gap:.4rem;}
+  .aurora-site-navigation .aurora-brand-mark {width:2rem;min-width:2rem;height:2rem;}
+  .aurora-site-navigation .aurora-brand-copy strong {font-size:.65rem;}
+  .aurora-menu-overlay {padding-top:4.7rem;}
+  .aurora-menu-shell .aurora-menu-grid {grid-template-columns:1fr;gap:.7rem;}
+  .aurora-menu-shell .aurora-menu-links a {min-height:44px;}
+  .portal-aurora .portal-hero,.portal-aurora .portal-hero-grid {min-height:0;}
+  .portal-aurora .portal-hero-grid {padding-top:101px;padding-bottom:44px;}
+  .portal-aurora .portal-hero-copy h1 {font-size:clamp(44px,11.3vw,74px);line-height:1.03;}
+  .portal-aurora .portal-primary-paths {grid-template-columns:1fr;gap:10px;margin-top:22px;}
+  .portal-aurora .portal-primary-path {min-height:90px;padding:13px 15px;}
+  .portal-aurora .portal-primary-path strong {font-size:17px;}
+  .portal-aurora .portal-primary-path em {font-size:12px;}
+  .portal-aurora .portal-activity-section {padding-top:33px;padding-bottom:46px;}
+  .portal-aurora .portal-activity-card {min-height:142px;padding:15px 13px;}
+  .portal-aurora .portal-activity-card strong {font-size:16px;}
+  .portal-aurora .portal-activity-card em {font-size:12px;}
+}
+@media(max-width:390px){.aurora-menu-shell .aurora-menu-links{grid-template-columns:1fr;}.portal-aurora .portal-activity-grid{grid-template-columns:1fr;}.portal-aurora .portal-activity-card{min-height:110px;}}
+@media(prefers-reduced-motion:reduce){.aurora-site-navigation .aurora-nav-inner,.aurora-menu-shell,.portal-aurora .portal-primary-path,.portal-aurora .portal-activity-card{transition:none;animation:none;}}
+
+/* Specific corrections observed in the actual desktop/mobile before renders. */
+.aurora-site-navigation .aurora-nav-actions .aurora-world-enter {display:inline-flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap;border:1px solid rgba(102,233,218,.45);}
+.aurora-site-navigation .aurora-world-enter svg {width:18px;height:18px;flex-shrink:0;}
+.portal-aurora .portal-hero-video {opacity:.55;}
+.aurora-site-main > .ia-breadcrumbs {position:absolute;z-index:20;top:5.55rem;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 2rem));display:flex;align-items:center;flex-wrap:wrap;gap:.4rem;padding:0;margin:0;color:var(--editorial-muted);font-size:.84rem;line-height:1.5;}
+.aurora-site-main > .ia-breadcrumbs a {color:var(--editorial-muted);}
+.aurora-site-main > .ia-breadcrumbs a:hover,.aurora-site-main > .ia-breadcrumbs a:focus-visible {color:var(--editorial-focus);text-decoration:underline;}
+.aurora-site-main > .ia-breadcrumbs [aria-current="page"] {color:var(--editorial-ink);font-weight:550;}
+.miia-aurora-page .aurora-legacy-content.miia-floating-island {padding:8px;background:linear-gradient(145deg,#a16c8c,#d5a5bd);border:1px solid rgba(255,215,233,.28);}
+.miia-aurora-page .miia-floating-island > section {padding-block:clamp(2rem,4vw,3.8rem);}
+.miia-aurora-page #miia-world h2:first-of-type {filter:brightness(1.24);}
+.stories-aurora-page .aurora-simple-hero {margin-bottom:1.8rem;}
+.stories-aurora-page nav a.aurora-tab {border:1px solid rgba(255,159,200,.22);border-radius:.7rem;padding:.65rem .95rem;background:rgba(255,159,200,.06);color:#e4c9da;}
+.stories-aurora-page .reading-start-guide {margin:0 0 1.25rem;border:1px solid var(--editorial-line);border-radius:1rem;background:rgba(255,255,255,.025);}
+.stories-aurora-page .reading-start-guide > summary {display:flex;gap:.7rem;align-items:center;min-height:52px;padding:.65rem 1rem;cursor:pointer;list-style:none;color:var(--editorial-ink);font-size:.92rem;font-weight:600;}
+.stories-aurora-page .reading-start-guide > summary::-webkit-details-marker {display:none;}
+.stories-aurora-page .reading-start-guide > summary::after {content:'＋';margin-left:auto;color:var(--editorial-muted);font-size:1.2rem;}
+.stories-aurora-page .reading-start-guide[open] > summary::after {content:'−';}
+.stories-aurora-page .reading-start-guide > summary small {font-size:.78rem;color:var(--editorial-muted);font-weight:400;}
+.stories-aurora-page .reading-start-guide[open] > :not(summary) {margin:0;padding:0 1rem 1rem;}
+.stories-aurora-page .reading-start-guide > summary:focus-visible {outline:2px solid var(--editorial-focus);outline-offset:3px;border-radius:.9rem;}
+.other-select-page .aurora-panel {border-color:var(--editorial-line);border-radius:1.1rem;}
+@media(max-width:760px){.aurora-site-main > .ia-breadcrumbs{top:4.7rem;font-size:.78rem;gap:.3rem;}.portal-aurora .portal-hero-video{opacity:.42;}.miia-aurora-page .aurora-legacy-content.miia-floating-island{padding:5px;}}
+@media(max-width:600px){.aurora-site-navigation .aurora-nav-actions .aurora-world-enter {width:44px;padding:0;}.aurora-site-navigation .aurora-world-enter span{display:none;}.stories-aurora-page .reading-start-guide > summary small{display:none;}}

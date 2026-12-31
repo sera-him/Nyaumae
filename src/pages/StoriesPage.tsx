@@ -71,7 +71,7 @@ export default function StoriesPage() {
           )}
 
           <nav className="flex flex-wrap gap-3 mb-5" aria-label={_en ? "Miia’s independent space" : "咪呀独立空间"}><Link className="aurora-tab" to="/miia/world">{_en ? "Miia’s complete space" : "咪呀的完整空间"} ↗</Link></nav>
-          {!_en && <NewReaderGuide />}
+          {!_en && <details className="reading-start-guide"><summary><BookOpen size={16} aria-hidden="true"/> <span>新读者指南</span><small>第一次来？展开查看入门路线</small></summary><NewReaderGuide /></details>}
           <h2 className="sr-only">{L("故事目录")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {stories.map((story, i) => {
