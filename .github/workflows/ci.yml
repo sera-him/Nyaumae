@@ -16,6 +16,7 @@ jobs:
       - run: npm.cmd run test:conversation
       - run: npm.cmd run build
       - run: npm.cmd run check:budget
-      - run: npm.cmd run preview -- --port 4173 &
-      - run: Start-Sleep -Seconds 8; npm.cmd run test:site
+      - name: Run site smoke with owned preview
+        run: node scripts/ci-site-smoke.mjs
         shell: pwsh
+        timeout-minutes: 5
