@@ -1,6 +1,8 @@
 // Hand-written English — 2026-09-15 manual pass.
 // Keys preserve the exact authored zh-CN surface strings (escapes unescaped).
 export const MANUAL_EXTRA: Record<string, string> = {
+  "地点": "Places",
+  "地点 · 东海海风乐园": "Places · Donghai Sea Breeze Park",
   "，才算有效贡献。": " to count as valid.",
   "，橙方 ": ", orange ",
   "，高者获胜": " — higher wins",

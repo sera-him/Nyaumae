@@ -1,3 +1,4 @@
+import {w29,priorAsset,priorRevision} from './donghai-wave9-history.mjs';
 import {hydrateDistrict} from './donghai-target-fixture.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ test('main and native world use a byte-identical canonical bridge implementation
 const origin={x:-.85,z:11.02,yaw:.5,pitch:-.1,hour:17,weather:'mist',auto:false,atlasPhase:'title',atlasCandidateScenes:false};
 test('physical transfer sign has a free stand and preserves all 86 original port targets',()=>{
  const old=JSON.parse(readFileSync('public/local-scene/donghai/targets/port-82ccfb0ba880035d8455.json','utf8')).targets;
- assert.equal(old.length,86);assert.equal(port.targets.length,164);assert.deepEqual(port.targets.slice(0,142),JSON.parse(readFileSync("public/local-scene/donghai/targets/port-8df6a767cd0bea6876ad.json","utf8")).targets);assert.deepEqual(port.targets.slice(0,130),JSON.parse(readFileSync("public/local-scene/donghai/targets/port-7eeca2f9a2eaa8cbec8a.json","utf8")).targets);const first=JSON.parse(readFileSync('public/local-scene/donghai/targets/port-c204d9b51d21ae495956.json','utf8')).targets;assert.equal(first.length,106);assert.deepEqual(port.targets.slice(0,106),first);assert.deepEqual(port.targets.slice(0,86),old);assert(!port.targets.some(t=>t.id===QICHAO_TRANSFER_ID));
+ assert.equal(old.length,86);assert.equal(port.targets.length,w29.regions.port.newCount);assert.deepEqual(port.targets.slice(0,142),JSON.parse(readFileSync("public/local-scene/donghai/targets/port-8df6a767cd0bea6876ad.json","utf8")).targets);assert.deepEqual(port.targets.slice(0,130),JSON.parse(readFileSync("public/local-scene/donghai/targets/port-7eeca2f9a2eaa8cbec8a.json","utf8")).targets);const first=JSON.parse(readFileSync('public/local-scene/donghai/targets/port-c204d9b51d21ae495956.json','utf8')).targets;assert.equal(first.length,106);assert.deepEqual(port.targets.slice(0,106),first);assert.deepEqual(port.targets.slice(0,86),old);assert(!port.targets.some(t=>t.id===QICHAO_TRANSFER_ID));
  assert(!hitsBlock(...QICHAO_TRANSFER.stand,bodyRadius,port.blocks));
  assert(hitsBlock(QICHAO_TRANSFER.at[0],QICHAO_TRANSFER.at[2],bodyRadius,port.blocks));
 });

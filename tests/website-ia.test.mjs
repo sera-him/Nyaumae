@@ -17,6 +17,7 @@ test('six editorial hubs and one independent world route', () => {
   assert.equal(navigationGroupFor('/nctb').id,'lab');
   assert.equal(navigationGroupFor('/miia/math').id,'miia');
   assert.equal(navigationGroupFor('/open-world'),undefined);
+  assert.match(readFileSync('src/pages/WorldPage.tsx','utf8'), /<NavLink to="\/open-world" className="aurora-hero-signal min-h-11"/);
   assert.equal(resolveAlias('/other'),'/lab');
   assert.equal(resolveAlias('/world'),'/world/overview');
   assert.equal(resolveAlias('/playground/chess'),'/playground/games/compound-chess');
@@ -74,8 +75,14 @@ test('NCTB canonical article outranks source prose; generated records preserve r
     const first = fullTextSearch('NCTB', locale)[0].item;
     assert.equal(first.id, 'nctb-hero'); assert.equal(first.href, '/nctb');
     const source = index.filter(x=>x.id.startsWith('corpus_'));
-    assert.equal(source.length, corpus.length);
-    for (const doc of corpus) { const result = source.find(x=>x.id===doc.id); assert.ok(result); assert.equal(result.content,doc.content); assert.deepEqual(result.frequencySegments,doc.segments); }
+    const internalId = 'corpus_pages/ApiDocs.tsx';
+    const internalRoute = href => /^\/api(?:[/?#]|$)/.test(href);
+    const visibleCorpus = corpus.filter(doc => doc.id !== internalId);
+    assert.equal(corpus.length - visibleCorpus.length, 1);
+    assert.equal(source.length, visibleCorpus.length);
+    assert.ok(!index.some(item => internalRoute(item.href)));
+    assert.ok(!fullTextSearch(locale === 'en' ? 'API reference' : 'API参考', locale).some(({item}) => internalRoute(item.href)));
+    for (const doc of visibleCorpus) { const result = source.find(x=>x.id===doc.id); assert.ok(result); assert.equal(result.content,doc.content); assert.deepEqual(result.frequencySegments,doc.segments); }
     for (const id of ['corpus_nctb/indices.ts','corpus_pages/NctbPage.tsx','corpus_nctb/ReportCard.tsx']) assert.equal(index.find(x=>x.id===id).href,'/nctb');
     assert.equal(index.find(x=>x.id==='corpus_components/ui/button.tsx')?.href ?? '#','#');
     assert.ok(!source.some(x=>x.id.includes('giantCatch/practice')));

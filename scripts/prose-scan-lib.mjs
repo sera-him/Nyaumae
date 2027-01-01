@@ -31,6 +31,8 @@ export const SCAN_DIRS = [
 // fullSearchIndex imports and registers them directly (replacing the old
 // hand-written condensed shadow entries).
 export const EXTRA_SCAN_FILES = [
+  '../public/world/places/sea-breeze-park.zh.json',
+  '../public/world/places/sea-breeze-park.en.json',
   'data/characterLegacyImages.ts',
   'content/games.ts',
   'data/miiaMathNotes.en.ts',
@@ -89,6 +91,9 @@ export const EXTRA_SCAN_FILES = [
 
 // Optional links for files collected via either SCAN_DIRS or EXTRA_SCAN_FILES.
 export const EXTRA_HREF = {
+  'sections/WorldPlaces.tsx': '/world/places',
+  '../public/world/places/sea-breeze-park.zh.json': '/world/places#donghai-sea-breeze-park',
+  '../public/world/places/sea-breeze-park.en.json': '/world/places#donghai-sea-breeze-park',
   'conversation/syncBridge.ts': '/settings/ai',
   'conversation/syncSnapshots.ts': '/settings/ai',
   'conversation/storage.ts': '/settings/ai',
@@ -249,6 +254,17 @@ function chessCaptions(source, file) {
 
 export function readProse(file) {
   const source = readFileSync(file, 'utf8');
+  // Canonical public place archive. Never consume a free-form private document.
+  for (const locale of ['zh', 'en']) {
+    if (file !== join(SRC, `../public/world/places/sea-breeze-park.${locale}.json`)) continue;
+    const archive = JSON.parse(source);
+    if (archive.schema !== 1 || archive.id !== 'donghai-sea-breeze-park' || archive.sections.length !== 5
+        || archive.sections[2].rows.length !== 35 || archive.sections[3].rows.length !== 6) throw Error('Invalid public park archive');
+    const segments = [archive.notice, ...archive.sections.flatMap(section => [section.heading,
+      ...section.intro, ...section.rows.flat(), ...section.after])];
+    if (segments.some(s => typeof s !== 'string')) throw Error('Non-text park archive row');
+    return { zh: locale === 'zh' ? segments.map(clean) : [], en: locale === 'en' ? segments.map(clean) : [] };
+  }
   // The searchable library contains public headings only. Don't index sealed
   // papers, answer keys, reserve variants or post-submission explanations.
   if (file === join(SRC, 'game/femmeLibrary/questions.ts')) {

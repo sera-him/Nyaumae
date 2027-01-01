@@ -1,3 +1,4 @@
+import {w29,priorAsset,priorRevision} from './donghai-wave9-history.mjs';
 import {hydrateDistrict} from './donghai-target-fixture.mjs';
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -8,7 +9,7 @@ test('D twenty actual original ID surfaces, correct walk grid, both rocker circu
  const l=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);l.register(()=>({name:'NodeTestTexture',loadTexture:async()=>new THREE.Texture()}));
  const load=async f=>{const b=fs.readFileSync(base+f);const g=await l.parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');g.scene.animations=g.animations;return g.scene;};
  const root=await load(residence.file);for(const x of residence.extras){const n=await load(x.file);n.name='DistrictExtra:'+x.file;n.position.set(...x.at);n.rotation.y=x.yaw??0;root.add(n);}
- const metrics=prepareBlock(root);assert(metrics.triangles<320000);assert.equal(all.length,124);assert.deepEqual(all.slice(0,122),read(base+"targets/residence-bc8dfd469c41f68bfceb.json").targets);assert.deepEqual(all.slice(0,97),read(base+"targets/residence-c6602e5010117e322733.json").targets);assert.deepEqual(all.slice(0,73),read(base+"targets/residence-f6b259c8f2340b2fb307.json").targets);const v13=read(base+'targets/residence-6b134fd88c580b299851.json').targets;assert.equal(v13.length,42);for(const t of v13)assert.deepEqual(all.find(x=>x.id===t.id),t);
+ const metrics=prepareBlock(root);assert(metrics.triangles<320000);assert.equal(all.length,w29.regions.residence.newCount);assert.deepEqual(all.slice(0,122),read(base+"targets/residence-bc8dfd469c41f68bfceb.json").targets);assert.deepEqual(all.slice(0,97),read(base+"targets/residence-c6602e5010117e322733.json").targets);assert.deepEqual(all.slice(0,73),read(base+"targets/residence-f6b259c8f2340b2fb307.json").targets);const v13=read(base+'targets/residence-6b134fd88c580b299851.json').targets;assert.equal(v13.length,42);for(const t of v13)assert.deepEqual(all.find(x=>x.id===t.id),t);
  const ctrl=residence.mount(root,all),f={dt:1/60,time:0,hour:14,night:0,rain:0,wind:.4,x:0,z:10.8,focus:null,seated:null,inspecting:false,low:true,muted:true};
  const tick=(n=60)=>{for(let i=0;i<n;i++){f.time+=f.dt;ctrl.update(f);}root.updateMatrixWorld(true);};tick(5);
  const blocked=(x,z)=>hitsBlock(x,z,bodyRadius,residence.blocks)||!!ctrl.blocked?.(x,z,bodyRadius),seen=new Set(),q=[[Math.round(residence.spawn[0]*8),Math.round(residence.spawn[1]*8)]],key=(x,z)=>x*1000+z;

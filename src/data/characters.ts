@@ -29,7 +29,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'high-school-student', name: '陈予安', alias: 'high school student', birthYear: 2009, age: 17, fsiq: 125, fsiii: calculateFsiii(125),
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '来自现实世界的高中生',
-    bio: '来自现实世界的高中生，只是出现在《大人国的小女孩》的故事中，并不来自大人国。谨慎、安静，遇到异常事件时仍会尽力帮助别人。',
+    bio: '来自普通世界东海市的高中生，安静而谨慎，遇到陌生事物会先观察、理解，再决定下一步。习惯随身携带笔记本与圆珠笔，用数字、清单和估算把实际问题理清楚，擅长核对开支、物品和时间。表达关心的方式比较安静，愿意认真帮忙，也在意他人的处境与边界。',
     profile: [
       { label: '现实年龄', value: '17 岁' },
       { label: '身份', value: '高中生' },
@@ -80,7 +80,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'changfeng', name: '长风', alias: 'changfeng', birthYear: 1991, giantBirthYear: 134, age: 35, fsiq: 110, fsiii: calculateFsiii(110),
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '爸比 · 巨人国居民',
-    bio: '小满和小谷的父亲，初夏的丈夫。体型高挑修长，按照统一尺度换算后属于偏瘦但健康的成年男性。',
+    bio: '初夏的丈夫，小满、小谷和小禾的父亲，身形高挑修长，按统一尺度换算后属于偏瘦但健康的成年男性。平时更倾向以行动承担家庭责任，话不多；遇到牵涉孩子安危的问题，会认真查证并亲自负责落实能做的事。沉静的外表并不意味着不关心家人。',
     profile: [
       { label: '巨人国身高', value: '21 m' },
       { label: '巨人国体重', value: '108.9 t' },
@@ -94,7 +94,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'chuxia', name: '初夏', alias: 'chuxia', birthYear: 1993, giantBirthYear: 136, age: 33, fsiq: 110, fsiii: calculateFsiii(110),
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '妈妈 · 巨人国居民',
-    bio: '小满和小谷的母亲，长风的妻子。体型纤细；在小满关于家乡的记忆里，她总会准备草莓吐司、热牛奶和切好的苹果。',
+    bio: '长风的妻子，小满、小谷和小禾的母亲，体型纤细。重视孩子们的日常照料，会准备草莓吐司、热牛奶和切好的苹果等食物，安排熟悉的生活作息，对孩子各自的习惯和需要很了解。遇到重要问题，她往往能将担忧转化为明确、细致的安排，说话简洁而有条理。',
     profile: [
       { label: '巨人国身高', value: '20 m' },
       { label: '巨人国体重', value: '86.4 t' },
@@ -108,7 +108,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'xiaoman', name: '小满', alias: 'xiaoman', birthYear: 2017, giantBirthYear: 160, age: 9,
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '第 9 代 · 巨人国女孩',
-    bio: '从巨人国意外来到东海市的女孩。黑色长发、琥珀色眼睛，身穿浅蓝色连衣裙；敏感、善良，也会努力避免伤害脚下这个过于小巧的世界。喵呜初见时从低处仰视，将她目测为“十八九米”。',
+    bio: '大人国的女孩，黑色长发、琥珀色眼睛，常穿浅蓝色连衣裙。敏感而温柔，重视友谊和约定，很在意自己会不会给别人造成困扰。喜欢草莓吐司、热牛奶、苹果、奶黄包、猫玩偶、雨天和与伙伴一起玩游戏。面对体型不同的小伙伴，会放慢动作、放低声音，尽量先询问对方的意愿。容易因觉得自己做得不够好而内疚，也渴望自然、平等的陪伴。',
     profile: [
       { label: '巨人国真实身高', value: '17 m' },
       { label: '巨人国体重', value: '58.8 t' },
@@ -123,7 +123,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'xiaohe', name: '小禾', alias: 'xiaohe', birthYear: 2020, giantBirthYear: 163, age: 6,
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '小谷的双胞胎妹妹 · 巨人国女孩',
-    bio: '小谷的双胞胎妹妹。有神经发育障碍，需要像喵呜一样按时服药；伴随全面发育迟缓。',
+    bio: '小谷的双胞胎妹妹，有神经发育障碍及全面发育迟缓，需要按时服药和多项日常生活支持。她习惯规律的生活，熟悉的照料动作与节奏对她很重要。会走动，常前后摇晃、搓手，也会发出高低不同的单音。她对温度、气味和触感有自己的感知方式，比较怕冷。面对熟悉的陪伴，有时会转向对方或短暂注视；理解她需要时间、耐心与观察。',
     profile: [
       { label: '巨人国身高', value: '13 m' },
       { label: '巨人国体重', value: '28.5 t' },
@@ -137,7 +137,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'xiaogu', name: '小谷', alias: 'xiaogu', birthYear: 2020, giantBirthYear: 163, age: 6,
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '小满的妹妹 · 巨人国女孩',
-    bio: '小满明显更年幼的妹妹。正在换牙，会躲在窗帘后用舌头顶那颗摇晃的牙；小满谈起她时，总会自然地放松下来。',
+    bio: '小满的妹妹、小禾的双胞胎姐姐，正处于换牙期。好奇直率，爱问为什么、有多少、数字怎样得出。喜欢数鸽子、观察天气和动物，用笔记本记录日期、数量、价格及发现的规律；遇到解释不了的事，会认真记下不知道。重视等价交换与自己的劳动所得，也尊重别人尚未准备好回答的问题。尽管有时会因疼痛或陌生事物害怕，仍愿意寻找答案。',
     profile: [
       { label: '巨人国身高', value: '14 m' },
       { label: '巨人国体重', value: '34.6 t' },
@@ -151,7 +151,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'miaowu', name: '喵呜', alias: 'miaowu', birthYear: 2018, giantBirthYear: 161, age: 8, approximateAge: true, fsiq: 112, fsiii: calculateFsiii(112),
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '小满在普通世界遇见的第一个朋友',
-    bio: '东海市二年级小学生，身高不到 1.3 米，有神经发育障碍，需要按时服药。说话直接、观察细致，不轻易以“正常”或“异常”评判别人；ta 接纳小满，也成为小满适应普通世界时最重要的朋友。',
+    bio: '东海市二年级小学生，身高不到1.3米，有神经发育障碍，需要按时服药。习惯按熟悉的顺序生活，重视时间、物品的位置和明确的规则。说话简短直接，善于观察声音间隔、数字、身体反应与环境变化，愿意用记录、计数和反复验证理解问题。喜欢熟悉的绘本和安静的陪伴，不轻易以正常或异常评判他人，倾向用具体行动表达关心。',
     profile: [
       { label: '现实世界身高', value: '< 1.3 m' },
       { label: '年级', value: '小学二年级' },
@@ -163,7 +163,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'xiulan', name: '秀兰奶奶', alias: 'xiulan', birthYear: 1969, giantBirthYear: 112, age: 57, fsiq: 108, fsiii: calculateFsiii(108),
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '周济的母亲 · 黄豆的主人',
-    bio: '住在东海市幸福小区的老人，务实、泼辣又热心。她给小满找来窗帘、床单和夏凉被，又架起大锅做饭；面对儿子周济的破产与自责，她用一盘蛋炒饭和朴素的话把他重新拉回生活。',
+    bio: '东海市幸福小区的老人，是周济的母亲，养着一只名叫黄豆的狗。做事利落、说话直爽，熟悉买菜、做饭以及邻里互助，也很会把有限的食材和工具安排妥当。她关心家人，也愿意帮助别人；比起多讲安慰话，更习惯先解决吃饭、休息和手边能够做好的事。',
     profile: [
       { label: '现实世界身份', value: '东海市居民' },
       { label: '家庭关系', value: '周济的母亲' },
@@ -175,7 +175,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'zhouji', name: '周济', alias: 'zhouji', birthYear: 1994, giantBirthYear: 137, age: 32, fsiq: 128, fsiii: calculateFsiii(128),
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '绿芯半导体驱动工程师',
-    bio: '在绿芯半导体担任了六年显卡底层驱动工程师，参与支撑 AI 对齐基础设施。公司事故令他的积蓄与期权几乎归零，也使他陷入强烈自责；母亲秀兰和小满的经历让他重新尝试面对问题。',
+    bio: '曾在绿芯半导体担任六年显卡底层驱动工程师，参与支撑AI对齐基础设施。熟悉芯片、计算机系统与故障排查，也擅长拆修电子设备、调试机械和利用现有材料制作实用工具，愿意先测试、再按实际情况调整。平时话不多，做事认真，责任感强，有时对自己要求过严，也愿意学习必要的新本领。',
     profile: [
       { label: '现实世界职业', value: '半导体驱动工程师' },
       { label: '从业时间', value: '6 年' },
@@ -187,7 +187,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'delivery-rider', name: '外卖员', alias: 'delivery rider', birthYear: 1996, giantBirthYear: 139, age: 30, fsiq: 108, fsiii: calculateFsiii(108),
     group: 'giant', groupLabel: '《大人国的小女孩》', title: '热心的东海外卖骑手',
-    bio: '最初在路口目睹小满出现，随后主动拿出防水布和野餐垫，并多次骑车跑腿采购食材。他以前做过后厨，熟悉灶具、采购和处理食材，是临时互助小队里行动力很强的一员。正文没有公布他的姓名。',
+    bio: '骑电动车送外卖，熟悉本地街道、批发市场和采购渠道。曾在餐饮后厨工作，懂得处理食材、使用灶具、采购和协调运输。说话直白，反应快，遇事常想着立即找工具、跑一趟或想办法，也会用轻松的话缓解紧张。与人分工合作时很讲实际效率。姓名与确切年龄未公开。',
     profile: [
       { label: '现实世界职业', value: '外卖骑手；曾做后厨' },
       { label: '姓名', value: '正文未公布' },
@@ -211,19 +211,19 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'miia', name: '咪呀', pinyin: 'mī yā', alias: 'miia', birthYear: 2017, age: 9,
     group: 'mia', groupLabel: 'M/I/A 家族', title: '冯·诺伊曼班候选人',
-    bio: '与 Mia 常被合称为"小小咪"。挑战 Codeforces 上高难度的算法题。于 2019 年创造角色 mia³。期待加入哲华学校科照真学院冯·诺伊曼班，研究 QuaAGI。',
+    bio: '与Mia常被合称为“小小咪”。对算法、计算机与人工智能有持续兴趣，小学阶段已参加信息学集训并挑战Codeforces高难度赛题，熟悉动态规划、图论、贪心、数论和复杂度优化等方法，解题会检查数据范围、边界与程序结果，也能借助本地语言模型调试。喜欢神话立体画册、冰西瓜和与Mia一起玩，希望按自己的节奏成长，常用实际行动关心朋友。于2019年创造mia³，期待加入哲华学校科照真学院冯·诺伊曼班研究QuaAGI。',
     extra: ['FSIII 排名并列第 3（226）'], fsiii: 226, color: 'from-violet-400 to-purple-400',
   },
   {
     id: 'mia', name: 'Mia', alias: 'mia', birthYear: 2017, age: 9,
     group: 'mia', groupLabel: 'M/I/A 家族',
-    bio: '与咪呀常被合称为"小小咪"。喜欢绘画和音乐，经常弹奏钢琴。',
+    bio: '与咪呀常被合称为“小小咪”。富有童趣，喜欢色彩、绘画、音乐和形象故事，常弹奏钢琴，也喜欢与咪呀一起阅读神话立体画册。愿意在玩耍中发挥想象力，把活动变成有音乐、颜色与童话感的世界；对熟悉的小伙伴比较主动亲近。',
     fsiii: 109, color: 'from-fuchsia-400 to-pink-400',
   },
   {
     id: 'mxy', name: '墨璇玥.iv', alias: 'mxy.iv', birthYear: 2016, birthday: '8.20', age: 10,
     group: 'zhihua', groupLabel: '哲华学校',
-    bio: '长发缀满银白珠饰，常着青碧云纹襦裙，手持白梅团扇。',
+    bio: '长发缀满银白珠饰，常着青碧云纹襦裙，手持白梅团扇。观察认真，擅长解答算术、鸡兔同笼、盈亏和逻辑推理等题目；安排物品时会提前计算数量、大小和预算。愿意与朋友保持联系，在自己的学习与伙伴的需要之间主动安排时间，把问候与具体行动结合起来。熊猫头像是日常交流中可辨认的小细节。',
     extra: ['2026.2.20 时：1.47m，32kg', '与咪呀 p₂r=1.498，与 Mia p₂r=0.970，与米娅 p₂r=0.970', '住在银润豪景，餐费30元，牛奶水果15元，零花钱30元', 'ID：330206201608201648（NC下1641）'],
     fsiii: 136, color: 'from-cyan-400 to-teal-400',
   },
@@ -248,7 +248,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'amiya', name: '米娅', alias: 'amiya', birthYear: 2014, age: 12,
     group: 'mia', groupLabel: 'M/I/A 家族',
-    bio: '活力四射，充满想象力，爱好绘画。对米雅充满崇拜和向往，渴望快些长大，是集体活动的积极发起者。',
+    bio: '活泼而富有创造力，喜欢绘画、拼装复杂的立体模型，也爱把科技构想与童话般的想象结合起来。常主动邀请伙伴参与集体活动，提出游戏和设计点子。很敬佩米雅，对她的学习与研究感兴趣，渴望长大，学习更多物理与编程知识。',
     fsiii: 109, color: 'from-pink-400 to-rose-400',
   },
   {
@@ -284,7 +284,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'miacubic', name: 'mia³', alias: 'mia.cubic', birthYear: 2005, age: 14,
     group: 'mia', groupLabel: 'M/I/A 家族', title: '永恒 14 岁学生',
-    bio: '咪呀在 2019 年创造的"自设"。永恒 14 岁学生，研究人工智能模型的可解释性与底层逻辑架构。',
+    bio: '咪呀于2019年创造的自设，形象与设定年龄始终停留在十四岁，是一个独立的存在。喜欢阅读与观察，常安静思考空间、映射、AI模型的可解释性、底层逻辑架构和决策机制。表达简洁，倾向先分析再表态；对咪呀和其他伙伴保持温和而略有距离的关心。生活节奏与通常意义上的成长并不相同。',
     extra: ['设定校正：年龄为 14 岁（此前误写为 21 岁）；2005 年是 2019 年被创造时的设定出生年，之后年龄冻结'],
     fsiii: 158, color: 'from-violet-400 to-indigo-400',
   },
@@ -297,7 +297,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'miya', name: '米雅', alias: 'miya', birthYear: 2004, age: 22,
     group: 'delan', groupLabel: '德澜思拓', title: '德澜思拓公司领导者',
-    bio: '德澜思拓公司的年轻领导者，沉稳干练。',
+    bio: '德澜思拓的年轻领导者，沉稳干练，同时重视学业和科研，熟悉海洋地质、工程数据与经营决策。习惯先读资料、算清成本和长期后果，再决定是否值得投入；尤其关注公共资源的可持续利用，认为克制和承担代价与开拓同样重要。与家人和年轻伙伴相处时耐心而温和，乐于解释科学问题，鼓励独立思考。',
     profile: [{ label: '身份', value: '学生 · 德澜思拓继承人' }],
     fsiii: 109, color: 'from-rose-400 to-pink-400',
   },
@@ -329,7 +329,7 @@ const charactersInSourceOrder: Character[] = [
   {
     id: 'zhaozhao', name: '赵召', alias: 'zhaozhao', birthYear: 1981, age: 45,
     group: 'zhihua', groupLabel: '哲华学校', title: '科照真学院院长',
-    bio: '哲华学校科照真学院院长，一位气质儒雅、目光深邃的学者。科学前沿的探索者。年薪 40 万元。',
+    bio: '哲华学校科照真学院院长，气质儒雅的学者与科学前沿探索者，年薪40万元。重视科研与实际社会责任的联系，与同行合作时强调共同原则及彼此支持。面对年轻研究者的压力，倾向提供具体协作与长期支持，不让他们独自承担所有难题。',
     extra: ['赵召院士证明了核心结论"任意复杂度 ω(n) 的 QuaAGI 训练算法均存在，即边际效益可下降得任意缓慢。"'],
     fsiii: 123, color: 'from-violet-400 to-purple-400',
   },

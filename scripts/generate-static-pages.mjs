@@ -44,6 +44,11 @@ function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, (ch) => ESCAPES[ch]);
 }
 
+function characterArchiveName(character) {
+  return character.id === 'zero' ? `${character.name}（主档案）`
+    : character.id === 'extra-zero' ? `${character.name}（补充档案）` : character.name;
+}
+
 function escJson(value) {
   return JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 }
@@ -310,6 +315,7 @@ function buildInventory(data) {
     '/stories': 'stories-index',
     '/characters': 'characters-index',
     '/world/overview': 'world-overview',
+    '/world/places': 'world-places',
     '/world/settings': 'world-settings',
     '/world/qet': 'world-qet',
     '/world/timeline': 'world-timeline',
@@ -352,11 +358,13 @@ function buildContent(page, data) {
     aiEnergyNote, fairnessRulesNote, medicationAccessNote, meltdownFieldNote,
     muGuangPlan, miyaCircle, xinyuanLog, primeFocus, nationsZh, chinaPolicyZh,
     poems, extraPoems, miiaStoryFragments, aboutFacts, aboutBoundaries, aboutSummary, aboutFaqs,
-    characterGuardData, characters, extraCharacters, gameHintTexts,
+    characterGuardData, characters, zeroChar, extraCharacters, gameHintTexts,
   } = data;
 
-  const allCharacters = [...characters, ...extraCharacters];
+  const allCharacters = [...characters, zeroChar, ...extraCharacters.filter(character => character.id !== 'zero')];
   const characterById = new Map(allCharacters.map((character) => [character.id, character]));
+  const supplementaryZero = extraCharacters.find(character => character.id === 'zero');
+  if (supplementaryZero) characterById.set('extra-zero', supplementaryZero);
   const storyById = new Map(stories.map((story) => [story.id, story]));
   const guardById = new Map(characterGuardData.map((character) => [character.id, character]));
   const storiesFeaturing = (characterId) =>
@@ -450,7 +458,7 @@ function buildContent(page, data) {
         body: Array.from(groups.entries())
           .map(([label, items]) => `<section><h2>${esc(label)}</h2>${cardList(items.map(({ guard, full }) => ({
             href: `/characters/${guard.id}`,
-            title: guard.name,
+            title: characterArchiveName(guard),
             meta: full?.title ?? guard.title ?? guard.category,
             description: chapterExcerpt(guard.bio, 80),
           })))}</section>`)
@@ -481,8 +489,8 @@ function buildContent(page, data) {
       ].filter(Boolean);
       return {
         kicker: 'CHARACTER DOSSIER',
-        h1: `${guard.name}｜角色档案`,
-        lead: `${guard.name}${guard.title ? `，${guard.title}` : ''}${guard.category ? `（${guard.category}）` : ''}。${guard.bio}`,
+        h1: `${characterArchiveName(guard)}｜角色档案`,
+        lead: `${characterArchiveName(guard)}${guard.title ? `，${guard.title}` : ''}${guard.category ? `（${guard.category}）` : ''}。${guard.bio}`,
         body: [
           `<section><h2>档案</h2>${docket.length ? `<p class="seo-meta">${esc(docket.join(' · '))}</p>` : ''}<p>${esc(guard.bio)}</p>${profileRows.length ? simpleTable(['项目', '内容'], profileRows) : ''}<p class="seo-meta">本页是 Neural Connection 的虚构角色档案；人物关系与出场记录以故事正文为准。</p></section>`,
           editorial ? `<section><h2>人物导读</h2><p>${esc(editorial.introduction)}</p>${editorial.motivations.length ? `<h3>目标与动机</h3><ul>${editorial.motivations.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}${editorial.tensions.length ? `<h3>内在矛盾</h3><ul>${editorial.tensions.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}</section>` : '',
@@ -491,6 +499,7 @@ function buildContent(page, data) {
         ].join('\n'),
         links: [
           { href: '/characters', title: '全部角色', description: '返回角色档案目录。' },
+          ...(guard.id === 'zero' ? [{ href: '/characters/extra-zero', title: '打开补充档案' }] : guard.id === 'extra-zero' ? [{ href: '/characters/zero', title: '打开主档案' }] : []),
           ...(editorial?.reading ?? []),
         ],
       };
@@ -543,11 +552,18 @@ function buildContent(page, data) {
           `<section><h2>核心概念</h2><dl class="seo-defs">${worldConcepts.map((concept) => `<dt>${esc(concept.name)}</dt><dd>${esc(concept.definition)}</dd>`).join('')}</dl></section>`,
         ].join('\n'),
         links: [
+          { href: '/world/places', title: '地点', description: '东海市与海风乐园地点档案。' },
           { href: '/world/settings', title: '世界设定', description: '规则、制度与平行设想。' },
           { href: '/world/timeline', title: '编年史', description: '把故事与设定放到时间轴上。' },
           { href: '/world/organizations', title: '组织机构', description: '哲华学校、德澜思拓与因派。' },
         ],
       };
+
+    case 'world-places': {
+      const park = JSON.parse(readFileSync(resolve(scriptDir, '..', 'public', 'world', 'places', 'sea-breeze-park.zh.json'), 'utf8'));
+      const body = `<section id="donghai-city"><h2>${esc(park.city)}</h2><article id="donghai-sea-breeze-park"><h2>${esc(park.title)}</h2>${park.sections.map(s => `<section><h3>${esc(s.heading)}</h3>${s.intro.map(p => `<p>${esc(p)}</p>`).join('')}${s.rows.length ? simpleTable(s.headings, s.rows) : ''}${s.after.map(p => `<p>${esc(p)}</p>`).join('')}</section>`).join('')}</article></section>`;
+      return { kicker: 'WORLD / PLACES', h1: '地点 · 东海海风乐园', lead: park.notice, body, links: [{ href: '/world/overview', title: '世界概览', description: '回到世界档案。' }] };
+    }
 
     case 'world-settings':
       return {
@@ -875,7 +891,7 @@ function structuredData(page, meta, siteUrl, buildDate, data) {
       description: meta.description,
       hasPart: page.kind === 'stories-index'
         ? data.stories.map((story) => ({ '@type': 'Book', name: story.title, url: siteJoin(siteUrl, `/stories/${story.id}`) }))
-        : data.characterGuardData.map((character) => ({ '@type': 'Person', name: character.name, url: siteJoin(siteUrl, `/characters/${character.id}`) })),
+        : data.characterGuardData.map((character) => ({ '@type': 'Person', name: characterArchiveName(character), url: siteJoin(siteUrl, `/characters/${character.id}`) })),
     });
   } else if (page.kind === 'about') {
     graph.push({
@@ -1077,8 +1093,9 @@ function buildBreadcrumbs(page) {
     case 'characters-index':
       return [home, { label: '角色档案' }];
     case 'character':
-      return [home, { label: '角色档案', href: '/characters' }, { label: page.character.name }];
+      return [home, { label: '角色档案', href: '/characters' }, { label: characterArchiveName(page.character) }];
     case 'world-overview':
+    case 'world-places':
     case 'world-settings':
     case 'world-qet':
     case 'world-timeline':
@@ -1107,7 +1124,7 @@ function buildBreadcrumbs(page) {
 
 function labelForKind(kind) {
   const labels = {
-    'world-overview': '世界概览', 'world-settings': '世界设定', 'world-qet': 'QET 选拔',
+    'world-overview': '世界概览', 'world-places': '地点', 'world-settings': '世界设定', 'world-qet': 'QET 选拔',
     'world-timeline': '编年史', 'world-organizations': '组织机构', 'world-dictionary': '词典与诗歌',
     'world-prime-focus': '未来线', 'world-pacific': '西太平洋诸岛国',
     'miia-world': '咪呀的世界', 'miia-math': '咪呀的数学笔记', 'miia-poems': '诗歌碎片',

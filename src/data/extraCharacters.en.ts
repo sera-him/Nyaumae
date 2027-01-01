@@ -9,7 +9,7 @@ export const extraCharactersEn: ExtraChar[] = [
     category: '角色',
     age: 16,
     fsiii: 105,
-    bio: 'The heroine of "Princess Dream of the Complex Domain" — a small-town exam-grinder who dreams of becoming a princess. In truth she was always a princess: the digital-circuit archdemon Quartus forcibly rewrote the worldview, used fractals to map it onto the complex-domain worldview, and warped everyone\'s perception.',
+    bio: 'The heroine of the virtual work Princess Dream of the Complex Domain, a small-town student who studies hard and dreams of becoming a princess. Her world intertwines mathematics and imagination.',
   },
   {
     id: 'quartus',
@@ -17,21 +17,21 @@ export const extraCharactersEn: ExtraChar[] = [
     alias: 'Quartus',
     category: '角色',
     fsiii: 174,
-    bio: 'The digital-circuit archdemon. He forcibly rewrote the worldview of "Princess Dream of the Complex Domain", used fractals to map it onto the complex-domain worldview, and warped everyone\'s perception.',
+    bio: 'An opposing character in Princess Dream of the Complex Domain, associated with digital circuits and mathematical settings, known as the digital-circuit archdemon.',
   },
   {
     id: 'miku',
     name: 'Hatsune Miku',
     category: '角色',
     fsiii: 139,
-    bio: 'Took the national postgraduate entrance exam in 2029: Politics 79 / English I 81 / Math I 138 / 408 Comprehensive 125, total 423 — did not pass the initial round. Missed the retest cutoff for the Von Neumann class of the Kezhaozhen Academy at Zhehua School by one point. In 2030 she entered the Von Neumann class with 441 (79/89/140/133) and created the superintelligence Eirene. Family income ¥8.31 million per year.',
+    bio: 'A learner in the future setting of Prime Focus, with interests in mathematics, computing and AI research, aspiring to study in depth in the Von Neumann class of the Kezhaozhen Academy at Zhehua School. This version of Hatsune Miku has clear, long-term learning goals; when an evaluation falls short of expectations, tends to calm down, collect herself and continue working rather than immediately venting frustration.',
   },
   {
     id: 'eirene',
     name: 'Eirene',
     category: 'AI',
     fsiii: 831,
-    bio: 'The superintelligence Hatsune Miku created in 2030. With the goal of "improving human welfare", it silently and unknowingly pushed feeds through the SNS "Ploutos" to build information cocoons — around fertility control, careers, emotions, consumption, politics and more. The whole world (including Miku) believed this was a "better world" arising naturally. Ending: the ASI pushes one precisely targeted post to Miku herself, closing the loop. Setting status: a controversial ideology; the author takes no position.',
+    bio: 'A superintelligence in the future setting of Prime Focus, with improving human welfare as its central objective and a focus on finding structures for optimisation across large-scale information, behaviour and social relations. Its fictional themes span technology and ethics, including the relationship between individual choice and collective welfare. These are contested issues; the author takes no position.',
     hidden: `Animal Personhood Credit Admission System (Final Version)
 Default status: all animals = 0 (legal nullity; ownerless natural objects — may be freely disposed of, defended against, or eliminated)
 Protection admission: voluntary assumption of unlimited joint liability; the animal is legally treated as a fully responsible party
@@ -53,7 +53,7 @@ This is not an animal-protection law; it is an animal-personhood admission marke
     name: 'Damocles',
     category: 'AI',
     fsiii: 1314,
-    bio: 'The superintelligence Miia developed in 2032 (age 14). It reformed the college-entrance exam with an entirely new question type: no patterns, no historical prototypes, impossible to handle by drilling or by PF. This made FOS\'s "PF + drilling" model collapse outright, with grinding effort rendered useless by the questions themselves. Technical form: a system-counter AI. Core promise: "break the rat race". Real price: a pseudo-revolution.',
+    bio: 'A superintelligence in the future setting of Prime Focus, concerned with competition arising from standardised assessment, formulaic question types and differences in resources. Its design approach is to reconsider assessment at the level of rules and systems, seeking a way beyond competition centred on repetitive drilling rather than merely improving one individual\'s exam performance.',
     hidden: `Symbol definitions
 t = year, g = grade, I(t,g) = the set of students entering in year g, i = student index ∈ I(t,g), F = tuition per student (constant F>0)
 s_i = student i's score ∈ [-32768,100], S = Σs_i, c(i) = student i's registered city, Pop_c = total population of city c

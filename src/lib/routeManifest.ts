@@ -41,6 +41,7 @@ const canonicalRoutes: Record<string, RouteInfo> = {
   '/': { canonical: '/', domain: 'root', kind: 'page', label: '首页' },
   '/open-world': { canonical: '/open-world', domain: 'other', kind: 'page', label: '开放世界' },
   '/world/overview': { canonical: '/world/overview', domain: 'world', kind: 'section', label: '世界概览' },
+  '/world/places': { canonical: '/world/places', domain: 'world', kind: 'section', label: '地点' },
   '/world/qet': { canonical: '/world/qet', domain: 'world', kind: 'section', label: 'QET选拔' },
   '/world/timeline': { canonical: '/world/timeline', domain: 'world', kind: 'section', label: '编年史' },
   '/world/organizations': { canonical: '/world/organizations', domain: 'world', kind: 'section', label: '组织机构' },
@@ -122,7 +123,7 @@ export const ROUTE_DIRECTORY_GROUPS: RouteDirectoryGroup[] = [
     items: directoryItems(['/miia/world', '/miia/math', '/miia/poems']) },
   { id: 'world', root: '/world', landing: '/world/overview', label: '世界', labelEn: 'World', caption: 'WORLD',
     description: '人物、地点、历史、组织和设定', descriptionEn: 'Characters, places, history, organizations and lore',
-    items: directoryItems(['/world/overview', '/characters', '/world/pacific-islands', '/world/timeline', '/world/organizations', '/world/settings', '/world/dictionary', '/world/prime-focus', '/world/qet']) },
+    items: directoryItems(['/world/overview', '/world/places', '/characters', '/world/pacific-islands', '/world/timeline', '/world/organizations', '/world/settings', '/world/dictionary', '/world/prime-focus', '/world/qet']) },
   { id: 'stories', root: '/stories', label: '阅读', labelEn: 'Read', caption: 'READING',
     description: '全部作品索引、短篇跨链和继续阅读', descriptionEn: 'All works, links to the short-work archive and reading progress',
     items: directoryItems(['/stories']) },
@@ -254,7 +255,7 @@ const playgroundItems: Record<string, PlaygroundItem> = {
   'femme-library': { category: 'games', label: '卷王女神的图书馆' },
 };
 
-const worldSections = new Set(['overview', 'qet', 'timeline', 'organizations', 'settings', 'dictionary', 'pacific-islands', 'prime-focus']);
+const worldSections = new Set(['overview', 'places', 'qet', 'timeline', 'organizations', 'settings', 'dictionary', 'pacific-islands', 'prime-focus']);
 const miiaSections = new Set(['world', 'math', 'poems']);
 const mathSections = new Set(['fsiii', 'fla', 'height-weight']);
 const characterFilters = new Set(['all', 'mia-family', 'zhehua', 'yin', 'delansi', 'grownup-country', 'other']);

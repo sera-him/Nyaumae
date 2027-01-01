@@ -11,10 +11,24 @@ export {
   exportAliasMap,
   exportProviderIds,
 } from '../src/lib/routeManifest';
-export { getPageMetadata } from '../src/components/RouteMetadata';
-export { characterGuardData, storyGuardData } from '../src/lib/generated/routeGuardData.generated';
+import { getPageMetadata as getCanonicalMetadata, characterGuardData as canonicalGuards } from './seo-route-source';
+import { zeroChar } from '../src/data/characters';
+// Static route keys are unique even when the canonical data has two zero IDs.
+// This does not change either source ID, client route guard, or native panel.
+const primaryZero = { id: zeroChar.id, name: zeroChar.name, bio: zeroChar.bio, ...(zeroChar.title ? { title: zeroChar.title } : {}) };
+export const characterGuardData = canonicalGuards.flatMap(entry => entry.id === 'zero'
+  ? [primaryZero, { ...entry, id: 'extra-zero' }]
+  : [entry]);
+if (characterGuardData.length !== canonicalGuards.length + 1 || new Set(characterGuardData.map(row => row.id)).size !== characterGuardData.length) throw Error('Static role archive identity mismatch');
+export function getPageMetadata(pathname: string, search = '') {
+  const meta = getCanonicalMetadata(pathname, search);
+  return meta.canonicalPath === '/characters'
+    ? { ...meta, description: meta.description.replace(`${canonicalGuards.length}份`, `${characterGuardData.length}份`) }
+    : meta;
+}
+export { storyGuardData } from '../src/lib/generated/routeGuardData.generated';
 
-export { characters } from '../src/data/characters';
+export { characters, zeroChar } from '../src/data/characters';
 export { extraCharacters } from '../src/data/extraCharacters';
 export { stories } from '../src/data/stories';
 export { storyText } from '../src/data/storyText';

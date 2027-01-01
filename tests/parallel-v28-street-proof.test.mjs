@@ -1,3 +1,4 @@
+import {w29,priorAsset,priorRevision} from './donghai-wave9-history.mjs';
 import {test} from 'node:test';import assert from'node:assert/strict';import fs from'node:fs';import{createHash}from'node:crypto';
 import street from '../src/game/openWorld/localScene/donghai/street.ts';
 import {streetBlocks,streetReturn,streetSpawn}from'../src/game/openWorld/localScene/donghai/streetController.ts';
@@ -8,8 +9,8 @@ test('W28 only approved original 26 sources; prior 804 exact names and 28 street
  const names=read(p+'names.json'),old=read(p+street.fallback.targetFile),data=read(p+street.targetFile),source=read('public/local-scene/details/world__world-city-donghai-street.json'),selection=read(w+'source-selection.json');
  assert.equal(sha(raw('public/local-scene/details/world__world-city-donghai-street.json')),proof.sourceSHA);
  assert.equal(sha(raw(w+'source-selection.json')),proof.manifest.sourceSelection.sha256);
- assert.equal(Object.keys(names).length,824);for(const[id,name]of Object.entries(proof.previousNames))assert.equal(names[id],name);
- assert.deepEqual(Object.keys(names).filter(id=>!proof.previousNames[id]).sort(),proof.newIds.slice().sort());
+ assert.equal(Object.keys(names).length,w29.nativeIfPassed);for(const[id,name]of Object.entries(proof.previousNames))assert.equal(names[id],name);
+ assert.deepEqual(Object.keys(names).filter(id=>!proof.previousNames[id]).sort(),[...proof.newIds,...w29.newIds].sort());
  assert.equal(selection.rows.length,26);for(const r of selection.rows){assert.deepEqual(source.entries.find(x=>x.id===r.sourceEntry.id),r.sourceEntry);assert.equal(r.statusV26,'preview-record-only')}
  assert.deepEqual(data.targets.slice(0,28),old.targets);assert.deepEqual(data.targets,read(w+'combined-targets-v1-exact.json').targets);assert.deepEqual(data.targets.slice(28).map(t=>t.id),proof.newIds);
  assert(data.targets.slice(28).every(t=>!t.action&&!t.behavior&&!t.seat));
@@ -30,6 +31,6 @@ test('W28 exact lossless GLB append, old BIN and old arrays, one cache model ide
  const prims=b.j.meshes.flatMap(m=>m.primitives),tri=prims.reduce((n,x)=>n+b.j.accessors[x.indices??x.attributes.POSITION].count/3,0);assert.equal(tri,47419);assert.equal(prims.length,114);
  assert.equal(now.length,3598196);assert.equal(addon.length,699320);assert.equal(sha(raw(w+'source.blend')),proof.manifest.assets.editableBlend.sha256);
  assert.equal(Object.keys(MODEL_REVISIONS).length,11);assert(!Object.hasOwn(MODEL_REVISIONS,street.fallback.file));assert.equal(MODEL_REVISIONS[street.file],proof.newModelSHA.slice(0,20));
- const active=Object.entries(MODEL_REVISIONS).reduce((n,[f,rev])=>{const b=raw(p+f);assert.equal(sha(b).slice(0,20),rev);return n+b.length},0);assert.equal(active,104692998);assert(active<=112*1048576);
+ const active=Object.entries(MODEL_REVISIONS).reduce((n,[f,rev])=>{const b=raw(p+f);assert.equal(sha(b).slice(0,20),rev);return n+b.length},0);assert.equal(active,w29.newActiveBytes);assert(active<=112*1048576);
  const logical=new Set(Object.keys(MODEL_REVISIONS).filter(f=>!f.endsWith('.nmpack.bin')).map(f=>sha(raw(p+f))));for(const m of Object.values(REGION_PACK_MEMBERS))logical.add(m.rawSHA256);assert.equal(logical.size,13)
 });

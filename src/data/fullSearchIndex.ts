@@ -905,6 +905,7 @@ const placedGroups = [
   ["/miia/math", "咪呀 · 数学笔记", "Miia · mathematics", "sections/MiiaMathNotes.tsx", "data/miiaMathNotes.en.ts"],
   ["/miia/poems", "咪呀 · 短篇与诗文", "Miia · short works and poetry", "sections/ExtraStories.tsx"],
   ["/world/overview", "世界档案 · 概览", "World archive · overview", "pages/WorldPage.tsx", "sections/WorldOverview.tsx"],
+  ["/world/places", "地点 · 东海海风乐园", "Places · Donghai Sea Breeze Park", "sections/WorldPlaces.tsx"],
   ["/world/settings", "世界设定 · 规则与概念", "World lore · rules and concepts", "sections/WorldSettings.tsx", "sections/WorldConceptIndex.tsx", "sections/LandAllocationPolicy.tsx", "components/WorldRuleCalculator.tsx", "components/WorldRuleCalculatorDirectory.tsx", "data/worldRuleCalculatorPlacements.ts", "data/worldRuleCalculators.ts", "lib/worldRuleCalculatorEngine.ts"],
   ["/world/organizations", "组织机构", "Organizations", "sections/Organizations.tsx", "sections/HyperCommunication.tsx"],
   ["/world/timeline", "编年史", "Chronicle", "sections/Timeline.tsx"],
@@ -958,9 +959,9 @@ function placedDocument(doc: typeof frequencyCorpusZh[number], locale: Locale): 
 for (const doc of frequencyCorpusZh) items.push(placedDocument(doc, 'zh-CN'));
 for (const doc of frequencyCorpusEn) enItems.push(placedDocument(doc, 'en'));
 
-export const fullSearchIndexEn: FullSearchItem[] = enItems;
-
-export const fullSearchIndex: FullSearchItem[] = items;
+const visitorEntry = (item: FullSearchItem) => !/^\/api(?:[/?#]|$)/.test(item.href);
+export const fullSearchIndexEn: FullSearchItem[] = enItems.filter(visitorEntry);
+export const fullSearchIndex: FullSearchItem[] = items.filter(visitorEntry);
 
 const symbolAliases: Record<string, string[]> = {
   lila: ['Lila', 'Lila'],

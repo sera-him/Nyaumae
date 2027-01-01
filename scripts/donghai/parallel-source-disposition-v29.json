@@ -1,0 +1,4671 @@
+{
+  "physical": {
+    "wg2a-1281": {
+      "id": "wg2a-1281",
+      "sourceName": "港口装卸吊钩保险片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_HookSafetyLatch_1281",
+      "limits": "真实独立钩口保险片与枢轴，固定观察，不提供拆卸/安全设备功能保证。",
+      "focus": {
+        "id": "wg2a-1281",
+        "at": [
+          -10.1189885,
+          0.5285,
+          -4.08795
+        ],
+        "stand": [
+          -10.26,
+          -3
+        ],
+        "eye": [
+          -10.122,
+          0.92,
+          -3.84
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-1281",
+        "originalName": "港口装卸吊钩保险片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_HookSafetyLatch_1281",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-1281",
+          "at": [
+            -10.1189885,
+            0.5285,
+            -4.08795
+          ],
+          "stand": [
+            -10.26,
+            -3.0
+          ],
+          "eye": [
+            -10.122,
+            0.92,
+            -3.84
+          ]
+        },
+        "scope": "真实独立钩口保险片与枢轴，固定观察，不提供拆卸/安全设备功能保证。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-1438": {
+      "id": "wg2a-1438",
+      "sourceName": "候工棚旧梁脚片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_RoofBeamFootPlate_1438",
+      "limits": "真实新锈蚀梁脚金属板和螺栓附着既有候工棚上部接合处；宿主旧钢棚横梁而非源木梁、无额外漏光行为，部分原貌。",
+      "focus": {
+        "id": "wg2a-1438",
+        "at": [
+          -4.0399999,
+          2.3369999,
+          11.2550001
+        ],
+        "stand": [
+          -3.54,
+          11.89
+        ],
+        "eye": [
+          -3.69,
+          2.12,
+          11.64
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-1438",
+        "originalName": "候工棚旧梁脚片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_RoofBeamFootPlate_1438",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-1438",
+          "at": [
+            -4.0399999,
+            2.3369999,
+            11.2550001
+          ],
+          "stand": [
+            -3.54,
+            11.89
+          ],
+          "eye": [
+            -3.69,
+            2.12,
+            11.64
+          ]
+        },
+        "scope": "真实新锈蚀梁脚金属板和螺栓附着既有候工棚上部接合处；宿主旧钢棚横梁而非源木梁、无额外漏光行为，部分原貌。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-1931": {
+      "id": "wg2a-1931",
+      "sourceName": "港口旧卸扣开口销片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_CotterPin_1931",
+      "limits": "真实独立弯开口销尾片，位置关联横销；非另一根卸扣横销，固定观察。",
+      "focus": {
+        "id": "wg2a-1931",
+        "at": [
+          -9.7700525,
+          0.5205296,
+          -3.8683637
+        ],
+        "stand": [
+          -9.35,
+          -3.19
+        ],
+        "eye": [
+          -9.739999999999998,
+          0.79,
+          -3.66
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-1931",
+        "originalName": "港口旧卸扣开口销片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_CotterPin_1931",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-1931",
+          "at": [
+            -9.7700525,
+            0.5205296,
+            -3.8683637
+          ],
+          "stand": [
+            -9.35,
+            -3.19
+          ],
+          "eye": [
+            -9.739999999999998,
+            0.79,
+            -3.66
+          ]
+        },
+        "scope": "真实独立弯开口销尾片，位置关联横销；非另一根卸扣横销，固定观察。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2031": {
+      "id": "wg2a-2031",
+      "sourceName": "装卸吊索铁环片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_TerminalEye_2031",
+      "limits": "真实独立末端铁环、与内部链环形状/位置不同；静态不拆。",
+      "focus": {
+        "id": "wg2a-2031",
+        "at": [
+          -10.7830022,
+          0.4939439,
+          -4.1210586
+        ],
+        "stand": [
+          -10.93,
+          -3.19
+        ],
+        "eye": [
+          -10.77,
+          0.82,
+          -3.78
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2031",
+        "originalName": "装卸吊索铁环片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_TerminalEye_2031",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-2031",
+          "at": [
+            -10.7830022,
+            0.4939439,
+            -4.1210586
+          ],
+          "stand": [
+            -10.93,
+            -3.19
+          ],
+          "eye": [
+            -10.77,
+            0.82,
+            -3.78
+          ]
+        },
+        "scope": "真实独立末端铁环、与内部链环形状/位置不同；静态不拆。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2283": {
+      "id": "wg2a-2283",
+      "sourceName": "码头旧磅秤台砝码片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_CastScaleWeights_2283",
+      "limits": "真实2个铸铁砝码置旧磅秤台，环柄和底面独立几何，先验旧台面y=.7865；不宣称标重、不操作秤。",
+      "focus": {
+        "id": "wg2a-2283",
+        "at": [
+          0.6210034,
+          0.8380485,
+          0.9630232
+        ],
+        "stand": [
+          0.07,
+          1.15
+        ],
+        "eye": [
+          0.65,
+          1.25,
+          1.16
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2283",
+        "originalName": "码头旧磅秤台砝码片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_CastScaleWeights_2283",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-2283",
+          "at": [
+            0.6210034,
+            0.8380485,
+            0.9630232
+          ],
+          "stand": [
+            0.07,
+            1.15
+          ],
+          "eye": [
+            0.65,
+            1.25,
+            1.16
+          ]
+        },
+        "scope": "真实2个铸铁砝码置旧磅秤台，环柄和底面独立几何，先验旧台面y=.7865；不宣称标重、不操作秤。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2338": {
+      "id": "wg2a-2338",
+      "sourceName": "码头旧锚链环磨痕片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_WornAnchorLink_2338",
+      "limits": "不同于装卸吊链的岸边旧锚链磨环，紧邻实际4号系缆桩服务边沿，独立金属环和相邻链环、磨亮材质；备用链规模仅这一小组。",
+      "focus": {
+        "id": "wg2a-2338",
+        "at": [
+          2.3620482,
+          0.0529524,
+          4.0949593
+        ],
+        "stand": [
+          1.38,
+          4.38
+        ],
+        "eye": [
+          1.93,
+          0.48,
+          4.46
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2338",
+        "originalName": "码头旧锚链环磨痕片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_WornAnchorLink_2338",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-2338",
+          "at": [
+            2.3620482,
+            0.0529524,
+            4.0949593
+          ],
+          "stand": [
+            1.38,
+            4.38
+          ],
+          "eye": [
+            1.93,
+            0.48,
+            4.46
+          ]
+        },
+        "scope": "不同于装卸吊链的岸边旧锚链磨环，紧邻实际4号系缆桩服务边沿，独立金属环和相邻链环、磨亮材质；备用链规模仅这一小组。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2488": {
+      "id": "wg2a-2488",
+      "sourceName": "码头旧系缆绳油浸布片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_OilSaturatedCloth_2488",
+      "limits": "真实低起伏油浸布、几何卷折与脱线，短备用绳压布；无实际油污扩散/拾取。",
+      "focus": {
+        "id": "wg2a-2488",
+        "at": [
+          2.1649974,
+          0.0350046,
+          -0.4719976
+        ],
+        "stand": [
+          1.4,
+          -0.48
+        ],
+        "eye": [
+          1.96,
+          0.4,
+          -0.28
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2488",
+        "originalName": "码头旧系缆绳油浸布片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_OilSaturatedCloth_2488",
+        "materialFirstHit": "Quay • Sailcloth",
+        "focus": {
+          "id": "wg2a-2488",
+          "at": [
+            2.1649974,
+            0.0350046,
+            -0.4719976
+          ],
+          "stand": [
+            1.4,
+            -0.48
+          ],
+          "eye": [
+            1.96,
+            0.4,
+            -0.28
+          ]
+        },
+        "scope": "真实低起伏油浸布、几何卷折与脱线，短备用绳压布；无实际油污扩散/拾取。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2588": {
+      "id": "wg2a-2588",
+      "sourceName": "码头旧系缆桩磨钢轨片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_WornRailSegment_2588",
+      "limits": "真实低钢轨截面，磨亮轨头，位于旧岸边低线迹；不是完整可用铁路，不切改正式原地面，埋入深度仅视觉。",
+      "focus": {
+        "id": "wg2a-2588",
+        "at": [
+          2.25,
+          0.045,
+          0.63
+        ],
+        "stand": [
+          1.62,
+          0.57
+        ],
+        "eye": [
+          1.93,
+          0.42,
+          0.83
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2588",
+        "originalName": "码头旧系缆桩磨钢轨片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_WornRailSegment_2588",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-2588",
+          "at": [
+            2.25,
+            0.045,
+            0.63
+          ],
+          "stand": [
+            1.62,
+            0.57
+          ],
+          "eye": [
+            1.93,
+            0.42,
+            0.83
+          ]
+        },
+        "scope": "真实低钢轨截面，磨亮轨头，位于旧岸边低线迹；不是完整可用铁路，不切改正式原地面，埋入深度仅视觉。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2688": {
+      "id": "wg2a-2688",
+      "sourceName": "码头旧系缆桩护木片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_MooringTimberProtector_2688",
+      "limits": "真实木护条及金属固定带，附着旧z=-.014系缆桩侧；首射实际木材而非旧桩或金属带。",
+      "focus": {
+        "id": "wg2a-2688",
+        "at": [
+          2.5024319,
+          0.272435,
+          0.1444319
+        ],
+        "stand": [
+          1.6,
+          0.57
+        ],
+        "eye": [
+          2.14,
+          0.55,
+          0.42
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2688",
+        "originalName": "码头旧系缆桩护木片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_MooringTimberProtector_2688",
+        "materialFirstHit": "Quay • Oiled fir",
+        "focus": {
+          "id": "wg2a-2688",
+          "at": [
+            2.5024319,
+            0.272435,
+            0.1444319
+          ],
+          "stand": [
+            1.6,
+            0.57
+          ],
+          "eye": [
+            2.14,
+            0.55,
+            0.42
+          ]
+        },
+        "scope": "真实木护条及金属固定带，附着旧z=-.014系缆桩侧；首射实际木材而非旧桩或金属带。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2738": {
+      "id": "wg2a-2738",
+      "sourceName": "码头旧系缆桩护垫片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_MooringRubberEarPad_2738",
+      "limits": "真实旧耳下部橡胶弧形护垫、几何贴附；护垫不拆，不改变旧耳/旧缆绳网格。",
+      "focus": {
+        "id": "wg2a-2738",
+        "at": [
+          2.2742705,
+          0.0895957,
+          1.2883597
+        ],
+        "stand": [
+          1.67,
+          0.98
+        ],
+        "eye": [
+          2.08,
+          0.38,
+          1.03
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2738",
+        "originalName": "码头旧系缆桩护垫片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_MooringRubberEarPad_2738",
+        "materialFirstHit": "Quay • Uncoated surfaces",
+        "focus": {
+          "id": "wg2a-2738",
+          "at": [
+            2.2742705,
+            0.0895957,
+            1.2883597
+          ],
+          "stand": [
+            1.67,
+            0.98
+          ],
+          "eye": [
+            2.08,
+            0.38,
+            1.03
+          ]
+        },
+        "scope": "真实旧耳下部橡胶弧形护垫、几何贴附；护垫不拆，不改变旧耳/旧缆绳网格。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-0781": {
+      "id": "wg2a-0781",
+      "sourceName": "港口装卸吊链",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_LiftingChain_0781",
+      "limits": "原装卸场地真实新链条，连续独立环体交错，链端与末端铁环/吊钩组成实际装卸备用件；静态不可取，不运行吊机。",
+      "focus": {
+        "id": "wg2a-0781",
+        "at": [
+          -10.4850235,
+          0.5550794,
+          -4.1098882
+        ],
+        "stand": [
+          -10.7,
+          -3.21
+        ],
+        "eye": [
+          -10.59,
+          0.91,
+          -3.61
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0781",
+        "originalName": "港口装卸吊链",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_LiftingChain_0781",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-0781",
+          "at": [
+            -10.4850235,
+            0.5550794,
+            -4.1098882
+          ],
+          "stand": [
+            -10.7,
+            -3.21
+          ],
+          "eye": [
+            -10.59,
+            0.91,
+            -3.61
+          ]
+        },
+        "scope": "原装卸场地真实新链条，连续独立环体交错，链端与末端铁环/吊钩组成实际装卸备用件；静态不可取，不运行吊机。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-0831": {
+      "id": "wg2a-0831",
+      "sourceName": "港口装卸吊钩",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_ForgedHook_0831",
+      "limits": "原装卸港实际新锻钢C钩、有环眼和弯钩磨损、独立保险片；不取、不实际起吊。",
+      "focus": {
+        "id": "wg2a-0831",
+        "at": [
+          -10.0480066,
+          0.5184594,
+          -4.1555274
+        ],
+        "stand": [
+          -10.1,
+          -3.07
+        ],
+        "eye": [
+          -10.049999999999999,
+          0.96,
+          -3.71
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0831",
+        "originalName": "港口装卸吊钩",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_ForgedHook_0831",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-0831",
+          "at": [
+            -10.0480066,
+            0.5184594,
+            -4.1555274
+          ],
+          "stand": [
+            -10.1,
+            -3.07
+          ],
+          "eye": [
+            -10.049999999999999,
+            0.96,
+            -3.71
+          ]
+        },
+        "scope": "原装卸港实际新锻钢C钩、有环眼和弯钩磨损、独立保险片；不取、不实际起吊。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-0881": {
+      "id": "wg2a-0881",
+      "sourceName": "港口装卸卸扣",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_BowShackle_0881",
+      "limits": "新U形卸扣，两个扣耳与实际横销、开口销组成独立实体；不拆。",
+      "focus": {
+        "id": "wg2a-0881",
+        "at": [
+          -9.8160149,
+          0.5200952,
+          -3.7729389
+        ],
+        "stand": [
+          -9.84,
+          -3.06
+        ],
+        "eye": [
+          -9.879999999999999,
+          0.93,
+          -3.51
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0881",
+        "originalName": "港口装卸卸扣",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_BowShackle_0881",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-0881",
+          "at": [
+            -9.8160149,
+            0.5200952,
+            -3.7729389
+          ],
+          "stand": [
+            -9.84,
+            -3.06
+          ],
+          "eye": [
+            -9.879999999999999,
+            0.93,
+            -3.51
+          ]
+        },
+        "scope": "新U形卸扣，两个扣耳与实际横销、开口销组成独立实体；不拆。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-0981": {
+      "id": "wg2a-0981",
+      "sourceName": "港口装卸卸扣销",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29A_ShackleCrossPin_0981",
+      "limits": "真实独立横销穿过扣耳，保留销头及尾部；静态不可取，不多算环销、销轴近义来源。",
+      "focus": {
+        "id": "wg2a-0981",
+        "at": [
+          -9.8930004,
+          0.5040188,
+          -3.8479887
+        ],
+        "stand": [
+          -9.98,
+          -3.06
+        ],
+        "eye": [
+          -9.899999999999999,
+          0.85,
+          -3.64
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0981",
+        "originalName": "港口装卸卸扣销",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-new-native-mesh-component",
+        "physicalEvidence": "W29A_ShackleCrossPin_0981",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-0981",
+          "at": [
+            -9.8930004,
+            0.5040188,
+            -3.8479887
+          ],
+          "stand": [
+            -9.98,
+            -3.06
+          ],
+          "eye": [
+            -9.899999999999999,
+            0.85,
+            -3.64
+          ]
+        },
+        "scope": "真实独立横销穿过扣耳，保留销头及尾部；静态不可取，不多算环销、销轴近义来源。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2333": {
+      "id": "wg2a-2333",
+      "sourceName": "港务门卫室旧登记本片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "reuse",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W4A_DutyBench_2733",
+      "limits": "复用A42 duty()在(-10,0,12.16),yaw pi的独立旧登记本：局部(-.67,.456,.018)，书页与几何书写横线、封壳。实物在长凳侧而非原木桌，未声称铅笔/杯/可读访货车号。和已落地2733坐凳焦点是不同实体；不重复计2633相似台账。",
+      "focus": {
+        "id": "wg2a-2333",
+        "at": [
+          -9.33,
+          0.4775003,
+          12.151324
+        ],
+        "stand": [
+          -9.35,
+          11.28
+        ],
+        "eye": [
+          -9.33,
+          0.82,
+          11.66
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2333",
+        "originalName": "港务门卫室旧登记本片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-reuse-real-component",
+        "physicalEvidence": "W4A_DutyBench_2733",
+        "materialFirstHit": "Quay • Uncoated surfaces",
+        "focus": {
+          "id": "wg2a-2333",
+          "at": [
+            -9.33,
+            0.4775003,
+            12.151324
+          ],
+          "stand": [
+            -9.35,
+            11.28
+          ],
+          "eye": [
+            -9.33,
+            0.82,
+            11.66
+          ]
+        },
+        "scope": "复用A42 duty()在(-10,0,12.16),yaw pi的独立旧登记本：局部(-.67,.456,.018)，书页与几何书写横线、封壳。实物在长凳侧而非原木桌，未声称铅笔/杯/可读访货车号。和已落地2733坐凳焦点是不同实体；不重复计2633相似台账。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-2785": {
+      "id": "wg2a-2785",
+      "sourceName": "冰库旧冰铲片",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "reuse",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W4A_IcePool_0685",
+      "limits": "复用A42 ice_station()实际独立旧冰铲：在(-8.59,0,6.04)冷库冰池的局部(-.34,.38,.68),yaw=-.2,roll=.52。杆为木、握环和铲刃为钢，实际首射钢刃face79；非既有0685冰池盆。源墙边位置、结霜细节只部分满足，不拾取。",
+      "focus": {
+        "id": "wg2a-2785",
+        "at": [
+          -8.8329705,
+          0.1699026,
+          6.752933
+        ],
+        "stand": [
+          -9.35,
+          7.1
+        ],
+        "eye": [
+          -9.03,
+          0.82,
+          7.2
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-2785",
+        "originalName": "冰库旧冰铲片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-reuse-real-component",
+        "physicalEvidence": "W4A_IcePool_0685",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-2785",
+          "at": [
+            -8.8329705,
+            0.1699026,
+            6.752933
+          ],
+          "stand": [
+            -9.35,
+            7.1
+          ],
+          "eye": [
+            -9.03,
+            0.82,
+            7.2
+          ]
+        },
+        "scope": "复用A42 ice_station()实际独立旧冰铲：在(-8.59,0,6.04)冷库冰池的局部(-.34,.38,.68),yaw=-.2,roll=.52。杆为木、握环和铲刃为钢，实际首射钢刃face79；非既有0685冰池盆。源墙边位置、结霜细节只部分满足，不拾取。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-0784": {
+      "id": "wg2a-0784",
+      "sourceName": "码头旧缆绳耳",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "reuse",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "Jetty_0281_0231_0240",
+      "limits": "复用port_water.py bollard(2.583,-.014)实际固定耳环，局部(-.229,.105,0),r=.067，旧钢网格首射face2057。不同于已完成0481(z=-2.137)和0587(z=3.481)两耳、已完成0231桩体。未造不存在的备用环。",
+      "focus": {
+        "id": "wg2a-0784",
+        "at": [
+          2.3403791,
+          0.1715902,
+          -0.0041731
+        ],
+        "stand": [
+          1.45,
+          -0.05
+        ],
+        "eye": [
+          2.12,
+          0.42,
+          0.28
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0784",
+        "originalName": "码头旧缆绳耳",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-reuse-real-component",
+        "physicalEvidence": "Jetty_0281_0231_0240",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-0784",
+          "at": [
+            2.3403791,
+            0.1715902,
+            -0.0041731
+          ],
+          "stand": [
+            1.45,
+            -0.05
+          ],
+          "eye": [
+            2.12,
+            0.42,
+            0.28
+          ]
+        },
+        "scope": "复用port_water.py bollard(2.583,-.014)实际固定耳环，局部(-.229,.105,0),r=.067，旧钢网格首射face2057。不同于已完成0481(z=-2.137)和0587(z=3.481)两耳、已完成0231桩体。未造不存在的备用环。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-0934": {
+      "id": "wg2a-0934",
+      "sourceName": "码头缆绳桩底盘",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "reuse",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "Jetty_0281_0231_0240",
+      "limits": "复用port_water.py bollard(2.583,-2.137)实际独立钢底盘(.419,.052,.383)及四周螺栓，首射face1468。不同于已完成0240的z=1.288底盘、0481同桩的耳环；地面盐磨只按原实物证据。",
+      "focus": {
+        "id": "wg2a-0934",
+        "at": [
+          2.4572848,
+          0.1412441,
+          -2.0832742
+        ],
+        "stand": [
+          1.59,
+          -2.62
+        ],
+        "eye": [
+          2.12,
+          0.42,
+          -2.49
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0934",
+        "originalName": "码头缆绳桩底盘",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-reuse-real-component",
+        "physicalEvidence": "Jetty_0281_0231_0240",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-0934",
+          "at": [
+            2.4572848,
+            0.1412441,
+            -2.0832742
+          ],
+          "stand": [
+            1.59,
+            -2.62
+          ],
+          "eye": [
+            2.12,
+            0.42,
+            -2.49
+          ]
+        },
+        "scope": "复用port_water.py bollard(2.583,-2.137)实际独立钢底盘(.419,.052,.383)及四周螺栓，首射face1468。不同于已完成0240的z=1.288底盘、0481同桩的耳环；地面盐磨只按原实物证据。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2a-0640": {
+      "id": "wg2a-0640",
+      "sourceName": "防波堤系缆桩帽",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-port.json",
+      "originalSourceSHA256": "f82cd02eee66e89f049301892270100e625e767fe513706e800e702b51d3b8cf",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "reuse",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "Jetty_0281_0231_0240",
+      "limits": "复用port_water.py bollard(2.583,-2.137)真实磨圆铁帽，半径约.114、顶面y=.463，首射face1643；不同于既有0381 z=1.288桩帽和同桩0481耳、0934底盘。独立可见部件，无几何新增。",
+      "focus": {
+        "id": "wg2a-0640",
+        "at": [
+          2.5763211,
+          0.463,
+          -2.1435211
+        ],
+        "stand": [
+          1.41,
+          -2.45
+        ],
+        "eye": [
+          2.16,
+          0.65,
+          -2.55
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0640",
+        "originalName": "防波堤系缆桩帽",
+        "originalV28Status": "preview-record-only",
+        "disposition": "candidate-reuse-real-component",
+        "physicalEvidence": "Jetty_0281_0231_0240",
+        "materialFirstHit": "Quay • Patinated steel",
+        "focus": {
+          "id": "wg2a-0640",
+          "at": [
+            2.5763211,
+            0.463,
+            -2.1435211
+          ],
+          "stand": [
+            1.41,
+            -2.45
+          ],
+          "eye": [
+            2.16,
+            0.65,
+            -2.55
+          ]
+        },
+        "scope": "复用port_water.py bollard(2.583,-2.137)真实磨圆铁帽，半径约.114、顶面y=.463，首射face1643；不同于既有0381 z=1.288桩帽和同桩0481耳、0934底盘。独立可见部件，无几何新增。",
+        "runtimeAction": "static observation only; no pickup or disassembly",
+        "formalAcceptance": false
+      }
+    },
+    "wg2b-0101": {
+      "id": "wg2b-0101",
+      "sourceName": "车内语音报站与信息屏",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0101",
+        "at": [
+          2.91,
+          2.376,
+          3.18
+        ],
+        "stand": [
+          3.21,
+          2.61
+        ],
+        "eye": [
+          3.166161,
+          2.576,
+          2.693295
+        ],
+        "reach": 0.82
+      },
+      "sourceLedger": {
+        "id": "wg2b-0101",
+        "sourceEntry": {
+          "id": "wg2b-0101",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "车内语音报站与信息屏",
+          "scene": "0003 公交车厢前部信息屏与扬声器。",
+          "interaction": "信息屏随线路站序切换；语音报站触发短促提示音；屏不可触碰。",
+          "source": "候选（车内信息屏与报站为现实城市既有设施）。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_003",
+          "appearance": "窄条电子屏滚动显示当前站、下一站、换乘方向；扬声器嵌在顶棚；屏显字体为简洁白字，到站切换高亮。",
+          "purpose": "车厢信息层，让乘客知道身处何站、往何处换乘。",
+          "implementation": "站序表驱动屏显与语音；到站高亮当前站；换乘提示接既有线路；屏面有轻微反光。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_003.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0101",
+          "at": [
+            2.91,
+            2.376,
+            3.18
+          ],
+          "stand": [
+            3.21,
+            2.61
+          ],
+          "eye": [
+            3.166161,
+            2.576,
+            2.693295
+          ],
+          "reach": 0.82,
+          "node": "W29B_AnnouncerSpeaker",
+          "evidence": "真实既有电子报站屏旁固定顶棚扬声器，有实物格栅与螺钉",
+          "partial": "未实现新增语音或站序触发；现有报站功能不变。"
+        },
+        "realized": "真实既有电子报站屏旁固定顶棚扬声器，有实物格栅与螺钉",
+        "partial": "未实现新增语音或站序触发；现有报站功能不变。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0204": {
+      "id": "wg2b-0204",
+      "sourceName": "路口人行横道暂停步区",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0204",
+        "at": [
+          -10.780039,
+          0.06245,
+          -0.559706
+        ],
+        "stand": [
+          -10.74,
+          -0.86
+        ],
+        "eye": [
+          -10.72,
+          0.81,
+          -0.74
+        ],
+        "reach": 0.75
+      },
+      "sourceLedger": {
+        "id": "wg2b-0204",
+        "sourceEntry": {
+          "id": "wg2b-0204",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "路口人行横道暂停步区",
+          "scene": "斑马线中段安全岛 / 路缘",
+          "interaction": "可站等候；护柱固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_005",
+          "appearance": "地面划出等待区，立小护柱；护栏端头反光；行人红灯时在此等候。",
+          "purpose": "过街中途停留空间，衔接 0008 斑马线。",
+          "implementation": "等待区标线；护柱间距；信号灯联动；雨天标线加深。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_005.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0204",
+          "at": [
+            -10.780039,
+            0.06245,
+            -0.559706
+          ],
+          "stand": [
+            -10.74,
+            -0.86
+          ],
+          "eye": [
+            -10.72,
+            0.81,
+            -0.74
+          ],
+          "reach": 0.75,
+          "node": "W29B_CurbWaitOutline",
+          "evidence": "现有过街坡道北侧路缘可踏等待带，实体磨损标线与双脚印",
+          "partial": "实际为路缘等待区，不是中段安全岛；不新增红灯NPC/护柱。"
+        },
+        "realized": "现有过街坡道北侧路缘可踏等待带，实体磨损标线与双脚印",
+        "partial": "实际为路缘等待区，不是中段安全岛；不新增红灯NPC/护柱。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0205": {
+      "id": "wg2b-0205",
+      "sourceName": "公交始末站回车区",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0205",
+        "at": [
+          -1.350105,
+          0.06145,
+          -5.369986
+        ],
+        "stand": [
+          -1.72,
+          -5.32
+        ],
+        "eye": [
+          -1.29,
+          0.82,
+          -5.3
+        ],
+        "reach": 0.75
+      },
+      "sourceLedger": {
+        "id": "wg2b-0205",
+        "sourceEntry": {
+          "id": "wg2b-0205",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "公交始末站回车区",
+          "scene": "线路起止站路边空地",
+          "interaction": "可查看站牌；车辆 NPC 停靠调头；区域不可穿行。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_005",
+          "appearance": "地面划出回车 / 停放区标线；站牌注明始末站；车辆停靠避让；场地留油痕。",
+          "purpose": "公交首尾站车辆调度空间，补充线路端点。",
+          "implementation": "回车标线贴图；油痕斑驳；始末站牌与走向图一致；车辆按班次进出。",
+          "blueprint": "sign",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_005.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0205",
+          "at": [
+            -1.350105,
+            0.06145,
+            -5.369986
+          ],
+          "stand": [
+            -1.72,
+            -5.32
+          ],
+          "eye": [
+            -1.29,
+            0.82,
+            -5.3
+          ],
+          "reach": 0.75,
+          "node": "W29B_TerminalStagingCorner",
+          "evidence": "既有始末站调度亭邻近实地静态标线角及旧痕",
+          "partial": "只做现有空地的一角定位标记，不声称实际公交掉头/车位完整、禁行或NPC调度。"
+        },
+        "realized": "既有始末站调度亭邻近实地静态标线角及旧痕",
+        "partial": "只做现有空地的一角定位标记，不声称实际公交掉头/车位完整、禁行或NPC调度。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0304": {
+      "id": "wg2b-0304",
+      "sourceName": "路口非机动车等待区",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0304",
+        "at": [
+          -13.2099,
+          0.00735,
+          7.258734
+        ],
+        "stand": [
+          -13.0,
+          6.7
+        ],
+        "eye": [
+          -13.02,
+          0.64,
+          7.01
+        ],
+        "reach": 0.78
+      },
+      "sourceLedger": {
+        "id": "wg2b-0304",
+        "sourceEntry": {
+          "id": "wg2b-0304",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "路口非机动车等待区",
+          "scene": "路口停车线后角",
+          "interaction": "车辆 NPC 格内等候；可避让。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_007",
+          "appearance": "地面划出非机动车等候格，画自行车标识；格内停电动车；标线磨损。",
+          "purpose": "非机动过街等候空间，衔接 0106 非机动车道。",
+          "implementation": "等候格标线；自行车标识；车辆分组；红灯停留。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_007.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0304",
+          "at": [
+            -13.2099,
+            0.00735,
+            7.258734
+          ],
+          "stand": [
+            -13.0,
+            6.7
+          ],
+          "eye": [
+            -13.02,
+            0.64,
+            7.01
+          ],
+          "reach": 0.78,
+          "node": "W29B_CycleWaitingBox",
+          "evidence": "同实际西侧过街口道路上的独立非机动车等候线框及自行车图案",
+          "partial": "车辆NPC、停车和避让未新增；原交通动作不受影响。"
+        },
+        "realized": "同实际西侧过街口道路上的独立非机动车等候线框及自行车图案",
+        "partial": "车辆NPC、停车和避让未新增；原交通动作不受影响。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0602": {
+      "id": "wg2b-0602",
+      "sourceName": "候车亭墙面线路总表",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0602",
+        "at": [
+          -4.89,
+          2.28,
+          -2.795
+        ],
+        "stand": [
+          -4.89,
+          -1.3
+        ],
+        "eye": [
+          -4.89,
+          2.08,
+          -1.92
+        ],
+        "reach": 1.67
+      },
+      "sourceLedger": {
+        "id": "wg2b-0602",
+        "sourceEntry": {
+          "id": "wg2b-0602",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "候车亭墙面线路总表",
+          "scene": "候车亭背板",
+          "interaction": "可查看总表；覆膜固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_013",
+          "appearance": "整张贴线路总表覆膜，列各线走向与换乘站；表边旧化；图钉固定。",
+          "purpose": "候车亭全线路信息层，衔接走向图。",
+          "implementation": "线路分组；换乘标注；覆膜起翘；与站牌色带一致。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_013.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0602",
+          "at": [
+            -4.89,
+            2.28,
+            -2.795
+          ],
+          "stand": [
+            -4.89,
+            -1.3
+          ],
+          "eye": [
+            -4.89,
+            2.08,
+            -1.92
+          ],
+          "reach": 1.67,
+          "node": "W29B_InnerRouteOverview",
+          "evidence": "候车亭内侧独立、固定覆膜线路总览，真实复用原06双色方向图集，皮边与钉",
+          "partial": "实际仅有已核06两方向，不虚构其他路线/换乘点。"
+        },
+        "realized": "候车亭内侧独立、固定覆膜线路总览，真实复用原06双色方向图集，皮边与钉",
+        "partial": "实际仅有已核06两方向，不虚构其他路线/换乘点。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0652": {
+      "id": "wg2b-0652",
+      "sourceName": "候车亭立柱公益画框",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0652",
+        "at": [
+          -7.798,
+          1.92,
+          -2.58
+        ],
+        "stand": [
+          -7.2,
+          -1.93
+        ],
+        "eye": [
+          -7.3,
+          1.91,
+          -2.36
+        ],
+        "reach": 1.06
+      },
+      "sourceLedger": {
+        "id": "wg2b-0652",
+        "sourceEntry": {
+          "id": "wg2b-0652",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "候车亭立柱公益画框",
+          "scene": "候车亭立柱侧",
+          "interaction": "可查看公益画；框体固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_014",
+          "appearance": "窄框嵌公益宣传画，白底浅色图；框边旧化；玻璃面留指印。",
+          "purpose": "候车亭公益布置，衔接公益提示牌。",
+          "implementation": "画框分组；浅色图；指印；不出现机构名。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_014.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0652",
+          "at": [
+            -7.798,
+            1.92,
+            -2.58
+          ],
+          "stand": [
+            -7.2,
+            -1.93
+          ],
+          "eye": [
+            -7.3,
+            1.91,
+            -2.36
+          ],
+          "reach": 1.06,
+          "node": "W29B_PillarCourtesyFrame",
+          "evidence": "主亭西柱内侧固定公益图框，采用原图集感谢/礼让画面",
+          "partial": "固定旧化图框；未实现实时更新/交互。"
+        },
+        "realized": "主亭西柱内侧固定公益图框，采用原图集感谢/礼让画面",
+        "partial": "固定旧化图框；未实现实时更新/交互。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0856": {
+      "id": "wg2b-0856",
+      "sourceName": "候车亭立柱宣传画框",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0856",
+        "at": [
+          -0.337,
+          1.96,
+          -2.58
+        ],
+        "stand": [
+          0.05,
+          -1.98
+        ],
+        "eye": [
+          0.19,
+          1.9,
+          -2.34
+        ],
+        "reach": 0.89
+      },
+      "sourceLedger": {
+        "id": "wg2b-0856",
+        "sourceEntry": {
+          "id": "wg2b-0856",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "候车亭立柱宣传画框",
+          "scene": "候车亭立柱侧",
+          "interaction": "可查看画框；固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_018",
+          "appearance": "立柱侧嵌窄画框，印本地生活浅色图；框边旧化；玻璃面灰。",
+          "purpose": "候车亭立柱宣传层，衔接公益画框。",
+          "implementation": "画框；浅色图；旧化；不出现机构名。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_018.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0856",
+          "at": [
+            -0.337,
+            1.96,
+            -2.58
+          ],
+          "stand": [
+            0.05,
+            -1.98
+          ],
+          "eye": [
+            0.19,
+            1.9,
+            -2.34
+          ],
+          "reach": 0.89,
+          "node": "W29B_PillarCommunityFrame",
+          "evidence": "主亭东柱外侧独立本地生活图框，与西柱公益不同物件",
+          "partial": "固定旧化图框；未实现实时更新/交互。"
+        },
+        "realized": "主亭东柱外侧独立本地生活图框，与西柱公益不同物件",
+        "partial": "固定旧化图框；未实现实时更新/交互。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0956": {
+      "id": "wg2b-0956",
+      "sourceName": "候车亭立柱天气预报画框",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0956",
+        "at": [
+          -3.33,
+          1.72,
+          11.118
+        ],
+        "stand": [
+          -3.48,
+          10.06
+        ],
+        "eye": [
+          -3.39,
+          1.66,
+          10.56
+        ],
+        "reach": 1.25
+      },
+      "sourceLedger": {
+        "id": "wg2b-0956",
+        "sourceEntry": {
+          "id": "wg2b-0956",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "候车亭立柱天气预报画框",
+          "scene": "候车亭立柱侧",
+          "interaction": "可查看画框；固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_020",
+          "appearance": "立柱侧嵌窄画框，印本地生活浅色图；框边旧化；玻璃面灰。",
+          "purpose": "候车亭立柱宣传层，衔接公益画框。",
+          "implementation": "浅色图；旧化；灰面；不出现机构名。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_020.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0956",
+          "at": [
+            -3.33,
+            1.72,
+            11.118
+          ],
+          "stand": [
+            -3.48,
+            10.06
+          ],
+          "eye": [
+            -3.39,
+            1.66,
+            10.56
+          ],
+          "reach": 1.25,
+          "node": "W29B_OppositeWeatherFrame",
+          "evidence": "反向候车亭东柱独立天气主题固定原图集画框，非主亭生活图框",
+          "partial": "固定旧化图框；未实现实时更新/交互。"
+        },
+        "realized": "反向候车亭东柱独立天气主题固定原图集画框，非主亭生活图框",
+        "partial": "固定旧化图框；未实现实时更新/交互。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0705": {
+      "id": "wg2b-0705",
+      "sourceName": "始末站车辆清洗位",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0705",
+        "at": [
+          -0.924538,
+          0.773266,
+          -8.103728
+        ],
+        "stand": [
+          -1.73,
+          -8.17
+        ],
+        "eye": [
+          -1.43,
+          0.98,
+          -8.12
+        ],
+        "reach": 0.99
+      },
+      "sourceLedger": {
+        "id": "wg2b-0705",
+        "sourceEntry": {
+          "id": "wg2b-0705",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "始末站车辆清洗位",
+          "scene": "始末站场地边角",
+          "interaction": "清洗位固定；保洁使用（候选）。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_015",
+          "appearance": "空地设简易洗车位，地面留水渍与排水沟；靠墙放水管与拖把。",
+          "purpose": "车辆清洁场地，衔接保洁清扫车厢。",
+          "implementation": "排水沟；水渍；水管拖把；收班后清洗。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_015.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0705",
+          "at": [
+            -0.924538,
+            0.773266,
+            -8.103728
+          ],
+          "stand": [
+            -1.73,
+            -8.17
+          ],
+          "eye": [
+            -1.43,
+            0.98,
+            -8.12
+          ],
+          "reach": 0.99,
+          "node": "W29B_TerminalWashCorner",
+          "evidence": "实际始末站调度亭外侧实体挂管、龙头喷口、旧拖把和小排水篦",
+          "partial": "不新增洗车台、真实清洗NPC、供水运行或公交调度。"
+        },
+        "realized": "实际始末站调度亭外侧实体挂管、龙头喷口、旧拖把和小排水篦",
+        "partial": "不新增洗车台、真实清洗NPC、供水运行或公交调度。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0855": {
+      "id": "wg2b-0855",
+      "sourceName": "非机动车停车区铁桩",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0855",
+        "at": [
+          -4.489905,
+          0.440755,
+          -6.79804
+        ],
+        "stand": [
+          -4.47,
+          -5.76
+        ],
+        "eye": [
+          -4.47,
+          0.82,
+          -6.08
+        ],
+        "reach": 1.22
+      },
+      "sourceLedger": {
+        "id": "wg2b-0855",
+        "sourceEntry": {
+          "id": "wg2b-0855",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "非机动车停车区铁桩",
+          "scene": "自行车停车区",
+          "interaction": "可落锁（候选）；铁桩固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_018",
+          "appearance": "短铁桩间隔排列供锁车，桩头磨亮；桩间车位；地面标线。",
+          "purpose": "停车区锁车构件，衔接停车地桩。",
+          "implementation": "铁桩分组；磨亮；车位标线。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_018.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0855",
+          "at": [
+            -4.489905,
+            0.440755,
+            -6.79804
+          ],
+          "stand": [
+            -4.47,
+            -5.76
+          ],
+          "eye": [
+            -4.47,
+            0.82,
+            -6.08
+          ],
+          "reach": 1.22,
+          "node": "W29B_PrivateBayIronPosts",
+          "evidence": "陆侧真实私人单车架中央空位新增短铁锁桩实体，非既有海侧锁桩",
+          "partial": "实际锁车/扫码不新增，仅可看。"
+        },
+        "realized": "陆侧真实私人单车架中央空位新增短铁锁桩实体，非既有海侧锁桩",
+        "partial": "实际锁车/扫码不新增，仅可看。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-0958": {
+      "id": "wg2b-0958",
+      "sourceName": "上车刷卡感应站位",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0958",
+        "at": [
+          2.199942,
+          0.3779,
+          2.459999
+        ],
+        "stand": [
+          2.09808,
+          2.45808
+        ],
+        "eye": [
+          2.19,
+          1.02,
+          2.52
+        ],
+        "reach": 0.75
+      },
+      "sourceLedger": {
+        "id": "wg2b-0958",
+        "sourceEntry": {
+          "id": "wg2b-0958",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "上车刷卡感应站位",
+          "scene": "车门刷卡器前",
+          "interaction": "可刷卡（候选）；标识固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_020",
+          "appearance": "刷卡器前地面标感应站位与排队位；标线磨损；提示贴贴杆。",
+          "purpose": "上车刷卡站位标识，衔接刷卡感应区。",
+          "implementation": "感应站位；磨损标线；与交通卡配套。",
+          "blueprint": "sign",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_020.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-0958",
+          "at": [
+            2.199942,
+            0.3779,
+            2.459999
+          ],
+          "stand": [
+            2.09808,
+            2.45808
+          ],
+          "eye": [
+            2.19,
+            1.02,
+            2.52
+          ],
+          "reach": 0.75,
+          "node": "W29B_FareStandingMark",
+          "evidence": "车门实物刷卡器前独立地面站位线与脚形，不重复旧刷卡器",
+          "partial": "不另计刷卡动作，原0004照旧；标线可踏。"
+        },
+        "realized": "车门实物刷卡器前独立地面站位线与脚形，不重复旧刷卡器",
+        "partial": "不另计刷卡动作，原0004照旧；标线可踏。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-1102": {
+      "id": "wg2b-1102",
+      "sourceName": "站牌立柱斜拉加固钢索",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-1102",
+        "at": [
+          0.808237,
+          0.617006,
+          -0.308533
+        ],
+        "stand": [
+          1.43,
+          -0.24
+        ],
+        "eye": [
+          1.21,
+          0.91,
+          -0.27
+        ],
+        "reach": 0.81
+      },
+      "sourceLedger": {
+        "id": "wg2b-1102",
+        "sourceEntry": {
+          "id": "wg2b-1102",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "站牌立柱斜拉加固钢索",
+          "scene": "站牌立柱侧旁",
+          "interaction": "钢索固定；不可触碰。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_023",
+          "appearance": "立柱侧拉一根钢索固定于地脚，索端卡扣锈点；索面绷紧；底座压重。",
+          "purpose": "立柱抗风加固结构，衔接压重石块。",
+          "implementation": "钢索；卡扣锈点；绷紧；地脚固定。",
+          "blueprint": "sign",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_023.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-1102",
+          "at": [
+            0.808237,
+            0.617006,
+            -0.308533
+          ],
+          "stand": [
+            1.43,
+            -0.24
+          ],
+          "eye": [
+            1.21,
+            0.91,
+            -0.27
+          ],
+          "reach": 0.81,
+          "node": "W29B_MastGuyCable",
+          "evidence": "原站牌东侧实际斜拉钢索及端夹，末端位于已有根部碰撞范围内",
+          "partial": "固定，不新增操作。"
+        },
+        "realized": "原站牌东侧实际斜拉钢索及端夹，末端位于已有根部碰撞范围内",
+        "partial": "固定，不新增操作。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-1155": {
+      "id": "wg2b-1155",
+      "sourceName": "公交站台阶侧挡车石块",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-1155",
+        "at": [
+          -12.159222,
+          0.194077,
+          8.6275
+        ],
+        "stand": [
+          -12.35,
+          9.24
+        ],
+        "eye": [
+          -12.39,
+          0.87,
+          9.02
+        ],
+        "reach": 0.82
+      },
+      "sourceLedger": {
+        "id": "wg2b-1155",
+        "sourceEntry": {
+          "id": "wg2b-1155",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "公交站台阶侧挡车石块",
+          "scene": "站牌台阶两侧",
+          "interaction": "挡块固定；不可搬动。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_024",
+          "appearance": "台阶两侧置旧石挡块防车辆上阶，石面磨钝；块侧留擦痕；与坡道相邻。",
+          "purpose": "台阶挡边石件，衔接路侧挡车块。",
+          "implementation": "旧石挡块；磨钝；擦痕；台阶两侧。",
+          "blueprint": "sign",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_024.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-1155",
+          "at": [
+            -12.159222,
+            0.194077,
+            8.6275
+          ],
+          "stand": [
+            -12.35,
+            9.24
+          ],
+          "eye": [
+            -12.39,
+            0.87,
+            9.02
+          ],
+          "reach": 0.82,
+          "node": "W29B_RampSideStones",
+          "evidence": "西侧原人行缘石坡道两端独立小挡石，磨钝面",
+          "partial": "不改变可踏坡道或加新扶手。"
+        },
+        "realized": "西侧原人行缘石坡道两端独立小挡石，磨钝面",
+        "partial": "不改变可踏坡道或加新扶手。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2b-1402": {
+      "id": "wg2b-1402",
+      "sourceName": "站牌立柱地面挡块",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-transit.json",
+      "originalSourceSHA256": "4c7576e8ab4e87e2b5a48669a344b136ca40f02534f64df212473a3af65376e2",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "verified actual static geometry",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-1402",
+        "at": [
+          0.315562,
+          0.237464,
+          -0.291
+        ],
+        "stand": [
+          -0.03808,
+          0.05192
+        ],
+        "eye": [
+          0.09,
+          0.7,
+          -0.06
+        ],
+        "reach": 0.75
+      },
+      "sourceLedger": {
+        "id": "wg2b-1402",
+        "sourceEntry": {
+          "id": "wg2b-1402",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "站牌立柱地面挡块",
+          "scene": "站牌立柱周边地面",
+          "interaction": "挡块固定；不可搬动。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_029",
+          "appearance": "立柱根侧置旧石挡块防车辆上阶，石面磨钝；擦痕留边；砖面相邻。",
+          "purpose": "站牌根部挡块，衔接脚柱压石。",
+          "implementation": "旧石挡块；磨钝；擦痕；根侧布置。",
+          "blueprint": "sign",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_029.md"
+          },
+          "batch1": false
+        },
+        "status": "candidate-physical-partial",
+        "proposed": {
+          "id": "wg2b-1402",
+          "at": [
+            0.315562,
+            0.237464,
+            -0.291
+          ],
+          "stand": [
+            -0.03808,
+            0.05192
+          ],
+          "eye": [
+            0.09,
+            0.7,
+            -0.06
+          ],
+          "reach": 0.75,
+          "node": "W29B_MastBaseStone",
+          "evidence": "站牌原地脚另一独立小石挡块，非坡道两端挡石",
+          "partial": "固定，不搬动。"
+        },
+        "realized": "站牌原地脚另一独立小石挡块，非坡道两端挡石",
+        "partial": "固定，不搬动。",
+        "actualTriangleAndReachabilityProof": true,
+        "formalRegistered": false
+      }
+    },
+    "wg2a-0399": {
+      "id": "wg2a-0399",
+      "sourceName": "墙面旧挂历",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-home.json",
+      "originalSourceSHA256": "b96ef3ce53b65cb0a3822535dd5473947b62f5dc490ed6ec99a7f6f54d01e7c9",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29D_OldCalendar",
+      "limits": "无确定月份、不能取",
+      "focus": {
+        "id": "wg2a-0399",
+        "at": [
+          3.071667,
+          1.643333,
+          -0.140667
+        ],
+        "stand": [
+          3.12,
+          -1.02
+        ],
+        "eye": [
+          3.109367,
+          1.593933,
+          -0.826547
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0399",
+        "originalName": "墙面旧挂历",
+        "originalScene": "厨房/餐厅墙面。",
+        "source": "候选（家常墙面挂历，月份待复核）。",
+        "realization": "partial-static-observation",
+        "newUniqueGeometry": true,
+        "target": {
+          "id": "wg2a-0399",
+          "at": [
+            3.071667,
+            1.643333,
+            -0.140667
+          ],
+          "stand": [
+            3.12,
+            -1.02
+          ],
+          "eye": [
+            3.109367,
+            1.593933,
+            -0.826547
+          ]
+        },
+        "node": "W29D_OldCalendar",
+        "oldState": "preview-record-only_verified_by_parent",
+        "limitation": "无确定月份、不能取"
+      }
+    },
+    "wg2a-0448": {
+      "id": "wg2a-0448",
+      "sourceName": "玄关鞋拔",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-home.json",
+      "originalSourceSHA256": "b96ef3ce53b65cb0a3822535dd5473947b62f5dc490ed6ec99a7f6f54d01e7c9",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29D_ShoeHorn",
+      "limits": "只真实鞋拔及挂件，无鞋刷细沙",
+      "focus": {
+        "id": "wg2a-0448",
+        "at": [
+          2.573667,
+          1.17,
+          -0.200333
+        ],
+        "stand": [
+          2.57,
+          -1.0
+        ],
+        "eye": [
+          2.570807,
+          1.4898,
+          -0.824073
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0448",
+        "originalName": "玄关鞋拔",
+        "originalScene": "鞋柜旁墙面/台面。",
+        "source": "候选（玄关常规鞋拔）。",
+        "realization": "partial-static-observation",
+        "newUniqueGeometry": true,
+        "target": {
+          "id": "wg2a-0448",
+          "at": [
+            2.573667,
+            1.17,
+            -0.200333
+          ],
+          "stand": [
+            2.57,
+            -1.0
+          ],
+          "eye": [
+            2.570807,
+            1.4898,
+            -0.824073
+          ]
+        },
+        "node": "W29D_ShoeHorn",
+        "oldState": "preview-record-only_verified_by_parent",
+        "limitation": "只真实鞋拔及挂件，无鞋刷细沙"
+      }
+    },
+    "wg2a-0299": {
+      "id": "wg2a-0299",
+      "sourceName": "墙角电线走线槽",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-home.json",
+      "originalSourceSHA256": "b96ef3ce53b65cb0a3822535dd5473947b62f5dc490ed6ec99a7f6f54d01e7c9",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29D_SurfaceCableTrunking",
+      "limits": "静态线槽，无线路功能",
+      "focus": {
+        "id": "wg2a-0299",
+        "at": [
+          4.121667,
+          0.812333,
+          -0.163
+        ],
+        "stand": [
+          3.65,
+          -1.15
+        ],
+        "eye": [
+          3.856962,
+          1.243157,
+          -0.716916
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0299",
+        "originalName": "墙角电线走线槽",
+        "originalScene": "房间墙角，沿墙脚/天花板。",
+        "source": "候选（住宅常规明线槽）。",
+        "realization": "partial-static-observation",
+        "newUniqueGeometry": true,
+        "target": {
+          "id": "wg2a-0299",
+          "at": [
+            4.121667,
+            0.812333,
+            -0.163
+          ],
+          "stand": [
+            3.65,
+            -1.15
+          ],
+          "eye": [
+            3.856962,
+            1.243157,
+            -0.716916
+          ]
+        },
+        "node": "W29D_SurfaceCableTrunking",
+        "oldState": "preview-record-only_verified_by_parent",
+        "limitation": "静态线槽，无线路功能"
+      }
+    },
+    "wg2a-0342": {
+      "id": "wg2a-0342",
+      "sourceName": "厨房洗碗布架",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-home.json",
+      "originalSourceSHA256": "b96ef3ce53b65cb0a3822535dd5473947b62f5dc490ed6ec99a7f6f54d01e7c9",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29D_WashClothRail",
+      "limits": "实际布架、布，未做海绵钢丝球接水盆",
+      "focus": {
+        "id": "wg2a-0342",
+        "at": [
+          4.526333,
+          1.216667,
+          -4.71
+        ],
+        "stand": [
+          3.7,
+          -4.05
+        ],
+        "eye": [
+          3.972109,
+          1.460355,
+          -4.267336
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0342",
+        "originalName": "厨房洗碗布架",
+        "originalScene": "水槽旁墙面/台面。",
+        "source": "候选（家常厨房常规置物）。",
+        "realization": "partial-static-observation",
+        "newUniqueGeometry": true,
+        "target": {
+          "id": "wg2a-0342",
+          "at": [
+            4.526333,
+            1.216667,
+            -4.71
+          ],
+          "stand": [
+            3.7,
+            -4.05
+          ],
+          "eye": [
+            3.972109,
+            1.460355,
+            -4.267336
+          ]
+        },
+        "node": "W29D_WashClothRail",
+        "oldState": "preview-record-only_verified_by_parent",
+        "limitation": "实际布架、布，未做海绵钢丝球接水盆"
+      }
+    },
+    "wg2a-0491": {
+      "id": "wg2a-0491",
+      "sourceName": "客厅窗台小盆",
+      "originalSourceFile": "public/local-scene/details/world__world-city-donghai-home.json",
+      "originalSourceSHA256": "b96ef3ce53b65cb0a3822535dd5473947b62f5dc490ed6ec99a7f6f54d01e7c9",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29D_SmallSillPlant",
+      "limits": "小陶盆、盆土稀叶，未做玻璃罐/纸片；0441同族不计",
+      "focus": {
+        "id": "wg2a-0491",
+        "at": [
+          4.557433,
+          0.863,
+          -2.62
+        ],
+        "stand": [
+          3.77,
+          -3.52
+        ],
+        "eye": [
+          4.133877,
+          1.248671,
+          -3.104105
+        ]
+      },
+      "sourceLedger": {
+        "id": "wg2a-0491",
+        "originalName": "客厅窗台小盆",
+        "originalScene": "客厅窗台面小盆。",
+        "source": "候选（家常客厅小盆栽）。",
+        "realization": "partial-static-observation",
+        "newUniqueGeometry": true,
+        "target": {
+          "id": "wg2a-0491",
+          "at": [
+            4.557433,
+            0.863,
+            -2.62
+          ],
+          "stand": [
+            3.77,
+            -3.52
+          ],
+          "eye": [
+            4.133877,
+            1.248671,
+            -3.104105
+          ]
+        },
+        "node": "W29D_SmallSillPlant",
+        "oldState": "preview-record-only_verified_by_parent",
+        "limitation": "小陶盆、盆土稀叶，未做玻璃罐/纸片；0441同族不计"
+      }
+    },
+    "wg2b-0208": {
+      "id": "wg2b-0208",
+      "sourceName": "教室窗台盆栽与杂物",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_0208",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0208",
+        "at": [
+          -6.05922,
+          1.14755,
+          -0.17994
+        ],
+        "stand": [
+          -5.89,
+          -0.65
+        ],
+        "eye": [
+          -5.89,
+          1.58,
+          -0.65
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-0208",
+        "source": {
+          "id": "wg2b-0208",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "教室窗台盆栽与杂物",
+          "scene": "教室侧窗窗台",
+          "interaction": "可查看窗台物件；盆栽不可移动。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_005",
+          "appearance": "窗台摆小盆绿植、粉笔盒、水杯；盆沿土痕；玻璃旁贴作业纸条。",
+          "purpose": "教室窗台生活化布置。",
+          "implementation": "物件分组；绿植状态普通；纸条胶带固定；窗台积灰。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_005.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-0208",
+          "at": [
+            -6.05922,
+            1.14755,
+            -0.17994
+          ],
+          "stand": [
+            -5.89,
+            -0.65
+          ],
+          "eye": [
+            -5.89,
+            1.58,
+            -0.65
+          ],
+          "reach": 0.9
+        },
+        "blocks": [],
+        "node": "W29E_0208",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "真实内窗台小盆、土、叶、纸盒；静态",
+        "actualRay": {
+          "id": "wg2b-0208",
+          "firstHit": "W29E_0208",
+          "distance": 0.6607570052146912,
+          "at": [
+            -6.05922,
+            1.14755,
+            -0.17994
+          ],
+          "stand": [
+            -5.89,
+            -0.65
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-1156": {
+      "id": "wg2b-1156",
+      "sourceName": "教室后墙小组评比栏",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_1156",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-1156",
+        "at": [
+          -8.28,
+          1.65961,
+          -0.14
+        ],
+        "stand": [
+          -8.28,
+          -0.75
+        ],
+        "eye": [
+          -8.28,
+          1.58,
+          -0.75
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-1156",
+        "source": {
+          "id": "wg2b-1156",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "教室后墙小组评比栏",
+          "scene": "教室后墙公告区",
+          "interaction": "可查看评比栏；不可揭。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_024",
+          "appearance": "后墙纸栏列小组评比记号，红纸贴格；胶带贴墙；边角卷皱。",
+          "purpose": "班级小组评比陈设，衔接学习园地。",
+          "implementation": "纸栏；红纸格；胶带；卷皱。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_024.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-1156",
+          "at": [
+            -8.28,
+            1.65961,
+            -0.14
+          ],
+          "stand": [
+            -8.28,
+            -0.75
+          ],
+          "eye": [
+            -8.28,
+            1.58,
+            -0.75
+          ],
+          "reach": 0.9
+        },
+        "blocks": [],
+        "node": "W29E_1156",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "红纸分组格与物理记号；不含真实学生姓名",
+        "actualRay": {
+          "id": "wg2b-1156",
+          "firstHit": "W29E_1156",
+          "distance": 0.6151729226112366,
+          "at": [
+            -8.28,
+            1.65961,
+            -0.14
+          ],
+          "stand": [
+            -8.28,
+            -0.75
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-0311": {
+      "id": "wg2b-0311",
+      "sourceName": "校内车棚锁车桩",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_0311",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0311",
+        "at": [
+          -13.11688,
+          0.67052,
+          -11.21357
+        ],
+        "stand": [
+          -13.62,
+          -11.32
+        ],
+        "eye": [
+          -13.62,
+          1.58,
+          -11.32
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-0311",
+        "source": {
+          "id": "wg2b-0311",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "校内车棚锁车桩",
+          "scene": "校园自行车棚内",
+          "interaction": "车辆不可骑走；锁桩固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_007",
+          "appearance": "固定锁车桩一排，车辆用链锁拴桩；桩体金属；地面砖缝草。",
+          "purpose": "校内车辆拴锁设施，衔接 0204 车棚雨棚。",
+          "implementation": "锁桩分组；链锁两种；砖缝草；学生车辆。",
+          "blueprint": "canopy",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_007.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-0311",
+          "at": [
+            -13.11688,
+            0.67052,
+            -11.21357
+          ],
+          "stand": [
+            -13.62,
+            -11.32
+          ],
+          "eye": [
+            -13.62,
+            1.58,
+            -11.32
+          ],
+          "reach": 0.9
+        },
+        "blocks": [
+          [
+            -13.105,
+            -11.78,
+            0.27,
+            0.12
+          ],
+          [
+            -13.105,
+            -11.21,
+            0.27,
+            0.12
+          ],
+          [
+            -13.105,
+            -10.65,
+            0.27,
+            0.12
+          ]
+        ],
+        "node": "W29E_0311",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "真实金属U形锁桩排，非编号插座；不上锁动作",
+        "actualRay": {
+          "id": "wg2b-0311",
+          "firstHit": "W29E_0311",
+          "distance": 1.044800043106079,
+          "at": [
+            -13.11688,
+            0.67052,
+            -11.21357
+          ],
+          "stand": [
+            -13.62,
+            -11.32
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-0313": {
+      "id": "wg2b-0313",
+      "sourceName": "沙坑边工具筐",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_0313",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0313",
+        "at": [
+          -9.19523,
+          0.38599,
+          3.9456
+        ],
+        "stand": [
+          -9.15,
+          3.43
+        ],
+        "eye": [
+          -9.15,
+          1.58,
+          3.43
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-0313",
+        "source": {
+          "id": "wg2b-0313",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "沙坑边工具筐",
+          "scene": "操场沙坑旁",
+          "interaction": "可查看工具筐；工具可拿起（候选）。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_007",
+          "appearance": "编织筐放沙铲 / 耙子；筐边沾沙；沙面留工具痕迹。",
+          "purpose": "沙坑活动工具收纳，衔接 0216 沙坑器材。",
+          "implementation": "筐编织；工具沾沙；沙面痕迹；体育课使用。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_007.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-0313",
+          "at": [
+            -9.19523,
+            0.38599,
+            3.9456
+          ],
+          "stand": [
+            -9.15,
+            3.43
+          ],
+          "eye": [
+            -9.15,
+            1.58,
+            3.43
+          ],
+          "reach": 0.9
+        },
+        "blocks": [
+          [
+            -9.2,
+            4.0,
+            0.45,
+            0.45
+          ]
+        ],
+        "node": "W29E_0313",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "独立沙铲/小耙工具筐，非原跳绳篮；静态",
+        "actualRay": {
+          "id": "wg2b-0313",
+          "firstHit": "W29E_0313",
+          "distance": 1.3013719320297241,
+          "at": [
+            -9.19523,
+            0.38599,
+            3.9456
+          ],
+          "stand": [
+            -9.15,
+            3.43
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-0612": {
+      "id": "wg2b-0612",
+      "sourceName": "体育馆器材储物柜",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_0612",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0612",
+        "at": [
+          1.42,
+          0.9225,
+          -5.1
+        ],
+        "stand": [
+          1.98,
+          -5.1
+        ],
+        "eye": [
+          1.98,
+          1.58,
+          -5.1
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-0612",
+        "source": {
+          "id": "wg2b-0612",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "体育馆器材储物柜",
+          "scene": "体育馆内靠墙",
+          "interaction": "柜门可开合（候选）；柜体固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_013",
+          "appearance": "高储物柜分格放球类 / 护具 / 跳绳；柜门编号；柜顶摞旧垫；柜门缝积灰。",
+          "purpose": "体育馆器材收纳空间，衔接器材借用登记台。",
+          "implementation": "分格分组；编号；球类护具；柜顶旧垫。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_013.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-0612",
+          "at": [
+            1.42,
+            0.9225,
+            -5.1
+          ],
+          "stand": [
+            1.98,
+            -5.1
+          ],
+          "eye": [
+            1.98,
+            1.58,
+            -5.1
+          ],
+          "reach": 0.9
+        },
+        "blocks": [
+          [
+            1.24,
+            -5.1,
+            0.43,
+            0.94
+          ]
+        ],
+        "node": "W29E_0612",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "独立墙边开敞高柜，球与折叠垫；不冒领原GearDoor，柜门开启未做",
+        "actualRay": {
+          "id": "wg2b-0612",
+          "firstHit": "W29E_0612",
+          "distance": 0.8636587858200073,
+          "at": [
+            1.42,
+            0.9225,
+            -5.1
+          ],
+          "stand": [
+            1.98,
+            -5.1
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-1260": {
+      "id": "wg2b-1260",
+      "sourceName": "单杠底座周边护土",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_1260",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-1260",
+        "at": [
+          10.14,
+          0.029,
+          5.87
+        ],
+        "stand": [
+          9.8,
+          6.0
+        ],
+        "eye": [
+          9.8,
+          1.58,
+          6.0
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-1260",
+        "source": {
+          "id": "wg2b-1260",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "单杠底座周边护土",
+          "scene": "操场单双杠底座",
+          "interaction": "护土固定；体育课使用。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_026",
+          "appearance": "杠座周边铺护土垫层，垫面旧化；边缘压石；地面硬化。",
+          "purpose": "器械底座护边，衔接缓冲软垫。",
+          "implementation": "护土垫；压石；硬化地面；杠座周边。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_026.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-1260",
+          "at": [
+            10.14,
+            0.029,
+            5.87
+          ],
+          "stand": [
+            9.8,
+            6.0
+          ],
+          "eye": [
+            9.8,
+            1.58,
+            6.0
+          ],
+          "reach": 0.9
+        },
+        "blocks": [],
+        "node": "W29E_1260",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "原单杠真实底座外围独立地垫、压边石；不是同一钢柱",
+        "actualRay": {
+          "id": "wg2b-1260",
+          "firstHit": "W29E_1260",
+          "distance": 1.593141794204712,
+          "at": [
+            10.14,
+            0.029,
+            5.87
+          ],
+          "stand": [
+            9.8,
+            6.0
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-1660": {
+      "id": "wg2b-1660",
+      "sourceName": "操场跑道边线漆痕",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_1660",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-1660",
+        "at": [
+          -1.8575,
+          0.019,
+          12.22963
+        ],
+        "stand": [
+          -1.85,
+          11.65
+        ],
+        "eye": [
+          -1.85,
+          1.58,
+          11.65
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-1660",
+        "source": {
+          "id": "wg2b-1660",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "操场跑道边线漆痕",
+          "scene": "操场跑道边沿",
+          "interaction": "线固定；跑道可踏。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_034",
+          "appearance": "跑道边线漆条褪色，漆面开裂；线边磨淡；沿道延伸。",
+          "purpose": "跑道标识线，衔接操场单杠架。",
+          "implementation": "漆线；褪色；开裂；沿道延伸。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_034.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-1660",
+          "at": [
+            -1.8575,
+            0.019,
+            12.22963
+          ],
+          "stand": [
+            -1.85,
+            11.65
+          ],
+          "eye": [
+            -1.85,
+            1.58,
+            11.65
+          ],
+          "reach": 0.9
+        },
+        "blocks": [],
+        "node": "W29E_1660",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "沿既有跑道边沿独立磨损漆条，不改跑线/控制",
+        "actualRay": {
+          "id": "wg2b-1660",
+          "firstHit": "W29E_1660",
+          "distance": 1.6651573181152344,
+          "at": [
+            -1.8575,
+            0.019,
+            12.22963
+          ],
+          "stand": [
+            -1.85,
+            11.65
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-1308": {
+      "id": "wg2b-1308",
+      "sourceName": "还书登记台软垫",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_1308",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-1308",
+        "at": [
+          -3.58,
+          0.857,
+          -10.05
+        ],
+        "stand": [
+          -4.4,
+          -10.08
+        ],
+        "eye": [
+          -4.4,
+          1.58,
+          -10.08
+        ],
+        "reach": 0.941
+      },
+      "sourceLedger": {
+        "id": "wg2b-1308",
+        "source": {
+          "id": "wg2b-1308",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "还书登记台软垫",
+          "scene": "图书馆借阅台面",
+          "interaction": "软垫固定；登记本可翻阅。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_027",
+          "appearance": "台面铺旧软垫置登记本，垫面磨毛；边角压痕；与台灯相邻。",
+          "purpose": "借阅台桌面软垫，衔接还书台小台灯。",
+          "implementation": "软垫；磨毛；压痕；台面铺设。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_027.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-1308",
+          "at": [
+            -3.58,
+            0.857,
+            -10.05
+          ],
+          "stand": [
+            -4.4,
+            -10.08
+          ],
+          "eye": [
+            -4.4,
+            1.58,
+            -10.08
+          ],
+          "reach": 0.941
+        },
+        "blocks": [],
+        "node": "W29E_1308",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "独立登记本垫，不是1709还书示例练习垫；静态",
+        "actualRay": {
+          "id": "wg2b-1308",
+          "firstHit": "W29E_1308",
+          "distance": 1.0936311483383179,
+          "at": [
+            -3.58,
+            0.857,
+            -10.05
+          ],
+          "stand": [
+            -4.4,
+            -10.08
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-0262": {
+      "id": "wg2b-0262",
+      "sourceName": "图书馆还书车",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_0262",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0262",
+        "at": [
+          -7.9058,
+          0.7555,
+          -11.6714
+        ],
+        "stand": [
+          -7.77,
+          -11.07
+        ],
+        "eye": [
+          -7.77,
+          1.58,
+          -11.07
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-0262",
+        "source": {
+          "id": "wg2b-0262",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "图书馆还书车",
+          "scene": "阅览区过道",
+          "interaction": "推车 NPC 移动；书籍不可取走。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_006",
+          "appearance": "两层小推车，摞待归架书籍；车轮静音；车把挂还书袋。",
+          "purpose": "图书流转工具细节。",
+          "implementation": "两层摞书；小车轮；还书袋；与书架 0161 配套。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_006.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-0262",
+          "at": [
+            -7.9058,
+            0.7555,
+            -11.6714
+          ],
+          "stand": [
+            -7.77,
+            -11.07
+          ],
+          "eye": [
+            -7.77,
+            1.58,
+            -11.07
+          ],
+          "reach": 0.9
+        },
+        "blocks": [
+          [
+            -7.91,
+            -11.69,
+            0.4,
+            0.56
+          ]
+        ],
+        "node": "W29E_0262",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "真实两层推车与待归书；与现有还书篮不同；推动未实现",
+        "actualRay": {
+          "id": "wg2b-0262",
+          "firstHit": "W29E_0262",
+          "distance": 1.0295262336730957,
+          "at": [
+            -7.9058,
+            0.7555,
+            -11.6714
+          ],
+          "stand": [
+            -7.77,
+            -11.07
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    },
+    "wg2b-0661": {
+      "id": "wg2b-0661",
+      "sourceName": "体育馆羽毛球场标线",
+      "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+      "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+      "statusV28": "preview-record-only",
+      "partial": true,
+      "geometry": "new",
+      "disposition": "candidate-native-physical-observation",
+      "newFocusCountIfIntegrated": 1,
+      "implemented": "W29E_0661",
+      "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+      "focus": {
+        "id": "wg2b-0661",
+        "at": [
+          5.68991,
+          0.0265,
+          -2.61986
+        ],
+        "stand": [
+          5.41,
+          -2.2
+        ],
+        "eye": [
+          5.41,
+          1.58,
+          -2.2
+        ],
+        "reach": 0.9
+      },
+      "sourceLedger": {
+        "id": "wg2b-0661",
+        "source": {
+          "id": "wg2b-0661",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "体育馆羽毛球场标线",
+          "scene": "体育馆内场地",
+          "interaction": "场地固定；活动时段使用。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_014",
+          "appearance": "木地板 / 地胶画羽毛球场标线，网柱可插放；场边放球拍；地面磨亮。",
+          "purpose": "体育馆羽球场地，衔接体育馆储物柜。",
+          "implementation": "标线；网柱；球拍；地面磨亮；课余使用。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_014.md"
+          },
+          "batch1": false
+        },
+        "target": {
+          "id": "wg2b-0661",
+          "at": [
+            5.68991,
+            0.0265,
+            -2.61986
+          ],
+          "stand": [
+            5.41,
+            -2.2
+          ],
+          "eye": [
+            5.41,
+            1.58,
+            -2.2
+          ],
+          "reach": 0.9
+        },
+        "blocks": [],
+        "node": "W29E_0661",
+        "status": "candidate-partial-static-observation",
+        "implementationLimit": "现有多用场地内独立黄色简化练习线，不宣称正式比赛标准、插网柱或挥拍行为",
+        "actualRay": {
+          "id": "wg2b-0661",
+          "firstHit": "W29E_0661",
+          "distance": 1.6333996057510376,
+          "at": [
+            5.68991,
+            0.0265,
+            -2.61986
+          ],
+          "stand": [
+            5.41,
+            -2.2
+          ],
+          "blocked": false,
+          "connectedWithinGrid": true
+        }
+      }
+    }
+  },
+  "aliases": [],
+  "held": [
+    {
+      "id": "wg2a-0233",
+      "sourceName": "甲板缆绳固定环",
+      "disposition": "held-not-admitted",
+      "reason": "现有舷侧环实物探查到，但随原船摆动固定焦点偏差最高约5.4cm且命中面变化，本批无新控制器，保留正式原船、暂不提升。",
+      "workerDisposition": {
+        "id": "wg2a-0233",
+        "originalName": "甲板缆绳固定环",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "现有舷侧环实物探查到，但随原船摆动固定焦点偏差最高约5.4cm且命中面变化，本批无新控制器，保留正式原船、暂不提升。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-0431",
+      "sourceName": "系缆桩群底座",
+      "disposition": "held-not-admitted",
+      "reason": "现有4个底座是分开的独立浅垫，未证明原要求连续群台；既有底盘不重复聚合冒充。",
+      "workerDisposition": {
+        "id": "wg2a-0431",
+        "originalName": "系缆桩群底座",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "现有4个底座是分开的独立浅垫，未证明原要求连续群台；既有底盘不重复聚合冒充。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-0439",
+      "sourceName": "岸线水洼",
+      "disposition": "held-not-admitted",
+      "reason": "源还要求雨后倒映和日晒变浅，真实动态未做；不以静态色斑冒充。",
+      "workerDisposition": {
+        "id": "wg2a-0439",
+        "originalName": "岸线水洼",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "源还要求雨后倒映和日晒变浅，真实动态未做；不以静态色斑冒充。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-0538",
+      "sourceName": "系船柱绳磨浅沟",
+      "disposition": "held-not-admitted",
+      "reason": "旧地面实际有绳磨弧形线，但无证据有真正刻蚀浅沟；不以浅线冒充沟槽。",
+      "workerDisposition": {
+        "id": "wg2a-0538",
+        "originalName": "系船柱绳磨浅沟",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "旧地面实际有绳磨弧形线，但无证据有真正刻蚀浅沟；不以浅线冒充沟槽。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-0834",
+      "sourceName": "码头旧缆绳桩耳",
+      "disposition": "held-not-admitted",
+      "reason": "与0784耳环同族，未证明独立原实体；不另立焦点或宣称alias。",
+      "workerDisposition": {
+        "id": "wg2a-0834",
+        "originalName": "码头旧缆绳桩耳",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "与0784耳环同族，未证明独立原实体；不另立焦点或宣称alias。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-0884",
+      "sourceName": "码头缆绳桩磨耳",
+      "disposition": "held-not-admitted",
+      "reason": "同0784耳类，未证独立原实体，保留待核。",
+      "workerDisposition": {
+        "id": "wg2a-0884",
+        "originalName": "码头缆绳桩磨耳",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "同0784耳类，未证独立原实体，保留待核。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-0984",
+      "sourceName": "码头缆绳桩磨盘",
+      "disposition": "held-not-admitted",
+      "reason": "同0934底盘磨盘类，未证独立原实体，保留待核。",
+      "workerDisposition": {
+        "id": "wg2a-0984",
+        "originalName": "码头缆绳桩磨盘",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "同0934底盘磨盘类，未证独立原实体，保留待核。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-1034",
+      "sourceName": "码头缆绳桩磨耳盘",
+      "disposition": "held-not-admitted",
+      "reason": "同0934底盘类，未证独立原实体，保留待核。",
+      "workerDisposition": {
+        "id": "wg2a-1034",
+        "originalName": "码头缆绳桩磨耳盘",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "同0934底盘类，未证独立原实体，保留待核。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-1084",
+      "sourceName": "码头缆绳桩底盘盘",
+      "disposition": "held-not-admitted",
+      "reason": "同0934底盘类，未证独立原实体，保留待核。",
+      "workerDisposition": {
+        "id": "wg2a-1084",
+        "originalName": "码头缆绳桩底盘盘",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "同0934底盘类，未证独立原实体，保留待核。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-1031",
+      "sourceName": "港口装卸卸扣环销",
+      "disposition": "held-not-admitted",
+      "reason": "与0981横销近义/环销结构需进一步区分，未证独立，不反复计数。",
+      "workerDisposition": {
+        "id": "wg2a-1031",
+        "originalName": "港口装卸卸扣环销",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "与0981横销近义/环销结构需进一步区分，未证独立，不反复计数。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-1081",
+      "sourceName": "港口装卸卸扣销环",
+      "disposition": "held-not-admitted",
+      "reason": "与0981销环/眼件同族但非完全可证同物，未独立制作，不计。",
+      "workerDisposition": {
+        "id": "wg2a-1081",
+        "originalName": "港口装卸卸扣销环",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "与0981销环/眼件同族但非完全可证同物，未独立制作，不计。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-1131",
+      "sourceName": "港口装卸卸扣销轴",
+      "disposition": "held-not-admitted",
+      "reason": "与0981横销轴同族，未证新的独立实物，不另计。",
+      "workerDisposition": {
+        "id": "wg2a-1131",
+        "originalName": "港口装卸卸扣销轴",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "与0981横销轴同族，未证新的独立实物，不另计。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-0988",
+      "sourceName": "码头候工棚旧梁根",
+      "disposition": "held-not-admitted",
+      "reason": "既有棚为钢，未证原木裂梁根、旧门槛和靠墙环境，现新增1438仅实做金属梁脚片。",
+      "workerDisposition": {
+        "id": "wg2a-0988",
+        "originalName": "码头候工棚旧梁根",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "既有棚为钢，未证原木裂梁根、旧门槛和靠墙环境，现新增1438仅实做金属梁脚片。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-1936",
+      "sourceName": "岸边旧铁钉碎片",
+      "disposition": "held-not-admitted",
+      "reason": "原滩岸沙泥、藻与真实潮痕需要独立宿主支撑；本轮不在不可达水侧造新目标。",
+      "workerDisposition": {
+        "id": "wg2a-1936",
+        "originalName": "岸边旧铁钉碎片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "原滩岸沙泥、藻与真实潮痕需要独立宿主支撑；本轮不在不可达水侧造新目标。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-2286",
+      "sourceName": "港池旧浮球缆绳片",
+      "disposition": "held-not-admitted",
+      "reason": "旧港确有动态浮球及缆绳，但未证精确与新增源同一系缆端且固定焦点逐相位可靠；保留原动态，不新增或重复冒领。",
+      "workerDisposition": {
+        "id": "wg2a-2286",
+        "originalName": "港池旧浮球缆绳片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "旧港确有动态浮球及缆绳，但未证精确与新增源同一系缆端且固定焦点逐相位可靠；保留原动态，不新增或重复冒领。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-2435",
+      "sourceName": "冰库旧冰钩铁铲片",
+      "disposition": "held-not-admitted",
+      "reason": "源要求独立冰钩与铁铲及冰碴/胶布，现有冰铲已用于2785，不复算既有0685。",
+      "workerDisposition": {
+        "id": "wg2a-2435",
+        "originalName": "冰库旧冰钩铁铲片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "源要求独立冰钩与铁铲及冰碴/胶布，现有冰铲已用于2785，不复算既有0685。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-2487",
+      "sourceName": "渔船旧锚链挡浪板片",
+      "disposition": "held-not-admitted",
+      "reason": "现旧船实有修补舷板，但未证明独立挡浪板/板边缠绳，不另立原ID。",
+      "workerDisposition": {
+        "id": "wg2a-2487",
+        "originalName": "渔船旧锚链挡浪板片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "现旧船实有修补舷板，但未证明独立挡浪板/板边缠绳，不另立原ID。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-2535",
+      "sourceName": "冰库旧冰铲木柄片",
+      "disposition": "held-not-admitted",
+      "reason": "冰铲木柄与2785同一实物疑似；无法证独立第二把，不复算。",
+      "workerDisposition": {
+        "id": "wg2a-2535",
+        "originalName": "冰库旧冰铲木柄片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "冰铲木柄与2785同一实物疑似；无法证独立第二把，不复算。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2a-2633",
+      "sourceName": "港务旧岗亭台账片",
+      "disposition": "held-not-admitted",
+      "reason": "原台账本与2333现有旧登记本相似，未证同一或另一本，不再计数。",
+      "workerDisposition": {
+        "id": "wg2a-2633",
+        "originalName": "港务旧岗亭台账片",
+        "originalV28Status": "preview-record-only",
+        "disposition": "held-not-admitted",
+        "reason": "原台账本与2333现有旧登记本相似，未证同一或另一本，不再计数。",
+        "formalAcceptance": false
+      }
+    },
+    {
+      "id": "wg2b-0003",
+      "sourceName": "公交车厢内景（扶手吊环线路图报站屏）",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0003",
+        "sourceEntry": {
+          "id": "wg2b-0003",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "公交车厢内景（扶手吊环线路图报站屏）",
+          "scene": "行驶中的沿海线路公交车内部，前后门之间的中段车厢。",
+          "interaction": "视角可在车厢内穿行；可看吊环随车辆晃动；报站屏滚动显示当前站 / 下一站 / 换乘提示；车窗可映出街景掠过。",
+          "source": "车厢制式为候选；车辆穿行于东海市沿海城区为既有设定（`characters.ts` 东海市档案）。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_001",
+          "appearance": "车厢净高约 2.3m；顶部纵向扶手横杆（直径约 3.2cm 银色金属），吊环为黄/橙双色塑料握把，间距约 0.45m 一排；两侧车窗为密封圆角窗，窗下为浅灰塑料内饰板；前门上方悬挂线路走向图（塑封 A3 幅面）；车厢前部壁挂窄条电子报站屏（约 0.9m×0.18m，黑底白字）；座椅为蓝色塑料连排座，窗沿有少量硬币磨痕。",
+          "purpose": "提供\"乘公交穿行城市\"的沉浸感；吊环晃动、报站屏文字是车厢内最主要的动态生活细节。",
+          "implementation": "吊环做轻量弹簧/摆动骨骼，车辆加减速时前后摆动；线路图节点高亮当前站；报站屏文字由线路站序表驱动，到站切换；内饰塑料件做轻微使用划痕，地板为防滑灰胶板。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_001.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "旧车体、扶手、座椅、显示几何已存在，原行车/报站全动态不完整；不重复建主车厢。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0105",
+      "sourceName": "共享助力车停放区与调度车",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0105",
+        "sourceEntry": {
+          "id": "wg2b-0105",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "共享助力车停放区与调度车",
+          "scene": "街角空地、地铁站 / 公交站旁。",
+          "interaction": "可查看车辆；车辆不可扫码骑行（候选接口）；调度车 NPC 整理动作。",
+          "source": "候选（现实城市共享出行为既有现实背景）。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_003",
+          "appearance": "地面划出停放区标线，一排共享自行车 / 助力车，车筐 / 尾箱各异；调度小货车在区旁整理车辆；车把挂号码牌。",
+          "purpose": "城市短途代步补充，与私人自行车停车架区分。",
+          "implementation": "停放区标线贴图；车辆分组排列；调度车装卸动作循环；号码牌占位；不出现架空品牌。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_003.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "旧多组共享/助力车实物已有，调度小货车及搬运动作未做。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0256",
+      "sourceName": "共享单车调度搬运",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0256",
+        "sourceEntry": {
+          "id": "wg2b-0256",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "共享单车调度搬运",
+          "scene": "停车点旁调度小货车",
+          "interaction": "调度动作循环；车辆不可骑走。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_006",
+          "appearance": "工人从车上搬卸单车，码放整齐；车辆捆扎绳；车筐朝前。",
+          "purpose": "共享车辆补给调度行为。",
+          "implementation": "搬卸动作；车辆码放；捆扎绳；与 0157 停车点配套。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_006.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "未有实际调度车辆及搬运NPC宿主，不为凑数。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0354",
+      "sourceName": "路口行人等候岛",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0354",
+        "sourceEntry": {
+          "id": "wg2b-0354",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "路口行人等候岛",
+          "scene": "宽路口斑马线中段",
+          "interaction": "可站立等候；护柱固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_008",
+          "appearance": "安全岛高出路面，立护柱与小标牌；岛面铺防滑砖；行人红灯时停留。",
+          "purpose": "宽路中途过街停留空间，衔接 0154 暂停步区。",
+          "implementation": "岛面防滑砖；护柱；小标牌；行人分批过街。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_008.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "真实斑马线中段无抬高安全岛，0204仅现有路缘等待线，并非真正独立安全岛。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0452",
+      "sourceName": "车内扶杆吊环编号",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0452",
+        "sourceEntry": {
+          "id": "wg2b-0452",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "车内扶杆吊环编号",
+          "scene": "车厢吊环编组",
+          "interaction": "吊环随车体晃动；可抓扶。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_010",
+          "appearance": "吊环握把下贴小编号，塑料磨亮；横杆包浆；绳带起毛。",
+          "purpose": "吊环编组细节，衔接 0402 扶杆底座。",
+          "implementation": "小编号贴；握把磨白；绳带起毛；编组排列。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_010.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "原吊环实际有多个已绑定摇摆/抓扶的旧层级；不改老节点附加误动标签，待将来正确处理。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0454",
+      "sourceName": "路口缘石坡道",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0454",
+        "sourceEntry": {
+          "id": "wg2b-0454",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "路口缘石坡道",
+          "scene": "路口人行道与路缘交接",
+          "interaction": "可推行 / 行走；坡道固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_010",
+          "appearance": "路缘切出缓坡，铺防滑砖；旁设双层扶手；盲道接入。",
+          "purpose": "无障碍过街坡道，衔接 0056 无障碍坡道。",
+          "implementation": "缓坡防滑砖；双层扶手；盲道砖；坡道圆滑。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_010.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "原B5坡道双层扶手/盲道已实物验证，可能同物来源，待正式台账判定别名。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0456",
+      "sourceName": "街边车辆停放朝向",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0456",
+        "sourceEntry": {
+          "id": "wg2b-0456",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "街边车辆停放朝向",
+          "scene": "路边 / 停车架车辆",
+          "interaction": "可查看车辆；不可骑走。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_010",
+          "appearance": "车辆统一朝向停放，车筐朝前；车架分组；车锁各异。",
+          "purpose": "停车秩序朝向细节，衔接 0306 停放架群。",
+          "implementation": "朝向一致；车架分组；链锁两种；地面标线。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_010.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "旧实体成组停车朝向和锁具已存在，可能同因同物，不新增几何计数。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0555",
+      "sourceName": "车厢连接风挡折棚",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0555",
+        "sourceEntry": {
+          "id": "wg2b-0555",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "车厢连接风挡折棚",
+          "scene": "两节车厢连接处",
+          "interaction": "可穿行连接处；折棚随车身微动。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_012",
+          "appearance": "折棚风挡连接两节车厢，橡胶褶皱；棚内扶杆；连接处地板带台阶。",
+          "purpose": "车厢衔接空间细节。",
+          "implementation": "折棚褶皱；扶杆；台阶；车身晃动轻微联动。",
+          "blueprint": "canopy",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_012.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "实际是单节车厢，没有第二节或风挡连接宿主。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0851",
+      "sourceName": "始末站候车棚立柱",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0851",
+        "sourceEntry": {
+          "id": "wg2b-0851",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "始末站候车棚立柱",
+          "scene": "始末站候车棚",
+          "interaction": "棚下候车；立柱固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_018",
+          "appearance": "候车棚立柱间隔支撑顶棚，柱面磨白；柱脚固定地面；柱间留候车位。",
+          "purpose": "端点候车棚结构件，衔接候车雨棚立柱。",
+          "implementation": "立柱分组；磨白；柱脚；顶棚支撑。",
+          "blueprint": "canopy",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_018.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "原终点现有司机休息棚不是已确认乘客端点棚；不强行改造。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0852",
+      "sourceName": "车内后窗小观景角",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0852",
+        "sourceEntry": {
+          "id": "wg2b-0852",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "车内后窗小观景角",
+          "scene": "车厢后窗",
+          "interaction": "可靠窗眺望；窗固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_018",
+          "appearance": "后窗玻璃宽敞，框边磨亮；窗沿留扶手；窗外街景后移。",
+          "purpose": "车厢后窗观景细节，衔接侧窗玻璃。",
+          "implementation": "后窗框；扶手；街景后移。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_018.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "现有宽后窗与原扶手存在，柜座布局遮/阻实际独立新扶手近看，初版真实首射线/可达失败，保留失败证据，未纳入最终GLB。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-0901",
+      "sourceName": "始末站回车停车位",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-0901",
+        "sourceEntry": {
+          "id": "wg2b-0901",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "始末站回车停车位",
+          "scene": "公交始末站场地",
+          "interaction": "车辆进出停靠；车位固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_019",
+          "appearance": "场地内划回车与临时停车位，标线磨淡；空地留车位；边角堆清扫工具。",
+          "purpose": "端点回车停车场地，衔接始末站回车区。",
+          "implementation": "车位标线；回车位；清扫工具；收班停靠。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_019.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "0205同类回车区域来源但未有真实完整车位或调度动作，不能作为另一个实物。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-1251",
+      "sourceName": "吊环塑封编号小贴",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-1251",
+        "sourceEntry": {
+          "id": "wg2b-1251",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "吊环塑封编号小贴",
+          "scene": "车厢过道吊环下方",
+          "interaction": "编号贴可查看；环固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_026",
+          "appearance": "吊环下贴塑封编号小贴，贴纸泛黄；边角卷翘；环面磨亮。",
+          "purpose": "吊环编号标识层，衔接吊环编号。",
+          "implementation": "塑封小贴；泛黄；卷翘；环下张贴。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_026.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "与0452吊环编号近同物且原动态层级需保真，不重复挂点。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2b-1451",
+      "sourceName": "车内顶棚通风小天窗",
+      "disposition": "held-not-admitted",
+      "reason": "source audit kept; no new separate physical candidate",
+      "workerDisposition": {
+        "id": "wg2b-1451",
+        "sourceEntry": {
+          "id": "wg2b-1451",
+          "zone": "world",
+          "subarea": "world:city-donghai-transit",
+          "theme": "公共交通",
+          "name": "车内顶棚通风小天窗",
+          "scene": "车厢顶棚中段",
+          "interaction": "天窗可掀（候选）；边框固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_030",
+          "appearance": "顶棚嵌可掀小天窗，玻璃微灰；边框旧化；拉手绳垂落。",
+          "purpose": "车厢顶通风采光件，衔接顶棚灯罩。",
+          "implementation": "小天窗；微灰玻璃；旧化边框；拉绳；顶置。",
+          "blueprint": "canopy",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_030.md"
+          },
+          "batch1": false
+        },
+        "status": "held-no-independent-new-target",
+        "proposed": null,
+        "realized": null,
+        "partial": "旧车顶无已确认实际小天窗；切开老车顶影响原几何和材质，仅原设定暂保留。",
+        "actualTriangleAndReachabilityProof": false,
+        "formalRegistered": false
+      }
+    },
+    {
+      "id": "wg2a-0441",
+      "sourceName": "客厅窗台花盆",
+      "disposition": "held-not-admitted",
+      "reason": "same object family, no duplicate anchor; remaining original source details not independently proven",
+      "workerDisposition": {
+        "id": "wg2a-0441",
+        "reason": "same object family, no duplicate anchor; remaining original source details not independently proven"
+      }
+    },
+    {
+      "id": "wg2b-0564",
+      "sourceName": "教室储物柜排",
+      "disposition": "held-not-admitted",
+      "reason": [
+        "old reachable route obstructed wg2b-0109,wg2b-0208"
+      ],
+      "workerDisposition": {
+        "id": "wg2b-0564",
+        "reason": [
+          "old reachable route obstructed wg2b-0109,wg2b-0208"
+        ],
+        "source": {
+          "id": "wg2b-0564",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "教室储物柜排",
+          "scene": "教室后墙靠墙",
+          "interaction": "柜门可开合（候选）；柜体固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_012",
+          "appearance": "窄储物柜排成一排，小柜门配编号牌；柜面放书包与外套；柜门缝隙积灰。",
+          "purpose": "教室储物空间补充，衔接杂物柜。",
+          "implementation": "小柜分组；编号；书包外套；缝隙积灰。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_012.md"
+          },
+          "batch1": false
+        }
+      }
+    },
+    {
+      "id": "wg2b-0710",
+      "sourceName": "储物柜钥匙挂牌",
+      "disposition": "held-not-admitted",
+      "reason": [
+        "missing accepted storage cabinet"
+      ],
+      "workerDisposition": {
+        "id": "wg2b-0710",
+        "reason": [
+          "missing accepted storage cabinet"
+        ],
+        "source": {
+          "id": "wg2b-0710",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "储物柜钥匙挂牌",
+          "scene": "教室储物柜",
+          "interaction": "钥匙牌固定；柜门可开合（候选）。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_015",
+          "appearance": "柜门小锁挂钥匙牌，牌面写编号占位；绳系锁孔；牌边磨毛。",
+          "purpose": "储物柜钥匙标识，衔接储物柜排。",
+          "implementation": "编号挂牌；绳系；磨毛；与柜锁配套。",
+          "blueprint": "sign",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_015.md"
+          },
+          "batch1": false
+        }
+      }
+    },
+    {
+      "id": "wg2b-1256",
+      "sourceName": "教室后墙值日工具挂钩",
+      "disposition": "held-not-admitted",
+      "reason": [
+        "no unobstructed physical first-ray from legal nearby stand"
+      ],
+      "workerDisposition": {
+        "id": "wg2b-1256",
+        "reason": [
+          "no unobstructed physical first-ray from legal nearby stand"
+        ],
+        "source": {
+          "id": "wg2b-1256",
+          "zone": "world",
+          "subarea": "world:zhehua-campus",
+          "theme": "校园生活",
+          "name": "教室后墙值日工具挂钩",
+          "scene": "教室后墙工具区",
+          "interaction": "工具可取挂（候选）；钩固定。",
+          "source": "候选：本批新增，未接入正史，待 canon 复核。",
+          "canon": "候选·待 canon 复核",
+          "batch": "wg2b_batch_026",
+          "appearance": "后墙一排挂钩挂扫把簸箕，钩面磨亮；工具柄旧化；靠墙布置。",
+          "purpose": "值日工具挂置，衔接扫帚拖把角。",
+          "implementation": "挂钩排；磨亮；工具柄；后墙布置。",
+          "blueprint": "marker",
+          "trace": {
+            "registry": "wg2b",
+            "batchFile": "wg2b_batch_026.md"
+          },
+          "batch1": false
+        }
+      }
+    },
+    {
+      "id": "wg2b-0458",
+      "sourceName": "教室图书角矮架",
+      "reason": "Both blocks independently block original wg2b-0109 old reachable route in actual current production controller. Preserve original package; remove both independent meshes/targets/physical blocks from runtime subset, do not disable collision.",
+      "workerPriorCandidate": {
+        "id": "wg2b-0458",
+        "sourceName": "教室图书角矮架",
+        "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+        "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+        "statusV28": "preview-record-only",
+        "partial": true,
+        "geometry": "new",
+        "disposition": "candidate-native-physical-observation",
+        "newFocusCountIfIntegrated": 1,
+        "implemented": "W29E_0458",
+        "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+        "focus": {
+          "id": "wg2b-0458",
+          "at": [
+            -4.15,
+            0.585,
+            -0.42
+          ],
+          "stand": [
+            -4.42,
+            -0.87
+          ],
+          "eye": [
+            -4.42,
+            1.58,
+            -0.87
+          ],
+          "reach": 0.9
+        },
+        "sourceLedger": {
+          "id": "wg2b-0458",
+          "source": {
+            "id": "wg2b-0458",
+            "zone": "world",
+            "subarea": "world:zhehua-campus",
+            "theme": "校园生活",
+            "name": "教室图书角矮架",
+            "scene": "教室后角矮书架",
+            "interaction": "可查看架上书；架固定。",
+            "source": "候选：本批新增，未接入正史，待 canon 复核。",
+            "canon": "候选·待 canon 复核",
+            "batch": "wg2b_batch_010",
+            "appearance": "矮架高 1.2m，竖放课外读物；层板磨边；旁叠画报。",
+            "purpose": "教室阅读角，衔接 0059 图书馆角。",
+            "implementation": "矮架分组；书脊排列；磨边；与杂物柜相邻。",
+            "blueprint": "marker",
+            "trace": {
+              "registry": "wg2b",
+              "batchFile": "wg2b_batch_010.md"
+            },
+            "batch1": false
+          },
+          "target": {
+            "id": "wg2b-0458",
+            "at": [
+              -4.15,
+              0.585,
+              -0.42
+            ],
+            "stand": [
+              -4.42,
+              -0.87
+            ],
+            "eye": [
+              -4.42,
+              1.58,
+              -0.87
+            ],
+            "reach": 0.9
+          },
+          "blocks": [
+            [
+              -4.13,
+              -0.28,
+              0.9,
+              0.3
+            ]
+          ],
+          "node": "W29E_0458",
+          "status": "candidate-partial-static-observation",
+          "implementationLimit": "教室后角独立矮架与实际书册，非既有阅览角书架",
+          "actualRay": {
+            "id": "wg2b-0458",
+            "firstHit": "W29E_0458",
+            "distance": 1.1249111890792847,
+            "at": [
+              -4.15,
+              0.585,
+              -0.42
+            ],
+            "stand": [
+              -4.42,
+              -0.87
+            ],
+            "blocked": false,
+            "connectedWithinGrid": true
+          }
+        }
+      },
+      "disposition": "held-after-actual-old-production-route-regression"
+    },
+    {
+      "id": "wg2b-0509",
+      "sourceName": "教室图书角阅读凳",
+      "reason": "Both blocks independently block original wg2b-0109 old reachable route in actual current production controller. Preserve original package; remove both independent meshes/targets/physical blocks from runtime subset, do not disable collision.",
+      "workerPriorCandidate": {
+        "id": "wg2b-0509",
+        "sourceName": "教室图书角阅读凳",
+        "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+        "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+        "statusV28": "preview-record-only",
+        "partial": true,
+        "geometry": "new",
+        "disposition": "candidate-native-physical-observation",
+        "newFocusCountIfIntegrated": 1,
+        "implemented": "W29E_0509",
+        "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+        "focus": {
+          "id": "wg2b-0509",
+          "at": [
+            -5.07667,
+            0.3525,
+            -0.28484
+          ],
+          "stand": [
+            -4.75,
+            -0.76
+          ],
+          "eye": [
+            -4.75,
+            1.58,
+            -0.76
+          ],
+          "reach": 0.9
+        },
+        "sourceLedger": {
+          "id": "wg2b-0509",
+          "source": {
+            "id": "wg2b-0509",
+            "zone": "world",
+            "subarea": "world:zhehua-campus",
+            "theme": "校园生活",
+            "name": "教室图书角阅读凳",
+            "scene": "教室图书角矮架旁",
+            "interaction": "可落座翻书；凳子固定。",
+            "source": "候选：本批新增，未接入正史，待 canon 复核。",
+            "canon": "候选·待 canon 复核",
+            "batch": "wg2b_batch_011",
+            "appearance": "矮架前两张小阅读凳，木面磨亮；旁摞画报；地面木地板。",
+            "purpose": "教室阅读角就坐设施，衔接教室矮架。",
+            "implementation": "小凳分组；磨亮；画报摞放；木地板缝。",
+            "blueprint": "marker",
+            "trace": {
+              "registry": "wg2b",
+              "batchFile": "wg2b_batch_011.md"
+            },
+            "batch1": false
+          },
+          "target": {
+            "id": "wg2b-0509",
+            "at": [
+              -5.07667,
+              0.3525,
+              -0.28484
+            ],
+            "stand": [
+              -4.75,
+              -0.76
+            ],
+            "eye": [
+              -4.75,
+              1.58,
+              -0.76
+            ],
+            "reach": 0.9
+          },
+          "blocks": [
+            [
+              -5.08,
+              -0.28,
+              0.3,
+              0.28
+            ]
+          ],
+          "node": "W29E_0509",
+          "status": "candidate-partial-static-observation",
+          "implementationLimit": "一张实际独立矮凳；第二张凳和坐姿未实现，先观察；实凳top中心[-5.08,0.3525,-0.28]仅几何，当前targets.json无seat/action字段，不宣称坐下或翻书。",
+          "actualRay": {
+            "id": "wg2b-0509",
+            "firstHit": "W29E_0509",
+            "distance": 1.356188178062439,
+            "at": [
+              -5.07667,
+              0.3525,
+              -0.28484
+            ],
+            "stand": [
+              -4.75,
+              -0.76
+            ],
+            "blocked": false,
+            "connectedWithinGrid": true
+          }
+        }
+      },
+      "disposition": "held-after-actual-old-production-route-regression"
+    },
+    {
+      "id": "wg2b-0066",
+      "sourceName": "实验室角与器具橱柜",
+      "reason": "New wg2b-0066 inspection has no reachable actual production grid route within required reach. Exact alternate stand search returned none. Preserve original package; remove this independent mesh, focus and collision block. Previous 0458/0509 holds retained.",
+      "workerPriorCandidate": {
+        "id": "wg2b-0066",
+        "sourceName": "实验室角与器具橱柜",
+        "originalSourceFile": "public/local-scene/details/world__world-zhehua-campus.json",
+        "originalSourceSHA256": "8bf17d51d5d244d3761945c331c8f69cc71c42e656dad7cc0eac554ee37c42f4",
+        "statusV28": "preview-record-only",
+        "partial": true,
+        "geometry": "new",
+        "disposition": "candidate-native-physical-observation",
+        "newFocusCountIfIntegrated": 1,
+        "implemented": "W29E_0066",
+        "limits": "Partial physical observation only; no new runtime action, no full design or canon claim",
+        "focus": {
+          "id": "wg2b-0066",
+          "at": [
+            -10.1075,
+            0.9037,
+            -3.11503
+          ],
+          "stand": [
+            -9.65,
+            -3.12
+          ],
+          "eye": [
+            -9.65,
+            1.58,
+            -3.12
+          ],
+          "reach": 0.9
+        },
+        "sourceLedger": {
+          "id": "wg2b-0066",
+          "source": {
+            "id": "wg2b-0066",
+            "zone": "world",
+            "subarea": "world:zhehua-campus",
+            "theme": "校园生活",
+            "name": "实验室角与器具橱柜",
+            "scene": "教学楼走廊 / 教室后方器具角（普通学校科学角，非架空实验室）。",
+            "interaction": "橱柜玻璃门可开合（候选）；器具不可取下；标签可阅读。",
+            "source": "既有普通学校背景（`characters.ts`）；器具角布置为候选；哲华学院设定见 `organizations.ts`。",
+            "canon": "候选·待 canon 复核",
+            "batch": "wg2b_batch_002",
+            "appearance": "玻璃门橱柜内分层放放大镜、直尺、量杯、标本盒、小模型；橱门贴分类标签；柜顶叠几本图册；台面放抹布与小托盘。",
+            "purpose": "普通学校科学教学细节，区别于哲华学院架空研究场景，避免越界。",
+            "implementation": "器具为常见教学器具；橱柜木框 + 玻璃；标签手写体；不放置架空化学试剂 / 危险器材；与既有哲华科照真学院研究场景不混用。",
+            "blueprint": "marker",
+            "trace": {
+              "registry": "wg2b",
+              "batchFile": "wg2b_batch_002.md"
+            },
+            "batch1": false
+          },
+          "target": {
+            "id": "wg2b-0066",
+            "at": [
+              -10.1075,
+              0.9037,
+              -3.11503
+            ],
+            "stand": [
+              -9.65,
+              -3.12
+            ],
+            "eye": [
+              -9.65,
+              1.58,
+              -3.12
+            ],
+            "reach": 0.9
+          },
+          "blocks": [
+            [
+              -10.27,
+              -3.12,
+              0.4,
+              1.0
+            ]
+          ],
+          "node": "W29E_0066",
+          "status": "candidate-partial-static-observation",
+          "implementationLimit": "开敞分层科学角候选，实际量杯、标本盒、尺；不虚构独立实验室或玻璃门动作",
+          "actualRay": {
+            "id": "wg2b-0066",
+            "firstHit": "W29E_0066",
+            "distance": 0.8165249824523926,
+            "at": [
+              -10.1075,
+              0.9037,
+              -3.11503
+            ],
+            "stand": [
+              -9.65,
+              -3.12
+            ],
+            "blocked": false,
+            "connectedWithinGrid": true
+          }
+        }
+      },
+      "disposition": "held-after-actual-old-production-route-regression"
+    }
+  ],
+  "sourceNotes": "W29 original V28 existing designs: 48 distinct candidate observations, 43 new physical sources, 5 distinct existing port components observed; all partial, 0 new runtime actions or areas, 39 selected/assessed held sources. Three campus meshes held: two affect actual old 0109 production route; 0066 itself has no safe actual route within original inspection reach; original full editable sources preserved. Formal use only after exact merged/browser gates."
+}

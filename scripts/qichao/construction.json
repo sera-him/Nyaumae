@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "records": 123,
- "signals": 1876,
+ "signals": 1879,
  "logic": "8098024333e551bb2df6",
  "entries": [
   {
@@ -87,7 +87,7 @@
   {
    "key": "character:xiaohe",
    "title": "小禾",
-   "revision": "90e68e71d11dbbe40cc4",
+   "revision": "5c837c59fd3a0d008734",
    "status": "待建设",
    "where": null,
    "form": null
@@ -95,7 +95,7 @@
   {
    "key": "character:xiaogu",
    "title": "小谷",
-   "revision": "649bb08c31753b77a369",
+   "revision": "50116b9dafb5fdc6bf96",
    "status": "待建设",
    "where": null,
    "form": null
@@ -127,7 +127,7 @@
   {
    "key": "character:miaowu",
    "title": "喵呜",
-   "revision": "6eb07d12fb498d3a65c5",
+   "revision": "77654f134f95fc37ece2",
    "status": "待建设",
    "where": null,
    "form": null
@@ -135,7 +135,7 @@
   {
    "key": "character:miia",
    "title": "咪呀",
-   "revision": "752d97dab7b6e910770d",
+   "revision": "34d95fe50d840a929093",
    "status": "部分实现",
    "where": "榆树巷、星界馆窗边",
    "form": "角色原型 / 步行、停留、招呼。造型和完整日程待制作"
@@ -143,7 +143,7 @@
   {
    "key": "character:mia",
    "title": "Mia",
-   "revision": "845090db08f8962ed4e8",
+   "revision": "0c558a01b3c0453e0144",
    "status": "部分实现",
    "where": "榆树巷、星界馆窗边",
    "form": "角色原型 / 步行、停留、招呼。造型和完整日程待制作"
@@ -151,7 +151,7 @@
   {
    "key": "character:xiaoman",
    "title": "小满",
-   "revision": "440379d5963646671119",
+   "revision": "94322a3b244553c8d801",
    "status": "待建设",
    "where": null,
    "form": null
@@ -159,7 +159,7 @@
   {
    "key": "character:mxy",
    "title": "墨璇玥.iv",
-   "revision": "59e379a230b6d627e58b",
+   "revision": "a8b14c546704ebd8a4b6",
    "status": "待建设",
    "where": null,
    "form": null
@@ -199,7 +199,7 @@
   {
    "key": "character:amiya",
    "title": "米娅",
-   "revision": "8409fef7ad622a20c4f3",
+   "revision": "95ee16d1f2040075c2da",
    "status": "部分实现",
    "where": "榆树巷、回澜街、星界馆",
    "form": "角色原型 / 步行、停留、招呼。造型和完整日程待制作"
@@ -215,7 +215,7 @@
   {
    "key": "character:miacubic",
    "title": "mia³",
-   "revision": "eb4617996af192e34a37",
+   "revision": "316450f04dc600c132d0",
    "status": "待建设",
    "where": null,
    "form": null
@@ -255,7 +255,7 @@
   {
    "key": "character:high-school-student",
    "title": "陈予安",
-   "revision": "a7bd80a4996b25d8c3c5",
+   "revision": "824884205abe9d7c2f0f",
    "status": "待建设",
    "where": null,
    "form": null
@@ -279,7 +279,7 @@
   {
    "key": "character:miya",
    "title": "米雅",
-   "revision": "b49ec65d0b1c32f3a683",
+   "revision": "3ead2ba6f8a2e7f4f818",
    "status": "部分实现",
    "where": "德澜总部、联合阅图室、深海装备站",
    "form": "角色原型 / 步行、停留、招呼。造型和完整日程待制作"
@@ -303,7 +303,7 @@
   {
    "key": "character:delivery-rider",
    "title": "外卖员",
-   "revision": "38d6d73b8f2dda182c80",
+   "revision": "0d04991cd0d43b06ebc2",
    "status": "待建设",
    "where": null,
    "form": null
@@ -311,7 +311,7 @@
   {
    "key": "character:zhouji",
    "title": "周济",
-   "revision": "9ddb64290ce04271b4ba",
+   "revision": "07d85376493b79a725be",
    "status": "待建设",
    "where": null,
    "form": null
@@ -319,7 +319,7 @@
   {
    "key": "character:chuxia",
    "title": "初夏",
-   "revision": "68d3a1df34b834e23dd9",
+   "revision": "e73a99b123d6c66f7165",
    "status": "待建设",
    "where": null,
    "form": null
@@ -327,7 +327,7 @@
   {
    "key": "character:changfeng",
    "title": "长风",
-   "revision": "da6d924e2ef013fc5897",
+   "revision": "c228eca2768f40dd58ac",
    "status": "待建设",
    "where": null,
    "form": null
@@ -359,7 +359,7 @@
   {
    "key": "character:zhaozhao",
    "title": "赵召",
-   "revision": "8d1d35b8bfa5d07e431a",
+   "revision": "6c3de52f350d5e5b0e3d",
    "status": "待建设",
    "where": null,
    "form": null
@@ -375,7 +375,7 @@
   {
    "key": "character:xiulan",
    "title": "秀兰奶奶",
-   "revision": "0e88dc6d32368dd0a31a",
+   "revision": "6011ff22c6a8ba7ff009",
    "status": "待建设",
    "where": null,
    "form": null
@@ -391,7 +391,7 @@
   {
    "key": "character:linkmo",
    "title": "林可梦",
-   "revision": "3af8903eb6ceb0a55cfb",
+   "revision": "6fbca1d6b70e768fa437",
    "status": "待建设",
    "where": null,
    "form": null
@@ -399,7 +399,7 @@
   {
    "key": "character:quartus",
    "title": "卡塔斯",
-   "revision": "4451ab422fbcb0e6f103",
+   "revision": "8164de6e0d32c8c909a6",
    "status": "待建设",
    "where": null,
    "form": null
@@ -407,7 +407,7 @@
   {
    "key": "character:miku",
    "title": "初音ミク",
-   "revision": "5bcf89ffb38dda284b8e",
+   "revision": "700942094efb1665832c",
    "status": "待建设",
    "where": null,
    "form": null
@@ -415,7 +415,7 @@
   {
    "key": "character:eirene",
    "title": "Eirene",
-   "revision": "ce7774b3527bf992c445",
+   "revision": "02616a848feb9eaa4627",
    "status": "待建设",
    "where": null,
    "form": null
@@ -423,7 +423,7 @@
   {
    "key": "character:damocles",
    "title": "Damocles",
-   "revision": "b098006fd7bc856a5d9c",
+   "revision": "fee3f306acb575cfd1f5",
    "status": "待建设",
    "where": null,
    "form": null
@@ -1009,13 +1009,13 @@
   {
    "key": "index:char_xiaohe",
    "name": "小禾",
-   "revision": "16aaf43a9f521670436f",
+   "revision": "245deff496b856abceaa",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:char_xiaogu",
    "name": "小谷",
-   "revision": "d798690bf0aa29a679a8",
+   "revision": "ee257e20423680b91a6b",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1039,31 +1039,31 @@
   {
    "key": "index:char_miaowu",
    "name": "喵呜",
-   "revision": "8c9f630bc714ac303d8c",
+   "revision": "bb8559c7c03d8c2a19d4",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:char_miia",
    "name": "咪呀",
-   "revision": "16688e5a9f7aa8f360df",
+   "revision": "5f9e16077480394b6138",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:char_mia",
    "name": "Mia",
-   "revision": "e04b877d49d87df654c9",
+   "revision": "65c5892e873b0a71ad46",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:char_xiaoman",
    "name": "小满",
-   "revision": "ad8cdc9db437be24d5f0",
+   "revision": "aca34fc3fee4ed374eef",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:char_mxy",
    "name": "墨璇玥.iv",
-   "revision": "75695ed9753c15a9b215",
+   "revision": "bcae55cbc005b29aeb9a",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1093,7 +1093,7 @@
   {
    "key": "index:char_amiya",
    "name": "米娅",
-   "revision": "3603a7818218929fc37e",
+   "revision": "291ab3378148e119b5bb",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1105,7 +1105,7 @@
   {
    "key": "index:char_miacubic",
    "name": "mia³",
-   "revision": "0ab801840a6994573497",
+   "revision": "9d20d6babc365388886c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1135,7 +1135,7 @@
   {
    "key": "index:char_high-school-student",
    "name": "陈予安",
-   "revision": "b3161ae8777edff2044b",
+   "revision": "aab9954b6dffb5cabd66",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1153,7 +1153,7 @@
   {
    "key": "index:char_miya",
    "name": "米雅",
-   "revision": "820184ba92f0d0eeddec",
+   "revision": "e78df0c7f311756c3205",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1171,25 +1171,25 @@
   {
    "key": "index:char_delivery-rider",
    "name": "外卖员",
-   "revision": "8c40a7cef4f3e90663d6",
+   "revision": "cbcc98c9d198a62a7a1e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:char_zhouji",
    "name": "周济",
-   "revision": "33a6e1c526d98f17ed9a",
+   "revision": "6f317cca93506bdba95a",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:char_chuxia",
    "name": "初夏",
-   "revision": "0d3a84ca11f50df68243",
+   "revision": "43082dac8c5b6ad7be99",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:char_changfeng",
    "name": "长风",
-   "revision": "6ca283b413dde8d6a802",
+   "revision": "92975434158387840d57",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1213,7 +1213,7 @@
   {
    "key": "index:char_zhaozhao",
    "name": "赵召",
-   "revision": "9aebf3b60a9a5d34df94",
+   "revision": "eab432672d9cc28225f4",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1225,7 +1225,7 @@
   {
    "key": "index:char_xiulan",
    "name": "秀兰奶奶",
-   "revision": "76a4b3e6bc38a53765cd",
+   "revision": "3fdbca616cdf4fba2c53",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -1237,31 +1237,31 @@
   {
    "key": "index:extra_char_linkmo",
    "name": "林可梦",
-   "revision": "335b29da289617835f62",
+   "revision": "9dcd0018b5afb832f6cc",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:extra_char_quartus",
    "name": "卡塔斯",
-   "revision": "7d56dab559b06cfdff4a",
+   "revision": "d88ffeba716cfb21f841",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:extra_char_miku",
    "name": "初音ミク",
-   "revision": "54c0d682dc8214f54ef4",
+   "revision": "e8ed170a5db978d29d5c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:extra_char_eirene",
    "name": "Eirene",
-   "revision": "9e0f07463eba4a9907ec",
+   "revision": "b2e0bf6da3ef7637461b",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:extra_char_damocles",
    "name": "Damocles",
-   "revision": "2b0b0f9702ff575b5472",
+   "revision": "eecf087bc5ac755426f7",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -6647,6 +6647,12 @@
    "status": "待建设 · 待核对是否独立内容"
   },
   {
+   "key": "index:corpus_sections/WorldPlaces.tsx",
+   "name": "地点 · 东海海风乐园",
+   "revision": "1aefa07ee7705c819c3f",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
    "key": "index:corpus_sections/WorldSettings.tsx",
    "name": "世界设定 · 规则与概念",
    "revision": "a4ad6197dc471c3b7942",
@@ -6883,7 +6889,7 @@
   {
    "key": "index:corpus_pages/WorldPage.tsx",
    "name": "世界档案 · 概览",
-   "revision": "e2fd482062b2dd346256",
+   "revision": "bbca4cfca75c8215723f",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -6991,7 +6997,7 @@
   {
    "key": "index:corpus_components/RouteMetadata.tsx",
    "name": "components/RouteMetadata.tsx",
-   "revision": "51a3cd175cc3b31fe029",
+   "revision": "0acc470f752b8ba2964b",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -7082,6 +7088,12 @@
    "key": "index:corpus_nctb/interactive/trials.ts",
    "name": "认知实验室 · 互动试炼",
    "revision": "c2bedcdeefc4b1a421e7",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "index:corpus_donghai-sea-breeze-park",
+   "name": "东海海风乐园",
+   "revision": "fb1cb929c8e5dd16a465",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -7219,7 +7231,7 @@
   {
    "key": "index:corpus_lib/routeManifest.ts",
    "name": "lib/routeManifest.ts",
-   "revision": "31c391708735bdcaf371",
+   "revision": "06ae6c90981d1362e9c9",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -9175,7 +9187,7 @@
   {
    "key": "module:components/RouteMetadata.tsx",
    "name": "components/RouteMetadata.tsx",
-   "revision": "aec6167cbc9fe5fedf84",
+   "revision": "cee8dc1f96c602a98ba2",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -9625,13 +9637,13 @@
   {
    "key": "module:data/characters.en.ts",
    "name": "data/characters.en.ts",
-   "revision": "4f7663eb551174df3a1f",
+   "revision": "7732866f02b848ed1dc5",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:data/characters.ts",
    "name": "data/characters.ts",
-   "revision": "e011a9717cd805865664",
+   "revision": "06d8ce3f232cd96bf1fc",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -9679,13 +9691,13 @@
   {
    "key": "module:data/extraCharacters.en.ts",
    "name": "data/extraCharacters.en.ts",
-   "revision": "95c236c8edbc7b3b1642",
+   "revision": "87ec38303887ccaff9a5",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:data/extraCharacters.ts",
    "name": "data/extraCharacters.ts",
-   "revision": "cf0a5434c10e41b4a48c",
+   "revision": "1033aa2affa79275c958",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -9715,7 +9727,7 @@
   {
    "key": "module:data/fullSearchIndex.ts",
    "name": "data/fullSearchIndex.ts",
-   "revision": "fa5b383e38a709db7f9f",
+   "revision": "fc0a6e5e6a17e895e41e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10441,7 +10453,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/campusTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/campusTargetAuthoring.ts",
-   "revision": "fe3fe159f41dfb4673df",
+   "revision": "64f873026bb95ec5f77c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10567,7 +10579,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/portTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/portTargetAuthoring.ts",
-   "revision": "d087a463ef6e647355ca",
+   "revision": "f0c063344552af20d436",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10609,13 +10621,13 @@
   {
    "key": "module:game/openWorld/localScene/donghai/residenceTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/residenceTargetAuthoring.ts",
-   "revision": "e83ed4852cb2678357eb",
+   "revision": "3ebf0dc9e3f0290b77c9",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/openWorld/localScene/donghai/resourceRevisions.generated.ts",
    "name": "game/openWorld/localScene/donghai/resourceRevisions.generated.ts",
-   "revision": "afde5af81c9f3888380b",
+   "revision": "c134ef755f3b8c783509",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10699,7 +10711,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/targetFiles.generated.ts",
    "name": "game/openWorld/localScene/donghai/targetFiles.generated.ts",
-   "revision": "77e9887f1a5ff4752b7f",
+   "revision": "3a87c3c2fd2c541b9c8c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10777,7 +10789,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/transitTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/transitTargetAuthoring.ts",
-   "revision": "eeaff7a58c0dbc0c8417",
+   "revision": "32c4552d0db920a867db",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11161,7 +11173,7 @@
   {
    "key": "module:lib/routeManifest.ts",
    "name": "lib/routeManifest.ts",
-   "revision": "cfd4c577c9990f667885",
+   "revision": "05ed4f1a4e296ed467dc",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11335,7 +11347,7 @@
   {
    "key": "module:lib/translations/manualExtra.ts",
    "name": "lib/translations/manualExtra.ts",
-   "revision": "82e4be5ced62c8461fe1",
+   "revision": "a99ce3cd20a5cdf450b6",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11623,7 +11635,7 @@
   {
    "key": "module:pages/CharacterDetail.tsx",
    "name": "pages/CharacterDetail.tsx",
-   "revision": "a1c66f1961b937a42472",
+   "revision": "6c9559b82e629ea57551",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11755,7 +11767,7 @@
   {
    "key": "module:pages/WorldPage.tsx",
    "name": "pages/WorldPage.tsx",
-   "revision": "a5b92547b0f4c1ffc25d",
+   "revision": "cfc70ebe608e9024e6bf",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -12116,6 +12128,12 @@
    "key": "module:sections/WorldOverview.tsx",
    "name": "sections/WorldOverview.tsx",
    "revision": "4bb3b3bf71a511187279",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "module:sections/WorldPlaces.tsx",
+   "name": "sections/WorldPlaces.tsx",
+   "revision": "8152df4cac19286eba6c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {

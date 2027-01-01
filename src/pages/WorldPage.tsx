@@ -6,6 +6,7 @@ import type { KeyboardEvent } from 'react';
 import { useLocation, useNavigate, NavLink } from 'react-router';
 import { Globe, Trophy, Clock, Building2, ArrowRight, Orbit, BookMarked, Sparkles, Ship } from 'lucide-react';
 import WorldOverview from '@/sections/WorldOverview';
+import WorldPlaces from '@/sections/WorldPlaces';
 import QETSection from '@/sections/QETSection';
 import Timeline from '@/sections/Timeline';
 import Organizations from '@/sections/Organizations';
@@ -19,6 +20,7 @@ import '@/styles/world-textures.css';
 const tabs = [
   { key: 'settings', label: '世界设定', icon: Globe, component: WorldSettings },
   { key: 'overview', label: '概览', icon: Globe, component: WorldOverview },
+  { key: 'places', label: '地点', icon: Globe, component: WorldPlaces },
   { key: 'qet', label: 'QET选拔', icon: Trophy, component: QETSection },
   { key: 'timeline', label: '编年史', icon: Clock, component: Timeline },
   { key: 'organizations', label: '组织机构', icon: Building2, component: Organizations },
@@ -71,7 +73,7 @@ export default function WorldPage() {
             <p className="aurora-eyebrow">01 / WORLD ARCHIVE</p>
             <h1 className="aurora-title">{en ? "World archive" : "世界档案"}</h1>
             <p className="aurora-lead">{L("12 亿人口的平行数字宇宙。沿着时间、组织与选拔制度，进入这套持续生长的世界观。")}</p>
-            <div className="aurora-hero-signal"><Orbit /><span>NEURAL WORLD SIGNAL</span><ArrowRight /></div>
+            <NavLink to="/open-world" className="aurora-hero-signal min-h-11"><Orbit aria-hidden="true" /><span>{en ? 'Enter open world' : '进入开放世界'}</span><ArrowRight aria-hidden="true" /></NavLink>
           </div>
           <AuroraPanel className="aurora-hero-stats">
             <AuroraStat label="POPULATION" value="1.2B+" />

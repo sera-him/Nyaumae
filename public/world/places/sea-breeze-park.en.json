@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "id": "donghai-sea-breeze-park",
+  "city": "Donghai City",
+  "title": "Donghai Sea Breeze Park",
+  "notice": "New world setting · planned location archive · no 3D scene or playable attractions have been built yet. Area, precise site, equipment and venue parameters remain planning-scale proposals.",
+  "sections": [
+    {
+      "heading": "Setting and scale",
+      "intro": [
+        "Donghai Sea Breeze Park is a medium-to-large amusement park that residents might visit on weekends, not a copy of an international resort. Its coastal identity includes old lighthouse imagery, wind chimes, coral-coloured rain canopies, harbour machinery, marine experiments, city night views and ample shade trees. It is an artificial themed place, with story themes distinguished from real urban infrastructure. Displays may simulate technology or literary worlds without declaring supernatural or future technologies to be ordinary public reality.",
+        "The suggested scale is approximately 38 hectares (0.38 km², proposed), including gates, full attraction grounds, dining, gardens and staff back-of-house. No reclamation or new artificial island is needed. A possible 850 × 450 m land parcel gives a sense of area only; actual boundaries depend on existing roads and maps. The independent public city park remains free; this amusement park has its own entry and exit facilities."
+      ],
+      "headings": [
+        "Zone",
+        "Scale (ha)",
+        "Features"
+      ],
+      "rows": [
+        [
+          "Sea Breeze Gate Street",
+          "3.5",
+          "Public forecourt; a service street inside the gates, visitor centre and internal transport terminus."
+        ],
+        [
+          "Pinwheel Garden",
+          "6",
+          "Family activities, low-stimulation experiences, tree shade and children’s recreation."
+        ],
+        [
+          "Power Shipyard",
+          "7",
+          "Large mechanical and high-thrill attractions around a themed shipyard, distinct from real industry."
+        ],
+        [
+          "Blue Tide Observatory Harbor",
+          "5",
+          "Marine education, indoor rides, immersive exhibits and rain-friendly routes."
+        ],
+        [
+          "Mist Quarter",
+          "4",
+          "Physical indoor escape rooms, puzzle theatre and a separate themed street."
+        ],
+        [
+          "After-Rain Pier",
+          "5",
+          "Water recreation in an independent artificial circulating-water area without sea waves."
+        ],
+        [
+          "Evening Breeze Lawn",
+          "3.5",
+          "Central garden, Ferris wheel, views and evening performances."
+        ],
+        [
+          "Back-of-house and independent service belt",
+          "4",
+          "Maintenance stores, sanitation, deliveries, staff and emergency services; not a visitor attraction area."
+        ]
+      ],
+      "after": []
+    },
+    {
+      "heading": "Spatial organisation",
+      "intro": [
+        "Walking from the city-facing entrance along Sea Breeze Gate Street, visitors see the distant Ferris wheel and Evening Breeze Lawn. A central loop runs around the garden. Each themed zone has at least two ordinary pedestrian connections; bypass paths are available, and toilets and exits never require passing through a paid attraction.",
+        "The family zone adjoins visitor services, quiet rooms and family dining. The indoor Blue Tide Observatory Harbor and Mist Quarter connect through a corridor that remains walkable in rain.",
+        "Large high-thrill attractions occupy the side away from housing and the quiet family area, buffered by greenery, scenic buildings and enclosed transition spaces rather than placed outside old residential windows.",
+        "The water-zone entrance includes changing rooms, lockers and showers. Dry and wet paths are separated; children and companions may rest separately and reunite at public meeting points.",
+        "Gardens and viewpoints face artificial park water features or distant sea views; public observation platforms do not cross real shoreline protection.",
+        "Service vehicles enter an independent back-of-house loop without at-grade conflict with queues or children’s play. Outside the gates are a bus stop, taxi and ride-hail pickup/drop-off, bicycle parking and a small car park."
+      ],
+      "headings": [],
+      "rows": [],
+      "after": []
+    },
+    {
+      "heading": "Attraction and interaction inventory",
+      "intro": [
+        "P numbers are proposal identifiers, not official original IDs. Thrill grades describe content design only: low means generally calm, medium involves motion/rotation/splash, and high involves speed or noticeable height. They are not real equipment safety criteria. Each entry is intended to have a reachable entrance, queue, waiting space, boarding/landing, exit and maintenance or closure states; no one-click menu jumps into rides."
+      ],
+      "headings": [
+        "ID and zone",
+        "Attraction",
+        "Physical experience and distinction"
+      ],
+      "rows": [
+        [
+          "P01 Sea Breeze Gate Street",
+          "Sea Breeze Tram (low)",
+          "A retro small tram follows an internal loop with three stops, real seats and handholds. Visitors may ride one stop or walk."
+        ],
+        [
+          "P02 Sea Breeze Gate Street",
+          "Park Clocktower and Wayfinding Hall (low)",
+          "A physical relief map, turnable guide pages, mechanical pendulum and route signs; entry does not open the original website directory."
+        ],
+        [
+          "P03 Sea Breeze Gate Street",
+          "Sea Breeze Photo Studio (low)",
+          "Optional physical sets, photo frames and a mechanical self-timer. Photography is not a mandatory park task."
+        ],
+        [
+          "P04 Pinwheel Garden",
+          "Tidal Carousel (low)",
+          "Horses, decorative dolphin seats and a ground-level two-person cabin. Parents may ride together or wait in the safe observation area."
+        ],
+        [
+          "P05 Pinwheel Garden",
+          "Meadow Mini Train (low)",
+          "A separate short children’s track with actual junction scenery, bridge and station, not a scaled-down P01 carriage."
+        ],
+        [
+          "P06 Pinwheel Garden",
+          "Wind Chime Flyers (low to medium)",
+          "Small suspended seats slowly circle a wind-chime tower; passengers see rooftops and gardens and the queue can see the other seats."
+        ],
+        [
+          "P07 Pinwheel Garden",
+          "Lemon Teacups (low to medium)",
+          "Choose gently rotating cups, independent of higher-thrill ride operation."
+        ],
+        [
+          "P08 Pinwheel Garden",
+          "Cloud Junior Coaster (medium)",
+          "A short gentle family track with its own station and viewing area for accompanying parents, not a scaled copy of a major coaster."
+        ],
+        [
+          "P09 Pinwheel Garden",
+          "Seashell Climbing House (low)",
+          "Soft flooring, treehouse-like platforms, tunnels, small slides, tactile play and nearby parent seating, with level alternatives."
+        ],
+        [
+          "P10 Pinwheel Garden",
+          "Little Traffic Town (low)",
+          "Children drive slow experience vehicles on a dedicated route and learn crossings and pictorial signals, separate from city roads."
+        ],
+        [
+          "P11 Power Shipyard",
+          "Chasing Wind Steel Coaster (high)",
+          "Signature track crossing the themed shipyard with fast turns and drops, a complete entrance, exit station and waiting platform."
+        ],
+        [
+          "P12 Power Shipyard",
+          "Sea Swallow Inverted Coaster (high)",
+          "A distinct suspended viewpoint over themed buildings and open ground below the feet; not a recoloured P11."
+        ],
+        [
+          "P13 Power Shipyard",
+          "Storm Pendulum (high)",
+          "Long swinging arm with a dedicated spectator boundary and bypass in the plaza."
+        ],
+        [
+          "P14 Power Shipyard",
+          "Lighthouse Drop Tower (high)",
+          "An artificial ride tower offers an elevated view followed by a rapid descent, not an existing city navigation light or fishing-port beacon."
+        ],
+        [
+          "P15 Power Shipyard",
+          "Shipyard Bumper Cars (medium)",
+          "Enclosed level space, individually rideable cars with starts and stops, a separate queue and spectator seats."
+        ],
+        [
+          "P16 Power Shipyard",
+          "Whirlwind Discs (medium to high)",
+          "Multiple seat platforms change direction, visibly distinct from the pendulum and teacups."
+        ],
+        [
+          "P17 Power Shipyard",
+          "Pirate Swinging Ship (medium)",
+          "A swinging ship-shaped attraction with a theatrical maritime adventure theme, not a boardable real fishing vessel."
+        ],
+        [
+          "P18 Blue Tide Observatory Harbor",
+          "Deep Blue Voyage Indoor Ride (low)",
+          "A small car follows ocean-themed scenery, reefs, dark blue spaces and view windows using physical props and lighting, not a screen displaying the website."
+        ],
+        [
+          "P19 Blue Tide Observatory Harbor",
+          "Submersible Simulator (medium)",
+          "Passengers enter a fixed or gently moving simulator and observe artificial underwater scenes; no real dive or seawater ingress."
+        ],
+        [
+          "P20 Blue Tide Observatory Harbor",
+          "Tide Laboratory (low)",
+          "Hands-on transparent tanks, floating and sinking samples, tide scales and small waterwheels; activity tables separate from spectator seating."
+        ],
+        [
+          "P21 Blue Tide Observatory Harbor",
+          "Marine Creature Light and Shadow Theatre (low)",
+          "Original animation, projection and physical stage in short shows, with no-flash or captioned sessions available."
+        ],
+        [
+          "P22 Blue Tide Observatory Harbor",
+          "Marine Specimen and Map Hall (low)",
+          "Turn illustrated catalogues and observe shells, reefs and maritime objects. Models and exhibits do not masquerade as real unlicensed live animals."
+        ],
+        [
+          "P23 Blue Tide Observatory Harbor",
+          "Mirror Wave Gallery (low)",
+          "Reflections, coloured panels and direction signs form a slow exploration course, with a direct accessible exit corridor option."
+        ],
+        [
+          "P24 After-Rain Pier",
+          "Flying Wave Log Flume (medium to high)",
+          "A separate boat seat follows an artificial water channel, climbs gently and descends into a splash zone; dry viewing and waiting routes can be separate."
+        ],
+        [
+          "P25 After-Rain Pier",
+          "Valley Rapids (medium)",
+          "Multi-person circular boats navigate bends and gentle rapids in recirculated channels; waiting guidance notes different wetness levels."
+        ],
+        [
+          "P26 After-Rain Pier",
+          "Raindrop Fountain Plaza (low)",
+          "Shallow jets, spray arches and foot-operated water play with drainage and safe dry paths."
+        ],
+        [
+          "P27 After-Rain Pier",
+          "Slow Loop River (low)",
+          "An internal drifting loop with rest areas and segmented entry and exit points; not open sea."
+        ],
+        [
+          "P28 After-Rain Pier",
+          "Pond Boat Bay (low)",
+          "Small experience boats in a separate artificial pond; spectators can watch all boarding and landing from shore."
+        ],
+        [
+          "P29 After-Rain Pier",
+          "Waterwheel Mechanics Garden (low)",
+          "Safely change small model water flow to observe wheels and floating balls, distinct from the P20 education hall."
+        ],
+        [
+          "P30 Evening Breeze Lawn",
+          "Sea Breeze Ferris Wheel (low)",
+          "Candidate park landmark, with large enclosed or protected viewing cabins looking toward the existing city and coast rather than a new invented island."
+        ],
+        [
+          "P31 Evening Breeze Lawn",
+          "Far Sea Viewing Gallery (low)",
+          "Walk to the observation platform without the Ferris wheel and use binoculars to see distant hills, park scenery and permitted marine landmarks."
+        ],
+        [
+          "P32 Evening Breeze Lawn",
+          "Wind Stage (low)",
+          "Daytime street performance, small evening music and light shows, real audience area and backstage; no compulsory closing show."
+        ],
+        [
+          "P33 Evening Breeze Lawn",
+          "Scheduled Lighted Water Garden (low)",
+          "Central artificial water, shore-side wooden platforms and original lighting rhythms. Evening shows stop in strong wind or heavy rain."
+        ],
+        [
+          "P34 Evening Breeze Lawn",
+          "Hedge Wayfinding Garden (low)",
+          "Choose paths among low hedges, small arches, pavilions and actual exits; not a timed escape room."
+        ],
+        [
+          "P35 Evening Breeze Lawn",
+          "Sea Salt Picnic Lawn (low)",
+          "Spread a picnic, play light lawn games or simply enjoy the sea breeze, with shaded, accessible and ordinary grass areas."
+        ]
+      ],
+      "after": [
+        "There are 35 distinct attractions or interaction places, including rides, water play, walking, education and public leisure—not 35 mechanical rides—plus the six themed escape rooms below. Each has a distinct physical setting and use, not merely a different name or exterior shell."
+      ]
+    },
+    {
+      "heading": "Mist Quarter: six genuinely enterable escape rooms",
+      "intro": [
+        "This is not an escape-room menu in a park. A sheltered pedestrian street has different facades and halls. Each establishment features a physical sign, booking desk, lockers and waiting seats; stories occupy connected rooms. Players walk, pick up props, observe, operate mechanisms and cooperate, without external websites or off-site searching. Durations and difficulties are proposed experience values."
+      ],
+      "headings": [
+        "Venue",
+        "Physical route and props",
+        "Play, duration and tone"
+      ],
+      "rows": [
+        [
+          "M01 The Lighthouse’s Last Light",
+          "Reception → old chart room → signal-tower model room. Chart book, signal flags with different colours and shapes, dials, tabletop lighthouse and wooden cabinet.",
+          "Find the returning lightship clues and combine colour, shape and direction to illuminate the model; approximately 25–35 minutes, family-friendly, alternative colour-vision symbols and no scares."
+        ],
+        [
+          "M02 Unclaimed Luggage",
+          "Waiting hall → luggage storage → station duty room. Fictional tickets, anonymous tags, movable luggage, station clocks and compartment ledgers.",
+          "Use times, trains and marks to identify and return the designated luggage to its correct compartment; cooperative roles, about 40–45 minutes, light narrative deduction. All are props; no real personal information."
+        ],
+        [
+          "M03 The Reversed Clocktower",
+          "Watch repair shop → gear workshop → upper clocktower set. Safe demonstrational gears, clock faces, service logs, drawers and score-like rhythm symbols.",
+          "Compare stopped clocks and notebook chronology to arrange demonstrational clock faces correctly; about 45–55 minutes. The staged puzzle does not imply real time-control powers in the world."
+        ],
+        [
+          "M04 The Radio You Cannot Hear",
+          "Old radio reception → recording display → information sorting room. Simulated frequency panels, printed dialogue, tape props, original captioned recordings and wooden boxes.",
+          "Collect brief messages into a full map and timeline; text or audio alternatives, about 45–55 minutes, low-light suspense, no real radio equipment or external communication."
+        ],
+        [
+          "M05 The Shipyard Archive",
+          "Simulated gatehouse → workshop set → archive room. Printed work orders, batch labels, safe wooden blocks of different sizes, safe handwheels and photo wall.",
+          "Identify misplaced records and object labels to restore a fictional handover; about 45–60 minutes, industrial cooperative exploration, no actual production equipment or hazardous operations."
+        ],
+        [
+          "M06 Deep Blue Observation Capsule",
+          "Marine research anteroom → staged observation capsule → specimen record room. Simulated porthole, labelled sample boxes, physical gauges, pressure demonstration model and light patterns.",
+          "Restore an ecological survey route using observations; cooperative sample recording, about 50–60 minutes, science-fiction suspense without real water pressure or flooding, with low-stimulation mode."
+        ]
+      ],
+      "after": [
+        "Every room separates narrative locks from visitor safety. Actual exits and exit actions are always available, and staff can assist departures. Failure or time expiry does not trap visitors; explanations and hints are provided, with ways to bypass text, audio, colour or physical barriers. In-game puzzle completion changes only physical room states, completion records and resettable props; no humiliation, intimidation, live monitoring of outsiders or real identity data. Solutions, mechanism states and exact walkable positions are for later independent design; no programming or implemented-room claim at this stage."
+      ]
+    },
+    {
+      "heading": "Family care and visitor services",
+      "intro": [
+        "Entry and information: toilets before the gate, ticket counters and gates, information desk, lost property, lost-person assistance, lockers, stroller and wheelchair rental, paper park maps, open/closed notices, visitor language signage, sufficient queue turns and meeting areas.",
+        "Family care: at least entrances and the family zone provide nursing rooms, baby-changing stations, drinking water, family restrooms, lower child washbasins and quiet-lit rest rooms. Independent care spaces are available to those who need them without an interaction-task requirement.",
+        "Dining and rest: family restaurants, ordinary fast-food counters, noodle and bakery shops, indoor civic-canteen style seating, snack carts, picnic lawn, rain shelters and viewing seats for parents and non-riders. Meals are physical items, not merely a purchase menu.",
+        "Accessibility: continuous level routes or accessible ramps; some theatre, education and garden non-ride alternatives; signs combine text, icons and colours, tactile prompts, captions and quiet sessions. No person is forced through darkness, flashing lights, loud noise or lifts to leave a zone.",
+        "Health and staff: independent first-aid station, drinking water, staff rest/changing rooms, cleaning-supplies rooms, waste sorting, landscaping, vehicle maintenance and supply stores. Actual outside urban medical and emergency facilities remain separate; this is not a fictitious universal hospital.",
+        "Day/night and weather: family experiences in clear mornings, major attractions in afternoons, Ferris wheel and lawn in evenings; indoor rides, puzzles and theatre remain reasonable rainy-day options. Strong winds and thunderstorms bring explicit closure of height, high-speed and water rides with same-zone alternatives. Winter water recreation may close or become scenic; circulating channels are not public city rivers.",
+        "Visitor flow: physical counters and gates confirm daily tickets or access; visitors may walk, observe or leave freely. Booked escape rooms have real waiting and rounds. Each attraction follows a concrete queue → operation → landing → inspection → reopening/closure state. Specific operating parameters, loads and safe conditions depend on later specialist standards—not invented world-building figures."
+      ],
+      "headings": [],
+      "rows": [],
+      "after": []
+    }
+  ]
+}

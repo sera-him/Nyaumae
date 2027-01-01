@@ -4,8 +4,9 @@
  *
  * routes.tsx / RouteMetadata.tsx used to import the full characters/extraCharacters/stories
  * data files just for validation and <title> strings, which pulled every bio,
- * chapter object and FSIII helper into the eagerly-loaded bundle. Regenerating
- * this snapshot keeps a single source of truth without that cost.
+ * chapter object and FSIII helper into the eagerly-loaded bundle. Keep route
+ * identity only here; the runtime lazily reads canonical bios and the static
+ * exporter restores them from the same canonical data.
  *
  * Run automatically by the vite plugin in vite.config.ts (build + dev watcher);
  * safe to run manually: node --experimental-strip-types scripts/generate-route-guard-data.ts
@@ -22,7 +23,6 @@ const OUTPUT = resolve(import.meta.dirname, '..', 'src', 'lib', 'generated', 'ro
 interface CharacterLike {
   id: string;
   name: string;
-  bio: string;
   title?: string;
   category?: string;
 }
@@ -34,7 +34,6 @@ const lines: string[] = [
   'export interface CharacterGuardEntry {',
   '  id: string;',
   '  name: string;',
-  '  bio: string;',
   '  title?: string;',
   '  category?: string;',
   '}',
@@ -55,7 +54,6 @@ for (const character of [...characters, ...extraCharacters] as CharacterLike[]) 
   const entry: Record<string, unknown> = {
     id: character.id,
     name: character.name,
-    bio: character.bio,
   };
   if ('title' in character && character.title) entry.title = character.title;
   if ('category' in character && character.category) entry.category = character.category;

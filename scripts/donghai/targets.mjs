@@ -6,6 +6,7 @@ import fs from 'node:fs';import path from 'node:path';import crypto from 'node:c
 const root=path.resolve(import.meta.dirname,'../..'),dh=path.join(root,'public/local-scene/donghai'),source=path.join(root,'src/game/openWorld/localScene/donghai');
 const layouts=JSON.parse(fs.readFileSync(path.join(root,'scripts/donghai/static-layouts-v27.json'),'utf8'));
 const streetLayout=JSON.parse(fs.readFileSync(path.join(root,'scripts/donghai/static-layouts-v28-street.json'),'utf8'));assert.deepEqual(Object.keys(streetLayout),['street']);assert(!layouts.street);Object.assign(layouts,streetLayout);
+const w29Layout=JSON.parse(fs.readFileSync(path.join(root,'scripts/donghai/static-layouts-v29-details.json'),'utf8'));for(const [area,additional]of Object.entries(w29Layout)){assert(layouts[area]&&Array.isArray(additional)&&additional.every(b=>Array.isArray(b)&&b.length===4));layouts[area]={...layouts[area],blocks:[...layouts[area].blocks,...additional]};}
 const AUTHORS={residence:'residenceTargetAuthoring.ts',market:'marketTargetAuthoring.ts',shops:'shopsTargetAuthoring.ts',shopsb:'shopsbTargetAuthoring.ts',shopsc:'shopscTargetAuthoring.ts',transit:'transitTargetAuthoring.ts',port:'portTargetAuthoring.ts',ferry:'ferryTargetAuthoring.ts',campus:'campusTargetAuthoring.ts',community:'communityTargetAuthoring.ts',street:'streetTargetAuthoring.ts',parking:'parkingTargetAuthoring.ts',bridge:'bridgeTargetAuthoring.ts'};
 export async function writeTargetPayloads({check=false}={}){
  const result={},manifest={};

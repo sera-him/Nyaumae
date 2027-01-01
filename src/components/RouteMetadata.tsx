@@ -32,6 +32,7 @@ interface PageMetadata {
 
 const WORLD_SECTION_LABELS: Record<string, string> = {
   overview: '世界概览',
+  places: '地点 · 东海海风乐园',
   qet: 'QET选拔',
   timeline: '编年史',
   organizations: '组织机构',
@@ -205,14 +206,14 @@ const SECTION_IMAGE_RULES: Array<{ prefix: string; image: string }> = [
 // Exported so the build-time SEO generator (scripts/generate-seo-files.mjs)
 // reuses the exact same per-route metadata as the running app.
 // eslint-disable-next-line react-refresh/only-export-components
-export function getPageMetadata(pathname: string, search = ''): PageMetadata {
-  const metadata = resolvePageMetadata(pathname, search);
+export function getPageMetadata(pathname: string, search = '', bioOf?: (id: string) => string | undefined): PageMetadata {
+  const metadata = resolvePageMetadata(pathname, search, bioOf);
   if (metadata.image) return metadata;
   const rule = SECTION_IMAGE_RULES.find((entry) => metadata.canonicalPath.startsWith(entry.prefix));
   return rule ? { ...metadata, image: rule.image } : metadata;
 }
 
-function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
+function resolvePageMetadata(pathname: string, search = '', bioOf?: (id: string) => string | undefined): PageMetadata {
   const normalizedPath = normalizePath(pathname);
   const redirectedPath = normalizedPath === '/cat-mouse'
     ? '/playground/games/cat-mouse'
@@ -293,7 +294,7 @@ function resolvePageMetadata(pathname: string, search = ''): PageMetadata {
     const role = character.title ?? character.category ?? '角色';
     return page(
       `${character.name}｜角色档案`,
-      `阅读 ${character.name} 的角色档案：${role}。${character.bio}`,
+      `阅读 ${character.name} 的角色档案：${role}。${bioOf?.(id) ?? ''}`,
       canonicalPath,
     );
   }
@@ -512,18 +513,37 @@ export default function RouteMetadata() {
   useEffect(() => {
     const metadata = getPageMetadata(normalizePath(location.pathname), location.search);
     const canonicalUrl = getCanonicalUrl(metadata.canonicalPath);
+    // A cold deep link already carries the canonical full SEO description.
+    // Do not discard it merely because the lazy character chunk is offline.
+    const priorCanonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const matchingPrerender = priorCanonical?.href && new URL(priorCanonical.href, window.location.href).pathname === metadata.canonicalPath;
 
     document.title = metadata.title;
-    upsertMeta('name', 'description', metadata.description);
     upsertMeta('property', 'og:title', metadata.title);
-    upsertMeta('property', 'og:description', metadata.description);
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:image', `${window.location.origin}${metadata.image ?? '/icons/icon-512x512.png'}`);
     upsertMeta('name', 'twitter:image', `${window.location.origin}${metadata.image ?? '/icons/icon-512x512.png'}`);
     upsertMeta('name', 'twitter:title', metadata.title);
-    upsertMeta('name', 'twitter:description', metadata.description);
     upsertMeta('name', 'robots', metadata.noIndex ? 'noindex,follow' : 'index,follow');
     upsertCanonical(canonicalUrl);
+    function descriptions(description: string) {
+      upsertMeta('name', 'description', description);
+      upsertMeta('property', 'og:description', description);
+      upsertMeta('name', 'twitter:description', description);
+    }
+    let live = true;
+    const id = metadata.canonicalPath.slice('/characters/'.length);
+    if (metadata.canonicalPath.startsWith('/characters/') && id !== 'zero' && charactersById.has(id)) {
+      if (!matchingPrerender) descriptions(metadata.description);
+      const sources = locale === 'en'
+        ? Promise.all([import('@/data/characters.en'), import('@/data/extraCharacters.en')]).then(([a, b]) => [a.charactersEn, b.extraCharactersEn] as const)
+        : Promise.all([import('@/data/characters'), import('@/data/extraCharacters')]).then(([a, b]) => [a.characters, b.extraCharacters] as const);
+      sources.then(([a, b]) => {
+        if (live) descriptions(getPageMetadata(location.pathname, location.search,
+          key => b.find(c => c.id === key)?.bio ?? a.find(c => c.id === key)?.bio).description);
+      }).catch(() => undefined);
+    } else descriptions(metadata.description);
+    return () => { live = false; };
   }, [location.pathname, location.search, locale]);
 
   return null;

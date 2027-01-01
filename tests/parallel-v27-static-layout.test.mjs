@@ -1,3 +1,4 @@
+import {w29,priorAsset,priorRevision} from './donghai-wave9-history.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -9,7 +10,7 @@ const p='public/local-scene/donghai/',raw=f=>fs.readFileSync(f),read=f=>JSON.par
 const proof=read('tests/v27-source-layout-proof.json'),layoutFile='scripts/donghai/static-layouts-v27.json',source=read(layoutFile);
 test('V27 exact 13 targets, 804 original anchors, 11 active models and all seven old collision layouts including old fallbacks',async()=>{
  assert.equal(sha(raw(layoutFile)),proof.sourceLayoutSHA);const w28=read('tests/v28-street-source-proof.json'),names=read(p+'names.json');assert.equal(sha(JSON.stringify(w28.previousNames)+'\n'),proof.oldNamesSHA);for(const[id,name]of Object.entries(w28.previousNames))assert.equal(names[id],name);
- for(const a of proof.active.assets){assert.equal(sha(raw(p+a.file)),a.sha256);assert.equal(raw(p+a.file).length,a.bytes)}
+ for(const a of proof.active.assets){assert.equal(sha(priorAsset(a.file)),a.sha256);assert.equal(priorAsset(a.file).length,a.bytes)}
  let count=0;
  for(const [place,old] of Object.entries(proof.oldTargets)){
   const original=raw(p+old.file),file=TARGET_PAYLOADS[place],data=raw(p+file),r=JSON.parse(data);
@@ -18,14 +19,14 @@ test('V27 exact 13 targets, 804 original anchors, 11 active models and all seven
   const {default:s}=await import('../src/game/openWorld/localScene/donghai/'+place+'.ts');
   const parsed=parseDistrictPayload(r,place);
   if(place==="street"){assert.equal(r.version,2);assert.equal(r.targets.length,48);assert.deepEqual(r.targets.slice(28).map(t=>t.id),w28.newIds);const migrated=resolveDistrictLayout(s,parsed);assert.deepEqual(migrated.blocks,read("scripts/donghai/static-layouts-v28-street.json").street.blocks);assert.deepEqual(migrated.fallback.blocks,read("scripts/donghai/static-layouts-v28-street.json").street.fallbackBlocks);continue;}if(!source[place]){assert.equal(file,old.file);assert.deepEqual(data,original);assert.equal(resolveDistrictLayout(s,parsed),s);continue;}
-  assert.equal(r.version,2);assert.equal(sha(JSON.stringify(r.layout)),proof.layoutHashes[place]);
-  assert.deepEqual(parsed.layout,source[place]);assert.deepEqual(s.blocks,[]);assert(s.layoutExternal);
-  const loaded=resolveDistrictLayout(s,parsed);assert.deepEqual(loaded.blocks,source[place].blocks);
+  assert.equal(r.version,2);const priorLayout=w29.regions[place]?.oldLayout??r.layout;assert.equal(sha(JSON.stringify(priorLayout)),proof.layoutHashes[place]);const expectedLayout={...source[place],blocks:[...source[place].blocks,...(w29.regions[place]?.newBlocks??[])]};
+  assert.deepEqual(parsed.layout,expectedLayout);assert.deepEqual(s.blocks,[]);assert(s.layoutExternal);
+  const loaded=resolveDistrictLayout(s,parsed);assert.deepEqual(loaded.blocks,expectedLayout.blocks);
   if(s.fallback)assert.deepEqual(loaded.fallback.blocks,source[place].fallbackBlocks);
-  for(let x=-15;x<=15;x+=.5)for(let z=-14;z<=14;z+=.5)assert.equal(hitsBlock(x,z,bodyRadius,loaded.blocks),hitsBlock(x,z,bodyRadius,source[place].blocks));
+  for(let x=-15;x<=15;x+=.5)for(let z=-14;z<=14;z+=.5)assert.equal(hitsBlock(x,z,bodyRadius,loaded.blocks),hitsBlock(x,z,bodyRadius,expectedLayout.blocks));
   assert.deepEqual(s.blocks,[]);assert.deepEqual(loaded.targets,s.targets);assert.deepEqual(parseDistrictTargetPayload(r,place),parsed.targets);
  }
- assert.equal(count,824);assert.equal(Object.keys(source).length,7);assert.equal(proof.active.activeBytes,103993542);
+ assert.equal(count,w29.nativeIfPassed);assert.equal(Object.keys(source).length,7);assert.equal(proof.active.activeBytes,103993542);
 });
 test('V27 strict bounded layout rejection and old v1 compatibility',async()=>{
  const {default:s}=await import('../src/game/openWorld/localScene/donghai/residence.ts');

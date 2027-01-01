@@ -32,7 +32,7 @@ export const charactersEn: Character[] = [
   {
     id: 'xiaohe', name: 'Xiaohe', alias: 'xiaohe', birthYear: 2020, giantBirthYear: 163, age: 6,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'Xiaogu\'s twin sister · a girl of the Giant Country',
-    bio: 'Xiaogu\'s twin sister. She has a neurodevelopmental disorder and, like Miaowu, needs to take medication on schedule; she also has global developmental delay.',
+    bio: 'Xiaogu\'s twin sister. Xiaohe has a neurodevelopmental disorder and global developmental delay, and needs scheduled medication and support with several daily activities. She is accustomed to regular routines; familiar care routines and rhythms are important to her. She can walk, often rocks back and forth or rubs her hands, and makes single vocal sounds of varying pitch. She experiences temperature, smells and touch in her own way and is sensitive to cold. Around familiar company she sometimes turns toward the person or looks briefly; understanding her takes time, patience and observation.',
     profile: [
       { label: 'Giant Country height', value: '13 m' },
       { label: 'Giant Country weight', value: '28.5 t' },
@@ -46,7 +46,7 @@ export const charactersEn: Character[] = [
   {
     id: 'xiaogu', name: 'Xiaogu', alias: 'xiaogu', birthYear: 2020, giantBirthYear: 163, age: 6,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'Xiaoman\'s sister · a girl of the Giant Country',
-    bio: 'Xiaoman\'s noticeably younger sister. She is losing her baby teeth and hides behind the curtains to push at a wobbly tooth with her tongue; whenever Xiaoman talks about her, she naturally relaxes.',
+    bio: 'Xiaoman\'s younger sister and Xiaohe\'s older twin, currently losing her baby teeth. Curious and direct, Xiaogu likes asking why, how many and how a number was obtained. She enjoys counting pigeons, observing the weather and animals, and recording dates, quantities, prices and patterns in her notebook. When she cannot explain something, she honestly notes that she does not know. She values fair exchange and what she earns through her own work, and respects questions that others are not ready to answer. Although pain or unfamiliar things can frighten her, she is still willing to look for answers.',
     profile: [
       { label: 'Giant Country height', value: '14 m' },
       { label: 'Giant Country weight', value: '34.6 t' },
@@ -83,7 +83,7 @@ export const charactersEn: Character[] = [
   {
     id: 'miaowu', name: 'Miaowu', alias: 'miaowu', birthYear: 2018, giantBirthYear: 161, age: 8, approximateAge: true, fsiq: 112, fsiii: 96,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'The first friend Xiaoman meets in the ordinary world',
-    bio: 'A second-grade student in Donghai City, under 1.3 meters tall, with a neurodevelopmental disorder that requires medication on schedule. Miaowu speaks directly and observes carefully, refusing to judge people by "normal" or "abnormal"; ta accepts Xiaoman and becomes the most important friend in Xiaoman\'s adjustment to the ordinary world.',
+    bio: 'A second-grade student in Donghai City, under 1.3 metres tall, with a neurodevelopmental disorder requiring scheduled medication. Miaowu follows familiar routines and cares about timing, where objects belong and clear rules. Speech is brief and direct; Miaowu notices intervals between sounds, numbers, physical responses and changes in the surroundings, using notes, counting and repeated checks to understand things. Enjoys familiar picture books and quiet companionship, does not readily judge others as normal or abnormal, and tends to show care through concrete actions.',
     profile: [
       { label: 'Real-world height', value: '< 1.3 m' },
       { label: 'Grade', value: 'Elementary grade 2' },
@@ -95,19 +95,19 @@ export const charactersEn: Character[] = [
   {
     id: 'miia', name: 'Miia', pinyin: 'mī yā', alias: 'miia', birthYear: 2017, age: 9,
     group: 'mia', groupLabel: 'M/I/A Family', title: 'Von Neumann class candidate',
-    bio: 'Often called "Little Mi" together with Mia. Takes on high-difficulty algorithm problems on Codeforces. Created the character mia³ in 2019. Looks forward to joining the Von Neumann class of the Kezhaozhen Academy at Zhehua School to study QuaAGI.',
+    bio: 'Often called \'Little Mi\' together with Mia. Miia has a lasting interest in algorithms, computing and AI, attending informatics training and tackling difficult Codeforces problems while still in elementary school. Familiar with dynamic programming, graph theory, greedy methods, number theory and complexity optimisation; checks input constraints, edge cases and program results, and can use a local language model to help debug. Enjoys pop-up picture books about mythical creatures, chilled watermelon and playing with Mia, wants to grow at an individual pace, and often shows care for friends through practical actions. Created mia³ in 2019 and hopes to study QuaAGI in the Von Neumann class of the Kezhaozhen Academy at Zhehua School.',
     extra: ['FSIII ranking tied at #3 (226)'], fsiii: 226, color: 'from-violet-400 to-purple-400',
   },
   {
     id: 'mia', name: 'Mia', alias: 'mia', birthYear: 2017, age: 9,
     group: 'mia', groupLabel: 'M/I/A Family',
-    bio: 'Often called "Little Mi" together with Miia. Loves drawing and music, and often plays the piano.',
+    bio: 'Often called \'Little Mi\' together with Miia. Mia has a playful imagination and enjoys colour, drawing, music and visual stories, often playing the piano and sharing pop-up books about mythical creatures with Miia. Likes to use imagination while playing, finding ways to bring music, colour and a fairy-tale atmosphere into activities. Readily approaches familiar friends.',
     fsiii: 109, color: 'from-fuchsia-400 to-pink-400',
   },
   {
     id: 'xiaoman', name: 'Xiaoman', alias: 'xiaoman', birthYear: 2017, giantBirthYear: 160, age: 9,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: '9th generation · a girl of the Giant Country',
-    bio: 'A girl who accidentally came from the Giant Country to Donghai City. Long black hair and amber eyes, wearing a light blue dress; sensitive and kind, she tries hard not to hurt the overly small world under her feet. When Miaowu first met her, looking up from below, she estimated her at "eighteen or nineteen meters".',
+    bio: 'A girl from the Giant Country with long black hair and amber eyes, often wearing a light blue dress. Xiaoman is sensitive and gentle, cares about friendships and promises, and worries about causing difficulties for others. She enjoys strawberry toast, warm milk, apples, custard buns, cat toys, rainy days and playing games with friends. Around friends of different sizes, she moves slowly, lowers her voice and tries to ask what they are comfortable with first. She can feel guilty when she thinks she has not done well enough and hopes for natural, equal companionship.',
     profile: [
       { label: 'Actual Giant Country height', value: '17 m' },
       { label: 'Giant Country weight', value: '58.8 t' },
@@ -122,7 +122,7 @@ export const charactersEn: Character[] = [
   {
     id: 'mxy', name: 'Mo Xuanyue.iv', alias: 'mxy.iv', birthYear: 2016, birthday: '8.20', age: 10,
     group: 'zhihua', groupLabel: 'Zhehua School',
-    bio: 'Long hair strung with silver-white beads, often dressed in a blue-green cloud-pattern ruqun gown, holding a white plum round fan.',
+    bio: 'Long hair adorned with silver-white beads, often wearing a blue-green cloud-pattern ruqun gown and holding a white plum round fan. Mo Xuanyue observes carefully and is good at arithmetic, classic head-and-legs problems, surplus-and-deficit questions and logical reasoning; plans quantities, sizes and budgets in advance. Keeps in touch with friends and makes time around personal studies and friends\' needs, pairing thoughtful check-ins with practical action. A panda avatar is a recognizable detail in everyday communication.',
     extra: ['On 2026.2.20: 1.47 m, 32 kg', 'p₂r=1.498 with Miia, p₂r=0.970 with Mia, p₂r=0.970 with Amiya', 'Lives at Yinrun Haojing; meal fee ¥30, milk & fruit ¥15, allowance ¥30', 'ID: 330206201608201648 (NC 1641)'],
     fsiii: 136, color: 'from-cyan-400 to-teal-400',
   },
@@ -154,7 +154,7 @@ export const charactersEn: Character[] = [
   {
     id: 'amiya', name: 'Amiya', alias: 'amiya', birthYear: 2014, age: 12,
     group: 'mia', groupLabel: 'M/I/A Family',
-    bio: 'Full of energy and imagination, fond of drawing. She admires and longs for Miya, can\'t wait to grow up, and is the eager initiator of group activities.',
+    bio: 'Energetic and creative, Amiya likes drawing, assembling complex three-dimensional models and combining technological ideas with fairy-tale imagination. Often initiates group activities, inviting friends and proposing games or designs. Admires Miya and takes an interest in her studies and research, looking forward to growing up and learning more about physics and programming.',
     fsiii: 109, color: 'from-pink-400 to-rose-400',
   },
   {
@@ -166,7 +166,7 @@ export const charactersEn: Character[] = [
   {
     id: 'miacubic', name: 'mia³', alias: 'mia.cubic', birthYear: 2005, age: 14,
     group: 'mia', groupLabel: 'M/I/A Family', title: 'Eternal 14-year-old student',
-    bio: 'The "self-insert" character Miia created in 2019. An eternal 14-year-old student researching the interpretability and underlying logical architecture of AI models.',
+    bio: 'A self-insert character created by Miia in 2019, an independent presence whose appearance and stated age remain fourteen. mia³ enjoys reading and observing, often quietly considering space, mappings, AI-model interpretability, underlying logical architecture and decision mechanisms. Expresses ideas concisely and tends to analyse before taking a position; shows a gentle but somewhat reserved concern for Miia and other companions. Experiences a rhythm of life different from ordinary growing up.',
     extra: ['Setting correction: her age is 14 (previously mistyped as 21); 2005 is the fictional birth year used when she was created in 2019, after which her age froze'],
     fsiii: 158, color: 'from-violet-400 to-indigo-400',
   },
@@ -197,7 +197,7 @@ export const charactersEn: Character[] = [
   {
     id: 'high-school-student', name: 'Chen Yu\'an', alias: 'high school student', birthYear: 2009, age: 17, fsiq: 125, fsiii: 119,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'A high-school student from the real world',
-    bio: 'A high-school student from the real world who only appears in the story "The Little Girl in the Giant Country" — he does not come from the Giant Country. Cautious and quiet, he still tries his best to help others when something unusual happens.',
+    bio: 'A high-school student from Donghai City in the ordinary world. Quiet and cautious, Chen Yu\'an tends to observe unfamiliar things and understand them before deciding what to do. Carries a notebook and ballpoint pen, using numbers, checklists and estimates to make practical problems clearer, and is good at checking expenses, supplies and timing. Shows care in a quiet way, readily offering help while respecting other people\'s circumstances and boundaries.',
     profile: [
       { label: 'Real age', value: '17' },
       { label: 'Identity', value: 'High-school student' },
@@ -220,7 +220,7 @@ export const charactersEn: Character[] = [
   {
     id: 'miya', name: 'Miya', alias: 'miya', birthYear: 2004, age: 22,
     group: 'delan', groupLabel: 'Delansi', title: 'Leader of Delansi',
-    bio: 'The young leader of Delansi Corporation — steady, capable and composed.',
+    bio: 'The young leader of Delansi Corporation, composed and capable, while also taking her studies and research seriously. Miya is familiar with marine geology, engineering data and business decisions. She prefers to examine the material and weigh costs and long-term consequences before deciding whether something deserves investment; particularly concerned with the sustainable use of shared resources, she regards restraint and accepting costs as just as important as exploration. Patient and warm with family and younger companions, she enjoys explaining scientific ideas and encouraging independent thought.',
     profile: [{ label: 'Identity', value: 'Student · Heir to Delansi' }],
     fsiii: 109, color: 'from-rose-400 to-pink-400',
   },
@@ -240,7 +240,7 @@ export const charactersEn: Character[] = [
   {
     id: 'delivery-rider', name: 'Delivery Rider', alias: 'delivery rider', birthYear: 1996, giantBirthYear: 139, age: 30, fsiq: 108, fsiii: 92,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'Helpful Donghai delivery rider',
-    bio: 'First spotted Xiaoman at the intersection, then took the initiative to bring out a tarp and picnic mat, and repeatedly rode out to buy ingredients. He used to work in a kitchen and knows stoves, shopping and food handling — one of the most action-oriented members of the ad-hoc helper squad. The text never reveals his name or exact age.',
+    bio: 'A delivery rider who uses an electric bike and knows local streets, wholesale markets and purchasing channels. With previous experience in a restaurant kitchen, the rider understands food preparation, cooking equipment, purchasing and transport coordination. Straightforward and quick to respond, often looking for tools, making a trip or finding a practical solution right away, and using light remarks to ease tension. Values practical efficiency when sharing tasks with others. The name and exact age remain undisclosed.',
     profile: [
       { label: 'Real-world occupation', value: 'Delivery rider; former kitchen worker' },
       { label: 'Name', value: 'Not revealed in the text' },
@@ -252,7 +252,7 @@ export const charactersEn: Character[] = [
   {
     id: 'zhouji', name: 'Zhou Ji', alias: 'zhouji', birthYear: 1994, giantBirthYear: 137, age: 32, fsiq: 128, fsiii: 126,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'GreenCore semiconductor driver engineer',
-    bio: 'Worked six years as a low-level graphics-card driver engineer at GreenCore Semiconductor, supporting infrastructure for AI alignment. The company\'s accident wiped out nearly all his savings and stock options and plunged him into deep self-blame; his mother Xiulan and Xiaoman\'s experience pushed him to face the problem again.',
+    bio: 'Worked for six years as a low-level graphics-card driver engineer at GreenCore Semiconductor, contributing to AI-alignment infrastructure. Zhou Ji knows chips, computer systems and troubleshooting, and is also skilled at repairing electronic devices, adjusting mechanical equipment and making useful tools from available materials. He tends to test things first and adjust to the actual circumstances. Usually quiet, he is conscientious and responsible, can be overly demanding of himself, and is willing to learn new practical skills.',
     profile: [
       { label: 'Real-world occupation', value: 'Semiconductor driver engineer' },
       { label: 'Years in role', value: '6 years' },
@@ -264,7 +264,7 @@ export const charactersEn: Character[] = [
   {
     id: 'chuxia', name: 'Chu Xia', alias: 'chuxia', birthYear: 1993, giantBirthYear: 136, age: 33, fsiq: 110, fsiii: 94,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'Mom · resident of the Giant Country',
-    bio: 'Mother of Xiaoman and Xiaogu, wife of Chang Feng. Delicate in build; in Xiaoman\'s memories of home, she always has strawberry toast, warm milk and cut apples ready.',
+    bio: 'Chang Feng\'s wife and the mother of Xiaoman, Xiaogu and Xiaohe, with a slender build. Chu Xia pays close attention to her children\'s everyday care, preparing foods such as strawberry toast, warm milk and sliced apples, maintaining familiar routines and getting to know each child\'s habits and needs. When important issues arise, she tends to turn concern into clear, careful arrangements and express herself concisely and in an orderly way.',
     profile: [
       { label: 'Giant Country height', value: '20 m' },
       { label: 'Giant Country weight', value: '86.4 t' },
@@ -278,7 +278,7 @@ export const charactersEn: Character[] = [
   {
     id: 'changfeng', name: 'Chang Feng', alias: 'changfeng', birthYear: 1991, giantBirthYear: 134, age: 35, fsiq: 110, fsiii: 94,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'Dad · resident of the Giant Country',
-    bio: 'Father of Xiaoman and Xiaogu, husband of Chu Xia. Tall and slender; converted by the unified scale, a lean but healthy adult male.',
+    bio: 'Chu Xia\'s husband and the father of Xiaoman, Xiaogu and Xiaohe. Tall and slender, with a lean but healthy adult male build on the unified scale. Chang Feng tends to take responsibility for the family through practical actions rather than many words. When the children\'s well-being is at stake, he checks the situation carefully and takes responsibility for what he can do. His quiet manner does not mean that he cares any less about his family.',
     profile: [
       { label: 'Giant Country height', value: '21 m' },
       { label: 'Giant Country weight', value: '108.9 t' },
@@ -311,7 +311,7 @@ export const charactersEn: Character[] = [
   {
     id: 'zhaozhao', name: 'Zhao Zhao', alias: 'zhaozhao', birthYear: 1981, age: 45,
     group: 'zhihua', groupLabel: 'Zhehua School', title: 'Dean of Kezhaozhen Academy',
-    bio: 'Dean of the Kezhaozhen Academy of Zhehua School — an erudite, far-seeing scholar and an explorer at the scientific frontier. Annual salary ¥400,000.',
+    bio: 'Dean of the Kezhaozhen Academy at Zhehua School, an erudite scholar and explorer at the scientific frontier, with an annual salary of 400,000 yuan. Zhao Zhao values the connection between research and practical social responsibility, emphasising shared principles and mutual support when working with colleagues. When young researchers face pressure, tends to offer practical collaboration and lasting support rather than leaving them to shoulder every difficulty alone.',
     extra: ['Academician Zhao Zhao proved the core conclusion: "A QuaAGI training algorithm of arbitrary complexity ω(n) always exists — marginal benefit can decrease arbitrarily slowly."'],
     fsiii: 123, color: 'from-violet-400 to-purple-400',
   },
@@ -324,7 +324,7 @@ export const charactersEn: Character[] = [
   {
     id: 'xiulan', name: 'Grandma Xiulan', alias: 'xiulan', birthYear: 1969, giantBirthYear: 112, age: 57, fsiq: 108, fsiii: 92,
     group: 'giant', groupLabel: 'The Little Girl in the Giant Country', title: 'Zhou Ji\'s mother · owner of Huangdou',
-    bio: 'An elderly woman living in Happiness Compound, Donghai City — practical, sharp-tongued and warm-hearted. She found curtains, sheets and a summer quilt for Xiaoman, and set up a big pot to cook. Facing her son Zhou Ji\'s bankruptcy and self-blame, she pulled him back into life with a plate of egg-fried rice and plain words.',
+    bio: 'An elderly woman living in Happiness Compound, Donghai City, mother of Zhou Ji and carer of a dog named Huangdou. Xiulan is brisk, frank and practical, familiar with shopping for groceries, cooking and how neighbours can help one another. She makes good use of limited ingredients and tools. She cares about her family and readily helps other people; rather than offering many comforting words, she prefers to take care of meals, rest and the immediate things that can be done.',
     profile: [
       { label: 'Real-world identity', value: 'Resident of Donghai City' },
       { label: 'Family relation', value: 'Zhou Ji\'s mother' },

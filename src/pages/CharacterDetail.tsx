@@ -4,7 +4,7 @@ import { L } from '@/lib/translations/manual';
 import { useParams, Link, useLocation } from 'react-router';
 import { characters, zeroChar, type Character } from '@/data/characters';
 import { extraCharacters } from '@/data/extraCharacters';
-import { zeroCharEn } from '@/data/characters.en';
+import { charactersEn, zeroCharEn } from '@/data/characters.en';
 import { extraCharactersEn } from '@/data/extraCharacters.en';
 import { characterRelations, relationLabels, relationColors } from '@/data/relationships';
 import { stories } from '@/data/stories';
@@ -128,6 +128,9 @@ export default function CharacterDetail() {
 
   const related = characterRelations.filter((r) => r.from === id || r.to === id);
   const isEn = getLocale() === 'en';
+  const localizedBio = isEn && !supplementaryZero && char.id !== 'zero'
+    ? ((isMain ? charactersEn : extraCharactersEn).find(c => c.id === char.id)?.bio ?? char.bio)
+    : char.bio;
   const editorial = isEn || supplementaryZero ? undefined : characterEditorial[char.id];
   const charStories = supplementaryZero ? [] : stories.filter((story) => storyEditorial[story.id]?.characterIds.includes(char.id));
   const additionalAppearances = isEn || supplementaryZero ? [] : (additionalCharacterAppearances[char.id] ?? []);
@@ -281,7 +284,7 @@ export default function CharacterDetail() {
               </span>
             )}
           </div>
-          <p className="text-nc-text-secondary leading-relaxed">{char.bio.replaceAll('巨人国', '大人国')}</p>
+          <p className="text-nc-text-secondary leading-relaxed">{localizedBio.replaceAll('巨人国', '大人国')}</p>
           </div>
         </div>
       </motion.div>

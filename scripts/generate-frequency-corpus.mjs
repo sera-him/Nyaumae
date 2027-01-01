@@ -42,15 +42,17 @@ function ingest(file) {
   if (ingested.has(rel)) return;
   ingested.add(rel);
   const href = EXTRA_HREF[rel] ?? '#';
-  const [zhTitle, enTitle] = titles[rel] ?? [rel, rel];
+  const park = /^\.\.\/public\/world\/places\/sea-breeze-park\.(zh|en)\.json$/.test(rel);
+  const [zhTitle, enTitle] = park ? ['东海海风乐园', 'Donghai Sea Breeze Park'] : titles[rel] ?? [rel, rel];
+  const id = park ? 'corpus_donghai-sea-breeze-park' : `corpus_${rel}`;
   const { zh, en } = readProse(file);
   const zhSegs = [...new Set(zh)];
   const enSegs = [...new Set(en)];
   if (zhSegs.length) {
-    zhDocs.push({ id: `corpus_${rel}`, title: zhTitle, content: zhSegs.join(' '), href, category: '组件文案', segments: zhSegs });
+    zhDocs.push({ id, title: zhTitle, content: zhSegs.join(' '), href, category: park ? '设定' : '组件文案', segments: zhSegs });
   }
   if (enSegs.length) {
-    enDocs.push({ id: `corpus_${rel}`, title: enTitle, content: enSegs.join(' '), href, category: 'component copy', segments: enSegs });
+    enDocs.push({ id, title: enTitle, content: enSegs.join(' '), href, category: park ? 'lore' : 'component copy', segments: enSegs });
   }
 }
 

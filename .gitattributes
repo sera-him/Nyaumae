@@ -19,3 +19,6 @@ world/donghai/wave8-street-details/source-selection.json -text
 world/donghai/wave8-street-details/combined-targets-v1-exact.json -text
 src/game/openWorld/localScene/donghai/ferryController.ts -text
 src/game/openWorld/localScene/donghai/streetController.ts -text
+scripts/donghai/static-layouts-v29-details.json -text
+scripts/donghai/parallel-source-disposition-v29.json -text
+tests/fixtures/donghai-w29/*-d256155-header.bin -text
