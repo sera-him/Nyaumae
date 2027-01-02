@@ -88,6 +88,8 @@ export default function OpenWorld() {
   const labelsRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<OpenWorldGame | null>(null);
   const navigate = useNavigate();
+  const legacyAtlas = useRef(typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('verify')).current;
+  const exitToSite = useCallback(() => navigate('/', { replace: true }), [navigate]);
   const locale = useLocale();
   const en = locale === 'en';
   const enRef = useRef(en);
@@ -125,7 +127,13 @@ export default function OpenWorld() {
         onOpenLocalScene: (entry) => setLocalEntry(entry),
       });
       const game = gameRef.current;
-      void game.resumeFromQichao(reportTrip(game)).catch(() => setTripError(true));
+      void (async () => {
+        if (legacyAtlas) return game.resumeFromQichao(reportTrip(game));
+        await game.resumeFromQichao(reportTrip(game), exitToSite);
+        if (gameRef.current === game && !game.district) {
+          await game.visitDonghai('residence', reportTrip(game), undefined, exitToSite);
+        }
+      })().catch(() => { if (gameRef.current === game) setTripError(true); });
     } catch (reason) {
       const message = reason instanceof Error ? reason.message : (enRef.current ? 'This browser cannot build the 3D world.' : '当前浏览器无法建立三维世界');
       queueMicrotask(() => {
@@ -136,7 +144,7 @@ export default function OpenWorld() {
       stopOpenWorld(!import.meta.env.DEV);
       gameRef.current = null;
     };
-  }, [reportTrip]);
+  }, [reportTrip, legacyAtlas, exitToSite]);
 
   const mapVisited = useMemo(() => new Set(snapshot?.mapVisited), [snapshot?.mapVisited]);
   const phase = snapshot?.phase ?? 'title';
@@ -253,25 +261,34 @@ export default function OpenWorld() {
     </div>
   );
 
+  // The old atlas is isolated to the verification harness. A public visit only
+  // renders the actual walkable district and reuses the same renderer/status UI.
+  const nativeReady = !!trip && !trip.state.loading && !trip.state.failed;
+  const cityError = en ? 'The city could not load. Try again.' : '街区暂时无法加载，请重试。';
+  const backLabel = en ? 'Back to the site' : '返回网站';
   return (
-    <div className="open-world-page" data-game-state={phase}>
-      <canvas ref={canvasRef} id="game-canvas" className="open-world-canvas" aria-label={en ? 'Nyaumæ open world' : 'Nyaumæ 三维开放世界'} />
-      <div ref={labelsRef} className="ow-labels" aria-hidden="true" />
-      <div className="open-world-vignette" aria-hidden="true" />
-      <div className="open-world-grain" aria-hidden="true" />
-      {trip && <Donghai game={trip.game} trip={trip.state} en={en} />}
-      {tripError && <div className="dh-note" role="alert">{en ? 'The city could not load. Try again.' : '街区暂时无法加载，请重试。'}</div>}
+    <div className="open-world-page" data-game-state={legacyAtlas ? phase : nativeReady ? 'playing' : 'loading'} data-world-mode={legacyAtlas ? undefined : 'native'}>
+      <canvas ref={canvasRef} id="game-canvas" className="open-world-canvas" aria-label={en ? 'Nyaumæ open world' : 'Nyaumæ 三维开放世界'} style={legacyAtlas ? undefined : {visibility: nativeReady ? 'visible' : 'hidden'}} />
+      {legacyAtlas && <>
+        <div ref={labelsRef} className="ow-labels" aria-hidden="true" />
+        <div className="open-world-vignette" aria-hidden="true" />
+        <div className="open-world-grain" aria-hidden="true" />
+      </>}
+      {trip && <Donghai game={trip.game} trip={trip.state} en={en} onExit={legacyAtlas ? undefined : exitToSite} />}
+      {legacyAtlas && tripError && <div className="dh-note" role="alert">{cityError}</div>}
 
-      {error && (
+      {(error || (!legacyAtlas && !trip && tripError)) && (
         <section className="ow-modal ow-error" role="alert">
           <Compass size={34} />
-          <p className="ow-eyebrow">RENDERER OFFLINE</p>
+          {legacyAtlas && <p className="ow-eyebrow">RENDERER OFFLINE</p>}
           <h1>{en ? 'The 3D world is unavailable' : '暂时无法进入三维世界'}</h1>
-          <p>{error}</p>
-          <button className="ow-button ow-primary" onClick={() => navigate('/')}><ArrowLeft size={17} />{en ? 'Back to the site' : '返回原网页'}</button>
+          <p>{error || cityError}</p>
+          {!legacyAtlas && <button className="ow-button ow-primary" onClick={() => window.location.reload()}><RotateCcw size={17} />{en ? 'Retry' : '重新载入'}</button>}
+          <button className={legacyAtlas ? 'ow-button ow-primary' : 'ow-button ow-secondary'} onClick={legacyAtlas ? () => navigate('/') : exitToSite}><ArrowLeft size={17} />{legacyAtlas && !en ? '返回原网页' : backLabel}</button>
         </section>
       )}
 
+      {legacyAtlas && <>
       {!error && !trip && phase === 'title' && (
         <div className="ow-title-screen">
           <header className="ow-title-brand"><span className="ow-brand-mark">N</span><span>NEURAL CONNECTION<small>AURORA ATLAS / OPEN WORLD</small></span></header>
@@ -656,7 +673,11 @@ export default function OpenWorld() {
         />
       )}
 
-      {!snapshot && !error && <div className="ow-loading"><Gamepad2 /><span>{en ? 'Weaving the world…' : '正在编织整座世界…'}</span></div>}
+      </>}
+      {(legacyAtlas ? !snapshot && !error : !trip && !error && !tripError) && <>
+        <div className="ow-loading" role="status"><Gamepad2 /><span>{en ? 'Weaving the world…' : '正在编织整座世界…'}</span></div>
+        {!legacyAtlas && <button className="ow-title-back" onClick={exitToSite}><ArrowLeft size={16} />{backLabel}</button>}
+      </>}
     </div>
   );
 }

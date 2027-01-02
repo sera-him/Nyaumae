@@ -6745,7 +6745,7 @@
   {
    "key": "index:corpus_pages/openWorld/Donghai.tsx",
    "name": "pages/openWorld/Donghai.tsx",
-   "revision": "65726ec457611104ba20",
+   "revision": "e6840114b17b8d4777eb",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -6835,7 +6835,7 @@
   {
    "key": "index:corpus_pages/OpenWorld.tsx",
    "name": "开放世界入口",
-   "revision": "20320306747d06a5d040",
+   "revision": "57974bc8dd80ac436164",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -6853,7 +6853,7 @@
   {
    "key": "index:corpus_pages/Portal.tsx",
    "name": "首页",
-   "revision": "20c7c1f7d409c289855f",
+   "revision": "8018d8fa4e5606acd989",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -6991,7 +6991,7 @@
   {
    "key": "index:corpus_components/RouteMetadata.tsx",
    "name": "components/RouteMetadata.tsx",
-   "revision": "0acc470f752b8ba2964b",
+   "revision": "61fdcd4cc9eaf1839783",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -9181,7 +9181,7 @@
   {
    "key": "module:components/RouteMetadata.tsx",
    "name": "components/RouteMetadata.tsx",
-   "revision": "cee8dc1f96c602a98ba2",
+   "revision": "220686f5b956cbe13f4f",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10357,7 +10357,7 @@
   {
    "key": "module:game/openWorld/game.ts",
    "name": "game/openWorld/game.ts",
-   "revision": "3b801b39a298d8c20f7e",
+   "revision": "314682ad65c2f1eacc9e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11707,7 +11707,7 @@
   {
    "key": "module:pages/OpenWorld.tsx",
    "name": "pages/OpenWorld.tsx",
-   "revision": "2cf3dcc166d5d7803290",
+   "revision": "38b109eb97988ac1982d",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11725,7 +11725,7 @@
   {
    "key": "module:pages/Portal.tsx",
    "name": "pages/Portal.tsx",
-   "revision": "09c18995afb536f3de2c",
+   "revision": "ff68642099ee48f3b1b9",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11767,7 +11767,7 @@
   {
    "key": "module:pages/openWorld/Donghai.tsx",
    "name": "pages/openWorld/Donghai.tsx",
-   "revision": "33eed46b9d27fbd588cc",
+   "revision": "466e4cbc5da825f68b3e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {

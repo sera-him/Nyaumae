@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fullSearchIndex, fullSearchIndexEn, fullTextSearch } from '../src/data/fullSearchIndex.ts';
 import { frequencyCorpusZh, frequencyCorpusEn } from '../src/data/generated/frequencyCorpus.ts';
-import { NAVIGATION_GROUPS, ROOT_DIRECTORY_ITEMS, navigationGroupFor, resolveAlias, getCanonicalInfo, isKnownCharacterId, getStoryArchiveAnchor } from '../src/lib/routeManifest.ts';
+import { NAVIGATION_GROUPS, ROOT_DIRECTORY_ITEMS, navigationGroupFor, resolveAlias, getCanonicalInfo, isKnownCharacterId, getStoryArchiveAnchor, exportRouteManifest, exportPlaygroundItems, isNavigationExcluded } from '../src/lib/routeManifest.ts';
+import { GAME_CATALOG } from '../src/content/games.ts';
+import { storyGuardData } from '../src/lib/generated/routeGuardData.generated.ts';
 import { matchesQuickSearchGroup } from '../src/lib/searchContentGroups.ts';
 import { validateSave } from '../src/game/openWorld/storage.ts';
 
@@ -39,7 +41,7 @@ test('legacy save is still accepted without changing the storage schema', () => 
   assert.equal(restored.playerX,2);
   assert.equal(restored.playerZ,15);
 });
-test('title has one ordinary launch and the city is kept in the journey', () => {
+test('legacy verification title retains its launch and city journey', () => {
   const source=readFileSync('src/pages/OpenWorld.tsx','utf8');
   const title=source.slice(source.indexOf('phase === \'title\' && ('),source.indexOf('className="ow-hud"'));
   assert.doesNotMatch(title,/data-donghai\s+className/);
@@ -57,8 +59,8 @@ test('Miia owns all three archive tabs; the reading index never embeds duplicate
   assert.match(miia, /key: 'poems'.*component: ExtraStories/);
   assert.match(miia, /key: 'math'.*component: MiiaMathNotes/);
   assert.match(miia, /key: 'world'.*component: MiiaWorld/);
-  assert.ok(portal.indexOf('portal-activity-story')<portal.indexOf('portal-activity-world'));
-  assert.ok(portal.indexOf('portal-activity-world')<portal.indexOf('portal-activity-resume'));
+  assert.match(portal, /NAVIGATION_GROUPS\.map\(group/);
+  assert.deepEqual(NAVIGATION_GROUPS.map(g => g.landing ?? g.root), ['/miia/world','/world/overview','/stories','/playground/games','/chat','/lab']);
   assert.equal(matchesQuickSearchGroup('页面','miia','/miia/math'),true);
   assert.equal(matchesQuickSearchGroup('故事','miia','/miia/poems'),true);
 });
@@ -151,7 +153,7 @@ test('visitor resume has real keyboard-accessible cards while the explicit text 
   assert.equal(linkList([], true), '');
   assert.match(gen, /options\.textOnly\s*\?\s*`<section><h2>继续阅读<\/h2>\$\{linkList\(content\.links\)\}/);
   assert.match(gen, /class="seo-resume-panel" aria-labelledby="seo-resume-heading"[\s\S]{0,150}linkList\(content\.links, true\)/);
-  assert.match(gen, /!options\.textOnly && content\.links\?\.length \? RESUME_STYLE/);
+  assert.match(gen, /!options\.textOnly && \(content\.links\?\.length \|\| childLinks\.length\) \? RESUME_STYLE/);
   assert.match(gen, /\.seo-resume-panel\s*\{[^}]*border:[^}]*background:/);
   assert.match(gen, /\.seo-resume-panel h2\s*\{[^}]*color:/);
   assert.match(gen, /\.seo-page \.seo-resume-links a:focus-visible/);
@@ -163,11 +165,111 @@ test('visitor resume has real keyboard-accessible cards while the explicit text 
   assert.deepEqual(gameLinks('scratch').map(item => item.href), ['/playground/scratch', '/playground/games']);
   const home = readFileSync('src/pages/Portal.tsx', 'utf8');
   const stories = readFileSync('src/pages/StoriesPage.tsx', 'utf8');
-  assert.match(home, /to=\{reading\?\.href\s*\?\?\s*'\/stories'\} className="portal-activity-card portal-activity-resume"/);
+  assert.match(home, /reading && !isNavigationExcluded\(reading\.href\) && <Link to=\{reading\.href\} className="portal-activity-card portal-activity-resume/);
   assert.match(stories, /to=\{latestProgress\.href\} className="story-continue-card"/);
   assert.match(home, /<Link to=\{lastViewed\.path\} className="aurora-button/);
   const footer = readFileSync('src/sections/Footer.tsx', 'utf8');
   const tools = footer.match(/<nav aria-label=\{L\("站点工具"\)\}[^>]*>([\s\S]*?)<\/nav>/);
   assert.ok(tools);
   assert.deepEqual([...tools[1].matchAll(/<Link to="([^"]+)" className="aurora-button">/g)].map(match => match[1]), ['/about','/analytics','/settings/ai','/codex']);
+});
+
+test('every public editorial hub is permanent on the homepage; child links stay with real owners', () => {
+  const manifest = exportRouteManifest();
+  const paths = NAVIGATION_GROUPS.map(group => group.landing ?? group.root);
+  assert.deepEqual(paths, ['/miia/world','/world/overview','/stories','/playground/games','/chat','/lab']);
+  assert.equal(new Set(paths).size, paths.length);
+  assert.ok(paths.every(path => manifest[path] && !isNavigationExcluded(path)));
+  const home = readFileSync('src/pages/Portal.tsx', 'utf8');
+  assert.match(home, /NAVIGATION_GROUPS\.map\(group/);
+  assert.match(home, /to=\{group\.landing \?\? group\.root\}/);
+  assert.match(home, /data-area=\{group\.id\}/);
+  assert.match(home, /!isNavigationExcluded\(lastViewed\.path\)/);
+  assert.equal([...home.matchAll(/to="\/open-world"/g)].length, 1);
+  const css = readFileSync('src/pages/PortalAurora.css', 'utf8');
+  assert.match(css, /portal-activity-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/);
+  assert.match(css, /@media\(max-width:620px\)\{\.portal-activity-grid\{grid-template-columns:1fr\}/);
+
+  const tabs = (file, prefix) => [...readFileSync(file, 'utf8').matchAll(/\{ key: '([^']+)', label: '[^']+', icon: \w+, component: \w+ \}/g)].map(match => prefix + match[1]).sort();
+  assert.deepEqual(tabs('src/pages/MiiaSpace.tsx', '/miia/'), NAVIGATION_GROUPS.find(g => g.id === 'miia').items.map(i => i.to).sort());
+  assert.deepEqual(tabs('src/pages/WorldPage.tsx', '/world/'), NAVIGATION_GROUPS.find(g => g.id === 'world').items.filter(i => i.to !== '/characters').map(i => i.to).sort());
+  const world = readFileSync('src/pages/WorldPage.tsx','utf8');
+  assert.match(world, /<NavLink to="\/characters"/);
+  assert.match(world, /<NavLink to="\/open-world"/);
+  const stories = readFileSync('src/pages/StoriesPage.tsx','utf8');
+  assert.match(stories, /stories\.map\(\(story,/);
+  assert.deepEqual(storyGuardData.map(story=>'/stories/'+story.id).sort(), Object.values(manifest).filter(route=>route.domain==='stories' && route.kind==='detail').map(route=>route.canonical).sort());
+  assert.match(readFileSync('src/components/TextStoryReader.tsx','utf8'), /partItem\.chapters\.map/);
+  assert.match(readFileSync('src/pages/StoryReader.tsx','utf8'), /goToChapter\(i\)/);
+  const guardGames = exportPlaygroundItems();
+  assert.deepEqual(Object.entries(guardGames).map(([id,item])=>[id,item.category]).sort(), [...GAME_CATALOG.map(item=>[item.id,item.category]),['quiz','games']].sort());
+  assert.match(readFileSync('src/pages/Playground.tsx','utf8'), /goToGame\(game\)/);
+  const chat = readFileSync('src/pages/ChatSelect.tsx','utf8');
+  assert.deepEqual([...chat.matchAll(/to: '(\/chat\/[^']+)'/g)].map(match=>match[1]).sort(), Object.values(manifest).filter(route=>route.domain==='chat' && route.canonical!=='/chat').map(route=>route.canonical).sort());
+  assert.match(chat, /to="\/settings\/ai"/);
+  const lab = readFileSync('src/pages/OtherSelect.tsx','utf8');
+  assert.deepEqual([...lab.matchAll(/\[(['"])(\/[^'"]+)\1\s*,/g)].map(match=>match[2]).sort(),NAVIGATION_GROUPS.find(g=>g.id==='lab').items.filter(i=>i.to!=='/lab').map(i=>i.to).sort());
+});
+
+test('visitor fallback exposes missing child links only; explicit text navigation does not change', () => {
+  const gen = readFileSync('scripts/generate-static-pages.mjs','utf8');
+  const helpers = runInNewContext(gen.slice(gen.indexOf('const TEXT_EDITION_NAV ='),gen.indexOf('function textEditionNote(')) + '\n({TEXT_EDITION_NAV, visitorHomeDirectory, visitorChildDirectory})');
+  const data = {NAVIGATION_GROUPS,ROOT_DIRECTORY_ITEMS,isNavigationExcluded,routeManifest: exportRouteManifest};
+  const hrefs = items => Array.from(items, item => item.href);
+  assert.deepEqual(hrefs(helpers.TEXT_EDITION_NAV), ['/stories','/characters','/world/overview','/miia/world','/math/fsiii','/playground/games','/chat','/open-world','/about']);
+  assert.deepEqual(hrefs(helpers.visitorHomeDirectory(data)), ['/miia/world','/world/overview','/stories','/playground/games','/chat','/lab','/open-world','/analytics','/about','/settings/ai','/codex']);
+  const expected = {
+    '/miia/world': ['/miia/math','/miia/poems'],
+    '/world/overview': ['/world/places','/characters','/world/pacific-islands','/world/timeline','/world/organizations','/world/settings','/world/dictionary','/world/prime-focus','/world/qet','/open-world'],
+    '/chat': ['/chat/ocean','/chat/sweetdream','/chat/aurora','/settings/ai'],
+    '/lab': ['/math/fsiii','/math/fla','/math/height-weight','/nctb','/ocr','/codex','/okcomputer'],
+  };
+  for (const [path, children] of Object.entries(expected)) {
+    assert.deepEqual(hrefs(helpers.visitorChildDirectory(data,path)), children);
+    const [first,second,third] = children;
+    const present = {body: '<p><a href="' + first + '#item">已有</a></p>',links: [{href:second}],crumbs: [{href:third}]};
+    assert.deepEqual(hrefs(helpers.visitorChildDirectory(data,path,present)), children.slice(3));
+    assert.ok(children.every(href=>!isNavigationExcluded(href)));
+  }
+  assert.deepEqual(hrefs(helpers.visitorChildDirectory(data,'/stories')),[]);
+  assert.deepEqual(hrefs(helpers.visitorChildDirectory(data,'/playground/games')),[]);
+  assert.match(gen, /options\.textOnly \? TEXT_EDITION_NAV : visitorHomeDirectory\(data\)/);
+  assert.match(gen, /const childLinks = options\.textOnly \? \[\] : visitorChildDirectory/);
+  assert.match(gen, /\$\{childDirectory\}\n\$\{content\.body/);
+});
+
+test('the sole public open-world route renders a native district, preserves legacy save, and leaves the atlas in verification only', () => {
+  const page = readFileSync('src/pages/OpenWorld.tsx', 'utf8');
+  const game = readFileSync('src/game/openWorld/game.ts', 'utf8');
+  const dh = readFileSync('src/pages/openWorld/Donghai.tsx', 'utf8');
+  const storage = readFileSync('src/game/openWorld/storage.ts', 'utf8');
+  const meta = readFileSync('src/components/RouteMetadata.tsx', 'utf8');
+  assert.match(page, /legacyAtlas = useRef\(typeof window !== 'undefined' && new URLSearchParams\(window\.location\.search\)\.has\('verify'\)\)\.current/);
+  const gate = game.match(/private readonly nativeOnly = (!new URLSearchParams\(window\.location\.search\)\.has\('verify'\))/);
+  assert.ok(gate);
+  for (const query of ['', '?localScene=1', '?returnFrom=qichao']) assert.equal(runInNewContext(gate[1], {URLSearchParams, window:{location:{search:query}}}), true);
+  assert.equal(runInNewContext(gate[1], {URLSearchParams, window:{location:{search:'?verify=1&localScene=1'}}}), false);
+  assert.match(page, /if \(legacyAtlas\) return game\.resumeFromQichao\(reportTrip\(game\)\);[\s\S]{0,220}await game\.resumeFromQichao\(reportTrip\(game\), exitToSite\);[\s\S]{0,180}await game\.visitDonghai\('residence', reportTrip\(game\), undefined, exitToSite\)/);
+  assert.match(page, /data-world-mode=\{legacyAtlas \? undefined : 'native'\}/);
+  assert.match(page, /onExit=\{legacyAtlas \? undefined : exitToSite\}/);
+  const legacyStart = page.indexOf("{legacyAtlas && <>", page.indexOf("onExit={legacyAtlas"));
+  const legacyEnd = page.indexOf("{(legacyAtlas ? !snapshot", legacyStart);
+  assert.ok(legacyStart >= 0 && legacyEnd > legacyStart);
+  const legacyUi = page.slice(legacyStart, legacyEnd);
+  assert.ok(legacyUi.includes('ow-title-screen') && legacyUi.includes('ow-hud'));
+  assert.doesNotMatch(page.slice(0, legacyStart), /className="ow-title-screen"|className="ow-hud"/);
+  assert.equal([...page.matchAll(/id="game-canvas"/g)].length, 1);
+  assert.equal([...page.matchAll(/<Donghai game=/g)].length, 1);
+  assert.match(game, /applySave\(this\.nativeOnly \? \(loadSave\(\) \?\? defaultSave\(\)\) : defaultSave\(\)\)/);
+  assert.match(game, /if \(!this\.nativeOnly && isLocalSceneEnabled\(window\.location\.search\)\)/);
+  assert.equal([...game.matchAll(/if \(this\.nativeOnly\) return;/g)].length, 2);
+  assert.match(game, /onExit \?\? \(\(\) => this\.leaveDonghai\(\)\)/);
+  assert.match(game, /!this\.nativeOnly&&origin\.atlasPhase==='playing'&&loadSave\(\)/);
+  assert.match(game, /if\(rendered&&this\.nativeOnly\)window\.__GAME_READY__=true/);
+  assert.match(game, /if\(rendered&&this\.completeQichaoReturn&&this\.district\?\.debug\(\)\.place==='port'/);
+  const load = storage.slice(storage.indexOf('export function loadSave'), storage.indexOf('export function writeSave'));
+  assert.doesNotMatch(load, /localStorage\.setItem|writeSave\(/);
+  assert.match(dh,/const close=onExit \?\? \(\(\)=>game\.leaveDonghai\(\)\)/);
+  assert.match(meta,/开放世界｜东海市/);
+  assert.doesNotMatch(meta,/中央神经核心/);
 });

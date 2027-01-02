@@ -1009,8 +1009,47 @@ function textEditionBar() {
   return `<div class="text-home-bar"><span><strong>NEURAL CONNECTION</strong><i>/</i>纯文字版</span><a href="/">进入完整版 →</a></div>`;
 }
 
-function textEditionNav() {
-  return `<nav class="text-home-nav" aria-label="主要入口">${TEXT_EDITION_NAV.map((item) => `<a href="${item.href}">${item.label}</a>`).join('')}</nav>`;
+function uniqueVisitorLinks(data, items) {
+  const seen = new Set();
+  return items.filter(item => {
+    if (data.isNavigationExcluded(item.href) || seen.has(item.href)) return false;
+    seen.add(item.href);
+    return true;
+  });
+}
+
+function visitorHomeDirectory(data) {
+  return uniqueVisitorLinks(data, [
+    ...data.NAVIGATION_GROUPS.map(group => ({ href: group.landing ?? group.root, label: group.label })),
+    { href: '/open-world', label: '开放世界' },
+    ...data.ROOT_DIRECTORY_ITEMS.map(item => ({ href: item.to, label: item.label })),
+    { href: '/settings/ai', label: '设置' },
+    { href: '/codex', label: '全站搜索' },
+  ]);
+}
+
+function visitorChildDirectory(data, pagePath, content = {}) {
+  const group = data.NAVIGATION_GROUPS.find(item => (item.landing ?? item.root) === pagePath);
+  // Stories and games already render the complete direct child catalog.
+  if (!group || group.id === 'stories' || group.id === 'playground') return [];
+  const children = group.items.filter(item => item.to !== pagePath).map(item => ({ href: item.to, title: item.label }));
+  if (group.id === 'world') children.push({ href: '/open-world', title: '开放世界' });
+  // Chat skin choices belong to the AI landing, not a duplicate global drawer.
+  if (group.id === 'ai') children.unshift(...Object.values(data.routeManifest())
+    .filter(route => route.domain === 'chat' && route.canonical !== pagePath)
+    .map(route => ({ href: route.canonical, title: route.label })));
+
+  // Existing prose, breadcrumb and related links take precedence.
+  const existing = new Set([
+    ...Array.from(String(content.body ?? '').matchAll(/<a\b[^>]*\bhref="([^"]+)"/g), match => match[1]),
+    ...(content.links ?? []).map(item => item.href),
+    ...(content.crumbs ?? []).map(item => item.href),
+  ].filter(Boolean).map(href => href.split(/[?#]/, 1)[0]));
+  return uniqueVisitorLinks(data, children).filter(item => !existing.has(item.href));
+}
+
+function textEditionNav(items = TEXT_EDITION_NAV) {
+  return `<nav class="text-home-nav" aria-label="主要入口">${items.map((item) => `<a href="${item.href}">${item.label}</a>`).join('')}</nav>`;
 }
 
 function textEditionNote(standalone) {
@@ -1059,8 +1098,12 @@ function assembleHtml(template, page, meta, content, siteUrl, buildDate, data, o
     html = html.replace('</head>', `    ${robotsTag}\n  </head>`);
   }
 
+  const childLinks = options.textOnly ? [] : visitorChildDirectory(data, page.path, content);
+  const childDirectory = childLinks.length
+    ? '<section class="seo-resume-panel" aria-labelledby="seo-directory-heading"><h2 id="seo-directory-heading">栏目目录</h2>' + linkList(childLinks, true) + '</section>'
+    : '';
   const jsonLd = `<script type="application/ld+json" data-seo="1">${escJson(structuredData(page, meta, siteUrl, buildDate, data))}</script>`;
-  html = html.replace('</head>', `    ${jsonLd}\n    ${SHELL_STYLE}${!options.textOnly && content.links?.length ? RESUME_STYLE : ''}\n  </head>`);
+  html = html.replace('</head>', `    ${jsonLd}\n    ${SHELL_STYLE}${!options.textOnly && (content.links?.length || childLinks.length) ? RESUME_STYLE : ''}\n  </head>`);
 
   const nav = content.prevNext?.length
     ? `<nav class="seo-nav">${content.prevNext.map((item) => `<a href="${esc(item.href)}">${esc(item.title)}</a>`).join('')}</nav>`
@@ -1077,8 +1120,9 @@ ${breadcrumbs(content.crumbs ?? [])}
 <p class="seo-kicker">${esc(content.kicker)}</p>
 <h1>${esc(content.h1)}</h1>
 ${content.lead ? `<p class="seo-lead">${esc(content.lead)}</p>` : ''}
-${isHome ? `${textEditionNav()}${textEditionNote(Boolean(options.textOnly))}` : ''}
+${isHome ? `${textEditionNav(options.textOnly ? TEXT_EDITION_NAV : visitorHomeDirectory(data))}${textEditionNote(Boolean(options.textOnly))}` : ''}
 ${nav}
+${childDirectory}
 ${content.body ?? ''}
 ${nav}
 ${linkSection}

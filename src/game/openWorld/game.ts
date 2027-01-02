@@ -85,6 +85,8 @@ export class OpenWorldGame {
   private panelId: string | null = null;
   /** Optional local scene preview; null unless `?localScene` is present. */
   private localScene: LocalSceneLayer | null = null;
+  // The legacy atlas remains available only to the existing verification harness.
+  private readonly nativeOnly = !new URLSearchParams(window.location.search).has('verify');
   private tripToken = 0;
   private tripListener?: TripListener;
   district?: DonghaiWalk;
@@ -160,12 +162,12 @@ export class OpenWorldGame {
     this.playerHalo = visual.halo;
     this.world.scene.add(this.player);
 
-    this.applySave(defaultSave());
+    this.applySave(this.nativeOnly ? (loadSave() ?? defaultSave()) : defaultSave());
     this.applyGraphicsQuality(this.quality);
 
     // 可选的本地场景预览：默认关闭，只有 URL 带 `?localScene` 才启用。
     // 只往场景里加自己的实例化网格，不进 ENTITY_BY_ID、不写存档。
-    if (isLocalSceneEnabled(window.location.search)) {
+    if (!this.nativeOnly && isLocalSceneEnabled(window.location.search)) {
       const base = new URL('/local-scene', document.baseURI).toString();
       const loader = createLocalSceneLoader(base, (url) => fetch(url));
       const layer = new LocalSceneLayer({
@@ -591,6 +593,7 @@ export class OpenWorldGame {
       this.district?.update(dt, this.quality === 'low', this.audio.muted);
       return;
     }
+    if (this.nativeOnly) return;
     // Reading a panel suspends the simulation as well as the scene behind it.
     if (this.panelId || this.localPanelId) return;
     this.time += dt;
@@ -846,7 +849,7 @@ export class OpenWorldGame {
   /* ── local scene preview (optional, `?localScene`) ── */
 
   /** A first-person visit can start at the title without starting or overwriting a save. */
-  async visitDonghai(place: Place, report: TripListener, resume?:LocalPortPosition) {
+  async visitDonghai(place: Place, report: TripListener, resume?:LocalPortPosition, onExit?:()=>void) {
     if (this.disposed || this.graphicsLost || this.trial || this.panelId || this.localPanelId || this.mapOpen || this.phase === 'paused') return;
     if (this.district) return this.district.visit(place);
     const token = ++this.tripToken;
@@ -861,7 +864,7 @@ export class OpenWorldGame {
     try {
       const { DonghaiWalk } = await import('./localScene/donghai/walk');
       if (this.disposed || token !== this.tripToken) return;
-      this.district = new DonghaiWalk(this.input, report, () => this.leaveDonghai(), () => this.audio.sfx('ui'),
+      this.district = new DonghaiWalk(this.input, report, onExit ?? (() => this.leaveDonghai()), () => this.audio.sfx('ui'),
         place, this.quality === 'low', this.audio.muted, state=>this.departQichao(state), resume,this.flushDistrictGraphics);
     } catch (err) {
       if (token !== this.tripToken) return;
@@ -884,7 +887,7 @@ export class OpenWorldGame {
   }
 
   /** Consume a validated same-tab return only after the original port is loaded. */
-  async resumeFromQichao(report:TripListener){
+  async resumeFromQichao(report:TripListener,onExit?:()=>void){
     const url=new URL(window.location.href);
     if(url.searchParams.get('returnFrom')!=='qichao')return;
     const bridge=await loadQichaoBridge();
@@ -892,7 +895,7 @@ export class OpenWorldGame {
     const origin=bridge.peekDonghaiReturn();
     const clearFlag=()=>{const current=new URL(window.location.href);current.searchParams.delete('returnFrom');window.history.replaceState(null,'',current)};
     if(!origin){clearFlag();return;}
-    if(origin.atlasPhase==='playing'&&loadSave())this.continueSaved();
+    if(!this.nativeOnly&&origin.atlasPhase==='playing'&&loadSave())this.continueSaved();
     let consumed=false;
     await this.visitDonghai('port',state=>{
       report(state);
@@ -901,7 +904,7 @@ export class OpenWorldGame {
       if(!consumed&&state?.place==='port'&&!state.loading&&!state.failed){
         this.completeQichaoReturn=()=>{if(consumed)return;consumed=true;bridge.consumeDonghaiReturn();clearFlag();};
       }
-    },origin);
+    },origin,onExit);
   }
 
   leaveDonghai() {
@@ -1520,11 +1523,13 @@ export class OpenWorldGame {
     if (this.disposed || this.graphicsLost || this.renderer.getContext().isContextLost() || this.panelId || this.localPanelId) return;
     if (this.tripListener) {
       const rendered=this.district?.render(this.renderer);
+      if(rendered&&this.nativeOnly)window.__GAME_READY__=true;
       if(rendered&&this.completeQichaoReturn&&this.district?.debug().place==='port'&&!this.renderer.getContext().isContextLost()){
         const complete=this.completeQichaoReturn;this.completeQichaoReturn=undefined;complete();
       }
       return;
     }
+    if (this.nativeOnly) return;
     if (this.phase === 'title') {
       const orbit = this.time * 0.05;
       this.camera.position.set(Math.sin(orbit) * 52, 24, Math.cos(orbit) * 52);

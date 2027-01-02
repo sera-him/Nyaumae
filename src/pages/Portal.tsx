@@ -2,11 +2,21 @@ import { useState } from 'react';
 import { L } from '@/lib/translations/manual';
 import { useLocale } from '@/hooks/useLocale';
 import { Link } from 'react-router';
-import { ArrowRight, Gamepad2, Globe2, History, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Gamepad2, Globe2, History, MessageCircleMore, Sigma, Sparkles } from 'lucide-react';
+import { NAVIGATION_GROUPS, isNavigationExcluded } from '@/lib/routeManifest';
 import { readLastViewed } from '@/lib/lastViewed';
 import { getLatestReadingProgress } from '@/lib/readingState';
 import AmbientVideo from '@/components/AmbientMedia';
 import './PortalAurora.css';
+
+const areaCards = {
+  miia: [Sparkles, 'portal-activity-story'],
+  world: [Globe2, 'portal-activity-world'],
+  stories: [BookOpen, 'portal-activity-plan'],
+  playground: [Gamepad2, 'portal-activity-game'],
+  ai: [MessageCircleMore, 'portal-activity-ai'],
+  lab: [Sigma, 'portal-activity-task'],
+} as const;
 
 export default function Portal() {
   const _en = useLocale() === 'en';
@@ -36,7 +46,7 @@ export default function Portal() {
                 <Sparkles aria-hidden="true" /><span><small>MIIA / INNER SPACE</small><strong>{_en ? "Miia’s space" : "咪呀的空间"}</strong><em>{_en ? "Enter Miia’s own world of texts, mathematics and literature." : "进入咪呀独立的文本、数学与诗文空间。"}</em></span><ArrowRight aria-hidden="true" />
               </Link>
               <Link to="/open-world" className="portal-primary-path portal-primary-path--open-world" data-motion-ripple="true">
-                <Gamepad2 aria-hidden="true" /><span><small>OPEN WORLD / EXPLORE & RESTORE</small><strong>{L("进入开放世界")}</strong><em>{_en ? "Explore the independent 3D world from a single entrance." : "从唯一入口进入独立三维世界，继续探索旅程。"}</em></span><ArrowRight aria-hidden="true" />
+                <Gamepad2 aria-hidden="true" /><span><small>OPEN WORLD / EXPLORATION</small><strong>{L("进入开放世界")}</strong><em>{_en ? "Explore the independent 3D world from a single entrance." : "从唯一入口进入独立三维世界，继续探索旅程。"}</em></span><ArrowRight aria-hidden="true" />
               </Link>
             </nav>
           </div>
@@ -46,14 +56,17 @@ export default function Portal() {
 
 
       <section className="portal-section portal-activity-section" aria-labelledby="portal-activity-title">
-        <div className="portal-section-head"><div><p>01 / CONTINUE</p><h2 id="portal-activity-title">{_en ? 'Continue exploring' : '从这里继续'}</h2></div></div>
-        <div className="portal-activity-grid">
-          <Link to="/miia/world" className="portal-activity-card portal-activity-story"><Sparkles/><span><small>MIIA / COMPLETE SPACE</small><strong>{_en ? 'Miia’s space' : '咪呀的空间'}</strong><em>{_en ? 'Texts, mathematics and literature' : '文本、数学与诗文'}</em></span><ArrowRight/></Link>
-          <Link to="/world/overview" className="portal-activity-card portal-activity-world"><Globe2/><span><small>WORLD ARCHIVE</small><strong>{_en ? 'World archive' : '世界档案'}</strong><em>{_en ? 'Places, history and lore' : '地点、历史和世界设定'}</em></span><ArrowRight/></Link>
-          <Link to={reading?.href ?? '/stories'} className="portal-activity-card portal-activity-resume"><History/><span><small>READING</small><strong>{_en ? 'Continue reading' : '继续阅读'}</strong><em>{reading?.chapterTitle ?? (_en ? 'Choose a story' : '选择一部故事')}</em></span><ArrowRight/></Link>
-          <Link to="/playground/games" className="portal-activity-card portal-activity-character"><Gamepad2/><span><small>PLAY</small><strong>{_en ? 'Play games' : '玩游戏'}</strong><em>{_en ? 'Browser and Scratch games' : '站内游戏与 Scratch 作品'}</em></span><ArrowRight/></Link>
-        </div>
+        <div className="portal-section-head"><div><p>01 / EXPLORE</p><h2 id="portal-activity-title">{_en ? 'Explore all six areas' : '探索六大空间'}</h2></div></div>
+        <nav className="portal-activity-grid" aria-label={_en ? 'Explore all six areas' : '探索六大空间'}>
+          {NAVIGATION_GROUPS.map(group => {
+            const [Icon, accent] = areaCards[group.id];
+            return <Link key={group.id} to={group.landing ?? group.root} className={'portal-activity-card ' + accent} data-area={group.id}>
+              <Icon aria-hidden="true" /><span><small>{group.caption}</small><strong>{_en ? group.labelEn : group.label}</strong><em>{group.id === 'stories' ? (_en ? 'Start reading · ' : '开始阅读 · ') : ''}{_en ? group.descriptionEn : group.description}</em></span><ArrowRight aria-hidden="true" />
+            </Link>;
+          })}
+        </nav>
+        {reading && !isNavigationExcluded(reading.href) && <Link to={reading.href} className="portal-activity-card portal-activity-resume portal-reading-resume"><History aria-hidden="true" /><span><small>READING / RESUME</small><strong>{_en ? 'Continue reading' : '继续阅读'}</strong><em>{reading.chapterTitle}</em></span><ArrowRight aria-hidden="true" /></Link>}
       </section>
-      {lastViewed && lastViewed.domain !== 'stories' && <div className="portal-section"><Link to={lastViewed.path} className="aurora-button max-w-full text-left"><span className="min-w-0 break-words">{_en ? 'Last viewed: ' : '上次浏览：'}{lastViewed.label}</span><ArrowRight size={14} aria-hidden="true" className="shrink-0"/></Link></div>}
+      {lastViewed && lastViewed.domain !== 'stories' && !isNavigationExcluded(lastViewed.path) && <div className="portal-section"><Link to={lastViewed.path} className="aurora-button max-w-full text-left"><span className="min-w-0 break-words">{_en ? 'Last viewed: ' : '上次浏览：'}{lastViewed.label}</span><ArrowRight size={14} aria-hidden="true" className="shrink-0"/></Link></div>}
     </div>;
 }

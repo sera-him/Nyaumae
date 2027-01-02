@@ -10,6 +10,9 @@ export {
   exportPlaygroundItems,
   exportAliasMap,
   exportProviderIds,
+  NAVIGATION_GROUPS,
+  ROOT_DIRECTORY_ITEMS,
+  isNavigationExcluded,
 } from '../src/lib/routeManifest';
 import { getPageMetadata as getCanonicalMetadata, characterGuardData as canonicalGuards } from './seo-route-source';
 import { zeroChar } from '../src/data/characters';

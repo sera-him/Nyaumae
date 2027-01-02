@@ -233,8 +233,8 @@ function resolvePageMetadata(pathname: string, search = '', bioOf?: (id: string)
 
   if (canonicalPath === '/open-world') {
     return page(
-      '开放世界｜星界馆',
-      '探索 Neural Connection 的三维开放世界，穿越八个真实内容区域，收集记忆碎片并修复中央神经核心。',
+      '开放世界｜东海市',
+      '漫步 Nyaumæ 的三维开放世界，探索东海市实景街区与原有港口接驳，前往栖潮市。',
       canonicalPath,
     );
   }

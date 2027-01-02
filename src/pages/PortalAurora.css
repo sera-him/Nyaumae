@@ -636,3 +636,12 @@
 .portal-activity-section{padding-top:55px;padding-bottom:72px}
 .portal-command-console{--pa-line:rgba(255,255,255,.12);--pa-muted:#aaa0b9}
 @media(max-width:620px){.portal-hero,.portal-hero-grid{min-height:0}.portal-hero-grid{padding-top:110px;padding-bottom:48px}.portal-hero-copy h1{font-size:clamp(47px,12vw,70px)}.portal-activity-section{padding-top:35px;padding-bottom:44px}}
+
+/* Six permanent editorial areas; an actual saved reading position is separate. */
+.portal-activity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.portal-activity-grid .portal-activity-card{min-height:145px}
+.portal-activity-ai{--activity-accent:#75e8d5}
+.portal-reading-resume{margin-top:16px;min-height:96px}
+.portal-activity-grid a:focus-visible{outline:2px solid #8ff5e8;outline-offset:3px}
+@media(max-width:900px){.portal-activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.portal-activity-grid{grid-template-columns:1fr}.portal-activity-grid .portal-activity-card{min-height:112px}}

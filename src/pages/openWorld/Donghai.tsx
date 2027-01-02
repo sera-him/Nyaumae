@@ -5,9 +5,9 @@ import {QICHAO_TRANSFER_ID} from '@/game/openWorld/qichaoTravel';
 import { districts, type Place, type TripState } from '@/game/openWorld/localScene/donghai/travel';
 import './Donghai.css';
 
-interface Props {game:OpenWorldGame; trip:TripState; en:boolean}
+interface Props {game:OpenWorldGame; trip:TripState; en:boolean; onExit?:()=>void}
 const two=(n:number)=>String(Math.floor(n)).padStart(2,'0');
-export default function Donghai({game,trip:t,en}:Props) {
+export default function Donghai({game,trip:t,en,onExit}:Props) {
   const walk=game.district;
   const view=useRef<{id:number;x:number;y:number}|null>(null);
   const stick=useRef<number|null>(null);
@@ -18,7 +18,8 @@ export default function Donghai({game,trip:t,en}:Props) {
   const inspect=t.inspecting?(en?'Step back':'退回原处'):(en?'Look closer':'近看');
   const action=en?(current?.id===QICHAO_TRANSFER_ID?'Travel to Qichao (candidate)':current?.id==='local-market-shops'?'Walk to the shop lane':current?.id==='local-shops-market'?'Return to the market':t.seated?'Stand up':current?.seat?'Sit down':'Use'):t.action;
   const ready=!t.failed&&!t.loading;
-  const close=()=>game.leaveDonghai();
+  const close=onExit ?? (()=>game.leaveDonghai());
+  const exitLabel=onExit?(en?'Back to the site':'返回网站'):(en?'Return':'返回');
   useEffect(()=>{
     const escape=(e:KeyboardEvent)=>{
       if(t.help&&(e.code==='Escape'||e.code==='KeyM')){
@@ -54,7 +55,7 @@ export default function Donghai({game,trip:t,en}:Props) {
         onLostPointerCapture={()=>{view.current=null;}} />
       {ready&&<>
         <div className="dh-panel dh-place">
-          <button onClick={close} data-dh-exit aria-label={en?'Return':'返回'}><ArrowLeft/></button>
+          <button onClick={close} data-dh-exit aria-label={exitLabel}><ArrowLeft/></button>
           <button className="dh-name" onClick={()=>walk?.help(true)} data-dh-menu>
             <span><small>{en?'DONGHAI  /  DISTRICT':'东海市  /  区域实景'}</small><strong>{title(t.place)}</strong></span>
             <ChevronRight/>
@@ -89,7 +90,7 @@ export default function Donghai({game,trip:t,en}:Props) {
         <small>{en?'DONGHAI  /  DISTRICT':'东海市  /  区域实景'}</small>
         <strong>{title(t.place)}</strong>
         {t.failed?<><p>{en?'This location could not be loaded.':'这个街区暂时无法载入。'}</p><button onClick={()=>walk?.visit(t.place)}>{en?'Retry':'重新载入'}</button></>:<i/>}
-        <button onClick={close}><ArrowLeft/>{en?'Return':'返回'}</button>
+        <button onClick={close}><ArrowLeft/>{exitLabel}</button>
       </div>}
       {ready&&t.help&&<div className="dh-shade" onClick={()=>walk?.help(false)}>
         <aside className="dh-guide" role="dialog" aria-label={en?'Districts':'街区导览'} onClick={e=>e.stopPropagation()}>
