@@ -244,7 +244,7 @@ test('the sole public open-world route renders a native district, preserves lega
   const dh = readFileSync('src/pages/openWorld/Donghai.tsx', 'utf8');
   const storage = readFileSync('src/game/openWorld/storage.ts', 'utf8');
   const meta = readFileSync('src/components/RouteMetadata.tsx', 'utf8');
-  assert.match(page, /legacyAtlas = useRef\(typeof window !== 'undefined' && new URLSearchParams\(window\.location\.search\)\.has\('verify'\)\)\.current/);
+  assert.match(page, /\[legacyAtlas\] = useState\(\(\) => typeof window !== 'undefined' && new URLSearchParams\(window\.location\.search\)\.has\('verify'\)\)/);
   const gate = game.match(/private readonly nativeOnly = (!new URLSearchParams\(window\.location\.search\)\.has\('verify'\))/);
   assert.ok(gate);
   for (const query of ['', '?localScene=1', '?returnFrom=qichao']) assert.equal(runInNewContext(gate[1], {URLSearchParams, window:{location:{search:query}}}), true);

@@ -88,7 +88,7 @@ export default function OpenWorld() {
   const labelsRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef<OpenWorldGame | null>(null);
   const navigate = useNavigate();
-  const legacyAtlas = useRef(typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('verify')).current;
+  const [legacyAtlas] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('verify'));
   const exitToSite = useCallback(() => navigate('/', { replace: true }), [navigate]);
   const locale = useLocale();
   const en = locale === 'en';
