@@ -51,7 +51,7 @@ test('图书馆在游戏目录与开放世界均有唯一入口，不从搜索�
   );
 });
 
-test('全部 450 道题均可在题册试答，七道旧特殊题回归普通楼层', () => {
+test('完整题库隐藏，450 道原题仍可抽卷与评分，七道旧特殊题回归普通楼层', () => {
   assert.equal(floors.length, 18);
   assert.deepEqual(catalog, book);
   assert.equal(book.length, 450);
@@ -74,6 +74,21 @@ test('全部 450 道题均可在题册试答，七道旧特殊题回归普通楼
         assert.match(tag, /^<(?:\/?(?:strong|sup|sub|span)|br|span class='formula')>$/);
     }
   }
+});
+
+
+test('游戏仅有对局和技能卡；旧目录链接落入封卷对局，解析仅用于交卷结果', () => {
+  const ui = readFileSync(join(SRC, 'sections/FemmeLibrary.tsx'), 'utf8');
+  assert.match(ui, /type Mode = 'match' \| 'cards'/);
+  assert.match(ui, /view === 'cards' \? 'cards' : 'match'/);
+  assert.match(ui, /newGame\(floor \?\? \(view === 'catalog' \? 1 : 8\)\)/);
+  assert.doesNotMatch(ui, /function Practice\(|papersOn\(|className="picker"|className="archive-actions"|楼层题册|题型示例/);
+  assert.match(ui, /if \(!attempt\.trim\(\)\) return null/);
+  assert.match(ui, /if \(g\.phase !== 'result' \|\| !r\) return null/);
+  assert.equal((ui.match(/<Review\b/g) || []).length, 1);
+  assert.match(ui, /attempt=\{attempts\.length === r\.rows\.length \? attempts\[i\] \?\? '' : ''\}/);
+  assert.match(ui, /g\.seen\.map\(\(slot\) => \(/);
+  assert.match(ui, /<Prompt item=\{book\[g\.sealed\[slot\]\]\} \/>/);
 });
 
 test('算术张量构造按整除、误差预算和实际秩验收，接受不同的矩阵', () => {

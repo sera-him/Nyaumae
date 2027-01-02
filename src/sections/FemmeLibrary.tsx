@@ -1,15 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { ReadingRoom } from '@/game/femmeLibrary/ReadingRoom';
 import { book, floors, syntax, type Question } from '@/game/femmeLibrary/questions';
-import { passed, proofTypes } from '@/game/femmeLibrary/grader';
+import { proofTypes } from '@/game/femmeLibrary/grader';
 import {
   captions,
-  catalog,
   cost,
   effect,
   newGame,
   onward,
-  papersOn,
   phases,
   playCard,
   rank,
@@ -27,28 +25,10 @@ import './FemmeLibrary.css';
 const positions = ['左', '中', '右'];
 const steps = ['定卷', '盲选', '作答', '结算'];
 const strengths = ['Ⅰ', 'Ⅱ', 'Ⅲ'];
-type Mode = 'match' | 'catalog' | 'cards';
+type Mode = 'match' | 'cards';
 type Action = (mutate: (draft: Game) => void) => void;
 type PlayProps = { game: Game; act: Action };
-const labels: Record<Mode, string> = { match: '图书馆对决', catalog: '楼层题册', cards: '技能卡' };
-const kindNames: Record<string, string> = {
-  rat: '数值填空',
-  tuple: '有序多空',
-  set: '完整解集',
-  counter: '反例与因子',
-  bag: '限重选取',
-  split: '双人分配',
-  path: '最短路线',
-  lights: '最少操作',
-  matrix: '矩阵构造',
-  sq2: '不等式证明',
-  sq3: '最优常数证明',
-  sphere: '球面点数证明',
-  dual: '极值构造与证明',
-};
-const examples = catalog
-  .filter((q, index) => catalog.findIndex((other) => other.type === q.type) === index)
-  .sort((a, b) => a.floor - b.floor || a.tier - b.tier);
+const labels: Record<Mode, string> = { match: '图书馆对决', cards: '技能卡' };
 
 function Header({ game: g, caption }: { game: Game; caption: string }) {
   return (
@@ -84,8 +64,10 @@ function Header({ game: g, caption }: { game: Game; caption: string }) {
 function Prompt({ item }: { item: Question }) {
   return <div className="q" dangerouslySetInnerHTML={{ __html: item.body }} />;
 }
-function Review({ item, attempt }: { item: Question; attempt?: string }) {
+function Review({ item, attempt }: { item: Question; attempt: string }) {
   const [open, setOpen] = useState(false);
+  // Reviews are only for this round's submitted papers, never a standalone bank.
+  if (!attempt.trim()) return null;
   const proof = proofTypes.includes(item.type);
   return (
     <div className="explain">
@@ -94,12 +76,8 @@ function Review({ item, attempt }: { item: Question; attempt?: string }) {
       </button>
       {open && (
         <div className="answer">
-          {attempt !== undefined && (
-            <>
-              <Prompt item={item} />
-              <div className="attempt">你的作答 {attempt}</div>
-            </>
-          )}
+          <Prompt item={item} />
+          <div className="attempt">你的作答 {attempt}</div>
           <span className={'anskey' + (proof ? ' code' : '')}>
             {proof ? '可行证明 ' : item.type === 'matrix' ? '可行构造 ' : '参考答案 '}
             {item.key}
@@ -144,66 +122,6 @@ function AnswerField({ item }: { item: Question }) {
         </>
       )}
     </div>
-  );
-}
-function Practice({ item, solved, onSolve }: { item: Question; solved: boolean; onSolve: () => void }) {
-  const [open, setOpen] = useState(false);
-  const [verdict, setVerdict] = useState<boolean | 'empty' | null>(null);
-  const checked = typeof verdict === 'boolean';
-  const guarded = proofTypes.includes(item.type) || item.type === 'matrix';
-  function check(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const value = String(new FormData(e.currentTarget).get(`paper-${item.id}`) ?? '');
-    if (!value.trim()) {
-      setVerdict('empty');
-      return;
-    }
-    const ok = passed(item, value);
-    if (ok) onSolve();
-    setVerdict(ok);
-  }
-  return (
-    <article className="paper">
-      <div className="meta">
-        <span className={'ribbon r' + item.tier}>{captions[item.tier]}</span>
-        <h3>{item.title}</h3>
-        <span className="kind">
-          第 {item.floor} 层 · {kindNames[item.type]}
-        </span>
-        {solved && <span className="tagged">✓ 答对</span>}
-        <span className="risk">
-          你答错 +{cost[item.tier][0]} 她选 +{cost[item.tier][1]}
-        </span>
-      </div>
-      <Prompt item={item} />
-      <div className="archive-actions">
-        <button
-          type="button"
-          className="go"
-          aria-expanded={open}
-          onClick={() => {
-            setVerdict(null);
-            setOpen(!open);
-          }}
-        >
-          {open ? '收起试答' : '试答'}
-        </button>
-        {(!guarded || checked) && <Review item={item} />}
-      </div>
-      {open && (
-        <form onSubmit={check} onInput={() => setVerdict(null)}>
-          <AnswerField item={item} />
-          <div className="playrow">
-            <span role="status">
-              {verdict === 'empty' ? '请先作答。' : checked ? (verdict ? '答对了。' : '未通过。') : ''}
-            </span>
-            <button className="go" type="submit">
-              核对
-            </button>
-          </div>
-        </form>
-      )}
-    </article>
   );
 }
 function Gallery({ game }: { game: Game }) {
@@ -487,7 +405,7 @@ function Exam({ game: g, submit }: { game: Game; submit: (answers: string[]) => 
 
 function Settlement({ game: g, attempts, advance }: { game: Game; attempts: string[]; advance: () => void }) {
   const r = g.result;
-  if (!r) return null;
+  if (g.phase !== 'result' || !r) return null;
   return (
     <>
       <div className="pageTitle" role="status">
@@ -529,7 +447,7 @@ function Settlement({ game: g, attempts, advance }: { game: Game; attempts: stri
           <h3>
             {book[row.id].title} · {row.ok ? '答对' : '答错'}
           </h3>
-          <Review item={book[row.id]} attempt={attempts[i]} />
+          <Review item={book[row.id]} attempt={attempts.length === r.rows.length ? attempts[i] ?? '' : ''} />
         </div>
       ))}
     </>
@@ -541,16 +459,11 @@ export default function FemmeLibrary() {
   const view = params.get('view');
   const requested = Number(params.get('floor'));
   const floor = Number.isInteger(requested) && requested > 0 && requested <= floors.length ? requested : null;
-  const [game, setGame] = useState(() => newGame(floor ?? 8));
-  const [tab, setTab] = useState<Mode>(
-    view === 'examples' || view === 'catalog' ? 'catalog' : view === 'cards' ? 'cards' : 'match',
-  );
-  const [stage, setStage] = useState(view === 'examples' ? 0 : tab === 'catalog' ? (floor ?? 1) : game.floor);
+  // Legacy direct catalog/examples links now open a sealed match, never a question list.
+  const [game, setGame] = useState(() => newGame(floor ?? (view === 'catalog' ? 1 : 8)));
+  const [tab, setTab] = useState<Mode>(view === 'cards' ? 'cards' : 'match');
   const [attempts, setAttempts] = useState<string[]>([]);
-  const [solved, setSolved] = useState<Set<number>>(() => new Set());
-  const locked = game.phase === 'pick' || game.phase === 'answer';
   const fresh = game.phase === 'deal' && game.turn === 1 && game.coins === 3;
-  const mark = (ids: number[]) => setSolved((previous) => new Set([...previous, ...ids]));
 
   // Engine actions mutate only a detached draft. Random draws happen once in the
   // event handler, not in a React state updater that Strict Mode can run twice.
@@ -563,7 +476,6 @@ export default function FemmeLibrary() {
     const next = structuredClone(game);
     if (!settle(next, entries) || !next.result) return;
     setAttempts(entries);
-    mark(next.result.rows.filter((row) => row.ok).map((row) => row.id));
     setGame(next);
   };
   const advance = () => {
@@ -572,41 +484,27 @@ export default function FemmeLibrary() {
     else act(onward);
   };
   const caption =
-    tab === 'catalog'
-      ? stage
-        ? '第 ' + stage + ' 层 · 题册'
-        : '题型示例 · ' + examples.length + ' 种'
-      : tab === 'cards'
-        ? '技能卡 · 10 张'
-        : '第 ' + game.floor + ' 层 · 第 ' + game.turn + ' 回合';
+    tab === 'cards' ? '技能卡 · 10 张' : '第 ' + game.floor + ' 层 · 第 ' + game.turn + ' 回合';
   return (
     <section id="femme-atelier" lang="zh-CN" aria-label="卷王女神的图书馆">
       <Header game={game} caption={caption} />
       <div className="bar">
-        {(['match', 'catalog', 'cards'] as const).map((mode) => (
+        {(['match', 'cards'] as const).map((mode) => (
           <button
             type="button"
             key={mode}
             aria-pressed={tab === mode}
-            disabled={mode === 'catalog' && locked}
-            onClick={() => {
-              if (mode === 'catalog' && tab === 'match') setStage(game.floor);
-              setTab(mode);
-            }}
+            onClick={() => setTab(mode)}
           >
             {labels[mode]}
-            {mode !== 'match' && <span>{mode === 'catalog' ? catalog.length : skills.length}</span>}
+            {mode === 'cards' && <span>{skills.length}</span>}
           </button>
         ))}
         <div className="counter" aria-live="polite">
-          {tab === 'match'
-            ? '代币 × ' + game.coins
-            : tab === 'catalog'
-              ? solved.size + ' / ' + catalog.length
-              : '强度 ' + strengths[rank(game)]}
+          {tab === 'match' ? '代币 × ' + game.coins : '强度 ' + strengths[rank(game)]}
         </div>
       </div>
-      {/* Keep draft fields mounted when inspecting cards. Never mount the answer library during a draw. */}
+      {/* Keep draft fields mounted when inspecting cards. No full-bank browsing mode exists. */}
       <div className="folio" hidden={tab !== 'match'}>
         <div className="roundtop">
           {fresh ? (
@@ -668,57 +566,6 @@ export default function FemmeLibrary() {
         <div className="folio">
           <Gallery game={game} />
         </div>
-      )}
-      {tab === 'catalog' && !locked && (
-        <>
-          <nav className="picker" aria-label="选择题册楼层">
-            {floors.map((name, i) => (
-              <button
-                type="button"
-                key={i}
-                aria-pressed={stage === i + 1}
-                aria-label={'第 ' + (i + 1) + ' 层，' + name}
-                onClick={() => setStage(i + 1)}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </nav>
-          <div className="folio">
-            <div className="floorhead">
-              <h2>{stage ? '第 ' + stage + ' 层 ' + floors[stage - 1] : '题型示例'}</h2>
-              <span className="summary">练习不计分，不发牌</span>
-              <button
-                className="sub example-switch"
-                type="button"
-                aria-pressed={!stage}
-                onClick={() => setStage(stage ? 0 : game.floor)}
-              >
-                {stage ? '查看全部 ' + examples.length + ' 种题型' : '回到对局楼层'}
-              </button>
-              {stage > 0 && fresh && (
-                <button
-                  className="go"
-                  type="button"
-                  onClick={() => {
-                    if (game.floor !== stage) setGame(newGame(stage));
-                    setTab('match');
-                  }}
-                >
-                  用本层开局
-                </button>
-              )}
-            </div>
-            {(stage ? papersOn(stage) : examples).map((item) => (
-              <Practice
-                key={item.id}
-                item={item}
-                solved={solved.has(item.id)}
-                onSolve={() => mark([item.id])}
-              />
-            ))}
-          </div>
-        </>
       )}
       {tab === 'match' && (
         <div className="notes">每套题抽一张卡。卷王三灯亮齐后，下轮加试。双方同时达到上限算平局。</div>

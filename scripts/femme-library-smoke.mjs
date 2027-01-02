@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import { chromium } from 'playwright-core';
 import { book, floors, syntax } from '../src/game/femmeLibrary/questions.ts';
-import { catalog, cost } from '../src/game/femmeLibrary/engine.ts';
+import { cost } from '../src/game/femmeLibrary/engine.ts';
+import { proofTypes } from '../src/game/femmeLibrary/grader.ts';
 
 const base = new URL(process.argv[2] ?? 'http://127.0.0.1:4173');
 const capture = process.argv.find((arg) => arg.startsWith('--capture='))?.slice(10);
@@ -41,7 +42,8 @@ async function open(path, options = {}) {
 const button = (parent, name) => parent.getByRole('button', { name, exact: typeof name === 'string' });
 const scores = async (room) => (await room.locator('.board b').allTextContents()).map(Number);
 const noHints = async (room) => {
-  assert.equal(await button(room, /^楼层题册/).isDisabled(), true);
+  assert.equal(await button(room, /^楼层题册/).count(), 0);
+  assert.equal(await room.locator('.example-switch, .archive-actions').count(), 0);
   assert.equal(await room.locator('.anskey, .attempt, .explain, .picker, [data-answer]').count(), 0);
   assert.doesNotMatch(await room.textContent(), /查看解析|可行证明|可行构造|参考答案|未通过/);
 };
@@ -175,39 +177,20 @@ async function desktop() {
   await page.waitForURL('**/playground/games');
   await page.locator('button[data-game="femme-library"]').waitFor();
   await room.waitFor({ state: 'detached' });
-  await page.goto(route + '?view=catalog', { waitUntil: 'domcontentloaded' });
-  await room.locator('.picker').waitFor();
-  assert.match(await room.locator('.floorhead h2').innerText(), /第 1 层/);
-  await screenshot(page, 'catalog');
-  await page.goto(route + '?view=examples', { waitUntil: 'domcontentloaded' });
-  await room.locator('.kind').first().waitFor();
-  const kinds = await room.locator('.kind').allTextContents();
-  assert.equal(new Set(kinds.map((title) => title.split(' · ')[1]).filter(Boolean)).size, 13);
-  assert.equal(await room.locator('.meta .kind').count(), 13);
-  assert.equal(await room.locator('.anskey').count(), 0);
-  await room.locator('.picker button').nth(13).click();
-  await button(room, '用本层开局').click();
-  assert.equal(await room.locator('select').inputValue(), '14');
-  await page.goto(route + '?view=catalog&floor=17', { waitUntil: 'domcontentloaded' });
-  await room.locator('.picker').waitFor();
-  assert.match(await room.locator('.floorhead h2').innerText(), /第 17 层/);
-  const matrices = room.locator('article.paper').filter({ hasText: '矩阵构造' });
-  assert.equal(await matrices.count(), 2);
-  for (const card of await matrices.all()) {
-    await button(card, '试答').click();
-    assert.equal(await button(card, '查看解析').count(), 0);
-    const field = card.locator('textarea');
-    const item = book[Number((await field.getAttribute('name')).slice(6))];
-    await field.fill('1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1');
-    await button(card, '核对').click();
-    assert.equal(await card.getByRole('status').innerText(), '未通过。');
-    await field.fill(item.key);
-    assert.equal(await button(card, '查看解析').count(), 0);
-    await button(card, '核对').click();
-    await card.locator('.tagged').waitFor();
-    await button(card, '查看解析').click();
-    assert.match(await card.locator('.anskey').innerText(), /可行构造/);
+  // Former bank URLs are safe compatibility links to an ordinary sealed duel.
+  for (const [query, floor] of [
+    ['?view=catalog', 1],
+    ['?view=examples', 8],
+    ['?view=catalog&floor=17', 17],
+    ['?view=examples&floor=14', 14],
+  ]) {
+    await page.goto(route + query, { waitUntil: 'domcontentloaded' });
+    await room.locator('select').waitFor();
+    assert.equal(await room.locator('select').inputValue(), String(floor));
+    assert.equal(await room.locator('.q, .paper, .inplay, .picker, .example-switch').count(), 0);
+    await noHints(room);
   }
+  await screenshot(page, 'legacy-link-sealed-match');
   await page.goto(route + '?view=cards', { waitUntil: 'domcontentloaded' });
   await room.locator('.ability.sin').first().waitFor();
   assert.equal(await room.locator('.ability.sin').count(), 7);
@@ -234,50 +217,14 @@ async function mobile() {
   assert.equal(await language.evaluate((el) => getComputedStyle(el).position), 'absolute');
   await room.locator('select').selectOption('18');
   await screenshot(room, 'phone-table');
-  await button(room, /^楼层题册/).click();
-  const pick = room.locator('.picker button');
-  assert.equal(await pick.count(), 18);
-  let examples = 0,
-    proofs = 0;
-  for (let i = 0; i < floors.length; i++) {
-    await pick.nth(i).click();
-    const items = room.locator('article.paper');
-    assert.equal(await items.count(), catalog.filter((q) => q.floor === i + 1).length);
-    examples += await items.count();
-    await checkLayout(room);
-    const proofItems = items.filter({ has: page.locator('.kind').filter({ hasText: '证明' }) });
-    for (const proof of await proofItems.all()) {
-      await button(proof, '试答').click();
-      assert.equal(await proof.locator('.format').textContent(), syntax);
-      assert.equal(await button(proof, '查看解析').count(), 0);
-      assert.equal(await proof.locator('details, .rulebox, [data-hint]').count(), 0);
-      assert.doesNotMatch(
-        await proof.innerText(),
-        /每行一条|逐行|合并|平方和分解|权重|取等向量|有理根|下一行|第三行/,
-      );
-      assert.equal(await room.locator('.anskey').count(), 0);
-      const field = proof.locator('textarea');
-      assert.equal(await field.getAttribute('placeholder'), '填写证明');
-      if (proofs === 0) await screenshot(proof, 'proof-input');
-      await field.fill('   ');
-      await button(proof, '核对').click();
-      assert.equal(await proof.getByRole('status').innerText(), '请先作答。');
-      assert.equal(await button(proof, '查看解析').count(), 0);
-      await field.fill('未完成');
-      await button(proof, '核对').click();
-      assert.equal(await proof.getByRole('status').innerText(), '未通过。');
-      assert.equal(await proof.locator('.anskey').count(), 0);
-      const item = book[Number((await field.getAttribute('name')).slice(6))];
-      await field.fill(item.type === 'sphere' ? answer(item).replaceAll('t', 'x') : answer(item));
-      assert.equal(await button(proof, '查看解析').count(), 0);
-      await button(proof, '核对').click();
-      await proof.locator('.tagged').waitFor();
-      proofs++;
-    }
+  // All 18 floors remain genuinely selectable while no bank is browsable.
+  assert.equal(await room.locator('select option').count(), 18);
+  for (let i = 1; i <= floors.length; i++) {
+    await room.locator('select').selectOption(String(i));
+    await noHints(room);
+    assert.equal(await room.locator('.q, .paper, .inplay, .picker').count(), 0);
+    if ([1, 8, 17, 18].includes(i)) await checkLayout(room);
   }
-  assert.equal(examples, catalog.length);
-  assert.equal(proofs, 18);
-  await button(room, '图书馆对决').click();
   assert.equal(await room.locator('select').inputValue(), '18');
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.setViewportSize({ width: 320, height: 720 });
@@ -286,6 +233,10 @@ async function mobile() {
   await button(room, '选右卷').click();
   const [paper] = await questions(room);
   assert.equal(paper.floor, 18);
+  if (proofTypes.includes(paper.type)) {
+    assert.equal(await room.locator('.inplay .format').textContent(), syntax);
+    assert.equal(await room.locator('.inplay textarea').getAttribute('placeholder'), '填写证明');
+  }
   await checkLayout(room);
   await noHints(room);
   await screenshot(room, 'phone-exam');
@@ -295,11 +246,7 @@ async function mobile() {
   await button(room, '查看解析').click();
   await checkLayout(room);
   await page.close();
-  console.log(
-    'Mobile: ' +
-      examples +
-      ' questions, all floors, 18 proofs with one neutral input format, narrow dark layout and marking passed.',
-  );
+  console.log('Mobile: all 18 floors remain selectable with sealed bank; real narrow dark exam and marking passed. All 450 grading cases remain in unit tests.');
 }
 
 async function arcade() {
