@@ -167,9 +167,14 @@ function proseToHtml(source) {
 /* HTML fragments                                                      */
 /* ------------------------------------------------------------------ */
 
-function linkList(items) {
+function linkList(items, actionCards = false) {
   const list = items.filter(Boolean);
   if (list.length === 0) return '';
+  if (actionCards) {
+    return `<ul class="seo-link-list seo-resume-links">${list
+      .map((item) => `<li><a href="${esc(item.href)}"><strong>${esc(item.title)}</strong>${item.description ? `<span>${esc(item.description)}</span>` : ''}</a></li>`)
+      .join('')}</ul>`;
+  }
   return `<ul class="seo-link-list">${list
     .map((item) => `<li><a href="${esc(item.href)}">${esc(item.title)}</a>${item.description ? ` <span>${esc(item.description)}</span>` : ''}</li>`)
     .join('')}</ul>`;
@@ -776,8 +781,8 @@ function buildContent(page, data) {
         lead: `${item.label} 是 Neural Connection 游戏实验场中的${item.category === 'scratch' ? ' Scratch 作品' : '可玩条目'}。`,
         body: `<section><h2>玩法与说明</h2><p>${hint?.texts?.length ? hint.texts.map((text) => esc(text)).join('</p><p>') : '打开页面即可在浏览器中直接体验；规则与提示会随页面一起加载。'}</p><p>该条目属于${item.category === 'scratch' ? ' Scratch 作品' : '可玩游戏'}，由站内程序在浏览器中运行，不需要安装客户端。</p></section>`,
         links: [
-          { href: `/playground/${item.category}`, title: item.category === 'scratch' ? 'Scratch 小游戏' : '可玩游戏', description: '返回同类目目录。' },
-          { href: '/playground/games', title: '游戏实验场', description: '全部游戏与规则。' },
+          { href: `/playground/${item.category}`, title: item.category === 'scratch' ? 'Scratch 小游戏' : '可玩游戏', description: item.category === 'scratch' ? '返回同类目目录。' : '返回游戏目录，查看全部游戏与规则。' },
+          ...(item.category === 'scratch' ? [{ href: '/playground/games', title: '游戏实验场', description: '全部游戏与规则。' }] : []),
         ],
       };
     }
@@ -917,6 +922,19 @@ function structuredData(page, meta, siteUrl, buildDate, data) {
 /* HTML assembly                                                       */
 /* ------------------------------------------------------------------ */
 
+const RESUME_STYLE = `
+<style id="seo-resume-style">
+  .seo-resume-panel { margin: 36px 0 0; padding: 16px; border: 1px solid rgba(139,92,246,.26); border-radius: 16px; background: linear-gradient(145deg,rgba(139,92,246,.09),rgba(255,255,255,.02)); }
+  .seo-resume-panel h2 { margin: 0 0 14px; padding: 0; border: 0; color: #E1CBFF; }
+  .seo-page .seo-resume-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .seo-resume-links li { margin: 0; min-width: 0; }
+  .seo-page .seo-resume-links a { display: flex; flex-direction: column; gap: 4px; min-height: 44px; height: 100%; box-sizing: border-box; padding: 12px; border: 1px solid rgba(166,133,255,.23); border-radius: 12px; background: rgba(255,255,255,.025); color: #DFC9FF; overflow-wrap: anywhere; }
+  .seo-page .seo-resume-links a:hover { border-color: #66E9DA; color: #66E9DA; text-decoration: none; }
+  .seo-page .seo-resume-links a:focus-visible { outline: 2px solid #66E9DA; outline-offset: 2px; }
+  .seo-resume-links span { display: block; line-height: 1.5; color: #B9B2C9; font-size: 13px; }
+  @media (max-width: 560px) { .seo-page .seo-resume-links { grid-template-columns: 1fr; } }
+</style>`;
+
 const SHELL_STYLE = `
 <style id="seo-shell-style">
   html { color-scheme: dark; }
@@ -1042,12 +1060,16 @@ function assembleHtml(template, page, meta, content, siteUrl, buildDate, data, o
   }
 
   const jsonLd = `<script type="application/ld+json" data-seo="1">${escJson(structuredData(page, meta, siteUrl, buildDate, data))}</script>`;
-  html = html.replace('</head>', `    ${jsonLd}\n    ${SHELL_STYLE}\n  </head>`);
+  html = html.replace('</head>', `    ${jsonLd}\n    ${SHELL_STYLE}${!options.textOnly && content.links?.length ? RESUME_STYLE : ''}\n  </head>`);
 
   const nav = content.prevNext?.length
     ? `<nav class="seo-nav">${content.prevNext.map((item) => `<a href="${esc(item.href)}">${esc(item.title)}</a>`).join('')}</nav>`
     : '';
-  const linkSection = content.links?.length ? `<section><h2>继续阅读</h2>${linkList(content.links)}</section>` : '';
+  const linkSection = content.links?.length
+    ? (options.textOnly
+        ? `<section><h2>继续阅读</h2>${linkList(content.links)}</section>`
+        : `<section class="seo-resume-panel" aria-labelledby="seo-resume-heading"><h2 id="seo-resume-heading">继续阅读</h2>${linkList(content.links, true)}</section>`)
+    : '';
   const isHome = page.path === '/';
   const body = `<main class="seo-page${isHome ? ' text-home' : ''}">
 ${isHome ? textEditionBar() : ''}

@@ -6841,7 +6841,7 @@
   {
    "key": "index:corpus_pages/OtherSelect.tsx",
    "name": "实验室",
-   "revision": "5469f5748407cc22963b",
+   "revision": "e3521d16f321b53d413e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11167,7 +11167,7 @@
   {
    "key": "module:lib/routeManifest.ts",
    "name": "lib/routeManifest.ts",
-   "revision": "05ed4f1a4e296ed467dc",
+   "revision": "55ab261ca2433859441c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11713,7 +11713,7 @@
   {
    "key": "module:pages/OtherSelect.tsx",
    "name": "pages/OtherSelect.tsx",
-   "revision": "d3905058c6a0eaf0e7f1",
+   "revision": "b4fe682aefdb7ac8b5d2",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11725,7 +11725,7 @@
   {
    "key": "module:pages/Portal.tsx",
    "name": "pages/Portal.tsx",
-   "revision": "04092bd89ac9a61f4cfc",
+   "revision": "09c18995afb536f3de2c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11971,7 +11971,7 @@
   {
    "key": "module:sections/Footer.tsx",
    "name": "sections/Footer.tsx",
-   "revision": "e07482376744d2a28d59",
+   "revision": "eba62917312940f07981",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -12031,7 +12031,7 @@
   {
    "key": "module:sections/Navigation.tsx",
    "name": "sections/Navigation.tsx",
-   "revision": "c3229384c2f6f38cb12b",
+   "revision": "31e23c555c19882fb9ad",
    "status": "待建设 · 待核对是否独立内容"
   },
   {

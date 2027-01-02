@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fullSearchIndex, fullSearchIndexEn, fullTextSearch } from '../src/data/fullSearchIndex.ts';
 import { frequencyCorpusZh, frequencyCorpusEn } from '../src/data/generated/frequencyCorpus.ts';
-import { NAVIGATION_GROUPS, navigationGroupFor, resolveAlias, isKnownCharacterId, getStoryArchiveAnchor } from '../src/lib/routeManifest.ts';
+import { NAVIGATION_GROUPS, ROOT_DIRECTORY_ITEMS, navigationGroupFor, resolveAlias, getCanonicalInfo, isKnownCharacterId, getStoryArchiveAnchor } from '../src/lib/routeManifest.ts';
 import { matchesQuickSearchGroup } from '../src/lib/searchContentGroups.ts';
 import { validateSave } from '../src/game/openWorld/storage.ts';
 
@@ -104,4 +104,70 @@ test('immersive world does not idle-fetch the site index; explicit search and no
   for (const path of ['/open-world', '/open-world/', '/playground', '/playground/chess']) assert.deepEqual(tasks(path), []);
   for (const path of ['/', '/world', '/stories', '/open-world-other']) assert.deepEqual(tasks(path), ['search']);
   assert.match(source, /const handleSearchIntent = useCallback\(\(\) => \{\s*void Promise\.all\(\[loadSearchData\(\), loadSearchModal\(\)\]\)/);
+});
+
+test('one canonical directory owner, no duplicate drawer tools, and lab links stay within Lab', () => {
+  const canonical = (to) => getCanonicalInfo(to)?.canonical ?? resolveAlias(to) ?? to;
+  const grouped = NAVIGATION_GROUPS.flatMap(group => group.items.map(item => ({
+    to: canonical(item.to), label: item.label.trim(), owner: group.id,
+  })));
+  assert.equal(new Set(grouped.map(item => item.to)).size, grouped.length, 'canonical grouped directory targets must be unique');
+  assert.equal(new Set(grouped.map(item => item.label)).size, grouped.length, 'grouped directory titles must not alias a second destination');
+  for (const item of grouped) assert.equal(navigationGroupFor(item.to)?.id, item.owner, item.to);
+  assert.equal(grouped.length, 26);
+  for (const [to, owner] of [['/miia/math', 'miia'], ['/settings/ai', 'ai'], ['/codex', 'lab'], ['/world/settings', 'world'], ['/world/qet', 'world']]) {
+    assert.deepEqual(grouped.filter(item => item.to === to).map(item => item.owner), [owner], to);
+  }
+  assert.deepEqual(ROOT_DIRECTORY_ITEMS.map(item => canonical(item.to)), ['/analytics', '/about']);
+  const nav = readFileSync('src/sections/Navigation.tsx', 'utf8');
+  const tools = nav.match(/<div className="aurora-menu-system">([\s\S]*?)<div className="aurora-menu-footer">/);
+  assert.ok(tools);
+  const toolLinks = [...tools[1].matchAll(/<Link to="([^"]+)"/g)].map(match => canonical(match[1]));
+  assert.deepEqual(toolLinks, ['/open-world', '/analytics']);
+  assert.equal(new Set([...grouped.map(item => item.to), ...toolLinks]).size, grouped.length + toolLinks.length);
+  assert.match(nav, /<Link to="\/settings\/ai" className="aurora-icon-button"/, 'independent toolbar settings shortcut remains');
+  assert.match(nav, /<Link to="\/open-world" className="aurora-world-enter"/);
+  const labSource = readFileSync('src/pages/OtherSelect.tsx', 'utf8');
+  const labRoutes = [...labSource.matchAll(/\[(['"])(\/[^'"]+)\1\s*,/g)].map(match => canonical(match[2]));
+  assert.deepEqual(labRoutes, ['/math/fsiii', '/math/fla', '/math/height-weight', '/nctb', '/okcomputer', '/ocr', '/codex']);
+  assert.equal(new Set(labRoutes).size, labRoutes.length);
+  for (const route of labRoutes) assert.equal(navigationGroupFor(route)?.id, 'lab');
+  const games = readFileSync('src/pages/Playground.tsx', 'utf8');
+  assert.match(games, /const q = KEPT_LEGACY_GAMES\.find\(g => g\.id === 'quiz'\);\s*return q \? \[\.\.\.games, q\] : games;/);
+  assert.match(games, /visibleGames\.map\(game =>/);
+  assert.equal(resolveAlias('/playground/quiz'), '/playground/games/quiz');
+  assert.equal(resolveAlias('/playground/problems'), '/playground/games/quiz');
+  assert.equal(resolveAlias('/other'), '/lab');
+  assert.equal(resolveAlias('/miia'), '/miia/world');
+  assert.equal(resolveAlias('/settings'), '/settings/ai');
+});
+
+test('visitor resume has real keyboard-accessible cards while the explicit text edition stays plain', () => {
+  const gen = readFileSync('scripts/generate-static-pages.mjs', 'utf8');
+  const linkList = runInNewContext(gen.slice(gen.indexOf('function linkList('), gen.indexOf('function cardList(')) + '\nlinkList', {esc: value => String(value)});
+  const items = [{href: '/stories', title: '故事目录', description: '原描述'}];
+  assert.equal(linkList(items), '<ul class="seo-link-list"><li><a href="/stories">故事目录</a> <span>原描述</span></li></ul>');
+  assert.equal(linkList(items, true), '<ul class="seo-link-list seo-resume-links"><li><a href="/stories"><strong>故事目录</strong><span>原描述</span></a></li></ul>');
+  assert.equal(linkList([], true), '');
+  assert.match(gen, /options\.textOnly\s*\?\s*`<section><h2>继续阅读<\/h2>\$\{linkList\(content\.links\)\}/);
+  assert.match(gen, /class="seo-resume-panel" aria-labelledby="seo-resume-heading"[\s\S]{0,150}linkList\(content\.links, true\)/);
+  assert.match(gen, /!options\.textOnly && content\.links\?\.length \? RESUME_STYLE/);
+  assert.match(gen, /\.seo-resume-panel\s*\{[^}]*border:[^}]*background:/);
+  assert.match(gen, /\.seo-resume-panel h2\s*\{[^}]*color:/);
+  assert.match(gen, /\.seo-page \.seo-resume-links a:focus-visible/);
+  assert.match(gen, /@media\s*\(max-width: 560px\)\s*\{\s*\.seo-page \.seo-resume-links\s*\{[^}]*grid-template-columns: 1fr/);
+  const gameBranch = gen.slice(gen.indexOf("case 'game': {"), gen.indexOf("case 'provider':"));
+  const gamePage = runInNewContext("(page) => { switch ('game') {" + gameBranch + "} }", {gameHintTexts: [], esc: value => String(value)});
+  const gameLinks = category => JSON.parse(JSON.stringify(gamePage({gameId: 'fixture', item: {category, label: 'Fixture'}}).links));
+  assert.deepEqual(gameLinks('games'), [{href: '/playground/games', title: '可玩游戏', description: '返回游戏目录，查看全部游戏与规则。'}]);
+  assert.deepEqual(gameLinks('scratch').map(item => item.href), ['/playground/scratch', '/playground/games']);
+  const home = readFileSync('src/pages/Portal.tsx', 'utf8');
+  const stories = readFileSync('src/pages/StoriesPage.tsx', 'utf8');
+  assert.match(home, /to=\{reading\?\.href\s*\?\?\s*'\/stories'\} className="portal-activity-card portal-activity-resume"/);
+  assert.match(stories, /to=\{latestProgress\.href\} className="story-continue-card"/);
+  assert.match(home, /<Link to=\{lastViewed\.path\} className="aurora-button/);
+  const footer = readFileSync('src/sections/Footer.tsx', 'utf8');
+  const tools = footer.match(/<nav aria-label=\{L\("站点工具"\)\}[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(tools);
+  assert.deepEqual([...tools[1].matchAll(/<Link to="([^"]+)" className="aurora-button">/g)].map(match => match[1]), ['/about','/analytics','/settings/ai','/codex']);
 });

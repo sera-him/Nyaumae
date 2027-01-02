@@ -1,19 +1,16 @@
 import { Link } from 'react-router';
-import { ArrowRight, BrainCircuit, Sigma, ScanLine, FileText } from 'lucide-react';
+import { ArrowRight, BrainCircuit, Sigma, ScanLine } from 'lucide-react';
 import { useLocale } from '@/hooks/useLocale';
 import './OtherSelect.css';
 
 const groups = [
   {zh:'数学模型',en:'Mathematical models',icon:Sigma,items:[
     ['/math/fsiii','FSIII 排名','FSIII rankings'], ['/math/fla','PEMS-L FLA','PEMS-L FLA'],
-    ['/math/height-weight','身高体重模型','Height and weight model'], ['/miia/math','咪呀的数学笔记','Miia’s math notes']]},
+    ['/math/height-weight','身高体重模型','Height and weight model']]},
   {zh:'认知与观察',en:'Cognition and observation',icon:BrainCircuit,items:[
-    ['/nctb','NCTB 认知实验室','NCTB cognition lab'], ['/okcomputer','自我观察档案','Self-observation archive'],
-    ['/playground/games/quiz','旧题练习','Legacy quizzes']]},
+    ['/nctb','NCTB 认知实验室','NCTB cognition lab'], ['/okcomputer','自我观察档案','Self-observation archive']]},
   {zh:'识别与语料',en:'Recognition and corpus',icon:ScanLine,items:[
     ['/ocr','手写识别 OCR','Handwriting recognition'], ['/codex','词频与全站搜索','Word frequency and search']]},
-  {zh:'规则与推演',en:'Rules and exploration',icon:FileText,items:[
-    ['/world/settings','世界设定与原有计算器','World settings and existing calculators'], ['/world/qet','QET 选拔','QET selection']]},
 ] as const;
 export default function OtherSelect() {
   const en = useLocale() === 'en';

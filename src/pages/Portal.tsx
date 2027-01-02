@@ -54,6 +54,6 @@ export default function Portal() {
           <Link to="/playground/games" className="portal-activity-card portal-activity-character"><Gamepad2/><span><small>PLAY</small><strong>{_en ? 'Play games' : '玩游戏'}</strong><em>{_en ? 'Browser and Scratch games' : '站内游戏与 Scratch 作品'}</em></span><ArrowRight/></Link>
         </div>
       </section>
-      {lastViewed && lastViewed.domain !== 'stories' && <div className="portal-section"><Link to={lastViewed.path}>{_en ? 'Last viewed: ' : '上次浏览：'}{lastViewed.label}<ArrowRight size={14}/></Link></div>}
+      {lastViewed && lastViewed.domain !== 'stories' && <div className="portal-section"><Link to={lastViewed.path} className="aurora-button max-w-full text-left"><span className="min-w-0 break-words">{_en ? 'Last viewed: ' : '上次浏览：'}{lastViewed.label}</span><ArrowRight size={14} aria-hidden="true" className="shrink-0"/></Link></div>}
     </div>;
 }

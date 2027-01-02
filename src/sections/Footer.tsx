@@ -115,7 +115,7 @@ export default function Footer() {
             {L("反馈")}
           </button>
 
-          <nav aria-label={L("站点工具")} className="flex flex-wrap justify-center gap-4 mb-4 text-sm"><Link to="/about">{L("关于本站")}</Link><Link to="/analytics">{L("我的数据")}</Link><Link to="/settings/ai">{L("设置")}</Link><Link to="/codex">{L("全站搜索")}</Link></nav>
+          <nav aria-label={L("站点工具")} className="flex flex-wrap justify-center gap-4 mb-4 text-sm"><Link to="/about" className="aurora-button">{L("关于本站")}</Link><Link to="/analytics" className="aurora-button">{L("我的数据")}</Link><Link to="/settings/ai" className="aurora-button">{L("设置")}</Link><Link to="/codex" className="aurora-button">{L("全站搜索")}</Link></nav>
           <div className="mb-4">
             <a
               href="/text"

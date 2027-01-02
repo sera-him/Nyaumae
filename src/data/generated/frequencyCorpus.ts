@@ -4917,24 +4917,19 @@ export const frequencyCorpusZh: CorpusDoc[] = [
   {
     "id": "corpus_pages/OtherSelect.tsx",
     "title": "pages/OtherSelect.tsx",
-    "content": "数学模型 FSIII 排名 身高体重模型 咪呀的数学笔记 认知与观察 NCTB 认知实验室 自我观察档案 旧题练习 识别与语料 手写识别 OCR 词频与全站搜索 规则与推演 世界设定与原有计算器 QET 选拔 实验室 探索数学模型、认知实验、识别与语料工具。",
+    "content": "数学模型 FSIII 排名 身高体重模型 认知与观察 NCTB 认知实验室 自我观察档案 识别与语料 手写识别 OCR 词频与全站搜索 实验室 探索数学模型、认知实验、识别与语料工具。",
     "href": "#",
     "category": "组件文案",
     "segments": [
       "数学模型",
       "FSIII 排名",
       "身高体重模型",
-      "咪呀的数学笔记",
       "认知与观察",
       "NCTB 认知实验室",
       "自我观察档案",
-      "旧题练习",
       "识别与语料",
       "手写识别 OCR",
       "词频与全站搜索",
-      "规则与推演",
-      "世界设定与原有计算器",
-      "QET 选拔",
       "实验室",
       "探索数学模型、认知实验、识别与语料工具。"
     ]
@@ -13775,7 +13770,7 @@ export const frequencyCorpusEn: CorpusDoc[] = [
   {
     "id": "corpus_pages/OtherSelect.tsx",
     "title": "pages/OtherSelect.tsx",
-    "content": "PEMS-L FLA Height and weight model Cognition and observation NCTB cognition lab Self-observation archive Recognition and corpus Word frequency and search Rules and exploration World settings and existing calculators other-select-page aurora-ui other-select-atmosphere aurora-container other-select-inner other-select-hero Mathematics, cognitive exercises and research tools. grid gap-5 md:grid-cols-2 rounded-2xl border border-white/10 bg-white/5 p-6 flex items-center gap-2 text-xl font-bold mb-4 flex justify-between gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10",
+    "content": "PEMS-L FLA Height and weight model Cognition and observation NCTB cognition lab Self-observation archive Recognition and corpus Word frequency and search other-select-page aurora-ui other-select-atmosphere aurora-container other-select-inner other-select-hero Mathematics, cognitive exercises and research tools. grid gap-5 md:grid-cols-2 rounded-2xl border border-white/10 bg-white/5 p-6 flex items-center gap-2 text-xl font-bold mb-4 flex justify-between gap-3 p-3 rounded-lg bg-white/5 hover:bg-white/10",
     "href": "#",
     "category": "component copy",
     "segments": [
@@ -13786,8 +13781,6 @@ export const frequencyCorpusEn: CorpusDoc[] = [
       "Self-observation archive",
       "Recognition and corpus",
       "Word frequency and search",
-      "Rules and exploration",
-      "World settings and existing calculators",
       "other-select-page aurora-ui",
       "other-select-atmosphere",
       "aurora-container other-select-inner",
@@ -13891,7 +13884,7 @@ export const frequencyCorpusEn: CorpusDoc[] = [
   {
     "id": "corpus_pages/Portal.tsx",
     "title": "pages/Portal.tsx",
-    "content": "portal-hero-bg portal-hero-video portal-hero-video-media portal-hero-refraction portal-hero-grid portal-hero-copy portal-primary-paths portal-primary-path portal-primary-path--miia MIIA / INNER SPACE portal-primary-path portal-primary-path--open-world OPEN WORLD / EXPLORE & RESTORE Explore the independent 3D world from a single entrance. portal-section portal-activity-section portal-activity-title portal-section-head portal-activity-grid portal-activity-card portal-activity-story MIIA / COMPLETE SPACE Texts, mathematics and literature portal-activity-card portal-activity-world Places, history and lore portal-activity-card portal-activity-resume Choose a story portal-activity-card portal-activity-character Browser and Scratch games",
+    "content": "portal-hero-bg portal-hero-video portal-hero-video-media portal-hero-refraction portal-hero-grid portal-hero-copy portal-primary-paths portal-primary-path portal-primary-path--miia MIIA / INNER SPACE portal-primary-path portal-primary-path--open-world OPEN WORLD / EXPLORE & RESTORE Explore the independent 3D world from a single entrance. portal-section portal-activity-section portal-activity-title portal-section-head portal-activity-grid portal-activity-card portal-activity-story MIIA / COMPLETE SPACE Texts, mathematics and literature portal-activity-card portal-activity-world Places, history and lore portal-activity-card portal-activity-resume Choose a story portal-activity-card portal-activity-character Browser and Scratch games aurora-button max-w-full text-left min-w-0 break-words",
     "href": "#",
     "category": "component copy",
     "segments": [
@@ -13919,7 +13912,9 @@ export const frequencyCorpusEn: CorpusDoc[] = [
       "portal-activity-card portal-activity-resume",
       "Choose a story",
       "portal-activity-card portal-activity-character",
-      "Browser and Scratch games"
+      "Browser and Scratch games",
+      "aurora-button max-w-full text-left",
+      "min-w-0 break-words"
     ]
   },
   {

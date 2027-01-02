@@ -114,8 +114,6 @@ function directoryItems(paths: string[]): RouteDirectoryItem[] {
   });
 }
 
-export const ROOT_DIRECTORY_ITEMS: RouteDirectoryItem[] = directoryItems(['/codex', '/settings/ai', '/analytics', '/about']);
-
 // One editorial navigation taxonomy; detailed catalogs live in their own hubs.
 export const ROUTE_DIRECTORY_GROUPS: RouteDirectoryGroup[] = [
   { id: 'miia', root: '/miia', landing: '/miia/world', label: '咪呀', labelEn: 'Miia', caption: 'MIIA',
@@ -135,9 +133,14 @@ export const ROUTE_DIRECTORY_GROUPS: RouteDirectoryGroup[] = [
     items: directoryItems(['/chat', '/settings/ai']) },
   { id: 'lab', root: '/lab', label: '实验室', labelEn: 'Lab', caption: 'LAB',
     description: '数学、认知实验、识别和词频工具', descriptionEn: 'Mathematics, cognition, recognition and word-frequency tools',
-    items: directoryItems(['/lab', '/math/fsiii', '/math/fla', '/math/height-weight', '/miia/math', '/nctb', '/ocr', '/codex', '/okcomputer']) },
+    items: directoryItems(['/lab', '/math/fsiii', '/math/fla', '/math/height-weight', '/nctb', '/ocr', '/codex', '/okcomputer']) },
 ];
 export const NAVIGATION_GROUPS = ROUTE_DIRECTORY_GROUPS.filter(group => !isNavigationExcluded(group.root));
+
+// Keep root utilities that have no editorial owner; owned entries stay in their group.
+const ownedDirectoryTargets = new Set(NAVIGATION_GROUPS.flatMap(group => group.items.map(item => item.to)));
+export const ROOT_DIRECTORY_ITEMS: RouteDirectoryItem[] = directoryItems(['/codex', '/settings/ai', '/analytics', '/about'])
+  .filter(item => !ownedDirectoryTargets.has(item.to));
 
 /** Map detail routes to the editorial hub without changing their IDs. */
 export function navigationGroupFor(pathname: string): RouteDirectoryGroup | undefined {
