@@ -1,85 +1,28 @@
 import type { Question } from './questions.ts';
-type Rat = { n: bigint; d: bigint };
-type Poly = Rat[];
-type Integral = string | bigint | number;
-class InvalidAnswer extends Error {}
-function ensure(ok: unknown): asserts ok {
-  if (!ok) throw new InvalidAnswer();
-}
-function norm(s: string) {
-  return s
-    .normalize('NFKC')
-    .replace(/[−–—﹣]/g, '-')
-    .replace(/[⁄∕]/g, '/')
-    .trim();
-}
-function tokens(s: string) {
-  return norm(s)
-    .replace(/[{}()[\]]/g, ' ')
-    .replace(/\s*\/\s*/g, '/')
-    .trim()
-    .split(/[\s,、;]+/)
-    .filter(Boolean);
-}
-function gcd(a: bigint, b: bigint) {
-  a = a < 0n ? -a : a;
-  while (b) {
-    const c = a % b;
-    a = b;
-    b = c;
-  }
-  return a;
-}
-function frac(n: Integral, d: Integral = 1n) {
-  n = BigInt(n);
-  d = BigInt(d);
-  ensure(d !== 0n);
-  if (d < 0n) {
-    n = -n;
-    d = -d;
-  }
-  const g = gcd(n, d);
-  return { n: n / g, d: d / g };
-}
-const zero = frac(0),
-  one = frac(1);
-function read(x: string) {
-  const t = norm(x);
-  ensure(t.length <= 55);
-  if (/^[+-]?\d+\/[+-]?\d+$/.test(t)) {
-    const [n, d] = t.split('/');
-    return frac(n, d);
-  }
-  ensure(/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t));
-  if (!t.includes('.')) return frac(t);
-  const [a, b] = t.split('.');
-  return frac(a + b, 10n ** BigInt(b.length));
-}
-function show(x: Rat) {
-  return x.d === 1n ? String(x.n) : x.n + '/' + x.d;
-}
-function plus(x: Rat, y: Rat) {
-  return frac(x.n * y.d + x.d * y.n, x.d * y.d);
-}
-function neg(x: Rat) {
-  return frac(-x.n, x.d);
-}
-function minus(x: Rat, y: Rat) {
-  return plus(x, neg(y));
-}
-function mul(x: Rat, y: Rat) {
-  return frac(x.n * y.n, x.d * y.d);
-}
-function div(x: Rat, y: Rat) {
-  return frac(x.n * y.d, x.d * y.n);
-}
-function eq(x: Rat, y: Rat) {
-  return x.n === y.n && x.d === y.d;
-}
-function cmp(x: Rat, y: Rat) {
-  const n = x.n * y.d - x.d * y.n;
-  return n < 0n ? -1 : n > 0n ? 1 : 0;
-}
+import {
+  InvalidAnswer,
+  cmp,
+  div,
+  eq,
+  ensure,
+  expression,
+  frac,
+  minus,
+  mul,
+  neg,
+  norm,
+  one,
+  plus,
+  proofStatements,
+  read,
+  scalar,
+  show,
+  tokens,
+  zero,
+  type Expression,
+  type Poly,
+  type Rat,
+} from './math.ts';
 function sum(a: Rat[]) {
   return a.reduce(plus, zero);
 }
@@ -134,96 +77,176 @@ function quadratic(v: Rat[]) {
     ? [mul(x, x), mul(y, y), mul(z, z), mul(x, y), mul(x, z), mul(y, z)]
     : [mul(x, x), mul(y, y), mul(x, y)];
 }
-function squares(lines: string[][], sharp: boolean) {
-  let goal = vec([5, 5, -8]);
-  let vector: Rat[] = [];
+function vectorOf(line: string) {
+  const values = line.replace(/^\(\s*x\s*,\s*y\s*,\s*z\s*\)\s*=\s*/, '').trim();
+  ensure(!/[≥≤]/.test(values));
+  const components = values
+    .replace(/^\((.+)\)$/, '$1')
+    .replace(/^\[(.+)\]$/, '$1')
+    .split(',');
+  ensure(components.length === 3);
+  return components.map((v) => scalar(expression(v)));
+}
+function squares(statements: string[], sharp: boolean, m = 2) {
+  let witness: Expression | undefined;
+  let vector: Rat[] | undefined;
+  let minimum: Rat | undefined;
+  const coordinates = new Map<string, Rat>();
+  for (const line of statements) {
+    if (line.includes(',')) {
+      ensure(sharp && !vector);
+      vector = vectorOf(line);
+      continue;
+    }
+    const coord = /^([xyz])\s*=\s*(.*)$/.exec(line);
+    if (coord) {
+      ensure(sharp && !coordinates.has(coord[1]) && !/[≥≤]/.test(line));
+      coordinates.set(coord[1], scalar(expression(coord[2])));
+      continue;
+    }
+    const e = expression(line.replace(/^(?:q|min|m)\s*=\s*/, ''));
+    if (e.terms.size === 1 && e.terms.has('')) {
+      ensure(sharp && !minimum && !/[≥≤]/.test(line));
+      minimum = scalar(e);
+    } else {
+      ensure(!witness && e.sign === 1);
+      witness = e;
+    }
+  }
+  ensure(witness);
+  let goal = vec([m * m + 1, m * m + 1, -4 * m]);
   if (sharp) {
-    const [a, k, ...extra] = lines.shift() || [];
-    ensure(a === '下界' && k && !extra.length);
-    const [b, ...v] = lines.pop() || [];
-    ensure(b === '取等' && v.length === 3);
-    vector = v.map(read);
-    ensure(vector.some((x) => x.n !== 0n));
-    goal = subpoly(vec([11, 19, 21, 9, -16, -7]), scale(vec([3, 6, 6, 3, 0, -3]), read(k)));
+    if (coordinates.size) {
+      ensure(!vector && coordinates.size === 3);
+      vector = ['x', 'y', 'z'].map((name) => coordinates.get(name)!);
+    }
+    ensure(minimum && vector && vector.some((r) => r.n !== 0n));
+    goal = subpoly(vec([11, 19, 21, 9, -16, -7]), scale(vec([3, 6, 6, 3, 0, -3]), minimum));
+    ensure(dot(goal, quadratic(vector)).n === 0n);
   }
-  ensure(lines.length > 0);
-  let acc = Array<Rat>(goal.length).fill(zero);
-  for (const [cmd, w, ...v] of lines) {
-    ensure(cmd === '平方' && v.length === (sharp ? 3 : 2));
-    const s = read(w);
-    ensure(s.n > 0n);
-    const m = quadratic(v.map(read));
-    acc = combine(
-      acc,
-      m.map((r, i) => mul(s, i >= (sharp ? 3 : 2) ? mul(frac(2), r) : r)),
-    );
-  }
-  const i = goal.findIndex((x, j) => !eq(x, acc[j]));
-  ensure(i < 0);
-  if (sharp) ensure(dot(goal, quadratic(vector)).n === 0n);
+  const keys = sharp ? ['xx', 'yy', 'zz', 'xy', 'xz', 'yz'] : ['xx', 'yy', 'xy'];
+  ensure([...witness.terms.keys()].every((k) => keys.includes(k)));
+  ensure(goal.every((r, i) => eq(r, witness.terms.get(keys[i]) ?? zero)));
 }
-// All real roots are submitted with multiplicities. One test per sign interval suffices.
-function sphere(lines: string[][]) {
-  const [cmd, ...rr] = lines[0] || [],
-    [end, n, ...rest] = lines[1] || [];
-  ensure(lines.length === 2 && cmd === '根' && end === '界' && n && !rest.length);
-  ensure(rr.length >= 1 && rr.length <= 12);
-  const roots = rr.map(read),
-    f = factored(roots),
-    l = frac(-1),
-    r = frac(1, 2);
-  const cuts = [l, ...roots.filter((x) => cmp(l, x) < 0 && cmp(x, r) < 0).sort(cmp), r];
-  for (let i = 1; i < cuts.length; i++) {
-    const t = div(plus(cuts[i - 1], cuts[i]), frac(2));
-    ensure(value(f, t).n <= 0n);
+function univariate(e: Expression, maxDegree: number) {
+  ensure([...e.terms.keys()].every((k) => /^t*$/.test(k) && k.length <= maxDegree));
+  const degree = Math.max(0, ...[...e.terms.keys()].map((k) => k.length));
+  ensure(degree > 0);
+  return Array.from({ length: degree + 1 }, (_, i) => e.terms.get('t'.repeat(i)) ?? zero);
+}
+function trim(p: Poly) {
+  while (p.length && p.at(-1)!.n === 0n) p.pop();
+  return p;
+}
+function removeRoot(p: Poly, root: Rat) {
+  const quotient = p.slice(1);
+  for (let i = quotient.length - 2; i >= 0; i--) quotient[i] = plus(quotient[i], mul(root, quotient[i + 1]));
+  return quotient;
+}
+// Sturm's theorem counts distinct roots. Repeating it on each final gcd
+// and alternating the counts counts exactly the roots of odd multiplicity.
+// This works for expanded inputs as well as factored polynomials.
+function nonpositive(p: Poly, left: Rat, right: Rat) {
+  while (p.length > 1 && !value(p, left).n) p = removeRoot(p, left);
+  while (p.length > 1 && !value(p, right).n) p = removeRoot(p, right).map(neg);
+  ensure(value(p, left).n < 0n && value(p, right).n < 0n);
+  let odd = 0,
+    sign = 1;
+  while (p.length > 1) {
+    const seq = [p, p.slice(1).map((r, i) => mul(r, frac(i + 1)))];
+    while (seq.at(-1)!.length > 1) {
+      const divisor = seq.at(-1)!;
+      const rem = seq.at(-2)!.slice();
+      while (rem.length >= divisor.length) {
+        const shift = rem.length - divisor.length;
+        const factor = div(rem.at(-1)!, divisor.at(-1)!);
+        divisor.forEach((r, i) => {
+          rem[i + shift] = minus(rem[i + shift], mul(r, factor));
+        });
+        trim(rem);
+      }
+      if (!rem.length) break;
+      const lead = rem.at(-1)!;
+      seq.push(scale(rem, div(one, lead.n > 0n ? neg(lead) : lead)));
+    }
+    function variations(x: Rat) {
+      const signs = seq.map((q) => cmp(value(q, x), zero)).filter(Boolean);
+      return signs.filter((v, i) => i && v !== signs[i - 1]).length;
+    }
+    odd += sign * (variations(left) - variations(right));
+    sign = -sign;
+    p = seq.at(-1)!;
   }
+  ensure(!odd);
+}
+function sphere(statements: string[]) {
+  let f: Poly | undefined;
+  let n: Rat | undefined;
+  for (const line of statements) {
+    const bound = /^[Nn]\s*[=≤]\s*(.+)$/.exec(line) ?? /^(.+?)\s*[=≥]\s*[Nn]$/.exec(line);
+    if (bound || !/[a-zA-Z]/.test(line)) {
+      const number = bound?.[1] ?? line;
+      ensure(!n && !/[≥≤]/.test(number));
+      n = scalar(expression(number));
+      continue;
+    }
+    // No indeterminate is prescribed in the question. A single letter may
+    // be renamed freely, but a mixture of distinct indeterminates may not.
+    const declaration = /^[a-zA-Z]\s*\(\s*([a-zA-Z])\s*\)\s*=\s*/.exec(line);
+    const body = line.slice(declaration?.[0].length ?? 0);
+    const variable = declaration?.[1] ?? /[a-zA-Z]/.exec(body)?.[0];
+    ensure(variable && !f && !/[≥≤]/.test(body));
+    ensure(!/[a-zA-Z]/.test(body.replaceAll(variable, '')));
+    f = univariate(expression(body.replaceAll(variable, 't')), 12);
+  }
+  ensure(f);
   const c = zonal(f, 8);
-  ensure(c[0].n > 0n);
-  const bad = c.findIndex((x) => x.n < 0n);
-  ensure(bad < 0);
+  ensure(c[0].n > 0n && c.every((v) => v.n >= 0n));
   const bound = div(value(f, one), c[0]);
-  ensure(eq(read(n), bound));
-  ensure(eq(bound, frac(240)));
+  ensure(eq(bound, frac(240)) && (!n || eq(n, bound)));
+  nonpositive(f, frac(-1), frac(1, 2));
 }
-let inequalities: { rows: Record<string, Poly>; basis: Poly[] } | undefined;
+let inequalities: { pole: number; rows: Record<string, Poly>; basis: Poly[] } | undefined;
 // The interpolation conditions reduce the last floor to a linear combination
 // of H, R, (t²−t)R, (t⁴−t³)R, −t⁸. Columns correspond to 1, a, b, c, λ.
 // Only the verifier and the post-submission solution use this reduction.
-function dualRows() {
-  if (inequalities) return inequalities;
+function dualRows(pole: number) {
+  if (inequalities?.pole === pole) return inequalities;
   const R = factored('-1 -1/2 -1/2 -1/4 -1/4 0 0 1/4 1/4 1/2 1/2'.split(' ').map(read));
   const H = Array<Rat>(11).fill(zero);
-  for (let i = 10; i >= 0; i--) H[i] = plus(R[i + 1], mul(frac(2), H[i + 1] || zero));
+  for (let i = 10; i >= 0; i--) H[i] = plus(R[i + 1], mul(frac(pole), H[i + 1] || zero));
   const E = vec([0, 0, 0, 0, 0, 0, 0, 0, -1]);
   const basis = [H, R, product(R, vec([0, -1, 1])), product(R, vec([0, 0, 0, -1, 1])), E].map((x) =>
     pad(x, 16),
   );
   const Z = basis.map((x) => zonal(x, 24));
-  const rows: Record<string, Poly> = { 端: [frac(1, 3), ...vec([-1, -2, -2, 0])] };
+  const rows: Record<string, Poly> = { 端: [frac(1, pole + 1), ...vec([-1, -2, -2, 0])] };
   for (let k = 1; k <= 15; k++) rows[k] = Z.map((p) => p[k]);
-  inequalities = { rows, basis };
+  inequalities = { pole, rows, basis };
   return inequalities;
 }
 // Check the full candidate polynomial, then check the independent upper-bound
 // certificate. Nonnegative weights must eliminate every free parameter.
-function dual(lines: string[][]) {
-  const [cmd, L, ...more] = lines[0] || [],
-    [construct, ...v] = lines[1] || [],
-    [sumRule, ...terms] = lines[2] || [];
-  ensure(
-    lines.length === 3 &&
-      cmd === '极值' &&
-      L &&
-      !more.length &&
-      construct === '多项式' &&
-      v.length > 0 &&
-      v.length <= 16 &&
-      sumRule === '合并' &&
-      terms.length,
-  );
-  const lambda = read(L),
-    f = pad(v.map(read), 16),
-    { rows, basis } = dualRows();
+function dual(statements: string[], pole = 2) {
+  let lambda: Rat | undefined;
+  let f: Poly | undefined;
+  let terms: Map<string, Rat> | undefined;
+  for (const line of statements) {
+    const e = expression(line.replace(/^(?:λ|lambda|f\s*\(\s*t\s*\))\s*=\s*/, ''));
+    if ([...e.terms.keys()].some((k) => /^[A-O]$/.test(k))) {
+      ensure(!terms && !/^(?:λ|lambda|f)/.test(line));
+      terms = e.terms;
+    } else if ([...e.terms.keys()].some((k) => k.includes('t'))) {
+      ensure(!f && !/[≥≤]/.test(line) && !/^(?:λ|lambda)/.test(line));
+      f = pad(univariate(e, 15), 16);
+    } else {
+      ensure(!lambda && !/[≥≤]/.test(line) && !/^f/.test(line));
+      lambda = scalar(e);
+    }
+  }
+  ensure(lambda && f && terms);
+  const { rows, basis } = dualRows(pole);
+
   const c = f[15],
     b = minus(f[13], mul(c, basis[3][13])),
     a = minus(minus(f[11], mul(b, basis[2][11])), mul(c, basis[3][11]));
@@ -237,19 +260,44 @@ function dual(lines: string[][]) {
     ensure(k === 12 || k === 14 ? coeff.n === 0n : coeff.n >= 0n);
   }
   let acc = vec([0, 0, 0, 0, 0]);
-  for (const t of terms) {
-    const pair = t.split('=');
-    const row = rows[pair[0]];
-    ensure(pair.length === 2 && /^([1-9]|1[0-5])$/.test(pair[0]) && row);
-    const w = read(pair[1]);
-    ensure(w.n >= 0n);
-    acc = combine(acc, scale(row, w));
+  for (const [key, w] of terms) {
+    ensure(/^[A-O]$/.test(key) && w.n >= 0n);
+    acc = combine(acc, scale(rows[key.charCodeAt(0) - 64], w));
   }
   ensure(acc[1].n >= 0n);
   acc = combine(acc, scale(rows['端'], acc[1]));
   for (let i = 1; i <= 3; i++) ensure(acc[i].n === 0n);
   ensure(acc[4].n < 0n);
   ensure(eq(acc[0], mul(lambda, neg(acc[4]))));
+}
+// Search over G entry by entry: the nearest allowed multiple minimizes
+// the squared residual. Work with BZ so the budget and determinant stay integral.
+function matrix(text: string, base?: number) {
+  ensure(base === 2 || base === 4);
+  const B = BigInt(base),
+    step = B ** 4n;
+  const entries = tokens(text);
+  ensure(entries.length === 16);
+  let error = 0n;
+  const scaled = entries.map((token, i) => {
+    const { n, d } = read(token);
+    ensure((n * B) % d === 0n);
+    const z = (n * B) / d;
+    const residue = ((((i % 5 === 0 ? B : 0n) - z) % step) + step) % step;
+    const distance = residue < step - residue ? residue : step - residue;
+    error += distance * distance;
+    return z;
+  });
+  ensure(error <= 3n);
+  function determinant(columns: number[]): bigint {
+    if (columns.length === 0) return 1n;
+    const row = 4 - columns.length;
+    return columns.reduce((sum, column, j) => {
+      const minor = determinant(columns.filter((k) => k !== column));
+      return sum + (j % 2 ? -minor : minor) * scaled[row * 4 + column];
+    }, 0n);
+  }
+  ensure(determinant([0, 1, 2, 3]) === 0n);
 }
 function checkChoice(type: string, s: string) {
   if (type === 'bag' || type === 'split') {
@@ -313,14 +361,10 @@ function verifyRaw(item: Question, s: string) {
   ensure(norm(s) !== '');
   const t = item.type;
   if (proofTypes.includes(t)) {
-    const lines = norm(s)
-      .split(/[\r\n;|]+/)
-      .map((line) => tokens(line.replace(/\s*=\s*/g, '=')))
-      .filter((r) => r.length);
-    ensure(lines.length <= 28);
+    const lines = proofStatements(s);
     if (t === 'sphere') sphere(lines);
-    else if (t === 'dual') dual(lines);
-    else squares(lines, t === 'sq3');
+    else if (t === 'dual') dual(lines, item.parameter);
+    else squares(lines, t === 'sq3', item.parameter);
   } else if (['rat', 'tuple', 'set'].includes(t)) {
     let got = tokens(s).map(read);
     const wanted = tokens(item.key).map(read);
@@ -332,7 +376,8 @@ function verifyRaw(item: Question, s: string) {
     }
     ensure(got.length === wanted.length);
     ensure(got.every((x, i) => eq(x, wanted[i])));
-  } else checkChoice(t, s);
+  } else if (t === 'matrix') matrix(s, item.parameter);
+  else checkChoice(t, s);
 }
 export function passed(item: Question, s: string) {
   if (!s || s.length > 1200) return false;

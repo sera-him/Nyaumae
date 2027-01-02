@@ -37,6 +37,22 @@
   gap: 6px;
 }
 .chess-choices { padding: 14px 18px; background: #15263b; border-bottom: 1px solid var(--line); }
+
+.chess-choices[data-mode="lessons"] {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.chess-choices[data-mode="lessons"] > button { justify-content: flex-start; padding-inline: 9px; }
+.chess-puzzle-tabs { display: flex; grid-column: span 3; gap: 6px; }
+.chess-puzzle-tabs button { flex: 1; padding-inline: 5px; }
+@container (max-width: 860px) {
+  .chess-choices[data-mode="lessons"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chess-choices[data-mode="lessons"] > button { justify-content: center; padding-inline: 3px; }
+}
+@container (max-width: 428px) {
+  .chess-choices[data-mode="lessons"] > button span { display: none; }
+  .chess-choices[data-mode="lessons"] > button { min-height: 42px; overflow-wrap: anywhere; }
+}
 .chess-viewer { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
 .chess-stage { background: #0c192a; padding: 22px 28px; border-right: 1px solid var(--line); }
 .chess-stage-head { font-size: 13px; min-height: 27px; padding: 0 6px 0 4px; }

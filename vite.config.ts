@@ -2,6 +2,8 @@ import path from "path"
 import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin, type ViteDevServer } from "vite"
 import { spawn } from "child_process"
+import { deflateRawSync } from 'node:zlib'
+import { createHash } from 'node:crypto'
 import { qichaoSync } from "./scripts/qichao/watch"
 import * as extraStoriesText from "./src/data/extraStories"
 import * as extraStoriesEnText from "./src/data/extraStories.en"
@@ -17,6 +19,9 @@ import * as landAllocationPolicyText from "./src/data/landAllocationPolicy"
 import * as landAllocationPolicyEnText from "./src/data/landAllocationPolicy.en"
 import * as siteDictionary from "./src/lib/translations/dictionary"
 import * as manualExtras from "./src/lib/translations/manualExtra"
+import * as libraryQuestions from "./src/game/femmeLibrary/questions"
+import * as chessText from "./src/data/chess"
+import * as chessEnText from "./src/data/chess.en"
 import { packedStaticModule } from "./scripts/pack-static-text.mjs"
 import { districtRuntimeCachePlugin } from "./scripts/district-runtime-index.mjs"
 
@@ -59,6 +64,8 @@ const staticTexts = new Map<string, object>([
   ["dictionary.en.ts", dictionaryEnText],
   ["landAllocationPolicy.ts", landAllocationPolicyText],
   ["landAllocationPolicy.en.ts", landAllocationPolicyEnText],
+  ["chess.ts", chessText],
+  ["chess.en.ts", chessEnText],
 ])
 
 export default defineConfig({
@@ -70,6 +77,27 @@ export default defineConfig({
       enforce: "pre",
       transform(_code, id) {
         const file = path.relative(path.resolve(__dirname, 'src/data'), id)
+        // Fetch the bank only with the game. Keep the compressed bytes in a
+        // hashed asset so question updates and UI updates cache independently.
+        if (file === path.join('..', 'game', 'femmeLibrary', 'questions.ts')) {
+          const source = deflateRawSync(JSON.stringify(libraryQuestions), { level: 9 })
+          const digest = createHash('sha256').update(source).digest()
+          const asset = this.emitFile({
+            type: 'asset',
+            name: 'femme-library.bin',
+            source,
+          })
+          return {
+            code: `
+              import { inflateSync } from 'fflate'
+              const response = await fetch(import.meta.ROLLUP_FILE_URL_${asset} + '?sha256=${digest.toString('hex')}', { integrity: 'sha256-${digest.toString('base64')}' })
+              if (!response.ok) throw new Error('Library bank HTTP ' + response.status)
+              const bytes = inflateSync(new Uint8Array(await response.arrayBuffer()))
+              export const { book, floors, syntax } = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+            `,
+            map: null,
+          }
+        }
         const source = staticTexts.get(file)
         if (!source) return
         const packed = packedStaticModule(source, 'fflate')

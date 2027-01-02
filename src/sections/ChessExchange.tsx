@@ -5,6 +5,8 @@ import { CRITICAL_PIECES, POISON_IMMUNE, type PieceType } from '@/game/chess/typ
 import { isPoisonedRemoved } from '@/game/chess/rules';
 import { L } from '@/lib/translations/manual';
 import { ChessPieceIcon } from './ChessPieceIcon';
+import { PoisonBadge } from './ChessTierSheet';
+import { materialTier, palette, tierName } from '@/game/chess/tier';
 import './chessExchange.css';
 
 const pieces = chessPieces.filter(piece => !CRITICAL_PIECES.includes(piece.letter as PieceType));
@@ -18,7 +20,7 @@ const cap = (type: PieceType) => {
 export function ChessExchange({ en }: { en: boolean }) {
   const [population, setPopulation] = useState(26);
   const [pair, setPair] = useState<{ type: PieceType; dose: number }[]>([
-    { type: 'M', dose: 0 }, { type: 'Q', dose: 0 },
+    { type: 'M', dose: 0 }, { type: 'RB', dose: 0 },
   ]);
   const scores = pair.map(p => exchangeValue(p.type, p.dose, population));
   const delta = Math.abs(scores[0] - scores[1]);
@@ -32,7 +34,7 @@ export function ChessExchange({ en }: { en: boolean }) {
     <div className="chess-exchange-intro">
       <h3>{en ? 'Compare exchanges' : '换子参考'}</h3>
       <p>{en ? 'One healthy pawn is worth 100. Compare pieces as the board clears or poison builds up.'
-        : '一枚健康的兵记作 100 分。换一枚棋子、加一层毒，或试试棋盘逐渐变空时，交换价值会怎样变化。'}</p>
+        : '一枚健康的兵价值为 100。换一枚棋子、加一层毒，或试试棋盘逐渐变空时，交换价值会怎样变化。'}</p>
       <label>
         <span>{en ? 'Pieces on board' : '场上棋子'} <b>{population}</b></span>
         <input type="range" min={4} max={64} value={population}
@@ -51,7 +53,11 @@ export function ChessExchange({ en }: { en: boolean }) {
         const side = i ? 'black' : 'white';
         const label = (en ? 'Piece ' : '棋子 ') + (i + 1);
         return <div className="chess-compare-line" key={i} data-side={side}>
-          <ChessPieceIcon type={type} side={side} size={40} />
+          <span className="chess-exchange-token" title={scores[i] ? tierName(materialTier(type,exchangeValue(type,dose)),en) : (en?'Removed':'已移除')}>
+            {scores[i] ? <ChessPieceIcon type={type} side={side} size={40} value={exchangeValue(type,dose)}/> :
+              <span aria-label={en?'Removed':'已移除'}>×</span>}
+            {dose>0 && <PoisonBadge level={dose} en={en}/>}
+          </span>
           <select aria-label={label} value={type} onChange={e => update(i, e.currentTarget.value as PieceType, 0)}>
             {pieces.map(p => <option key={p.letter} value={p.letter}>{L(p.name)} · {p.letter}</option>)}
           </select>
@@ -62,7 +68,7 @@ export function ChessExchange({ en }: { en: boolean }) {
                 : (en ? 'Poison ' + n : n + ' 层毒') + (n === limit ? (en ? ' · out' : ' · 移除') : '')}
             </option>)}
           </select>
-          <b>{scores[i]}</b>
+          <b style={{color:palette[materialTier(type,exchangeValue(type,dose)).color].bright}}>{scores[i]}</b>
           <div className="chess-exchange-track" aria-hidden="true"><div style={{
             width: (scores[i] / Math.max(100, ...scores)) * 100 + '%',
           }} /></div>
@@ -70,7 +76,7 @@ export function ChessExchange({ en }: { en: boolean }) {
       })}
       <p className="chess-exchange-result" role="status">
         {delta === 0 ? (en ? 'Equal estimated value' : '两枚棋子的参考值相同')
-          : en ? richer + ' is ahead by ' + delta + ' points' : richer + '的参考值高 ' + delta + ' 分'}
+          : en ? richer + ' is ahead by ' + delta + ' in value' : richer + '的价值高 ' + delta}
       </p>
     </div>
     <p className="chess-exchange-note">{en

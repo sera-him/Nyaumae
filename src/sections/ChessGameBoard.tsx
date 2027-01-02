@@ -16,10 +16,11 @@ import type { CheeseType, PieceType, Player } from '@/game/chess/types';
 import { BOARD_SIZE, POISON_IMMUNE, CRITICAL_PIECES } from '@/game/chess/types';
 import { boardPopulation, exchangeValue } from '@/game/chess/evaluation';
 import { getPiece, coordName, pieceKey } from '@/game/chess/board';
-import { applyPoisonFilter, canDecrypt, getNonCriticalVariety } from '@/game/chess/rules';
-import { tierColorClass, tierIcon } from '@/data/chessValue';
+import { canDecrypt, getNonCriticalVariety, inheritedPoisonAt, isPoisonedRemoved } from '@/game/chess/rules';
+import { materialTier, palette, tierName } from '@/game/chess/tier';
+import { ChessColorKey, PoisonBadge } from './ChessTierSheet';
 import { CATEGORY_ORDER, CLOCK_PRESETS } from '@/game/chess/clockPresets';
-import { formatClock, formatDuration, formatSignedClock, poisonData } from './chessRulesModel';
+import { formatClock, formatDuration, formatSignedClock, doseEffect } from './chessRulesModel';
 import { ChessEditPanel, ChessRecordPanel } from './ChessRecordPanels';
 import { AiDifficultyPicker } from '@/components/AiDifficultyPicker';
 import { requestChessMove } from '@/game/chess/requestMove';
@@ -125,28 +126,8 @@ export function ChessGameBoard({ active = true, onDisplay }: {
   const pushFromSet = new Set(antennaPushTargets.map(t => `${t.from.row},${t.from.col}`));
   const pushToSet = new Set(antennaPushTargets.map(t => `${t.to.row},${t.to.col}`));
 
-  // Color helpers
-  /** 按面板 poisonData 取该毒层对应的价值等级；无条目/免疫返回 null */
-  const poisonTierOf = (type: string, count: number): string | null => {
-    if (count <= 0) return null;
-    const poisonKey = type === 'M' || type === 'RB' ? 'M/RB' : type;
-    const entry = poisonData.find(e => e.letter === poisonKey);
-    if (!entry || entry.immune) return null;
-    const stage = entry.levels.find(s => count >= s.from && (s.to === undefined || count <= s.to));
-    return stage?.tier ?? null;
-  };
-
-  const getPieceColor = (piece: { type: string; owner: Player }, poisonCount: number): string => {
-    const { type, owner } = piece;
-    const key = owner === 'white' ? type.toUpperCase() : type.toLowerCase();
-    const base = pieceTierColorMap[key] || (owner === 'white' ? 'text-nc-cyan' : 'text-nc-rose');
-    // 猫娘(G)为关键棋子，中毒后仍是钻，保留其专属粉色，不套用档位颜色
-    if (poisonCount > 0 && type !== 'G') {
-      const tier = poisonTierOf(type, poisonCount);
-      if (tier) return tierColorClass(tier);
-    }
-    return base;
-  };
+  // Color is tied to health, never to the number of pieces remaining.
+  const population = boardPopulation(gameState);
 
   const getPieceLabel = (piece: ReturnType<typeof getPiece>): string => {
     if (!piece || typeof piece !== 'object' || !('type' in piece)) return '';
@@ -167,13 +148,25 @@ export function ChessGameBoard({ active = true, onDisplay }: {
   const cellSize = 'min(calc((100cqw - 22px) / 12), 44px)';
   const clockChoice = CLOCK_PRESETS.find(p => p.id === (gameState.clockConfigId ?? 15))!;
   const selectedPiece = selectedPos && getPiece(board, selectedPos);
+  const selectedDose = selectedPiece && selectedPos && !POISON_IMMUNE.includes(selectedPiece.type)
+    ? poison[pieceKey(selectedPiece,selectedPos)] || 0 : 0;
+  const rank = selectedPiece && materialTier(selectedPiece.type,exchangeValue(selectedPiece.type,selectedDose));
   const selectedInfo = selectedPiece && chessPieces.find(p => p.letter === selectedPiece.type);
+  const fatalSquares = new Set<string>();
+  if (selectedPiece?.type === 'G' && selectedDose && phase === 'playing' && !editMode) {
+    for (const { to } of legalMoves) {
+      const extra = board[to.row][to.col] === 'poison'
+        ? 1 : inheritedPoisonAt(getPiece(board,to),to,poison);
+      if (isPoisonedRemoved(selectedPiece, selectedDose + extra)) fatalSquares.add(coordName(to));
+    }
+  }
+  const poisonWarning = en ? 'Catgirl reaches 7 poison levels. You lose immediately.' : '猫娘中毒达到 7 层，立即判负。';
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="space-y-4"
+      className="chess-play-area space-y-4"
     >
       {/* 对手设置（开局前） */}
       {!gameStarted && (
@@ -331,7 +324,13 @@ export function ChessGameBoard({ active = true, onDisplay }: {
 
               {phase !== 'playing' && (
                 <div className="px-3 py-1.5 rounded-lg bg-nc-gold/10 border border-nc-gold/30 text-nc-gold text-sm font-bold">
-                  {phase === 'white_wins' ? '白方胜！' : phase === 'black_wins' ? '黑方胜！' : '和棋'}
+                  <span role="status">{phase === 'white_wins' ? L('白方胜！') : phase === 'black_wins' ? L('黑方胜！') : L('和棋')}</span>
+                  {lastEntry?.catgirlPoisonLoss && phase!=='draw' && (
+                    <span className="ml-2 text-xs text-red-300" data-loss="catgirl-poison">
+                      {en ? (lastEntry.catgirlPoisonLoss==='white'?'White':'Black')+' loses because the Catgirl reached 7 poison levels.'
+                        : (lastEntry.catgirlPoisonLoss==='white'?'白方':'黑方')+'猫娘中毒达到 7 层，立即判负。'}
+                    </span>
+                  )}
                 </div>
               )}
             </>
@@ -568,13 +567,17 @@ export function ChessGameBoard({ active = true, onDisplay }: {
           {selectedPiece && selectedInfo && selectedPos && (
             <span className="chess-selection-info">
               <strong>{coordName(selectedPos)} · {L(selectedInfo.name)} {getPieceLabel(selectedPiece)}</strong>
+              {rank && <span style={{color:palette[rank.color].bright}}>{tierName(rank,en)}</span>}
               <span className="text-nc-cyan">
                 {CRITICAL_PIECES.includes(selectedPiece.type)
                   ? (en ? 'Critical piece' : '关键子')
-                  : (en ? 'Exchange estimate · ' : '换子参考 · ') + exchangeValue(
-                      selectedPiece.type, poison[pieceKey(selectedPiece, selectedPos)], boardPopulation(gameState))}
+                  : (en ? 'Value · ' : '价值 · ') + exchangeValue(selectedPiece.type,selectedDose,population)}
               </span>
-              {!en && !editMode && !antennaPushMode && <span>{selectedInfo.move}{selectedInfo.eat !== selectedInfo.move && selectedInfo.eat !== '—' ? ' · ' + selectedInfo.eat : ''}</span>}
+              {selectedDose>0 && <span><PoisonBadge level={selectedDose} en={en}/> {doseEffect(selectedPiece.type,selectedDose,en)}</span>}
+              {fatalSquares.size>0 && <span className="chess-fatal-warning">
+                {Array.from(fatalSquares).join(en?', ':'、')} · {poisonWarning}
+              </span>}
+              {!en && !editMode && !antennaPushMode && !selectedDose && <span>{selectedInfo.move}{selectedInfo.eat !== selectedInfo.move && selectedInfo.eat !== '—' ? ' · ' + selectedInfo.eat : ''}</span>}
             </span>
           )}
           {!selectedPiece && previousMove && lastEntry && (
@@ -587,7 +590,7 @@ export function ChessGameBoard({ active = true, onDisplay }: {
       )}
 
       {/* Board + 棋钟侧栏 */}
-      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4">
+      <div className="chess-table-area grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4">
         {/* 棋盘 */}
         <div className="bg-nc-bg-secondary border border-nc-violet/10 rounded-xl p-3 sm:p-4 overflow-x-auto flex-shrink-0">
           <div className="flex justify-center" style={{ containerType: 'inline-size' }}>
@@ -612,6 +615,7 @@ export function ChessGameBoard({ active = true, onDisplay }: {
               const wasFrom = previousMove?.from.row === row && previousMove.from.col === col;
               const wasTo = previousMove?.to.row === row && previousMove.to.col === col;
               const isLegal = legalSet.has(`${row},${col}`);
+              const isFatal = isLegal && fatalSquares.size>0 && fatalSquares.has(coordName({row,col}));
               const isCapture = captureSet.has(`${row},${col}`);
               const isPushFrom = pushFromSet.has(`${row},${col}`);
               const isPushTo = pushToSet.has(`${row},${col}`);
@@ -630,10 +634,15 @@ export function ChessGameBoard({ active = true, onDisplay }: {
               const pKey = piece ? `${piece.owner}_${piece.type}_${row}_${col}` : '';
               const poisonCount = piece && gameStarted ? (poison[pKey] || 0) : 0;
               const isPermImmune = piece ? POISON_IMMUNE.includes(piece.type) : false;
-              const poisonEffect = piece && !isPermImmune && poisonCount > 0 ? applyPoisonFilter(piece, poisonCount) : null;
-              const isTempImmune = poisonEffect === null && poisonCount > 0 && !isPermImmune;
-              // 面板该毒层对应的价值等级（免疫层/无条目为 null）；猫娘保留专属色
-              const poisonTier = piece && poisonCount > 0 && piece.type !== 'G' ? poisonTierOf(piece.type, poisonCount) : null;
+              const effectiveDose = isPermImmune ? 0 : poisonCount;
+              const reference = piece ? exchangeValue(piece.type,effectiveDose) : 0;
+              const band = piece ? materialTier(piece.type,reference) : null;
+              const paint = band && palette[band.color];
+              const detail = piece && band ? [
+                tierName(band,en),
+                !CRITICAL_PIECES.includes(piece.type) && (en?'Value ':'价值 ')+exchangeValue(piece.type,effectiveDose,population),
+                effectiveDose>0 && ((en?'Poison '+effectiveDose:'中毒 '+effectiveDose+' 层')+' · '+doseEffect(piece.type,effectiveDose,en)),
+              ].filter(Boolean).join(' · ') : '';
 
               // 格子阵营：0-3行=黑方，4-7行=中立，8-11行=白方
               // 角标颜色：根据该格棋子的归属方
@@ -642,11 +651,13 @@ export function ChessGameBoard({ active = true, onDisplay }: {
               const cellLabel = [
                 `${coordName({ row, col })}，第 ${row + 1} 行，第 ${col + 1} 列`,
                 piece ? `${piece.owner === 'white' ? '白方' : '黑方'} ${getPieceLabel(piece)} 棋子 ${L(chessPieces.find(p => p.letter === piece.type)?.name ?? piece.type)}` : null,
+                detail,
                 isPoison ? '毒药' : null,
                 isCheese ? `奶酪 ${cell as string}` : null,
                 wasTo ? '上一步终点' : wasFrom ? '上一步起点' : null,
                 isSelected ? '已选中' : null,
                 isCapture ? '可吃子' : isLegal ? '可移动' : null,
+                isFatal ? poisonWarning : null,
                 isPushFrom ? '可推子' : null,
                 isPushTo ? '推子目标' : null,
                 isDeployTarget ? '可部署' : null,
@@ -666,7 +677,8 @@ export function ChessGameBoard({ active = true, onDisplay }: {
                   role="gridcell"
                   tabIndex={gameStarted ? 0 : -1}
                   aria-label={cellLabel}
-                  title={piece ? coordName({ row, col }) + ' · ' + L(chessPieces.find(p => p.letter === piece.type)?.name ?? piece.type) + ' ' + getPieceLabel(piece) : undefined}
+                  data-poison-loss={isFatal || undefined}
+                  title={isFatal ? cellLabel : piece ? coordName({ row, col }) + ' · ' + L(chessPieces.find(p => p.letter === piece.type)?.name ?? piece.type) + ' ' + getPieceLabel(piece) + ' · ' + detail : undefined}
                   aria-rowindex={row + 1}
                   aria-colindex={col + 1}
                   aria-selected={isSelected}
@@ -708,20 +720,17 @@ export function ChessGameBoard({ active = true, onDisplay }: {
                     </span>
                   )}
 
-                  {/* 左上角中毒次数 */}
-                  {/* 左上角中毒次数 + 等级徽章：永久免疫不显示；暂时免疫绿色；有影响按面板档位着色并显示等级图标 */}
-                  {!isPermImmune && poisonCount > 0 && (
-                    <span className={`chess-dose absolute top-0 left-0 text-[9px] font-bold leading-none px-0.5 z-20 ${
-                      poisonTier ? tierColorClass(poisonTier) : isTempImmune ? 'text-green-400' : 'text-red-400'
-                    }`}>
-                      {poisonTier ? `${tierIcon(poisonTier)}${poisonCount}` : poisonCount}
-                    </span>
-                  )}
+                  {effectiveDose>0 && <PoisonBadge level={effectiveDose} en={en}/>}
 
                   {isLegal && !isCapture && !piece && !cell && <span aria-hidden="true" className="chess-destination-dot" />}
-                  {piece && icons && <ChessPieceIcon type={piece.type} side={piece.owner} />}
-                  {piece && !icons && (
-                    <span className={showChinese ? 'chess-board-glyph' : `${getPieceColor(piece, poisonCount)} drop-shadow-sm`} data-side={piece.owner}>
+                  {piece && icons && <ChessPieceIcon type={piece.type} side={piece.owner} value={reference}/>}
+                  {piece && !icons && paint && (
+                    <span className={showChinese ? 'chess-board-glyph' : 'chess-letter-piece'}
+                      data-side={piece.owner} data-tier={band?.label} style={showChinese ? {
+                        color:piece.owner==='white'?paint.ink:paint.bright,
+                        background:piece.owner==='white'?paint.face:'#12192b',
+                        borderColor:piece.owner==='white'?paint.rim:paint.bright,
+                      }:{color:paint.bright}}>
                       {showChinese ? shortNames[piece.type] : getPieceLabel(piece)}
                     </span>
                   )}
@@ -766,7 +775,7 @@ export function ChessGameBoard({ active = true, onDisplay }: {
           const nearWhiteLoss = t <= -240_000; // 4min 警告
           const nearBlackLoss = t >= 240_000;
           return (
-            <div className="flex flex-col gap-3 w-36 flex-shrink-0">
+            <div className="chess-time-panel flex flex-col gap-3 w-36 flex-shrink-0">
               <div className={`rounded-xl p-3 border transition-all bg-nc-bg-secondary border-nc-violet/10`}>
                 <div className="text-[10px] font-medium mb-1 opacity-60">{L("拔河")}</div>
                 <div className={`font-mono text-2xl font-bold tabular-nums leading-tight ${
@@ -795,7 +804,7 @@ export function ChessGameBoard({ active = true, onDisplay }: {
           const wActivePool = currentPlayer === 'white';
           const bActivePool = currentPlayer === 'black';
           return (
-            <div className="flex flex-col gap-3 w-36 flex-shrink-0">
+            <div className="chess-time-panel flex flex-col gap-3 w-36 flex-shrink-0">
               {/* 共享池时间 */}
               <div className={`rounded-xl p-3 border transition-all bg-nc-bg-secondary ${
                 poolEmpty ? 'border-red-500/50' : 'border-nc-violet/10'
@@ -845,7 +854,7 @@ export function ChessGameBoard({ active = true, onDisplay }: {
         const wCrit = !preset.isCountUp && !isAccel && wMs > 0 && wMs < 10000;
         const bCrit = !preset.isCountUp && !isAccel && bMs > 0 && bMs < 10000;
         return (
-          <div className="flex flex-col gap-3 w-36 flex-shrink-0">
+          <div className="chess-time-panel flex flex-col gap-3 w-36 flex-shrink-0">
             {/* 白方时钟 */}
             <div className={`rounded-xl p-3 border transition-all ${
               wActive
@@ -881,15 +890,17 @@ export function ChessGameBoard({ active = true, onDisplay }: {
       })()}
     </div>
 
-    {/* Legend */}
-      <div className="flex flex-wrap gap-4 text-xs text-nc-text-muted px-2">
-        <span className="flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-nc-cyan/30 inline-block" /> {L("白方（大写字母）\n        ")}</span>
-        <span className="flex items-center gap-1.5">
-          <span className="w-4 h-4 rounded bg-nc-rose/30 inline-block" /> {L("黑方（小写字母）\n        ")}</span>
+      <div className="chess-read-key">
+        <ChessColorKey en={en}/>
+        <div className="flex flex-wrap gap-3 text-xs text-nc-text-secondary">
+          <span>{display==='letters' ? (en?'Uppercase · White   /   Lowercase · Black':'大写字母为白方 · 小写字母为黑方') :
+            (en?'Light face · White   /   Dark face · Black':'浅底为白方 · 深底为黑方')}</span>
+          <span>{en?'Color uses midgame value at this poison level. Dots show I–III.':'等级色按当前毒层的中盘价值固定，底部圆点代表 I 至 III 级。'}</span>
         {gameStarted && (
           <span className="text-nc-text-muted">{L("第 ")}{moveCount} {L("手")}{maxRoundsEnabled ? ` · 第${currentRound}/${maxRounds}回合` : ''}</span>
         )}
+      </div>
+
       </div>
 
       {/* Promotion Dialog */}

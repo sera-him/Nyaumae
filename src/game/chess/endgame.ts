@@ -136,13 +136,129 @@ function buildTable(type: Major, g: ReturnType<typeof geometry>): Table {
   return { attack, defend };
 }
 
+type Geometry = ReturnType<typeof geometry>;
+
+function majorDistance(g: Geometry, type: Major, p: number, a: number, b: number, attacking: boolean) {
+  let table = tables.get(type);
+  if (!table) {
+    table = buildTable(type, g);
+    tables.set(type, table);
+  }
+  const { map } = g.transforms[b];
+  const id = g.base[b] + map[a] * squares + map[p];
+  return (attacking ? table.attack : table.defend)[id];
+}
+
+// 兵和象不能后退。按离升变线的距离逐行求解，只保留左右对称的一半。
+// 黑方先旋转 180°，下文 p 为兵或象，a 为己王，b 为对方单王。
+type Runner = 'E' | 'P';
+const ranks: Record<Runner, Table[]> = { E: [], P: [] };
+const half = size / 2;
+const mirror = ids.map(i => square(row(i), size - 1 - col(i)));
+function slot(p: number, a: number, b: number) {
+  return col(p) < half ? col(p) * stride + a * squares + b
+    : col(mirror[p]) * stride + mirror[a] * squares + mirror[b];
+}
+
+function buildRank(g: Geometry, type: Runner, r: number): Table {
+  const { adjacent, steps } = g;
+  const length = half * stride;
+  const attack = new Uint8Array(length);
+  const defend = new Uint8Array(length);
+  const remaining = new Uint8Array(length);
+  const double = r === 9 || (type === 'P' && r === 8);
+  const checks = (p: number, b: number) => row(b) === r - 1 && Math.abs(col(p) - col(b)) === 1;
+  // 前进一步后，已有的将死距离因位置而异。按距离分桶，确保最短解先到。
+  // 正数及零是对方走的局面，负数 ~k 表示从 k 能前进到这一距离的局面。
+  const buckets: number[][] = [];
+  function seed(distance: number, k: number) {
+    (buckets[distance] ??= []).push(k);
+  }
+  for (let p = r * size; p < r * size + half; p++) {
+    const to = p - size;
+    for (const a of ids) {
+      if (p === a) continue;
+      for (const b of ids) {
+        if (p === b || adjacent[a][b]) continue;
+        const k = slot(p, a, b);
+        let count = 0;
+        // 单王吃掉兵或象后无法再将死，保留这条逃路。
+        for (const dest of steps[b]) if (!adjacent[a][dest] && !checks(p, dest)) count++;
+        remaining[k] = count;
+        if (!count && checks(p, b)) {
+          defend[k] = 1;
+          seed(1, k);
+        }
+        if (checks(p, b) || to === a || to === b) continue;
+        let best = 0;
+        if (r === 1) {
+          // 两种棋子都能升后或车，象还可升为老鼠。只给已推演至将死的走法记胜。
+          for (const target of type === 'E' ? majors : pawnTargets) {
+            const d = majorDistance(g, target, to, a, b, false);
+            if (d && (!best || d < best)) best = d;
+          }
+        } else {
+          best = ranks[type][r - 2].defend[k];
+          if (double && to - size !== a && to - size !== b) {
+            const d = ranks[type][r - 3].defend[k];
+            if (d && (!best || d < best)) best = d;
+          }
+        }
+        if (best) seed(best, ~k);
+      }
+    }
+  }
+
+  function mark(p: number, a: number, b: number, d: number) {
+    if (checks(p, b)) return;
+    const k = slot(p, a, b);
+    if (attack[k]) return;
+    attack[k] = d;
+    for (const prev of steps[b]) {
+      if (p === prev || adjacent[a][prev]) continue;
+      const id = slot(p, a, prev);
+      if (--remaining[id] === 0) {
+        defend[id] = d + 1;
+        seed(d + 1, id);
+      }
+    }
+  }
+
+  for (let d = 1; d < buckets.length; d++) {
+    for (const item of buckets[d] ?? []) {
+      const k = item < 0 ? ~item : item;
+      const a = Math.floor(k % stride / squares), b = k % squares;
+      const p = square(r, Math.floor(k / stride));
+      if (item < 0) {
+        mark(p, a, b, d + 1);
+        continue;
+      }
+      for (const prev of steps[a]) {
+        if (prev !== p && !adjacent[prev][b]) mark(p, prev, b, d + 1);
+      }
+      if (type === 'E') {
+        for (const dir of [-1, 1]) {
+          for (let i = 1; i <= (double ? 2 : 1); i++) {
+            const prev = p + dir * i;
+            if (prev === a || prev === b || row(prev) !== r) break;
+            mark(prev, a, b, d + 1);
+          }
+        }
+      }
+    }
+  }
+  return { attack, defend };
+}
+
 export interface Endgame {
   attacker: Player;
   /** 普通走子且不计回合上限、既往重复时的将死距离。null 表示没有强制胜法。 */
   plies: number | null;
+  /** 兵、象只证明走到后、车或合法老鼠升变的路线。其他升变仍可由常规搜索选择。 */
+  runner?: true;
 }
 
-export function probeEndgame(state: GameState): Endgame | null {
+function identify(state: GameState) {
   if (state.decryptionActive || state.blueCheeseControl || Object.keys(state.fears).length ||
     Object.values(state.poison).some(n => n > 0)) return null;
   let white = -1, black = -1, major = -1;
@@ -166,18 +282,82 @@ export function probeEndgame(state: GameState): Endgame | null {
     }
   }
   if (white < 0 || black < 0 || !attacker ||
-    (type !== 'Q' && type !== 'M' && type !== 'RB' && type !== 'R')) return null;
+    (type !== 'Q' && type !== 'M' && type !== 'RB' && type !== 'R' && type !== 'E' && type !== 'P')) return null;
   const g = cachedGeometry ??= geometry();
   if (g.adjacent[white][black]) return null;
+  const attacking = attacker === state.currentPlayer;
   const king = attacker === 'white' ? black : white;
-  const { map } = g.transforms[king];
-  const id = g.base[king] + map[attacker === 'white' ? white : black] * squares + map[major];
-  const kind = type === 'RB' ? 'M' : type;
-  let table = tables.get(kind);
-  if (!table) {
-    table = buildTable(kind, g);
-    tables.set(kind, table);
+  const ally = attacker === 'white' ? white : black;
+  const kind: Runner | Major = type === 'RB' ? 'M' : type;
+  return { g, king, ally, major, attacker, attacking, kind } as const;
+}
+
+const majors = ['Q', 'R', 'M'] as const;
+const pawnTargets = ['Q', 'R'] as const;
+export type EndgamePack = Runner | 'majors';
+
+// 对弈线程在真正进入对应残局后才读取缓存。升变前一手还会查后、车、老鼠的距离。
+export function missingEndgames(state: GameState): EndgamePack[] {
+  const board = identify(state);
+  if (!board) return [];
+  const { kind, attacker, major, attacking } = board;
+  const packs: EndgamePack[] = [];
+  if (kind === 'E' || kind === 'P') {
+    const r = row(attacker === 'white' ? major : squares - 1 - major);
+    if (!r) return [];
+    if (r > ranks[kind].length) packs.push(kind);
+    if (r !== 1 || !attacking) return packs;
   }
-  const value = (state.currentPlayer === attacker ? table.attack : table.defend)[id];
+  if (majors.some(t => !tables.has(t))) packs.push('majors');
+  return packs;
+}
+
+// 格式与生成器共用：先逐表写进攻方距离，再逐表写防守方距离。压缩文件自带校验。
+export function installEndgame(pack: EndgamePack, data: Uint8Array) {
+  const count = pack === 'majors' ? majors.length : size - 1;
+  const length = stride * (pack === 'majors' ? (cachedGeometry ??= geometry()).representatives.length : half);
+  if (data.length !== 2 * count * length) throw new Error('Invalid endgame cache');
+  const slice = (i: number) => data.subarray(i * length, (i + 1) * length);
+  for (let i = 0; i < count; i++) {
+    const table = { attack: slice(i), defend: slice(count + i) };
+    if (pack === 'majors') tables.set(majors[i], table);
+    else ranks[pack][i] = table;
+  }
+}
+
+// 仅由离线构建脚本调用，可由规则重新生成全部缓存。
+export function compileEndgame(pack: EndgamePack) {
+  const g = cachedGeometry ??= geometry();
+  const list: Table[] = [];
+  if (pack === 'majors') {
+    for (const type of majors) {
+      const table = buildTable(type, g);
+      tables.set(type, table);
+      list.push(table);
+    }
+  } else {
+    ranks[pack] = [];
+    for (let r = 1; r < size; r++) ranks[pack].push(buildRank(g, pack, r));
+    list.push(...ranks[pack]);
+  }
+  return [...list.map(t => t.attack), ...list.map(t => t.defend)];
+}
+
+export function probeEndgame(state: GameState): Endgame | null {
+  const info = identify(state);
+  if (!info) return null;
+  const { g, attacking, attacker, major, ally, king, kind: type } = info;
+  if (type === 'P' || type === 'E') {
+    const orient = (i: number) => attacker === 'white' ? i : squares - 1 - i;
+    const p = orient(major), a = orient(ally), b = orient(king);
+    const r = row(p), cache = ranks[type];
+    // 升变后仍选象可停在底线。此时不能再向前推进，交回常规搜索。
+    if (!r) return null;
+    while (cache.length < r) cache.push(buildRank(g, type, cache.length + 1));
+    const table = cache[r - 1];
+    const value = (attacking ? table.attack : table.defend)[slot(p, a, b)];
+    return { attacker, plies: value ? value - 1 : null, runner: true };
+  }
+  const value = majorDistance(g, type, major, ally, king, attacking);
   return { attacker, plies: value ? value - 1 : null };
 }

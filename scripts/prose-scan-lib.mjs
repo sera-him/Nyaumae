@@ -121,6 +121,9 @@ export const EXTRA_HREF = {
   'sections/ChessTheater.tsx': '/playground/games/compound-chess',
   'sections/ChessDiagram.tsx': '/playground/games/compound-chess',
   'sections/ChessGameBoard.tsx': '/playground/games/compound-chess',
+  'sections/ChessRules.tsx': '/playground/games/compound-chess',
+  'sections/ChessTierSheet.tsx': '/playground/games/compound-chess',
+  'sections/ChessExchange.tsx': '/playground/games/compound-chess',
   'sections/chessRulesModel.ts': '/playground/games/compound-chess',
   'pages/NeuralClash.tsx': '/playground/games/neural-clash',
   'game/cityBuilder/engine.ts': '/playground/games/city-builder',
@@ -177,7 +180,7 @@ export function* walk(dir) {
 // NoSubstitutionTemplateLiteral and TemplateExpression nodes.
 export function extractLiterals(source, fileName) {
   const out = [];
-  const gameView = /[\\/](?:sections[\\/](?:Chess(?:Theater|Diagram|GameBoard)|FemmeLibrary)|game[\\/]femmeLibrary[\\/]ReadingRoom|pages[\\/]NeuralClash)\.tsx$/.test(fileName);
+  const gameView = /[\\/](?:sections[\\/](?:Chess(?:Theater|Diagram|GameBoard|Rules|TierSheet|Exchange)|FemmeLibrary)|game[\\/]femmeLibrary[\\/]ReadingRoom|pages[\\/]NeuralClash)\.tsx$/.test(fileName);
   const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true,
     fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
 
@@ -265,12 +268,22 @@ export function readProse(file) {
     if (segments.some(s => typeof s !== 'string')) throw Error('Non-text park archive row');
     return { zh: locale === 'zh' ? segments.map(clean) : [], en: locale === 'en' ? segments.map(clean) : [] };
   }
-  // The searchable library contains public headings only. Don't index sealed
-  // papers, answer keys, reserve variants or post-submission explanations.
+  // Only headings belong to the public index, including generated families.
+  // No question bodies, worked solutions or answer keys.
   if (file === join(SRC, 'game/femmeLibrary/questions.ts')) {
     const papers = JSON.parse(readFileSync(join(SRC, 'game/femmeLibrary/papers.json'), 'utf8'));
-    const titles = papers.filter(paper => !paper.reserve).map(paper => paper.title);
-    return { zh: titles, en: [] };
+    const titles = new Set(papers.map(paper => paper.title));
+    const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest);
+    function collectTitles(node) {
+      if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'alt') {
+        const title = node.arguments[2];
+        if (ts.isStringLiteralLike(title)) titles.add(title.text);
+        return;
+      }
+      ts.forEachChild(node, collectTitles);
+    }
+    collectTitles(sf);
+    return { zh: [...titles], en: [] };
   }
   if (file === join(SRC, 'game/chess/theater.ts') || file === join(SRC, 'game/chess/problems.ts')) return chessCaptions(source, file);
   const literals = extractLiterals(source, file).map(clean).filter(Boolean);

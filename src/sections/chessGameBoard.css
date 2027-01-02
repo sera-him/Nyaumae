@@ -25,13 +25,18 @@
 }
 .chess-die { display: inline-block; vertical-align: middle; flex-shrink: 0; pointer-events: none; }
 [data-display=icons] .chess-die { max-width: 100%; max-height: 100%; }
-[data-display=icons] .chess-coordinate, [data-display=icons] .chess-dose {
+[data-display=icons] .chess-coordinate {
   z-index: 2;
   background: #161426eb;
   color: #f4eefb;
   border-radius: 3px;
 }
-[data-display=icons] .chess-dose { color: #f7bcff; }
+#chess [role=gridcell] .chess-dose{position:absolute;top:0;left:0;z-index:4;font-size:clamp(8px,2.4cqw,11px);pointer-events:none}
+.chess-read-key{padding:10px 12px;border:1px solid #8797ad27;border-radius:12px;background:#0b1528;display:grid;gap:8px}
+.chess-letter-piece{font-weight:750;text-shadow:0 1px 2px #14162c}
+.chess-letter-piece[data-side=black]{border-bottom:2px solid currentColor}
+.chess-selection-info>span:has(.chess-dose){display:inline-flex;align-items:center;gap:6px}
+
 .chess-glyph-mode {
   display: inline-flex;
   align-items: center;
@@ -66,4 +71,44 @@
   .chess-clock-settings summary small { display: block; margin: 5px 0 0 15px; }
   .chess-play-controls { gap: 8px; }
   .chess-play-controls button { padding-inline: 8px; }
+}
+
+@media (max-width: 767px) {
+  .chess-time-panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:6px; }
+  .chess-time-panel>div:last-child,.chess-time-panel>div:first-child:nth-last-child(2) { grid-column:1/-1; }
+  .chess-time-panel>div:not(:last-child) { padding:7px 10px; overflow-wrap:anywhere; }
+  .chess-time-panel .tabular-nums { font-size:20px; }
+  .chess-table-area { gap:8px; }
+  #chess .chess-heading { margin-bottom:12px; }
+  .chess-heading>div { gap:8px; margin-bottom:4px; }
+  .chess-heading h2 { font-size:24px; }
+  .chess-heading p { text-wrap:balance; font-size:13px; line-height:1.55; margin-top:4px; }
+  .chess-heading p:last-child { font-size:12px; }
+  #chess .chess-tabs { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; margin-bottom:14px; }
+  .chess-tabs button { grid-column:span 3; min-height:38px; justify-content:center; font-size:12px; gap:5px; padding:4px 1px; }
+  .chess-tabs button:nth-child(-n+3) { grid-column:span 4; }
+  .chess-play-area > :not(:last-child) { margin-bottom:9px; }
+}
+@media (max-width: 480px) {
+  .chess-tabs button:nth-child(n+4) svg { display:none; }
+  .chess-play-controls { align-items:center; gap:6px; }
+  .chess-play-controls > div:first-child > div { padding-inline:7px; font-size:12px; }
+  .chess-play-controls > div:last-child:not(.chess-display) { width:100%; gap:5px; }
+  .chess-play-controls > div:last-child:not(.chess-display) button { flex:auto; justify-content:center; gap:4px; padding-inline:4px; }
+  .chess-play-controls .chess-glyph-mode { padding-inline:5px; gap:4px; }
+  .chess-table-area > :first-child { padding:6px; }
+  .chess-read-key { padding:8px; }
+  .chess-read-key .cv-key > div:first-child { column-gap:8px; }
+}
+@media (max-width: 380px) {
+  .chess-tabs button svg,.chess-play-controls .chess-glyph-mode svg,.chess-play-controls > div:last-child:not(.chess-display) button svg { display:none; }
+  .chess-play-controls .chess-glyph-mode { padding-inline:4px; }
+}
+
+.chess-fatal-warning { color:#ffb7b8; font-weight:700; line-height:1.55; }
+#chess [role=gridcell][data-poison-loss] { box-shadow:inset 0 0 0 2px #ff6778; background:#55243b; }
+#chess [data-poison-loss]::after {
+  content:"!"; position:absolute; right:-1px; top:-1px; z-index:5; display:grid; place-items:center;
+  width:1.25em; height:1.25em; border:1px solid #ffc9c9; border-radius:50%; background:#a30f32;
+  color:white; font:900 clamp(9px,2.5cqw,13px)/1 Arial,sans-serif; pointer-events:none;
 }

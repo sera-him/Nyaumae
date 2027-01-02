@@ -62,7 +62,7 @@ test('king merging with its own rocket becomes U instead of losing the king', ()
   assert.ok(findCriticalPieces(result.board, 'white').some((pos) => key(pos) === '5,6'));
 });
 
-test('catgirl is king + cat: 5x5 reach while clean, king-only once poisoned', () => {
+test('catgirl retains 5x5 cat moves through dose three, king-only from dose four', () => {
   const state = blankState();
   state.board[5][5] = piece('G');
   state.board[3][4] = piece('R', 'black'); // 猫只能吃老鼠，不能吃车
@@ -77,7 +77,11 @@ test('catgirl is king + cat: 5x5 reach while clean, king-only once poisoned', ()
   const capture = getRawMoves(state.board, { row: 5, col: 5 }, piece('G'), 0);
   assert.equal(hasMove(capture, 3, 3, true), true, 'catgirl cat-side can eat a mouse');
 
-  const poisoned = getRawMoves(state.board, { row: 5, col: 5 }, piece('G'), 1);
+  for (const dose of [1,2,3]) {
+    const immune = getRawMoves(state.board, { row: 5, col: 5 }, piece('G'), dose);
+    assert.deepEqual(immune, capture);
+  }
+  const poisoned = getRawMoves(state.board, { row: 5, col: 5 }, piece('G'), 4);
   assert.equal(hasMove(poisoned, 3, 3, true), false, 'poisoned catgirl loses the cat reach');
   assert.ok(hasMove(poisoned, 4, 4, false), 'poisoned catgirl still moves like a king');
 });

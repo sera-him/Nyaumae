@@ -31,14 +31,15 @@ test('the live catalog, original icons and phase model cover the same 25 pieces'
 
 test('stage bounds, normalization and linked forms hold throughout a 12×12 board', () => {
   assert.equal(boardPopulation(createInitialState()),64);
-  for (const [n,m] of [[0,1874],[4,1874],[26,1522],[48,1170],[144,1170]]) {
+  for (const [n,m] of [[0,1818],[4,1818],[26,1466],[48,1114],[144,1114]]) {
     assert.equal(exchangeValue('M',0,n),m);
   }
   for (let n=0;n<=144;n++) {
     const v = t=>exchangeValue(t,0,n);
     assert.equal(v('P'),100);
     assert.ok(v('E')>=100);
-    assert.equal(v('M'),v('RB'));
+    assert.equal(v('RB')-v('M'),112);
+    assert.equal(v('RB')+v('M'),2*Math.round(1522-352*Math.max(-1,Math.min(1,(n-26)/22))));
     assert.equal(v('W'),v('IW'));
     assert.equal(v('Z'),v('IZ'));
     assert.equal(v('Q')-v('O'),175);

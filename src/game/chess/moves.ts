@@ -578,13 +578,13 @@ function ostrichMovesSep(board: Board, pos: Position, player: Player): Separated
   return slideMovesSep(board, pos, player, 'O', ALL_8_DIRS);
 }
 
-/** G — 猫娘：王 + 猫。未中毒时同时拥有 8 方向 1 格和猫的 5×5 走法；
- *  中毒 1 层起失去猫能力，只能像王走 8 方向 1 格。 */
+/** G — 猫娘：王 + 猫。0–3 层毒时同时拥有 8 方向 1 格和猫的 5×5 走法；
+ *  中毒 4 层起失去猫能力，只能像王走 8 方向 1 格。 */
 function catgirlMovesSep(
   board: Board, pos: Position, player: Player, poisonCount: number,
 ): SeparatedMoves {
   const king = kingMovesSep(board, pos, player);
-  if (poisonCount >= 1) return king;
+  if (poisonCount >= 4) return king;
 
   const cat = tigerMovesSep(board, pos, player);
   const moves: Position[] = [];

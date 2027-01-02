@@ -1,4 +1,4 @@
-// Generated from self-play with scripts/chess-lab/fit.py. See docs/chess-lab.md.
+// Generated from self-play with scripts/chess-lab/fit.py and prey.py. See docs/chess-lab.md.
 // Midgame exchange units and the slope toward a crowded board. One pawn = 100.
 import type { PieceType } from './types';
 
@@ -10,9 +10,9 @@ export const values: Record<PieceType, readonly [number, number]> = {
   P: [100, 0],
   T: [70, 2],
   Y: [95, 2],
-  M: [1522, -352],
-  RB: [1522, -352],
-  E: [102, 2],
+  M: [1466, -352],
+  RB: [1578, -352],
+  E: [125, 0],
   L: [156, 17],
   A: [150, 10],
   C: [200, 16],

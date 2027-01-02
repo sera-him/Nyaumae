@@ -1,8 +1,8 @@
 {
  "schema": 2,
  "records": 123,
- "signals": 1878,
- "logic": "8098024333e551bb2df6",
+ "signals": 1885,
+ "logic": "f71c89e379d60f8d8f00",
  "entries": [
   {
    "key": "story:mia-world",
@@ -4003,7 +4003,7 @@
   {
    "key": "index:chess_G",
    "name": "G 猫娘",
-   "revision": "3e6da2aa2481e05f944b",
+   "revision": "c4b01b489a948b47f670",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -4014,14 +4014,14 @@
   },
   {
    "key": "index:chess-rule_1",
-   "name": "猫娘规则 · 后 Q 可在移动前变鸵鸟 O。 鸵鸟 O：直线/斜线任意格，可吃子、不可越子；不可进入敌方任何棋子攻击范围（猫无攻击范围，不影响）。 己方有鸵鸟时，王自动变为猫娘 G（王+猫）。猫娘依赖鸵鸟：鸵鸟一旦消失——被吃、中毒移除、进入英语禁区、被巨鲸清场——猫娘立即变回王；鸵鸟出现（后变身、象升变、星舰部署）则王立即变为猫娘。",
-   "revision": "3d976422607328b666e6",
+   "name": "猫娘规则 · 后 Q 可在移动前变鸵鸟 O。 鸵鸟 O：直线/斜线任意格，可吃子、不可越子；不可进入敌方任何棋子攻击范围（猫无攻击范围，不影响）。 己方有鸵鸟时，王自动变为猫娘 G（王+猫）。猫娘依赖鸵鸟：鸵鸟一旦消失——被吃、中毒移除、进入英语禁区、被巨鲸清场——猫娘立即变回王；鸵鸟出现（后变身、象升变、星舰部署）则王立即变为猫娘。猫娘中毒 1–3 层不影响能力，4–6 层只能按王走，达到 7 层己方立即判负。",
+   "revision": "97ee8df9b2dd262190c4",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-rule_2",
-   "name": "中毒规则 · 毒药 D：中立单位，任何棋子踏入时移除毒药并使棋子获得 1 次中毒。 中毒标记：-n（n 为中毒次数）。不同棋子中毒后产生不同限制，颜色等级随中毒加深而下降（白色→灰色→……）。 老鼠 M 与兔子 RB 共用同一中毒阶梯，M↔RB 变形保留全部中毒层数；被吃时的中毒继承规则也相同。",
-   "revision": "7615a79ff050a54620ba",
+   "name": "中毒规则 · 毒药 D：中立单位，任何棋子踏入时移除毒药并使棋子获得 1 次中毒。 彩色角标中的数字是中毒层数。棋子底色区分阵营，等级色表示当前毒层下的中盘参考价值。 老鼠 M 与兔子 RB 共用同一中毒阶梯，M↔RB 变形保留全部中毒层数；被吃时的中毒继承规则也相同。",
+   "revision": "2a0243491fcfbb779d16",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -4051,151 +4051,151 @@
   {
    "key": "index:chess-tier_0",
    "name": "星舰",
-   "revision": "63b41f9987fd007aa447",
+   "revision": "5375ebe8d8fad5f75e78",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_1",
    "name": "太空人",
-   "revision": "140d36111b97b5ee8525",
+   "revision": "5f837ae62830dc7d3cc9",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_2",
    "name": "猫娘",
-   "revision": "ddda2eb9c06f2109f5cb",
+   "revision": "283dbd358ec1a098e6dd",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_3",
    "name": "王",
-   "revision": "dd4161df69aade2ff416",
+   "revision": "bd9b8c278b68eef75be0",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_4",
    "name": "老鼠",
-   "revision": "966a8561c7c9c89089a1",
+   "revision": "c10c8bbeb27723ea271e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_5",
    "name": "兔子",
-   "revision": "9d21bdd6017616000b1f",
+   "revision": "825ee170da552f7e8fc4",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_6",
    "name": "后",
-   "revision": "7df9d2a1d06768b571ec",
+   "revision": "ab12603c5e20172064a6",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_7",
    "name": "巨鲸",
-   "revision": "c88dc62f0b223a57aadc",
+   "revision": "259317d8b6332e680dfe",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_8",
    "name": "鸵鸟",
-   "revision": "ba3430c3b9827e463512",
+   "revision": "295642664bc71ad9f377",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_9",
    "name": "圣骑士",
-   "revision": "bc0ca0f4d629738588be",
+   "revision": "8ac5d403f53a46c430fd",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_10",
    "name": "车",
-   "revision": "cb0e97a0ce963b63451c",
+   "revision": "86b651f371d3f3011604",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_11",
    "name": "大炮",
-   "revision": "530273493495c4056157",
+   "revision": "e3a2ab382fcacfd7b9e5",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_12",
    "name": "天线",
-   "revision": "d43a7068f76dd4905664",
+   "revision": "7dddc4a6e3a8d1a23fed",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_13",
    "name": "女巫",
-   "revision": "5334e16a6aa22612693f",
+   "revision": "c0fd5d7856357987a959",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_14",
    "name": "反女巫",
-   "revision": "a2cc7812c5326e7a0fd1",
+   "revision": "538838db7ca0c3edb2a4",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_15",
    "name": "英语",
-   "revision": "afd33947b522dd4f4026",
+   "revision": "cf0debe0b6050d111e4c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_16",
    "name": "教",
-   "revision": "5f46dc335f422bca27a8",
+   "revision": "d4ff417e60d572a0c458",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_17",
    "name": "马",
-   "revision": "a8e4d3d9b50dcc169ea9",
+   "revision": "b50b1cf1a9bf95f9f9c2",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_18",
    "name": "缅因猫",
-   "revision": "ca33ec9ca736c17cd7fb",
+   "revision": "7894b70f176cff7f837e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_19",
    "name": "猫",
-   "revision": "13d8c61ee1f38d292801",
+   "revision": "d9bcf8298203e0a7a19a",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_20",
    "name": "象",
-   "revision": "49192e0decdeddea0ccd",
+   "revision": "4995468aa3ac34e0617a",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_21",
    "name": "火箭",
-   "revision": "f149d3782f632a09f2a3",
+   "revision": "3e890393856b6ebfe9d9",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_22",
    "name": "兵",
-   "revision": "ad98f8a53f38d326ff97",
+   "revision": "4a1e44d23acd0b40434a",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_23",
    "name": "骷髅兵",
-   "revision": "aa117723bd59272f51ac",
+   "revision": "d59c1793b38c62945679",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:chess-tier_24",
    "name": "反骷髅兵",
-   "revision": "f03f302f6d50bcd25121",
+   "revision": "143ebcb53c4a3cceb9cf",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -5065,7 +5065,7 @@
   {
    "key": "index:chess-poison",
    "name": "中毒查询",
-   "revision": "42c5097cc5e2f78dc61e",
+   "revision": "3f1ae84790ed20f66de3",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -6343,19 +6343,25 @@
   {
    "key": "index:corpus_sections/ChessDiagram.tsx",
    "name": "复合象棋 · 棋盘",
-   "revision": "f0461eafde041287d87b",
+   "revision": "2a37f25e61a0cfb000bb",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:corpus_sections/ChessExchange.tsx",
    "name": "复合象棋",
-   "revision": "3d32c4f7867709b91c9c",
+   "revision": "40ea1e09c09edade386e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:corpus_sections/ChessGameBoard.tsx",
    "name": "复合象棋 · 对弈",
-   "revision": "e619c3b290c51ec56bbb",
+   "revision": "65ab1b9aeed0995c4caf",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "index:corpus_sections/ChessPieceIcon.tsx",
+   "name": "sections/ChessPieceIcon.tsx",
+   "revision": "26657e95bba2dd06df46",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -6379,19 +6385,25 @@
   {
    "key": "index:corpus_sections/ChessRules.tsx",
    "name": "复合象棋",
-   "revision": "8a077a130c461dc82206",
+   "revision": "8dbf31b775ff78882393",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:corpus_sections/chessRulesModel.ts",
    "name": "复合象棋 · 棋子规则",
-   "revision": "d74a823dd72e65379340",
+   "revision": "249e2da28bf16b07686d",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "index:corpus_sections/ChessTheater.tsx",
    "name": "复合象棋 · 回放与观战",
    "revision": "69f3d97fff586c8c562c",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "index:corpus_sections/ChessTierSheet.tsx",
+   "name": "复合象棋 · 棋子等级与中毒",
+   "revision": "f5b9aa8c58c7d9cb3918",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -6409,7 +6421,7 @@
   {
    "key": "index:corpus_sections/FemmeLibrary.tsx",
    "name": "卷王女神的图书馆",
-   "revision": "c02a006fc35e2fb1216b",
+   "revision": "baf18e649ea544bf0526",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -7285,7 +7297,7 @@
   {
    "key": "index:corpus_game/femmeLibrary/questions.ts",
    "name": "卷王女神的图书馆 · 题册",
-   "revision": "702032cec68754f8f716",
+   "revision": "6ea17c6a84e2295637ba",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -7381,7 +7393,7 @@
   {
    "key": "index:corpus_game/chess/theater.ts",
    "name": "复合象棋 · 规则动画与 AI 对战示例",
-   "revision": "bb9d3260bd07c82c7d4f",
+   "revision": "8b554a1c0d410d24c1c4",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -9643,13 +9655,13 @@
   {
    "key": "module:data/chess.en.ts",
    "name": "data/chess.en.ts",
-   "revision": "233ec448ced6f0257839",
+   "revision": "b3bfefd48edd578402dd",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:data/chess.ts",
    "name": "data/chess.ts",
-   "revision": "d9136a2d4fc5bc09bdc4",
+   "revision": "8b346b5683f9a4ebe106",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -9661,7 +9673,7 @@
   {
    "key": "module:data/chessValue.ts",
    "name": "data/chessValue.ts",
-   "revision": "a2fa93d76b8e11ebbc40",
+   "revision": "15f5549ea743a5e01e5d",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -9709,19 +9721,19 @@
   {
    "key": "module:data/fragments.en.ts",
    "name": "data/fragments.en.ts",
-   "revision": "91a402c7ac0fe3f36bad",
+   "revision": "349c1507e2cb3200edff",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:data/fragments.ts",
    "name": "data/fragments.ts",
-   "revision": "067cefc77fb2958e714d",
+   "revision": "fac004ed4eb10d043f72",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:data/fullSearchIndex.ts",
    "name": "data/fullSearchIndex.ts",
-   "revision": "9e539c638ab873821999",
+   "revision": "ee3e35997f8a4cb13a6d",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10045,13 +10057,13 @@
   {
    "key": "module:game/chess/ai.ts",
    "name": "game/chess/ai.ts",
-   "revision": "2dc90cc5a5a64a87db6e",
+   "revision": "f268d5d0894c5ca03143",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/chess/ai.worker.ts",
    "name": "game/chess/ai.worker.ts",
-   "revision": "5ed22aed0de9ded8ab7e",
+   "revision": "aef06a36b629ed4cceef",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10063,7 +10075,13 @@
   {
    "key": "module:game/chess/calibration.ts",
    "name": "game/chess/calibration.ts",
-   "revision": "2573221bb88b70f7d7a0",
+   "revision": "49479989fe3f3a6c71b7",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "module:game/chess/catalog.ts",
+   "name": "game/chess/catalog.ts",
+   "revision": "f8b0daf2485a8d3e2b25",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10087,25 +10105,31 @@
   {
    "key": "module:game/chess/editor.ts",
    "name": "game/chess/editor.ts",
-   "revision": "bb659c6983ddea4712de",
+   "revision": "03d5872c0a45e8e4948f",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/chess/endgame.ts",
    "name": "game/chess/endgame.ts",
-   "revision": "0fb68e6b4c2fe586da22",
+   "revision": "a2c500b5654fb1e04630",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "module:game/chess/endgameLoader.ts",
+   "name": "game/chess/endgameLoader.ts",
+   "revision": "cb0b2ba81c53fa16ae15",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/chess/engine.ts",
    "name": "game/chess/engine.ts",
-   "revision": "89b50f946d719e3fff7b",
+   "revision": "84338d6ae9795537a4b6",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/chess/evaluation.ts",
    "name": "game/chess/evaluation.ts",
-   "revision": "196691b542f56615f48f",
+   "revision": "50e7a862d0fe5e1c9dea",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10117,7 +10141,7 @@
   {
    "key": "module:game/chess/moves.ts",
    "name": "game/chess/moves.ts",
-   "revision": "8a228b01702918159d55",
+   "revision": "9b1c2a317e6c5aae55bf",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10135,13 +10159,13 @@
   {
    "key": "module:game/chess/requestMove.ts",
    "name": "game/chess/requestMove.ts",
-   "revision": "0063d37cc8e9bb490bf4",
+   "revision": "b90a7fb092ba28915e9d",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/chess/rules.ts",
    "name": "game/chess/rules.ts",
-   "revision": "5eddf44c72932038e4b7",
+   "revision": "9d4a253d595f0e30d66e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10153,7 +10177,7 @@
   {
    "key": "module:game/chess/theater.ts",
    "name": "game/chess/theater.ts",
-   "revision": "3d084e0db8460fd01ef6",
+   "revision": "51f8107874c0a841dc7c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10163,9 +10187,15 @@
    "status": "待建设 · 待核对是否独立内容"
   },
   {
+   "key": "module:game/chess/tier.ts",
+   "name": "game/chess/tier.ts",
+   "revision": "0c9bb268bcc5b0ef7757",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
    "key": "module:game/chess/types.ts",
    "name": "game/chess/types.ts",
-   "revision": "fb12ca79b7e7ff3c360e",
+   "revision": "b7029804eba9b13059d8",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10201,31 +10231,37 @@
   {
    "key": "module:game/femmeLibrary/ReadingRoom.tsx",
    "name": "game/femmeLibrary/ReadingRoom.tsx",
-   "revision": "848f3b6a26da186e2682",
+   "revision": "f523ec8222b2b10db033",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/femmeLibrary/engine.ts",
    "name": "game/femmeLibrary/engine.ts",
-   "revision": "92fc27b053f0b8755a9c",
+   "revision": "6ac6582389a6471d3561",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/femmeLibrary/grader.ts",
    "name": "game/femmeLibrary/grader.ts",
-   "revision": "3f54e14a2b62c6be9246",
+   "revision": "5c1044bc2c30a4a2d05a",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "module:game/femmeLibrary/math.ts",
+   "name": "game/femmeLibrary/math.ts",
+   "revision": "f9e91dc01a7b57b5c8d7",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/femmeLibrary/papers.json",
    "name": "game/femmeLibrary/papers.json",
-   "revision": "21491f129f2e886c8404",
+   "revision": "d5e2193a7cc0ca597f26",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/femmeLibrary/questions.ts",
    "name": "game/femmeLibrary/questions.ts",
-   "revision": "d416cb67ce222bda5fd3",
+   "revision": "97fe7766dcae524b7e7c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11065,7 +11101,7 @@
   {
    "key": "module:lib/highlightUtils.tsx",
    "name": "lib/highlightUtils.tsx",
-   "revision": "034b91e3bbde67d779d9",
+   "revision": "0ecb8aefe5d5acefa656",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11197,7 +11233,7 @@
   {
    "key": "module:lib/semanticHighlight.tsx",
    "name": "lib/semanticHighlight.tsx",
-   "revision": "fe03c5efcb09276a504e",
+   "revision": "be2f1d7b38127eaddaad",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11719,7 +11755,7 @@
   {
    "key": "module:pages/Playground.tsx",
    "name": "pages/Playground.tsx",
-   "revision": "ed4c55ffce4a93eb2904",
+   "revision": "7ed377e1e263c88fa5df",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11899,25 +11935,25 @@
   {
    "key": "module:sections/ChessDiagram.tsx",
    "name": "sections/ChessDiagram.tsx",
-   "revision": "bd30fa60ec5bd617d8f1",
+   "revision": "694fe9c98d65ced58967",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:sections/ChessExchange.tsx",
    "name": "sections/ChessExchange.tsx",
-   "revision": "861a527023adc871f1b1",
+   "revision": "8d0f04465bee3cc3f93f",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:sections/ChessGameBoard.tsx",
    "name": "sections/ChessGameBoard.tsx",
-   "revision": "923355c581acc087319d",
+   "revision": "f45b006253aa8d380724",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:sections/ChessPieceIcon.tsx",
    "name": "sections/ChessPieceIcon.tsx",
-   "revision": "df4fde7e0397d20bea9b",
+   "revision": "704b2c140cc56acdb26c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11935,13 +11971,19 @@
   {
    "key": "module:sections/ChessRules.tsx",
    "name": "sections/ChessRules.tsx",
-   "revision": "93b3bdc91ee9bf402e55",
+   "revision": "400adabb8dcae6f212f8",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:sections/ChessTheater.tsx",
    "name": "sections/ChessTheater.tsx",
-   "revision": "56ded29dd56dc4e33687",
+   "revision": "4dbc14f22660f6fff1f6",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "module:sections/ChessTierSheet.tsx",
+   "name": "sections/ChessTierSheet.tsx",
+   "revision": "608fa33a3a7760678dd3",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -11965,7 +12007,7 @@
   {
    "key": "module:sections/FemmeLibrary.tsx",
    "name": "sections/FemmeLibrary.tsx",
-   "revision": "44bae86c6184a7c178ad",
+   "revision": "e7cdc86391c7840e4748",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -12157,7 +12199,7 @@
   {
    "key": "module:sections/chessRulesModel.ts",
    "name": "sections/chessRulesModel.ts",
-   "revision": "f477673923ae810a4611",
+   "revision": "745ccd4ff20dbe155d77",
    "status": "待建设 · 待核对是否独立内容"
   },
   {

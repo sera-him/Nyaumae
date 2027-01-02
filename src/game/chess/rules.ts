@@ -60,8 +60,8 @@ export function applyPoisonFilter(
     if (poisonCount >= 1) return '8方向最多2格';
   }
 
-  // G: 1-4 级失去猫能力，只能像王走 8 方向 1 格
-  if (type === 'G' && poisonCount >= 1) return '失去猫能力，只能像王走8方向1格';
+  // 猫娘与猫同在第 4 层失去猫能力，第 7 层由终局逻辑处理。
+  if (type === 'G' && poisonCount >= 4) return '失去猫能力，只能像王走8方向1格';
 
   // T/Y/L/A: 1-3免疫, 4-6 各自失去面板写明的技能
   if (type === 'T' && poisonCount >= 4) return '不能捕鼠';
@@ -83,6 +83,14 @@ export function applyPoisonFilter(
   return null;
 }
 
+// Mouse and rabbit transfer their poison on capture only through dose six.
+// Shared by the move engine and the pre-move Catgirl warning.
+export function inheritedPoisonAt(target: Piece | null, pos: Position, poison: GameState['poison']) {
+  if (!target || (target.type !== 'M' && target.type !== 'RB')) return 0;
+  const dose = poison[pieceKey(target, pos)] || 0;
+  return dose > 0 && dose < 7 ? dose : 0;
+}
+
 /** 中毒是否导致棋子移除 */
 export function isPoisonedRemoved(piece: Pick<Piece, 'type'>, poisonCount: number): boolean {
   if (POISON_IMMUNE.includes(piece.type)) return false;
@@ -91,7 +99,7 @@ export function isPoisonedRemoved(piece: Pick<Piece, 'type'>, poisonCount: numbe
   const type = piece.type;
 
   // 阈值以玩家可见规则面板 chessRulesModel.ts 的 poisonData 为准：
-  // P/E/Z/IZ/N/B/R/Q/O/C 均为第 4 层移除；T/Y/L/A 第 7 层；H 第 1 层；M 第 8 层。
+  // P/E/Z/IZ/N/B/R/Q/O/C 均为第 4 层移除；T/Y/L/A/G 第 7 层；H 第 1 层；M 第 8 层。
   // P/E/Z/IZ: 4级移除
   if ((type === 'P' || type === 'E' || type === 'Z' || type === 'IZ') && poisonCount >= 4) return true;
   // N: 4级移除
@@ -102,8 +110,8 @@ export function isPoisonedRemoved(piece: Pick<Piece, 'type'>, poisonCount: numbe
   if (type === 'R' && poisonCount >= 4) return true;
   // Q/O: 4级移除
   if ((type === 'Q' || type === 'O') && poisonCount >= 4) return true;
-  // T/Y/L/A: 7级移除
-  if ((type === 'T' || type === 'Y' || type === 'L' || type === 'A') && poisonCount >= 7) return true;
+  // T/Y/L/A: 7级移除。猫娘为关键子，第 7 层还会判负。
+  if ((type === 'T' || type === 'Y' || type === 'L' || type === 'A' || type === 'G') && poisonCount >= 7) return true;
   // C: 4级移除
   if (type === 'C' && poisonCount >= 4) return true;
   // H: 1级移除

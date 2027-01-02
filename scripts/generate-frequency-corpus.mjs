@@ -33,6 +33,9 @@ const titles = {
   'sections/ChessTheater.tsx': ['复合象棋 · 回放与观战', 'Compound Chess · Replays and live games'],
   'sections/ChessDiagram.tsx': ['复合象棋 · 棋盘', 'Compound Chess · Board'],
   'sections/ChessGameBoard.tsx': ['复合象棋 · 对弈', 'Compound Chess · Play'],
+  'sections/ChessRules.tsx': ['复合象棋 · 游戏规则', 'Compound Chess · Rules'],
+  'sections/ChessTierSheet.tsx': ['复合象棋 · 棋子等级与中毒', 'Compound Chess · Material tiers and poison'],
+  'sections/ChessExchange.tsx': ['复合象棋 · 换子参考', 'Compound Chess · Exchange comparison'],
   'sections/chessRulesModel.ts': ['复合象棋 · 棋子规则', 'Compound Chess · Piece rules'],
   'pages/NeuralClash.tsx': ['神经交锋', 'Neural Clash'],
 };

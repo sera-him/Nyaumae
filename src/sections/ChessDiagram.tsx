@@ -1,10 +1,12 @@
 import { useContext, useId, type CSSProperties } from 'react';
 import { ChessDisplay } from './chessDisplay';
+import { materialTier, palette, poisonColor, tierName } from '@/game/chess/tier';
+import { exchangeValue } from '@/game/chess/evaluation';
 import { ChessPieceIcon } from './ChessPieceIcon';
 import { shortNames } from '@/game/chess/glyphs';
 import { chessPieces } from '@/data/chess';
 import { coordName, getPiece, parseCoord, pieceKey, posEq } from '@/game/chess/board';
-import { BOARD_SIZE, type CellContent, type Move } from '@/game/chess/types';
+import { BOARD_SIZE, POISON_IMMUNE, type CellContent, type Move } from '@/game/chess/types';
 import type { Frame, Scene } from '@/game/chess/theater';
 
 const size = 40;
@@ -12,17 +14,19 @@ const span = size * BOARD_SIZE;
 const indices = Array.from({ length: BOARD_SIZE }, (_, i) => i);
 const center = (n: number) => n * size + size / 2;
 
-function Token({ cell, en, prefix }: { cell: CellContent; en: boolean; prefix: string }) {
+function Token({ cell, en, dose=0 }: { cell: CellContent; en: boolean; dose?: number }) {
   const mode = useContext(ChessDisplay);
   if (!cell) return null;
+  const value = typeof cell==='string'?0:exchangeValue(cell.type,dose);
   if (mode === 'icons' && typeof cell !== 'string') {
-    return <ChessPieceIcon type={cell.type} side={cell.owner} size={38} center />;
+    return <ChessPieceIcon type={cell.type} side={cell.owner} size={38} center value={value}/>;
   }
   const item = typeof cell === 'string';
   const light = !item && cell.owner === 'white';
-  const color = item ? cell === 'poison' ? '#f2abf8' : '#f9d584' : light ? '#b6fff3' : '#ffa68b';
-  const fill = item ? '#4b3343' : 'url(#' + prefix + (light ? 'White' : 'Black') + ')';
-  const text = item ? color : light ? '#0b3442' : '#ffdfcb';
+  const paint = palette[item?'白':materialTier(cell.type,value).color];
+  const color = item ? cell === 'poison' ? '#f2abf8' : '#f9d584' : light ? paint.rim : paint.bright;
+  const fill = item ? '#4b3343' : light ? paint.face : '#14192c';
+  const text = item ? color : light ? paint.ink : paint.bright;
   const symbol = item ? cell === 'poison' ? (en ? 'D' : '毒') : (en ? 'CM' : '酪')
     : mode === 'letters' ? (light ? cell.type : cell.type.toLowerCase()) : (shortNames[cell.type] ?? cell.type);
   return <g pointerEvents="none">
@@ -77,30 +81,33 @@ export function ChessDiagram({ frame, previous, preview, guide, en, animate, dur
       const transform = 'translate(' + center(col) + ' ' + center(row) + ')';
       if (before && !origin && animate && (moving || !cell)) {
         ghosts.push(<g key={name} transform={transform}>
-          <g className="chess-depart"><Token cell={before} prefix={id} en={en} /></g>
+          <g className="chess-depart"><Token cell={before} dose={typeof before==='string'?0:previous?.state.poison[pieceKey(before,pos)]} en={en} /></g>
         </g>);
       }
       if (!cell) continue;
       const piece = getPiece(board, pos);
-      const dose = piece && poison[pieceKey(piece, pos)];
+      const dose = piece && !POISON_IMMUNE.includes(piece.type) ? poison[pieceKey(piece,pos)] ?? 0 : 0;
+      const tint = poisonColor(dose);
       const label = typeof cell === 'string' ? cell === 'poison' ? (en ? 'Poison' : '毒') : (en ? 'Cheese' : '奶酪')
         : (cell.owner === 'white' ? (en ? 'White ' : '白') : (en ? 'Black ' : '黑')) +
           (en ? cell.type : chessPieces.find(p => p.letter === cell.type)?.name ?? cell.type);
-      description.push(name + ' ' + label);
+      const detail=piece?' · '+tierName(materialTier(piece.type,exchangeValue(piece.type,dose)),en)
+        +(dose?(en?' · Poison ':' · 中毒 ')+dose:''):'';
+      description.push(name + ' ' + label + detail);
       const slide = moving && animate && motion;
       const old = slide && previous && getPiece(previous.state.board, slide.from);
       const changes = !frame.move?.isStarshipDeploy && old && piece && old.type !== piece.type;
       const token = <g key={name} transform={transform}>
-        <title>{name + ' · ' + label}</title>
+        <title>{name + ' · ' + label + detail}</title>
         <g className={slide ? 'chess-glide' : undefined} style={slide ? {
           '--slide-x': (slide.from.col - col) * size + 'px',
           '--slide-y': (slide.from.row - row) * size + 'px',
         } as CSSProperties : undefined}>
-          {changes && <g className="chess-depart"><Token cell={old} prefix={id} en={en} /></g>}
-          <g className={changes ? 'chess-arrive' : undefined}><Token cell={cell} prefix={id} en={en} /></g>
-          {!!dose && <g transform="translate(13 -13)">
-            <circle r={7.5} fill="#eb99ff" />
-            <text y={4} fontSize={12} textAnchor="middle" fontWeight={800} fill="#34123d">{dose}</text>
+          {changes && <g className="chess-depart"><Token cell={old} dose={slide?previous?.state.poison[pieceKey(old,slide.from)]:0} en={en} /></g>}
+          <g className={changes ? 'chess-arrive' : undefined}><Token cell={cell} dose={dose} en={en} /></g>
+          {!!dose && <g transform="translate(13 -13)" data-dose={dose}>
+            <rect x={-8} y={-8} rx={4} width={16} height={16} fill={tint.bg} stroke="#0a1125" strokeWidth={1.2}/>
+            <text y={4} fontSize={12} textAnchor="middle" fontWeight={800} fill={tint.fg}>{dose}</text>
           </g>}
         </g>
       </g>;
@@ -112,12 +119,6 @@ export function ChessDiagram({ frame, previous, preview, guide, en, animate, dur
     <svg viewBox="-28 -27 520 519" role="img" className="chess-diagram" style={{ '--move-time': duration + 'ms' } as CSSProperties}
       aria-label={(en ? 'Board. ' : '棋局。') + description.join(' · ')}>
       <defs>
-        <linearGradient id={id + 'White'} x2="0" y2="1">
-          <stop stopColor="#f6fffa" /><stop offset="1" stopColor="#81dbd6" />
-        </linearGradient>
-        <linearGradient id={id + 'Black'} x2="0" y2="1">
-          <stop stopColor="#50364a" /><stop offset="1" stopColor="#211c30" />
-        </linearGradient>
         <pattern id={id + 'Squares'} width={80} height={80} patternUnits="userSpaceOnUse">
           <rect width={80} height={80} fill="#25394b" />
           <path d="M0 0h40v40H0z M40 40h40v40H40z" fill="#1b2b3e" />

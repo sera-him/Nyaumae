@@ -7,7 +7,7 @@ for(const [lang,source]of Object.entries({settingsZh,settingsEn}))test(lang+' ex
 
 
 for (const name of ['stories', 'stories.en', 'characters', 'characters.en', 'dictionary',
-  'dictionary.en', 'landAllocationPolicy', 'landAllocationPolicy.en']) {
+  'dictionary.en', 'landAllocationPolicy', 'landAllocationPolicy.en', 'chess', 'chess.en']) {
   test('production text round-trip ' + name, async () => {
     const original = await import('../src/data/' + name + '.ts');
     const packed = packedStaticModule(original);

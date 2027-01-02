@@ -58,6 +58,7 @@ const IGNORE = [
   [/^data[\\/]segmenterLexicon\.ts$/, '分词词典冻结快照（词表，非散文）'],
   [/^data[\\/]chessValue\.ts$/, '价值等级数据表：钻/辉金/金III 等标签已由 data/fragments.ts 的 chessPieceTiers 索引，此处只是解析与排序工具'],
   [/^game[\\/]chess[\\/]record\.ts$/, '棋谱记法说明（NOTATION_HELP）：界面词条，经翻译词典渲染，按设计不进词频；指令码本身是 ASCII'],
+  [/^game[\\/]chess[\\/]endgameLoader\.ts$/, '残局表运行时：缓存键、哈希、字节范围、解包失败日志，全部是技术错误处理且不会展示给访客；实际规则和分级由已有棋类语料索引'],
   [/^data[\\/]imageInventory\.ts$/, '图片审计产物，无任何渲染引用'],
   [/^lib[\\/]imageHostMap\.ts$/, '图片域名/URL 映射表'],
   [/^lib[\\/]fsiiiTiers\.ts$/, 'FSIII 层级样式配置（Tailwind 类名）'],

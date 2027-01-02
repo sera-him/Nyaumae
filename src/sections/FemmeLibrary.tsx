@@ -1,13 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { ReadingRoom } from '@/game/femmeLibrary/ReadingRoom';
-import { book, catalog, floors, type Question } from '@/game/femmeLibrary/questions';
+import { book, floors, syntax, type Question } from '@/game/femmeLibrary/questions';
 import { passed, proofTypes } from '@/game/femmeLibrary/grader';
 import {
   captions,
+  catalog,
   cost,
   effect,
   newGame,
   onward,
+  papersOn,
   phases,
   playCard,
   rank,
@@ -29,6 +31,24 @@ type Mode = 'match' | 'catalog' | 'cards';
 type Action = (mutate: (draft: Game) => void) => void;
 type PlayProps = { game: Game; act: Action };
 const labels: Record<Mode, string> = { match: '图书馆对决', catalog: '楼层题册', cards: '技能卡' };
+const kindNames: Record<string, string> = {
+  rat: '数值填空',
+  tuple: '有序多空',
+  set: '完整解集',
+  counter: '反例与因子',
+  bag: '限重选取',
+  split: '双人分配',
+  path: '最短路线',
+  lights: '最少操作',
+  matrix: '矩阵构造',
+  sq2: '不等式证明',
+  sq3: '最优常数证明',
+  sphere: '球面点数证明',
+  dual: '极值构造与证明',
+};
+const examples = catalog
+  .filter((q, index) => catalog.findIndex((other) => other.type === q.type) === index)
+  .sort((a, b) => a.floor - b.floor || a.tier - b.tier);
 
 function Header({ game: g, caption }: { game: Game; caption: string }) {
   return (
@@ -44,7 +64,7 @@ function Header({ game: g, caption }: { game: Game; caption: string }) {
         aria-live="polite"
         aria-label={`卷王累计扣 ${g.her} 分，上限 100。你累计扣 ${g.you} 分，上限 ${g.max}。点亮 ${g.lights} 盏灯。`}
       >
-        <div className="lamps">
+        <div className={g.result?.burst ? 'lamps burst' : 'lamps'}>
           {positions.map((id, i) => (
             <i key={id} className={i < g.lights ? 'lit' : ''} />
           ))}
@@ -81,8 +101,8 @@ function Review({ item, attempt }: { item: Question; attempt?: string }) {
             </>
           )}
           <span className={'anskey' + (proof ? ' code' : '')}>
-            {proof ? '可行证明\n' : '参考答案 '}
-            {item.key.replaceAll('|', '\n')}
+            {proof ? '可行证明 ' : item.type === 'matrix' ? '可行构造 ' : '参考答案 '}
+            {item.key}
           </span>
           <div dangerouslySetInnerHTML={{ __html: item.why }} />
         </div>
@@ -102,34 +122,54 @@ function AnswerField({ item }: { item: Question }) {
   };
   return (
     <div className="work entry">
-      <label
-        htmlFor={attrs.id}
-        className="format"
-        dangerouslySetInnerHTML={{ __html: item.format || '填写数值，可用整数、有限小数或分数。' }}
-      />
       {proof ? (
-        <textarea {...attrs} rows={4} maxLength={1100} placeholder="逐行填写" />
+        <>
+          <label htmlFor={attrs.id} className="format">
+            {syntax}
+          </label>
+          <textarea {...attrs} rows={2} maxLength={1100} placeholder="填写证明" />
+        </>
       ) : (
-        <input {...attrs} type="text" maxLength={180} placeholder="填写答案" />
+        <>
+          <label
+            htmlFor={attrs.id}
+            className="format"
+            dangerouslySetInnerHTML={{ __html: item.format || '填写数值，可用整数、有限小数或分数。' }}
+          />
+          {item.type === 'matrix' ? (
+            <textarea {...attrs} rows={2} maxLength={1100} placeholder="填写矩阵" />
+          ) : (
+            <input {...attrs} type="text" maxLength={180} placeholder="填写答案" />
+          )}
+        </>
       )}
     </div>
   );
 }
 function Practice({ item, solved, onSolve }: { item: Question; solved: boolean; onSolve: () => void }) {
   const [open, setOpen] = useState(false);
-  const [feedback, setFeedback] = useState('');
+  const [verdict, setVerdict] = useState<boolean | 'empty' | null>(null);
+  const checked = typeof verdict === 'boolean';
+  const guarded = proofTypes.includes(item.type) || item.type === 'matrix';
   function check(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const value = String(new FormData(e.currentTarget).get(`paper-${item.id}`) ?? '');
+    if (!value.trim()) {
+      setVerdict('empty');
+      return;
+    }
     const ok = passed(item, value);
     if (ok) onSolve();
-    setFeedback(ok ? '答对了。' : '未通过。');
+    setVerdict(ok);
   }
   return (
     <article className="paper">
       <div className="meta">
         <span className={'ribbon r' + item.tier}>{captions[item.tier]}</span>
         <h3>{item.title}</h3>
+        <span className="kind">
+          第 {item.floor} 层 · {kindNames[item.type]}
+        </span>
         {solved && <span className="tagged">✓ 答对</span>}
         <span className="risk">
           你答错 +{cost[item.tier][0]} 她选 +{cost[item.tier][1]}
@@ -137,16 +177,26 @@ function Practice({ item, solved, onSolve }: { item: Question; solved: boolean; 
       </div>
       <Prompt item={item} />
       <div className="archive-actions">
-        <button type="button" className="go" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <button
+          type="button"
+          className="go"
+          aria-expanded={open}
+          onClick={() => {
+            setVerdict(null);
+            setOpen(!open);
+          }}
+        >
           {open ? '收起试答' : '试答'}
         </button>
-        <Review item={item} />
+        {(!guarded || checked) && <Review item={item} />}
       </div>
       {open && (
-        <form onSubmit={check} onInput={() => setFeedback('')}>
+        <form onSubmit={check} onInput={() => setVerdict(null)}>
           <AnswerField item={item} />
           <div className="playrow">
-            <span role="status">{feedback}</span>
+            <span role="status">
+              {verdict === 'empty' ? '请先作答。' : checked ? (verdict ? '答对了。' : '未通过。') : ''}
+            </span>
             <button className="go" type="submit">
               核对
             </button>
@@ -487,9 +537,15 @@ function Settlement({ game: g, attempts, advance }: { game: Game; attempts: stri
 }
 
 export default function FemmeLibrary() {
-  const [game, setGame] = useState(() => newGame());
-  const [tab, setTab] = useState<Mode>('match');
-  const [stage, setStage] = useState(game.floor);
+  const [params] = useState(() => new URLSearchParams(window.location.search));
+  const view = params.get('view');
+  const requested = Number(params.get('floor'));
+  const floor = Number.isInteger(requested) && requested > 0 && requested <= floors.length ? requested : null;
+  const [game, setGame] = useState(() => newGame(floor ?? 8));
+  const [tab, setTab] = useState<Mode>(
+    view === 'examples' || view === 'catalog' ? 'catalog' : view === 'cards' ? 'cards' : 'match',
+  );
+  const [stage, setStage] = useState(view === 'examples' ? 0 : tab === 'catalog' ? (floor ?? 1) : game.floor);
   const [attempts, setAttempts] = useState<string[]>([]);
   const [solved, setSolved] = useState<Set<number>>(() => new Set());
   const locked = game.phase === 'pick' || game.phase === 'answer';
@@ -507,7 +563,7 @@ export default function FemmeLibrary() {
     const next = structuredClone(game);
     if (!settle(next, entries) || !next.result) return;
     setAttempts(entries);
-    mark(next.result.rows.filter((row) => row.ok && !book[row.id].reserve).map((row) => row.id));
+    mark(next.result.rows.filter((row) => row.ok).map((row) => row.id));
     setGame(next);
   };
   const advance = () => {
@@ -517,7 +573,9 @@ export default function FemmeLibrary() {
   };
   const caption =
     tab === 'catalog'
-      ? '第 ' + stage + ' 层 · 题册'
+      ? stage
+        ? '第 ' + stage + ' 层 · 题册'
+        : '题型示例 · ' + examples.length + ' 种'
       : tab === 'cards'
         ? '技能卡 · 10 张'
         : '第 ' + game.floor + ' 层 · 第 ' + game.turn + ' 回合';
@@ -594,7 +652,7 @@ export default function FemmeLibrary() {
         <details className="duel-rules">
           <summary>对局规则</summary>
           <p>
-            选好楼层后，每回合出现三套题。你能先看到三档扣分，换一组花一枚代币。确认后试卷会被洗乱，位置和题面一同隐藏。
+            选好楼层后，每回合出现三套题。你能先看到每套的扣分，换一组花一枚代币。确认后试卷会被洗乱，位置和题面一同隐藏。
           </p>
           <p>
             第一次选卷前可以用手牌。你先选，卷王从剩下的卷子里选一套。双方选好后开卷，你必须提交答案才会结算。使用「内卷」时，两套题分别判分。
@@ -628,22 +686,37 @@ export default function FemmeLibrary() {
           </nav>
           <div className="folio">
             <div className="floorhead">
-              <h2>
-                第 {stage} 层 {floors[stage - 1]}
-              </h2>
+              <h2>{stage ? '第 ' + stage + ' 层 ' + floors[stage - 1] : '题型示例'}</h2>
               <span className="summary">练习不计分，不发牌</span>
+              <button
+                className="sub example-switch"
+                type="button"
+                aria-pressed={!stage}
+                onClick={() => setStage(stage ? 0 : game.floor)}
+              >
+                {stage ? '查看全部 ' + examples.length + ' 种题型' : '回到对局楼层'}
+              </button>
+              {stage > 0 && fresh && (
+                <button
+                  className="go"
+                  type="button"
+                  onClick={() => {
+                    if (game.floor !== stage) setGame(newGame(stage));
+                    setTab('match');
+                  }}
+                >
+                  用本层开局
+                </button>
+              )}
             </div>
-            {catalog
-              .filter((item) => item.floor === stage)
-              .sort((a, b) => a.tier - b.tier)
-              .map((item) => (
-                <Practice
-                  key={item.id}
-                  item={item}
-                  solved={solved.has(item.id)}
-                  onSolve={() => mark([item.id])}
-                />
-              ))}
+            {(stage ? papersOn(stage) : examples).map((item) => (
+              <Practice
+                key={item.id}
+                item={item}
+                solved={solved.has(item.id)}
+                onSolve={() => mark([item.id])}
+              />
+            ))}
           </div>
         </>
       )}

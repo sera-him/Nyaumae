@@ -129,6 +129,7 @@ function endgameMove(state: GameState, roots: Root[], nodes: number): ChessAiRes
   const ending = probeEndgame(state);
   if (!ending || isCheck(state.board, opponent(state.currentPlayer), state.poison)) return null;
   const attacking = ending.attacker === state.currentPlayer;
+  if (ending.runner && attacking && ending.plies === null) return null;
   let best: ChessAiResult | null = null;
   let distance = attacking ? Infinity : -Infinity;
   for (const { move, next } of roots) {

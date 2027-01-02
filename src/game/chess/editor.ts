@@ -18,6 +18,7 @@ import { ALL_PIECE_TYPES, CHEESE_TYPES } from './types';
 import { cloneBoard, cloneState, getPiece, findRocket, pieceKey, inBounds, posEq, cellCode, coordName } from './board';
 import { finalizeMove, syncCatgirls, prunePoisonKeys } from './engine';
 import type { RecordErrorCode } from './record';
+import { isPoisonedRemoved } from './rules';
 
 export interface RecordError {
   code: RecordErrorCode;
@@ -119,6 +120,16 @@ export function applyEditOps(state: GameState, ops: EditOp[]): EditResult {
   const error = applyOpsCloned(next, ops);
   if (error) return { ok: false, error };
 
+  // Resolve a batch as a single edit. Removing an Ostrich can change the
+  // King's form. Catgirl losses are decided by finalizeMove after that sync.
+  for (const [key, count] of Object.entries(next.poison)) {
+    const [, , r, c] = key.split('_');
+    const pos = { row: Number(r), col: Number(c) };
+    const p = getPiece(next.board, pos);
+    if (p && p.type !== 'G' && pieceKey(p, pos) === key && isPoisonedRemoved(p, count)) {
+      next.board[pos.row][pos.col] = null;
+    }
+  }
   // 派生状态全部按棋盘实际内容重算
   syncCatgirls(next);
   prunePoisonKeys(next);

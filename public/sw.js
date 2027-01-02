@@ -4,6 +4,12 @@ const PRECACHE_NAME = `${CACHE_PREFIX}precache-${CACHE_VERSION}`;
 const STATIC_CACHE_NAME = `${CACHE_PREFIX}static-${CACHE_VERSION}`;
 const MEDIA_CACHE_NAME = `${CACHE_PREFIX}media-${CACHE_VERSION}`;
 const QICHAO_CACHE_NAME = CACHE_PREFIX + 'qichao-' + CACHE_VERSION;
+// This Vite-emitted answer-bank asset is a small, exact URL, not a model pack.
+// A dedicated two-revision cache does not evict this game's JS/CSS or district assets.
+const FEMME_BANK_CACHE_NAME = CACHE_PREFIX + 'femme-bank-' + CACHE_VERSION;
+const FEMME_BANK_PATTERN = /^\/assets\/femme-library-[A-Za-z0-9_-]{8,32}\.bin$/;
+const FEMME_BANK_MAX_BYTES = 64 * 1024;
+const FEMME_BANK_MAX_ENTRIES = 2;
 const DISTRICT_TARGET_CACHE_NAME = CACHE_PREFIX + 'district-targets-' + CACHE_VERSION;
 const DISTRICT_MODEL_CACHE_NAME = CACHE_PREFIX + 'district-models-' + CACHE_VERSION;
 // Filled with the full content hash by the production Rollup build.
@@ -13,7 +19,7 @@ const DISTRICT_RUNTIME_CACHE_NAME=CACHE_PREFIX+'district-runtime-'+DISTRICT_RUNT
 const DISTRICT_RUNTIME_INDEX='/district-runtime-'+DISTRICT_RUNTIME_REVISION.slice(0,20)+'.json';
 const RUNTIME_LIMIT={files:96,entry:1024*1024,total:8*1024*1024,index:64*1024};
 
-const CURRENT_CACHE_NAMES = [PRECACHE_NAME, STATIC_CACHE_NAME, MEDIA_CACHE_NAME, QICHAO_CACHE_NAME, DISTRICT_TARGET_CACHE_NAME,DISTRICT_MODEL_CACHE_NAME,...(DISTRICT_RUNTIME_ENABLED?[DISTRICT_RUNTIME_CACHE_NAME]:[])];
+const CURRENT_CACHE_NAMES = [PRECACHE_NAME, STATIC_CACHE_NAME, MEDIA_CACHE_NAME, QICHAO_CACHE_NAME, FEMME_BANK_CACHE_NAME, DISTRICT_TARGET_CACHE_NAME,DISTRICT_MODEL_CACHE_NAME,...(DISTRICT_RUNTIME_ENABLED?[DISTRICT_RUNTIME_CACHE_NAME]:[])];
 const OFFLINE_FALLBACK_URL = '/index.html';
 const MAX_STATIC_ENTRIES = 80;
 const MAX_MEDIA_ENTRIES = 60;
@@ -136,6 +142,65 @@ async function warmDistrictRuntime(){
     await cache.put(r.path,new Response(v.bytes,{headers:{'Content-Type':v.mime,'Content-Length':String(v.bytes.length),'Cache-Control':'public, immutable'}}));
   }
   await cache.put(DISTRICT_RUNTIME_INDEX,new Response(index.bytes,{headers:{'Content-Type':'application/json','Content-Length':String(index.bytes.length)}}));
+}
+
+// Keep the old offline capability after moving the library's bank out of the game JS.
+// Verify the exact build digest on both network and cached bytes; bound even
+// responses that omit Content-Length, reject HTML and other assets, and do
+// not make all .bin (especially multi-megabyte model data) statically cacheable.
+async function validFemmeBank(response, digest) {
+  if (!isSuccessfulStaticResponse(response) || response.redirected) return false;
+  const mime = (response.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase();
+  if (mime !== 'application/octet-stream') return false;
+  const declared = response.headers.get('Content-Length');
+  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) < 1 || Number(declared) > FEMME_BANK_MAX_BYTES)) return false;
+  const copy = response.clone();
+  if (!copy.body) return false;
+  const reader = copy.body.getReader();
+  const buffer = new Uint8Array(FEMME_BANK_MAX_BYTES);
+  let bytes = 0;
+  try {
+    for (;;) {
+      const part = await reader.read();
+      if (part.done) return bytes > 0 && await runtimeDigest(buffer.subarray(0, bytes)) === digest;
+      if (bytes + part.value.byteLength > FEMME_BANK_MAX_BYTES) {
+        // A cloned tee may await its other branch; abandoning must not hang a fetch.
+        reader.cancel().catch(() => {});
+        return false;
+      }
+      buffer.set(part.value, bytes);
+      bytes += part.value.byteLength;
+    }
+  } catch {
+    return false;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+async function cacheFirstFemmeBank(event, digest) {
+  let cache, repair = false;
+  try {
+    cache = await caches.open(FEMME_BANK_CACHE_NAME);
+    const cached = await cache.match(event.request);
+    if (cached) {
+      if (await validFemmeBank(cached, digest)) return cached;
+      repair = true;
+      await cache.delete(event.request);
+    }
+  } catch {
+    // Online play stays available if the browser denies its storage quota.
+    cache = null;
+  }
+  try {
+    const response = repair ? await fetch(event.request, { cache: 'reload' }) : await fetch(event.request);
+    if (!await validFemmeBank(response, digest)) return new Response('Library question bank missing or invalid', { status: 404 });
+    if (cache) event.waitUntil(cache.put(event.request, response.clone())
+      .then(() => trimCache(FEMME_BANK_CACHE_NAME, FEMME_BANK_MAX_ENTRIES)).catch(() => {}));
+    return response;
+  } catch {
+    return Response.error();
+  }
 }
 
 async function cacheFirstStaticAsset(event) {
@@ -321,6 +386,12 @@ self.addEventListener('fetch', (event) => {
   if(url.pathname===MARKET_PACK_PATH){event.respondWith(revision===MARKET_PACK_SHA.slice(0,20)?cacheFirstMarketPack(event):new Response('Unknown market pack revision',{status:409}));return;}
   if(DISTRICT_MODEL_PATTERN.test(url.pathname)&&revision){event.respondWith(cacheFirstDistrictModel(event,revision));return;}
   if (DISTRICT_TARGET_PATTERN.test(url.pathname)||(url.pathname==='/local-scene/donghai/names.json'&&revision)) {event.respondWith(cacheFirstDistrictTarget(event));return;}
+
+  const bankDigest = /^\?sha256=([0-9a-f]{64})$/.exec(url.search)?.[1];
+  if (request.mode !== 'navigate' && bankDigest && FEMME_BANK_PATTERN.test(url.pathname)) {
+    event.respondWith(cacheFirstFemmeBank(event, bankDigest));
+    return;
+  }
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstNavigation(event));

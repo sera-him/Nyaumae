@@ -684,7 +684,7 @@ export default function Playground() {
 
       {!selectedGame && !directoryQuery.trim() && <LandingPage entries={allGames} lastOpened={lastOpened} onCategory={goToCategory} onOpen={goToGame} />}
 
-      {(category || directoryQuery.trim()) && visibleGames.length > 0 && (
+      {!selectedGame && (category || directoryQuery.trim()) && visibleGames.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {visibleGames.map(game => (
             <GameCard key={game.id} game={game} onClick={() => goToGame(game)} />
@@ -692,7 +692,7 @@ export default function Playground() {
         </div>
       )}
 
-      {(category || directoryQuery.trim()) && visibleGames.length === 0 && <div className="playground-directory-empty" role="status">
+      {!selectedGame && (category || directoryQuery.trim()) && visibleGames.length === 0 && <div className="playground-directory-empty" role="status">
         <CircleHelp aria-hidden="true" />
         <strong>{en ? 'No matching playground entries' : '没有找到匹配的游戏或规则'}</strong>
         <p>{en ? 'Try a shorter keyword, or clear the search to restore this directory.' : '可以试试更短的关键词，或清除搜索恢复完整目录。'}</p>

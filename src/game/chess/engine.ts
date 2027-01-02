@@ -25,7 +25,7 @@ import {
   filterOstrichDanger,
   applyCheese, paladinCleanse, whaleCleanse,
   maineCoonFear,
-  isPoisonedRemoved, isInWhaleZone, placeGeneratedPiece,
+  inheritedPoisonAt, isPoisonedRemoved, isInWhaleZone, placeGeneratedPiece,
   getAntennaPushTargets, isAntennaJump,
 } from './rules';
 import type { PieceType } from './types';
@@ -380,6 +380,25 @@ export function finalizeMove(newState: GameState, oldState: GameState): GameStat
   // 猫娘依赖鸵鸟：任何路径（吃子/毒/英语/巨鲸/部署/升变/编辑）结算完都以此为准
   newState.hasOstrich = { ...newState.hasOstrich };
   const alive = syncCriticals(newState);
+  // A seventh dose on a catgirl ends the game, even alongside an astronaut.
+  // Resolve after K→G so latent poison, inherited poison and edits agree.
+  // Only copy an affected row. Search and editor snapshots can share rows.
+  for (const key of Object.keys(newState.poison)) {
+    if (newState.poison[key] < 7 || !key.includes('_G_')) continue;
+    const [, , r, c] = key.split('_');
+    const pos = { row:Number(r), col:Number(c) };
+    const cat = getPiece(newState.board, pos);
+    if (cat?.type !== 'G' || pieceKey(cat,pos) !== key || !isPoisonedRemoved(cat,newState.poison[key])) continue;
+    newState.board = newState.board.slice();
+    newState.board[pos.row] = newState.board[pos.row].slice();
+    newState.board[pos.row][pos.col] = null;
+    alive[cat.owner] = false;
+    // The entry belongs to this action. Search creates no history. Undo
+    // removes the explanation with the action and replay recreates it.
+    if (newState.history.length > oldState.history.length) {
+      newState.history[newState.history.length - 1].catgirlPoisonLoss = cat.owner;
+    }
+  }
   prunePoisonKeys(newState);
   // 吃王即赢（含巨鲸清除吃掉王）：谁先让对方无关键子（K/G），谁直接赢
   if (!alive.white && !alive.black) {
@@ -476,7 +495,13 @@ function finishAction(newState: GameState, state: GameState, skill = false): Gam
 
   const result = finalizeMove(newState, state);
   // 普通走子已经过 getLegalMoves，原地施法则必须按施法后的真实棋面应将。
-  if (skill && isCheck(result.board, currentPlayer, result.poison)) return state;
+  // K→G can expose a seventh latent dose. Removing that last critical
+  // piece is already a terminal loss, not an illegal self-check to roll back.
+  if (skill && isCheck(result.board, currentPlayer, result.poison)) {
+    const fatal = result.phase === opponent(currentPlayer) + '_wins' &&
+      findCriticalPieces(result.board,currentPlayer).length === 0;
+    if (!fatal) return state;
+  }
   return result;
 }
 
@@ -653,16 +678,7 @@ export function executeMove(state: GameState, move: Move, mode: 'play' | 'search
   // ---- 执行走子 ----
   const captured = getPiece(newState.board, to);
 
-  // 如果目标格有对方棋子，检查中毒状态（继承给老鼠）
-  // 面板：老鼠第 7 层「失去被吃后继承毒」，≥7 层被吃不再把毒传给吃子方。
-  let inheritedPoison = 0;
-  if (captured && (captured.type === 'M' || captured.type === 'RB')) {
-    const capturedKey = pieceKey(captured, to);
-    const capturedPoison = state.poison[capturedKey] || 0;
-    if (capturedPoison > 0 && capturedPoison < 7) {
-      inheritedPoison = capturedPoison;
-    }
-  }
+  const inheritedPoison = inheritedPoisonAt(captured, to, state.poison);
 
   newState.board[to.row][to.col] = piece;
   newState.board[from.row][from.col] = null;
@@ -783,10 +799,14 @@ export function executeMove(state: GameState, move: Move, mode: 'play' | 'search
   }
 
   // ---- 中毒后棋子移除检查 ----
+  let fatalCatDose = false;
   if (finalPiece) {
     const fKey = pieceKey(finalPiece, to);
     const pCount = newState.poison[fKey] || 0;
-    if (isPoisonedRemoved(finalPiece, pCount)) {
+    // A fatal Catgirl must still be present when finalizeMove awards the
+    // loss, even if her destination is also an enemy English zone.
+    fatalCatDose = finalPiece.type === 'G' && isPoisonedRemoved(finalPiece, pCount);
+    if (!fatalCatDose && isPoisonedRemoved(finalPiece, pCount)) {
       newState.board[to.row][to.col] = null;
       delete newState.poison[fKey];
     }
@@ -811,7 +831,7 @@ export function executeMove(state: GameState, move: Move, mode: 'play' | 'search
     }
   }
 
-  if (finalPiece && ENGLISH_VULNERABLE.includes(finalPiece.type) &&
+  if (finalPiece && !fatalCatDose && ENGLISH_VULNERABLE.includes(finalPiece.type) &&
       capturedByEnglish(newState.board, player, to, newState.poison)) {
     newState.board[to.row][to.col] = null;
   }

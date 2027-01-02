@@ -46,7 +46,15 @@ export function requestChessMove(
   const fallback = () => {
     worker?.terminate();
     worker = undefined;
-    if (!cancelled) timer = window.setTimeout(() => finish(chooseChessAiMove(input, level)), 0);
+    if (!cancelled) timer = window.setTimeout(async () => {
+      if (level >= 4) {
+        // 即使浏览器不支持后台线程，也优先使用已生成的残局表。
+        try {
+          await (await import('./endgameLoader')).prepareEndgame(input);
+        } catch { /* 加载失败时，沿用本地推算。 */ }
+      }
+      if (!cancelled) finish(chooseChessAiMove(input, level));
+    }, 0);
   };
   try {
     worker = acquire();

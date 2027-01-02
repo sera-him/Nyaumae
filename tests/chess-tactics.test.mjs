@@ -348,3 +348,88 @@ test('table ignores neither poisoned pieces nor items, turn limits or immediate 
   assert.equal(probeEndgame(draw).plies, null);
   assert.equal(notation(choose(draw).move), 'C4 C5');
 });
+
+test('the same K+E and K+P boards distinguish sidesteps, double steps and rook underpromotion', () => {
+  for (const level of [4, 5]) {
+    for (const [a, p, b, type, expected, promote] of [
+      ['B2', 'D3', 'D2', 'E', 'D3 C3'],
+      ['A1', 'A9', 'B9', 'P', 'A9 A7'],
+      ['A5', 'B2', 'A3', 'P', 'B2 B1', 'R'],
+    ]) {
+      const s = position({ [a]: 'K', [p]: type }, { [b]: 'K' });
+      const response = choose(s, level);
+      assert.equal(notation(response.move), expected);
+      assert.equal(response.move.promoteTo, promote);
+      assert.equal(response.score, CHESS_MATE_SCORE - probeEndgame(s).plies);
+      const next = executeMove(s, response.move);
+      assert.equal(probeEndgame(next).plies, probeEndgame(s).plies - 1);
+      if (promote) {
+        assert.equal(executeMove(s, { ...response.move, promoteTo: 'Q' }).phase, 'draw');
+        assert.equal(probeEndgame(next).plies, 12);
+      } else {
+        const other = position({ [a]: 'K', [p]: type === 'P' ? 'E' : 'P' }, { [b]: 'K' });
+        assert.equal(probeEndgame(other).plies, null);
+      }
+    }
+  }
+  const defense = position({ B10: 'K', E6: 'E' }, { H7: 'K' });
+  defense.currentPlayer = 'black';
+  defense.stateHashes = [computeStateHash(defense)];
+  assert.equal(notation(choose(defense).move), 'H7 G6');
+  assert.equal(probeEndgame(executeMove(defense, moveAt('H7', 'H6'))).attacker, 'white');
+  assert.ok(probeEndgame(executeMove(defense, moveAt('H7', 'H6'))).plies > 0);
+});
+
+test('runner endings honor color symmetry, items, poison, special states, blocked advances and time', () => {
+  const normal = position({ B2: 'K', D3: 'E' }, { D2: 'K' });
+  const flipped = position({ I11: 'K' }, { K11: 'K', I10: 'E' });
+  flipped.currentPlayer = 'black';
+  flipped.stateHashes = [computeStateHash(flipped)];
+  assert.equal(probeEndgame(normal).plies, probeEndgame(flipped).plies);
+  assert.equal(notation(choose(flipped).move), 'I10 J10');
+  const limited = { ...normal, maxRoundsEnabled:true, maxRounds:2 };
+  assert.equal(choose(limited).score, 0);
+  assert.equal(probeEndgame({ ...normal, decryptionActive:true }), null);
+  assert.equal(probeEndgame({ ...normal, blueCheeseControl:'white' }), null);
+  assert.equal(probeEndgame({ ...normal, poison:{ white_E_2_3:1 } }), null);
+  normal.board[11][7] = 'poison';
+  assert.equal(probeEndgame(normal), null);
+  assert.equal(probeEndgame(position({ A1:'K', C1:'E' }, { E3:'K' })), null);
+  const blocked = position({ A8:'K', A9:'P' }, { E3:'K' });
+  assert.notEqual(notation(choose(blocked).move), 'A9 A7');
+  for (const [side,type] of [['white','E'],['black','P']]) {
+    let s = side==='white' ? position({ B2:'K', D3:type }, { D2:'K' })
+      : position({ K4:'K' }, { L12:'K', L4:type });
+    s.currentPlayer=side;
+    s.stateHashes=[computeStateHash(s)];
+    const plies=probeEndgame(s).plies;
+    assert.ok(plies > 0);
+    for (let i=0;i<plies;i++) {
+      s=executeMove(s, chooseChessAiMove(s,4).move);
+      assert.equal(probeEndgame(s).plies,plies-i-1);
+    }
+    assert.equal(s.phase,side+'_wins');
+  }
+});
+
+test('stored endgame data is interchangeable with the generated tables', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { gunzipSync } = await import('node:zlib');
+  const { installEndgame, missingEndgames } = await import('../src/game/chess/endgame.ts');
+  const states = [
+    position({ B2:'K', D3:'E' }, { D2:'K' }),
+    position({ A1:'K', A9:'P' }, { B9:'K' }),
+    position({ A5:'K', B2:'P' }, { A3:'K' }),
+    position({ C6:'K', D6:'R' }, { A2:'K' }),
+    position({ B7:'K', A4:'M' }, { F2:'K' }),
+    position({ B7:'K', A4:'Q' }, { F2:'K' }),
+  ];
+  const before=states.map(probeEndgame);
+  assert.throws(()=>installEndgame('E',new Uint8Array(123)), /Invalid endgame/);
+  for (const [name,file] of [['majors','majors'],['P','pawn'],['E','elephant']]) {
+    const data=readFileSync(new URL('../src/game/chess/tables/'+file+'.bin',import.meta.url));
+    installEndgame(name,gunzipSync(data));
+  }
+  assert.deepEqual(states.map(probeEndgame),before);
+  for (const s of states) assert.deepEqual(missingEndgames(s),[]);
+});

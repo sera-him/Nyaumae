@@ -1,4 +1,4 @@
-import { computeStateHash, createInitialState, findRocket, parseCoord, posEq } from './board';
+import { computeStateHash, createInitialState, findRocket, parseCoord, posEq, pieceKey } from './board';
 import { executeMove, getLegalMoves } from './engine';
 import type { GameState, Move, PieceType } from './types';
 
@@ -7,6 +7,7 @@ type Layout = {
   white: Record<string, PieceType>;
   black: Record<string, PieceType>;
   items?: Record<string, 'CM' | 'poison'>;
+  initialDoses?: Record<string,number>;
 };
 
 export interface Scene extends Layout {
@@ -72,6 +73,26 @@ export const lessons: Scene[] = [
     guide: { hint: ['火箭由象升变而来，不能主动移动。让 E8 的白王登上火箭。', 'A rocket comes from an elephant promotion and cannot move on its own. Board it with the white king on E8.'], zone: ['F7'] },
     notes: [['白王合成太空人，能在 9 × 9 范围内跳到空格，不能吃子。其他棋子吃火箭会同归于尽。', 'The king becomes an astronaut. It jumps to empty squares in a 9 × 9 area and cannot capture. Other rocket captures destroy both pieces.']],
     white: { E8: 'K', F7: 'X' }, black: { K2: 'K' }, path: ['E8 F7'],
+  },
+  {
+    title: ['象的横移', 'An elephant sidesteps'],
+    cue: ['黑王堵在 D2。白象不能直进，怎样绕开黑王，走到第一行升变？', 'The black king blocks D2. How can the elephant go around it and reach the first rank?'],
+    white: { B2:'K', D3:'E' }, black: { D2:'K' },
+    path: ['D3 C3','D2 D1','C3 C2','D1 E1','C2 C1 Q'],
+    notes: [
+      ['象横移到 C3，这是这个局面中唯一能强制升成必胜车或后的第一手。换成兵就不能横着走。', 'The sidestep to C3 is the only first move that forces a winning rook or queen promotion. A pawn cannot do this.'],
+      ['黑王退到 D1，盯着 C1。白王守住了 C2 和 C3。', 'Black retreats to D1, covering C1. The white king protects C2 and C3.'],
+      ['白象前进一步，斜着将军。象和兵一样，都向斜前方吃子。', 'The elephant gives check. Both elephants and pawns capture diagonally forward.'],
+      ['黑王走到 E1，再也够不到 C1。白象的升变路线已经畅通。', 'The black king moves to E1, out of reach of C1. The way is clear.'],
+      ['白象升为后。此时白方有强制胜法，棋局还要继续到将死。', 'The elephant promotes to a queen. White can now force mate, though the game is still in progress.'],
+    ],
+  },
+  {
+    title: ['猫娘的第七层', 'The seventh dose'],
+    cue: ['白猫娘在 F6，已中毒 6 层。去 G6 看似安全，为什么会当场输掉？', 'The Catgirl on F6 already has six doses. Why would stepping on G6 lose immediately?'],
+    guide: { hint: ['前三层不影响猫能力。第 4 到 6 层只能按王走，G6 的毒药会再加一层。', 'The first three doses leave the cat powers intact. Doses four to six leave only king moves. G6 adds one more.'],zone:['G6'] },
+    notes: [['毒层达到 7，猫娘被移除，白方立即判负。关键子没有普通的交换价值。', 'At seven doses the Catgirl is removed and White loses immediately. Critical pieces have no ordinary exchange price.']],
+    white: {F6:'G',B11:'O'}, black: {L1:'K'}, items:{G6:'poison'}, initialDoses:{F6:6},path:['F6 G6'],
   },
 ];
 
@@ -139,6 +160,13 @@ export function setupScene(scene: Layout): GameState {
     const pos = parseCoord(square)!;
     state.board[pos.row][pos.col] = cell;
   }
+  for (const [square,level] of Object.entries(scene.initialDoses ?? {})) {
+    const pos = parseCoord(square);
+    if (!pos) throw new Error('Invalid dose location '+square);
+    const piece = state.board[pos.row][pos.col];
+    if (!piece || typeof piece==='string') throw new Error('No piece on '+square);
+    state.poison[pieceKey(piece,pos)]=level;
+  }
   state.stateHashes = [computeStateHash(state)];
   return state;
 }
@@ -151,13 +179,16 @@ export interface Frame {
 export function replayScene(scene: Scene) {
   const frames: Frame[] = [{ state: setupScene(scene) }];
   for (const notation of scene.path) {
-    const [from, to] = notation.split(' ').map(square => parseCoord(square)!);
+    const [a,b,promote] = notation.split(' ');
+    const from=parseCoord(a)!, to=parseCoord(b)!;
     const previous = frames[frames.length - 1].state;
     if (previous.phase !== 'playing' || !getLegalMoves(previous, from).some(m => posEq(m.to, to))) {
       throw new Error('Invalid demonstration move ' + notation);
     }
-    const move = { from, to };
-    frames.push({ state: executeMove(previous, move), move });
+    const move:Move = promote ? {from,to,promoteTo:promote as PieceType} : {from,to};
+    const next = executeMove(previous,move);
+    if (next === previous) throw new Error('Demonstration rejected '+notation);
+    frames.push({ state:next, move });
   }
   return frames;
 }

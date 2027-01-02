@@ -466,7 +466,7 @@ add('dict-catgirl-lexicon', '猫娘语词汇表（十类）', catgirlLexicon, '�
 // 原手写浓缩条目已删——与渲染数据重复计数，英文还停了在旧措辞。icon 是 JSX
 // 元素，登记前剥掉，否则 cleanText 会把 className 当正文收进去。
 add('hyper-communication', 'HyperCommunication 超沟通', [modes.map((m) => ({ name: m.name, desc: m.desc })), rules, largeHc, calendar], '设定', '#organizations');
-add('chess-poison', '中毒查询', '兵 象 骷髅兵 不可吃子 被移除 马 蹩腿 被移除 教 田 蹩腿 己方半场不可过中线 被移除 车 横竖最多2格 横竖最多1格 被移除 后 鸵鸟 8方向最多2格 4方向最多1格 巨鲸 被移除 老鼠 马步只能走一个日字 斜线最多2格 直线最多2格 猫 缅因猫 英语 天线 免疫 失去技能 王 女巫 圣骑士 太空人 星舰 火箭 反女巫 免疫 黄奶酪减少1次中毒 橙奶酪减少4次中毒 蓝奶酪下回合对手可操纵 紫奶酪增加2次中毒 黑奶酪增加8次中毒', '棋子', '#chess');
+add('chess-poison', '中毒查询', '中毒层数 行动与吃子限制 移除阈值 奶酪效果 猫娘判负规则 复合象棋棋子最新状态', '棋子', '#chess');
 // ttt3-rules 手写浓缩条目已删（2026-10-12）：skillTicTacToe.ts 的技能/职业/
 // SP 数据已在上面完整登记，事件文案由 game/ttt3/engine.ts 进语料通道。
 add('fractal-rules', '递归回响规则', '3×3同坐标广播 每步在所有已存在的子盘同一坐标落子 8 16 32 64步 行动方按Thue-Morse序列分配 蓝橙严格对半 单人同时执两方 开局AI地形 敌对双方且不计分 根盘9票占住5票即控制 三级判定 根盘票数 受控子盘总数', '游戏', '/playground/games/fractal-echo');
@@ -743,7 +743,7 @@ for (const [index, rule] of lightningRodSystemEn.entries()) addEn(`lightning_${i
 
 for (const hint of gameHintTextsEn) addEn(`game-hint_${hint.game}`, hint.name, hint.texts.join(' '), '游戏', hint.href);
 
-addEn('chess-poison', 'Poison lookup', 'Pawn Elephant Skeleton cannot capture removed Knight hobbled removed Bishop-teacher field hobbled own half cannot cross midline removed Rook max 2 squares orthogonally max 1 square orthogonally removed Queen Ostrich max 2 squares in 8 directions max 1 square in 4 directions Whale removed Mouse L-shape only one sun step max 2 squares diagonally max 2 squares straight Cat Maine Coon English Antenna immune loses skill King Witch Paladin Astronaut Starship Rocket Anti-Witch immune Yellow cheese removes 1 poison Orange cheese removes 4 poison Blue cheese opponent controls next turn Purple cheese adds 2 poison Black cheese adds 8 poison', '棋子', '#chess');
+addEn('chess-poison', 'Poison lookup', 'Poison levels movement and capture limits removal thresholds cheese effects Catgirl loss rules current Compound Chess piece states', '棋子', '#chess');
 // ttt3-rules 手写浓缩条目已删（2026-10-12）：与 zh 侧同理，skillTicTacToe.en
 // 已完整登记，事件文案由 game/ttt3/engine.ts 进语料通道。
 addEn('fractal-rules', 'Recursive Echo rules', '3x3 same-coordinate broadcast every action lands on the same coordinate in all existing sub-boards 8/16/32/64 actions sides assigned by the Thue-Morse schedule blue and orange exactly even one solo player drives both opening AI terrain hostile to both and not scored control the root board with 5 of its 9 votes three-level verdict root votes total controlled sub-boards', '游戏', '/playground/games/fractal-echo');

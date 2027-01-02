@@ -2,77 +2,8 @@
 // Ensures ALL chess piece names/letters use tier colors, and general text is semantically colored
 import React from 'react';
 
-// ===== CHESS PIECE TIER COLOR MAP =====
-// Maps every piece letter (upper/lower), Chinese name, and code to its tier color
-// Tiers are defined in chessPieceTiers (fragments.ts):
-//   钻石(yellow-300): S, U, G*, K   (*猫娘保留独特粉色)
-//   辉金(amber-300):  M
-//   金色(yellow-400): Q, H, O
-//   紫色(purple-400): R, C, J
-//   蓝色(blue-400):   N, Y, L, B, A, W, IW
-//   绿色(green-400):  T, E
-//   白色(gray-300):   P, Z, IZ, X
-export const pieceTierColorMap: Record<string, string> = {
-  // 钻石 tier (yellow-300)
-  'K': 'text-yellow-300', 'k': 'text-yellow-300',
-  'S': 'text-yellow-300', 's': 'text-yellow-300',
-  'U': 'text-yellow-300', 'u': 'text-yellow-300',
-  '王': 'text-yellow-300',
-  '星舰': 'text-yellow-300',
-  '太空人': 'text-yellow-300',
-  // 辉金 tier (amber-300)
-  'M': 'text-amber-300', 'm': 'text-amber-300',
-  'RB': 'text-amber-300', 'rb': 'text-amber-300', 'Rb': 'text-amber-300', 'rB': 'text-amber-300',
-  '老鼠': 'text-amber-300',
-  '兔子': 'text-amber-300',
-  // 金色 tier (yellow-400)
-  'Q': 'text-yellow-400', 'q': 'text-yellow-400',
-  'H': 'text-yellow-400', 'h': 'text-yellow-400',
-  'O': 'text-yellow-400', 'o': 'text-yellow-400',
-  '后': 'text-yellow-400',
-  '巨鲸': 'text-yellow-400',
-  '鸵鸟': 'text-yellow-400',
-  // 紫色 tier (purple-400)
-  'R': 'text-purple-400', 'r': 'text-purple-400',
-  'C': 'text-purple-400', 'c': 'text-purple-400',
-  'J': 'text-purple-400', 'j': 'text-purple-400',
-  '车': 'text-purple-400',
-  '炮': 'text-purple-400',
-  '大炮': 'text-purple-400',
-  '圣骑士': 'text-purple-400',
-  // 蓝色 tier (blue-400)
-  'N': 'text-blue-400', 'n': 'text-blue-400',
-  'Y': 'text-blue-400', 'y': 'text-blue-400',
-  'L': 'text-blue-400', 'l': 'text-blue-400',
-  'B': 'text-blue-400', 'b': 'text-blue-400',
-  'A': 'text-blue-400', 'a': 'text-blue-400',
-  'W': 'text-blue-400', 'w': 'text-blue-400',
-  'IW': 'text-blue-400', 'iw': 'text-blue-400', 'Iw': 'text-blue-400', 'iW': 'text-blue-400',
-  '马': 'text-blue-400',
-  '缅因猫': 'text-blue-400',
-  '英语': 'text-blue-400',
-  '教': 'text-blue-400',
-  '天线': 'text-blue-400',
-  '女巫': 'text-blue-400',
-  '反女巫': 'text-blue-400',
-  // 绿色 tier (green-400)
-  'T': 'text-green-400', 't': 'text-green-400',
-  'E': 'text-green-400', 'e': 'text-green-400',
-  '猫': 'text-green-400',
-  '象': 'text-green-400',
-  // 白色 tier (gray-300)
-  'P': 'text-gray-300', 'p': 'text-gray-300',
-  'Z': 'text-gray-300', 'z': 'text-gray-300',
-  'IZ': 'text-gray-300', 'Iz': 'text-gray-300', 'iZ': 'text-gray-300', 'iz': 'text-gray-300',
-  'X': 'text-gray-300', 'x': 'text-gray-300',
-  '兵': 'text-gray-300',
-  '骷髅兵': 'text-gray-300',
-  '反骷髅兵': 'text-gray-300',
-  '火箭': 'text-gray-300',
-  // 猫娘保留独特粉色（可爱优先）
-  'G': 'text-fuchsia-400', 'g': 'text-fuchsia-400',
-  '猫娘': 'text-fuchsia-400',
-};
+import { pieceClasses } from '@/game/chess/catalog';
+export const pieceTierColorMap: Record<string,string> = pieceClasses;
 
 // All searchable piece names, sorted longest-first for greedy matching
 const PIECE_NAMES = Object.keys(pieceTierColorMap).filter(k => /[\u4e00-\u9fff]/.test(k));

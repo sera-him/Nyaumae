@@ -27,7 +27,7 @@ export const chessPiecesEn: ChessPiece[] = [
   { letter: 'U', name: 'Astronaut', move: 'Any square within a 9×9 range', eat: 'Cannot capture', notes: 'Key piece; Astronaut + all non-key pieces can fuse into a Starship S' },
   { letter: 'S', name: 'Starship', move: 'Any square within a 9×9 range', eat: 'Cannot capture key pieces', notes: 'Each turn may add 1 non-key piece to an empty square in range; key piece' },
   { letter: 'O', name: 'Ostrich', move: 'Any number of squares orthogonally/diagonally', eat: 'Any number of squares orthogonally/diagonally', notes: 'Transformed from the Queen Q; cannot jump; cannot enter any enemy piece\'s attack range' },
-  { letter: 'G', name: 'Catgirl', move: '1 square in 8 directions', eat: '1 square in 8 directions', notes: 'Equivalent to King + Cat. Key piece — checkmate loses the game. Exists only while you have an Ostrich O: once the Ostrich is gone she reverts to the King' },
+  { letter: 'G', name: 'Catgirl', move: 'Jump to a free square in the surrounding 5×5 area', eat: 'Adjacent enemies or a Mouse in the 5×5 area', notes: 'King and Cat abilities through poison level 3. King moves only at 4–6. At 7, her side loses immediately. Key piece — checkmate loses the game. Exists only while you have an Ostrich O: once the Ostrich is gone she reverts to the King' },
 ];
 
 export const chessBoardLayout = [
@@ -52,7 +52,7 @@ export const chessSpecialRulesEn = [
   },
   {
     title: 'Catgirl rules',
-    content: 'The Queen Q may transform into an Ostrich O before moving.\nOstrich O: any number of squares orthogonally/diagonally, can capture but cannot jump; cannot enter any enemy piece\'s attack range (the Cat has no attack range, so it doesn\'t matter).\nWhen you have an Ostrich, your King automatically becomes a Catgirl G (King + Cat). The Catgirl depends on the Ostrich: the moment the Ostrich disappears — captured, removed by poison, taken by the English exclusion zone, or cleared by the Whale — the Catgirl immediately reverts to the King; the moment an Ostrich appears (Queen transform, Elephant promotion, Starship deployment) the King immediately becomes the Catgirl.',
+    content: 'The Queen Q may transform into an Ostrich O before moving.\nOstrich O: any number of squares orthogonally/diagonally, can capture but cannot jump; cannot enter any enemy piece\'s attack range (the Cat has no attack range, so it doesn\'t matter).\nWhen you have an Ostrich, your King automatically becomes a Catgirl G (King + Cat). The Catgirl depends on the Ostrich: the moment the Ostrich disappears — captured, removed by poison, taken by the English exclusion zone, or cleared by the Whale — the Catgirl immediately reverts to the King; the moment an Ostrich appears (Queen transform, Elephant promotion, Starship deployment) the King immediately becomes the Catgirl. She retains Cat abilities at poison levels 1–3, moves only as a King at 4–6 and loses the game at 7.',
   },
   {
     title: 'Poison rules',

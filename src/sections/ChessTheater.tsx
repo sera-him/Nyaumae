@@ -161,7 +161,7 @@ function Replay({ mode, sceneIndex, choose, onPlay }: Props & { sceneIndex: numb
   return <Player playback={playback} frames={frames} index={index} count={count} guide={guide} finish={scene.finish}
     onJump={jump} onReset={() => jump(0)} onToggle={toggle}>
     <div className="chess-copy">
-      <div className="chess-overline">{guide ? (en ? 'LESSON' : '规则动画') : (en ? 'REPLAY' : 'AI 对战示例')} · {String(sceneIndex + 1).padStart(2, '0')} / {String(scenes.length).padStart(2, '0')}</div>
+      <div className="chess-overline">{scenes===lessons ? (en ? 'LESSON' : '规则动画') : (en ? 'REPLAY' : 'AI 对战示例')} · {String(sceneIndex + 1).padStart(2, '0')} / {String(scenes.length).padStart(2, '0')}</div>
       <h3>{scene.title[lang]}</h3>
       {players && <Lineup {...players} en={en} />}
       <div className="chess-note" aria-live="polite" aria-atomic="true">
@@ -182,7 +182,7 @@ function Replay({ mode, sceneIndex, choose, onPlay }: Props & { sceneIndex: numb
     </div>
     <div className="chess-footer">
       {next < scenes.length && <button type="button" onClick={() => choose(next)}>
-        {guide ? (en ? 'Next lesson' : '下一课') : (en ? 'Next game' : '下一盘')} · {scenes[next].title[lang]} <ArrowRight size={16} />
+        {scenes===lessons ? (en ? 'Next lesson' : '下一课') : (en ? 'Next game' : '下一盘')} · {scenes[next].title[lang]} <ArrowRight size={16} />
       </button>}
       <button type="button" onClick={onPlay}><Swords size={16} />{en ? 'Back to play' : '返回对弈'}</button>
     </div>
@@ -277,17 +277,19 @@ export function ChessTheater({ mode, onPlay }: Props) {
   const scenes = mode === 'lessons' ? lessons : examples;
   const [selected, setSelected] = useState(0);
   return <section className="chess-theater" aria-label={mode === 'lessons' ? (en ? 'Animated lessons' : '规则动画') : (en ? 'AI games' : 'AI 对战示例')}>
-    <div className="chess-choices">
+    <div className="chess-choices" data-mode={mode}>
       {scenes.map(({ title }, i) => <button type="button" key={title[0]} onClick={() => setSelected(i)} aria-pressed={selected === i}>
         {mode === 'lessons' ? <span>{String(i + 1).padStart(2, '0')}</span> : <CirclePlay size={16} />}
         {title[en ? 1 : 0]}
       </button>)}
-      {mode === 'lessons' && <button type="button" className="chess-puzzle-tab" onClick={() => setSelected(-2)} aria-pressed={selected === -2}>
+      {mode === 'lessons' && <div className="chess-puzzle-tabs">
+      <button type="button" className="chess-puzzle-tab" onClick={() => setSelected(-2)} aria-pressed={selected === -2}>
         <Swords size={16} /> {en ? 'Mate challenges' : '将杀挑战'}
-      </button>}
-      {mode === 'lessons' && <button type="button" className="chess-puzzle-tab" onClick={() => setSelected(-3)} aria-pressed={selected === -3}>
+      </button>
+      <button type="button" className="chess-puzzle-tab" onClick={() => setSelected(-3)} aria-pressed={selected === -3}>
         <Shield size={16}/> {en ? 'Defense drills' : '实战防守'}
-      </button>}
+      </button>
+      </div>}
       {mode === 'examples' && <button type="button" onClick={() => setSelected(-1)} aria-pressed={selected === -1}>
         <Bot size={17} /> {en ? 'Live game' : '实时观战'}
       </button>}

@@ -113,6 +113,8 @@ export type EditOp = EditInc | EditDec | EditClr | EditStk | EditSwp | EditTurn;
 /** 历史记录条目 */
 export interface HistoryEntry {
   move: Move;
+  /** The game ended when this side's Catgirl reached the poison limit. */
+  catgirlPoisonLoss?: Player;
   boardBefore: Board;
   poisonBefore?: PoisonMap;  // 修复：保存中毒状态用于撤销
   fearsBefore?: FearMap;     // 修复：保存恐惧状态用于撤销

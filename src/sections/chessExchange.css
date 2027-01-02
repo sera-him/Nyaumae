@@ -60,3 +60,6 @@
   .chess-comparison select { padding-inline: 2px; font-size: 12px; }
 }
 
+
+.chess-exchange-token{position:relative;display:grid;place-items:center;min-height:40px;font-size:24px;color:#ed9ca0}
+.chess-exchange-token .chess-dose{position:absolute;top:0;right:-3px;font-size:10px}

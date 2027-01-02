@@ -5,7 +5,7 @@ import { L } from '@/lib/translations/manual';
 import { motion } from 'framer-motion';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { chessPieces, chessSpecialRules, chessStartingCounts, chessStartingTotal } from '@/data/chess';
-import { chessPieceTiers, chessDiamondWarning } from '@/data/fragments';
+import { chessDiamondWarning } from '@/data/fragments';
 import { Swords, ScrollText, Gem, Shield, AlertTriangle } from 'lucide-react';
 import { fullColorizeMultiline, pieceTierColorMap } from '@/lib/highlightUtils';
 import { semanticHighlight } from '@/lib/semanticHighlight';
@@ -17,17 +17,11 @@ import { ChessExchange } from './ChessExchange';
 import { ChessPieceIcon } from './ChessPieceIcon';
 import { ChessDisplay, readDisplay } from './chessDisplay';
 import { ChessGameBoard } from './ChessGameBoard';
-import { poisonData, cheeseData, tabs } from './chessRulesModel';
-import {
-  DIAMOND_TIER,
-  VALUE_LADDER,
-  stripStar,
-  tierBgClass,
-  tierColorClass,
-  tierIcon,
-  tierOrder,
-  tierText,
-} from '@/data/chessValue';
+import { poisonData, cheeseData, tabs, doseEffect } from './chessRulesModel';
+import { tierText,tierColorClass } from '@/data/chessValue';
+import { ChessTierSheet, PoisonBadge } from './ChessTierSheet';
+import { exchangeValue } from '@/game/chess/evaluation';
+import { materialTier } from '@/game/chess/tier';
 
 export default function ChessRules() {
   const { ref, isVisible } = useScrollReveal();
@@ -46,7 +40,7 @@ export default function ChessRules() {
           initial={{ opacity: 0, y: 40 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="mb-10"
+          className="chess-heading mb-10"
         >
           <div className="flex items-center gap-3 mb-3">
             <Swords className="w-7 h-7 text-nc-cyan" />
@@ -65,7 +59,7 @@ export default function ChessRules() {
           initial={{ opacity: 0 }}
           animate={isVisible ? { opacity: 1 } : {}}
           transition={{ delay: 0.3 }}
-          className="flex gap-2 mb-8 flex-wrap"
+          className="chess-tabs flex gap-2 mb-8 flex-wrap"
         >
           {tabs.map((tab) => (
             <button
@@ -158,78 +152,7 @@ export default function ChessRules() {
           </motion.div>
         )}
 
-        {/* Tiers - Visual Cards */}
-        {activeTab === 'tiers' && (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-4"
-          >
-            <p className="text-xs text-nc-text-muted">{L("* 表示该棋子进入敌方英语（L）十字1-2格禁区会被消灭")}</p>
-
-            {/* 价值阶梯：只表示高低，不表示分数 */}
-            <div className="rounded-xl border border-nc-violet/10 bg-nc-bg-secondary p-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span className="text-[11px] font-medium text-nc-text-secondary">{L("价值阶梯")}</span>
-                <span className="text-[10px] text-nc-text-muted">{L("颜色＋罗马＝高低；钻不计价值")}</span>
-              </div>
-              <div className="overflow-x-auto">
-                <div className="flex items-stretch gap-1 min-w-max">
-                  {[DIAMOND_TIER, ...VALUE_LADDER].map((tier) => {
-                    const piecesHere = chessPieceTiers.filter((piece) => stripStar(piece.tier) === tier.label);
-                    const count = piecesHere.reduce((sum, piece) => sum + piece.count, 0);
-                    const used = piecesHere.length > 0;
-                    return (
-                      <div
-                        key={tier.label}
-                        className={`w-[54px] rounded-lg border px-1 py-1.5 text-center ${
-                          used ? tierBgClass(tier.label) : 'bg-nc-bg border-nc-violet/10 opacity-50'
-                        }`}
-                      >
-                        <div className={`text-[11px] font-medium leading-tight ${tierColorClass(tier.label)}`}>
-                          {tierText(tier.label)}
-                        </div>
-                        <div className="text-[9px] text-nc-text-muted font-mono mt-0.5 h-3">
-                          {count > 0 ? `×${count}` : ''}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-              {[...chessPieceTiers].sort((a, b) => tierOrder(a.tier) - tierOrder(b.tier)).map((piece, i) => {
-                const colorClass = tierColorClass(piece.tier);
-                const bgClass = tierBgClass(piece.tier);
-                const icon = tierIcon(piece.tier);
-                return (
-                  <motion.div
-                    key={piece.letter}
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.02 }}
-                    className={`rounded-xl p-4 border ${bgClass} hover:scale-[1.02] transition-transform`}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className={`inline-block w-8 h-8 rounded-lg bg-nc-bg border border-nc-violet/20 flex items-center justify-center font-mono font-bold text-sm ${pieceTierColorMap[piece.letter] || 'text-nc-text'}`}>
-                        {piece.letter}
-                      </span>
-                      <ChessPieceIcon type={piece.letter as PieceType} size={36} side="white" />
-                      <span className={`text-lg ${colorClass}`}>{icon}</span>
-                    </div>
-                    <p className={`text-sm font-medium ${pieceTierColorMap[piece.name] || 'text-nc-text'}`}>{piece.name}</p>
-                    <div className="flex items-center justify-between mt-2">
-                      <span className={`text-xs font-medium ${colorClass}`}>{tierText(piece.tier)}</span>
-                      <span className="font-mono text-xs text-nc-text-muted">×{piece.count}</span>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
+        {activeTab === 'tiers' && <ChessTierSheet en={en}/>}
 
         {/* Board Layout - Interactive Game */}
         <ChessDisplay.Provider value={display}>
@@ -294,7 +217,7 @@ export default function ChessRules() {
           >
             {/* Cheese reference */}
             <p className="text-xs text-nc-text-muted">
-              {L("右侧徽章＝该层中毒后的价值等级（免疫层不变）；— 表示已被移除")}
+              {L("彩色角标表示中毒层数。右侧显示这一层的中盘价值等级，— 表示移除。猫娘达到 7 层立即判负。")}
             </p>
             <div className="bg-nc-bg-secondary border border-[#F59E0B]/15 rounded-xl p-4 sm:p-5">
               <h4 className="text-sm font-semibold text-[var(--aurora-brand-amber)] mb-3 flex items-center gap-2">
@@ -359,11 +282,11 @@ export default function ChessRules() {
                     ) : (
                       <div className="space-y-1">
                         {entry.levels.map((stage, idx) => {
-                          const removed = stage.effect === '被移除';
+                          const removed = stage.effect.includes('移除');
                           const immune = stage.effect === '免疫';
-                          const range = stage.to && stage.to !== stage.from
-                            ? `−${stage.from}～−${stage.to}`
-                            : `−${stage.from}`;
+                          const doses=Array.from({length:(stage.to??stage.from)-stage.from+1},(_,n)=>n+stage.from);
+                          const labels=entry.letter.split('/').map(type=>materialTier(type as PieceType,exchangeValue(type as PieceType,stage.from)).label);
+                          const bands=[...new Set(labels)];
                           return (
                             <div
                               key={idx}
@@ -375,19 +298,13 @@ export default function ChessRules() {
                                   : 'bg-[#EF4444]/6'
                               }`}
                             >
-                              <span className={`min-w-[46px] px-1 py-0.5 rounded-full text-center text-[9px] font-bold shrink-0 ${
-                                removed
-                                  ? 'bg-[#EF4444]/25 text-[var(--aurora-brand-red)]'
-                                  : immune
-                                  ? 'bg-nc-violet/20 text-nc-violet'
-                                  : 'bg-[#EF4444]/15 text-[var(--aurora-brand-red)]'
-                              }`}>
-                                {range}
+                              <span className="inline-flex gap-1 min-w-[55px] flex-wrap">
+                                {doses.map(n=><PoisonBadge key={n} level={n} en={en}/>)}
                               </span>
-                              <span className="leading-snug flex-1 min-w-0">{semanticHighlight(stage.effect)}</span>
+                              <span className="leading-snug flex-1 min-w-0">{semanticHighlight(doseEffect(entry.letter.split('/')[0] as PieceType,stage.from,en))}</span>
                               {stage.tier ? (
-                                <span className={`text-[10px] font-medium shrink-0 ${tierColorClass(stage.tier)}`}>
-                                  {tierText(stage.tier)}
+                                <span className="text-[11px] font-medium shrink-0">
+                                  {bands.map((band,j)=><span key={band} className={tierColorClass(band)}>{j>0?' / ':''}{tierText(band)}</span>)}
                                 </span>
                               ) : (
                                 <span className="text-[10px] text-nc-text-muted shrink-0">—</span>

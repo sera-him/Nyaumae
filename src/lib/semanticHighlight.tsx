@@ -1,4 +1,5 @@
-﻿import React from 'react';
+import { pieceClasses } from '@/game/chess/catalog';
+import React from 'react';
 import { frequencyHighlightMap } from '@/data/wordFrequency';
 import { getLocale } from '@/lib/i18n';
 import { translateSurfaceText } from '@/lib/translations/manual';
@@ -253,65 +254,9 @@ const TIME_KEYWORDS: string[] = [
 ];
 
 // ── 棋子 (保留原有映射，确保全部覆盖) ──
-const PIECE_KEYWORDS: Record<string, string> = {
-  // Diamond (yellow-300): K, S, U
-  '王': 'text-yellow-300 font-semibold',
-  'K': 'text-yellow-300 font-semibold',
-  '星舰': 'text-yellow-300 font-semibold',
-  'S': 'text-yellow-300 font-semibold',
-  '太空人': 'text-yellow-300 font-semibold',
-  'U': 'text-yellow-300 font-semibold',
-  // Amber (amber-300): M
-  '老鼠': 'text-amber-300 font-semibold',
-  'M': 'text-amber-300 font-semibold',
-  // Gold (yellow-400): Q, H, O
-  '后': 'text-yellow-400 font-semibold',
-  'Q': 'text-yellow-400 font-semibold',
-  '巨鲸': 'text-yellow-400 font-semibold',
-  'H': 'text-yellow-400 font-semibold',
-  '鸵鸟': 'text-yellow-400 font-semibold',
-  'O': 'text-yellow-400 font-semibold',
-  // Purple (purple-400): R, C, J
-  '车': 'text-purple-400 font-semibold',
-  'R': 'text-purple-400 font-semibold',
-  '炮': 'text-purple-400 font-semibold',
-  '大炮': 'text-purple-400 font-semibold',
-  'C': 'text-purple-400 font-semibold',
-  '圣骑士': 'text-purple-400 font-semibold',
-  'J': 'text-purple-400 font-semibold',
-  // Blue (blue-400): N, Y, L, B, A, W, IW
-  '马': 'text-blue-400 font-semibold',
-  'N': 'text-blue-400 font-semibold',
-  '缅因猫': 'text-blue-400 font-semibold',
-  'Y': 'text-blue-400 font-semibold',
-  '英语': 'text-blue-400 font-semibold',
-  'L': 'text-blue-400 font-semibold',
-  '教': 'text-blue-400 font-semibold',
-  'B': 'text-blue-400 font-semibold',
-  '天线': 'text-blue-400 font-semibold',
-  'A': 'text-blue-400 font-semibold',
-  '女巫': 'text-blue-400 font-semibold',
-  'W': 'text-blue-400 font-semibold',
-  '反女巫': 'text-blue-400 font-semibold',
-  'IW': 'text-blue-400 font-semibold',
-  // Green (green-400): T, E
-  '猫': 'text-green-400 font-semibold',
-  'T': 'text-green-400 font-semibold',
-  '象': 'text-green-400 font-semibold',
-  'E': 'text-green-400 font-semibold',
-  // White (gray-300): P, Z, IZ, X
-  '兵': 'text-gray-300 font-semibold',
-  'P': 'text-gray-300 font-semibold',
-  '骷髅兵': 'text-gray-300 font-semibold',
-  'Z': 'text-gray-300 font-semibold',
-  '反骷髅兵': 'text-gray-300 font-semibold',
-  'IZ': 'text-gray-300 font-semibold',
-  '火箭': 'text-gray-300 font-semibold',
-  'X': 'text-gray-300 font-semibold',
-  // Catgirl keeps unique pink
-  '猫娘': 'text-fuchsia-400 font-semibold',
-  'G': 'text-fuchsia-400 font-semibold',
-};
+const PIECE_KEYWORDS: Record<string,string> = Object.fromEntries(
+  Object.entries(pieceClasses).filter(([key])=>key===key.toUpperCase()).map(([key,color])=>[key,color+' font-semibold'])
+);
 
 // ── 数字 ──
 // NOTE: Only year-range numbers here. All other numbers are handled

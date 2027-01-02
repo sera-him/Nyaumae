@@ -1,5 +1,6 @@
+import { materialTier, palette, tierDots } from '@/game/chess/tier';
 import { memo } from 'react';
-import { CRITICAL_PIECES, type PieceType, type Player } from '@/game/chess/types';
+import { type PieceType, type Player } from '@/game/chess/types';
 
 // Original silhouettes on a 32 × 32 engraving grid. The second path cuts details into the die.
 // Keep features broad enough for the twelve files to fit on a phone.
@@ -55,26 +56,32 @@ const dies: Record<PieceType, Die> = {
 };
 
 export const ChessPieceIcon = memo(function ChessPieceIcon({
-  type, side, size = '100%', center = false,
-}: { type: PieceType; side: Player; size?: number | string; center?: boolean }) {
+  type, side, size = '100%', center = false, value,
+}: { type: PieceType; side: Player; size?: number | string; center?: boolean; value?: number }) {
   const [body, inlay] = dies[type];
   const light = side === 'white';
-  const royal = CRITICAL_PIECES.includes(type);
-  const outline = royal ? '#ffd376' : light ? '#b5fff2' : '#ffab90';
-  const ink = light ? '#102e3c' : '#ffe0c9';
-  const face = light ? '#bff5e9' : '#41283e';
+  const tier = materialTier(type,value);
+  const family = palette[tier.color];
+  const royal = tier.color === '钻';
+  const face = light ? family.face : '#14192c';
+  const outline = light ? family.rim : family.bright;
+  const ink = light ? family.ink : family.bright;
+  const pips = tierDots(tier);
   return <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true" focusable="false"
     x={center ? -19 : undefined} y={center ? -19 : undefined} className="chess-die"
-    data-type={type} data-side={side} pointerEvents="none">
-    <circle cx="20" cy="21" r="18.5" fill="#0b1221" opacity=".75" />
-    <circle cx="20" cy="19.5" r="17.8" fill={light ? '#69b6b8' : '#21192e'} stroke={outline} strokeWidth={royal ? 2.6 : 1.4} />
-    <circle cx="20" cy="18.6" r="16.3" fill={face} />
-    <path d="M5 16a15.4 15.4 0 0 1 30 0q-15-9-30 0" fill="#fff" opacity={light ? .65 : .1} />
-    <g transform="translate(5.6 4.6) scale(.9)" fillRule="evenodd">
-      <path d={body} fill={ink} />
-      {inlay && <path d={inlay} fill={face} />}
+    data-type={type} data-side={side} data-tier={tier.label} pointerEvents="none">
+    <circle cx="20" cy="21" r="18.5" fill="#060a16" opacity=".8"/>
+    <circle cx="20" cy="19.5" r="17.8" fill={face} stroke={outline} strokeWidth={royal?2.45:1.75}/>
+    <circle cx="20" cy="19.5" r="16.3" fill="none" stroke={light?'#fff':ink} strokeWidth=".8" opacity={light ? .78 : .27}/>
+    <path d="M5 16a15.4 15.4 0 0 1 30 0q-15-9-30 0" fill="#fff" opacity={light ? .37 : .065}/>
+    <g transform="translate(6.6 4.65) scale(.84)" fillRule="evenodd">
+      <path d={body} fill={ink}/>
+      {inlay && <path d={inlay} fill={face}/>}
     </g>
-    {royal && <path d="M16 36l4-3 4 3-4 3z" fill="#ffd376" stroke="#714825" strokeWidth=".8" />}
+    {royal && <path d="M14.7 35.5l5.3-4 5.3 4-5.3 4z" fill="#ffd376" stroke="#283549" strokeWidth="1.1"/>}
+    {tier.color==='辉金' && <path d="M13 33l7 2 7-2-7 5z" fill="#fff3ac" stroke="#854018" strokeWidth="1"/>}
+    {pips>0 && <g fill={light?family.ink:family.bright}>
+      {Array.from({length:pips},(_,i)=><circle key={i} cx={20+4.4*(i-(pips-1)/2)} cy="33.7" r="1.42"/>)}
+    </g>}
   </svg>;
 });
-

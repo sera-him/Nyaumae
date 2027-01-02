@@ -89,32 +89,7 @@ export const rainyDayEn = `On a rainy day, a little cat held an umbrella over me
 
 export const p2rDefinitionEn = `p₂r = -log₂r`;
 
-export const chessPieceTiersEn = [
-  { letter: 'S', name: 'Starship', tier: 'Diamond', count: 0 },
-  { letter: 'U', name: 'Astronaut', tier: 'Diamond', count: 0 },
-  { letter: 'G', name: 'Catgirl', tier: 'Diamond*', count: 0 },
-  { letter: 'K', name: 'King', tier: 'Diamond', count: 1 },
-  { letter: 'M', name: 'Mouse', tier: 'Glowing Gold*', count: 1 },
-  { letter: 'Q', name: 'Queen', tier: 'Gold III', count: 1 },
-  { letter: 'H', name: 'Whale', tier: 'Gold II*', count: 1 },
-  { letter: 'O', name: 'Ostrich', tier: 'Gold I*', count: 0 },
-  { letter: 'J', name: 'Paladin', tier: 'Purple III', count: 1 },
-  { letter: 'R', name: 'Rook', tier: 'Purple II*', count: 2 },
-  { letter: 'C', name: 'Cannon', tier: 'Purple I*', count: 2 },
-  { letter: 'A', name: 'Antenna', tier: 'Blue III', count: 2 },
-  { letter: 'W', name: 'Witch', tier: 'Blue III*', count: 2 },
-  { letter: 'IW', name: 'Anti-Witch', tier: 'Blue III*', count: 0 },
-  { letter: 'L', name: 'English', tier: 'Blue II', count: 2 },
-  { letter: 'B', name: 'Bishop', tier: 'Blue II', count: 2 },
-  { letter: 'N', name: 'Knight', tier: 'Blue I*', count: 2 },
-  { letter: 'Y', name: 'Maine Coon', tier: 'Blue I*', count: 1 },
-  { letter: 'T', name: 'Cat', tier: 'Green III*', count: 3 },
-  { letter: 'E', name: 'Elephant', tier: 'Green I*', count: 3 },
-  { letter: 'X', name: 'Rocket', tier: 'White III', count: 0 },
-  { letter: 'P', name: 'Pawn', tier: 'White II*', count: 6 },
-  { letter: 'Z', name: 'Skeleton', tier: 'White I*', count: 0 },
-  { letter: 'IZ', name: 'Anti-Skeleton', tier: 'White I*', count: 0 },
-];
+export { chessPieceTiersEn } from '../game/chess/catalog';
 
 export const chessDiamondWarningEn = `If you lose, your diamond will shatter.`;
 

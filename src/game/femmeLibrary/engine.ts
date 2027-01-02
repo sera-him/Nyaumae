@@ -1,5 +1,18 @@
 import { book, floors } from './questions.ts';
 import { passed } from './grader.ts';
+export const catalog = book;
+// Keep a representative of every answer format near the top of each floor.
+// The rest of the catalog remains playable, including all numerical variants.
+export function papersOn(floor: number) {
+  const first = new Map<string, number>();
+  const items = catalog.filter((q) => q.floor === floor);
+  for (const item of items) {
+    const key = item.tier + '/' + item.type;
+    if (!first.has(key)) first.set(key, item.id);
+  }
+  const featured = new Set(first.values());
+  return items.sort((a, b) => Number(featured.has(b.id)) - Number(featured.has(a.id)) || a.tier - b.tier);
+}
 export const captions = ['基础', '进阶', '挑战'] as const;
 export const cost = [
   [22, 3],
@@ -29,6 +42,7 @@ export interface Game {
   hot: boolean;
   coins: number;
   hand: number[];
+  exposed: number[];
   phase: Phase;
   pool: number[];
   sealed: number[];
@@ -69,18 +83,20 @@ function shuffle(a: number[]) {
   }
   return a;
 }
-// Pick distinct problem families before choosing variants. A paid exchange
-// always changes the visible risk mix, even on a floor with only four families.
-function deal(floor: number, avoid: number[] = []) {
+// Prefer unseen questions, then the least recently seen. The other player's
+// sealed paper doesn't count as exposed. A paid exchange changes the risk mix.
+function deal(floor: number, avoid: number[] = [], exposed: number[] = [], paid = false) {
+  const priority = (id: number) => (1 + exposed.lastIndexOf(id)) * 4 + Number(avoid.includes(id));
+  function best<T>(options: T[], score: (value: T) => number) {
+    const min = Math.min(...options.map(score));
+    return choose(options.filter((v) => score(v) === min));
+  }
   const byTitle = new Map<string, number[]>();
   for (const q of book.filter((q) => q.floor === floor)) {
     if (!byTitle.has(q.title)) byTitle.set(q.title, []);
     byTitle.get(q.title)!.push(q.id);
   }
-  const bank = [...byTitle.values()].map((ids) => {
-    const fresh = ids.filter((id) => !avoid.includes(id));
-    return choose(fresh.length ? fresh : ids);
-  });
+  const bank = [...byTitle.values()].map((ids) => best(ids, priority));
   const signature = (ids: number[]) =>
     ids
       .map((id) => book[id].tier)
@@ -92,17 +108,17 @@ function deal(floor: number, avoid: number[] = []) {
       for (let k = j + 1; k < bank.length; k++) {
         const deal = [bank[i], bank[j], bank[k]],
           shape = signature(deal);
-        if (!avoid.length ? shape === '012' : shape !== signature(avoid)) options.push(deal);
+        if (paid ? shape !== signature(avoid) : !avoid.length ? shape === '012' : shape[0] !== shape[2])
+          options.push(deal);
       }
-  const minRepeat = Math.min(...options.map((v) => v.filter((id) => avoid.includes(id)).length));
-  return choose(options.filter((v) => v.filter((id) => avoid.includes(id)).length === minRepeat)).sort(
+  return best(options, (ids) => ids.reduce((n, id) => n + priority(id), 0)).sort(
     (a, b) => book[a].tier - book[b].tier,
   );
 }
-function freshRound(floor: number, avoid: number[] = []) {
+function freshRound(floor: number, avoid: number[] = [], exposed: number[] = []) {
   return {
     phase: 'deal' as const,
-    pool: deal(floor, avoid),
+    pool: deal(floor, avoid, exposed),
     sealed: [],
     mine: [],
     hers: -1,
@@ -130,13 +146,14 @@ export function newGame(floor = 8): Game {
     hot: false,
     coins: 3,
     hand: [0, 1, choose([3, 5, 6, 7, 8])],
+    exposed: [],
     ...freshRound(floor),
   };
 }
 export function replace(g: Game) {
   if (g.phase !== 'deal' || g.coins < 1) return;
   g.coins--;
-  g.pool = deal(g.floor, g.pool);
+  g.pool = deal(g.floor, g.pool, g.exposed, true);
   g.message = '换卷完成，已花 1 枚代币。';
 }
 export function seal(g: Game) {
@@ -221,6 +238,7 @@ export function settle(g: Game, entries: string[]) {
     return { id, ok, delta, card };
   });
   const you = rows.reduce((n, row) => n + row.delta, 0);
+  for (const slot of new Set([...g.seen, ...g.mine])) g.exposed.push(g.sealed[slot]);
   const her = cost[book[g.sealed[g.hers]].tier][1] + g.rage + (rows.every((row) => row.ok) ? g.bonus : 0);
   g.you += you;
   g.her += her;
@@ -239,5 +257,5 @@ export function onward(g: Game) {
   if (!g.result || g.result.done) return;
   const old = g.pool;
   g.turn++;
-  Object.assign(g, freshRound(g.floor, old));
+  Object.assign(g, freshRound(g.floor, old, g.exposed));
 }

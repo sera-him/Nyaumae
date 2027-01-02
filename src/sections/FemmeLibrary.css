@@ -1,3 +1,27 @@
+/* Leave the reading and writing area unobstructed on narrow screens. */
+@media (max-width: 1180px) {
+  #root:has(.pg-lab-frame[data-game='femme-library']) {
+    --femme-frame-top: clamp(6rem, 11vw, 9rem);
+  }
+  .aurora-generic-inner:has(.pg-lab-frame[data-game='femme-library']) {
+    padding-top: var(--femme-frame-top);
+  }
+  .pg-lab-frame[data-game='femme-library'] .pg-experiment-bar {
+    min-height: 52px;
+    padding-right: 86px;
+  }
+  #root:has(.pg-lab-frame[data-game='femme-library']) > button[data-translate-active] {
+    position: absolute !important;
+    top: calc(var(--femme-frame-top) + 5px);
+    right: max(1.25rem, 4vw) !important;
+    bottom: auto !important;
+  }
+}
+@media (max-width: 430px) {
+  .pg-lab-frame[data-game='femme-library'] .pg-experiment-bar span:last-child {
+    display: none;
+  }
+}
 #femme-atelier {
   --p: light-dark(#fcf8ed, #222522);
   --ink: light-dark(#232e2c, #f3e9d5);
@@ -113,9 +137,14 @@
   margin: 7px 0 5px;
   letter-spacing: 0.02em;
 }
+/* The site theme forces its muted colour on small text, even on the paper surfaces. */
+#femme-atelier .sheet small,
+#femme-atelier .handitem small {
+  color: inherit !important;
+}
 #femme-atelier .headcopy small {
   font-size: 12px;
-  color: #e4d6b5;
+  color: #e4d6b5 !important;
   letter-spacing: 0.09em;
 }
 #femme-atelier .board {
@@ -267,6 +296,13 @@
 }
 #femme-atelier .paper {
   padding: 13px 0;
+}
+#femme-atelier .kind {
+  font-size: 12px;
+  color: var(--muted);
+}
+#femme-atelier .example-switch {
+  margin-left: auto;
 }
 #femme-atelier .paper + .paper {
   border-top: 1px solid var(--line);
@@ -424,15 +460,6 @@
 }
 #femme-atelier details div {
   padding: 6px 0 4px;
-}
-#femme-atelier .rulebox {
-  background: var(--well);
-  padding: 6px 12px 7px;
-  border-radius: 6px;
-  margin-top: 11px;
-}
-#femme-atelier .rulebox[open] {
-  margin-bottom: 6px;
 }
 #femme-atelier .code {
   font:
@@ -667,6 +694,19 @@
   background: #ffcd58;
   border-color: #ffedb8;
   box-shadow: 0 0 8px #eca22a;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #femme-atelier .lamps.burst i {
+    animation: fml-burst 850ms ease-out;
+  }
+  @keyframes fml-burst {
+    0%,
+    45% {
+      background: #ffdc7a;
+      border-color: #fff3cc;
+      box-shadow: 0 0 10px 2px #efb843;
+    }
+  }
 }
 #femme-atelier button:disabled {
   opacity: 0.53;
@@ -1033,8 +1073,11 @@
   color: var(--copper);
   font-size: 13px;
 }
-#femme-atelier .explain {
-  margin-bottom: 10px;
+#femme-atelier .archive-actions {
+  margin-top: 8px;
+}
+#femme-atelier .archive-actions .explain:has(.answer) {
+  flex-basis: 100%;
 }
 #femme-atelier .notes {
   display: block;
