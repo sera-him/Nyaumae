@@ -199,7 +199,7 @@ export class DonghaiWalk {
       const block=prepareBlock(root);
       light=atmosphere(scene,place,state.low,signal);
       controller=street.mount(root,targets,street.blocks);
-      if(targets.some(t=>t.behavior?.kind==='clip-toggle')){const {mountClipBehaviors}=await import('./clipBehaviors');controller=mountClipBehaviors(root,controller,targets,street.clipAliases);}
+      if(targets.some(t=>t.behavior?.kind==='clip-toggle')){const {mountClipBehaviors}=await import('./clipBehaviors');controller=mountClipBehaviors(root,controller,targets,street.clipAliases,street.walkDomain);}
       optimization=await loadDistrictOptimization(place,root,signal);signal.throwIfAborted();
       this.current={scene,root,controller,light,street,block,optimization,usingFallback};
       this.spawn();
@@ -237,7 +237,7 @@ export class DonghaiWalk {
   }
   private blocked(x:number,z:number) {
     const a=this.current;
-    return !a||hitsBlock(x,z,bodyRadius,a.street.blocks)||!!a.controller.blocked?.(x,z,bodyRadius);
+    return !a||hitsBlock(x,z,bodyRadius,a.street.blocks,a.street.walkDomain)||!!a.controller.blocked?.(x,z,bodyRadius);
   }
   private spawn(){
     if(!this.current)return;

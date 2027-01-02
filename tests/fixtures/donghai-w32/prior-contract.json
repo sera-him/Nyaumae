@@ -1,0 +1,39 @@
+{
+ "port": {
+  "oldSHA": "d0cd4ac3defbb2e0fa40bf1de5e001d704be669cb7f7bb8615146742ee364345",
+  "newSHA": "9f687232564b0bb770f3294c449b3bf52b9159615490eed858b206d5da320374",
+  "file": "port.glb",
+  "oldHeader": "tests/fixtures/donghai-w32/port.head.bin",
+  "oldHeaderSHA": "d9bb99249ef6b2d51165f77cf4c1001cb5a7fb335a83e6ed4fa5daa49ffba044",
+  "oldBINSHA": "144d6f0284ca71ae20dddc20afaf90a0f8d7ae6c15a646e166df61d78d0838f7",
+  "oldBINBytes": 24832188,
+  "mode": "scatter-original-views"
+ },
+ "bridge": {
+  "oldSHA": "f86840ff6a3c08dbf11f20aaa64f175eeb5324c2e2c355233dea72f036ebd2f2",
+  "newSHA": "c9a3f9d3018d03a36d4813943442df16dacda1b768cf71f4a3f7b9cf90f41dfc",
+  "file": "bridge-observation.glb",
+  "oldHeader": "tests/fixtures/donghai-w32/bridge.head.bin",
+  "oldHeaderSHA": "b55521c834d8f559c208a215dea42bb273126e306e74c90e59e7f05c22923bc9",
+  "oldBINSHA": "090f73a4c641b8141cb748e4fefe352032d5e1b57116267ebb04bf2ee95b06da",
+  "oldBINBytes": 918124,
+  "mode": "exact-prefix"
+ },
+ "community": {
+  "oldSHA": "7fa58eace6dc436d148008c8e56922cbbea0f8d6d66e5e836e76c779c84bfcd3",
+  "newSHA": "e7d68c9460b47868a14ff7135182e06fe5d6fa0d6bfbe7dccd4905850316948a",
+  "file": "community-wave5-v23.glb",
+  "oldHeader": "tests/fixtures/donghai-w32/community.head.bin",
+  "oldHeaderSHA": "0544a01b2cef390ccf5d2eef0aabef6be8653cc7a7024a3214e2c4d7207eb94a",
+  "oldBINSHA": "2f6f20f267815b039bf0a943ebd78134574f2306ae385820904a5e6b1011d34c",
+  "oldBINBytes": 4894120,
+  "mode": "exact-prefix"
+ },
+ "pack": {
+  "oldSHA": "0124683fc165da19e8a4d4e5f82e5bdf19358e100eb07d9b7c7bc433e00cba30",
+  "newSHA": "2de3e7cd232edc8a4dd8e64b01da3c9a9cd2a5b078df417a28811b394e4a4b2d",
+  "file": "market-regions.nmpack.bin",
+  "offset": 4809503,
+  "oldEncodedCSHA": "3a9bedcadb877f4166170dadb4ef89ed81ebfe6741b97a1e98f2db5d09e71878"
+ }
+}

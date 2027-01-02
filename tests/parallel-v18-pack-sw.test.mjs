@@ -1,5 +1,5 @@
 
-import fs from 'node:fs';import vm from 'node:vm';import{test}from 'node:test';import assert from 'node:assert/strict';import{createHash,webcrypto}from 'node:crypto';
+import {historicalFS as fs} from './donghai-wave10-history.mjs';import vm from 'node:vm';import{test}from 'node:test';import assert from 'node:assert/strict';import{createHash,webcrypto}from 'node:crypto';
 const pack=fs.readFileSync('public/local-scene/donghai/market-regions.nmpack.bin'),origin='https://local.test',path='/local-scene/donghai/market-regions.nmpack.bin',sha='de58351b56611b656772edb7624393824fe4a37df10b2e7db91a6a9a66d15f22',url=origin+path+'?rev='+sha.slice(0,20),mime='application/vnd.nyaumae.region-pack',hash=b=>createHash('sha256').update(new Uint8Array(b)).digest('hex');
 function make(){const dict=new Map(),handlers={},calls=[];let fetcher,failPut=false;
  const caches={async open(name){if(!dict.has(name))dict.set(name,new Map());const m=dict.get(name);const key=r=>typeof r==='string'?r:r.url;return {async keys(){return [...m.keys()].map(url=>new Request(url))},async match(r){return m.get(key(r))?.clone()},async put(r,b){if(failPut)throw Error('fixture write failure');m.set(key(r),b.clone())},async delete(r){return m.delete(key(r))}}},async keys(){return[...dict.keys()]},async delete(n){return dict.delete(n)}};

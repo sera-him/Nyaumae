@@ -13,6 +13,7 @@ const hash=x=>createHash('sha256').update(typeof x==='string'?x:JSON.stringify(x
 const source=name=>import(pathToFileURL(path.resolve('src',name+'.ts')))
 const esc=s=>JSON.stringify(s).replaceAll('<','\\u003c')
 import {guard} from './guard.mjs'
+import {compilePhysicalText,compilePhysicalOrganization} from './commissioned-text.mjs'
 const {parseTextStory}=await source('content/textStory')
 function parts(text){
  return parseTextStory(text).flatMap(p=>p.chapters.map(ch=>({...ch,part:p.title})))
@@ -30,10 +31,19 @@ export async function forge(out=path.resolve('public/qichao'),check=false){
  // Check-only remains read-only and refuses out-of-date derived prose.
  const corpus=spawnSync(process.execPath,['scripts/generate-frequency-corpus.mjs',...(check?['--check']:[])],{stdio:'inherit',cwd:process.cwd()})
  if(corpus.error||corpus.status!==0)throw Error('Qichao search-source corpus is stale or unavailable')
- const [{collectContentRecords},{stories},{storiesEn},{nationsZh,travelInfoZh},{fullSearchIndex},{volumes,table,activityAreas}]=await Promise.all([
+ const [{collectContentRecords},{stories},{storiesEn},{nationsZh,travelInfoZh},{fullSearchIndex},{volumes,table,activityAreas,rabbitTable}]=await Promise.all([
   source('content/registry'),source('data/stories'),source('data/stories.en'),source('data/pacificIslands.zh'),source('data/fullSearchIndex'),import(pathToFileURL(path.join(out,'placements.js')))
  ])
  const records=collectContentRecords('zh')
+ const physicalPlaces=volumes.filter(a=>a.sourceKey)
+ const physicalByKey=new Map(physicalPlaces.map(a=>[a.sourceKey,a]))
+ if(physicalByKey.size!==physicalPlaces.length)throw Error('Duplicate physical content placement')
+ const physicalEn=new Map(physicalPlaces.length?collectContentRecords('en').filter(r=>physicalByKey.has(r.id)).map(r=>[r.id,r]):[])
+ for(const key of physicalByKey.keys()){
+  const kind=key.split(':')[0]
+  if(!['miia-text','organization'].includes(kind)||!records.some(r=>r.id===key&&r.kind===kind)||physicalEn.get(key)?.kind!==kind)throw Error('Missing commissioned physical content '+key)
+ }
+ const organizationSources=physicalPlaces.some(a=>a.sourceKey.startsWith('organization:'))?await Promise.all([source('data/organizations'),source('data/organizations.en')]):null
  const audit=new Map(),queue=[],files=new Map(),shelves={},nations={}
  files.set('bridge.js',input('src/game/openWorld/qichaoBridgeRuntime.js'))
  function track(key,title,item,status='待建设',where=null,form=null){
@@ -64,14 +74,34 @@ export async function forge(out=path.resolve('public/qichao'),check=false){
  const chessKey='game:'+table.id
  const game=records.find(a=>a.id===chessKey)
  if(!game)throw Error('Missing chess rules source, refusing to substitute a different game')
+ const rabbitGame=records.find(a=>a.id===rabbitTable.sourceKey&&a.kind==='game')
+ if(!rabbitGame||rabbitTable.id!=='cunning-rabbit'||rabbitGame.title!==rabbitTable.title)throw Error('Missing commissioned rabbit puzzle source')
+ const rabbitSources=['src/game/threeHoles/puzzleGen.ts','src/game/threeHoles/puzzles.generated.json','src/game/threeHoles/boardRules.ts','src/game/threeHoles/nativeRound.ts']
  for(const en of storiesEn)if(!sourceIds.has(en.id))track('story-en:'+en.id,en.title,en)
  const residentNames={}
  for(const row of records){
   if(row.kind==='story')continue
   if(row.id===chessKey)track(row.id,row.title,row,'部分实现',table.room,'实体棋具 / 双人对局。棋钟、AI、棋谱及编辑器待建设')
+  else if(row.id===rabbitTable.sourceKey)track(row.id,row.title,[row,...rabbitSources.map(input)],'部分实现',rabbitTable.room,'实体入门逻辑板 / 原题库4×4，标兔洞、排除、判定、独立续玩；其他难度待建设')
   else if(row.kind==='character'&&Object.hasOwn(activityAreas,row.id)){
    residentNames[row.id]=row.title
    track(row.id,row.title,row,'部分实现',activityAreas[row.id],'角色原型 / 步行、停留、招呼。造型和完整日程待制作')
+  }
+  else if(physicalByKey.has(row.id)){
+   const place=physicalByKey.get(row.id)
+   if(Object.hasOwn(shelves,place.id))throw Error('Duplicate physical content edition '+place.id)
+   let built,form
+   if(row.kind==='organization'){
+    const id=row.id.split(':')[1], [orgZh,orgEn]=organizationSources
+    built=compilePhysicalOrganization(place,row,physicalEn.get(row.id),orgZh.organizations.find(a=>a.id===id),orgEn.organizationsEn.find(a=>a.id===id),id==='zhihua'?orgZh.zhihuaClasses:[],id==='zhihua'?orgEn.zhihuaClassesEn:[])
+    form=id==='zhihua'?'实体学校资料册 / 拾取、阅读、续读；描述、预算、教师成员和各班原数据双语':'实体公司资料册 / 拾取、阅读、续读；描述、预算、成员原数据双语'
+   }else{
+    built=compilePhysicalText(place,row,physicalEn.get(row.id))
+    form=place.binding==='slip'?'实体薄札 / 拾取、阅读、续读；原文双语':'实体手记 / 拾取、翻页、续读；原文双语'
+   }
+   files.set(built.filename,built.content)
+   shelves[place.id]=built.meta
+   track(row.id,row.title,[row,built.data],'可读 · 插图待设计',place.room,form)
   }
   else track(row.id,row.title,row)
  }
@@ -125,6 +155,14 @@ export async function forge(out=path.resolve('public/qichao'),check=false){
  for(const layer of Object.keys(layers)){
   if(/(^|\/)src\/(pages|components|sections)\/|\.tsx$|node_modules\/(react|react-dom)\//.test(layer))throw Error('Presentation imported into shared game logic: '+layer)
  }
+ const rabbitResult=await esbuild.build({stdin:{
+  resolveDir:process.cwd(),
+  contents:"export {createRabbitSession,NATIVE_DIFFICULTY,NATIVE_SAVE_KEY} from './src/game/threeHoles/nativeRound.ts'\nexport {hasAdjacentRabbit,checkWin,updatePuzzleCell} from './src/game/threeHoles/boardRules.ts'\nexport {createPuzzleState,restorePuzzleState,DIFFICULTIES} from './src/game/threeHoles/puzzleGen.ts'"
+ },metafile:true,minify:true,bundle:true,write:false,platform:'browser',format:'esm',target:'es2022'})
+ for(const layer of Object.keys(rabbitResult.metafile.inputs)){
+  if(/(^|\/)src\/(pages|components|sections)\/|\.tsx$|node_modules\/(react|react-dom)\//.test(layer))throw Error('Presentation imported into rabbit puzzle logic: '+layer)
+ }
+ files.set('rabbit-logic.js',rabbitResult.outputFiles[0].text)
  files.set('chess-logic.js',chess)
  files.set('chess-license.txt',input(path.join(path.dirname(require.resolve('zustand/package.json')),'LICENSE')))
  files.set('editions.js','// Generated from the main site. Do not edit.\nexport const editions='+esc(shelves)+'\nexport const gameTitle='+esc(game.title)+'\n')

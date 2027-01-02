@@ -45,4 +45,4 @@ export const restoredMarketFeatures:Focus[]=[
   focus(A(561),[4.811,.125,9.28],[4.9,10.9],[4.84,.54,9.86]),
   focus(A(13),[-3.05,.122,6.92],[-1.80,6.92],[-2.45,.65,6.9]),
 ];
-export default parseStreetTargets([...marketFeatures,...restoredMarketFeatures,...marketCornerFeatures,...marketShops2Targets,{"id":"wg2a-0172","at":[-6.23573,1.51645,7.55683],"stand":[-3.937,7.6],"eye":[-3.935,1.827,7.6],"reach":2.35}]);
+export default parseStreetTargets([...marketFeatures,...restoredMarketFeatures,...marketCornerFeatures,...marketShops2Targets,{"id":"wg2a-0172","at":[-6.23573,1.51645,7.55683],"stand":[-3.937,7.6],"eye":[-3.935,1.827,7.6],"reach":2.35},{"id":"wg2a-0625","at":[-4.783728,1.226671,5.161465],"stand":[-3.875,5.125],"eye":[-4.17488,1.540451,5.137033],"reach":1.1},{"id":"wg2a-2218","at":[1.997148,0.970038,-1.678389],"stand":[3.125,-1.75],"eye":[2.752809,1.455763,-1.726368],"reach":1.3},{"id":"wg2a-0678","at":[1.92286,1.31756,0],"stand":[3.125,0],"eye":[2.728294,1.570445,0],"reach":1.4}]);

@@ -1,0 +1,690 @@
+{
+ "priorCount": 910,
+ "candidateCount": 932,
+ "geometry": {
+  "regions": {
+   "port": {
+    "originalBinaryPrefix": "56743ea9d03d8c2b602c97428dd39dd4a57fe8a905a619ab8014b9500ae02941",
+    "oldHeaderSHA": "4080143c52f5ea211c38b4b468f3de04bf08b1eaddb5a841bb09216767970c19",
+    "newRawSHA": "d0cd4ac3defbb2e0fa40bf1de5e001d704be669cb7f7bb8615146742ee364345",
+    "oldRawSHA": "2e0442a83b0368fe0da492c31a1fe17c884fa5768c628e493df6e651374a0ed1",
+    "oldPhysicalBytes": 25096000,
+    "newPhysicalBytes": 25155512,
+    "addedBytes": 59512,
+    "addedTriangles": 3388,
+    "addedPrimitives": 8,
+    "retainedBehaviorClips": 0,
+    "oldBytesExactReconstructable": true
+   },
+   "campus": {
+    "originalBinaryPrefix": "06095a0ed972d59c51297263b271840ec504923a58a74d8f1fc4f1f80c4dadbc",
+    "oldHeaderSHA": "2ccd0135f2386ad6e438a44669d60caa64f45816736df7b5c832591a3c4b3684",
+    "newRawSHA": "ba9c78003395a143c90684c9f5532822834ca2431416e7c7e8f1545980ade614",
+    "oldRawSHA": "97f8d50af6f763a1693e7ec45ebcc95363af191e79ff0ec9b83b25ccb5829345",
+    "oldPhysicalBytes": 15399640,
+    "newPhysicalBytes": 15530696,
+    "addedBytes": 131056,
+    "addedTriangles": 3906,
+    "addedPrimitives": 5,
+    "retainedBehaviorClips": 23,
+    "oldBytesExactReconstructable": true
+   },
+   "shopsb": {
+    "originalBinaryPrefix": "6974637bbe121395534845b10483cac3230ef9e157d14d7b43198f9f81f5fdd9",
+    "oldHeaderSHA": "3bb04f0218e5f0b0c6217e6c4566810564159564715719b02a335545d3899c8c",
+    "newRawSHA": "e6d7521c9d6f349d42605a7831a28ebb01c43a481493f575e266e8524099bde0",
+    "oldRawSHA": "b48836b873f9a8f4241da9bf644fdc3e7ff2547ff6018db48fff3a4cbf7c56b0",
+    "oldPhysicalBytes": 7160852,
+    "newPhysicalBytes": 7212214,
+    "addedBytes": 51362,
+    "addedTriangles": 3367,
+    "addedPrimitives": 12,
+    "retainedBehaviorClips": 0,
+    "oldBytesExactReconstructable": true
+   },
+   "transit": {
+    "originalBinaryPrefix": "191c59e331363e134a0386833b3d07468b673c1563198feaf5056f30c134c7c2",
+    "oldHeaderSHA": "4dfccfb3390325a60c3dc595b3347c41a2a08238f9f4c929d1502f82b6f01111",
+    "newRawSHA": "a42c1fe270ef0eb66dc5af26cbe831cbc0f30689a7920d57b200f16a508d643a",
+    "oldRawSHA": "85c25f6f2eeb5b5114c1b3fe54fa21cea93becac17a555df7e3ad6a1939c41d3",
+    "oldPhysicalBytes": 16255096,
+    "newPhysicalBytes": 16386076,
+    "addedBytes": 130980,
+    "addedTriangles": 2962,
+    "addedPrimitives": 6,
+    "retainedBehaviorClips": 11,
+    "oldBytesExactReconstructable": true
+   },
+   "community": {
+    "originalBinaryPrefix": "c2745e4267332abf5166be25f2c1764d334398fda349ebb65bc2cd8dbc487ad8",
+    "oldHeaderSHA": "77509f953e0830ba8de2b40bd961d612629fe3ae0999937a7067c5e6cdd787df",
+    "newRawSHA": "7fa58eace6dc436d148008c8e56922cbbea0f8d6d66e5e836e76c779c84bfcd3",
+    "oldRawSHA": "75d4eb1ff85183d29f450fb02b22d2d8d4dea1b685cfa443f379e30844814c61",
+    "oldPhysicalBytes": 4584828,
+    "newPhysicalBytes": 4976416,
+    "addedBytes": 391588,
+    "addedTriangles": 6962,
+    "addedPrimitives": 6,
+    "retainedBehaviorClips": 0,
+    "oldBytesExactReconstructable": true
+   }
+  },
+  "addedBytes": 764498,
+  "activeBytesIfAccepted": 106644406,
+  "addedTriangles": 20585,
+  "addedPrimitives": 37,
+  "originalNames": 22,
+  "physicalResponses": 11,
+  "logical": 13
+ },
+ "targets": {
+  "port": {
+   "oldTarget": "targets/port-82e70ef33b4c31cb1fa7.json",
+   "oldTargetSHA": "82e70ef33b4c31cb1fa7e81bf1025b6c1477ece349232317e3b63111fc70e4d4",
+   "oldCount": 183,
+   "nextCount": 188,
+   "newTargets": [
+    {
+     "id": "wg2a-0588",
+     "at": [
+      -11.555194,
+      0.349,
+      8.5
+     ],
+     "stand": [
+      -10.71,
+      8.5
+     ],
+     "eye": [
+      -11.01427,
+      1.13684,
+      8.5
+     ]
+    },
+    {
+     "id": "wg2a-0783",
+     "at": [
+      -12.100405,
+      0.5305,
+      -4.344
+     ],
+     "stand": [
+      -11.25,
+      -4.344
+     ],
+     "eye": [
+      -11.556146,
+      1.20218,
+      -4.344
+     ]
+    },
+    {
+     "id": "wg2a-0636",
+     "at": [
+      0.72,
+      0.114278,
+      -2.587
+     ],
+     "stand": [
+      1.571,
+      -2.587
+     ],
+     "eye": [
+      1.26464,
+      1.05234,
+      -2.587
+     ]
+    },
+    {
+     "id": "wg2a-2385",
+     "at": [
+      -8.550683,
+      0.301064,
+      7.402183
+     ],
+     "stand": [
+      -9.37104,
+      7.622
+     ],
+     "eye": [
+      -9.07571,
+      1.119583,
+      7.542863
+     ]
+    },
+    {
+     "id": "wg2a-2585",
+     "at": [
+      -9.32251,
+      0.712289,
+      4.160562
+     ],
+     "stand": [
+      -9.537,
+      4.96104
+     ],
+     "eye": [
+      -9.459781,
+      1.267624,
+      4.672866
+     ]
+    }
+   ],
+   "newBlocks": [
+    [
+     -11.56,
+     8.69,
+     0.71,
+     1.07
+    ],
+    [
+     -12.1,
+     -4.35,
+     1.09,
+     0.74
+    ],
+    [
+     0.5,
+     -2.58,
+     0.52,
+     0.56
+    ],
+    [
+     -8.61,
+     7.35,
+     0.51,
+     0.58
+    ],
+    [
+     -9.341,
+     4.09,
+     0.3,
+     0.34
+    ]
+   ]
+  },
+  "campus": {
+   "oldTarget": "targets/campus-37e9a3402e0d0c32280a.json",
+   "oldTargetSHA": "37e9a3402e0d0c32280a329957a779aa4ded2a9171d3e36a907f8c9a90db8855",
+   "oldCount": 104,
+   "nextCount": 108,
+   "newTargets": [
+    {
+     "id": "wg2b-1008",
+     "at": [
+      -4.92912,
+      1.38924,
+      0.147
+     ],
+     "stand": [
+      -5.15,
+      0.9
+     ],
+     "eye": [
+      -5.15,
+      1.58,
+      0.9
+     ],
+     "reach": 0.9
+    },
+    {
+     "id": "wg2b-1256",
+     "at": [
+      -9.91615,
+      1.47053,
+      -0.106
+     ],
+     "stand": [
+      -9.12,
+      -0.52
+     ],
+     "eye": [
+      -9.12,
+      1.58,
+      -0.52
+     ],
+     "reach": 1.047
+    },
+    {
+     "id": "wg2b-1307",
+     "at": [
+      6.072118,
+      0.908,
+      -9.725412
+     ],
+     "stand": [
+      6.25,
+      -10.18
+     ],
+     "eye": [
+      6.25,
+      1.58,
+      -10.18
+     ],
+     "reach": 0.9
+    },
+    {
+     "id": "wg2b-1408",
+     "at": [
+      -7.923027,
+      0.919777,
+      -8.2085
+     ],
+     "stand": [
+      -7.91,
+      -9.02
+     ],
+     "eye": [
+      -7.91,
+      1.58,
+      -9.02
+     ],
+     "reach": 0.96
+    }
+   ],
+   "newBlocks": []
+  },
+  "shopsb": {
+   "oldTarget": "targets/shopsb-b863e6bb92f496e02e8a.json",
+   "oldTargetSHA": "b863e6bb92f496e02e8aa1fc0cac761618628520290f2830cf15cc91e2333e12",
+   "oldCount": 36,
+   "nextCount": 40,
+   "newTargets": [
+    {
+     "id": "wg2a-0369",
+     "at": [
+      -5.65,
+      0.971753,
+      -8.448351
+     ],
+     "stand": [
+      -4.64,
+      -8.49
+     ],
+     "eye": [
+      -5.0844,
+      1.371171,
+      -8.471674
+     ],
+     "reach": 1.2
+    },
+    {
+     "id": "wg2a-0819",
+     "at": [
+      4.64831,
+      0.906,
+      -7.504218
+     ],
+     "stand": [
+      3.63,
+      -7.96
+     ],
+     "eye": [
+      4.078056,
+      1.34224,
+      -7.759456
+     ],
+     "reach": 1.3
+    },
+    {
+     "id": "wg2a-0620",
+     "at": [
+      5.584069,
+      0.302206,
+      -8.414615
+     ],
+     "stand": [
+      4.83,
+      -8.555
+     ],
+     "eye": [
+      5.12,
+      0.42,
+      -8.415
+     ],
+     "reach": 1.05
+    },
+    {
+     "id": "wg2a-0521",
+     "at": [
+      -5.761563,
+      0.3235,
+      -9.650935
+     ],
+     "stand": [
+      -4.8,
+      -9.65
+     ],
+     "eye": [
+      -5.223088,
+      1.08594,
+      -9.650411
+     ],
+     "reach": 1.2
+    }
+   ],
+   "newBlocks": []
+  },
+  "transit": {
+   "oldTarget": "targets/transit-7b278a0f82fc067cfdd9.json",
+   "oldTargetSHA": "7b278a0f82fc067cfdd945e8f11b6ee4f651374144ad0107822463bc4d330531",
+   "oldCount": 224,
+   "nextCount": 227,
+   "newTargets": [
+    {
+     "id": "wg2b-1066",
+     "at": [
+      -4.200304,
+      1.022311,
+      -3.037275
+     ],
+     "stand": [
+      -4.13,
+      -3.9
+     ],
+     "eye": [
+      -4.17,
+      1.26,
+      -3.57
+     ],
+     "reach": 1.05
+    },
+    {
+     "id": "wg2b-1641",
+     "at": [
+      -2.31,
+      0.7355,
+      -2.552
+     ],
+     "stand": [
+      -2.31,
+      -1.34
+     ],
+     "eye": [
+      -2.22,
+      0.86,
+      -2.06
+     ],
+     "reach": 1.39
+    },
+    {
+     "id": "wg2b-0695",
+     "at": [
+      -4.92,
+      0.929947,
+      11.265946
+     ],
+     "stand": [
+      -4.92,
+      11.98
+     ],
+     "eye": [
+      -4.88,
+      1.19,
+      11.84
+     ],
+     "reach": 0.89
+    }
+   ],
+   "newBlocks": []
+  },
+  "community": {
+   "oldTarget": "targets/community-479ba2ef4a85cb1efe9b.json",
+   "oldTargetSHA": "479ba2ef4a85cb1efe9bc35073722a43b11ec922894b310ef31d14b787b7ef79",
+   "oldCount": 34,
+   "nextCount": 40,
+   "newTargets": [
+    {
+     "id": "wg2a-0593",
+     "at": [
+      1.3287863,
+      1.4313333,
+      -4.0366669
+     ],
+     "stand": [
+      0.35,
+      -4.03
+     ],
+     "eye": [
+      0.75,
+      1.51,
+      -4.03
+     ]
+    },
+    {
+     "id": "wg2b-0120",
+     "at": [
+      -1.424,
+      1.6043933,
+      -3.698083
+     ],
+     "stand": [
+      -0.33,
+      -3.66
+     ],
+     "eye": [
+      -0.79,
+      1.56,
+      -3.66
+     ]
+    },
+    {
+     "id": "wg2b-0625",
+     "at": [
+      1.426,
+      1.5389886,
+      -6.0423719
+     ],
+     "stand": [
+      0.3,
+      -6.05
+     ],
+     "eye": [
+      0.72,
+      1.54,
+      -6.05
+     ]
+    },
+    {
+     "id": "wg2a-1342",
+     "at": [
+      0.0463251,
+      0.0405,
+      -3.1610132
+     ],
+     "stand": [
+      0.1,
+      -2.43
+     ],
+     "eye": [
+      0.1,
+      0.83,
+      -2.55
+     ]
+    },
+    {
+     "id": "wg2b-1097",
+     "at": [
+      -5.66,
+      0.393,
+      -2.48
+     ],
+     "stand": [
+      -5.66,
+      -1.66
+     ],
+     "eye": [
+      -5.66,
+      0.99,
+      -1.89
+     ],
+     "seat": [
+      -5.66,
+      0.393,
+      -2.48
+     ]
+    },
+    {
+     "id": "wg2b-0246",
+     "at": [
+      -9.1608022,
+      0.7890667,
+      -2.5637942
+     ],
+     "stand": [
+      -9.17,
+      -3.47
+     ],
+     "eye": [
+      -9.17,
+      1.3,
+      -3.3
+     ]
+    }
+   ],
+   "newBlocks": [
+    [
+     -4.95,
+     -2.48,
+     1.86,
+     0.375
+    ],
+    [
+     -9.17,
+     -2.2800000000000002,
+     1.82,
+     1.5
+    ]
+   ]
+  }
+ },
+ "compiled": {
+  "port": {
+   "oldCount": 183,
+   "newCount": 188,
+   "bytes": 20883,
+   "sha256": "c6a3c1adb513dadfd77c172c4a63ab7fb27f280a410b10cedb3a064390e6b16b",
+   "newTargetIds": [
+    "wg2a-0588",
+    "wg2a-0783",
+    "wg2a-0636",
+    "wg2a-2385",
+    "wg2a-2585"
+   ],
+   "preservesAllOldTargets": true
+  },
+  "campus": {
+   "oldCount": 104,
+   "newCount": 108,
+   "bytes": 26166,
+   "sha256": "0c9ef3c96823c65c57c4d5cc4e604a1f602f9bc13614fb99ebbdcc3371f902bf",
+   "newTargetIds": [
+    "wg2b-1008",
+    "wg2b-1256",
+    "wg2b-1307",
+    "wg2b-1408"
+   ],
+   "preservesAllOldTargets": true
+  },
+  "shopsb": {
+   "oldCount": 36,
+   "newCount": 40,
+   "bytes": 5334,
+   "sha256": "84a977b75973f2effa3195a89d98bf16c41e729c71762d7a552f15f388b13219",
+   "newTargetIds": [
+    "wg2a-0369",
+    "wg2a-0819",
+    "wg2a-0620",
+    "wg2a-0521"
+   ],
+   "preservesAllOldTargets": true
+  },
+  "transit": {
+   "oldCount": 224,
+   "newCount": 227,
+   "bytes": 28923,
+   "sha256": "77395cbc3609992dc31137eabccf7ee25b1d09f5e2ab4d8ce947210b1e7dcb8c",
+   "newTargetIds": [
+    "wg2b-1066",
+    "wg2b-1641",
+    "wg2b-0695"
+   ],
+   "preservesAllOldTargets": true
+  },
+  "community": {
+   "oldCount": 34,
+   "newCount": 40,
+   "bytes": 4621,
+   "sha256": "eb4eb6fb6a0d7369198a59ac9c23d92ee8a0338850fabe099c440ce44377a412",
+   "newTargetIds": [
+    "wg2a-0593",
+    "wg2b-0120",
+    "wg2b-0625",
+    "wg2a-1342",
+    "wg2b-1097",
+    "wg2b-0246"
+   ],
+   "preservesAllOldTargets": true
+  }
+ },
+ "intake": [
+  {
+   "place": "port",
+   "ids": [
+    "wg2a-0588",
+    "wg2a-0783",
+    "wg2a-0636",
+    "wg2a-2385",
+    "wg2a-2585"
+   ],
+   "verifiedInputSHA": "2e0442a83b0368fe0da492c31a1fe17c884fa5768c628e493df6e651374a0ed1",
+   "expectedOutputSHA": "d0cd4ac3defbb2e0fa40bf1de5e001d704be669cb7f7bb8615146742ee364345"
+  },
+  {
+   "place": "campus",
+   "ids": [
+    "wg2b-1008",
+    "wg2b-1256",
+    "wg2b-1307",
+    "wg2b-1408"
+   ],
+   "verifiedInputSHA": "97f8d50af6f763a1693e7ec45ebcc95363af191e79ff0ec9b83b25ccb5829345",
+   "expectedOutputSHA": "ba9c78003395a143c90684c9f5532822834ca2431416e7c7e8f1545980ade614"
+  },
+  {
+   "place": "shopsb",
+   "ids": [
+    "wg2a-0369",
+    "wg2a-0819",
+    "wg2a-0620",
+    "wg2a-0521"
+   ],
+   "verifiedInputSHA": "3389bc8958e55e6d06e5f05c71a61f07325c53453834e7844f488bbcbaa755fd",
+   "expectedOutputSHA": "0124683fc165da19e8a4d4e5f82e5bdf19358e100eb07d9b7c7bc433e00cba30"
+  },
+  {
+   "place": "transit",
+   "ids": [
+    "wg2b-1066",
+    "wg2b-1641",
+    "wg2b-0695"
+   ],
+   "verifiedInputSHA": "85c25f6f2eeb5b5114c1b3fe54fa21cea93becac17a555df7e3ad6a1939c41d3",
+   "expectedOutputSHA": "a42c1fe270ef0eb66dc5af26cbe831cbc0f30689a7920d57b200f16a508d643a"
+  },
+  {
+   "place": "community",
+   "ids": [
+    "wg2a-0593",
+    "wg2b-0120",
+    "wg2b-0625",
+    "wg2a-1342",
+    "wg2b-1097",
+    "wg2b-0246"
+   ],
+   "verifiedInputSHA": "75d4eb1ff85183d29f450fb02b22d2d8d4dea1b685cfa443f379e30844814c61",
+   "expectedOutputSHA": "7fa58eace6dc436d148008c8e56922cbbea0f8d6d66e5e836e76c779c84bfcd3"
+  }
+ ],
+ "priorHistoryContractSHA": "fd408de3cc475995e6548049efbafcde437c2f5b32ecc837b59d48576d5a2eb5"
+}

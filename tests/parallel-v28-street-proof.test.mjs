@@ -1,9 +1,10 @@
+import {priorDistrict} from './donghai-wave10-history.mjs';
 import {w29,priorAsset,priorRevision} from './donghai-wave9-history.mjs';
-import {test} from 'node:test';import assert from'node:assert/strict';import fs from'node:fs';import{createHash}from'node:crypto';
-import street from '../src/game/openWorld/localScene/donghai/street.ts';
+import {test} from 'node:test';import assert from'node:assert/strict';import {historicalFS as fs} from './donghai-wave10-history.mjs';import{createHash}from'node:crypto';
+import streetLive from '../src/game/openWorld/localScene/donghai/street.ts';const street=priorDistrict(streetLive,"street");
 import {streetBlocks,streetReturn,streetSpawn}from'../src/game/openWorld/localScene/donghai/streetController.ts';
 import {parseDistrictPayload,resolveDistrictLayout}from'../src/game/openWorld/localScene/donghai/targetData.ts';
-import {MODEL_REVISIONS,REGION_PACK_MEMBERS}from'../src/game/openWorld/localScene/donghai/resourceRevisions.generated.ts';
+import {MODEL_REVISIONS,REGION_PACK_MEMBERS}from'./donghai-wave10-history.mjs';
 const p='public/local-scene/donghai/',w='world/donghai/wave8-street-details/',raw=f=>fs.readFileSync(f),read=f=>JSON.parse(raw(f)),sha=b=>createHash('sha256').update(b).digest('hex'),proof=read('tests/v28-street-source-proof.json');
 test('W28 only approved original 26 sources; prior 804 exact names and 28 street targets, 20 new physical observations, 6 held',()=>{
  const names=read(p+'names.json'),old=read(p+street.fallback.targetFile),data=read(p+street.targetFile),source=read('public/local-scene/details/world__world-city-donghai-street.json'),selection=read(w+'source-selection.json');

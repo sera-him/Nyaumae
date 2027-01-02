@@ -25,6 +25,7 @@ export function bindCampusEmbeddedExtras(root:THREE.Group){
 const campus:Street={
   file:'campus-combined-v20.glb',
   spawn:[-.018,10.18,0],
+  walkDomain:{minX:-14.6,maxX:14.6,minZ:-13.6,maxZ:21.75},
   extras:[],
   controls:[...campusReadingControls,canteenControl],
   clipAliases:{"wg2b-1759":"wg2b-1058"},
@@ -64,7 +65,12 @@ const campus:Street={
       return hitsBlock(x,z,.28,[swing(cx,cz,w,angle)]);
     }
     return {
-      blocked(px,pz,r){return canteen.blocked(px,pz,r)||reading.blocked(px,pz,r)||hitsBlock(px,pz,r,[swing(-2.525,.024,.95,door.rotation.y),swing(7.117,-.624,.67,cabinet.rotation.y)]);},
+      blocked(px,pz,r){
+        // The authored southern public frontage has no old interior moving doors.
+        // Main walk domain and physical gate clips still guard this exterior.
+        if(pz>13.6)return false;
+        return canteen.blocked(px,pz,r)||reading.blocked(px,pz,r)||hitsBlock(px,pz,r,[swing(-2.525,.024,.95,door.rotation.y),swing(7.117,-.624,.67,cabinet.rotation.y)]);
+      },
       sheltered(px,pz){return canteen.sheltered(px,pz)||reading.sheltered(px,pz)||px> -10.866&&px<.032&&pz<1.929&&pz> -6.121||px>.93&&px<11.795&&pz<.032&&pz> -9.02;},
       actionView(id){
         // The logbook is on the west side of the entrance. The moving cabinet

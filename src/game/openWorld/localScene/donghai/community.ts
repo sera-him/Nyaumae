@@ -1,8 +1,7 @@
 import * as THREE from 'three';
-import type { Street, Block } from './types';
+import type { Street } from './types';
 import { TARGET_PAYLOADS } from './targetFiles.generated';
 
-const previousBlocks:Block[]=[[-3.765,-6.15,4.60,6.35],[3.765,-6.15,4.60,6.35],[0,-8.75,2.92,1.1],[8,3.1,4.24,4.29]];
 // Thin painted walking arrow on old CommunityPaving; no new original ID or GLB bytes.
 function markStreetApproach(root:THREE.Group){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([
@@ -13,8 +12,8 @@ function markStreetApproach(root:THREE.Group){
 }
 const community:Street={
   file:'community-wave5-v23.glb',spawn:[0,11.8,0],targets:[],targetFile:TARGET_PAYLOADS.community,
-  blocks:[...previousBlocks,...([[-12.55,3.525,0.22,9.649999999999999],[-11.83,2.11,0.85,0.85],[-8.55,2.6,2.05,3.15],[-11.83,4.55,0.6,1.6],[-11.75,6.28,0.92,0.78],[-11.63,7.61,0.68,0.66],[-4.95,2.9,2.79,2.0],[-6.38,6.92,1.65,1.55],[-7.48,-0.47,1.62,1.62],[-4.52,7.5,1.23,1.25],[-3.06,8.85,0.62,0.62],[3.72,-0.64,1.43,0.32]] as Block[])],
-  fallback:{file:'community.glb',targetFile:'targets/community-dc4b94898e563157f9ee.json',blocks:previousBlocks,revisions:{'community.glb':'714cb5436c18dcadb7b9'}},
+  blocks:[],layoutExternal:true,
+  fallback:{file:'community.glb',targetFile:'targets/community-dc4b94898e563157f9ee.json',blocks:[],revisions:{'community.glb':'714cb5436c18dcadb7b9'}},
   controls:[{id:'local-community-street',name:'旧住宅区步道 · 幸福巷临街（候选）',at:[0,.022,12.65],stand:[0,12],reach:1.4,action:'沿幸福巷通往临街路段'}],
   links:[{id:'local-community-street',to:'street',arrival:[0,-12.45,Math.PI]}],
   mount(root){

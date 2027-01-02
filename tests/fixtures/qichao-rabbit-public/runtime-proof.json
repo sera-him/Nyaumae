@@ -1,0 +1,142 @@
+{
+ "schema": 1,
+ "bankSHA": "af703c832780bea4a7013ddc033edbebb5ff9575a01ae78435ee0eb50f2ff9ee",
+ "priorGeneratorLFTrimBytes": 9171,
+ "priorGeneratorLFTrimSHA": "6cb2825992d441cad1037e173c86b0fc2bf23f27b2855218df1648ae12a53d5a",
+ "oldRuleSHAs": {
+  "checkWin": "1046ee0f648a2267ec31e099bd73dd06dbbcaba3446f12e3d55520e4599ed864",
+  "hasAdjacentRabbit": "f025a6818a6a7bf59c3d36a2ca049115009803d08497dd24082e08a30cdeedf8"
+ },
+ "certifiedSeeded": [
+  {
+   "id": "very-easy",
+   "seed": 100,
+   "n": 4,
+   "k": 1,
+   "sha": "c1039709ee6efb80df7ec28a2aa6dfde0536dc26f448edaca2c8bdf1d4d633fc"
+  },
+  {
+   "id": "easy",
+   "seed": 101,
+   "n": 6,
+   "k": 1,
+   "sha": "7bbee97d6fe5c288d6369a310e491da6cd139b16f264ddad315e7d37a2b19761"
+  },
+  {
+   "id": "medium",
+   "seed": 102,
+   "n": 8,
+   "k": 1,
+   "sha": "0fbede59109b2a9ba7d4cbe925c86134a59d39a8bb84c9a6c31c417fdec04dde"
+  },
+  {
+   "id": "normal",
+   "seed": 103,
+   "n": 10,
+   "k": 1,
+   "sha": "ff873e3d28ba68b480bc2b5550da7f576abc1ddb30f1cbac8f67c1d4a1776b85"
+  },
+  {
+   "id": "hard",
+   "seed": 104,
+   "n": 10,
+   "k": 2,
+   "sha": "01aa916745dc60780e56c33f1e1c16dc51e9048f05bd37f034f5fd01896d352a"
+  },
+  {
+   "id": "very-hard",
+   "seed": 105,
+   "n": 12,
+   "k": 2,
+   "sha": "15ede23381dded799a86a1b2fcc913e7cd0f77dced2f21475825576c02ed6661"
+  },
+  {
+   "id": "nightmare",
+   "seed": 106,
+   "n": 14,
+   "k": 2,
+   "sha": "deade62439671e0f1461c6d09ffa7941123e1a1c939af2e3ca9129a3dd9486dd"
+  },
+  {
+   "id": "hell",
+   "seed": 107,
+   "n": 14,
+   "k": 3,
+   "sha": "731d1a4ba25ee0d54c34c10705ce7bb8621596a9bb2c2ab02a9115faf4e863ba"
+  },
+  {
+   "id": "purgatory",
+   "seed": 108,
+   "n": 18,
+   "k": 3,
+   "sha": "27d328ec91757434f56367d47e8f957e8e4ec76e68adc8afca34d854abd2898a"
+  },
+  {
+   "id": "dream",
+   "seed": 109,
+   "n": 20,
+   "k": 4,
+   "sha": "3743a52bb13a13bde732b0861845001309c9612edb03fbd3a41415bcc60a7ce2"
+  },
+  {
+   "id": "dream-ex",
+   "seed": 110,
+   "n": 24,
+   "k": 5,
+   "sha": "6564cea302865e3809e5a549fbfc4d995bc6dabf89fa09c7d6a1cfbacb6861ef"
+  },
+  {
+   "id": "ragnarok",
+   "seed": 111,
+   "n": 32,
+   "k": 6,
+   "sha": "0903fe7c312b94aa3903a4d5b1f98bd71faaa1d9f94d5138cf744fce86f143d9"
+  }
+ ],
+ "oldPlacementsHashes": {
+  "volumes": "d09b047b9023b4e5a93db711de995d37896759ad5b53e2dfcea5c32404ead5b1",
+  "table": "f6997240a2aae1169aa1f8263812c9768dc739282bb1f48cab78056eb03018dc",
+  "activityAreas": "128156bb3ff9d675d291344dd99e1866144e9a16e25a44339ae124d18e9050a5"
+ },
+ "oldReadingStances": [
+  {
+   "x": 69.12,
+   "z": 12.2,
+   "yaw": 3.141592653589793,
+   "id": "miia-text1"
+  },
+  {
+   "x": 41.7,
+   "z": 15.12,
+   "yaw": 0,
+   "id": "miia-text8"
+  },
+  {
+   "x": -289.6,
+   "z": 359,
+   "yaw": 3.141592653589793,
+   "id": "org-delan-dossier"
+  },
+  {
+   "x": -456,
+   "z": -389.6,
+   "yaw": 0,
+   "id": "org-zhihua-dossier"
+  },
+  {
+   "x": -58.9,
+   "z": -7.74,
+   "yaw": -1.5707963267948966,
+   "id": "fox-penguin"
+  },
+  {
+   "x": -58.9,
+   "z": 7.8,
+   "yaw": 3.141592653589793,
+   "id": "compound-chess"
+  }
+ ],
+ "currentBundleSHA": "16b094fa82ae8332807597e516a2ef5b74791f4be1a88c4c4a238210966a0f18",
+ "worldBlocks": 3111,
+ "worldLightBytes": 13185292
+}

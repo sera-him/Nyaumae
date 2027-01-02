@@ -1,0 +1,9 @@
+import{rawW32,changed33}from'./donghai-wave13-history.mjs';
+import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+const prefix='public/local-scene/donghai/',dir='tests/fixtures/donghai-w32/',read=rawW32,H=b=>createHash('sha256').update(b).digest('hex'),contracts=JSON.parse(read(dir+'prior-contract.json')),cache=new Map;
+export const changed32=new Set([...changed33,...Object.values(contracts).map(x=>x.file)]);
+export function priorAsset32(f){if(cache.has(f))return cache.get(f);const m=Object.values(contracts).find(x=>x.file===f),now=read(prefix+f);if(!m)return now;assert.equal(H(now),m.newSHA);let out;
+if(f==='market-regions.nmpack.bin'){const old=read(dir+'old-w31-market-c.gz');assert.equal(H(old),m.oldEncodedCSHA);out=Buffer.concat([now.subarray(0,m.offset),old])}
+else {const head=read(m.oldHeader);assert.equal(H(head),m.oldHeaderSHA);const n=now.readUInt32LE(12),bin=now.subarray(28+n);let old;if(m.mode==='exact-prefix'){old=bin.subarray(0,m.oldBINBytes)}else{assert.equal(m.mode,'scatter-original-views');const nextHeader=JSON.parse(now.subarray(20,20+n)),priorHdr=JSON.parse(head.subarray(20,head.length-8));old=Buffer.alloc(m.oldBINBytes);for(const [i,src]of priorHdr.bufferViews.entries()){const trg=nextHeader.bufferViews[i],{byteOffset:a=0,...x}=src,{byteOffset:b=0,...y}=trg;assert.deepEqual(x,y);assert(a>=0&&a+x.byteLength<=old.length&&b>=0&&b+y.byteLength<=bin.length);bin.copy(old,a,b,b+y.byteLength)}}assert.equal(H(old),m.oldBINSHA);out=Buffer.concat([head,old])}
+assert.equal(H(out),m.oldSHA);cache.set(f,out);return out}
+export function rawW31(f){if(f===prefix+'names.json')return read(dir+'old-w31-names.json');if(f==='public/sw.js')return read(dir+'old-w31-sw.js');if(f.startsWith(prefix)&&changed32.has(f.slice(prefix.length)))return priorAsset32(f.slice(prefix.length));return read(f)}

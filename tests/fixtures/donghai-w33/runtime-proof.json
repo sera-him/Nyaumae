@@ -1,0 +1,334 @@
+{
+ "prior": 948,
+ "candidate": 953,
+ "oldTargets": {
+  "residence": "targets/residence-0a39f573bc50bb52b5fb.json",
+  "market": "targets/market-5092ea609c299f0c2e3b.json",
+  "shops": "targets/shops-5b08fd905e02f9ae6260.json",
+  "shopsb": "targets/shopsb-84a977b75973f2effa31.json",
+  "shopsc": "targets/shopsc-4d4247560a99eff5f12b.json",
+  "transit": "targets/transit-77395cbc3609992dc311.json",
+  "port": "targets/port-ed89448feedc302c9e77.json",
+  "ferry": "targets/ferry-d532f62efdd2506b49d0.json",
+  "campus": "targets/campus-0c9ef3c96823c65c57c4.json",
+  "community": "targets/community-9fba1fef76583ba14529.json",
+  "street": "targets/street-9e83c18de09b7c3076f7.json",
+  "parking": "targets/parking-22424db44e6a4eb39d1f.json",
+  "bridge": "targets/bridge-1944432987637feda00c.json"
+ },
+ "newLayout": {
+  "campus": {
+   "replace": [
+    0,
+    13.158,
+    30,
+    0.08
+   ],
+   "append": [
+    [
+     -3.35,
+     13.158,
+     23.3,
+     0.08
+    ],
+    [
+     14.15,
+     13.158,
+     1.7,
+     0.08
+    ],
+    [
+     8.425,
+     13.158,
+     0.25,
+     0.36
+    ],
+    [
+     11.875,
+     13.158,
+     0.25,
+     0.36
+    ],
+    [
+     13.175,
+     13.158,
+     0.25,
+     0.36
+    ],
+    [
+     13.35,
+     10.31,
+     1.8,
+     0.12
+    ],
+    [
+     13.35,
+     12.09,
+     1.8,
+     0.12
+    ],
+    [
+     14.19,
+     11.2,
+     0.12,
+     1.9
+    ],
+    [
+     12.51,
+     10.47,
+     0.12,
+     0.44
+    ],
+    [
+     12.51,
+     11.91,
+     0.12,
+     0.48
+    ],
+    [
+     13.72,
+     10.69,
+     0.62,
+     0.6
+    ],
+    [
+     6.92,
+     13.56,
+     0.2,
+     0.2
+    ],
+    [
+     11.62,
+     14.77,
+     0.18,
+     0.18
+    ],
+    [
+     13.42,
+     14.77,
+     0.18,
+     0.18
+    ],
+    [
+     0,
+     21.68,
+     29.2,
+     0.12
+    ]
+   ]
+  },
+  "community": {
+   "append": [
+    [
+     -1.16,
+     -6.55,
+     0.52,
+     0.74
+    ],
+    [
+     -1.23,
+     -6.01,
+     0.32,
+     0.28
+    ]
+   ]
+  }
+ },
+ "expectedBytes": 107263460,
+ "newClips": [
+  "W32Campus0563_GateOpen",
+  "W32Campus0814_PageTurn"
+ ],
+ "models": {
+  "campus": {
+   "file": "campus-combined-v20.glb",
+   "oldSHA": "ba9c78003395a143c90684c9f5532822834ca2431416e7c7e8f1545980ade614",
+   "newSHA": "e7f75d261822b2f5fb5a58ddd956e1d54acebd4f506403fce264217c56381533",
+   "oldHeader": "tests/fixtures/donghai-w33/campus.head.bin",
+   "oldHeaderSHA": "6233f178c253d78b9c2edf349c73d01281d2338db6897dbef5cefb332a598283",
+   "oldBINBytes": 14933044,
+   "oldBINSHA": "4287d27d5b399fc434bb15d3e6c51b9a8cd80c7cd3b00bea91a2a617535c171a",
+   "oldBytes": 15530696,
+   "newBytes": 16095244
+  },
+  "community": {
+   "file": "community-wave5-v23.glb",
+   "oldSHA": "e7d68c9460b47868a14ff7135182e06fe5d6fa0d6bfbe7dccd4905850316948a",
+   "newSHA": "6be04bca3f966046ab110598afecd724f200b19f86d757f27f7c6b502c89ab44",
+   "oldHeader": "tests/fixtures/donghai-w33/community.head.bin",
+   "oldHeaderSHA": "ca8de50818c05b7abec34b2c565f2d7d3982dafd399f310755038b4ad6c2385a",
+   "oldBINBytes": 5259820,
+   "oldBINSHA": "3d24d688759b143984c925ff6585bb64a9052dbe7c242d86f59c6ced57a32b96",
+   "oldBytes": 5348456,
+   "newBytes": 5437204
+  }
+ },
+ "intake": {
+  "wg2b-0563": {
+   "partial": true,
+   "geometry": "new",
+   "area": "campus",
+   "focus": {
+    "id": "wg2b-0563",
+    "at": [
+     8.423692,
+     1.207357,
+     12.922
+    ],
+    "stand": [
+     8.85,
+     12.27
+    ],
+    "eye": [
+     8.85,
+     1.58,
+     12.27
+    ],
+    "reach": 0.95,
+    "action": "收起伸缩门",
+    "behavior": {
+     "kind": "clip-toggle",
+     "node": "W32Campus0563_GatePivot",
+     "clip": "W32Campus0563_GateOpen",
+     "mode": "toggle",
+     "closeAction": "展开伸缩门",
+     "openedNote": "伸缩门样件列柱已收拢，人行入口独立畅通。",
+     "closedNote": "伸缩门样件列柱已展开。",
+     "gate": {
+      "closed": [
+       [
+        10.15,
+        13.158,
+        3.22,
+        0.12
+       ]
+      ],
+      "open": [
+       [
+        8.88,
+        13.158,
+        0.68,
+        0.27
+       ]
+      ],
+      "sweep": [
+       [
+        10.15,
+        13.158,
+        3.22,
+        0.36
+       ]
+      ]
+     }
+    }
+   },
+   "publicName": "校门伸缩门与岗亭"
+  },
+  "wg2b-0110": {
+   "partial": true,
+   "geometry": "new",
+   "area": "campus",
+   "focus": {
+    "id": "wg2b-0110",
+    "at": [
+     13.569575,
+     1.597593,
+     12.2075
+    ],
+    "stand": [
+     13.65,
+     12.68
+    ],
+    "eye": [
+     13.65,
+     1.58,
+     12.68
+    ],
+    "reach": 0.9
+   },
+   "publicName": "校门口家长通知公告栏"
+  },
+  "wg2b-0814": {
+   "partial": true,
+   "geometry": "new",
+   "area": "campus",
+   "focus": {
+    "id": "wg2b-0814",
+    "at": [
+     13.564385,
+     0.7905,
+     10.799795
+    ],
+    "stand": [
+     13.2,
+     11.38
+    ],
+    "eye": [
+     13.2,
+     1.58,
+     11.38
+    ],
+    "reach": 1.05,
+    "action": "翻看登记簿",
+    "behavior": {
+     "kind": "clip-toggle",
+     "node": "W32Campus0814_PagePivot",
+     "clip": "W32Campus0814_PageTurn",
+     "mode": "toggle",
+     "closeAction": "翻回登记簿",
+     "openedNote": "真实页片翻至左页，登记栏为样件占位。",
+     "closedNote": "页片翻回原位。"
+    }
+   },
+   "publicName": "传达室来访登记簿"
+  },
+  "wg2b-0061": {
+   "partial": true,
+   "geometry": "new",
+   "area": "campus",
+   "focus": {
+    "id": "wg2b-0061",
+    "at": [
+     7.26,
+     0.006,
+     14.25
+    ],
+    "stand": [
+     7.7,
+     14.5
+    ],
+    "eye": [
+     7.7,
+     1.58,
+     14.5
+    ],
+    "reach": 1.2
+   },
+   "publicName": "校门口接送区与等候人群标线"
+  },
+  "wg2b-0198": {
+   "partial": true,
+   "geometry": "new",
+   "area": "community",
+   "focus": {
+    "id": "wg2b-0198",
+    "at": [
+     -0.9,
+     0.72,
+     -6.48
+    ],
+    "stand": [
+     -0.18,
+     -6.51
+    ],
+    "eye": [
+     -0.38,
+     1.12,
+     -6.5
+    ],
+    "reach": 1.5
+   },
+   "publicName": "邻里门口共用水池"
+  }
+ }
+}

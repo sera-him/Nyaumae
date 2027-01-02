@@ -5,7 +5,7 @@ import {bayMap,fromHere,advance,targets,distanceLeft,apparatus,operate,motors,of
 import {human} from './dimensions.js'
 import {floorAt,districtName,campusPlan} from './pavilion-plan.js'
 import {install,mariner} from './physical.js'
-import {focus,table} from './placements.js'
+import {focus,table,rabbitTable} from './placements.js'
 import {editions,gameTitle} from './editions.js'
 import {beach,cape,point,lanternWalk,portAction,portPlan} from './headland.js'
 import {places,interaction,district,stairHeight,deck,quayPlan,flyover,duration} from './district.js'
@@ -431,7 +431,7 @@ function updateLocation(){
  if(visitor&&!upstairs)ferryAction='和'+visitor[0]+'打招呼'
  if(item)ferryAction=item[1]
  if(ride)ferryAction=''
- if(work)ferryAction=work===table?'入座 · '+gameTitle:'拿起《'+editions[work.id].title+'》'
+ if(work)ferryAction=work===table?'入座 · '+gameTitle:work===rabbitTable?'入座 · '+rabbitTable.title:'拿起《'+editions[work.id].title+'》'
  $('act').hidden=near<0&&!ferryAction
  let txt=ferryAction?'<kbd>E</kbd>'+safe(ferryAction):near<0?'':'<kbd>E</kbd>'+stops[near][8]
  if($('act').innerHTML!==txt)$('act').innerHTML=txt

@@ -1,0 +1,24 @@
+{
+ "campus": {
+  "file": "campus-combined-v20.glb",
+  "oldSHA": "ba9c78003395a143c90684c9f5532822834ca2431416e7c7e8f1545980ade614",
+  "newSHA": "e7f75d261822b2f5fb5a58ddd956e1d54acebd4f506403fce264217c56381533",
+  "oldHeader": "tests/fixtures/donghai-w33/campus.head.bin",
+  "oldHeaderSHA": "6233f178c253d78b9c2edf349c73d01281d2338db6897dbef5cefb332a598283",
+  "oldBINBytes": 14933044,
+  "oldBINSHA": "4287d27d5b399fc434bb15d3e6c51b9a8cd80c7cd3b00bea91a2a617535c171a",
+  "oldBytes": 15530696,
+  "newBytes": 16095244
+ },
+ "community": {
+  "file": "community-wave5-v23.glb",
+  "oldSHA": "e7d68c9460b47868a14ff7135182e06fe5d6fa0d6bfbe7dccd4905850316948a",
+  "newSHA": "6be04bca3f966046ab110598afecd724f200b19f86d757f27f7c6b502c89ab44",
+  "oldHeader": "tests/fixtures/donghai-w33/community.head.bin",
+  "oldHeaderSHA": "ca8de50818c05b7abec34b2c565f2d7d3982dafd399f310755038b4ad6c2385a",
+  "oldBINBytes": 5259820,
+  "oldBINSHA": "3d24d688759b143984c925ff6585bb64a9052dbe7c242d86f59c6ced57a32b96",
+  "oldBytes": 5348456,
+  "newBytes": 5437204
+ }
+}

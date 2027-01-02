@@ -22,3 +22,13 @@ src/game/openWorld/localScene/donghai/streetController.ts -text
 scripts/donghai/static-layouts-v29-details.json -text
 scripts/donghai/parallel-source-disposition-v29.json -text
 tests/fixtures/donghai-w29/*-d256155-header.bin -text
+tests/fixtures/donghai-w30/* -text
+tests/fixtures/donghai-w31/* -text
+tests/fixtures/donghai-w32/* -text
+tests/fixtures/donghai-w33/* -text
+scripts/donghai/static-layouts-v30.json -text
+scripts/donghai/static-layouts-v31.json -text
+scripts/donghai/static-layouts-v32.json -text
+scripts/donghai/static-layouts-v33.json -text
+tests/fixtures/qichao-rabbit-public/runtime-proof.json -text
+tests/fixtures/donghai-w35/* -text

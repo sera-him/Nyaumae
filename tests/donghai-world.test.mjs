@@ -31,7 +31,7 @@ const assets=async file=>{
 const names=json(base+'names.json');
 const frame={dt:1/60,time:0,hour:15,night:0,rain:0,wind:.4,x:0,z:6,focus:null,seated:null,inspecting:false,low:false,muted:true};
 test('All eleven prior and one original ferry immutable shipped payloads match their independent editable sources, hashes and strict limits',()=>{
-  const prior=payloadEvidence.filter(p=>p.key!=='ferry'&&p.key!=='street');assert.equal(prior.length,11);assert.deepEqual(prior.map(p=>p.key).sort(),['bridge','campus','community','market','parking','port','residence','shops','shopsb','shopsc','transit']);assert.equal(payloadEvidence.length,13);assert.equal(payloadEvidence.find(p=>p.key==='street').payload.length,48);assert.equal(payloadEvidence.find(p=>p.key==='ferry').payload.length,28);const paths=new Set();
+  const prior=payloadEvidence.filter(p=>p.key!=='ferry'&&p.key!=='street');assert.equal(prior.length,11);assert.deepEqual(prior.map(p=>p.key).sort(),['bridge','campus','community','market','parking','port','residence','shops','shopsb','shopsc','transit']);assert.equal(payloadEvidence.length,13);const currentStreet=payloadEvidence.find(p=>p.key==='street').payload,w30=json('tests/fixtures/donghai-w30/runtime-proof.json').regions.street,oldStreet=json(base+w30.oldTarget).targets;assert.equal(oldStreet.length,48);assert.equal(w30.newTargets.length,11);assert.equal(currentStreet.length,59);assert.deepEqual(currentStreet,[...oldStreet,...w30.newTargets]);assert.equal(payloadEvidence.find(p=>p.key==='ferry').payload.length,28);const paths=new Set();
   for(const {key,file,bytes,authored,payload} of payloadEvidence){
     assert.deepEqual(payload,authored,key);
     assert.equal(file,'targets/'+key+'-'+createHash('sha256').update(bytes).digest('hex').slice(0,20)+'.json');
@@ -80,7 +80,7 @@ for(const key of ['campus','residence']){
     const f={...frame,x:area.spawn[0],z:area.spawn[1]};
     const animate=(n=60)=>{for(let i=0;i<n;i++){f.time+=f.dt;c.update?.(f);}};
     animate(10);
-    const blocked=(x,z)=>hitsBlock(x,z,bodyRadius,area.blocks)||c.blocked?.(x,z,bodyRadius);
+    const blocked=(x,z)=>hitsBlock(x,z,bodyRadius,area.blocks,area.walkDomain)||c.blocked?.(x,z,bodyRadius);
     assert(!blocked(f.x,f.z),'blocked spawn');
     if(key==='campus') {
       assert(blocked(-2.05,.047));

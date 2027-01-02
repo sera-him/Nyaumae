@@ -1,6 +1,6 @@
 import {w29,priorAsset,priorRevision} from './donghai-wave9-history.mjs';
-import {hydrateDistrict} from './donghai-target-fixture.mjs';
-import fs from'node:fs';import assert from'node:assert/strict';import{test}from'node:test';import{createHash}from'node:crypto';
+import {historicalHydrateDistrict as hydrateDistrict} from './donghai-wave10-history.mjs';
+import {historicalFS as fs} from './donghai-wave10-history.mjs';import assert from'node:assert/strict';import{test}from'node:test';import{createHash}from'node:crypto';
 import * as T from'three';import{GLTFLoader}from'three/examples/jsm/loaders/GLTFLoader.js';import{MeshoptDecoder}from'three/examples/jsm/libs/meshopt_decoder.module.js';
 import portRaw from '../src/game/openWorld/localScene/donghai/port.ts';const port=hydrateDistrict(portRaw,"port");import{QICHAO_TRANSFER}from'../src/game/openWorld/qichaoTravel.ts';import{aimTarget,hitsBlock,eyeHeight,bodyRadius}from'../src/game/openWorld/localScene/donghai/travel.ts';import{prepareBlock,releaseTree}from'../src/game/openWorld/localScene/donghai/resources.ts';import{atmosphere}from'../src/game/openWorld/localScene/donghai/atmosphere.ts';
 const pub='public/local-scene/donghai/',H=b=>createHash('sha256').update(b).digest('hex'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));

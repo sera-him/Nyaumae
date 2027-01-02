@@ -1,0 +1,190 @@
+{
+  "formalNative": 872,
+  "oldNamesSHA": "3dac74a3375c9de9cbe9f4d9e3fe44545b236eca4eaad4dffeb36d3151ebc46c",
+  "oldSwSHA": "eb6eac3dc6b63548440e2897e488d87b1da6b2061685e4798cc5963f174f8866",
+  "oldPackedBSHA": "af24cfd048f1df9dab2a56e2961444a97e7d4aec1d21bd50cf1582a2e3f558fe",
+  "oldPackSHA": "de58351b56611b656772edb7624393824fe4a37df10b2e7db91a6a9a66d15f22",
+  "oldPackBytes": 7118794,
+  "MODEL_REVISIONS": {
+    "bridge-observation.glb": "f86840ff6a3c08dbf11f",
+    "campus-combined-v20.glb": "5eada2b5a6030d024054",
+    "community-wave5-v23.glb": "3ea9f30fb7ee30fab19b",
+    "ferry-original-v24.glb": "b5b1a19f0f37cb373db1",
+    "market.glb": "02fd78405524771ce8c7",
+    "parking-repair-v23.glb": "4847f65c40d40a5b0eaa",
+    "port.glb": "2e0442a83b0368fe0da4",
+    "residence-combined-v17.glb": "cb4ee644ba47b845d9b5",
+    "street-original-v28.glb": "01fd2626ac7cca0dd677",
+    "transit.glb": "f6778e4bbf35ddac98f6",
+    "market-regions.nmpack.bin": "de58351b56611b656772"
+  },
+  "FULL_MODEL_FALLBACK_REVISIONS": {
+    "shops.glb": "f7c66008a22625c6b032"
+  },
+  "REGION_PACK_MEMBERS": {
+    "shops": {
+      "id": "market-annex-a",
+      "offset": 0,
+      "encodedBytes": 2603726,
+      "encodedSHA256": "5a246081feb200e2277591d401f79f13a269aad76220f38ff76ecaf1c00bdefd",
+      "rawBytes": 13014536,
+      "rawSHA256": "f7c66008a22625c6b032c63ab96f695f56f49405b06ff952b89d1bd072df5438"
+    },
+    "shopsb": {
+      "id": "market-craft-b",
+      "offset": 2603726,
+      "encodedBytes": 2112357,
+      "encodedSHA256": "af24cfd048f1df9dab2a56e2961444a97e7d4aec1d21bd50cf1582a2e3f558fe",
+      "rawBytes": 10455104,
+      "rawSHA256": "b119b9b21bdfd6a7855ea7f0a42041ec0e8ba4a698d72a9b38f2789e94db2e6f"
+    },
+    "shopsc": {
+      "id": "market-food-c",
+      "offset": 4716083,
+      "encodedBytes": 2402711,
+      "encodedSHA256": "3a9bedcadb877f4166170dadb4ef89ed81ebfe6741b97a1e98f2db5d09e71878",
+      "rawBytes": 12406432,
+      "rawSHA256": "354eb8d6c6556d4b42ad23e149ae4108ad7335c21d6e9cd814f7ada7b49e1078"
+    }
+  },
+  "REGION_PACK_BYTES": 7118794,
+  "TARGET_PAYLOADS": {
+    "residence": "targets/residence-0a39f573bc50bb52b5fb.json",
+    "market": "targets/market-e1f3ea93da863da5732e.json",
+    "shops": "targets/shops-5b08fd905e02f9ae6260.json",
+    "shopsb": "targets/shopsb-bcc1e338c0576b7c3bb6.json",
+    "shopsc": "targets/shopsc-6a84c8fa85f9a1e38dbd.json",
+    "transit": "targets/transit-d7f7e29b3f71615187c0.json",
+    "port": "targets/port-82e70ef33b4c31cb1fa7.json",
+    "ferry": "targets/ferry-d532f62efdd2506b49d0.json",
+    "campus": "targets/campus-663e33d3c414a79ef357.json",
+    "community": "targets/community-9d5382cb1c83c103b7c5.json",
+    "street": "targets/street-aad6e1f2968ec6f47a14.json",
+    "parking": "targets/parking-22424db44e6a4eb39d1f.json",
+    "bridge": "targets/bridge-31cb42cfade33440b32c.json"
+  },
+  "communityBlocks": [
+    [
+      -3.765,
+      -6.15,
+      4.6,
+      6.35
+    ],
+    [
+      3.765,
+      -6.15,
+      4.6,
+      6.35
+    ],
+    [
+      0,
+      -8.75,
+      2.92,
+      1.1
+    ],
+    [
+      8,
+      3.1,
+      4.24,
+      4.29
+    ],
+    [
+      -12.55,
+      3.525,
+      0.22,
+      9.649999999999999
+    ],
+    [
+      -11.83,
+      2.11,
+      0.85,
+      0.85
+    ],
+    [
+      -8.55,
+      2.6,
+      2.05,
+      3.15
+    ],
+    [
+      -11.83,
+      4.55,
+      0.6,
+      1.6
+    ],
+    [
+      -11.75,
+      6.28,
+      0.92,
+      0.78
+    ],
+    [
+      -11.63,
+      7.61,
+      0.68,
+      0.66
+    ],
+    [
+      -4.95,
+      2.9,
+      2.79,
+      2.0
+    ],
+    [
+      -6.38,
+      6.92,
+      1.65,
+      1.55
+    ],
+    [
+      -7.48,
+      -0.47,
+      1.62,
+      1.62
+    ],
+    [
+      -4.52,
+      7.5,
+      1.23,
+      1.25
+    ],
+    [
+      -3.06,
+      8.85,
+      0.62,
+      0.62
+    ],
+    [
+      3.72,
+      -0.64,
+      1.43,
+      0.32
+    ]
+  ],
+  "communityFallbackBlocks": [
+    [
+      -3.765,
+      -6.15,
+      4.6,
+      6.35
+    ],
+    [
+      3.765,
+      -6.15,
+      4.6,
+      6.35
+    ],
+    [
+      0,
+      -8.75,
+      2.92,
+      1.1
+    ],
+    [
+      8,
+      3.1,
+      4.24,
+      4.29
+    ]
+  ]
+}

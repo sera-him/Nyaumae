@@ -28,7 +28,7 @@ const DISTRICT_TARGET_PATTERN = /^\/local-scene\/donghai\/targets\/[a-z]+-[0-9a-
 const DISTRICT_MODEL_PATTERN=/^\/local-scene\/donghai\/(?:[a-z0-9-]+|extras\/[a-z0-9-]+\/[a-z0-9-]+)\.glb$/i;
 const REVISION_QUERY=/^\?rev=([0-9a-f]{20})$/;
 const MAX_MODEL_ENTRIES=20,MAX_MODEL_BYTES=24*1024*1024,MAX_MODEL_TOTAL_BYTES=128*1024*1024;
-const MARKET_PACK_PATH='/local-scene/donghai/market-regions.nmpack.bin',MARKET_PACK_SHA='de58351b56611b656772edb7624393824fe4a37df10b2e7db91a6a9a66d15f22',MARKET_PACK_BYTES=7118794,MARKET_PACK_MIME='application/vnd.nyaumae.region-pack';
+const MARKET_PACK_PATH='/local-scene/donghai/market-regions.nmpack.bin',MARKET_PACK_SHA='2de3e7cd232edc8a4dd8e64b01da3c9a9cd2a5b078df417a28811b394e4a4b2d',MARKET_PACK_BYTES=7237212,MARKET_PACK_MIME='application/vnd.nyaumae.region-pack';
 const districtModelSizes=new Map();
 const STATIC_ASSETS = [
   '/',
@@ -297,7 +297,11 @@ async function cacheFirstDistrictTarget(event) {
   }catch{return Response.error();}
 }
 
-const RETIRED_CAMPUS_KEYS=new Set(["/local-scene/donghai/campus.glb?rev=6e39991dadd89fd99718","/local-scene/donghai/extras/campus-e/E-0062.glb?rev=b651ee4ed50c7932f770","/local-scene/donghai/extras/campus-e/E-0109.glb?rev=d64a406a78e4b7ade2f9","/local-scene/donghai/extras/campus-e2/E2-0459.glb?rev=f5b17fe9a28f738d7478","/local-scene/donghai/extras/campus-e2/E2-1206.glb?rev=8e66f1b1d8fb0d112d8e","/local-scene/donghai/extras/campus-e2/E2-0911.glb?rev=5a8bf0496e1b0c20d0e5","/local-scene/donghai/extras/campus-e2/E2-0913.glb?rev=8b93b27624c8d9d2441c","/local-scene/donghai/extras/campus-e2/E2-0065.glb?rev=f4fb563fce9fb3b301b5","/local-scene/donghai/extras/campus-e2/E2-1672.glb?rev=0ae83cd4012cf08527ef","/local-scene/donghai/extras/campus-reading/E3-0059-assembled.glb?rev=be37bdf04a03b882d8f1","/local-scene/donghai/campus-combined-v19.glb?rev=81e51bf4864feb6ae9ad"]),CURRENT_CAMPUS_KEY="/local-scene/donghai/campus-combined-v20.glb?rev=aa308e08fdc83ebadac2";
+const RETIRED_CAMPUS_KEYS=new Set(["/local-scene/donghai/campus.glb?rev=6e39991dadd89fd99718","/local-scene/donghai/extras/campus-e/E-0062.glb?rev=b651ee4ed50c7932f770","/local-scene/donghai/extras/campus-e/E-0109.glb?rev=d64a406a78e4b7ade2f9","/local-scene/donghai/extras/campus-e2/E2-0459.glb?rev=f5b17fe9a28f738d7478","/local-scene/donghai/extras/campus-e2/E2-1206.glb?rev=8e66f1b1d8fb0d112d8e","/local-scene/donghai/extras/campus-e2/E2-0911.glb?rev=5a8bf0496e1b0c20d0e5","/local-scene/donghai/extras/campus-e2/E2-0913.glb?rev=8b93b27624c8d9d2441c","/local-scene/donghai/extras/campus-e2/E2-0065.glb?rev=f4fb563fce9fb3b301b5","/local-scene/donghai/extras/campus-e2/E2-1672.glb?rev=0ae83cd4012cf08527ef","/local-scene/donghai/extras/campus-reading/E3-0059-assembled.glb?rev=be37bdf04a03b882d8f1","/local-scene/donghai/campus-combined-v19.glb?rev=81e51bf4864feb6ae9ad"]),CURRENT_CAMPUS_KEY="/local-scene/donghai/campus-combined-v20.glb?rev=e7f75d261822b2f5fb5a";
+for(const key of ["/local-scene/donghai/campus-combined-v20.glb?rev=aa308e08fdc83ebadac2","/local-scene/donghai/campus-combined-v20.glb?rev=5eada2b5a6030d024054","/local-scene/donghai/campus-combined-v20.glb?rev=97f8d50af6f763a1693e","/local-scene/donghai/campus-combined-v20.glb?rev=ba9c78003395a143c906"])RETIRED_CAMPUS_KEYS.add(key);
+const CURRENT_COMMUNITY_KEY="/local-scene/donghai/community-wave5-v23.glb?rev=6be04bca3f966046ab11",RETIRED_COMMUNITY_KEYS=new Set(["/local-scene/donghai/community-wave5-v23.glb?rev=3ea9f30fb7ee30fab19b","/local-scene/donghai/community-wave5-v23.glb?rev=75d4eb1ff85183d29f45","/local-scene/donghai/community-wave5-v23.glb?rev=7fa58eace6dc436d1480","/local-scene/donghai/community-wave5-v23.glb?rev=e7d68c9460b47868a14f"]);
+const UPGRADED_DISTRICT_MODELS=Object.freeze({"/local-scene/donghai/campus-combined-v20.glb":{"sha":"e7f75d261822b2f5fb5a58ddd956e1d54acebd4f506403fce264217c56381533","bytes":16095244},"/local-scene/donghai/community-wave5-v23.glb":{"sha":"6be04bca3f966046ab110598afecd724f200b19f86d757f27f7c6b502c89ab44","bytes":5437204},"/local-scene/donghai/transit.glb":{"sha":"b6b1f8ad29730baebae8e598ab2e7815e7bc0853749c4b4cce16171af30d9261","bytes":15458392,"prior":["31684965bfb1588f2979","67c2e7273655bc6176df","9e8a2ba4a1b91a56cf97","e50db7ed912da3df05b4","f6778e4bbf35ddac98f6","85c25f6f2eeb5b5114c1","a42c1fe270ef0eb66dc5"]}});
+const TRANSIT_MODEL_PATH='/local-scene/donghai/transit.glb',CURRENT_TRANSIT_KEY=TRANSIT_MODEL_PATH+'?rev='+UPGRADED_DISTRICT_MODELS[TRANSIT_MODEL_PATH].sha.slice(0,20),RETIRED_TRANSIT_KEYS=new Set(UPGRADED_DISTRICT_MODELS[TRANSIT_MODEL_PATH].prior.map(rev=>TRANSIT_MODEL_PATH+'?rev='+rev));
 async function districtReservedBytes(){
  let total=0;for(const name of [DISTRICT_TARGET_CACHE_NAME,...(DISTRICT_RUNTIME_ENABLED?[DISTRICT_RUNTIME_CACHE_NAME]:[])]){
   const c=await caches.open(name);for(const key of await c.keys()){const response=await c.match(key);if(!response)continue;const n=Number(response.headers.get('Content-Length'));total+=n>0?n:(await response.arrayBuffer()).byteLength;}
@@ -309,12 +313,35 @@ async function trimDistrictModels(cache,reserved){
   const requests=await cache.keys();
   // Do not proactively remove old models. Existing limits only: exact retired
   // campus responses become the first eviction choices once the exact new model is cached.
-  if(requests.some(r=>key(r)===CURRENT_CAMPUS_KEY))requests.sort((a,b)=>Number(RETIRED_CAMPUS_KEYS.has(key(b)))-Number(RETIRED_CAMPUS_KEYS.has(key(a))));
-  const sizes=await Promise.all(requests.map(async r=>districtModelSizes.get(r.url??r)||Number((await cache.match(r))?.headers.get('Content-Length')||MAX_MODEL_BYTES)));
-  let total=sizes.reduce((a,b)=>a+(Number.isFinite(b)&&b>0?b:MAX_MODEL_BYTES),0),count=requests.length;
-  for(let i=0;i<requests.length&&(count>MAX_MODEL_ENTRIES||total>MAX_MODEL_TOTAL_BYTES-reserved);i++){const bytes=sizes[i];await cache.delete(requests[i]);districtModelSizes.delete(requests[i].url??requests[i]);total-=Number.isFinite(bytes)&&bytes>0?bytes:MAX_MODEL_BYTES;count--;}
+  // Verify the actual replacement before it can demote its previously playable version.
+  const measured=await Promise.all(requests.map(async r=>{const n=districtModelSizes.get(r.url??r)||Number((await cache.match(r))?.headers.get('Content-Length')||MAX_MODEL_BYTES);return {r,size:Number.isFinite(n)&&n>0?n:MAX_MODEL_BYTES};}));
+  let total=measured.reduce((n,row)=>n+row.size,0),count=requests.length;
+  if(count<=MAX_MODEL_ENTRIES&&total<=MAX_MODEL_TOTAL_BYTES-reserved)return;
+  const ready=async(current,retired)=>{if(!requests.some(r=>retired.has(key(r))))return false;const r=requests.find(r=>key(r)===current);if(!r)return false;const url=new URL(r.url??r,self.location.origin),spec=UPGRADED_DISTRICT_MODELS[url.pathname];return Boolean(await verifiedVersionedModelBytes(await cache.match(r),spec.sha.slice(0,20),spec));};
+  const campusReady=await ready(CURRENT_CAMPUS_KEY,RETIRED_CAMPUS_KEYS),communityReady=await ready(CURRENT_COMMUNITY_KEY,RETIRED_COMMUNITY_KEYS),transitReady=await ready(CURRENT_TRANSIT_KEY,RETIRED_TRANSIT_KEYS);
+  const invalidTransitReplacement=!transitReady&&requests.some(r=>key(r)===CURRENT_TRANSIT_KEY)&&requests.some(r=>RETIRED_TRANSIT_KEYS.has(key(r)));
+  // Retention is version-bounded, not a time TTL. No preemptive deletion; pressure only.
+  // Unrecognized retired market keys and verified historical versions are expendable first.
+  const oldestMarket=["de58351b56611b656772","3389bc8958e55e6d06e5","0124683fc165da19e8a4"];
+  const evictionRank=r=>{const k=key(r);if(invalidTransitReplacement&&k===CURRENT_TRANSIT_KEY)return -1100;
+    if(campusReady&&RETIRED_CAMPUS_KEYS.has(k)||communityReady&&RETIRED_COMMUNITY_KEYS.has(k)||transitReady&&RETIRED_TRANSIT_KEYS.has(k))return -1000;
+    if(k===MARKET_PACK_PATH+'?rev='+MARKET_PACK_SHA.slice(0,20))return 1000;
+    if(k===MARKET_PACK_PATH||k.startsWith(MARKET_PACK_PATH+'?')){const v=k.slice((MARKET_PACK_PATH+'?rev=').length);const at=oldestMarket.indexOf(v);return at<0?-100:-90+at;}
+    return 0;};
+  measured.sort((a,b)=>evictionRank(a.r)-evictionRank(b.r));
+  for(const {r,size} of measured){if(count<=MAX_MODEL_ENTRIES&&total<=MAX_MODEL_TOTAL_BYTES-reserved)break;await cache.delete(r);districtModelSizes.delete(r.url??r);total-=size;count--;}
 }
 // Only exact, bounded, same-origin GLB bytes enter this independent offline cache.
+const PREVIOUS_MARKET_PACKS=Object.freeze({
+'0124683fc165da19e8a4':Object.freeze({sha:'0124683fc165da19e8a4d4e5f82e5bdf19358e100eb07d9b7c7bc433e00cba30',bytes:7212214}),
+'de58351b56611b656772':Object.freeze({sha:'de58351b56611b656772edb7624393824fe4a37df10b2e7db91a6a9a66d15f22',bytes:7118794}),
+'3389bc8958e55e6d06e5':Object.freeze({sha:'3389bc8958e55e6d06e5f05c71a61f07325c53453834e7844f488bbcbaa755fd',bytes:7160852})
+});
+async function readPreviouslyCachedMarketPack(event,previous){
+  const miss=()=>new Response('Unknown or unavailable prior market pack revision',{status:409});
+  if(!previous)return miss();
+  try{const c=await caches.open(DISTRICT_MODEL_CACHE_NAME),hit=await c.match(event.request);if(!hit||hit.status!==200||hit.headers.get('X-Nyaumae-Verified-Pack')!==previous.sha||hit.headers.get('Content-Type')!==MARKET_PACK_MIME||Number(hit.headers.get('Content-Length'))!==previous.bytes)return miss();const b=await hit.clone().arrayBuffer();if(b.byteLength!==previous.bytes||[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('')!==previous.sha)return miss();return hit;}catch{return miss();}
+}
 async function cacheFirstMarketPack(event){
  const cache=await caches.open(DISTRICT_MODEL_CACHE_NAME);const hit=await cache.match(event.request);
  if(event.request.cache!=='reload'&&hit&&hit.headers.get('X-Nyaumae-Verified-Pack')===MARKET_PACK_SHA&&Number(hit.headers.get('Content-Length'))===MARKET_PACK_BYTES)return hit;
@@ -333,6 +360,33 @@ async function cacheFirstMarketPack(event){
   }await trimDistrictModels(cache,reserved);
   if(!await cache.match(event.request))return new Response('Market model pack cannot fit offline budget',{status:507});return safe;
  }catch{return Response.error();}
+}
+// The two replaced GLB paths use exact-revision cache-only reads for old assets.
+// A previous page's old URL must never receive the bytes of the new deployment.
+async function verifiedVersionedModelBytes(response,revision,expected){
+  try{if(!response||response.status!==200||response.redirected||!response.body||! /^(?:model\/gltf-binary|application\/octet-stream)(?:;|$)/i.test(response.headers.get('Content-Type')||''))return null;
+    const limit=expected?.bytes??MAX_MODEL_BYTES,declared=response.headers.get('Content-Length'),identity=!response.headers.get('Content-Encoding')||response.headers.get('Content-Encoding')==='identity';
+    if(declared!==null&&(!/^\d+$/.test(declared)||Number(declared)>MAX_MODEL_BYTES||(expected&&identity&&Number(declared)!==limit)))return null;
+    const reader=response.clone().body.getReader(),pieces=[];let n=0;
+    try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>limit)throw Error('model size');pieces.push(value);}if(n<12||(expected&&n!==limit)||(identity&&declared!==null&&Number(declared)!==n))throw Error('model length');}catch(e){void reader.cancel(e).catch(()=>{});void response.body.cancel(e).catch(()=>{});return null;}finally{reader.releaseLock();}
+    const bytes=new Uint8Array(n);let at=0;for(const p of pieces){bytes.set(p,at);at+=p.byteLength;}const view=new DataView(bytes.buffer);
+    if(view.getUint32(0,true)!==0x46546c67||view.getUint32(8,true)!==n)return null;const digest=await runtimeDigest(bytes);
+    return (expected?digest===expected.sha:digest.slice(0,20)===revision)?bytes:null;
+  }catch{return null;}
+}
+async function cacheFirstUpgradedDistrictModel(event,revision,current){
+  const cache=await caches.open(DISTRICT_MODEL_CACHE_NAME),isCurrent=revision===current.sha.slice(0,20),hit=await cache.match(event.request);
+  if(!isCurrent&&current.prior&&!current.prior.includes(revision))return new Response('Unknown prior district model revision',{status:409});
+  if(hit&&await verifiedVersionedModelBytes(hit,revision,isCurrent?current:null))return hit;
+  if(!isCurrent)return new Response('Unknown or unavailable prior district model revision',{status:409});
+  try{const res=await fetch(event.request,{redirect:'error'}),bytes=isSuccessfulStaticResponse(res)&&await verifiedVersionedModelBytes(res,revision,current);
+    if(!bytes)return new Response('District model revision mismatch',{status:409});
+    const safe=new Response(bytes,{headers:{'Content-Type':'model/gltf-binary','Content-Length':String(bytes.length),'X-Nyaumae-Verified-Model':current.sha}});
+    try{await cache.put(event.request,safe.clone());}catch{return safe;}
+    districtModelSizes.set(event.request.url,bytes.length);
+    try{await trimDistrictModels(cache);}catch{await cache.delete(event.request).catch(()=>{});districtModelSizes.delete(event.request.url);return safe;}
+    return await cache.match(event.request)?safe:new Response('District model cannot fit offline budget',{status:507});
+  }catch{return new Response('District model unavailable or revision mismatch',{status:409});}
 }
 async function cacheFirstDistrictModel(event,revision){
   const cache=await caches.open(DISTRICT_MODEL_CACHE_NAME);
@@ -383,8 +437,8 @@ self.addEventListener('fetch', (event) => {
   }
 
   const revision=url.search.match(REVISION_QUERY)?.[1];
-  if(url.pathname===MARKET_PACK_PATH){event.respondWith(revision===MARKET_PACK_SHA.slice(0,20)?cacheFirstMarketPack(event):new Response('Unknown market pack revision',{status:409}));return;}
-  if(DISTRICT_MODEL_PATTERN.test(url.pathname)&&revision){event.respondWith(cacheFirstDistrictModel(event,revision));return;}
+  if(url.pathname===MARKET_PACK_PATH){event.respondWith(revision===MARKET_PACK_SHA.slice(0,20)?cacheFirstMarketPack(event):revision&&Object.hasOwn(PREVIOUS_MARKET_PACKS,revision)?readPreviouslyCachedMarketPack(event,PREVIOUS_MARKET_PACKS[revision]):new Response('Unknown market pack revision',{status:409}));return;}
+  if(DISTRICT_MODEL_PATTERN.test(url.pathname)&&revision){const upgraded=UPGRADED_DISTRICT_MODELS[url.pathname];event.respondWith(upgraded?cacheFirstUpgradedDistrictModel(event,revision,upgraded):cacheFirstDistrictModel(event,revision));return;}
   if (DISTRICT_TARGET_PATTERN.test(url.pathname)||(url.pathname==='/local-scene/donghai/names.json'&&revision)) {event.respondWith(cacheFirstDistrictTarget(event));return;}
 
   const bankDigest = /^\?sha256=([0-9a-f]{64})$/.exec(url.search)?.[1];

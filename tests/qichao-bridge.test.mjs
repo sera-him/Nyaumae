@@ -1,8 +1,8 @@
 import {w29,priorAsset,priorRevision} from './donghai-wave9-history.mjs';
-import {hydrateDistrict} from './donghai-target-fixture.mjs';
+import {historicalHydrateDistrict as hydrateDistrict} from './donghai-wave10-history.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {historicalReadFileSync as readFileSync} from './donghai-wave10-history.mjs';
 import {QICHAO_TRANSFER,QICHAO_TRANSFER_ID,isPendingQichaoReturn} from '../src/game/openWorld/qichaoTravel.ts';
 import {bodyRadius,hitsBlock} from '../src/game/openWorld/localScene/donghai/travel.ts';
 import runtimeRaw from '../src/game/openWorld/localScene/donghai/port.ts';const runtime=hydrateDistrict(runtimeRaw,"port");

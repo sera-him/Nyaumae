@@ -1,4 +1,4 @@
-import type { Focus } from './types';
+import type { Focus, WalkDomain } from './types';
 
 /** These are candidate locations in the walkable story world, outside the save atlas. */
 export const districts = {
@@ -44,8 +44,8 @@ export const bounds = { x:14.6, z:13.6 };
 export const bodyRadius = .27;
 export const eyeHeight = 1.58;
 
-export function hitsBlock(x:number,z:number,r:number,blocks: readonly (readonly [number,number,number,number,number?])[]) {
-  if (Math.abs(x)>bounds.x || Math.abs(z)>bounds.z) return true;
+export function hitsBlock(x:number,z:number,r:number,blocks: readonly (readonly [number,number,number,number,number?])[],domain?:WalkDomain) {
+  if(domain ? x<domain.minX||x>domain.maxX||z<domain.minZ||z>domain.maxZ : Math.abs(x)>bounds.x||Math.abs(z)>bounds.z) return true;
   for(const [cx,cz,w,d,yaw=0] of blocks) {
     const u=x-cx, v=z-cz;
     const c=Math.cos(yaw),s=Math.sin(yaw);

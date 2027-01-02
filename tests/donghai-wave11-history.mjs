@@ -1,0 +1,8 @@
+import{priorAsset32,changed32}from'./donghai-wave12-history.mjs';
+import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import {REGION_PACK_MEMBERS as fresh}from'../tests/fixtures/donghai-w32/w31-resource-revisions.ts';
+const prefix='public/local-scene/donghai/',dir='tests/fixtures/donghai-w31/',h=b=>createHash('sha256').update(b).digest('hex'),read=f=>fs.readFileSync(f),old=JSON.parse(read(dir+'prior-contract.json')),cache=new Map();
+export const changed31=new Set([...changed32,...Object.values(old).map(x=>x.file)]);
+export function priorAsset31(f){if(cache.has(f))return cache.get(f);const r=Object.values(old).find(x=>x.file===f),now=priorAsset32(f);if(!r)return now;assert.equal(h(now),r.newSHA);let b;
+if(f==='market-regions.nmpack.bin'){const prev=read(dir+'w30-old-packed-b.gz');assert.equal(h(prev),r.oldStoredBSHA);const parts=['shops','shopsb','shopsc'].map((k,i)=>{const a=r.oldMembers[i],n=fresh[k],u=i===1?prev:now.subarray(n.offset,n.offset+n.encodedBytes);assert.equal(h(u),a.encodedSHA256);return u});b=Buffer.concat(parts)}else{const head=read(r.oldHeader);assert.equal(h(head),r.oldHeaderSHA);const start=now.readUInt32LE(12)+28,bin=now.subarray(start,start+r.oldBINBytes);assert.equal(h(bin),r.oldBINSHA);b=Buffer.concat([head,bin])}
+assert.equal(h(b),r.oldSHA);cache.set(f,b);return b}
+export function rawW30(f){if(f===prefix+'names.json')return read(dir+'w30-names.json');if(f==='public/sw.js')return read(dir+'w30-sw.js');if(f.startsWith(prefix)&&changed31.has(f.slice(prefix.length)))return priorAsset31(f.slice(prefix.length));return read(f)}

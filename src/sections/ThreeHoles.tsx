@@ -14,6 +14,7 @@ import { useLocale } from '@/hooks/useLocale';
 import { RotateCcw } from 'lucide-react';
 import { DIFFICULTIES, createPuzzleState } from '@/game/threeHoles/puzzleGen';
 import type { PuzzleState } from '@/game/threeHoles/puzzleGen';
+import { hasAdjacentRabbit, updatePuzzleCell } from '@/game/threeHoles/boardRules';
 import './ThreeHoles.css';
 import { confirmAction } from '@/lib/confirmAction';
 
@@ -71,46 +72,6 @@ function assignRegionColors(regions: number[][]): string[] {
   return hues.map((hue) => `hsl(${Math.round(hue)} 42% 30%)`);
 }
 
-function checkWin(state: PuzzleState): boolean {
-  const { n, k, marks, regions } = state;
-  const rabbits = marks.map((row) => row.map((value) => value === 2));
-
-  for (let index = 0; index < n; index++) {
-    if (rabbits[index].filter(Boolean).length !== k) return false;
-    if (rabbits.filter((row) => row[index]).length !== k) return false;
-  }
-
-  const regionCounts = Array<number>(n).fill(0);
-  for (let row = 0; row < n; row++) {
-    for (let col = 0; col < n; col++) {
-      if (rabbits[row][col]) regionCounts[regions[row][col]]++;
-    }
-  }
-  if (!regionCounts.every((count) => count === k)) return false;
-
-  for (let row = 0; row < n; row++) {
-    for (let col = 0; col < n; col++) {
-      if (!rabbits[row][col]) continue;
-      for (let dr = -1; dr <= 1; dr++) {
-        for (let dc = -1; dc <= 1; dc++) {
-          if (dr === 0 && dc === 0) continue;
-          const nextRow = row + dr;
-          const nextCol = col + dc;
-          if (
-            nextRow >= 0
-            && nextRow < n
-            && nextCol >= 0
-            && nextCol < n
-            && rabbits[nextRow][nextCol]
-          ) return false;
-        }
-      }
-    }
-  }
-
-  return true;
-}
-
 function formatTime(milliseconds: number): string {
   const seconds = Math.floor(milliseconds / 1000);
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
@@ -126,19 +87,6 @@ function regionBorder(regions: number[][], row: number, col: number): CSSPropert
     borderBottom: row === n - 1 || regions[row + 1][col] !== region ? boundary : undefined,
     borderLeft: col === 0 || regions[row][col - 1] !== region ? boundary : undefined,
   };
-}
-
-function hasAdjacentRabbit(marks: Mark[][], row: number, col: number): boolean {
-  if (marks[row][col] !== 2) return false;
-  for (let dr = -1; dr <= 1; dr++) {
-    for (let dc = -1; dc <= 1; dc++) {
-      if (dr === 0 && dc === 0) continue;
-      const nextRow = row + dr;
-      const nextCol = col + dc;
-      if (marks[nextRow]?.[nextCol] === 2) return true;
-    }
-  }
-  return false;
 }
 
 export default function ThreeHoles() {
@@ -184,14 +132,7 @@ export default function ThreeHoles() {
   }, [isActive]);
 
   const updateCell = useCallback((row: number, col: number, update: (mark: Mark) => Mark) => {
-    setState((current) => {
-      if (!current || current.won || current.surrendered) return current;
-      if (current.givens[row][col]) return current;
-      const marks = current.marks.map((currentRow) => [...currentRow]) as Mark[][];
-      marks[row][col] = update(marks[row][col]);
-      const next = { ...current, marks };
-      return checkWin(next) ? { ...next, won: true } : next;
-    });
+    setState((current) => updatePuzzleCell(current, row, col, update));
   }, []);
 
   const applyDragAt = useCallback((row: number, col: number, drag: DragState) => {

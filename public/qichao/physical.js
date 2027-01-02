@@ -3,7 +3,8 @@ export const mariner=Symbol('mariner')
 import * as T from './three.js'
 import {bind,readBook} from './bindery.js'
 import {editions} from './editions.js'
-import {table,volumes} from './placements.js'
+import {table,volumes,rabbitTable} from './placements.js'
+import {rabbitBoard} from './rabbit-board.js'
 import {chessroom,light} from './chessroom.js'
 export function install(world,cam,renderer,restore,cancelWalk){
  const root=document.getElementById('hands'),hud=document.getElementById('hud')
@@ -15,8 +16,8 @@ export function install(world,cam,renderer,restore,cancelWalk){
   const item=bind(a,editions[a.id].title)
   world.add(item.group);shelf.set(a,item)
  }
- const room=chessroom(world,renderer,restore),stall=pairs(world,renderer,restore)
- const playing=()=>active===table?room:active===mariner?stall:null
+ const room=chessroom(world,renderer,restore),stall=pairs(world,renderer,restore),rabbit=rabbitBoard(world,renderer,restore)
+ const playing=()=>active===table?room:active===mariner?stall:active===rabbitTable?rabbit:null
  function putBack(){
   if(!active)return
   controller.abort()
@@ -33,6 +34,7 @@ export function install(world,cam,renderer,restore,cancelWalk){
    for(const [a,{group}] of shelf)group.visible=Math.abs(s.x-a.x)<15&&Math.abs(s.z-a.z)<15&&s.y<5&&s.y>0
    stall.base.visible=Math.hypot(s.x,s.z-26)<18&&!s.lift
    room.tableTop.visible=Math.abs(s.x-table.x)<17&&Math.abs(s.z-table.z)<17&&s.y<5&&s.y>0
+   rabbit.base.visible=Math.abs(s.x-rabbitTable.x)<15&&Math.abs(s.z-rabbitTable.z)<15&&s.y<5&&s.y>0&&!s.lift
   },
   take(a){
    if(active)return

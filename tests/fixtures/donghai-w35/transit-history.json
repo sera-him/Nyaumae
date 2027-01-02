@@ -1,0 +1,72 @@
+[
+  {
+    "wave": 13,
+    "rev": "31684965bfb1588f2979",
+    "sha256": "31684965bfb1588f29790196d5acc0cbca5b98b703b52130f31726cc14f4a246",
+    "bytes": 10415432,
+    "binBytes": 10249340,
+    "headerSHA": "3895e888c4244de952f702f0c105b36eb91a72ca7e60428fb65053861762f307",
+    "header": "tests/fixtures/donghai-w35/transit-v13.head.gz",
+    "gzip": true
+  },
+  {
+    "wave": 14,
+    "rev": "67c2e7273655bc6176df",
+    "sha256": "67c2e7273655bc6176dfb1da5ea6754f39bb8a6bae35f7bef4a0b5fde9942de9",
+    "bytes": 11222624,
+    "binBytes": 10969228,
+    "headerSHA": "d776d73ea1007db6b640c3c09f17d3a8ae38d00cc574cea0334d14d0a3c57bef",
+    "header": "tests/fixtures/donghai-w35/transit-v14.head.gz",
+    "gzip": true
+  },
+  {
+    "wave": 16,
+    "rev": "9e8a2ba4a1b91a56cf97",
+    "sha256": "9e8a2ba4a1b91a56cf97fede3178ff1f8e15d0b128441f62c5ebae8913c96ba2",
+    "bytes": 14764696,
+    "binBytes": 14393964,
+    "headerSHA": "5aaddf8c1e5f78a1e3269be40434631c93331404eb587e14a62d52b9f546d02b",
+    "header": "tests/fixtures/donghai-w35/transit-v16.head.gz",
+    "gzip": true
+  },
+  {
+    "wave": 17,
+    "rev": "e50db7ed912da3df05b4",
+    "sha256": "e50db7ed912da3df05b4651e4227e4e43f9190ea7d8a895fe9acf7e613275467",
+    "bytes": 15995500,
+    "binBytes": 15515308,
+    "headerSHA": "a5db211a5688402511adb5e2827f27f5fbac8e67564c896cb83202a11eaae727",
+    "header": "tests/fixtures/donghai-w35/transit-v17.head.gz",
+    "gzip": true
+  },
+  {
+    "wave": 29,
+    "rev": "f6778e4bbf35ddac98f6",
+    "sha256": "f6778e4bbf35ddac98f6c6b449481a69e3dd396211f0b0ffd4f33bd9d4d498c6",
+    "bytes": 16189224,
+    "binBytes": 15688108,
+    "headerSHA": "5f916e679e28c0e656a0f09e35c6a26334a8a4fde262d6faa31826a60179af5c",
+    "header": "tests/fixtures/donghai-w30/transit.head.bin",
+    "gzip": false
+  },
+  {
+    "wave": 30,
+    "rev": "85c25f6f2eeb5b5114c1",
+    "sha256": "85c25f6f2eeb5b5114c1b3fe54fa21cea93becac17a555df7e3ad6a1939c41d3",
+    "bytes": 16255096,
+    "binBytes": 15745032,
+    "headerSHA": "4dfccfb3390325a60c3dc595b3347c41a2a08238f9f4c929d1502f82b6f01111",
+    "header": "tests/fixtures/donghai-w31/transit.head.bin",
+    "gzip": false
+  },
+  {
+    "wave": 33,
+    "rev": "a42c1fe270ef0eb66dc5",
+    "sha256": "a42c1fe270ef0eb66dc5af26cbe831cbc0f30689a7920d57b200f16a508d643a",
+    "bytes": 16386076,
+    "binBytes": 15870804,
+    "headerSHA": "6196ee773412d72827e77e2ea128968f997d298ecbaa3e9c3edf0bfa39af52cf",
+    "header": "tests/fixtures/donghai-w35/transit-old-header.bin.gz",
+    "gzip": true
+  }
+]

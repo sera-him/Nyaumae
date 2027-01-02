@@ -1,0 +1,80 @@
+{
+  "oldTarget": "targets/campus-61700959448fdcc894d4.json",
+  "delta": {
+    "baseGLBSHA256": "e7f75d261822b2f5fb5a58ddd956e1d54acebd4f506403fce264217c56381533",
+    "baseTargetSHA256": "61700959448fdcc894d43ae5b289a191444a77886b726f5bb4680438c0c31287",
+    "expectedPayloadSHA256": "97dca2033ef9e3a30de6a0d338a8057fbac6fe3ecaab8cdc74aa25c06e31c52a",
+    "expectedPayloadFile": "targets/campus-97dca2033ef9e3a30de6.json",
+    "expectedPayloadBytes": 27858,
+    "targets": [
+      {
+        "id": "wg2b-0716",
+        "at": [
+          -13.2937316,
+          1.0631726,
+          -8.5008315
+        ],
+        "stand": [
+          -13.25,
+          -9.125
+        ],
+        "eye": [
+          -13.25,
+          1.58,
+          -9.125
+        ],
+        "reach": 0.716
+      },
+      {
+        "id": "wg2b-0866",
+        "at": [
+          -13.328,
+          1.205,
+          -10.15
+        ],
+        "stand": [
+          -13.25,
+          -9.625
+        ],
+        "eye": [
+          -13.25,
+          1.58,
+          -9.625
+        ],
+        "reach": 0.621
+      }
+    ],
+    "newBlocks": [],
+    "sourceAlias": {
+      "id": "wg2b-0966",
+      "sameAs": "wg2b-0866",
+      "counted": false
+    },
+    "geometryDeltaBytes": 0,
+    "newTextures": 0,
+    "countScope": "two independent existing exact physical observations newly mapped; no charging behavior; no new geometry, textures, model bytes or collision changes"
+  },
+  "publicNames": {
+    "wg2b-0716": "校内车棚充电插座",
+    "wg2b-0866": "车棚充电插座编号牌"
+  },
+  "physical": {
+    "wg2b-0716": {
+      "geometry": "existingMesh",
+      "partial": true
+    },
+    "wg2b-0866": {
+      "geometry": "existingMesh",
+      "partial": true
+    }
+  },
+  "alias": {
+    "sourceId": "wg2b-0966",
+    "primaryId": "wg2b-0866",
+    "counted": false
+  },
+  "transit": {
+    "before": "a42c1fe270ef0eb66dc5af26cbe831cbc0f30689a7920d57b200f16a508d643a",
+    "after": "b6b1f8ad29730baebae8e598ab2e7815e7bc0853749c4b4cce16171af30d9261"
+  }
+}

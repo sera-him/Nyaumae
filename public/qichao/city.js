@@ -250,7 +250,7 @@ export function buildCity({layer,space,grid,mat,quad,box,floor,disk,pipe,curve,b
    for(let y of [1.15,1.341,1.836])box(-1.29,y,-6.8,.92,.087,.548,iron,2)
    cyl(-1.29,1.73,-6.8,.066,.791,gold,2);bar([-1.63,2.093,-6.8],[-.96,2.093,-6.8],.043,rust,1)
    plaque(0,2.91,-8.086,3.13,.55,'旧书修补  ·  装帧','BOOK REPAIR',2)
-   for(const a of volumes.filter(b=>b.x<-50))space(a.x+58.9,0,a.z+6.2,a.face,()=>{
+   for(const a of volumes.filter(b=>b.room.startsWith('潮生书局 · ')))space(a.x+58.9,0,a.z+6.2,a.face,()=>{
     const h=a.y
     block(0,0,.534,.327)
     box(0,h-.066,0,1.076,.112,.622,walnut,1)

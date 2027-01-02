@@ -26,6 +26,8 @@ export interface Focus {
   reach?: number;
 }
 export type Block = [x: number, z: number, width: number, depth: number, yaw?: number];
+/** Trusted local scene extent; only authored code may choose an exception. */
+export interface WalkDomain { minX:number; maxX:number; minZ:number; maxZ:number; }
 export interface StreetFrame {
   dt: number;
   time: number;
@@ -68,6 +70,7 @@ export interface StreetController {
 export interface Street {
   file: string; // e.g. 'market.glb'
   spawn: [x: number, z: number, yaw: number];
+  walkDomain?:WalkDomain;
   targets: Focus[]; // Existing inline districts; externalized districts leave this empty.
   targetFile?: string; // Immutable, versioned data-only JSON relative to the district asset directory.
   /** Supplemental source-reviewed details on their own editable GLB. */

@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "records": 123,
- "signals": 1885,
+ "signals": 1887,
  "logic": "f71c89e379d60f8d8f00",
  "entries": [
   {
@@ -543,10 +543,10 @@
   {
    "key": "organization:zhihua",
    "title": "哲华学校",
-   "revision": "22a4e1bde4466cab3922",
-   "status": "待建设",
-   "where": null,
-   "form": null
+   "revision": "f31c28b864a00334f64b",
+   "status": "可读 · 插图待设计",
+   "where": "科照真学院 · 一层教室阅读桌（哲华学校资料册）",
+   "form": "实体学校资料册 / 拾取、阅读、续读；描述、预算、教师成员和各班原数据双语"
   },
   {
    "key": "organization:impact",
@@ -559,10 +559,10 @@
   {
    "key": "organization:delan",
    "title": "德澜思拓公司",
-   "revision": "09f2fe6b66113fdb91b5",
-   "status": "待建设",
-   "where": null,
-   "form": null
+   "revision": "9234fd42105b7011135d",
+   "status": "可读 · 插图待设计",
+   "where": "德澜思拓总部 · 一层航次交接台",
+   "form": "实体公司资料册 / 拾取、阅读、续读；描述、预算、成员原数据双语"
   },
   {
    "key": "organization:xinjie",
@@ -583,10 +583,10 @@
   {
    "key": "miia-text:text1",
    "title": "文本1: 咪呀的故事",
-   "revision": "94d3cdb20c64ca223c76",
-   "status": "待建设",
-   "where": null,
-   "form": null
+   "revision": "b0bbdacd0d895b8a769b",
+   "status": "可读 · 插图待设计",
+   "where": "星界馆 · 文学馆长阅读桌",
+   "form": "实体手记 / 拾取、翻页、续读；原文双语"
   },
   {
    "key": "miia-text:text2",
@@ -639,10 +639,10 @@
   {
    "key": "miia-text:text8",
    "title": "文本8",
-   "revision": "4403a8448f2667855665",
-   "status": "待建设",
-   "where": null,
-   "form": null
+   "revision": "ca6ee4dabae447b640ac",
+   "status": "可读 · 插图待设计",
+   "where": "星界馆 · 文学馆入口长桌南席",
+   "form": "实体薄札 / 拾取、阅读、续读；原文双语"
   },
   {
    "key": "miia-text:text9",
@@ -735,10 +735,10 @@
   {
    "key": "game:cunning-rabbit",
    "title": "狡兔三窟",
-   "revision": "c09c03f1b28075f3a6d2",
-   "status": "待建设",
-   "where": null,
-   "form": null
+   "revision": "bd65f1570ee18bd29131",
+   "status": "部分实现",
+   "where": "星界馆 · 自然科学馆首层长桌",
+   "form": "实体入门逻辑板 / 原题库4×4，标兔洞、排除、判定、独立续玩；其他难度待建设"
   },
   {
    "key": "game:fractal-echo",
@@ -10429,13 +10429,13 @@
   {
    "key": "module:game/openWorld/localScene/donghai/bridgeTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/bridgeTargetAuthoring.ts",
-   "revision": "c9709ccfb495b9790688",
+   "revision": "d3b4d720a2cbbdf1aeb9",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/openWorld/localScene/donghai/campus.ts",
    "name": "game/openWorld/localScene/donghai/campus.ts",
-   "revision": "f0be270dec391138253e",
+   "revision": "2c15e5b23b62752847e6",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10483,7 +10483,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/campusTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/campusTargetAuthoring.ts",
-   "revision": "64f873026bb95ec5f77c",
+   "revision": "e7260fbc09d6e416af33",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10495,7 +10495,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/clipBehaviors.ts",
    "name": "game/openWorld/localScene/donghai/clipBehaviors.ts",
-   "revision": "751affcf40de52c52b04",
+   "revision": "35b72bae577f4832a36d",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10507,13 +10507,13 @@
   {
    "key": "module:game/openWorld/localScene/donghai/community.ts",
    "name": "game/openWorld/localScene/donghai/community.ts",
-   "revision": "2f83e5b9b84ef90117b6",
+   "revision": "eadb4fdf3815c79c6ee0",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/openWorld/localScene/donghai/communityTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/communityTargetAuthoring.ts",
-   "revision": "a23a2c1d2bfd091232e5",
+   "revision": "6a5af0a656f0e28012e2",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10567,7 +10567,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/marketTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/marketTargetAuthoring.ts",
-   "revision": "58f56710f85dd2867fe7",
+   "revision": "0ebc3e91cfc09193cba3",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10609,7 +10609,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/portTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/portTargetAuthoring.ts",
-   "revision": "f0c063344552af20d436",
+   "revision": "3d9f0e1f888e5f8665a9",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10657,7 +10657,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/resourceRevisions.generated.ts",
    "name": "game/openWorld/localScene/donghai/resourceRevisions.generated.ts",
-   "revision": "c134ef755f3b8c783509",
+   "revision": "effd6d6f494917cf40af",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10693,7 +10693,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/shopsbTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/shopsbTargetAuthoring.ts",
-   "revision": "525790eaf367d43b4ccd",
+   "revision": "76350b7a06e5f0cad702",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10705,7 +10705,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/shopscTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/shopscTargetAuthoring.ts",
-   "revision": "845d3161c58b6cd2d03c",
+   "revision": "36160543271c43f9c3a1",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10723,7 +10723,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/streetTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/streetTargetAuthoring.ts",
-   "revision": "fd2b9a537af224538f33",
+   "revision": "0c51ecf65e8933d54a0d",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10741,7 +10741,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/targetFiles.generated.ts",
    "name": "game/openWorld/localScene/donghai/targetFiles.generated.ts",
-   "revision": "3a87c3c2fd2c541b9c8c",
+   "revision": "4f5654258fd3fa66bd2d",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10819,7 +10819,7 @@
   {
    "key": "module:game/openWorld/localScene/donghai/transitTargetAuthoring.ts",
    "name": "game/openWorld/localScene/donghai/transitTargetAuthoring.ts",
-   "revision": "32c4552d0db920a867db",
+   "revision": "cf0bafe8f517247e0e40",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10831,19 +10831,19 @@
   {
    "key": "module:game/openWorld/localScene/donghai/travel.ts",
    "name": "game/openWorld/localScene/donghai/travel.ts",
-   "revision": "faf459b4636ed34dec85",
+   "revision": "dc7ec222e5e0037c565c",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/openWorld/localScene/donghai/types.ts",
    "name": "game/openWorld/localScene/donghai/types.ts",
-   "revision": "06c2faf3a5b552a44cbe",
+   "revision": "4a0b18357a300b114709",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
    "key": "module:game/openWorld/localScene/donghai/walk.ts",
    "name": "game/openWorld/localScene/donghai/walk.ts",
-   "revision": "fda89d27789120161d49",
+   "revision": "c5cf82b07e751e113539",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -10967,9 +10967,21 @@
    "status": "待建设 · 待核对是否独立内容"
   },
   {
+   "key": "module:game/threeHoles/boardRules.ts",
+   "name": "game/threeHoles/boardRules.ts",
+   "revision": "f581254258b9ab15419a",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
+   "key": "module:game/threeHoles/nativeRound.ts",
+   "name": "game/threeHoles/nativeRound.ts",
+   "revision": "119f7a938c7702e6b490",
+   "status": "待建设 · 待核对是否独立内容"
+  },
+  {
    "key": "module:game/threeHoles/puzzleGen.ts",
    "name": "game/threeHoles/puzzleGen.ts",
-   "revision": "57a47da3e743425888d9",
+   "revision": "151f4fdb4cdb71cc139e",
    "status": "待建设 · 待核对是否独立内容"
   },
   {
@@ -12145,7 +12157,7 @@
   {
    "key": "module:sections/ThreeHoles.tsx",
    "name": "sections/ThreeHoles.tsx",
-   "revision": "22e0e8562b9200999222",
+   "revision": "75016ac65fad38149522",
    "status": "待建设 · 待核对是否独立内容"
   },
   {

@@ -11,8 +11,10 @@ export function pigment(canvas){
  return t
 }
 function plate(a,title){
- const c=document.createElement('canvas');c.width=576;c.height=800
+ const c=document.createElement('canvas'),slip=a.binding==='slip',dossier=a.binding==='dossier',schoolbook=a.binding==='schoolbook';
+ c.width=slip?360:dossier?432:schoolbook?384:576;c.height=slip?500:dossier?600:schoolbook?533:800
  const g=c.getContext('2d'),gold='#fbd48b',ivory='#fff2cf'
+ if(slip||dossier||schoolbook)g.scale(c.width/576,c.height/800)
  g.fillStyle=a.dye;g.fillRect(0,0,576,800)
  for(let i=0;i<576;i+=3){g.fillStyle=i%2?'#00000010':'#ffffff0a';g.fillRect(i,0,1,800)}
  g.strokeStyle=gold;g.fillStyle=gold;g.lineWidth=3;g.textAlign='center'
@@ -25,7 +27,31 @@ function plate(a,title){
  ring(0,0,194);ring(0,0,187);g.lineWidth=2.7
  for(let i=0;i<48;i++){g.rotate(pi/24);line(0,194,0,i%4?200:208)}
  g.save();g.beginPath();g.arc(0,0,186,0,2*pi);g.clip()
- if(a.motif==='orbit'){
+ if(a.motif==='dispatch'){
+  // Restrained engraved sea contours, not a new corporate logo or fictional record.
+  for(let j=0;j<7;j++){
+   g.beginPath();for(let i=-145;i<=145;i+=5)g.lineTo(i,(-100+j*31)+13*Math.sin(i/42+j*.65)+7*Math.sin(i/18));g.stroke()
+  }
+  line(-128,-123,-128,122,128,122);ring(18,-32,31);ring(18,-32,23)
+ }else if(a.motif==='academy'){
+  // An individual school dossier cover with a balanced open-book line engraving.
+  line(-130,-102,-16,-72,0,-59,16,-72,130,-102,130,91,16,124,0,133,-16,124,-130,91,-130,-102)
+  line(0,-59,0,133)
+  for(let j=0;j<5;j++){line(-107,-57+j*33,-18,-31+j*33);line(18,-31+j*33,107,-57+j*33)}
+  ring(0,-132,19);line(-22,-132,22,-132);line(0,-154,0,-110)
+ }else if(a.motif==='fieldnote'){
+  // An original slim mathematical field-note cover, contrasting with the ruled memoir.
+  for(let i=0;i<7;i++)line(-126,-102+i*33,126,-102+i*33)
+  for(let x of [-95,-31,31,95])line(x,-133,x,133)
+  line(-135,90,-77,12,-21,53,25,-44,77,-12,135,-91)
+  for(const [x,y] of [[-135,90],[-77,12],[-21,53],[25,-44],[77,-12],[135,-91]])ring(x,y,6)
+ }else if(a.motif==='notebook'){
+  // A restrained hand-tooled ruled manuscript, distinct from the story edition.
+  g.strokeRect(-126,-143,252,286)
+  for(let k=0;k<9;k++)line(-101,-106+k*26,101,-106+k*26)
+  line(-72,-135,-72,135)
+  ring(0,0,119,39,-.6);ring(0,0,119,39,.6)
+ }else if(a.motif==='orbit'){
   for(let i=0;i<4;i++)ring(0,0,158,47,i*.75)
   ring(0,0,29);star(0,0,23);star(142,-14,22);star(-114,104,17)
  }else if(a.motif==='stars'){
@@ -53,7 +79,7 @@ function plate(a,title){
  }
  g.restore();g.restore()
  g.font='bold 53px "Songti SC","Noto Serif CJK SC",serif';g.fillStyle=ivory;g.fillText(title,298,676,449)
- g.fillStyle=gold;g.font='19px serif';g.fillText('潮　生　书　局',298,730)
+ g.fillStyle=gold;g.font='19px serif';g.fillText(slip?'星界馆 · 薄札':dossier?'德澜思拓 · 资料':schoolbook?'哲华学校 · 资料':a.motif==='notebook'?'星界馆 · 手记':'潮　生　书　局',298,730)
  return pigment(c)
 }
 const cube=new T.BoxGeometry(),paper=new T.MeshStandardMaterial({color:0xffebc0}),metal=new T.MeshStandardMaterial({color:0xe5a646,metalness:.26,roughness:.32})
@@ -65,13 +91,23 @@ export function bind(a,title){
  rect(group,paper,0,0,0,.345,.484,.053)
  rect(group,dye,0,0,-.031,.37,.51,.011)
  rect(group,dye,-.173,0,0,.027,.51,.067)
- for(const y of [-.226,-.186,.186,.226])rect(group,metal,-.177,y,0,.026,.012,.074)
- rect(group,metal,.117,-.245,.009,.022,.105,.003)
+ if(!['slip','dossier','schoolbook'].includes(a.binding)){
+  for(const y of [-.226,-.186,.186,.226])rect(group,metal,-.177,y,0,.026,.012,.074)
+  rect(group,metal,.117,-.245,.009,.022,.105,.003)
+ }
  group.add(hinge);hinge.position.set(-.185,0,.031)
  rect(hinge,dye,.185,0,0,.37,.51,.011)
  const face=new T.Mesh(new T.PlaneGeometry(.366,.505),new T.MeshBasicMaterial({map:plate(a,title)}))
  face.position.set(.185,0,.0062);hinge.add(face)
- group.position.set(a.x,a.y+.255*Math.sin(a.lean)+.036,a.z)
+ if(a.binding==='slip'){
+  // A pocket folio rather than a duplicate large volume. Scale remains through native pickup.
+  group.scale.set(.62,.62,.38)
+  group.position.set(a.x,a.y+.255*.62*Math.sin(a.lean)+.036*.38,a.z)
+ }else if(a.binding==='dossier'||a.binding==='schoolbook'){
+  const [scale,depth]=a.binding==='dossier'?[.90,.55]:[.72,.45]
+  group.scale.set(scale,scale,depth)
+  group.position.set(a.x,a.y+.255*scale*Math.sin(a.lean)+.036*depth,a.z)
+ }else group.position.set(a.x,a.y+.255*Math.sin(a.lean)+.036,a.z)
  group.rotation.set(a.lean-Math.PI/2,a.face,0,'YXZ')
  return {group,hinge}
 }

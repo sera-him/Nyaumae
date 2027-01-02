@@ -283,3 +283,72 @@ function loadPuzzle(difficulty: Difficulty): PuzzleState {
 export function createPuzzleState(difficulty: Difficulty): PuzzleState {
   return loadPuzzle(difficulty);
 }
+
+
+// Native continuation uses the SAME certified source bank, not a second puzzle generator.
+// Saved transforms must match one certified original under rotation/reflection and
+// a bijective region label permutation. Reject altered clues, solutions and shapes.
+export function restorePuzzleState(value: unknown, difficulty: Difficulty): PuzzleState | null {
+  if (!value || typeof value !== 'object') return null;
+  const s = value as Partial<PuzzleState>;
+  const { n, k } = difficulty;
+  if (s.n !== n || s.k !== k || typeof s.puzzleId !== 'string'
+    || typeof s.surrendered !== 'boolean' || typeof s.won !== 'boolean') return null;
+  const encoded = (puzzlesByDifficulty.get(difficulty.id) ?? []).find(
+    (puzzle) => puzzle.id === s.puzzleId && puzzle.n === n && puzzle.k === k,
+  );
+  if (!encoded || encoded.certificate.status !== 'INFEASIBLE'
+    || !encoded.certificate.regionsConnected || !encoded.certificate.solutionValid
+    || encoded.certificate.naturalRegions !== true) return null;
+  const grid = (v: unknown, test: (cell: unknown) => boolean): boolean => (
+    Array.isArray(v) && v.length === n
+    && v.every((row) => Array.isArray(row) && row.length === n && row.every(test))
+  );
+  if (!grid(s.regions, (v) => typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < n)
+    || !grid(s.solution, (v) => typeof v === 'boolean')
+    || !grid(s.givens, (v) => typeof v === 'boolean')
+    || !grid(s.marks, (v) => v === 0 || v === 1 || v === 2)) return null;
+  const regions = s.regions!, solution = s.solution!, givens = s.givens!, marks = s.marks!;
+  const rawRegions = decodeRows(encoded.regions, n);
+  const rawSolution = decodeRows(encoded.solution, n).map((row) => row.map((v) => v === 1));
+  const rawGivens = Array.from({ length: n }, () => Array<boolean>(n).fill(false));
+  const rawMarks = Array.from({ length: n }, () => Array<CellMark>(n).fill(0));
+  const encodedGivens: EncodedGiven[] = encoded.givens ?? (encoded.clues ?? []).map((cell) => ({ cell, value: 1 }));
+  if ((encoded.certificate.clueCount ?? encodedGivens.length) !== encodedGivens.length
+    || (encoded.givens !== undefined && encoded.clues !== undefined)) return null;
+  for (const clue of encodedGivens) {
+    const row = Math.floor(clue.cell / n), col = clue.cell % n;
+    if (!Number.isInteger(clue.cell) || row < 0 || row >= n || col < 0 || col >= n
+      || rawGivens[row][col] || (clue.value !== 0 && clue.value !== 1)
+      || rawSolution[row][col] !== (clue.value === 1)) return null;
+    rawGivens[row][col] = true;
+    rawMarks[row][col] = clue.value === 1 ? 2 : 1;
+  }
+  let recognized = false;
+  for (let symmetry = 0; symmetry < 8; symmetry++) {
+    const gridRegions = transformGrid(rawRegions, symmetry), gridSolution = transformGrid(rawSolution, symmetry);
+    const gridGivens = transformGrid(rawGivens, symmetry), gridMarks = transformGrid(rawMarks, symmetry);
+    const relabel = new Map<number, number>(), used = new Set<number>();
+    let valid = true;
+    for (let r = 0; r < n && valid; r++) {
+      for (let c = 0; c < n; c++) {
+        const old = gridRegions[r][c], label = regions[r][c];
+        if (!relabel.has(old)) {
+          if (used.has(label)) { valid = false; break; }
+          relabel.set(old, label); used.add(label);
+        }
+        if (relabel.get(old) !== label || solution[r][c] !== gridSolution[r][c]
+          || givens[r][c] !== gridGivens[r][c]
+          || (givens[r][c] && marks[r][c] !== gridMarks[r][c])) { valid = false; break; }
+      }
+    }
+    if (valid && relabel.size === n && used.size === n) { recognized = true; break; }
+  }
+  if (!recognized || !regionsAreConnected(regions) || !solutionIsValid(n, k, regions, solution)) return null;
+  return {
+    n, k, puzzleId: encoded.id,
+    regions: regions.map((r) => [...r]), solution: solution.map((r) => [...r]),
+    givens: givens.map((r) => [...r]), marks: marks.map((r) => [...r]),
+    won: s.won, surrendered: s.surrendered,
+  };
+}

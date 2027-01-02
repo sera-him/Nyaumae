@@ -1,6 +1,6 @@
 import {w29,priorAsset,priorRevision} from './donghai-wave9-history.mjs';
-import {hydrateDistrict} from './donghai-target-fixture.mjs';
-import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as THREE from 'three';
+import {historicalHydrateDistrict as hydrateDistrict} from './donghai-wave10-history.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {historicalFS as fs} from './donghai-wave10-history.mjs';import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {parseDistrictTargetPayload} from '../src/game/openWorld/localScene/donghai/targetData.ts';import {bodyRadius,hitsBlock,aimTarget,eyeHeight} from '../src/game/openWorld/localScene/donghai/travel.ts';import {prepareBlock,releaseTree} from '../src/game/openWorld/localScene/donghai/resources.ts';import campusRaw from '../src/game/openWorld/localScene/donghai/campus.ts';const campus=hydrateDistrict(campusRaw,"campus");
 const base='public/local-scene/donghai/',read=f=>JSON.parse(fs.readFileSync(f,'utf8')),all=parseDistrictTargetPayload(read(base+campus.targetFile),'campus');
