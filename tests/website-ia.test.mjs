@@ -235,7 +235,7 @@ test('visitor fallback exposes missing child links only; explicit text navigatio
   assert.deepEqual(hrefs(helpers.visitorChildDirectory(data,'/playground/games')),[]);
   assert.match(gen, /options\.textOnly \? TEXT_EDITION_NAV : visitorHomeDirectory\(data\)/);
   assert.match(gen, /const childLinks = options\.textOnly \? \[\] : visitorChildDirectory/);
-  assert.match(gen, /\$\{childDirectory\}\n\$\{content\.body/);
+  assert.match(gen, /\$\{childDirectory\}\r?\n\$\{content\.body/);
 });
 
 test('the sole public open-world route renders a native district, preserves legacy save, and leaves the atlas in verification only', () => {
