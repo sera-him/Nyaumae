@@ -32,3 +32,4 @@ scripts/donghai/static-layouts-v32.json -text
 scripts/donghai/static-layouts-v33.json -text
 tests/fixtures/qichao-rabbit-public/runtime-proof.json -text
 tests/fixtures/donghai-w35/* -text
+public/qichao/rabbit-logic.js -text
