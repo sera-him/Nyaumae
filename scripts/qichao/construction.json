@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "records": 123,
- "signals": 1879,
+ "signals": 1878,
  "logic": "8098024333e551bb2df6",
  "entries": [
   {
@@ -6671,12 +6671,6 @@
    "status": "待建设 · 待核对是否独立内容"
   },
   {
-   "key": "index:corpus_pages/ApiDocs.tsx",
-   "name": "API参考",
-   "revision": "76a8c89d07154e42a1c7",
-   "status": "待建设 · 待核对是否独立内容"
-  },
-  {
    "key": "index:corpus_pages/CatMouseGame.tsx",
    "name": "猫鼠迷踪",
    "revision": "f70c862321631ae8dbb3",
@@ -9727,7 +9721,7 @@
   {
    "key": "module:data/fullSearchIndex.ts",
    "name": "data/fullSearchIndex.ts",
-   "revision": "fc0a6e5e6a17e895e41e",
+   "revision": "9e539c638ab873821999",
    "status": "待建设 · 待核对是否独立内容"
   },
   {

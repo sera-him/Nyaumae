@@ -90,3 +90,18 @@ test('NCTB canonical article outranks source prose; generated records preserve r
   assert.equal(fullSearchIndex.find(x=>x.id==='extra-free-buffet-secret').href,'/miia/poems#extra-free-buffet-secret');
   for (const file of ['src/components/SearchModal.tsx','src/pages/CodexPage.tsx']) { const text=readFileSync(file,'utf8'); assert.match(text,/if \(item.href === '#'\) return;/); assert.match(text,/disabled=\{item.href === '#'\}/); }
 });
+
+import { runInNewContext } from 'node:vm';
+import { normalizePathname } from '../src/lib/visualTheme.ts';
+
+test('immersive world does not idle-fetch the site index; explicit search and normal routes still do', () => {
+  const source = readFileSync('src/App.tsx', 'utf8');
+  const expr = source.match(/const tailTasks = ([^;]+);\s*return scheduleRouteHierarchyPreload\(location\.pathname, tailTasks\);/);
+  assert.ok(expr);
+  const tasks = (pathname) => Array.from(runInNewContext(expr[1], {
+    location: { pathname }, normalizedPathname: normalizePathname(pathname), loadSearchData: 'search',
+  }));
+  for (const path of ['/open-world', '/open-world/', '/playground', '/playground/chess']) assert.deepEqual(tasks(path), []);
+  for (const path of ['/', '/world', '/stories', '/open-world-other']) assert.deepEqual(tasks(path), ['search']);
+  assert.match(source, /const handleSearchIntent = useCallback\(\(\) => \{\s*void Promise\.all\(\[loadSearchData\(\), loadSearchModal\(\)\]\)/);
+});

@@ -147,11 +147,11 @@ function App() {
     // The playground list is intentionally metadata-only. Search data (which
     // also contains game rules and puzzle text) can wait for an explicit
     // search gesture or for a non-game route's idle window.
-    const tailTasks = location.pathname.startsWith('/playground')
+    const tailTasks = location.pathname.startsWith('/playground') || normalizedPathname === '/open-world'
       ? []
       : [loadSearchData];
     return scheduleRouteHierarchyPreload(location.pathname, tailTasks);
-  }, [location.pathname]);
+  }, [location.pathname, normalizedPathname]);
 
   useEffect(() => {
     // Legacy HashRouter anchors (href="#/...") may still appear inside rendered
